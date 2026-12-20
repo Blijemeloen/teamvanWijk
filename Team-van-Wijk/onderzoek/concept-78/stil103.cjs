@@ -22,7 +22,14 @@ let shadow,blocked;
 const clock=!!P.hourAudit;
 const divergence=process.argv[6]==='divergence';
 const extend=process.argv[7]==='extend';
-const side=['keep','skip','cap2','middle'].includes(process.argv[7])?process.argv[7]:null;
+const experiment=['smooth'].includes(process.argv[7])?process.argv[7]:null;
+function config(s,target){
+ const o=options(s);
+ if(!experiment||target!==10)return o;
+ if(experiment==='smooth')return require('./rem122.cjs').gradual(o,s);
+ throw Error('Onbekende proef');
+}
+const side=experiment?'keep':['keep','skip','cap2','middle'].includes(process.argv[7])?process.argv[7]:null;
 let sideStats;
 if(side)assert(process.argv[6]==='fine');
 const restart=process.argv[7]==='restart';
@@ -111,7 +118,7 @@ for(let y=2023;y<=2026;y++){
    if(restart&&target===5)for(const [mi,tag] of ['T','B'].entries()){
     if(levels[tag])undo.push(handoff.attach(P.markets[mi],tag,levels[tag],start,book));
    }
-   const r=start>=until?{res:0}:phase(P,at(start),until,target,{...options(challenge),restart,extend,book,settle,reserve,m15from,preplan:true,expireGold});
+   const r=start>=until?{res:0}:phase(P,at(start),until,target,{...config(challenge,target),restart,extend,book,settle,reserve,m15from,preplan:true,expireGold});
    for(const restore of undo)restore();
    if(side==='middle'){
     const filled=book.filter(p=>p.tag==='M');
@@ -174,8 +181,8 @@ for(let y=2023;y<=2026;y++){
  if(side){
   shadow=null;blocked=0;sideStats={edits:0};
   const tracker={},s=auditStats();
-  const result=phase(P,at(a),Math.min(Date.UTC(y+1,0,1),end),10,{...options(s),audit:tracker,preplan:true,expireGold,continueAfterTarget:true});
-  annualPhase={mode:side,edits:sideStats.edits,zones:zones.filter((z,i)=>z&&gold.H[i].t>=a&&gold.H[i].t<Math.min(Date.UTC(y+1,0,1),end)).length,
+  const result=phase(P,at(a),Math.min(Date.UTC(y+1,0,1),end),10,{...config(s,10),audit:tracker,preplan:true,expireGold,continueAfterTarget:true});
+  annualPhase={mode:experiment||side,edits:sideStats.edits,zones:zones.filter((z,i)=>z&&gold.H[i].t>=a&&gold.H[i].t<Math.min(Date.UTC(y+1,0,1),end)).length,
    net:result.res===0?tracker.eq-100:result.why,plan:s.maxRisico,fill:s.maxFill,over:s.over};
   assert(s.maxRisico<=.90000001);
  }
@@ -187,7 +194,7 @@ for(let y=2023;y<=2026;y++){
   const {pnl,...old}=r;
   assert.deepEqual(old,refRows[y-2023].rows[i]);
  }else if(mode!=='basis')assert(rows.some(r=>r.blocked));
- console.log(JSON.stringify({y,cost,annualPhase,feed:P.feed,hours:P.hourAudit,mode:variant,restart,extend,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ console.log(JSON.stringify({y,cost,experiment:experiment||undefined,annualPhase,feed:P.feed,hours:P.hourAudit,mode:variant,restart,extend,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }
