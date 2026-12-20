@@ -364,7 +364,7 @@ async function submit(o){
     if(now-active.last<active.cooldown*60000)throw Error('Pauze na vorige order.');
     // Geteste dag- en uurtactieken controleren in het kantoor zelf per tactiek (een uur-trade mag naast de dag-trend lopen). Goud niet: dat blijft één order per markt per sessie.
     const ownCheck=['Portefeuille: goud + crypto-trend + index-dip','Crypto-uur-uitbraak: 96-uurs hoog BTC/ETH','Crypto-trend: 20-daagse uitbraak BTC/ETH','Index-dip: RSI2 boven 200-daags US500/NAS100'].includes(strategy)&&['BTCUSD','ETHUSD','US500','NAS100'].includes(market);
-    // Funded-portefeuille (V27.39): goud-trend bouwt tot 4 posities op en het Azië-signaal loopt ernaast; het kantoor telt per tactiek.
+    // Funded-portefeuille (V27.40): goud-trend bouwt tot 4 posities op en het Azië-signaal loopt ernaast; het kantoor telt per tactiek.
     const fundCheck=['Funded goud-trend: 48-uurs uitbraak (long)','Funded goud-Azië: signaal 02:00 UTC (adaptief)','Funded BTC-trend: 96-uurs uitbraak (long)'].includes(strategy)&&['XAUUSD','BTCUSD'].includes(market);
     if(!active.repeat&&!ownCheck&&!fundCheck&&(t.positions.includes(market)||sessionOrders.some((x,i)=>x.market===market&&['accepted','queued','unknown'].includes(states[i].state))))throw Error('Een order voor deze markt bestaat al in de sessie.');
     const positions=new Set(taken.map(x=>x.position).filter(Boolean).map(String));
@@ -585,11 +585,11 @@ const server=http.createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)send(res,400,{error:e.message});}
 });
 server.on('error',e=>{
-  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.39 start.':e.message)
+  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.40 start.':e.message)
   process.exit(1)
 })
 server.listen(port,'127.0.0.1',()=>{
-  console.log('Team van Wijk V27.39 | '+origin+' | Houd dit venster open.')
+  console.log('Team van Wijk V27.40 | '+origin+' | Houd dit venster open.')
   if(process.platform==='win32'&&process.argv.includes('--open')){
     const browser=require('node:child_process').spawn('explorer.exe',[origin],{stdio:'ignore',detached:true})
     browser.on('error',()=>console.log('Open zelf '+origin))

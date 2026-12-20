@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.39</title>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.40</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <style>@font-face {
   font-family: Inter;
@@ -9857,8 +9857,9 @@ const tvwH1Tactic="Crypto-uur-uitbraak: 96-uurs hoog BTC/ETH";
 // Goud: 48-uurs uitbraak (alleen long, 4 eenheden) ×0,7 + Azië-signaal om 02:00 UTC (adaptief mee/tegen) ×0,8.
 // BTC: 96-uurs uitbraak (alleen long, 2 eenheden) ×0,5. Basisrisico 0,45% (V27.35), rem in stappen: ×0,7 vanaf 0,5%, ×0,4 vanaf 2%, ×0,25 vanaf 4% onder de start (onderzoek ronde 13).
 const tvwFundPack="Funded-portefeuille: goud trend + Azië-signaal + BTC-trend (0,60%)", tvwFundPackOld=["0,40%","0,45%","0,50%"].map(x=>"Funded-portefeuille: goud trend + Azië-signaal + BTC-trend ("+x+")");
-// V27.39 (onderzoek ronde 17, tactiek 1.1): zelfde onderdelen als challenge-stand op 0,80%. FTMO 2-Step heeft geen tijdslimiet; de rem houdt het account heel.
-const tvwChalPack="Challenge-portefeuille: goud trend + Azië-signaal + BTC-trend (0,80%) · tactiek 1.1";
+// V27.40 (onderzoek ronde 17, tactiek 1.1): zelfde onderdelen als challenge-stand op 0,80%. FTMO 2-Step heeft geen tijdslimiet; de rem houdt het account heel.
+const tvwChalPack="Challenge-portefeuille: goud trend + Azië-signaal + BTC-trend (0,70%) · tactiek 1.1", tvwChalPackOld=["Challenge-portefeuille: goud trend + Azië-signaal + BTC-trend (0,80%) · tactiek 1.1"];
+// V27.40 (onderzoek ronde 18): 0,70% halveert in de bootstrap de kans op een verloren account, bijna even snel binnen een jaar.
 let tvwFundMode="funded", tvwFundGoalHit=false;
 const tvwFundTrend="Funded goud-trend: 48-uurs uitbraak (long)";
 const tvwFundAsia="Funded goud-Azië: signaal 02:00 UTC (adaptief)";
@@ -9866,9 +9867,9 @@ const tvwFundBtc="Funded BTC-trend: 96-uurs uitbraak (long)";
 const tvwFundParts=[tvwFundAsia,tvwFundTrend,tvwFundBtc];
 // V27.36 (onderzoek ronde 14): 0,50%, noodrem ×0,1 vanaf 6% onder de start, goud-eenheden elke 1× ATR48, BTC 3 eenheden.
 const tvwFundRisk=.6, tvwFundSteps=[[.5,.7],[2,.4],[4,.25],[6,.1]];
-// V27.39 (onderzoek ronde 16): plafond op het geld dat nog tot de stops openstaat (incl. open winst): 4,5% van het vermogen × remfactor.
+// V27.40 (onderzoek ronde 16): plafond op het geld dat nog tot de stops openstaat (incl. open winst): 4,5% van het vermogen × remfactor.
 const tvwFundCap=4.5;
-const tvwChalRisk=.8, tvwFundRiskNow=()=>tvwFundMode==="challenge"?tvwChalRisk:tvwFundRisk;
+const tvwChalRisk=.7, tvwFundRiskNow=()=>tvwFundMode==="challenge"?tvwChalRisk:tvwFundRisk;
 const tvwFundBrakeFactor=(balance,start)=>{if(!(start>0)||!Number.isFinite(balance))return 1;const drop=(1-balance/start)*100,st=tvwFundSteps.filter(([p])=>drop>p).at(-1);return st?st[1]:1;};
 // Per positie de nieuwe stop als het totaal boven het plafond komt: elke afstand tot de stop × (plafond / totaal). Alleen strakker.
 function tvwFundCapStops(positions,equity,balance,start){
@@ -11334,7 +11335,7 @@ function tvwLivePanel() {
     node("details",{class:"tvw-tile"},node("summary",{},"Markten · "+cfg.markets.length),...Object.entries(tvwMarkets).map(([label,ms])=>node("div",{},node("h4",{},label),picks("markets",ms)))),
     node("details",{class:"tvw-tile"},node("summary",{},"Strategieën"),
       node("p",{class:"small"},tvwLivePack+" handelt de hele geteste portefeuille: goud (Fase 2 snel), BTC/ETH-dagtrend, BTC/ETH-uur-uitbraak en US500/NAS100-dip. Een lege selectie doet hetzelfde. Kies daarvoor de markten XAU/USD, BTC/USD, ETH/USD, US500 en NAS100. Alleen tactieken met ✓ plaatsen automatische orders. De andere tactieken verloren na kosten in de backtest van 2013–2022 en geven alleen signalen."),
-      node("p",{class:"small"},tvwChalPack+" is voor de FTMO 2-Step challenge (beide fases): dezelfde drie onderdelen, basisrisico 0,80% (goud-trend 0,56%, Azië 0,64%, BTC 0,40% per trade), dezelfde rem in stappen ten opzichte van het startsaldo en het plafond van 4,5%. Bij het fasedoel (vul onder Funded FTMO 2-Step, de fase en het startsaldo in) sluit het kantoor alle posities en plaatst het geen nieuwe orders. Neem de tijd: FTMO heeft geen tijdslimiet. In de test 2023–2026 (hoge kosten) haalde 51% het binnen 90 dagen, 71% binnen 180 dagen en 96% binnen een jaar, met 0% verloren accounts. FTMO vraagt minstens 4 handelsdagen per fase."),
+      node("p",{class:"small"},tvwChalPack+" is voor de FTMO 2-Step challenge (beide fases): dezelfde drie onderdelen, basisrisico 0,70% (goud-trend 0,49%, Azië 0,56%, BTC 0,35% per trade), dezelfde rem in stappen ten opzichte van het startsaldo en het plafond van 4,5%. Bij het fasedoel (vul onder Funded FTMO 2-Step, de fase en het startsaldo in) sluit het kantoor alle posities en plaatst het geen nieuwe orders. Neem de tijd: FTMO heeft geen tijdslimiet. In de test 2023–2026 (hoge kosten, echte volgorde) haalde 48% het binnen 90 dagen, 73% binnen 180 dagen en 96% binnen een jaar, met 0% verloren accounts; bij 4000 willekeurige volgordes 82–85% binnen een jaar en 0,0–0,5% verloren. FTMO vraagt minstens 4 handelsdagen per fase."),
       node("p",{class:"small"},tvwFundPack+" is voor een funded-rekening (FTMO): goud-trend (48 uur, tot 4 eenheden), het Azië-signaal om 02:00 UTC en de BTC-trend (96 uur, 3 eenheden). Vast basisrisico 0,60% (goud-trend 0,42%, Azië 0,48%, BTC 0,30% per trade). Plafond: staat er samen meer dan 4,5% van je vermogen open tot de stops (open winst telt mee), dan zet het kantoor alle stops naar verhouding strakker. Rem in stappen t.o.v. je startkapitaal (vul dat in onder Funded): ×0,7 vanaf 0,5%, ×0,4 vanaf 2%, ×0,25 vanaf 4% en ×0,1 vanaf 6% eronder. Uitbetaling: laat bij elke uitbetaling 3% van je startkapitaal in het account staan (neem alleen de winst boven start + 3% op); dat buffer verhoogt de verwachte opbrengst en de rem rekent altijd vanaf het startkapitaal. Kies de markten XAU/USD en BTC/USD, ‘Max. tegelijk open’ minstens 8 en laat het kantoor doorlopen: het beheert de stops elk uur en sluit de Azië-trade om 17:00 UTC. Nodig: TeamVanWijk 2.22 in MT5."),
       picks("strategies",[tvwChalPack,tvwFundPack,tvwLivePack,...tvwStrategies],m=>tvwProvenTactics.includes(m)?"✓ "+m:m)),
     tvwLearnPanel(),
@@ -11681,7 +11682,7 @@ afterBoot=async()=>{
   if(live?.config){
     const config={...tvwDefaultLive,...live.config};
     config.markets=Array.isArray(config.markets)?config.markets.filter(m=>tvwAll.includes(m)):["XAU/USD"];
-    config.strategies=Array.isArray(config.strategies)?config.strategies.map(s=>tvwFundPackOld.includes(s)?tvwFundPack:s).filter(s=>s===tvwLivePack||s===tvwFundPack||s===tvwChalPack||tvwStrategies.includes(s)):[];
+    config.strategies=Array.isArray(config.strategies)?config.strategies.map(s=>tvwFundPackOld.includes(s)?tvwFundPack:tvwChalPackOld.includes(s)?tvwChalPack:s).filter(s=>s===tvwLivePack||s===tvwFundPack||s===tvwChalPack||tvwStrategies.includes(s)):[];
     if(config.pick)config.auto=false;
     tvwLive={config,session:live.session||null};
     if(tvwLive.session?.active){

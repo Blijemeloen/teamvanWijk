@@ -1,4 +1,17 @@
-﻿TEAM VAN WIJK V27.39   |   01 Computer   |   EA 2.22
+﻿TEAM VAN WIJK V27.40   |   01 Computer   |   EA 2.22
+
+NIEUW · V27.40: TACTIEK 1.1 OP 0,70%
+* Challenge-stand nu 0,70% basisrisico: goud-trend 0,49%, Azië 0,56%,
+  BTC 0,35% per trade. Je oude keuze (0,80%) wordt vanzelf omgezet.
+* Waarom: bij 4000 willekeurige volgordes van de marktdagen (hoge kosten)
+  0,0-0,5% verloren accounts (0,80%: 0,6-2,3%), bij 3x kosten 0,4-1,3%
+  (0,80%: 2,8-5,9%). Binnen een jaar even vaak geslaagd (82-85%).
+* Echte volgorde 2023-2026, hoge kosten: 48% binnen 90 dagen, 73% binnen
+  180 dagen, 96% binnen een jaar, 0% verloren. Bij 3x kosten 46/64/88%.
+* Getest om de 90 dagen te verbeteren, zonder blijvende winst: BTC-short,
+  goud-short, ETH, inhaalregel (meer risico bij achterstand), 6 goud-
+  eenheden (bootstrap: 5% verloren), ander risico per fase.
+
 
 NIEUW · V27.39: CHALLENGE-STAND = TACTIEK 1.1 (EA 2.22)
 * Nieuw pakket "Challenge-portefeuille ... (0,80%) · tactiek 1.1" voor
