@@ -13,6 +13,11 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   if(dy!==cur){if(cur>=0){const nd=dy-cur,tri=new Date(t).getUTCDay()===4?2:0;for(const p of pos){const m=markets[p.m];const n=m.name==='XAU'?nd+tri:nd;const swap=p.u*(lastC[p.m]??p.e)*(p.d>0?m.cfg.swL:m.cfg.swS)*n*(o.swK||1);bal-=swap;if(o.book)p.net-=swap}
     if(o.payout){o._last=o._last??dy;const pb=100+(o.pbuf||0);if(dy-o._last>=14&&bal>pb){o._paid=(o._paid||0)+(bal-pb);bal=pb;o._last=dy}}}
    cur=dy;ref=Math.max(bal,bal+pos.reduce((s,p)=>s+p.u*((lastC[p.m]??p.e)-p.e)*p.d-(p.d<0?p.u*p.sp0:0),0));if(o.rec)o.rec.push([dy,ref,o._wmin??ref]);o._wmin=ref}
+  if(o.expireGold)for(const d of orders[0]){
+   if(!d._done&&d.plan&&d.type==='stop'&&t>=(Math.floor(d.plan.t/HR)+2)*HR){
+    d._done=true;o.stats.expired++;
+   }
+  }
   let worstAdj=0;const touched=[];
   for(let mi=0;mi<markets.length;mi++){const j=ptr[mi][k];if(j<0)continue;const m=markets[mi],b=m.M[j],s=spread(m,b);touched.push(mi);
    if(m._hNext!=null&&j===0)continue;

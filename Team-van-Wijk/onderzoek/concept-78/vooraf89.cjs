@@ -27,7 +27,7 @@ function fill(d,unit,t,s){
  if(!p||p.t>=t)throw Error('Geen voorafgaand plan');
  const risk=100*p.u*unit/p.bal;
  s.fills++;s.maxFill=Math.max(s.maxFill,risk);
- if(risk>.90000001){s.over++;s[d.tag]++}
+ if(risk>.90000001){s.over++;s[d.tag]++;if(s.events)s.events.push({tag:d.tag,waitMinutes:(t-p.t)/60000,date:new Date(t).toISOString(),risk})}
  return p.u;
 }
 module.exports={plan,fill};
