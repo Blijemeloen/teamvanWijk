@@ -1,0 +1,12 @@
+mix 1 minimum 18 piekgroepen 71/20/12/0 te laat voor fase 2 0
+mix 2 minimum 16 piekgroepen 65/24/11/0 te laat voor fase 2 1
+mix 3 minimum 20 piekgroepen 69/17/13/0 te laat voor fase 2 0
+mix 4 minimum 19 piekgroepen 70/21/13/0 te laat voor fase 2 0
+mix 5 minimum 14 piekgroepen 76/26/7/0 te laat voor fase 2 0
+mix 6 minimum 10 piekgroepen 77/24/7/0 te laat voor fase 2 2
+mix 7 minimum 11 piekgroepen 78/28/5/0 te laat voor fase 2 0
+mix 8 minimum 7 piekgroepen 79/27/5/0 te laat voor fase 2 1
+goud 1 minimum 6 piekgroepen 78/19/11/0 te laat voor fase 2 2
+goud 2 minimum 8 piekgroepen 77/23/10/0 te laat voor fase 2 2
+goud 3 minimum 11 piekgroepen 75/18/7/0 te laat voor fase 2 3
+goud 4 minimum 9 piekgroepen 75/21/8/0 te laat voor fase 2 2

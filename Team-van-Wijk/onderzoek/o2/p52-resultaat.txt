@@ -1,0 +1,41 @@
+Hertest, richting, onderbreking, afkapping en ongeldig slot OK
+2023 {"ok":18,"why":{"f2-tijd":14,"f1-tijd":29},"peaks":[18,7,4,0],"jaar":31.94,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f2-tijd":7,"f1-tijd":30},"peaks":[21,4,5,0],"jaar":29.48,"totExclusief":"2025-01-01"}
+2025 {"ok":39,"why":{"f1-tijd":12,"f2-tijd":10},"peaks":[4,6,2,0],"jaar":71.68,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"peaks":[28,3,1,0],"jaar":8.74,"totExclusief":"2026-12-19"}
+cap=3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true peaks=true retest= | 2023 18 | 2024 24 | 2025 39 | 2026 20 | 41% · min 18 · verlies 0.0%
+2023 {"ok":16,"why":{"f2-tijd":15,"f1-tijd":30},"peaks":[18,8,4,0],"jaar":30.6,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f1-tijd":31,"f2-tijd":6},"peaks":[20,6,5,0],"jaar":21.98,"totExclusief":"2025-01-01"}
+2025 {"ok":42,"why":{"f1-tijd":9,"f2-tijd":10},"peaks":[4,3,1,0],"jaar":76.23,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":10,"f1-tijd":31},"peaks":[23,7,1,0],"jaar":6.99,"totExclusief":"2026-12-19"}
+cap=3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true peaks=true retest=long | 2023 16 | 2024 24 | 2025 42 | 2026 20 | 42% · min 16 · verlies 0.0%
+2023 {"ok":21,"why":{"f2-tijd":15,"f1-tijd":25},"peaks":[18,3,4,0],"jaar":40.21,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f1-tijd":31,"f2-tijd":6},"peaks":[21,4,6,0],"jaar":31.01,"totExclusief":"2025-01-01"}
+2025 {"ok":38,"why":{"f1-tijd":12,"f2-tijd":11},"peaks":[4,6,2,0],"jaar":68.83,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":10,"f1-tijd":31},"peaks":[26,4,1,0],"jaar":22.73,"totExclusief":"2026-12-19"}
+cap=3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true peaks=true retest=short | 2023 21 | 2024 24 | 2025 38 | 2026 20 | 42% · min 20 · verlies 0.0%
+2023 {"ok":19,"why":{"f2-tijd":13,"f1-tijd":29},"peaks":[18,6,5,0],"jaar":37.34,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f1-tijd":31,"f2-tijd":6},"peaks":[22,4,5,0],"jaar":24.01,"totExclusief":"2025-01-01"}
+2025 {"ok":37,"why":{"f1-tijd":12,"f2-tijd":12},"peaks":[6,4,2,0],"jaar":61.55,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"peaks":[24,7,1,0],"jaar":6.32,"totExclusief":"2026-12-19"}
+cap=3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true peaks=true retest=both | 2023 19 | 2024 24 | 2025 37 | 2026 20 | 41% · min 19 · verlies 0.0%
+2023 {"ok":14,"why":{"f2-tijd":13,"f1-tijd":34},"peaks":[19,12,3,0],"jaar":22.13,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f1-tijd":31,"f2-tijd":6},"peaks":[24,4,3,0],"jaar":22.21,"totExclusief":"2025-01-01"}
+2025 {"ok":39,"why":{"f1-tijd":12,"f2-tijd":10},"peaks":[5,6,1,0],"jaar":66.43,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"peaks":[28,4,0,0],"jaar":6.22,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true peaks=true retest= | 2023 14 | 2024 24 | 2025 39 | 2026 20 | 40% · min 14 · verlies 0.0%
+2023 {"ok":10,"why":{"f2-tijd":17,"f1-tijd":34},"peaks":[22,11,0,0],"jaar":8.2,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f1-tijd":31,"f2-tijd":6},"peaks":[22,5,4,0],"jaar":15.18,"totExclusief":"2025-01-01"}
+2025 {"ok":39,"why":{"f1-tijd":13,"f2-tijd":9},"peaks":[7,4,1,0],"jaar":61.04,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"peaks":[26,4,2,0],"jaar":4.61,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true peaks=true retest=long | 2023 10 | 2024 24 | 2025 39 | 2026 20 | 38% · min 10 · verlies 0.0%
+2023 {"ok":11,"why":{"f2-tijd":15,"f1-tijd":35},"peaks":[19,15,1,0],"jaar":20.98,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f1-tijd":31,"f2-tijd":6},"peaks":[24,5,2,0],"jaar":21.87,"totExclusief":"2025-01-01"}
+2025 {"ok":39,"why":{"f1-tijd":13,"f2-tijd":9},"peaks":[7,4,2,0],"jaar":57.39,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"peaks":[28,4,0,0],"jaar":5.77,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true peaks=true retest=short | 2023 11 | 2024 24 | 2025 39 | 2026 20 | 39% · min 11 · verlies 0.0%
+2023 {"ok":7,"why":{"f2-tijd":19,"f1-tijd":35},"peaks":[20,15,0,0],"jaar":1.79,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f1-tijd":31,"f2-tijd":6},"peaks":[24,5,2,0],"jaar":12.71,"totExclusief":"2025-01-01"}
+2025 {"ok":37,"why":{"f1-tijd":14,"f2-tijd":10},"peaks":[8,3,2,0],"jaar":54.81,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"peaks":[27,4,1,0],"jaar":2.56,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true peaks=true retest=both | 2023 7 | 2024 24 | 2025 37 | 2026 20 | 36% · min 7 · verlies 0.0%
