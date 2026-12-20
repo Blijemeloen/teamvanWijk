@@ -1,0 +1,4 @@
+2023 {"n":238,"eerder":179,"gelijk":59,"later":0,"geenOefenprijs":0,"geenLaatsteKwartier":0,"geenOpening":0}
+2024 {"n":245,"eerder":198,"gelijk":47,"later":0,"geenOefenprijs":0,"geenLaatsteKwartier":0,"geenOpening":0}
+2025 {"n":238,"eerder":188,"gelijk":50,"later":0,"geenOefenprijs":0,"geenLaatsteKwartier":0,"geenOpening":0}
+2026 {"n":234,"eerder":191,"gelijk":43,"later":0,"geenOefenprijs":0,"geenLaatsteKwartier":0,"geenOpening":0}

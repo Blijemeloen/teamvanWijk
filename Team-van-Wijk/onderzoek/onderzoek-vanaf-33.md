@@ -109,3 +109,16 @@
 ## Ronde 54 — Overlap tussen goudregels
 
 - `bash o2/p72.sh M15` (o2/p72-M15.txt). Bij uitvoering vervalt een order als een andere regel al een positie heeft in tegengestelde richting (tegen), gelijke richting (mee) of ongeacht richting (apart). Bijplaatsen binnen dezelfde regel blijft toegestaan. Ook de schaduw volgt deze regel. De volgorde T/A/V bij gelijktijdige orders en controle van de instap vóór stopuitvoering binnen de balk kunnen uitmaken. Synthetische tests voor richting, trenduitbreiding, lege portefeuille en marktselectie.
+- High tegen 12/27/45/10, mee 3/4/38/8, apart 6/23/43/11. X3 tegen 4/25/43/19, mee 1/4/35/8, apart 0/20/41/12. Tegen helpt sterk in 2024, maar alle drie verlagen het minimum van de vier jaren. Geen invoering.
+
+## Ronde 55 — Richting leren vanaf een uitvoerbare ochtendinstap
+
+- `bash o2/p73.sh M15` (o2/p73-M15.txt). Vervang alleen de richtingskeuze van A. Speel voor beide richtingen de eerst beschikbare opening direct na het H1-signaal na op M15 met high, commissie, netRisk, stopbeheer en tijdsuitstap van G. Afzonderlijke simulatie zonder andere posities tot de volgende serverdag, fase 2 instellingen, risico 0,7%, deel resultaat door 0,7. Dit is een schatting voor de richting, geen volledige kopie van beide fases. Voor de werkelijke fase 1 kan een ander koersdoel gelden.
+- Gebruik alleen eerder voltooide serverdagen, minimaal 60 en maximaal 120 met beide scores, verschil groter dan 2 risico-eenheden. Positief vereist aanvullend dat de winnaar boven nul uitkomt. Beide varianten leren met high, ook in de x3-toets. Afkappen vóór 2025 geeft bij alle 483 eerdere signaaldagen dezelfde keuze. Geen onafhankelijke periode.
+- High keuze 16/10/40/16 en positief 8/9/40/16. X3 keuze 9/7/38/16 en positief 7/7/38/16. Jaarproef 2023 blijft negatief in alle vier. Geen overstap.
+
+## Ronde 56 — Controle uitkomsten en tijdstippen
+
+- `node o2/p74.cjs` vergelijkt 26 vaste configuraties inclusief referenties met 104 gecontroleerde jaartellingen van 61 starts. Zie o2/p74-resultaat.txt. Letters T/A/V betekenen weggelaten onderdeel. Zonder A blijven de vier afzonderlijke jaarproeven positief op M5 én M15 bij beide kostenprofielen. M5 high 8/13/39/6 en x3 7/11/35/6. Slechts 6 van 61 in 2026 t/m 18 december. Jaarwinst en op tijd slagen verschillen sterk.
+- `node o2/p75.cjs` (o2/p75-resultaat.txt). Op 179/198/188/191 dagen, samen 756 van 955, lag de oorspronkelijke oefeninstap vóór de opening na het H1-signaal. Op 199 dagen viel deze samen. Geen ontbrekende oefenprijs, laatste M15-balk of aansluitende opening bij deze signalen. Dit betreft de historische richtingsvergelijking, geen bewijs dat challengeorders te vroeg zijn uitgevoerd.
+- Volgende proef kan de ochtendregel beperken tot situaties waarin de richting overeenkomt met de reeds opgebouwde trend, met afzonderlijke controle van de gevallen zonder trendpositie. Behoud de gelijke startdatums en begrote kosten. Geen nieuwe prijzen, brokerverbinding, demo of aanpassing van 1.0–1.2.
