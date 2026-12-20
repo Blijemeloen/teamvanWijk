@@ -5,8 +5,16 @@ function stats(){return {...basic(),expired:0,invalid:0,fills:0,maxFill:0,over:0
 function options(s){return {...config(s),preplan:true,expireGold:true}}
 const cost=process.argv[2];
 assert(+process.argv[3]===3.5 && process.argv[4]==='gaps');
-const data=require('fs').readFileSync(__dirname+'/stil103-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='stil');
+const source=process.argv[5]||'stil103';
+assert(['stil103','fijn111','door113'].includes(source));
+assert.equal(source!=='stil103',!!P.fineUntil);
+const data=require('fs').readFileSync(__dirname+'/'+source+'-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='stil');
 assert.deepEqual(data.map(x=>x.y),[2023,2024,2025,2026]);
+if(P.fineUntil)for(const x of data){
+ assert.deepEqual(x.feed,P.feed);
+ assert.deepEqual(x.hours,P.hourAudit);
+ assert(!x.shift&&!x.extend&&!!x.restart===(source==='door113'));
+}
 const starts=[];
 for(const {y,rows,ok} of data){
  assert.equal(rows.length,61);
@@ -79,7 +87,7 @@ for(const buffer of [0,2,null]){
   rows.push(row);
  }
  assert(s.maxRisico<=.400001&&s.fills>0);
- console.log(JSON.stringify({cost,horizon,buffer,r,payout,passed,late,unique:dates.size,failed:rows.filter(x=>x.fail).length,
+ console.log(JSON.stringify({source:P.fineUntil?source:undefined,cost,horizon,buffer,r,payout,passed,late,unique:dates.size,failed:rows.filter(x=>x.fail).length,
   full:summary(rows.filter(x=>!x.fail).map(x=>x.full)),withdrawals:rows.filter(x=>x.paid>0).length,s,blocks:summary(blocks),calendar:summary(calendar),
   distinct:new Set(rows.flatMap(x=>Object.keys(x.months))).size,rows},(k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }

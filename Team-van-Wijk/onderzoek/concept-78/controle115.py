@@ -1,0 +1,50 @@
+"""Vervolg na fijn111. Geef elke volledige kalendermaand hetzelfde gewicht."""
+from collections import defaultdict
+from datetime import date,timedelta
+from pathlib import Path
+from statistics import median,mean
+import json
+
+def read(name,profile):
+    return [json.loads(s) for s in Path(name+'-'+profile+'.jsonl').read_text().splitlines()]
+
+for profile in ('high','x3'):
+    starts=[date.fromisoformat(r['date'])+timedelta(days=r['both'])
+            for y in read('fijn111',profile) for r in y['rows'] if r['status']=='ok']
+    runs=read('behoud115',profile)
+    assert [(x['horizon'],x['buffer']) for x in runs]==[(n,b) for n in (90,365) for b in (0,2,None)]
+    for x in runs:
+        assert x['source']=='fijn111' and x['passed']==len(starts) and x['cost']==profile
+        n=x['horizon']
+        span=timedelta(days=n)
+        dates=[d for d in starts if d+span<=date(2026,12,19)]
+        assert x['late']==len(starts)-len(dates)
+        assert sorted(set(dates))==[date.fromisoformat(r['start']) for r in x['rows']]
+        s=x['s']
+        assert s['maxRisico']<=.4 and s['over']==0
+        monthly=defaultdict(list)
+        stop=date.min
+        disjoint=0
+        for row in x['rows']:
+            dt=date.fromisoformat(row['start'])
+            if dt>=stop:
+                stop=dt+span
+                disjoint+=1
+            if 'fail' not in row:
+                assert len(row['net'])==n//30
+            if not x['payout']:
+                assert row['paid']==0
+            for month,v in row['months'].items():
+                begin=date.fromisoformat(month+'-01')
+                finish=(begin+timedelta(days=32)).replace(day=1)
+                assert dt<=begin<finish<=dt+span
+                monthly[month].append(v)
+        ms={k:mean(v) for k,v in sorted(monthly.items())}
+        assert len(ms)==x['distinct']
+        print(profile,n,x['buffer'],'te laat',x['late'],'uniek',len(x['rows']),'disjunct',disjoint,
+              'uitval',x['failed'],'min',x['full']['negative'],'opname',x['withdrawals'],
+              'tot stop',s['maxFill'],'dag',s['dag'],'totaal',s['totaal'])
+        print('maanden',len(ms),'mediaan',round(median(ms.values()),4),'verlies',sum(v<0 for v in ms.values()),
+              'vanaf 5',sum(v>=5 for v in ms.values()))
+        if n==365 and x['buffer']==0:
+            print('Per maand na kosten, voor winstdeling', {k:round(v,3) for k,v in ms.items()})
