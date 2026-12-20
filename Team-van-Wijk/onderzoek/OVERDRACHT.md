@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–22).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–26).
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
 
 ## 1. Doel van de gebruiker
@@ -21,7 +21,7 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 |---|---|
 | `../marktdata-mt5/` | Echte MT5-exports van de gebruiker: XAUUSD H1/M30/M15/M5 en BTCUSD/ETHUSD H1/M30/M15 (2023 t/m 18–19 dec 2026, servertijd, spread per balk) |
 | `data/` | Hulpdata: `fz_XAU_1h_data.csv` (XAU H1 2021–2023, alleen voor opwarmen vóór 2023), `bin/` (Binance BTC/ETH 1h, alleen opwarmen 2022), `av/` (Alpha Vantage dag: XAU, EURUSD, USDCHF, USDJPY), `etf/` (SPY/QQQ/DIA/IWM/EWG dag t/m 2026-08-28) |
-| `o2/` | Alle onderzoeksscripts (motor, strategieën, rondes p1–p43) |
+| `o2/` | Alle onderzoeksscripts (motor, strategieën, rondes p1–p46) |
 | `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en keten-test pagina → brug → nagebootste EA |
 | `../funded-tactiek-1.0/`, `../tactiek-1.1-challenge/`, `../tactiek-1.2-challenge/` | Opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
 
@@ -46,7 +46,9 @@ node o2/p38.cjs '{"ef":60,"eg":0.5,"D":90}'       # tactiek 1.2, beide fases bin
 node o2/p38.cjs '{"ef":60,"eg":0.5,"D":365}'      # tactiek 1.2, max 1 jaar                   → 56 | 61 | 61
 node o2/p38.cjs '{"D":90}'                        # tactiek 1.1, 90 dagen                     → 21 | 25 | 46 | 26
 node o2/p43.cjs                                   # bovengrens 90 dagen (achteraf beste risico per start: 35 | 37 | 57 | 34)
-node o2/p36b.cjs '{"r":0.7,"D":365}'              # variant met 2026-starts (jan–mrt, tot 1 dec 2026)
+node o2/p36b.cjs '{"r":0.7,"D":365}'              # 1.1, alleen 2023–2025
+node o2/p36b.cjs '{"r":0.7,"D":365,"y26":true}'    # 1.1 inclusief verkort 2026-rooster
+node o2/p38.cjs '{"ef":60,"eg":0.5,"D":365,"y26":true}' # 1.2 inclusief verkort 2026-rooster
 node o2/p37f.cjs 0.7 high 4.5 365                 # bootstrap (EF/EG via omgeving, bv. EF=60 EG=0.5)
 node checks/shadow-parity.cjs ../tactiek-1.2-challenge/Programma/Team-van-Wijk.html   # → 76/76 gelijk
 bash checks/fund-run.sh checks/fund-e2e4.cjs      # keten-test 1.2 (Playwright nodig) → "fouten []"
@@ -73,6 +75,8 @@ Uitkomst per jaar = aantal van de 61 verspreide starts dat beide fases haalt. "v
 Goud-short, ETH erbij, inhaalregel, BTC-short (+4, weg bij x3-kosten), 6 eenheden (bootstrap 5% verlies), D1-EMA-filters, mildere noodrem, dag-index/FX-trends en index-dip op dagbalken, risico verhogen in een goed regime (50–53%), andere gewichten (48–56%), goud-alleen schaduw (2026 13–21), SMC-varianten (ronde 2–9 in het log). Filtervenster ef25–80 is een plateau. ef20 is een uitschieter, dus kies niet op één beste waarde.
 
 ## 7. Volgende stap (open)
+
+Update ronde 24–26. Controleer beschikbaarheid met `node o2/p44.cjs`. De vijf extra markten zijn bij deze controle niet beschikbaar en blijven op verzoek buiten de simulatie. Gebruik voor de toets met vier afzonderlijke instapdagen per fase `node o2/p38.cjs '{"ef":60,"eg":0.5,"D":90,"strictDays":true}'`. Dit laat de simulatie bij vroeg doelbereik doorhandelen tot beide eisen tegelijk gelden. De originele instellingen en de geleverde tactieken zijn ongewijzigd. De BTC-impuls uit ronde 25–26 is afgewezen.
 
 1. De gebruiker exporteert uit MT5 (servertijd, H1 + M15, met spread, vanaf 2023): **US500, US100, GER40, EURUSD, USDJPY**. Zet ze in `../marktdata-mt5/` met dezelfde naamvorm.
 2. Voeg per markt een `MK.<naam>` toe in `o2/mkt.cjs`, zoals `MK.BTC5`, met eigen kosten.

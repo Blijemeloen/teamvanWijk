@@ -5,6 +5,11 @@ const shortOnly=s=>({...s,orders:(B,i,cc,a)=>(s.orders.call(s,B,i,cc,a)||[]).fil
 const XM=MK.XAU.M();const gold=[wrap(donH({N:48,X:24,sk:3,U:c.tu||4,step:c.ts||1,tf:c.ttf||0,both:false,tag:'T'}),c.tw),wrap(gptA({M:XM,N:120,thr:2}),c.aw)];
 if(c.gs)gold.push(wrap(shortOnly(donH({N:c.gsN,X:24,sk:3,U:2,step:1,tf:c.gsTf,tag:'S'})),c.gs));
 const btc=[wrap(donH({N:96,X:24,sk:3,U:3,step:1,tf:c.btf||0,both:false,tag:'B'}),1)];if(c.bs)btc.push(wrap(shortOnly(donH({N:96,X:24,sk:3,U:2,step:1,tf:50,tag:'BS'})),c.bs/c.bw));
+// Optioneel onderzoek, dezelfde ordergrootte als in de losse proef bij r=0,70.
+if(c.impuls){
+ if(![1,-1].includes(c.impuls))throw Error('impuls moet 1 of -1 zijn');
+ gold.push(wrap(require('./p45.cjs').make(c.impuls,2).S,.5));
+}
 const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo(gold),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:combo(btc),w:c.bw}];
 if(c.eth)mk.push({name:'ETH5',H:MK.ETH5.H(),M:MK.ETH5.M(),cfg:MK.ETH5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:c.eth});
 const A=api(mk),P=A.P,T=P.T;const at=t0=>{let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<t0)lo=m+1;else hi=m}return lo};
