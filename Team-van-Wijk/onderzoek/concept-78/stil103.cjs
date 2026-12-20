@@ -28,7 +28,7 @@ if(extend||restart)assert(process.argv[6]==='fine');
 const cross=process.argv[6]==='cross';
 const weakDays=cross?P.markets.map(m=>require('./zwakte106.cjs').weak(m.H)):null;
 let withheld;
-const shift=process.argv[6]==='shift';
+const shift=process.argv[6]==='shift'||process.argv[8]==='shift';
 for(const variant of (clock?['stil']:divergence?['door','terug']:cross?['stil']:shift?['basis','stil']:process.argv[6]==='uur'?['uur']:['rand','stil'])){
  const mode=divergence?'stil':variant;
  if(divergence)require('./verschil108.cjs').attach(P,variant,m15from,saved[1]);
