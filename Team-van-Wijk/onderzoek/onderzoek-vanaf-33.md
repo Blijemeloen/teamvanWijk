@@ -85,3 +85,18 @@
 ## Ronde 49 — Goudtrend pas na bevestigd uurslot
 
 - `bash o2/p67.sh` (o2/p67-resultaat.txt). Vergelijk met de mix zonder terugkeerregel. Voor eerste positie, bijplaatsen of beide moet het H1-slot boven de instapgrens liggen die volgt uit het vorige uur. Voor bijplaatsen met de huidige open posities. Geen signaal als beide uren niet aansluiten. Instap op de volgende beschikbare opening inclusief spread en dezelfde prijsafwijking als een stopinstap. Stop blijft op het niveau van het berekende ordervoorstel. Synthetische tests voor gelijk slot, ontbrekend uur, afkapping en bijplaatsen.
+- High eerste 12/23/45/19, extra 16/24/38/20, alle 9/23/42/17. X3 eerste 7/23/41/17, extra 11/23/36/18, alle 3/23/37/17. Zwakste jaar telkens slechter dan basis 18 en 14. De winst in 2025 bij eerste op high rechtvaardigt geen wijziging. Alle drie afgewezen.
+
+## Ronde 50 — Risico inclusief begrote uitvoeringskosten
+
+- `bash o2/p68.sh` (o2/p68-resultaat.txt). Optie netRisk voor zowel de schaduw als rekening. Deel het risicobudget door de afstand van gemodelleerde instap tot stop plus de gemodelleerde prijsafwijking op de stop en instapcommissie per eenheid. Maximaal 0,90% gepland per positie. De spread en eventuele afwijking bij stopinstap zitten al in de instapkoers. Geen garantie bij koerssprongen, swap, lotafronding of extra kosten bij sluiting. De simulator kent de instapprijs bij het berekenen van de omvang. Dat is een beperking voor vooraf geplaatste orders.
+- 16 synthetische combinaties bij de risicogrens gecontroleerd met twee richtingen, twee ordertypes en vier kostenprofielen. Zonder koerssprong tot de oorspronkelijke stop telkens 0,90% verlies. High mix zonder extra goudregel 20/24/40/20 en met terugkeer 20/24/42/20. X3 respectievelijk 14/24/39/18 en 14/24/40/20. Terugkeer aparte jaarproeven high +35,84/+30,61/+74,16/+26,59%, x3 +24,97/+25,00/+59,57/+5,36%. Jaarproef start opnieuw in januari. 2026 t/m 18 december. Nog ver onder 52 en 55 per jaar.
+
+## Ronde 51 — Handelsuren bij bevestigde uitbraken
+
+- `node o2/p69.cjs` (o2/p69-resultaat.txt). Alle mogelijke eerste bevestigingen vóór rekeningfilters overtreffen de vorige 48 uurhoogtes. De 199/271/367/190 signaaluren bevatten alle vier M15-balken. In 3/11/10/6 gevallen volgt de eerst beschikbare opening pas op een volgende kalenderdag. Geen ontbrekende vervolgopening of stop aan de verkeerde kant onder high. Dit zegt niets over volledigheid van andere uren. De 1.027 signalen zijn geen uitgevoerde trades.
+
+## Ronde 52 — Goud zonder BTC met kosten in het risicobudget
+
+- `bash o2/p70.sh` (o2/p70-resultaat.txt). Terugkeer uit ronde 50 met alleen goud, ook in de schaduw. High M15 14/14/43/16 en M5 15/14/46/17. X3 M15 7/7/41/16 en M5 5/9/43/16. De jaarproef 2023 blijft negatief bij high (−5,72% en −5,74%) en x3 (beide −5,93%). De 46 voor 2025 is geen stabiel algemeen resultaat. Alle 72 jaarregels uit p66/67/68/70 hebben elk 61 uitkomsten inclusief uitval.
+- Volgende stap is om de bijdrage van de drie goudonderdelen (trend, adaptieve ochtendregel en terugkeer) afzonderlijk te meten door er telkens één weg te laten, met netRisk en dezelfde jaren. Onderzoek of hun samenloop verlies versterkt. Geen aanpassing aan 1.0–1.2, onafhankelijke demo of liveorders.
