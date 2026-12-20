@@ -177,3 +177,10 @@
 ## Ronde 67 — Vóór instap filteren
 
 - `bash o2/p86.sh M15` (o2/p86-M15.txt). Bij zwakke aanloop de eerste T-order niet plaatsen (sterk) of de hele nieuwe serie inclusief bijkopen half risico geven (half). Beoordeel een nog niet ingevulde eerste order ieder uur opnieuw. Dezelfde regel in de schaduw en alle jaren. Geen vroege uitstap. Grenswaarde, overerving en risicofactor synthetisch gecontroleerd.
+
+## Ronde 68 — Gecombineerde controle en besluiten
+
+- `node o2/p88.cjs` (o2/p88-resultaat.txt). Alle 80 jaartellingen bevatten 61 starts. Alle 16 rekeningen met de indeling sterk/zwak reproduceren het eerder opgeslagen jaarresultaat van ronde 52, de aantallen eerste en extra T-posities en de T-bijdrage van ronde 62 binnen de afronding. Aanloop zwak draagt in elk rooster en kostenprofiel negatief bij in 2023 en 2026 en positief in 2024 en 2025. Sterk blijft in 2023 negatief.
+- Ronde 65 high M15 een 6/6/36/10, twee 13/14/45/16 en zwak 11/13/44/16. M5 een 9/11/38/11, twee 14/18/46/17 en zwak 11/14/42/16. Bij x3 twee M5 12/12/41/16 tegenover basis 5/9/43/16. M15 x3 twee 9/7/43/16 met verlies in de jaarproeven van 2023 en 2024. Het betere minimum op M5 bij x3 herhaalt zich niet op M15. Geen inzetwijziging.
+- Ronde 67 M15 high sterk 13/11/44/16 en half 9/9/39/16. X3 sterk 9/4/41/16 en half 5/5/34/16. Jaarproef 2023 blijft negatief in elke variant. Geen onafhankelijke data of demo. De 61 starts overlappen en de varianten zijn op dezelfde koersen onderzocht.
+- Vervolg kan na twee zwakke slotstanden de volgende herinstap onderzoeken. Meet hoeveel reeksen na de vroege sluiting binnen dezelfde sessie terugkeren en test een nieuwe instap uitsluitend na herstel van de oude top of na een nieuwe handelsdag. Vergelijk met twee én de ongewijzigde basis op M5 en M15. Geen wijzigingen in 1.0–1.2.

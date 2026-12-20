@@ -1,0 +1,16 @@
+2023 M15 high -5.72 {"sterk":{"n":33,"loss":23,"extra":60,"net":-1.267},"zwak":{"n":33,"loss":27,"extra":59,"net":-3.427}}
+2024 M15 high 24.24 {"zwak":{"n":33,"loss":21,"extra":71,"net":8.197},"sterk":{"n":25,"loss":15,"extra":54,"net":15.165}}
+2025 M15 high 73.86 {"zwak":{"n":26,"loss":15,"extra":48,"net":15.947},"sterk":{"n":42,"loss":27,"extra":90,"net":29.918}}
+2026 M15 high 23.74 {"sterk":{"n":25,"loss":14,"extra":44,"net":24.677},"zwak":{"n":26,"loss":22,"extra":44,"net":-6.323}}
+2023 M5 high -5.74 {"sterk":{"n":33,"loss":23,"extra":60,"net":-1.005},"zwak":{"n":33,"loss":27,"extra":59,"net":-3.727}}
+2024 M5 high 27.14 {"zwak":{"n":33,"loss":21,"extra":72,"net":7.876},"sterk":{"n":24,"loss":15,"extra":53,"net":18.755}}
+2025 M5 high 77.76 {"zwak":{"n":26,"loss":14,"extra":50,"net":21.258},"sterk":{"n":41,"loss":26,"extra":94,"net":25.803}}
+2026 M5 high 25.79 {"sterk":{"n":24,"loss":13,"extra":44,"net":25.339},"zwak":{"n":26,"loss":22,"extra":44,"net":-5.544}}
+2023 M15 x3 -5.93 {"sterk":{"n":34,"loss":25,"extra":60,"net":-1.04},"zwak":{"n":33,"loss":28,"extra":59,"net":-3.165}}
+2024 M15 x3 7.85 {"zwak":{"n":32,"loss":20,"extra":67,"net":6.546},"sterk":{"n":26,"loss":16,"extra":56,"net":10.523}}
+2025 M15 x3 64.59 {"zwak":{"n":26,"loss":16,"extra":45,"net":13.967},"sterk":{"n":43,"loss":27,"extra":89,"net":29.026}}
+2026 M15 x3 16.64 {"sterk":{"n":25,"loss":14,"extra":43,"net":20.919},"zwak":{"n":26,"loss":22,"extra":44,"net":-6.713}}
+2023 M5 x3 -5.93 {"sterk":{"n":34,"loss":25,"extra":60,"net":-1.074},"zwak":{"n":33,"loss":28,"extra":59,"net":-3.419}}
+2024 M5 x3 11 {"zwak":{"n":32,"loss":20,"extra":68,"net":6.713},"sterk":{"n":25,"loss":16,"extra":56,"net":13.573}}
+2025 M5 x3 66.95 {"zwak":{"n":26,"loss":15,"extra":49,"net":14.742},"sterk":{"n":42,"loss":26,"extra":89,"net":29.236}}
+2026 M5 x3 21.05 {"sterk":{"n":24,"loss":13,"extra":44,"net":24.677},"zwak":{"n":26,"loss":22,"extra":46,"net":-6.75}}
