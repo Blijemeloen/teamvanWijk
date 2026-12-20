@@ -9,7 +9,7 @@ assert.equal(refs.length,4);
 const m15from=refs[0].m15from;
 const saved=P.markets.map(m=>m.S);
 assert.deepEqual(P.markets.map(m=>m.name),['XAU','BTC5']);
-function auditStats(){return {...stats(),attempts:0,shortfall:0,skippedBars:0,missed:0,missing:0,split:0,expired:0,events:[],invalid:0,fills:0,maxFill:0,over:0,A:0,B:0,T:0,R:0,D:0}}
+function auditStats(){return {...stats(),attempts:0,shortfall:0,denied:0,skippedBars:0,missed:0,missing:0,split:0,expired:0,events:[],invalid:0,fills:0,maxFill:0,over:0,A:0,B:0,T:0,R:0,D:0}}
 const pause=process.argv[5]==='pause';
 const {signal}=require('./herstel101.cjs');
 const gold=P.markets[0];
@@ -21,6 +21,8 @@ const refRows=require('fs').readFileSync(__dirname+'/proef102-'+cost+'.jsonl','u
 let shadow,blocked;
 const clock=!!P.hourAudit;
 const divergence=process.argv[6]==='divergence';
+const extend=process.argv[7]==='extend';
+if(extend)assert(process.argv[6]==='fine');
 const cross=process.argv[6]==='cross';
 const weakDays=cross?P.markets.map(m=>require('./zwakte106.cjs').weak(m.H)):null;
 let withheld;
@@ -61,6 +63,7 @@ for(const variant of (clock?['stil']:divergence?['door','terug']:cross?['stil']:
   }
   return [{...signals[i]}];
  }};
+if(extend)P.markets.forEach(require('./uitbreiding112.cjs').attach);
 if(cross)for(const [mi,m] of P.markets.entries()){
  const old=m.S;
  m.S={...old,orders(B,i,c,acct){
@@ -91,7 +94,15 @@ for(let y=2023;y<=2026;y++){
   rows.push(row);
   for(const target of [10,5]){
    const book=[];
-   const r=start>=until?{res:0}:phase(P,at(start),until,target,{...options(challenge),book,settle,reserve,m15from,preplan:true,expireGold});
+   const r=start>=until?{res:0}:phase(P,at(start),until,target,{...options(challenge),extend,book,settle,reserve,m15from,preplan:true,expireGold});
+   if(extend){
+    const adds=book.filter(p=>p.extension);
+    assert(adds.every(p=>p.margin>=0));
+    if(target===10){
+     row.adds=adds.map(p=>({tag:p.tag,margin:p.margin,net:p.net+p.u*p.d*(p.close-p.e)}));
+     assert(row.adds.every(p=>Number.isFinite(p.net)));
+    }else assert(!adds.length);
+   }
    if(divergence){
     const special=book.filter(p=>p.tag==='D');
     if(target===10){
@@ -127,7 +138,7 @@ for(let y=2023;y<=2026;y++){
   const {pnl,...old}=r;
   assert.deepEqual(old,refRows[y-2023].rows[i]);
  }else if(mode!=='basis')assert(rows.some(r=>r.blocked));
- console.log(JSON.stringify({y,cost,feed:P.feed,hours:P.hourAudit,mode:variant,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ console.log(JSON.stringify({y,cost,feed:P.feed,hours:P.hourAudit,mode:variant,extend,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }

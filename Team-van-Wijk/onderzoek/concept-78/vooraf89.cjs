@@ -16,6 +16,7 @@ function plan({orders,markets,lastC,bal,ref,pos,C,o,t,target}){
   const want=Math.min(.9,(d.risk??1)*m.w*rate*o.sz({bal,t}))*bal/100;
   pending.push({d,want,dist,px,m});
  }
+ if(o.extend)pending.sort((a,b)=>Number(!!a.d.extension)-Number(!!b.d.extension));
  const requested=pending.reduce((v,p)=>v+p.want,0);
  const share=o.proRata&&pending.length>1&&requested>left&&requested>0?Math.max(0,left/requested):1;
  if(share<1&&left>.02)o.stats.split++;
@@ -23,6 +24,12 @@ function plan({orders,markets,lastC,bal,ref,pos,C,o,t,target}){
   const risk=Math.min(want*share,left);
   if(want>left)o.stats.beperkt++;
   if(risk<=.02){d._done=true;continue}
+  if(d.extension){
+   // left is de begrote stopwaarde minus de verliesvloer en overige plannen.
+   const protectedBalance=left+Math.max(ref-4,91);
+   if(protectedBalance-risk<100){d._done=true;o.stats.denied++;continue}
+   d.margin=protectedBalance-risk-100;
+  }
   const u=risk/(dist+Math.abs(d.sl)*C.slip+px*m.cfg.com*C.k);
   d.plan={u,risk,bal,t};
   left-=risk;
