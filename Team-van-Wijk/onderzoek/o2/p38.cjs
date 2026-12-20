@@ -25,9 +25,16 @@ let sh=null;if(c.ef){const o0={r:1,cost:c.cost,noLimit:true,rec:[]};if(c.cap)o0.
 const shF=t=>{if(!sh)return 1;const d=Math.floor(t/DAY);return sh.get(d)===0?(c.eg??.3):(c.eu??1)};
 const remF=b=>b<94?(c.rn??.1):b<96?.25:b<98?.4:b<99.5?.7:1;
 // inhaalregel: voortgang over het totale doel (15%) tegen verstreken tijd van de D dagen; achter → risico × (1 + a × achterstand), max mx. Rem gaat voor.
-const mko=()=>{const o={r:c.r,cost:c.cost,strictDays:c.strictDays===true};if(c.cap)o.eqCap=c.cap;o.sz=({bal,target,left,t})=>{const rm=(c.rem?remF(bal):1)*shF(t);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
+const mko=()=>{const o={r:c.r,cost:c.cost,strictDays:c.strictDays===true};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t})=>{const rm=(c.rem?remF(bal):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
 const run=t0=>{const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const a=phase(P,at(t0),tEnd,10,mko());if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const b=phase(P,at(t2),tEnd,5,mko());if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
-const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0;
- for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;const r=run(t0);all++;if(r.ok)ok++;else if(/max|dag/.test(r.why))ver++}okA+=ok;mn=Math.min(mn,ok);out.push(y+' '+ok)}
+const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0;const why={};
+ for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;const r=run(t0);if(!r.ok)why[r.why]=(why[r.why]||0)+1;all++;if(r.ok)ok++;else if(/max|dag/.test(r.why))ver++}okA+=ok;mn=Math.min(mn,ok);out.push(y+' '+ok);
+ if(c.audit){
+  const audit={},until=Math.min(Date.UTC(y+1,0,1),endT);
+  const x=phase(P,at(a),until,1e9,{...mko(),audit});
+  if(ok+Object.values(why).reduce((s,n)=>s+n,0)!==61)throw Error('aantal starts');
+  console.log(y,JSON.stringify({ok,why,jaar:x.res===0?+(audit.eq-100).toFixed(2):x.why,totExclusief:new Date(until).toISOString().slice(0,10)}));
+ }
+}
 const k=Object.entries(c).filter(([x,v])=>v!==({ef:undefined,r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5})[x]).map(([x,v])=>x+'='+v).join(' ')||'basis';
 console.log(k.padEnd(34),'|',out.join(' | '),`| ${(okA/all*100).toFixed(0)}% · min ${mn} · verlies ${(ver/all*100).toFixed(1)}%`);

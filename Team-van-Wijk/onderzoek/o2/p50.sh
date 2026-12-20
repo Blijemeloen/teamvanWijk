@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eo pipefail
+for cost in high x3; do
+ node o2/p38.cjs "{\"D\":90,\"strictDays\":true,\"ef\":60,\"eg\":0.5,\"audit\":true,\"through18\":true,\"cost\":\"$cost\"}"
+done

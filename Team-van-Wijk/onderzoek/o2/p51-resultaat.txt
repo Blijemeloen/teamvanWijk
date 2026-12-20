@@ -1,0 +1,10 @@
+2023 {"ok":18,"why":{"f2-tijd":14,"f1-tijd":29},"jaar":31.94,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f2-tijd":7,"f1-tijd":30},"jaar":29.48,"totExclusief":"2025-01-01"}
+2025 {"ok":39,"why":{"f1-tijd":12,"f2-tijd":10},"jaar":71.68,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"jaar":8.74,"totExclusief":"2026-12-19"}
+cap=3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true | 2023 18 | 2024 24 | 2025 39 | 2026 20 | 41% · min 18 · verlies 0.0%
+2023 {"ok":14,"why":{"f2-tijd":13,"f1-tijd":34},"jaar":22.13,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f1-tijd":31,"f2-tijd":6},"jaar":22.21,"totExclusief":"2025-01-01"}
+2025 {"ok":39,"why":{"f1-tijd":12,"f2-tijd":10},"jaar":66.43,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"jaar":6.22,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true | 2023 14 | 2024 24 | 2025 39 | 2026 20 | 40% · min 14 · verlies 0.0%

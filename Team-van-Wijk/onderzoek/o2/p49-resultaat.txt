@@ -1,0 +1,9 @@
+Afwijzing, richting, dubbele uitbraak en open positie OK
+strictDays=true ef=60 eg=0.5 reject=kort | 2023 19 | 2024 24 | 2025 36 | 2026 24 | 42% · min 19 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 reject=lang | 2023 21 | 2024 24 | 2025 47 | 2026 23 | 47% · min 21 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 reject=beide | 2023 20 | 2024 24 | 2025 40 | 2026 25 | 45% · min 20 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 reject=kort2 | 2023 20 | 2024 24 | 2025 41 | 2026 23 | 44% · min 20 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 reject=kort | 2023 12 | 2024 22 | 2025 35 | 2026 22 | 37% · min 12 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 reject=lang | 2023 14 | 2024 22 | 2025 39 | 2026 23 | 40% · min 14 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 reject=beide | 2023 14 | 2024 22 | 2025 35 | 2026 22 | 38% · min 14 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 reject=kort2 | 2023 13 | 2024 24 | 2025 35 | 2026 22 | 39% · min 13 · verlies 0.0%

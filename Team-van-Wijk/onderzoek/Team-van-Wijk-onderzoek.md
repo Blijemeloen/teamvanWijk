@@ -479,3 +479,19 @@ Conclusie: binnen 90 dagen blijft het plafond ≈ 50–57% met deze markten; elk
 ## Ronde 28 — Datadekking en laatste prijzen
 - `node o2/p47-dekking.cjs` (o2/p47-dekking.txt). Voor de standaardperiode zijn 39 gouduren en 52 BTC-uren onvolledig opgebouwd uit de verwachte subbalken. Volledige uren stemmen allemaal overeen in open, hoog, laag, slot. Dit detecteert geen uren die in beide reeksen ontbreken. BTC gebruikt eerst M30 en daarna M15. Goud M5 wordt in deze portefeuille niet gebruikt.
 - Vanaf 1 december 2026 vallen 1288 goud- en 1777 BTC-balken buiten de standaardmeting. `node o2/p38.cjs '{"D":90,"strictDays":true,"ef":60,"eg":0.5,"through18":true}'` neemt de gedeelde periode t/m 18 december mee. Uitkomst 20/24/46/23, met cost x3 16/23/40/23. Het rooster van 61 starts in 2026 verschuift, de andere startjaren blijven gelijk. Geen onafhankelijke bevestiging. Doel niet bereikt. Geen demo of liveorders.
+
+## Ronde 29 — Volledige uren voor nieuwe orders
+- `bash o2/p48.sh` met dezelfde XAU + BTC, strictDays, ef60 eg0,5 en 90 dagen als ronde 27. In volgorde 2023/24/25/26 per 61 starts bij high. Basis en vorig waargenomen uur volledig allebei 20/24/46/24. Na 1, 3 of 6 volledige aansluitende klokuren 18/24/44/20, 15/24/41/19 en 14/22/33/18. Ook reguliere pauzes tellen mee. Geen verbetering.
+- Alleen nieuwe orders geweerd, ook bij een ontbrekende eerdere deelbalk in het lopende uur. Synthetische test met afgekapt verleden geslaagd. Ontbrekende stopprijzen blijven onbekend. Geen correctie van H1-beheer of overlappende BTC-balk bij wissel M30/M15. Zie o2/p48-resultaat.txt.
+
+## Ronde 30 — Afgewezen goud­uitbraak
+- `bash o2/p49.sh`. Na overschrijding van het uiterste van 48 vorige uren en slot terug binnen die grens in de andere helft van de balk, instap bij doorbraak van de andere kant in het volgende handelsuur. Dubbele uitbraak uitgesloten. Stopafstand balkbereik + 0,25 ATR48, gewicht 0,5. Extra naast de basis. Tegengestelde posities mogelijk in simulatie.
+- High kort 1R 19/24/36/24, lang 1R 21/24/47/23, beide 1R 20/24/40/25, kort 2R 20/24/41/23. Eén start beter in het zwakste jaar bij lang, één slechter in 2026. Zie o2/p49-resultaat.txt. Overlappende starts en selectie op dezelfde koersen, geen onafhankelijk bewijs.
+- Bij x3 (spread en commissie ×2,5 en slip 0,01% voor stoporders) zakt lang naar 14/22/39/23 tegen basis 16/23/40/24. Geen invoering.
+
+## Ronde 31 — Uitval per fase en doorlopende jaarproef
+- `bash o2/p50.sh` met dezelfde basis, nu t/m 18 december 2026. Zie o2/p50-resultaat.txt. High 20/24/46/23. Tijd tekort fase 1 bij 28/27/8/33 starts, daarna nog 13/10/7/5 in fase 2. Aparte jaarproef met jaarlijks een nieuwe rekening, zonder winstdoel of opnames, gewaardeerd inclusief open posities bij laatste slot. High raakt in 2024–2026 de gesimuleerde daggrens, x3 in 2025 en 2026. De motor neemt bij dagwissel de hoogste van saldo en rekeningwaarde als referentie. Dit kan strenger zijn dan een toets op alleen saldo. Geen formele FTMO-validatie.
+
+## Ronde 32 — Vast risicobudget
+- `bash o2/p51.sh` idem, positiegrootte op maximaal beginsaldo en gezamenlijke stopafstand na de balk teruggebracht tot maximaal 3% van de laagste van beginwaarde en actuele rekeningwaarde. Geen harde limiet binnen de balk. Schaduw blijft proportioneel met aangepaste cap/r. Gepland stoprisico per trade onder 0,90% exclusief kosten en koerssprongen.
+- High 18/24/39/20 en jaarproeven +31,94/+29,48/+71,68/+8,74%. X3 14/24/39/20 en +22,13/+22,21/+66,43/+6,22%. Zie o2/p51-resultaat.txt. Minder grensproblemen, slagingsdoel gemist. 2026 gedeeltelijk. Geen onafhankelijke demo, liveorders of wijziging aan geleverde tactieken. Vervolg in apart log met verwijzing hier, onderzoek vooral trage fase 1.

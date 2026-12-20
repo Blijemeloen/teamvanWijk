@@ -1,0 +1,11 @@
+Ontbrekende balk, onderbreking en afkappen OK
+strictDays=true ef=60 eg=0.5 coverage=0 | 2023 20 | 2024 24 | 2025 46 | 2026 24 | 47% · min 20 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 coverage=vorig | 2023 20 | 2024 24 | 2025 46 | 2026 24 | 47% · min 20 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 coverage=1 | 2023 18 | 2024 24 | 2025 44 | 2026 20 | 43% · min 18 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 coverage=3 | 2023 15 | 2024 24 | 2025 41 | 2026 19 | 41% · min 15 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 coverage=6 | 2023 14 | 2024 22 | 2025 33 | 2026 18 | 36% · min 14 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 coverage=0 | 2023 16 | 2024 23 | 2025 40 | 2026 24 | 42% · min 16 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 coverage=vorig | 2023 16 | 2024 23 | 2025 40 | 2026 24 | 42% · min 16 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 coverage=1 | 2023 12 | 2024 22 | 2025 38 | 2026 20 | 38% · min 12 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 coverage=3 | 2023 12 | 2024 23 | 2025 37 | 2026 19 | 37% · min 12 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 coverage=6 | 2023 7 | 2024 21 | 2025 32 | 2026 17 | 32% · min 7 · verlies 0.0%
