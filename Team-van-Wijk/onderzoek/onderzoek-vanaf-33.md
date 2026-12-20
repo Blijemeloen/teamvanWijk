@@ -143,3 +143,17 @@
 
 - `node o2/p79.cjs` (o2/p79-resultaat.txt). Alle 18 vaste configuraties inclusief twee referenties bevatten 61 starts in elk jaar. Geen van de acht nieuwe regels verbetert het minimum bij high. Dagrooster inclusief laatste beschikbare koersen t/m 18 december 2026. Naburige volledige 90-dagenvensters delen 83–84 dagen in 2023–2025 en 85–86 dagen in 2026. Uit 244 starts zijn maximaal 15 onderling niet-overlappende volledige vensters te kiezen, berekend op volgorde van vroegste einddatum bij gelijke lengte. Dit is geen statistisch aantal onafhankelijke proeven. Vroege afronding verkort de feitelijke handelsperioden en de schaduw gebruikt gedeelde historie.
 - Geen onafhankelijke demo of nieuwe koersen. Geen aanpassing aan de geïnstalleerde tactieken. Vervolg kan meetbaar onderscheid maken tussen tijdverlies door de eerste trendinstap en verlies door bijplaatsen. Test bijplaatsen op hernieuwde uitbraak van de vorige top na een terugval in plaats van alleen afstand vanaf de laatste instap, met dezelfde risico- en kostengrenzen.
+
+## Ronde 61 — Hernieuwde uitbraak na een terugval
+
+- `bash o2/p80.sh M15` (o2/p80-M15.txt). Goud met T, A en V uit ronde 52, netRisk, strikt vier instapdagen per fase en samen 90 kalenderdagen. Geen = maximaal één T-positie. Top = vanaf de tweede T-positie wachten tot een heel uur onder de eerdere top blijft en minstens een halve ATR48 eronder sluit. Meet die top over de aaneengesloten hele uren na de meest recente nog open T-instap, exclusief de terugvalbalk. Nieuwe koopstop op het hoogste van die top en het gebruikelijke niveau. Stopafstand blijft gelijk. Laat = dezelfde regel vanaf de derde positie. Synthetische tests voor tijdsgat, afkapping, eerste instap, terugval en bijplaatsen.
+- High geen 0/4/27/9, top 1/11/30/9, laat 11/10/35/13. X3 geen 0/4/16/11, top 0/6/28/9, laat 1/8/34/13. Zwakste jaar bij elk van deze drie slechter dan basis (14 bij high en 7 bij x3). Afgewezen.
+
+## Ronde 62 — Wat leveren de posities apart op?
+
+- `bash o2/p81.sh` (o2/p81-resultaat.txt). Aparte rekeningen per kalenderjaar zonder winstdoel uit ronde 52, in 2026 t/m 18 december. T1 t/m T4 geeft het aantal open trendposities direct na de instap. V is terugkeer en A de ochtendregel. Per groep aantal instappen, aantal met netto verlies en netto bijdrage in procentpunten inclusief commissie en swap, open posities tegen laatste slotwaarde. De som vóór afronding stemt bij alle 16 rekeningen overeen met de eindwaarde minus beginwaarde binnen 0,00000001. Geen schatting van wat er zonder die orders zou zijn gebeurd.
+- M15 high in 2023 T1 −0,344, T2 t/m T4 samen −4,351, A −1,104 en V +0,076. In 2025 T2 t/m T4 samen +33,348. Het verschil tussen jaren maakt een vaste beperking van bijplaatsen riskant voor de slagingsscore.
+
+## Ronde 63 — Risico verdelen over instappen
+
+- `bash o2/p82.sh M15` (o2/p82-M15.txt). Vroeg vermenigvuldigt de vier trendgewichten met 1,25/1,25/0,75/0,75. Afbouw met 1/0,75/0,5/0,25. Tempo halveert alleen bijplaatsen als het uurslot hoogstens halverwege de oudste open instap en de hoogste prijs sinds die instap ligt. Alleen volledige volgende uren, zonder nieuwe top ook halveren. De rest van de simulatie blijft gelijk. Hoogste geplande trendrisico vóór afremmen bij vroeg is 0,70% × 0,70 × 1,25 = 0,6125%. Controles op gewichten en grenswaarden geslaagd.

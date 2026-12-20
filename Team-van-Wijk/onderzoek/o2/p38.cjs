@@ -20,6 +20,8 @@ if(c.retest)gold.push(wrap(require("./p52.cjs").retest(c.retest),.5));
 if(c.patient){if(c.value)throw Error("V dubbel");gold.push(require("./p63.cjs").patient(c.patient))}
 if(c.value)gold.push(wrap(require("./p59.cjs").value(c.value),.5));
 if(c.confirm)gold[0]=require("./p67.cjs").confirm(gold[0],c.confirm);
+if(c.pyramid)gold[0]=require("./p80.cjs").pyramid(gold[0],c.pyramid);
+if(c.shape)gold[0]=require("./p82.cjs").shape(gold[0],c.shape);
 if(c.replay)gold[1]=wrap(require("./p73.cjs").replay(XM,c.replay==="positief"),c.aw);
 if(c.morning)gold[1]=require("./p76.cjs").morning(gold[1],c.morning);
 if(c.health)gold[1]=require("./p77.cjs").health(gold[1],XM,c.health);
@@ -47,6 +49,11 @@ const shF=t=>{if(!sh)return 1;const d=Math.floor(t/DAY);return sh.get(d)===0?(c.
 const remF=b=>b<94?(c.rn??.1):b<96?.25:b<98?.4:b<99.5?.7:1;
 // inhaalregel: voortgang over het totale doel (15%) tegen verstreken tijd van de D dagen; achter → risico × (1 + a × achterstand), max mx. Rem gaat voor.
 const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,cost:c.cost,strictDays:c.strictDays===true};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t})=>{const rm=(c.rem?remF(bal):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
+if(c.ledger){
+ require('./p81.cjs').ledger(P,at,mko,endT,c);
+ process.exitCode=0;
+ return;
+}
 let peaks;const run=t0=>{const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const opts=mko();if(c.peaks)opts.audit={};const a=phase(P,at(t0),tEnd,10,opts);if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const b=phase(P,at(t2),tEnd,5,mko());if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
 const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0;const why={};peaks=c.peaks?[0,0,0,0]:undefined;
  for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;if(c.trace)events=[];const r=run(t0);
