@@ -19,7 +19,7 @@ const C=require('./motor.cjs').CM[cost];
 const lookup=new Map(gold.M.map(b=>[b.t,b]));
 const refRows=require('fs').readFileSync(__dirname+'/proef102-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='rand');
 let shadow,blocked;
-for(const mode of ['rand','stil']){
+for(const mode of (process.argv[6]==='uur'?['uur']:['rand','stil'])){
  const signals=gold.H.map((b,i)=>{
   if(![0,1,2,3].every(k=>times.has(b.t+k*900000)))return null;
   return signal(gold.H,i,"rand",pause);
@@ -46,6 +46,7 @@ for(const mode of ['rand','stil']){
   }
   if(acct.pos.some(p=>p.tag==='R'))return [];
   if(!signals[i]||acct.pos.length||usual.some(d=>d.tag==='A'))return usual;
+  if(mode==='uur'){blocked+=usual.length;return []}
   if(mode==='stil'){
    shadow={...signals[i],from:B[i].t+3600000};
    blocked+=usual.length;return [];
@@ -68,7 +69,7 @@ for(let y=2023;y<=2026;y++){
    const extra=book.filter(p=>p.tag==='R');
    if(target===10){
     row.trades=extra.length;
-    if(mode==='stil'){assert.equal(extra.length,0);row.blocked=blocked}
+    if(mode!=='rand'){assert.equal(extra.length,0);row.blocked=blocked}
     row.pnl=extra.reduce((v,p)=>v+p.net+p.d*p.u*(p.close-p.e),0);
     assert(Number.isFinite(row.pnl));
     row.short=extra.filter(p=>p.d<0).length;
