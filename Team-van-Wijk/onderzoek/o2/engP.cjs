@@ -21,22 +21,26 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
     if(px==null)continue;od._done=true;if(o._stopDay===dy)continue;const dist=Math.abs(px-od.sl);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
     let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t});const rr=(target===5&&o.r2)?o.r2:o.r;let rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*bal/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(rk<=.02)continue;
     if(o.riskCap){const open=pos.reduce((q,p)=>q+p.u*Math.max(0,((lastC[p.m]??p.e)-p.sl)*p.d),0);if(open+rk>o.riskCap*bal/100){o._capped=(o._capped||0)+1;continue}}
-    let u=rk/dist;if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);bal-=u*px*m.cfg.com*C.k;pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:px,x:{},fresh:b.t,sp0:0});days.add(dy)}
+    let u=rk/dist;if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);bal-=u*px*m.cfg.com*C.k;pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:px,x:{},fresh:b.t,sp0:0});days.add(dy);if(o.events)o.events.push([target,t,"in",od.tag,px,u])}
    lastC[mi]=b.c;m._b=b;m._s=s}
   // equity-dieptepunt over het hele account (open posities op markten zonder bar nu: laatste slot)
   let worst=bal;for(const p of pos){const m=markets[p.m],b=ptr[p.m][k]>=0?m._b:null,s=m._s||0;const adv=b?(p.d>0?Math.max(b.l,p.sl):Math.min(b.h+s,p.sl)):(lastC[p.m]+(p.d<0?s:0));worst+=p.u*(adv-p.e)*p.d}
   if(o.rec)o._wmin=Math.min(o._wmin??worst,worst);if(!o.noLimit&&(worst<=ref-5||worst<=90))return {res:-1,t,why:worst<=90?'max':'dag'};
   const keep=[];for(const p of pos){const m=markets[p.m];if(ptr[p.m][k]<0){keep.push(p);continue}const b=m._b,s=m._s,L=p.d>0;const hitSL=L?b.l<=p.sl:b.h+s>=p.sl,hitTP=p.tp&&(L?b.h>p.tp:b.l+s<p.tp)&&p.fresh!==b.t;
-   if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;
+   if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);if(o.events)o.events.push([target,t,"stop",p.tag,x]);bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){if(o.events)o.events.push([target,t,"tp",p.tag,p.tp]);bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;
   if(o.eqStop&&pos.length&&worst<=ref*(1-o.eqStop/100)){bal=worst;pos=[];o._stopDay=dy;o._stops=(o._stops||0)+1;if(o.dbg&&o._stops<=6)console.log("STOP",new Date(t).toISOString(),"ref",ref.toFixed(2),"worst",worst.toFixed(2),"pos",pos.length);for(const q of orders)q.length=0}
   const eq=bal+pos.reduce((s,p)=>{const m=markets[p.m];return s+p.u*((p.d>0?lastC[p.m]:lastC[p.m]+(m._s||0))-p.e)*p.d},0);
   if(o.audit){o.audit.eq=eq;o.audit.peak=Math.max(o.audit.peak??100,eq)}
   // Optionele onderzoekstoets: alleen slagen met vier feitelijke instapdagen.
   // Geen verzonnen dagen toevoegen. De portefeuille blijft tot dan doorhandelen.
-  if(eq>=100+target&&o.strictDays&&days.size>=4)return {res:1,t,days:days.size};
+  const quarter=(t+300000)%900000===0;
+  if(eq>=100+target&&o.strictDays&&days.size>=4&&(!o.quarterTarget||quarter)){
+   if(o.events)o.events.push([target,t,"doel"]);
+   return {res:1,t,days:days.size};
+  }
   if(eq>=100+target&&!o.strictDays){const extra=Math.max(0,4-days.size);return {res:1,t:t+extra*1.4*DAY}}
   // uurslot per markt: strategie
-  if(o.eqCap&&pos.length){const px=p=>lastC[p.m]+(p.d<0?(markets[p.m]._s||0):0);const open=pos.reduce((q,p)=>q+p.u*Math.max(0,(px(p)-p.sl)*p.d),0),cap=o.eqCap*(o.fixedBudget?Math.min(100,eq):eq)/100;if(open>cap){const f=cap/open;for(const p of pos){const dist=(px(p)-p.sl)*p.d;if(dist>0){p.sl=px(p)-p.d*dist*f}}o._tight=(o._tight||0)+1}}
+  if(o.eqCap&&pos.length&&(!o.quarterCap||quarter)){const px=p=>lastC[p.m]+(p.d<0?(markets[p.m]._s||0):0);const open=pos.reduce((q,p)=>q+p.u*Math.max(0,(px(p)-p.sl)*p.d),0),cap=(o.lock&&eq>=100+target*o.lock?o.eqCap/2:o.eqCap)*(o.fixedBudget?Math.min(100,eq):eq)/100;if(open>cap){if(o.events)o.events.push([target,t,"cap",cap/open]);const f=cap/open;for(const p of pos){const dist=(px(p)-p.sl)*p.d;if(dist>0){p.sl=px(p)-p.d*dist*f}}o._tight=(o._tight||0)+1}}
   for(const mi of touched){const m=markets[mi],j=ptr[mi][k];if(!m.last[j])continue;const hi=m.hIdx[j];if(hi<0)continue;const H=m.H,b=H[hi],s=m._s;
    const mine=pos.filter(p=>p.m===mi);
    if(m.S.manage)for(const p of mine){const ns=m.S.manage(H,hi,p,m.ctx);if(ns!=null)p.sl=p.d>0?Math.max(p.sl,ns):Math.min(p.sl,ns)}

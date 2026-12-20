@@ -25,3 +25,8 @@
 
 - `node o2/p55.cjs` na ronde 33–36. Zie o2/p55-resultaat.txt in dezelfde volgorde als de scripts. De acht nulmetingen reproduceren ronde 32 inclusief jaarwaarden. Alle 48 jaarregels tellen op tot 61. De motor noemt het ook f1-tijd als fase 1 op de laatste dag slaagt en fase 2 geen dag over heeft. Deze starts staan apart in de controle en vallen buiten de piekgroepen. Geen van die gevallen in de nulmeting met high.
 - Volgende stap is te bepalen welke instappen of stopaanpassingen de verschillen tussen M5 en M15 veroorzaken bij dezelfde starts, voordat nieuwe goudsignalen worden geselecteerd. Beide roosters zijn al voor onderzoek gebruikt.
+
+## Ronde 38 — Gekoppelde starts en uitvoeringsmomenten
+
+- `bash o2/p56.sh` met dezelfde 244 goudstarts als ronde 36. Zie o2/p56-resultaat.txt. In total en switches is de volgorde M15, M5, M5 met doeltoets alleen op kwartierslot, M5 met alleen de gezamenlijke stopaanpassing op kwartierslot, M5 met beide ingrepen. Een 1 bij een datum betekent geslaagd. De gewone stop en individuele koersdoelen blijven bij alle M5-proeven per vijf minuten werken. De gezamenlijke stopaanpassing geldt ook voor de schaduw. Als de afsluitende M5-balk ontbreekt, vervalt die kwartiercontrole.
+- extra en lost tellen tegenover M15 de gewonnen en verloren starts op M5. tally beschrijft voor deze starts het eerste afwijkende gelogde evenement per kwartier (links M15, rechts M5). De registratie omvat instap, stop, koersdoel, gezamenlijke aanscherping en fasedoel. Verschil in omvang kan ook uit de schaduw komen. Het eerste zichtbare verschil bewijst geen oorzaak. De twee basisreeksen worden automatisch vergeleken met ronde 36.
