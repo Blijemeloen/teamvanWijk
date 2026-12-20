@@ -215,3 +215,10 @@
 - Alles valt binnen ±2 starts van 1.3 (high 25/27/51/26, x3 18/25/49/25). Beste minimum: eg 0,3 met 26 (x3 18), eg 0,7 met 25 (x3 20). tw 0,9 verlaagt 2023 naar 19–23. Geen verbetering boven ruis. 1.3 blijft ongewijzigd.
 - De ChatGPT-regel VierLos/G staat al op de M5-data van de gebruiker (ronde 12: G mee 11/27/20/46, combinatie verlaagt 2023). Geen nieuwe combinatie mogelijk zonder andere markten.
 - Conclusie: binnen goud + BTC ligt het zwakste jaar nu rond 25/61 (41%). 85% vraagt een extra rendementsbron: MT5 H1 + M15 vanaf 2023 voor US500, US100, GER40, EURUSD, USDJPY.
+
+## Ronde 74 — Meer blootstelling en extra onderdelen bovenop 1.3 (Claude)
+
+- Aanleiding: 0 verloren accounts, terwijl bijna alle mislukte starts op tijd stranden (vooral fase 1). Getest: r 1,0/1,1/1,25 × open-risicoplafond 4,5/6/7,5 × trend-eenheden 4/6. Daarnaast ETH-trend, BTC-gewicht 0,35/0,7, Azië-gewicht 0,6/1,0, BTC-short en goud-short, high en x3. Zie o2/p38-ronde74.txt.
+- Meer blootstelling: het beste minimum is 27 (r 1,1, plafond 4,5, U4: 27/28/48/28). Zodra plafond of eenheden omhoog gaan, ontstaan verloren accounts (1–5%) en zakt het zwakste jaar (17–26).
+- Extra onderdelen: ETH 17/28/48/17 (x3 9, 4–8% verloren). Goud-short maakt 2026 13. BTC-short 22 (zoals ronde 19). bw 0,7 en aw 1,0 geven elk 26 (x3 19). Allemaal binnen ruis of slechter dan 1.3.
+- Conclusie: met goud + BTC + ETH ligt het plafond van het zwakste jaar op ongeveer 25–27/61 (≈43%) binnen 90 dagen. Het rendement per eenheid risico is de grens, niet de verliesregels. 85% (52/61) vraagt nieuwe markten.
