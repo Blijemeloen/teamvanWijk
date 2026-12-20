@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–26).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg vanaf 33 in `onderzoek-vanaf-33.md`, t/m ronde 71).
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
 
 ## 1. Doel van de gebruiker
@@ -69,6 +69,21 @@ Uitkomst per jaar = aantal van de 61 verspreide starts dat beide fases haalt. "v
 
 - Zwakste jaar binnen 90 dagen: 2023. Zonder tijdslimiet haalt 1.2 bijna alles, met 0,0% verlies in de bootstrap.
 - Bovengrens (`p43`): zelfs met achteraf het beste risico per start haalt dit pakket 85% binnen 90 dagen niet (35/37/57/34). **Het doel vraagt nieuwe, ongecorreleerde markten**, niet meer afstellen.
+
+### Overzicht beste resultaten Claude + ChatGPT (t/m ronde 70, binnen 90 dagen, hoge kosten)
+
+Strenge telling (`strictDays`: vier echte instapdagen per fase), 61 starts per jaar.
+
+| Jaar | Voorheen (1.2) | Nieuw: beste ChatGPT-variant (ronde 30, `reject:"lang"`) | Percentage (nieuw) |
+|---|---|---|---|
+| 2023 | 20 | 21 | 34% |
+| 2024 | 24 | 24 | 39% |
+| 2025 | 46 | 47 | 77% |
+| 2026 | 24 | 23 | 38% |
+
+- Bij x3-kosten zakt deze variant naar 14/22/39/23, tegen 16/23/40/24 voor 1.2. Daarom is hij **niet ingevoerd**: tactiek 1.2 blijft de beste robuuste regel.
+- Andere ChatGPT-kandidaten met een minimum van ≥ 20: ronde 34 `verkopen` 21/24/38/20 (x3: 11) en ronde 41 `terug` 20/24/42/20 (x3: 14). Ronde 32–70 (vast budget, alleen goud, vroeg sluiten, herinstap) blijven allemaal onder 1.2. Ronde 70 M15 haalt 1–13 in 2023.
+- ChatGPT-labs 2883–2893 (branch `team-van-wijk/integratie-v27-33`, alleen goud, M5, 0,80%) tellen alleen complete starts: VierLos 16/48, 33/50, 17/61, 50/58. Beste variant "Achter" 16/48, 33/50, 26/61, 50/58. Een sterk 2026, maar 2023 blijft zwak (33%).
 
 ## 6. Al geprobeerd en afgewezen (niet herhalen)
 

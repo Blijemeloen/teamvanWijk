@@ -194,3 +194,8 @@
 
 - `bash o2/p90.sh M15` en `bash o2/p90.sh M5` (o2/p90-M15.txt en o2/p90-M5.txt). Na twee zwakke uurstanden en daadwerkelijke sluiting blokkeert dag de volgende T-uitvoering tot een latere serverdatum. Top blokkeert T tot een voltooid uurslot strikt boven de hoogste biedprijs van de vorige serie vanaf de instapbalk, met het eerste uitbraakniveau als minimum. Pas dan kan een nieuwe reguliere stoporder volgen. Een slot gelijk aan de top telt niet. Geen verlooptermijn voor top binnen een fase. De beperking start leeg per fase en per jaarproef. A en V blijven actief. De schaduw doorloopt de regel zelfstandig. Dezelfde geplande risicogrens en netto kosten als ronde 65.
 - `node o2/p87.cjs` en `node o2/p91.cjs` controleren de uitvoeringsvolgorde, dagwissel, gelijk slot, tellen en opnieuw starten op M15 en M5. Alle synthetische proeven geslaagd.
+
+## Ronde 71 — Uitkomst ronde 70 en overzicht beste resultaten (Claude)
+
+- `bash o2/p90.sh M15` en `M5` uitgevoerd, uitkomst in o2/p90-M15.txt en o2/p90-M5.txt. Vergeleken met ronde 65 `twee` herstelt geen van beide herinstapregels het zwakste jaar (M15 high top 1/12/43/13). Afgewezen.
+- Opnieuw nagerekend: 1.2 strict 20/24/46/24 en ronde 30 `reject:"lang"` 21/24/47/23 (zonder strictDays 21/25/48/23). Bij x3 14/22/39/23 tegen 16/23/40/24. Over rondes 23–70 en labs 2883–2893 is er geen robuuste verbetering op 1.2. Overzichtstabel staat in OVERDRACHT.md §5.

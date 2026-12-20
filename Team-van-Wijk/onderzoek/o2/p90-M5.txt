@@ -1,0 +1,21 @@
+Groep, richting, leeftijd en drempel OK
+2023 {"ok":11,"why":{"f1-tijd":37,"f2-tijd":13},"jaar":-5.78,"totExclusief":"2024-01-01"}
+2024 {"ok":10,"why":{"f2-tijd":16,"f1-tijd":35},"jaar":12.72,"totExclusief":"2025-01-01"}
+2025 {"ok":43,"why":{"f1-tijd":10,"f2-tijd":8},"jaar":66.69,"totExclusief":"2026-01-01"}
+2026 {"ok":17,"why":{"f2-tijd":15,"f1-tijd":29},"jaar":34.55,"totExclusief":"2026-12-19"}
+cap=3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M5 failed=twee reentry=dag | 2023 11 | 2024 10 | 2025 43 | 2026 17 | 33% · min 10 · verlies 0.0%
+2023 {"ok":3,"why":{"f1-tijd":38,"f2-tijd":20},"jaar":-5.93,"totExclusief":"2024-01-01"}
+2024 {"ok":14,"why":{"f2-tijd":14,"f1-tijd":33},"jaar":15.16,"totExclusief":"2025-01-01"}
+2025 {"ok":41,"why":{"f1-tijd":8,"f2-tijd":12},"jaar":59.55,"totExclusief":"2026-01-01"}
+2026 {"ok":13,"why":{"f2-tijd":13,"f1-tijd":35},"jaar":21.17,"totExclusief":"2026-12-19"}
+cap=3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M5 failed=twee reentry=top | 2023 3 | 2024 14 | 2025 41 | 2026 13 | 29% · min 3 · verlies 0.0%
+2023 {"ok":9,"why":{"f1-tijd":40,"f2-tijd":12},"jaar":-5.85,"totExclusief":"2024-01-01"}
+2024 {"ok":6,"why":{"f1-tijd":39,"f2-tijd":16},"jaar":6.66,"totExclusief":"2025-01-01"}
+2025 {"ok":40,"why":{"f1-tijd":12,"f2-tijd":9},"jaar":56.48,"totExclusief":"2026-01-01"}
+2026 {"ok":16,"why":{"f2-tijd":15,"f1-tijd":30},"jaar":30.12,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M5 failed=twee reentry=dag | 2023 9 | 2024 6 | 2025 40 | 2026 16 | 29% · min 6 · verlies 0.0%
+2023 {"ok":1,"why":{"f1-tijd":47,"f2-tijd":13},"jaar":-6.16,"totExclusief":"2024-01-01"}
+2024 {"ok":11,"why":{"f1-tijd":40,"f2-tijd":10},"jaar":-1.5,"totExclusief":"2025-01-01"}
+2025 {"ok":40,"why":{"f1-tijd":10,"f2-tijd":11},"jaar":43.72,"totExclusief":"2026-01-01"}
+2026 {"ok":13,"why":{"f2-tijd":12,"f1-tijd":36},"jaar":15.87,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M5 failed=twee reentry=top | 2023 1 | 2024 11 | 2025 40 | 2026 13 | 27% · min 1 · verlies 0.0%
