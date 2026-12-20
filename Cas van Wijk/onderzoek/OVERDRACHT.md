@@ -1,6 +1,8 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg vanaf 33 in `onderzoek-vanaf-33.md`, t/m ronde 71).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg vanaf 33 in `onderzoek-vanaf-33.md`, t/m ronde 74).
+
+Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
 
 ## 1. Doel van de gebruiker
@@ -23,7 +25,8 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 | `data/` | Hulpdata: `fz_XAU_1h_data.csv` (XAU H1 2021–2023, alleen voor opwarmen vóór 2023), `bin/` (Binance BTC/ETH 1h, alleen opwarmen 2022), `av/` (Alpha Vantage dag: XAU, EURUSD, USDCHF, USDJPY), `etf/` (SPY/QQQ/DIA/IWM/EWG dag t/m 2026-08-28) |
 | `o2/` | Alle onderzoeksscripts (motor, strategieën, rondes p1–p46) |
 | `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en keten-test pagina → brug → nagebootste EA |
-| `../funded-tactiek-1.0/`, `../tactiek-1.1-challenge/`, `../tactiek-1.2-challenge/` | Opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
+| `../tactieken/1.0 funded/`, `../tactieken/1.1 challenge/` | Oudere opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
+| `../../Beste trade strategie/Snel Challenge/` (tactiek 1.3), `../../Beste trade strategie/Geen haast altijd slagen/` (tactiek 1.2) | De beste tactieken: kantoor + EA + `TACTIEK.md` |
 
 Paden staan in `o2/paden.cjs`: standaard relatief aan deze map. Andere plek? Zet `TVW_DATA` (map `data`) en/of `TVW_MT5` (map met de MT5-csv's).
 
@@ -50,7 +53,7 @@ node o2/p36b.cjs '{"r":0.7,"D":365}'              # 1.1, alleen 2023–2025
 node o2/p36b.cjs '{"r":0.7,"D":365,"y26":true}'    # 1.1 inclusief verkort 2026-rooster
 node o2/p38.cjs '{"ef":60,"eg":0.5,"D":365,"y26":true}' # 1.2 inclusief verkort 2026-rooster
 node o2/p37f.cjs 0.7 high 4.5 365                 # bootstrap (EF/EG via omgeving, bv. EF=60 EG=0.5)
-node checks/shadow-parity.cjs ../tactiek-1.2-challenge/Programma/Team-van-Wijk.html   # → 76/76 gelijk
+node checks/shadow-parity.cjs "../../Beste trade strategie/Geen haast altijd slagen/Programma/Team-van-Wijk.html"   # → 76/76 gelijk
 bash checks/fund-run.sh checks/fund-e2e4.cjs      # keten-test 1.2 (Playwright nodig) → "fouten []"
 ```
 
@@ -84,7 +87,7 @@ Strenge telling (`strictDays`: vier echte instapdagen per fase), 61 starts per j
 - Bij x3-kosten zakt deze variant naar 14/22/39/23, tegen 16/23/40/24 voor 1.2. Daarom is hij **niet ingevoerd**: tactiek 1.2 blijft de beste robuuste regel.
 - Andere ChatGPT-kandidaten met een minimum van ≥ 20: ronde 34 `verkopen` 21/24/38/20 (x3: 11) en ronde 41 `terug` 20/24/42/20 (x3: 14). Ronde 32–70 (vast budget, alleen goud, vroeg sluiten, herinstap) blijven allemaal onder 1.2. Ronde 70 M15 haalt 1–13 in 2023.
 - ChatGPT-labs 2883–2893 (branch `team-van-wijk/integratie-v27-33`, alleen goud, M5, 0,80%) tellen alleen complete starts: VierLos 16/48, 33/50, 17/61, 50/58. Beste variant "Achter" 16/48, 33/50, 26/61, 50/58. Een sterk 2026, maar 2023 blijft zwak (33%).
-- **Ronde 72 (fase-risico):** fase 1 op r 1,0 en fase 2 op r2 0,8 (max 0,90% per trade) geeft binnen 90 dagen 24/27/49/27 high (39/44/80/44%) en 19/27/47/24 bij x3. Over 1 jaar is het slechter dan 1.2 (2026-starts 29 i.p.v. 61). Gebouwd als tactiek 1.3 (V27.42, map `../tactiek-1.3-challenge/`): met dezelfde schaduw als 1.2 25/27/51/26, x3 18/25/49/25. Ronde 73: verder afstellen geeft geen winst boven ruis.
+- **Ronde 72 (fase-risico):** fase 1 op r 1,0 en fase 2 op r2 0,8 (max 0,90% per trade) geeft binnen 90 dagen 24/27/49/27 high (39/44/80/44%) en 19/27/47/24 bij x3. Over 1 jaar is het slechter dan 1.2 (2026-starts 29 i.p.v. 61). Gebouwd als tactiek 1.3 (V27.42, map `../../Beste trade strategie/Snel Challenge/`): met dezelfde schaduw als 1.2 25/27/51/26, x3 18/25/49/25. Ronde 73: verder afstellen geeft geen winst boven ruis.
 
 ## 6. Al geprobeerd en afgewezen (niet herhalen)
 

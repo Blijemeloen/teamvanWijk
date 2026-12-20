@@ -207,7 +207,7 @@
 - Kandidaat r 1,0 / r2 0,8: high 24/27/49/27 (was 20/25/46/25), x3 19/27/47/24 (was 16/24/40/25), echt 29/27/49/29, strictDays 23/26/48/26 (x3 18/26/46/23). Buren ef40 25/27/51/27, ef80 26/27/50/28. 180 dagen 30/46/61/39.
 - Nadeel: over max 1 jaar is het 56/53/61, met y26 2026 29/61 (1.2: 56/61/61/61). Dit komt niet door accountverlies maar door fase 2 die blijft hangen onder de rem (f2-tijd). Ook r2 0,7 lost dat niet op: het komt door het eerdere moment van fase 2.
 - Oordeel: duidelijke maar beperkte winst binnen 90 dagen (+4 in het zwakste jaar, gemiddeld 48% → 52%). Ver onder 85% (52/61). Ten koste van de lange termijn. Niet automatisch ingebouwd.
-- Gebouwd als tactiek 1.3 (V27.42, EA 2.23 ongewijzigd). Het kantoor gebruikt dezelfde schaduw als 1.2. Getoetst met `shCap` 6,4286 (= 4,5/0,7): 25/27/51/26, x3 18/25/49/25, strictDays 24/26/50/25. Keten-test `checks/fund-e2e5.cjs` met STAGE=phase1/phase2 geeft een Azië-orderrisico van 0,40/0,32. Zie `../tactiek-1.3-challenge/TACTIEK.md`.
+- Gebouwd als tactiek 1.3 (V27.42, EA 2.23 ongewijzigd). Het kantoor gebruikt dezelfde schaduw als 1.2. Getoetst met `shCap` 6,4286 (= 4,5/0,7): 25/27/51/26, x3 18/25/49/25, strictDays 24/26/50/25. Keten-test `checks/fund-e2e5.cjs` met STAGE=phase1/phase2 geeft een Azië-orderrisico van 0,40/0,32. Zie `../../Beste trade strategie/Snel Challenge/TACTIEK.md`.
 
 ## Ronde 73 — Afstellen bovenop 1.3 (Claude)
 

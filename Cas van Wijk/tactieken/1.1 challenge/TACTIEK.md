@@ -1,7 +1,7 @@
 # Tactiek 1.1: challenge-stand (Team van Wijk V27.40, EA 2.22)
 
 Voor de FTMO 2-Step challenge (fase 1 +10%, fase 2 +5%; dagverlies 5%, max verlies 10% statisch, minstens 4 handelsdagen per fase, **geen tijdslimiet**).
-Na het halen: funded-tactiek 1.0 (`../funded-tactiek-1.0/`).
+Na het halen: funded-tactiek 1.0 (`../1.0 funded/`).
 
 ## Onderdelen ("Challenge-portefeuille goud + BTC (0,70%) · tactiek 1.1")
 Dezelfde drie onderdelen als tactiek 1.0, basisrisico 0,70%:

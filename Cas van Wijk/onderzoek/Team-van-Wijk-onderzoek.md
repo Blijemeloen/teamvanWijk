@@ -39,7 +39,7 @@ Controles:
 - Ontbrekend: XAU-uurdata na 2025-06-06 (vervangen door PAXG); december 2026 ontbreekt helemaal. Starts in 2026 lopen daardoor t/m 2 september 2026 (PAXG) of t/m 30 mei 2026 (dag-proxy).
 
 ## Reproduceren
-Scripts staan in `Team-van-Wijk/onderzoek/o2/` (in deze repo; zie OVERDRACHT.md):
+Scripts staan in `Cas van Wijk/onderzoek/o2/` (in deze repo; zie OVERDRACHT.md):
 - data: `data.cjs`, `bars.cjs` (dag), `paxg.cjs`, `series.cjs` (uur);
 - motoren: `engine.cjs` (dag), `engH.cjs` (uur);
 - standaard-evaluatie: `all.cjs`;

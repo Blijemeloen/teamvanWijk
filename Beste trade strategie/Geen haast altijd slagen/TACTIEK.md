@@ -1,6 +1,6 @@
 # Tactiek 1.2: challenge-stand met resultaatlijn-filter (Team van Wijk V27.41, EA 2.23)
 
-Tactiek 1.1 (`../tactiek-1.1-challenge/`) plus één regel:
+Tactiek 1.1 (`../../Cas van Wijk/tactieken/1.1 challenge/`) plus één regel:
 - Het kantoor rekent het pakket elke dag na op vast risico (r1, plafond 4,5%/0,70, hoge kosten) over de lange MT5-historie (goud H1 7000 / M15 28000, BTC H1 3000 / M15 12000).
 - Ligt het saldo van die resultaatlijn bij de start van gisteren onder het gemiddelde van de 60 dagen ervoor, dan risico × 0,5. Geen of te korte historie: × 0,5.
 - Rekencode = onderzoekscode (`o2/engP`, `stratH`, `stratG`, `stratA`), ongewijzigd ingebed. Pariteit 76/76 datums (`checks/shadow-parity.cjs`).
