@@ -252,3 +252,40 @@
   Geen robuuste winst.
 - Oordeel: +2 à 3 starts in het zwakste jaar bij high. Binnen ruis, en weg bij hogere kosten. De ruwe futures-data en geschatte kosten maken dit onzeker. Ver onder 52/61. Niet ingebouwd.
 - Volgende stap: echte FTMO MT5-exports (met spread) van US100/US500 om dit te bevestigen. Daarnaast andere signaalsoorten op indices (bijvoorbeeld dip kopen na een openingsdaling) in plaats van alleen trend.
+
+## Ronde 76 — ChatGPT-rondes 76–128 bekeken; beschermd bijkopen op 1.3 (Claude)
+
+- ChatGPT werkte in `Team-van-Wijk/onderzoek/` met een eigen, strengere motor. Die gebruikt strictDays, een gecorrigeerde klok, datagaten en een stopruimte van 3,5%.
+- Zijn basis fijn111 scoort high 117/244 (25/25/47/20). Geen van de rondes 76–128 verbetert het einddoel robuust.
+- De beste ideeën:
+  - Ronde 128 "trend": in fase 2 pas bijkopen als de oudste trendpositie een stop op of boven instap heeft. Gaf x3 99 tegen 95.
+  - Ronde 123: stopruimte per markt. Meer starts door fase 1, niet door beide fases.
+- Ronde 128 nagebouwd als `o2/p94.cjs`, in p38 als optie `prot` = f1/f2/all (`protB` ook voor BTC). Uitkomsten op 1.3:
+
+| Variant | High | x3 |
+|---|---|---|
+| 1.3 zelf | 25/27/51/26 | 18/25/49/25 |
+| f2 | 27/27/48/25 | 18/25/46/25 |
+| f1 | 20/25/42/24 | — |
+| all | 24/26/35/25 | x3 2023 14 |
+| met BTC | nog slechter (x3 2023 3–8) | — |
+
+- Afgewezen. In deze motor kost het remmen van bijkopen juist de trendwinst die fase 1 nodig heeft.
+
+## Ronde 77 — Index-dip kopen (Claude)
+
+- `o2/p95.cjs`, in p38 via `ext` met `kind:'dip'`. Werking:
+  - instap: H1-slot onder SMA(n) − k×stdev en D1 boven EMA(tf);
+  - uitstap: boven de SMA of na x uur.
+- Raster US100/US500 × k 1,5/2/2,5 × stop 1,5/3 ATR, plus tf200 en n40/x48.
+- Uitkomst: het zwakste jaar 17–26 bij high, met 0,4–5,7% verloren accounts. Afgewezen.
+
+## Ronde 78 — US100-trend: stabiliteit (Claude)
+
+- Buren van US100 long N96 w0,2 bovenop 1.3 (w 0,15/0,2/0,25, N 72/96/120):
+  - high: zwakste jaar steeds 27–28 (1.3 zelf 25);
+  - x3: 17–26 (1.3 zelf 18), wisselend;
+  - verloren accounts 0–0,4%;
+  - strictDays: high 28/28/48/26, x3 19/24/43/25.
+- Oordeel: kleine maar stabiele winst bij high (+2 à 3). Bij x3 ruis. Data zijn futures met geschatte kosten.
+- Kandidaat voor 1.4 zodra echte FTMO-US100-data (MT5-export met spread) dit bevestigen. Nog steeds ver van 52/61.

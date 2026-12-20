@@ -19,6 +19,7 @@ if(c.reject)gold.push(wrap(require("./p49.cjs").rejection(c.reject),.5));
 if(c.retest)gold.push(wrap(require("./p52.cjs").retest(c.retest),.5));
 if(c.patient){if(c.value)throw Error("V dubbel");gold.push(require("./p63.cjs").patient(c.patient))}
 if(c.value)gold.push(wrap(require("./p59.cjs").value(c.value),.5));
+if(c.prot){const {protect}=require('./p94.cjs');gold[0]=protect(gold[0],c.prot);if(c.protB)btc[0]=protect(btc[0],c.prot)}
 if(c.confirm)gold[0]=require("./p67.cjs").confirm(gold[0],c.confirm);
 if(c.pyramid)gold[0]=require("./p80.cjs").pyramid(gold[0],c.pyramid);
 if(c.strength)gold[0]=require("./p86.cjs").strength(gold[0],c.strength);
@@ -40,7 +41,7 @@ if(c.reentry){
 }
 if(c.eth)mk.push({name:'ETH5',H:MK.ETH5.H(),M:MK.ETH5.M(),cfg:MK.ETH5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:c.eth});
 // Ronde 75: externe markten erbij. ext=[{m:'US500',N:96,X:24,U:3,both:false,tf:0,w:.5}]; extOnly: zonder goud/BTC.
-if(c.ext){const {MKX}=require('./mktX.cjs');if(c.extOnly)mk.splice(0);for(const e of c.ext){const g=MKX[e.m];if(!g)throw Error('onbekende markt '+e.m);mk.push({name:e.m,H:g.H(),M:g.M(),cfg:g,S:donH({N:e.N||96,X:e.X||24,sk:e.sk||3,U:e.U||3,step:1,tf:e.tf||0,both:!!e.both,tag:'E'+e.m}),w:e.w??.5})}}
+if(c.ext){const {MKX}=require('./mktX.cjs');if(c.extOnly)mk.splice(0);for(const e of c.ext){const g=MKX[e.m];if(!g)throw Error('onbekende markt '+e.m);mk.push({name:e.m,H:g.H(),M:g.M(),cfg:g,S:e.kind==='dip'?require('./p95.cjs').dip({...e,tag:'D'+e.m}):donH({N:e.N||96,X:e.X||24,sk:e.sk||3,U:e.U||3,step:1,tf:e.tf||0,both:!!e.both,tag:'E'+e.m}),w:e.w??.5})}}
 if(c.coverage)for(const m of mk)m.ready=require("./p48.cjs").coverage(m,c.coverage);
 if(c.goldOnly){
  mk.splice(1);
