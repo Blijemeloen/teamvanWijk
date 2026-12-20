@@ -43,3 +43,22 @@ Geen uitval door de gemodelleerde verliesgrenzen. 3,5% gekozen voor controle op 
 `bash concept-78/gaps.sh > concept-78/gaps.jsonl` en `node concept-78/gaptest.cjs`. De verliesgrenstoets telt nu bij geraakte stops ook een ongunstigere openingsprijs en de bestaande stopafwijking mee. Dit zat al in de geboekte sluitingsprijs van de simulator. De controle bij 3,5% reproduceert alle acht jaaruitkomsten en alle uitvalcategorieën. Jaarrekeningen samen 27 posities met een opening voorbij de stop bij high en 31 bij x3. Beide richtingen herkennen in een synthetische test een grote sprong als dagverliesoverschrijding. De veiligheidsmarge is dus geen garantie.
 
 High 22/26/49/23, x3 13/22/42/22. Geen overschrijding in deze historische meting. Resultaten in 2026 t/m 18 december. Bekende beperkingen van de data blijven gelden, waaronder onvolledige uren, BTC deels op M30, geen tickvolgorde en geen afzonderlijke validering met ongebruikte prijzen. De M5-goudreeks zit niet in deze combinatie. Alleen onderzoek, geen demo, brokerverbinding of liveorder. Volgende stap: meet per fase en markt waar winsttempo verloren gaat door de kleinere orderruimte. Laat de verliesbuffers intact.
+
+## Ronde 81 — Nieuw doel en behoud na slagen (concept)
+
+Doel vanaf nu 85% over alle 244 starts samen bij hogere kosten, dus minimaal 208. Jaarcijfers blijven zichtbaar zonder jaarlijkse slagingsdrempel. Beperk verliesuitval tijdens en na beide fases. 5% per maand is een wens. De termijn van 90 dagen voor de challenge, de risicogrens van 0,90% en positieve jaarproeven bij hogere kosten blijven staan.
+
+In concept-78 uitvoeren met `for cost in high x3; do node funded.cjs "$cost" 3.5 gaps > "funded-$cost.jsonl"; done`. Controles met `node gaptest.cjs` en `node bescherming.cjs` geslaagd. Jaarcijfers gelijk aan ronde 80. High 120/244 en x3 99/244, alle mislukkingen door tijd. Zwakste startjaar 2023 met 22 en 13. Geen nieuwe prijzen.
+
+Hypothese is dat minder risico na slagen het ergste verlies beperkt. Start de dag na fase 2 opnieuw met 100. Eén te late start per profiel vervalt wegens minder dan 90 dagen vervolgdata. Gelijke vervolgdatums samengevoegd. High 40 en x3 34 unieke starts, nul gemodelleerde grensoverschrijdingen in 90 dagen bij alle drie de risico's met en zonder opname. Opname volgens bestaand model bij een geboekt saldo boven 100 na minimaal 14 dagen sinds de vorige opname, ook met open posities. Geen exacte uitbetalingsregels. Netto inclusief opgenomen bedragen vóór winstdeling, in procenten van de beginrekening. Drie blokken van 30 dagen per start, geen kalendermaanden. De motor berekent ieder cumulatief eindpunt opnieuw. Daardoor tellen technische gebeurtenistellers in s sommige transacties herhaald. Maxima en blokresultaten blijven vergelijkbaar.
+
+| Kosten met opnames | Max risico | Mediaan | Slechtste blok | Negatief | Vanaf 5% |
+|---|---:|---:|---:|---:|---:|
+| high | 0,80% | +0,29% | −7,67% | 57/120 | 40/120 |
+| high | 0,56% | +0,50% | −5,85% | 53/120 | 41/120 |
+| high | 0,40% | +0,48% | −4,82% | 51/120 | 36/120 |
+| x3 | 0,80% | +0,06% | −7,21% | 49/102 | 30/102 |
+| x3 | 0,56% | +0,08% | −5,81% | 49/102 | 30/102 |
+| x3 | 0,40% | +0,19% | −4,41% | 46/102 | 26/102 |
+
+0,40% beperkt de zwaarste terugval in beide profielen. Geen aantoonbaar verschil in uitval. Selectie na slagen, sterk overlappende perioden, hergebruik van data en ontbrekende tickvolgorde beperken de conclusie. Geen demo of live-inzet. Volgende stap blijft het onderzoeken van tijdverlies per fase en markt zonder de buffers te verlagen.
