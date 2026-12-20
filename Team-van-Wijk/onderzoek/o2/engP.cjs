@@ -19,6 +19,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
     if(od.type==="confirmed")px=(L?b.o+s:b.o)*(1+od.dir*(C.entry??C.slip));else if(od.type==='mkt')px=L?b.o+s:b.o;else if(od.type==='stop'){if(L&&b.h+s>=od.px)px=Math.max(od.px,b.o+s)*(1+(C.entry??C.slip));if(!L&&b.l<=od.px)px=Math.min(od.px,b.o)*(1-(C.entry??C.slip))}
     else if(od.type==='limit'){if(L&&b.l+s<od.px)px=Math.min(od.px,b.o+s);if(!L&&b.h>od.px)px=Math.max(od.px,b.o)}
     if(px==null)continue;od._done=true;if(o._stopDay===dy)continue;const dist=Math.abs(px-od.sl);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
+    if(o.skip&&m.name==="XAU"&&o.skip(od,pos,mi))continue;
     let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t});const rr=(target===5&&o.r2)?o.r2:o.r;let rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*bal/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(rk<=.02)continue;
     if(o.riskCap){const open=pos.reduce((q,p)=>q+p.u*Math.max(0,((lastC[p.m]??p.e)-p.sl)*p.d),0);if(open+rk>o.riskCap*bal/100){o._capped=(o._capped||0)+1;continue}}
     // Vooraf begrote stopafwijking en instapcommissie. Geen garantie bij koerssprongen.

@@ -100,3 +100,12 @@
 
 - `bash o2/p70.sh` (o2/p70-resultaat.txt). Terugkeer uit ronde 50 met alleen goud, ook in de schaduw. High M15 14/14/43/16 en M5 15/14/46/17. X3 M15 7/7/41/16 en M5 5/9/43/16. De jaarproef 2023 blijft negatief bij high (−5,72% en −5,74%) en x3 (beide −5,93%). De 46 voor 2025 is geen stabiel algemeen resultaat. Alle 72 jaarregels uit p66/67/68/70 hebben elk 61 uitkomsten inclusief uitval.
 - Volgende stap is om de bijdrage van de drie goudonderdelen (trend, adaptieve ochtendregel en terugkeer) afzonderlijk te meten door er telkens één weg te laten, met netRisk en dezelfde jaren. Onderzoek of hun samenloop verlies versterkt. Geen aanpassing aan 1.0–1.2, onafhankelijke demo of liveorders.
+
+## Ronde 53 — Eén goudregel weglaten
+
+- `bash o2/p71.sh M15` en `bash o2/p71.sh M5`. Alleen goud zoals ronde 52. Laat per proef één regel uit de rekening en de schaduw. T is de trend, A de adaptieve ochtendregel en V de terugkeer naar de mediaan. De overige gewichten blijven gelijk. Meet het effect op het hele pakket, inclusief veranderde positiegrootte en stopbeheer. Dit is geen uitsplitsing van individuele transactiewinsten.
+- M15 high zonder T 0/0/6/7, zonder A 8/10/37/6 en zonder V 8/11/43/16. In de jaarproef 2023 zonder A +3,47% tegenover −5,72% voor het hele pakket, maar het aantal geslaagde starts daalt van 14 naar 8. X3 zonder A +2,92% in de jaarproef 2023. Alle scores in o2/p71-M15.txt en o2/p71-M5.txt.
+
+## Ronde 54 — Overlap tussen goudregels
+
+- `bash o2/p72.sh M15` (o2/p72-M15.txt). Bij uitvoering vervalt een order als een andere regel al een positie heeft in tegengestelde richting (tegen), gelijke richting (mee) of ongeacht richting (apart). Bijplaatsen binnen dezelfde regel blijft toegestaan. Ook de schaduw volgt deze regel. De volgorde T/A/V bij gelijktijdige orders en controle van de instap vóór stopuitvoering binnen de balk kunnen uitmaken. Synthetische tests voor richting, trenduitbreiding, lege portefeuille en marktselectie.
