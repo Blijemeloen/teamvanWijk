@@ -10,13 +10,14 @@ const m15from=refs[0].m15from;
 const saved=P.markets.map(m=>m.S);
 assert.deepEqual(P.markets.map(m=>m.name),['XAU','BTC5']);
 function auditStats(){return {...stats(),attempts:0,shortfall:0,skippedBars:0,missed:0,missing:0,split:0,expired:0,events:[],invalid:0,fills:0,maxFill:0,over:0,A:0,B:0,T:0,R:0}}
+const pause=process.argv[5]==='pause';
 const {signal}=require('./herstel101.cjs');
 const gold=P.markets[0];
 const times=new Set(gold.M.map(b=>b.t));
 for(const mode of ['rand','daling']){
  const signals=gold.H.map((b,i)=>{
   if(![0,1,2,3].every(k=>times.has(b.t+k*900000)))return null;
-  return signal(gold.H,i,mode);
+  return signal(gold.H,i,mode,pause);
  });
  gold.S={...saved[0],orders(B,i,c,acct){
   const usual=saved[0].orders(B,i,c,acct);
@@ -58,7 +59,8 @@ for(let y=2023;y<=2026;y++){
  assert(starts.size===61&&ok+Object.values(uitval).reduce((s,v)=>s+v,0)===61);
  assert(Math.max(challenge.maxRisico,jaar.maxRisico)<=.90000001);
  assert.equal(+((audit.eq-100).toFixed(5)),refs[y-2023].rendement);
- console.log(JSON.stringify({y,cost,mode,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ if(pause)assert(rows.some(r=>r.trades));
+ console.log(JSON.stringify({y,cost,mode,pause,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }

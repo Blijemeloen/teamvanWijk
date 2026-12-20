@@ -1,7 +1,13 @@
 // Concept 101. Afwijzing aan kanaalrand of mislukte opleving in dalende markt.
 const HR=3600000;
-function signal(B,i,mode){
- if(i<24||B[i].t-B[i-24].t!==24*HR)return null;
+function signal(B,i,mode,pause=false){
+ if(i<24)return null;
+ let gaps=0;
+ for(let j=i-23;j<=i;j++){
+  const diff=B[j].t-B[j-1].t;
+  if(diff===HR)continue;
+  if(!pause||diff!==2*HR||new Date(B[j].t).getUTCHours()!==1||++gaps>1||j===i)return null;
+ }
  const range=(from,to)=>{
   const bars=B.slice(from,to);
   return [Math.min(...bars.map(x=>x.l)),Math.max(...bars.map(x=>x.h))];
