@@ -22,10 +22,11 @@ let shadow,blocked;
 const clock=!!P.hourAudit;
 const divergence=process.argv[6]==='divergence';
 const extend=process.argv[7]==='extend';
-const experiment=['smooth'].includes(process.argv[7])?process.argv[7]:null;
+const experiment=['smooth','equal'].includes(process.argv[7])?process.argv[7]:null;
 function config(s,target){
  const o=options(s);
  if(!experiment||target!==10)return o;
+ if(experiment==='equal')return {...o,divide:require('./ruimte123.cjs').divide};
  if(experiment==='smooth')return require('./rem122.cjs').gradual(o,s);
  throw Error('Onbekende proef');
 }
