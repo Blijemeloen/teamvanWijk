@@ -1,0 +1,11 @@
+M5 en M15: halve herinstap, tijdstip, gelijk slot, dagwissel, telling en hergebruik van de motor OK
+2023 {"ok":12,"why":{"f1-tijd":36,"f2-tijd":13},"jaar":-5.79,"totExclusief":"2024-01-01"}
+2024 {"ok":14,"why":{"f2-tijd":12,"f1-tijd":35},"jaar":18.13,"totExclusief":"2025-01-01"}
+2025 {"ok":45,"why":{"f1-tijd":8,"f2-tijd":8},"jaar":73.32,"totExclusief":"2026-01-01"}
+2026 {"ok":17,"why":{"f2-tijd":15,"f1-tijd":29},"jaar":30.88,"totExclusief":"2026-12-19"}
+cap=3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M5 failed=twee reentry=proef | 2023 12 | 2024 14 | 2025 45 | 2026 17 | 36% · min 12 · verlies 0.0%
+2023 {"ok":10,"why":{"f1-tijd":41,"f2-tijd":10},"jaar":-5.86,"totExclusief":"2024-01-01"}
+2024 {"ok":11,"why":{"f1-tijd":34,"f2-tijd":16},"jaar":6.91,"totExclusief":"2025-01-01"}
+2025 {"ok":42,"why":{"f1-tijd":9,"f2-tijd":10},"jaar":67.29,"totExclusief":"2026-01-01"}
+2026 {"ok":16,"why":{"f2-tijd":16,"f1-tijd":29},"jaar":24.8,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M5 failed=twee reentry=proef | 2023 10 | 2024 11 | 2025 42 | 2026 16 | 32% · min 10 · verlies 0.0%

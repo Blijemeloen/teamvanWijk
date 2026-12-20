@@ -1,0 +1,77 @@
+// Ronde 19: challenge binnen 90 d. Extra onderdelen + inhaalregel. JSON {r,a,mx,rem,cap,D,cost,gs,gsN,gsTf,bs,eth,aw,tw,bw}
+const {MK}=require('./mkt.cjs'),{api,phase}=require('./engP.cjs'),{donH,combo}=require('./stratH.cjs'),{gptA}=require('./stratA.cjs'),{wrap}=require('./cand2.cjs');
+const c=Object.assign({r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5},JSON.parse(process.argv[2]||'{}'));const DAY=864e5,endT=Date.UTC(2026,11,c.through18===true?19:1);
+const shortOnly=s=>({...s,orders:(B,i,cc,a)=>(s.orders.call(s,B,i,cc,a)||[]).filter(o=>o.dir<0)});
+const XM=MK.XAU.M();const gold=[wrap(donH({N:48,X:24,sk:3,U:c.tu||4,step:c.ts||1,tf:c.ttf||0,both:false,tag:'T'}),c.tw),wrap(gptA({M:XM,N:120,thr:2}),c.aw)];
+if(c.gs)gold.push(wrap(shortOnly(donH({N:c.gsN,X:24,sk:3,U:2,step:1,tf:c.gsTf,tag:'S'})),c.gs));
+const btc=[wrap(donH({N:96,X:24,sk:3,U:3,step:1,tf:c.btf||0,both:false,tag:'B'}),1)];if(c.bs)btc.push(wrap(shortOnly(donH({N:96,X:24,sk:3,U:2,step:1,tf:50,tag:'BS'})),c.bs/c.bw));
+// Optioneel onderzoek, dezelfde ordergrootte als in de losse proef bij r=0,70.
+if(c.impuls){
+ if(![1,-1].includes(c.impuls))throw Error('impuls moet 1 of -1 zijn');
+ gold.push(wrap(require('./p45.cjs').make(c.impuls,2).S,.5));
+}
+if(c.gate){
+ const {gate}=require('./p47.cjs');
+ gold[0]=gate(gold[0],c.gate);
+ btc[0]=gate(btc[0],c.gate);
+}
+if(c.reject)gold.push(wrap(require("./p49.cjs").rejection(c.reject),.5));
+if(c.retest)gold.push(wrap(require("./p52.cjs").retest(c.retest),.5));
+if(c.patient){if(c.value)throw Error("V dubbel");gold.push(require("./p63.cjs").patient(c.patient))}
+if(c.value)gold.push(wrap(require("./p59.cjs").value(c.value),.5));
+if(c.confirm)gold[0]=require("./p67.cjs").confirm(gold[0],c.confirm);
+if(c.pyramid)gold[0]=require("./p80.cjs").pyramid(gold[0],c.pyramid);
+if(c.strength)gold[0]=require("./p86.cjs").strength(gold[0],c.strength);
+if(c.failed)gold[0]=require('./p84.cjs').failed(gold[0],c.failed);
+if(c.shape)gold[0]=require("./p82.cjs").shape(gold[0],c.shape);
+if(c.replay)gold[1]=wrap(require("./p73.cjs").replay(XM,c.replay==="positief"),c.aw);
+if(c.morning)gold[1]=require("./p76.cjs").morning(gold[1],c.morning);
+if(c.health)gold[1]=require("./p77.cjs").health(gold[1],XM,c.health);
+if(c.bias)gold[1]=require("./p78.cjs").bias(gold[1],c.bias);
+if(c.omit){
+ if(gold.map(s=>s.tag).join("")!=="TAV"||!["T","A","V"].includes(c.omit)||c.sg)throw Error("Verwacht TAV en één uitsluiting");
+ gold.splice(gold.findIndex(s=>s.tag===c.omit),1);
+}
+const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo(gold),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:combo(btc),w:c.bw}];
+if(c.failed)mk[0].groupExit=true;
+if(c.reentry){
+ if(c.failed!=="twee"||!["dag","top","proef"].includes(c.reentry))throw Error("Herinstap vereist twee slotstanden");
+ mk[0].reentry=c.reentry;
+}
+if(c.eth)mk.push({name:'ETH5',H:MK.ETH5.H(),M:MK.ETH5.M(),cfg:MK.ETH5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:c.eth});
+if(c.coverage)for(const m of mk)m.ready=require("./p48.cjs").coverage(m,c.coverage);
+if(c.goldOnly){
+ mk.splice(1);
+ if(c.goldOnly==="M5")mk[0].M=require("./mt5.cjs").load("M5");
+ else if(c.goldOnly!=="M15")throw Error("goldOnly");
+}
+if((c.quarterTarget||c.quarterCap)&&c.goldOnly!=="M5")throw Error("Alleen M5 goud");
+let events;
+const skip=c.cross?require("./p72.cjs").skip.bind(null,c.cross):undefined;
+const A=api(mk),P=A.P,T=P.T;const at=t0=>{let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<t0)lo=m+1;else hi=m}return lo};
+let sh=null;if(c.ef){const o0={skip,netRisk:c.netRisk,quarterCap:c.quarterCap&&!c.shadow15,r:1,cost:c.cost,noLimit:true,rec:[]};if(c.cap)o0.eqCap=c.cap/c.r;if(c.shadow15&&c.goldOnly!=="M5")throw Error("shadow15 vereist M5");
+ const PS=c.shadow15?require('./engP.cjs').prep([{...mk[0],M:XM}]):c.sg?require('./engP.cjs').prep([{...mk[0],S:combo([wrap(donH({N:48,X:24,sk:3,U:c.tu||4,step:c.ts||1,tf:0,both:false,tag:'T'}),c.tw),wrap(gptA({M:XM,N:120,thr:2}),c.aw)])}]):P;phase(PS,0,endT,1e9,o0);sh=new Map();const v=o0.rec.map(x=>x[1]);const days=o0.rec.map(x=>x[0]);
+ for(let i=0;i<v.length;i++){let ok=1;if(i>=c.ef){let m=0;for(let j=i-c.ef;j<i;j++)m+=v[j];m/=c.ef;ok=v[i-1]>=m?1:0}if(c.dd&&i>0){let hi=0;for(let j=Math.max(0,i-(c.ddl||60));j<i;j++)hi=Math.max(hi,v[j]);if(v[i-1]<hi*(1-c.dd/100))ok=0}sh.set(days[i],ok)}}
+const shF=t=>{if(!sh)return 1;const d=Math.floor(t/DAY);return sh.get(d)===0?(c.eg??.3):(c.eu??1)};
+const remF=b=>b<94?(c.rn??.1):b<96?.25:b<98?.4:b<99.5?.7:1;
+// inhaalregel: voortgang over het totale doel (15%) tegen verstreken tijd van de D dagen; achter → risico × (1 + a × achterstand), max mx. Rem gaat voor.
+const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,cost:c.cost,strictDays:c.strictDays===true};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t})=>{const rm=(c.rem?remF(bal):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
+if(c.ledger){
+ require('./p81.cjs').ledger(P,at,mko,endT,c);
+ process.exitCode=0;
+ return;
+}
+let peaks;const run=t0=>{const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const opts=mko();if(c.peaks)opts.audit={};const a=phase(P,at(t0),tEnd,10,opts);if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const b=phase(P,at(t2),tEnd,5,mko());if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
+const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0;const why={};peaks=c.peaks?[0,0,0,0]:undefined;
+ for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;if(c.trace)events=[];const r=run(t0);
+ if(c.trace){console.log(JSON.stringify({t0,ok:r.ok,why:r.why,events}));events=undefined}
+ if(!r.ok)why[r.why]=(why[r.why]||0)+1;all++;if(r.ok)ok++;else if(/max|dag/.test(r.why))ver++}okA+=ok;mn=Math.min(mn,ok);out.push(y+' '+ok);
+ if(c.audit){
+  const audit={},until=Math.min(Date.UTC(y+1,0,1),endT);
+  const x=phase(P,at(a),until,1e9,{...mko(),audit});
+  if(ok+Object.values(why).reduce((s,n)=>s+n,0)!==61)throw Error('aantal starts');
+  console.log(y,JSON.stringify({ok,why,peaks,jaar:x.res===0?+(audit.eq-100).toFixed(2):x.why,totExclusief:new Date(until).toISOString().slice(0,10)}));
+ }
+}
+const k=Object.entries(c).filter(([x,v])=>v!==({ef:undefined,r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5})[x]).map(([x,v])=>x+'='+v).join(' ')||'basis';
+console.log(k.padEnd(34),'|',out.join(' | '),`| ${(okA/all*100).toFixed(0)}% · min ${mn} · verlies ${(ver/all*100).toFixed(1)}%`);
