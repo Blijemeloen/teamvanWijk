@@ -122,3 +122,18 @@ High 114/244 (20/25/47/22), tijd 87 en 43. X3 91/244 (9/22/41/19), tijd 100 en 5
 In concept-78 met `for cost in high x3; do node behoud91.cjs "$cost" 3.5 gaps > "behoud91-$cost.jsonl"; done`. Controles met `node test89.cjs` en `node gaptest.cjs`. Reproduceert per jaar de aantallen geslaagden van ronde 90. Na beide fases de volgende dag opnieuw vanaf 100. Eén te late start per profiel. Identieke vervolgdatums samengevoegd. Elke rekening loopt 90 dagen door. Blokken van 30 dagen sluiten samen aan op de eindwaarde inclusief opnames. Kalendermaanden apart gemeten tussen maandgrenzen. Resultaat als percentage van beginsaldo na kosten inclusief open posities en opnames vóór winstdeling. Bestaand opnamemodel van ronde 81, geen exacte brokerregels.
 
 Geen gemodelleerde verliesuitval met of zonder opnames bij elk van drie risiconiveaus. High 37 unieke starts, 74 volledige rekeningmaanden uit 26 verschillende maanden. Met opnames bij 0,80/0,56/0,40% risico mediaan −0,04/+0,15/+0,45%, negatief 37/36/33 en minstens 5% bij 24/23/18. Slechtste maand −7,64/−5,65/−4,36%. X3 30 starts, 60 rekeningmaanden uit 23 maanden. Met opnames mediaan −0,59/−0,27/+0,01%, negatief 34/32/30, minstens 5% bij 14/12/11. Bij 0,40% daadwerkelijk gesimuleerde opname bij 32/37 en 26/30. Sterke overlap en selectie na slagen. Geen bewijs voor 100% behoud. Kies 0,40% voor een doorlopende controle zonder selectie. Geen demo of nieuwe data.
+
+## Ronde 92 — Doorlopende rekening en winstbuffer (concept)
+
+In concept-78 met `for cost in high x3; do node door92.cjs "$cost" 3.5 gaps > "door92-$cost.jsonl"; done`. Eén doorlopende simulatie per scenario van januari 2023 tot en met november 2026, zonder selectie na slagen of jaarlijkse herstart. December 2026 onvolledig en weggelaten. Maximaal 0,40% gepland. Vergelijk bij de bestaande gesimuleerde opnames de grens van 100 met 102 om 2% winst op de rekening te laten staan. Controle zonder opnames. Het achterlaten van winst beïnvloedt de risicoregel bij een laag saldo. Alle 47 maandverschillen inclusief opnames sluiten op het eindresultaat aan. In procenten van het oorspronkelijke saldo, inclusief open resultaat, vóór winstdeling. Geen samengestelde maandrendementen of daadwerkelijke uitbetalingen.
+
+| Kosten | Buffer | Gemiddeld | Mediaan | Verliesmaanden | Vanaf 5% | Slechtste maand | Langste verliesreeks in maanden |
+|---|---|---:|---:|---:|---:|---:|---:|
+| high | 0% | 1,92 | 0,02 | 23 | 9 | −3,84 | 5 |
+| high | 2% | 2,44 | 0,35 | 20 | 12 | −5,20 | 5 |
+| high | geen opname | 3,68 | 0,75 | 19 | 16 | −6,68 | 5 |
+| x3 | 0% | 1,44 | −0,13 | 24 | 7 | −3,69 | 5 |
+| x3 | 2% | 1,50 | 0,16 | 22 | 9 | −6,38 | 6 |
+| x3 | geen opname | 2,98 | 0,45 | 19 | 14 | −6,91 | 5 |
+
+Geen verliesgrens geraakt. Met 2% buffer ligt de rekening op het diepste punt bij high 5,38% onder start tegen 6,70% zonder buffer. De slechtste maand verslechtert in beide kostenprofielen. Geen overtuigend bewijs voor een vaste buffer. Bij high met buffer eindigt de rekening op 97,31 na 117,33 aan cumulatieve modelopnames per 100 startkapitaal. Eén historisch pad, hergebruikte prijzen, geen onafhankelijke bevestiging of demo. Vervolg toets opnames uitsluitend als alle posities gesloten zijn.
