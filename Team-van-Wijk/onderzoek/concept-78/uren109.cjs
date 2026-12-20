@@ -8,7 +8,7 @@ function audit(P,m15from,until){
   let prevEnd=0;
   for(let j=0;j<m.M.length;j++){
    const b=m.M[j],h=Math.floor(b.t/HR)*HR;
-   const step=m.name==='BTC5'&&b.t<m15from?HR/2:HR/4;
+   const step=b.step??(m.name==='BTC5'&&b.t<m15from?HR/2:HR/4);
    if(b.t>=since&&b.t<until){
     if(prevEnd>b.t)stats.overlap++;
     const info=hours.get(h)||{duration:0};

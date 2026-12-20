@@ -130,7 +130,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   const quarter=(t+300000)%900000===0;
   if(!o.continueAfterTarget&&eq>=100+target&&o.strictDays&&days.size>=4&&(!o.quarterTarget||quarter)){
    if(o.settle){
-    const sync=t>=o.m15from||t%1800000===900000;
+    const sync=P.aligned||t>=o.m15from||t%1800000===900000;
     const reserve=o.reserve?pos.reduce((v,p)=>v+p.u*lastC[p.m]*C.slip,0):0;
     if(sync&&eq>=100+target+reserve){
      if(!pos.length)return {res:1,t,days:days.size,settled:bal};

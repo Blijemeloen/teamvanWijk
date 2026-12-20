@@ -13,13 +13,13 @@ function auditStats(){return {...stats(),attempts:0,shortfall:0,skippedBars:0,mi
 const pause=process.argv[5]==='pause';
 const {signal}=require('./herstel101.cjs');
 const gold=P.markets[0];
-const times=new Set(gold.M.map(b=>b.t));
+const times=new Set((P.originalGold||gold.M).map(b=>b.t));
 assert(pause);
 const C=require('./motor.cjs').CM[cost];
-const lookup=new Map(gold.M.map(b=>[b.t,b]));
+const lookup=new Map((P.originalGold||gold.M).map(b=>[b.t,b]));
 const refRows=require('fs').readFileSync(__dirname+'/proef102-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='rand');
 let shadow,blocked;
-const clock=process.argv[6]==='clock';
+const clock=!!P.hourAudit;
 const divergence=process.argv[6]==='divergence';
 const cross=process.argv[6]==='cross';
 const weakDays=cross?P.markets.map(m=>require('./zwakte106.cjs').weak(m.H)):null;
@@ -127,7 +127,7 @@ for(let y=2023;y<=2026;y++){
   const {pnl,...old}=r;
   assert.deepEqual(old,refRows[y-2023].rows[i]);
  }else if(mode!=='basis')assert(rows.some(r=>r.blocked));
- console.log(JSON.stringify({y,cost,hours:P.hourAudit,mode:variant,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ console.log(JSON.stringify({y,cost,feed:P.feed,hours:P.hourAudit,mode:variant,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }
