@@ -22,7 +22,7 @@ let shadow,blocked;
 const clock=!!P.hourAudit;
 const divergence=process.argv[6]==='divergence';
 const extend=process.argv[7]==='extend';
-const side=['keep','skip'].includes(process.argv[7])?process.argv[7]:null;
+const side=['keep','skip','cap2'].includes(process.argv[7])?process.argv[7]:null;
 let sideStats;
 if(side)assert(process.argv[6]==='fine');
 const restart=process.argv[7]==='restart';

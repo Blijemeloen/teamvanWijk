@@ -27,6 +27,15 @@ function band(B,i,times){
 }
 function apply(mode,list,acct,zone,bar,stats){
  if(mode==='keep'||!zone||acct.target!==10)return list;
+ if(mode==='cap2'){
+  return list.map(d=>{
+   if(d.tag!=='A'||d.type!=='mkt'||!Number.isFinite(d.tp))return d;
+   const risk=d.dir*(bar.c-d.sl);
+   if(!(risk>0)||d.dir*(d.tp-bar.c)<=2*risk)return d;
+   stats.edits++;
+   return {...d,tp:bar.c+d.dir*2*risk};
+  });
+ }
  if(mode==='skip'){
   if(acct.pos.some(p=>p.tag==='T'))return list;
   return list.filter(d=>{
