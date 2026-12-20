@@ -19,8 +19,11 @@ const C=require('./motor.cjs').CM[cost];
 const lookup=new Map(gold.M.map(b=>[b.t,b]));
 const refRows=require('fs').readFileSync(__dirname+'/proef102-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='rand');
 let shadow,blocked;
+const cross=process.argv[6]==='cross';
+const weakDays=cross?P.markets.map(m=>require('./zwakte106.cjs').weak(m.H)):null;
+let withheld;
 const shift=process.argv[6]==='shift';
-for(const mode of (shift?['basis','stil']:process.argv[6]==='uur'?['uur']:['rand','stil'])){
+for(const mode of (cross?['stil']:shift?['basis','stil']:process.argv[6]==='uur'?['uur']:['rand','stil'])){
  const signals=gold.H.map((b,i)=>{
   if(![0,1,2,3].every(k=>times.has(b.t+k*900000)))return null;
   return signal(gold.H,i,"rand",pause);
@@ -54,6 +57,20 @@ for(const mode of (shift?['basis','stil']:process.argv[6]==='uur'?['uur']:['rand
   }
   return [{...signals[i]}];
  }};
+if(cross)for(const [mi,m] of P.markets.entries()){
+ const old=m.S;
+ m.S={...old,orders(B,i,c,acct){
+  const list=old.orders(B,i,c,acct);
+  const day=Math.floor(B[i].t/DAY);
+  if(acct.target!==10||!weakDays[0].has(day)||!weakDays[1].has(day))return list;
+  return list.filter(d=>{
+   if((d.tag==='T'||d.tag==='B')&&acct.pos.some(p=>p.tag===d.tag)){
+    withheld[mi]++;return false;
+   }
+   return true;
+  });
+ }};
+}
 for(let y=2023;y<=2026;y++){
  const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31),end-90*DAY);
  const challenge=auditStats(),jaar=auditStats(),audit={},uitval={},starts=new Set();
@@ -64,8 +81,9 @@ for(let y=2023;y<=2026;y++){
   if(shift)assert(t>=a&&t<=b&&t!==original(q));
   const until=t+90*DAY;
   starts.add(t);assert(until<=end);
-  let start=t;shadow=null;blocked=0;
+  let start=t;withheld=[0,0];shadow=null;blocked=0;
   const row={date:new Date(t).toISOString().slice(0,10),status:'ok'};
+  if(cross)row.withheld=withheld;
   rows.push(row);
   for(const target of [10,5]){
    const book=[];
@@ -97,7 +115,7 @@ for(let y=2023;y<=2026;y++){
   const {pnl,...old}=r;
   assert.deepEqual(old,refRows[y-2023].rows[i]);
  }else if(mode!=='basis')assert(rows.some(r=>r.blocked));
- console.log(JSON.stringify({y,cost,mode,pause,shift,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ console.log(JSON.stringify({y,cost,mode,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }
