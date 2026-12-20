@@ -1,0 +1,63 @@
+// Concept 127. Speel alleen fase 2 opnieuw, vanaf dezelfde dag met dezelfde einddatum.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {P,phase,DAY,end,at,stats,options}=require('./proef.cjs');
+const cost=process.argv[2],rule=process.argv[5],shift=process.argv[7]==='shift';
+assert(+process.argv[3]===3.5&&process.argv[4]==='gaps'&&process.argv[6]==='fine');
+const read=name=>fs.readFileSync(__dirname+'/'+name+'-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse);
+const m15from=read('sluit98')[0].m15from;
+const refs=read(shift?'normal114':'fijn111');
+assert.deepEqual(refs.map(r=>r.y),[2023,2024,2025,2026]);
+function replay(start,until,s){
+ const book=[],early=[],days=new Set();
+ let i=0;
+ function measure(t,eq){
+  const day=Math.floor(t/DAY);
+  while(i<book.length)days.add(Math.floor(book[i++].t/DAY));
+  if(!days.has(day)||days.size>4)return;
+  const x={day:day-start/DAY+1,equity:eq-100,n:book.length,A:0,T:0,B:0};
+  for(const p of book){
+   const m=P.markets[p.m];
+   const price=p.close??(m._b.c+(p.d<0?m._s:0));
+   x[p.tag]+=p.net+p.d*p.u*(price-p.e);
+  }
+  assert(Math.abs(x.A+x.T+x.B-x.equity)<1e-7);
+  early[days.size-1]=x;
+ }
+ const o={...options(s),book,measure,settle:true,reserve:true,m15from,preplan:true,expireGold:true};
+ assert.equal(rule,'base');
+ const result=start>=until?{res:0}:phase(P,at(start),until,5,o);
+ if(result.res===1){
+  assert(result.settled>=105&&result.days>=4&&result.t<until);
+  assert.equal(early.length,4);
+ }
+ return {early,status:result.res===1?'ok':'fase2-'+(result.why||'tijd'),
+  duration:result.res===1?1+Math.floor((result.t-start)/DAY):undefined};
+}
+for(const ref of refs){
+ const {y}=ref;
+ assert.equal(ref.shift,shift);assert.equal(ref.mode,'stil');
+ assert.deepEqual(ref.feed,P.feed);assert.deepEqual(ref.hours,P.hourAudit);
+ assert(ref.rows.length===61&&ref.cost===cost&&!ref.extend&&!ref.restart);
+ const s={...stats(),attempts:0,shortfall:0,expired:0,invalid:0,fills:0,maxFill:0,over:0,A:0,T:0,B:0,events:[]};
+ const rows=[];
+ for(const [q,prev] of ref.rows.entries()){
+  const {date,first}=prev,t=Date.parse(date);
+  const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31),end-90*DAY);
+  assert.equal(t,a+DAY*(Math.round((b-a)/DAY*q/60)+(shift?(q===60?-1:2):0)));
+  const until=t+90*DAY;
+  assert(until<=end);
+  if(!first){assert.equal(prev.status,'fase1-tijd');rows.push({date,status:prev.status});continue}
+  const start=t+first*DAY;
+  const r=replay(start,until,s);
+  const row={date,first,start:new Date(start).toISOString().slice(0,10),left:90-first,...r};
+  if(r.duration)row.both=first+r.duration;
+  if(rule==='base'){
+   assert.equal(prev.status,row.status);assert.equal(prev.both,row.both);
+  }
+  rows.push(row);
+ }
+ assert(s.maxRisico<=.90000001);
+ console.log(JSON.stringify({y,cost,rule,shift,ok:rows.filter(r=>r.status==='ok').length,s,rows},
+   (k,v)=>typeof v==='number'?+v.toFixed(6):v));
+}
