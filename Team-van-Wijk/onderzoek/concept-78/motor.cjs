@@ -106,6 +106,11 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
     }
     if(o.book){
      const p=pos.at(-1);
+     if(o.trace121){
+      p.stopSource='initial';
+      const v=od.plan.bal;
+      p.tier=v<94?.1:v<96?.25:v<98?.4:v<99.5?.7:1;
+     }
      p.bucket=p.tag==='T'?'T'+pos.filter(x=>x.tag==='T'&&x.m===mi).length:p.tag;
      p.net=-u*px*m.cfg.com*(C.fee??C.k);
      o.book.push(p);
@@ -135,7 +140,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   }
   if(o.rec)o._wmin=Math.min(o._wmin??worst,worst);if(!o.noLimit&&(worst<=ref-5||worst<=90))return {res:-1,t,why:worst<=90?'max':'dag'};
   const keep=[];for(const p of pos){const m=markets[p.m];if(ptr[p.m][k]<0){keep.push(p);continue}const b=m._b,s=m._s,L=p.d>0;const hitSL=L?b.l<=p.sl:b.h+s>=p.sl,hitTP=p.tp&&(L?b.h>p.tp:b.l+s<p.tp)&&p.fresh!==b.t;
-   if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);if(o.events)o.events.push([target,t,"stop",p.tag,x]);if(o.book)p.close=x;bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){if(o.events)o.events.push([target,t,"tp",p.tag,p.tp]);if(o.book)p.close=p.tp;bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;
+   if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);if(o.events)o.events.push([target,t,"stop",p.tag,x]);if(o.book)p.close=x;bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){if(o.events)o.events.push([target,t,"tp",p.tag,p.tp]);if(o.trace121)p.stopSource='tp';if(o.book)p.close=p.tp;bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;
   if(o.eqStop&&pos.length&&worst<=ref*(1-o.eqStop/100)){bal=worst;pos=[];o._stopDay=dy;o._stops=(o._stops||0)+1;if(o.dbg&&o._stops<=6)console.log("STOP",new Date(t).toISOString(),"ref",ref.toFixed(2),"worst",worst.toFixed(2),"pos",pos.length);for(const q of orders)q.length=0}
   const eq=bal+pos.reduce((s,p)=>{const m=markets[p.m];return s+p.u*((p.d>0?lastC[p.m]:lastC[p.m]+(m._s||0))-p.e)*p.d},0);
   if(early)continue;
@@ -165,18 +170,19 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   }
   if(eq>=100+target&&!o.strictDays){const extra=Math.max(0,4-days.size);return {res:1,t:t+extra*1.4*DAY}}
   // uurslot per markt: strategie
-  if(o.eqCap&&pos.length&&(!o.quarterCap||quarter)){const px=p=>lastC[p.m]+(p.d<0?(markets[p.m]._s||0):0);const open=pos.reduce((q,p)=>q+p.u*Math.max(0,(px(p)-p.sl)*p.d),0),cap=(o.lock&&eq>=100+target*o.lock?o.eqCap/2:o.eqCap)*(o.fixedBudget?Math.min(100,eq):eq)/100;if(open>cap){if(o.events)o.events.push([target,t,"cap",cap/open]);const f=cap/open;for(const p of pos){const dist=(px(p)-p.sl)*p.d;if(dist>0){p.sl=px(p)-p.d*dist*f}}o._tight=(o._tight||0)+1}}
+  if(o.eqCap&&pos.length&&(!o.quarterCap||quarter)){const px=p=>lastC[p.m]+(p.d<0?(markets[p.m]._s||0):0);const open=pos.reduce((q,p)=>q+p.u*Math.max(0,(px(p)-p.sl)*p.d),0),cap=(o.lock&&eq>=100+target*o.lock?o.eqCap/2:o.eqCap)*(o.fixedBudget?Math.min(100,eq):eq)/100;if(open>cap){if(o.events)o.events.push([target,t,"cap",cap/open]);const f=cap/open;for(const p of pos){const dist=(px(p)-p.sl)*p.d;if(dist>0){p.sl=px(p)-p.d*dist*f;if(o.trace121)p.stopSource='budget'}}o._tight=(o._tight||0)+1}}
   for(const mi of touched){const m=markets[mi],j=decisionIndex(mi);if(!m.last[j])continue;const hi=m.hIdx[j];if(hi<0)continue;const H=m.H,b=H[hi],s=m._s;
    if(locks[mi]&&m.reentry==='top'&&b.c>locks[mi].peak)locks[mi]=null;
    const mine=pos.filter(p=>p.m===mi);
-   if(m.S.manage)for(const p of mine){const ns=m.S.manage(H,hi,p,m.ctx);if(ns!=null)p.sl=p.d>0?Math.max(p.sl,ns):Math.min(p.sl,ns)}
-   if(m.S.exit)pos=pos.filter(p=>{if(p.m!==mi)return true;if(m.S.exit(H,hi,p,m.ctx)){if(o.book)p.close=p.d>0?b.c:b.c+s;bal+=p.u*((p.d>0?b.c:b.c+s)-p.e)*p.d;return false}return true});
+   if(m.S.manage)for(const p of mine){const ns=m.S.manage(H,hi,p,m.ctx);if(o.trace121&&ns!=null&&p.d*(ns-p.sl)>0)p.stopSource='trail';if(ns!=null)p.sl=p.d>0?Math.max(p.sl,ns):Math.min(p.sl,ns)}
+   if(m.S.exit)pos=pos.filter(p=>{if(p.m!==mi)return true;if(m.S.exit(H,hi,p,m.ctx)){if(o.trace121)p.stopSource='time';if(o.book)p.close=p.d>0?b.c:b.c+s;bal+=p.u*((p.d>0?b.c:b.c+s)-p.e)*p.d;return false}return true});
    orders[mi]=(m.S.orders(H,hi,m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)})||[])
    if(P.hourAudit)for(const d of orders[mi])d.expires=(Math.floor(t/HR)+2)*HR;
   }
   for(const mi of touched){const m=markets[mi];if(!m.S.sub)continue;const add=m.S.sub(m.M,decisionIndex(mi),m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)});if(add&&add.length)orders[mi]=orders[mi].filter(x=>!x._done).concat(add)}
   if(o.preplan&&touched.some(mi=>markets[mi].last[decisionIndex(mi)]))vooraf.plan({orders,markets,lastC,bal,ref,pos,C,o,t,target});
  }
+ if(o.trace121)for(const p of pos)p.stopSource='end';
  if(o.book)for(const p of pos)p.close=lastC[p.m]+(p.d<0?markets[p.m]._s:0);
  return {res:0}}
 function api(markets){const P=prep(markets);const T=P.T;const at=t0=>{let lo=0,hi=T.length;while(lo<hi){const mid=(lo+hi)>>1;if(T[mid]<t0)lo=mid+1;else hi=mid}return lo};
