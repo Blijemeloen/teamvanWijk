@@ -55,10 +55,24 @@
 
 - `bash o2/p61.sh` (o2/p61-resultaat.txt). Zelfde risico en signalen als ronde 41, BTC volledig uit simulatie en schaduw. M15 en M5 uitvoering met signalen op H1 en M15. High zonder extra instap uit ronde 36. X3 ook zonder extra instap gedraaid. Geen nieuwe prijzen. Laatste start telkens minstens 90 kalenderdagen vóór einde data.
 
+- M15 high 13/9/42/16, x3 6/8/43/16. M5 high 15/16/42/18, x3 10/8/42/16. Jaarproef 2023 bij high op beide roosters −5,72%, bij x3 −5,87% en −5,90%. Geen aanvaardbare goudregel.
+
 ## Ronde 44 — Gevoeligheid per kostensoort
 
 - `bash o2/p62.sh` (o2/p62-resultaat.txt). Mix uit ronde 32 met en zonder de extra goudregel van ronde 41. Verhoog vanaf high steeds één kostenpost op beide markten inclusief schaduw. Spread of instapcommissie van factor 1,6 naar 2,5 of prijsafwijking bij stoporders van 0,006% naar 0,01%. Swap ongewijzigd. Referenties high en x3 in p51 en p59. De deelverschillen mogen niet worden opgeteld omdat kosten ook de handelsbeslissingen veranderen.
 
+- Extra geslaagde starts over de 244 overlappende vensters ten opzichte van de overeenkomstige basis zonder extra goudregel. High +5, alleen spread verhoogd +7, alleen commissie +4, alleen prijsafwijking bij stops +1, x3 samen 0. Het grootste verlies aan meerwaarde bij één wijziging komt hier van uitvoering van stoporders. Dit omvat zowel instapstops als beschermende stops van de hele mix.
+
 ## Ronde 45 — Limietorder bij terugkeer
 
 - `bash o2/p63.sh` (o2/p63-resultaat.txt). In de mix dezelfde signalen als ronde 41, maar gedurende het volgende uur alleen instappen bij een gunstiger prijs. Limiet op een kwart of de helft van de afstand van signaalslot naar stop. Zelfde stop en doel, risicogewicht van 0,5 naar 0,375 of 0,25 voor gelijke geplande omvang bij vulling precies op de limiet tegenover het signaalslot. Synthetische tests voor beide richtingen, omvang en dubbele positie. Bij een koerssprong kan de werkelijke omvang in het model verschillen. Geen tickdata of brokerbevestiging.
+- Kwart high 19/24/42/20, x3 10/23/39/20. Half high 18/24/40/21, x3 12/24/39/21. Geen van beide verbetert het minimum ten opzichte van directe instap. Niet invoeren.
+
+## Ronde 46 — Controle van limietuitvoering
+
+- `node o2/p64.cjs` (o2/p64-resultaat.txt). Tel alle 535 signalen ongeacht rekening en posities. Zowel M15 als M5 telt 317 mogelijke vullingen bij een kwart en 186 bij de helft onder high. Bij x3 311 en 186. Geen onvolledige uitvoeringsuren in deze selectie. Alleen bij strikte overschrijding van de limiet. Bij high raakt de kwartvariant op M15 in 24 instapbalken ook de stop en op M5 in 10. Door de verschillende balkduur zijn dit geen vergelijkbare totale verliescijfers. Geen onafhankelijke demo.
+
+## Ronde 47 — Controle van de vergelijkingen
+
+- `node o2/p65.cjs` (o2/p65-resultaat.txt). Alle 28 configuraties uit p51/54/59/61/62/63 hebben vier jaren met elk 61 opgetelde uitkomsten. De jaartellingen stemmen overeen met de tekstsamenvattingen. Jaarpercentages zijn aparte simulaties, 2026 t/m 18 december. Conclusies blijven verkennend wegens hergebruik van dezelfde startdatums en prijzen. Tactieken ongewijzigd.
+- Volgende stap is om de prijsafwijking bij stopinstappen apart van die bij beschermende stops te toetsen en een instap op bevestigd uurslot te vergelijken met de bestaande trendstop. Gebruik ongewijzigde risicolimiet en vergelijk per jaar met de overeenkomstige basis.
