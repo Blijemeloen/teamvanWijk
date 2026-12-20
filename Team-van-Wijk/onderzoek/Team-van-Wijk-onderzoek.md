@@ -23,3 +23,17 @@ Goud M5 met twee uit ronde 65 high 14/18/46/17 (95 van 244) en x3 12/12/41/16. V
 `bash concept-78/basis.sh` met uitvoer in concept-78/basis.txt. Behoud r 1 en r2 0,8, trendgewicht 0,7, ochtend 0,8, BTC 0,5 en schaduwplafond 6,42857 uit 1.3. NetRisk reserveert commissie en begrote stopafwijking. Pas omvang toe op hoogstens het beginsaldo. Na iedere uitvoeringsbalk de gezamenlijke stopafstand terugbrengen tot 3% van de laagste van beginwaarde en actuele rekeningwaarde. Geen harde limiet binnen de balk. De afzonderlijke jaarrekeningen blijven op fase 1 risico.
 
 High 22/27/48/22, aparte jaarproeven +32,70/+38,53/+97,85/+17,31%. X3 12/25/42/22 en −5,20/+25,23/+76,22/−3,90%. Geen gesimuleerde verliesgrensoverschrijding, wel twee negatieve stressjaren. Minder slagingen dan 1.3. Geen live-inbouw.
+
+## Ronde 79 — Vóór de order ruimte tot verliesgrenzen reserveren
+
+Concept in [concept-78](concept-78/). Reproduceer vanaf deze map met `bash concept-78/proef.sh high` en `bash concept-78/proef.sh x3`, bewaar de uitvoer als high.jsonl en x3.jsonl in concept-78. `node concept-78/controle.cjs` verifieert de tellingen. De bron voor markten en signalen is dezelfde als in ronde 77. Geen vervangende kosten. Nieuwe motor alleen voor onderzoek.
+
+De filter berekent wat bij alle bestaande stops overblijft inclusief verwachte stopafwijking. Per nieuwe order reserveert hij één procentpunt marge tot 5% dagverlies en 10% totaalverlies. Hij verkleint of weigert de order als die niet past. Het budget groeit niet mee met gerealiseerde winst. De schaduw blijft die van ronde 78. Getest met gezamenlijke stopruimte 3/3,5/4% na elke balk. In alle gevallen maximaal 0,80% gepland per positie en vier echte instapdagen per fase. Synthetische tests voor dag-, totaal- en gecombineerde risico's geslaagd.
+
+| Stopruimte | High | X3 | Minimum high / x3 |
+|---|---|---|---|
+| 3% | 22/27/48/22 | 12/25/42/22 | 22 / 12 |
+| 3,5% | 22/26/49/23 | 13/22/42/22 | 22 / 13 |
+| 4% | 22/24/49/24 | 6/23/42/23 | 22 / 6 |
+
+Geen uitval door de gemodelleerde verliesgrenzen. 3,5% gekozen voor controle op dezelfde prijzen. Bij high 120 van 244 tegen 123 voor 1.3. X3 99 tegen 110. Afzonderlijke jaarrekeningen 3,5% high +25,83/+44,32/+96,16/+31,86% en x3 +5,22/+34,18/+85,93/+12,35%. Maximaal gemodelleerd dagverlies 4% en maximaal verlies vanaf beginwaarde 7,80% over beide scenario's voor deze instelling. Geen garantie bij koerssprongen. De simulator kent de instapkoers al bij bepaling van de omvang. De naburige instellingen en het hergebruik van overlappende vensters geven onvoldoende zekerheid voor inzet. Geen EA-wijziging.

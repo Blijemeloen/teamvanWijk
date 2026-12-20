@@ -1,0 +1,6 @@
+high 3 22/27/48/22 min 22 som 119 grensuitval starts 0 jaar 39.98085/39.79164/97.34974/17.30714 dag 4 totaal 7.72325 risico 0.8
+high 3.5 22/26/49/23 min 22 som 120 grensuitval starts 0 jaar 25.82829/44.32195/96.16323/31.85577 dag 4 totaal 7.71441 risico 0.8
+high 4 22/24/49/24 min 22 som 119 grensuitval starts 0 jaar 31.39483/45.28794/102.61254/37.35934 dag 4.01339 totaal 7.71441 risico 0.8
+x3 3 12/25/42/22 min 12 som 101 grensuitval starts 0 jaar -5.13595/26.70794/75.63792/-3.90372 dag 4 totaal 7.82413 risico 0.8
+x3 3.5 13/22/42/22 min 13 som 99 grensuitval starts 0 jaar 5.21758/34.17901/85.92923/12.35116 dag 4 totaal 7.79645 risico 0.8
+x3 4 6/23/42/23 min 6 som 94 grensuitval starts 0 jaar 30.35002/31.89031/79.36702/12.59299 dag 4.02215 totaal 7.79645 risico 0.8
