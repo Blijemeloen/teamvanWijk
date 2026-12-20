@@ -1,0 +1,32 @@
+M15 high basis 14/14/43/16 min 14 jaar -5.72/24.24/73.86/23.74
+M5 high basis 15/14/46/17 min 14 jaar -5.74/27.14/77.76/25.79
+M15 x3 basis 7/7/41/16 min 7 jaar -5.93/7.85/64.59/16.64
+M5 x3 basis 5/9/43/16 min 5 jaar -5.93/11/66.95/21.05
+M15 high geen 0/4/27/9 min 0 jaar -0.66/10.55/52.89/4.29
+M15 high top 1/11/30/9 min 1 jaar -5.87/16.55/52.49/15.79
+M15 high laat 11/10/35/13 min 10 jaar -4.84/22.12/56.51/22.48
+M15 x3 geen 0/4/16/11 min 0 jaar -4.81/0.93/40.2/2.63
+M15 x3 top 0/6/28/9 min 0 jaar -6.62/7/45.04/11.18
+M15 x3 laat 1/8/34/13 min 1 jaar -5.86/13.29/47.93/18.77
+M15 high vroeg 8/10/43/16 min 8 jaar -5.75/20.26/69.15/23.54
+M15 high afbouw 9/6/38/14 min 6 jaar -1.23/10.95/62.89/10.97
+M15 high tempo 10/10/45/15 min 10 jaar -5.82/15.27/73.63/21.16
+M15 x3 vroeg 6/8/41/16 min 6 jaar -5.97/10.14/67.39/14.57
+M15 x3 afbouw 3/4/36/10 min 3 jaar -5.88/6.6/53.12/11.73
+M15 x3 tempo 4/6/35/15 min 4 jaar -6.01/6.58/60.34/21.93
+2023 M15 high bijgekocht -4.351 totaal -5.72
+2024 M15 high bijgekocht 15.654 totaal 24.24
+2025 M15 high bijgekocht 33.348 totaal 73.86
+2026 M15 high bijgekocht 14.045 totaal 23.74
+2023 M5 high bijgekocht -4.304 totaal -5.74
+2024 M5 high bijgekocht 19.285 totaal 27.14
+2025 M5 high bijgekocht 34.035 totaal 77.76
+2026 M5 high bijgekocht 14.744 totaal 25.79
+2023 M15 x3 bijgekocht -3.988 totaal -5.93
+2024 M15 x3 bijgekocht 11.672 totaal 7.85
+2025 M15 x3 bijgekocht 31.777 totaal 64.59
+2026 M15 x3 bijgekocht 11.072 totaal 16.64
+2023 M5 x3 bijgekocht -4.265 totaal -5.93
+2024 M5 x3 bijgekocht 15.195 totaal 11
+2025 M5 x3 bijgekocht 31.532 totaal 66.95
+2026 M5 x3 bijgekocht 13.292 totaal 21.05

@@ -157,3 +157,9 @@
 ## Ronde 63 — Risico verdelen over instappen
 
 - `bash o2/p82.sh M15` (o2/p82-M15.txt). Vroeg vermenigvuldigt de vier trendgewichten met 1,25/1,25/0,75/0,75. Afbouw met 1/0,75/0,5/0,25. Tempo halveert alleen bijplaatsen als het uurslot hoogstens halverwege de oudste open instap en de hoogste prijs sinds die instap ligt. Alleen volledige volgende uren, zonder nieuwe top ook halveren. De rest van de simulatie blijft gelijk. Hoogste geplande trendrisico vóór afremmen bij vroeg is 0,70% × 0,70 × 1,25 = 0,6125%. Controles op gewichten en grenswaarden geslaagd.
+- High vroeg 8/10/43/16, afbouw 9/6/38/14 en tempo 10/10/45/15. X3 vroeg 6/8/41/16, afbouw 3/4/36/10 en tempo 4/6/35/15. Afbouw beperkt in 2023 het verlies bij high tot −1,23% maar bij x3 resteert −5,88%. Geen verbetering van het zwakste jaar in slagingsaantallen.
+
+## Ronde 64 — Aansluiting jaarrekening en starttellingen
+
+- `node o2/p83.cjs` (o2/p83-resultaat.txt). Alle 16 jaarrekeningen komen op twee decimalen overeen met ronde 52. Ook na afronding per groep klopt de optelling binnen 0,009 procentpunt. Alle 64 startjaartellingen van de zes proeven en de referenties bevatten 61 starts. De bijdrage van bijkopen is op beide roosters onder beide kostenmodellen negatief in 2023 en positief in 2024–2026. Dezelfde historische prijzen, 2026 t/m 18 december. Geen onafhankelijke demo of wijziging van de EA.
+- Vervolg: splits de trendseries naar vooraf meetbare uitbraaksterkte. Onderzoek of een terugval onder het eerste uitbraakniveau binnen enkele uren een bruikbaar signaal is om de hele reeks te beëindigen. Vergelijk ook normale stopuitvoering met de fijnere M5-uitvoering en toets alle jaren samen zonder selectie per jaar.
