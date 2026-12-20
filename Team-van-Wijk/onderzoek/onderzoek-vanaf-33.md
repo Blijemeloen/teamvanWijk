@@ -132,3 +132,14 @@
 
 - `bash o2/p77.sh M15` (o2/p77-M15.txt). Oorspronkelijke A-richting op elke signaaldag afzonderlijk op M15 volgen vanaf de geplande opening. Vast high-kostenmodel en fase 2 instellingen, geen andere posities, stop en commissie begroot. Meet tot het einde van de serverdag. Als de laatste twintig beschikbare afgesloten dagproeven samen hoogstens nul opleveren, pauzeer A of halveer het gewicht van 0,8 naar 0,4. Ook tijdens een pauze doorrekenen. Geen rem vóór twintig complete waarnemingen. Dezelfde beslissingen bij x3. Eerste fase kan een ander koersdoel gebruiken.
 - 347 van 884 potentiële signalen geremd. Bij afkappen vóór 2025 dezelfde keuzes voor alle 418 eerdere signalen. Synthetische risicocontrole geslaagd. High pauze 14/4/39/19, half 15/6/40/16. Vooral 2024 verslechtert.
+- X3 pauze 15/4/36/16, half 16/4/38/16. In beide gevallen 2023 negatief in de jaarproef. Beide varianten afgewezen.
+
+## Ronde 59 — Richting scheiden van de trendpositie
+
+- `bash o2/p78.sh M15` (o2/p78-M15.txt). Behoud T en V. Laat bij A uitsluitend koop, uitsluitend verkoop of beide richtingen toe zolang er geen T open is en anders alleen koop (geenHedge). Die laatste optie controleert enkel de nieuwe ochtendaanvraag. Zij voorkomt geen later tegengestelde order of tegengestelde V-positie. Synthetische tests voor alle drie de gevallen.
+- High koop 13/25/45/5, verkoop 9/5/41/16 en geenHedge 5/29/43/10. X3 koop 12/22/43/5, verkoop 0/1/40/15 en geenHedge 8/25/42/18. GeenHedge verbetert bij x3 alle vier de aantallen tegenover ronde 52 maar verliest onder high negen successen in 2023 en zes in 2026. Jaarproef 2023 −5,84% en −5,94%. Geen robuuste verbetering.
+
+## Ronde 60 — Telcontrole en overlap
+
+- `node o2/p79.cjs` (o2/p79-resultaat.txt). Alle 18 vaste configuraties inclusief twee referenties bevatten 61 starts in elk jaar. Geen van de acht nieuwe regels verbetert het minimum bij high. Dagrooster inclusief laatste beschikbare koersen t/m 18 december 2026. Naburige volledige 90-dagenvensters delen 83–84 dagen in 2023–2025 en 85–86 dagen in 2026. Uit 244 starts zijn maximaal 15 onderling niet-overlappende volledige vensters te kiezen, berekend op volgorde van vroegste einddatum bij gelijke lengte. Dit is geen statistisch aantal onafhankelijke proeven. Vroege afronding verkort de feitelijke handelsperioden en de schaduw gebruikt gedeelde historie.
+- Geen onafhankelijke demo of nieuwe koersen. Geen aanpassing aan de geïnstalleerde tactieken. Vervolg kan meetbaar onderscheid maken tussen tijdverlies door de eerste trendinstap en verlies door bijplaatsen. Test bijplaatsen op hernieuwde uitbraak van de vorige top na een terugval in plaats van alleen afstand vanaf de laatste instap, met dezelfde risico- en kostengrenzen.
