@@ -8,15 +8,16 @@ assert(['high','x3'].includes(cost)&&[3,3.5,4].includes(cap));
 const DAY=864e5,end=Date.UTC(2026,11,19);
 const trend=(N,U,tag)=>donH({N,X:24,sk:3,U,step:1,tf:0,both:false,tag});
 const M=MK.XAU.M();
-const align=process.argv[6]==='align',dedup=align||process.argv[6]==='dedup';
+const fine=process.argv[6]==='fine',align=process.argv[6]==='align',dedup=fine||align||process.argv[6]==='dedup';
 const rawB=MK.BTC5.M();
 const cut=dedup?require(src+'mt5c.cjs').load('BTCUSD','M15')[0].t:0;
 const feed=dedup?require('./gelijk110.cjs').sync(M,rawB,cut,align):{G:M,B:rawB};
 const {P}=api([{name:'XAU',H:MK.XAU.H(),M:feed.G,cfg:MK.XAU,w:1,
  S:combo([wrap(trend(48,4,'T'),.7),wrap(gptA({M,N:120,thr:2}),.8)])},
- {name:'BTC5',H:MK.BTC5.H(),M:feed.B,cfg:MK.BTC5,w:.5,S:combo([wrap(trend(96,3,'B'),1)])}]);
+ {name:'BTC5',syncUntil:fine?feed.stats.change:0,H:MK.BTC5.H(),M:feed.B,cfg:MK.BTC5,w:.5,S:combo([wrap(trend(96,3,'B'),1)])}]);
 if(dedup){
  P.feed=feed.stats;
+ if(fine)P.fineUntil=feed.stats.change;
  P.aligned=align;
  P.originalGold=M;
 }

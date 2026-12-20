@@ -6,10 +6,14 @@ const CM={real:{k:1,slip:.00002},high:{k:1.6,slip:.00006},x3:{k:2.5,slip:.0001},
 function prep(markets){// markets: [{name,H,M,cfg,S,w}]
  for(const m of markets){const H=m.H,M=m.M;m.hIdx=new Int32Array(M.length);m.last=new Uint8Array(M.length);let j=0;for(let k=0;k<M.length;k++){const ht=Math.floor(M[k].t/HR)*HR;while(j+1<H.length&&H[j+1].t<=ht)j++;m.hIdx[k]=H[j].t===ht?j:-1}
   for(let k=0;k<M.length;k++){m.last[k]=(k+1>=M.length||Math.floor(M[k+1].t/HR)!==Math.floor(M[k].t/HR))?1:0}m.ctx=m.S.init(H,{})}
- const T=[...new Set(markets.flatMap(m=>m.M.map(b=>b.t)))].sort((a,b)=>a-b);const ptr=markets.map(m=>{const a=new Int32Array(T.length).fill(-1);let j=0;for(let k=0;k<T.length;k++){while(j<m.M.length&&m.M[j].t<T[k])j++;if(j<m.M.length&&m.M[j].t===T[k])a[k]=j}return a});return {T,ptr,markets}}
+ const T=[...new Set(markets.flatMap(m=>m.syncUntil?m.M.flatMap(b=>b.t<m.syncUntil?[b.t,b.t+900000]:[b.t]):m.M.map(b=>b.t)))].sort((a,b)=>a-b);const ptr=markets.map(m=>{const a=new Int32Array(T.length).fill(-1);let j=0;for(let k=0;k<T.length;k++){while(j<m.M.length&&m.M[j].t<T[k])j++;if(j<m.M.length&&m.M[j].t===T[k])a[k]=j}return a});return {T,ptr,markets}}
 function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,markets}=P;let closing=false,bal=100,pos=[],days=new Set(),ref=100,cur=-1;const locks=[];const orders=markets.map(()=>[]);const lastC=markets.map(()=>null);
+ // Concept 111. Bewaar het BTC-dieptepunt tot het tweede goudkwartier.
+ let carryTime=-1,carryBTC=-1,carryLoss=0,carryBalance=0;
  const spread=(m,b)=>(m.cfg.sp?m.cfg.sp(b):m.cfg.sf*b.c)*(C.sp??C.k);
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY);
+  const fine=t<P.fineUntil,early=fine&&t%1800000===0;
+  const late=fine&&t===carryTime;
   if(dy!==cur){if(cur>=0){const nd=dy-cur,tri=new Date(t).getUTCDay()===4?2:0;for(const p of pos){const m=markets[p.m];const n=m.name==='XAU'?nd+tri:nd;const swap=p.u*(lastC[p.m]??p.e)*(p.d>0?m.cfg.swL:m.cfg.swS)*n*(o.swK||1);bal-=swap;if(o.book)p.net-=swap}
     if(o.payout){o._last=o._last??dy;const pb=100+(o.pbuf||0);if(dy-o._last>=14&&bal>pb){
      if(o.flatOnly&&pos.length){o.deferred=(o.deferred||0)+1}
@@ -47,6 +51,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   }
   let worstAdj=0;const touched=[];
   for(let mi=0;mi<markets.length;mi++){const j=ptr[mi][k];if(j<0)continue;const m=markets[mi],b=m.M[j],s=spread(m,b);touched.push(mi);
+   if(early&&mi===1)carryBalance=bal;
    if(m._hNext!=null&&j===0)continue;
    if(m.groupExit&&pos.length)pos=pos.filter(p=>{
     if(p.m!==mi||!p.exitNext)return true;
@@ -80,7 +85,8 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
     if(o.skip&&m.name==="XAU"&&o.skip(od,pos,mi))continue;
     let rk;
     if(!o.preplan){
-    let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({tag:od.tag,mi,bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t});const rr=(target===5&&o.r2)?o.r2:o.r;rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*bal/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(rk<=.02)continue;
+    const sizing=late&&carryBTC>=0&&mi===0?carryBalance:bal;
+    let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({tag:od.tag,mi,bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t});const rr=(target===5&&o.r2)?o.r2:o.r;rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*sizing/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(rk<=.02)continue;
     if(o.guard){
      const left=ruimte(bal,ref,pos,C.slip);
      if(rk>left){rk=left;o.stats.beperkt++}
@@ -106,13 +112,21 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(m.reentry)for(const p of pos)if(p.m===mi&&p.group)p.group.peak=Math.max(p.group.peak??p.group.level,b.h);
    lastC[mi]=b.c;m._b=b;m._s=s}
   // equity-dieptepunt over het hele account (open posities op markten zonder bar nu: laatste slot)
+  if(early){carryTime=t+900000;carryBTC=ptr[1][k];carryLoss=0}
   let worst=bal;for(const p of pos){const m=markets[p.m],b=ptr[p.m][k]>=0?m._b:null,s=m._s||0;const adv=b?(p.d>0?Math.max(b.l,p.sl):Math.min(b.h+s,p.sl)):(lastC[p.m]+(p.d<0?s:0));let execution=adv;
    if(o.gaps&&b&&(p.d>0?b.l<=p.sl:b.h+s>=p.sl)){
     const raw=p.d>0?Math.min(p.sl,b.o):Math.max(p.sl,b.o+s);
     execution=raw*(1-p.d*C.slip);
     if(raw!==p.sl)o.stats.gaps++;
    }
+   // BTC heeft hier alleen longposities met stop en zonder koersdoel.
+   // Gesloten stops zijn al in het saldo van kwartier twee verwerkt.
+   if(early&&p.m===1&&b){
+    if(p.d!==1||p.tp)throw Error('Alleen BTC-trend zonder winstdoel ondersteund');
+    if(b.l>p.sl)carryLoss+=p.u*(b.c-execution);
+   }
    worst+=p.u*(execution-p.e)*p.d}
+  if(late)worst-=carryLoss;
   if(o.stats){
    o.stats.dag=Math.max(o.stats.dag,ref-worst);
    o.stats.totaal=Math.max(o.stats.totaal,100-worst);
@@ -122,6 +136,10 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);if(o.events)o.events.push([target,t,"stop",p.tag,x]);if(o.book)p.close=x;bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){if(o.events)o.events.push([target,t,"tp",p.tag,p.tp]);if(o.book)p.close=p.tp;bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;
   if(o.eqStop&&pos.length&&worst<=ref*(1-o.eqStop/100)){bal=worst;pos=[];o._stopDay=dy;o._stops=(o._stops||0)+1;if(o.dbg&&o._stops<=6)console.log("STOP",new Date(t).toISOString(),"ref",ref.toFixed(2),"worst",worst.toFixed(2),"pos",pos.length);for(const q of orders)q.length=0}
   const eq=bal+pos.reduce((s,p)=>{const m=markets[p.m];return s+p.u*((p.d>0?lastC[p.m]:lastC[p.m]+(m._s||0))-p.e)*p.d},0);
+  if(early)continue;
+  // Geef de BTC-uurbalk pas vrij bij het gezamenlijke tijdstip.
+  if(late&&carryBTC>=0)touched.push(1);
+  const decisionIndex=mi=>late&&mi===1?carryBTC:ptr[mi][k];
   if(o.measure)o.measure(t,eq,o._paid||0);
   if(o.audit){o.audit.eq=eq;o.audit.peak=Math.max(o.audit.peak??100,eq)}
   if(closing)continue;
@@ -146,7 +164,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   if(eq>=100+target&&!o.strictDays){const extra=Math.max(0,4-days.size);return {res:1,t:t+extra*1.4*DAY}}
   // uurslot per markt: strategie
   if(o.eqCap&&pos.length&&(!o.quarterCap||quarter)){const px=p=>lastC[p.m]+(p.d<0?(markets[p.m]._s||0):0);const open=pos.reduce((q,p)=>q+p.u*Math.max(0,(px(p)-p.sl)*p.d),0),cap=(o.lock&&eq>=100+target*o.lock?o.eqCap/2:o.eqCap)*(o.fixedBudget?Math.min(100,eq):eq)/100;if(open>cap){if(o.events)o.events.push([target,t,"cap",cap/open]);const f=cap/open;for(const p of pos){const dist=(px(p)-p.sl)*p.d;if(dist>0){p.sl=px(p)-p.d*dist*f}}o._tight=(o._tight||0)+1}}
-  for(const mi of touched){const m=markets[mi],j=ptr[mi][k];if(!m.last[j])continue;const hi=m.hIdx[j];if(hi<0)continue;const H=m.H,b=H[hi],s=m._s;
+  for(const mi of touched){const m=markets[mi],j=decisionIndex(mi);if(!m.last[j])continue;const hi=m.hIdx[j];if(hi<0)continue;const H=m.H,b=H[hi],s=m._s;
    if(locks[mi]&&m.reentry==='top'&&b.c>locks[mi].peak)locks[mi]=null;
    const mine=pos.filter(p=>p.m===mi);
    if(m.S.manage)for(const p of mine){const ns=m.S.manage(H,hi,p,m.ctx);if(ns!=null)p.sl=p.d>0?Math.max(p.sl,ns):Math.min(p.sl,ns)}
@@ -154,8 +172,8 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    orders[mi]=(m.S.orders(H,hi,m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)})||[])
    if(P.hourAudit)for(const d of orders[mi])d.expires=(Math.floor(t/HR)+2)*HR;
   }
-  for(const mi of touched){const m=markets[mi];if(!m.S.sub)continue;const add=m.S.sub(m.M,ptr[mi][k],m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)});if(add&&add.length)orders[mi]=orders[mi].filter(x=>!x._done).concat(add)}
-  if(o.preplan&&touched.some(mi=>markets[mi].last[ptr[mi][k]]))vooraf.plan({orders,markets,lastC,bal,ref,pos,C,o,t,target});
+  for(const mi of touched){const m=markets[mi];if(!m.S.sub)continue;const add=m.S.sub(m.M,decisionIndex(mi),m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)});if(add&&add.length)orders[mi]=orders[mi].filter(x=>!x._done).concat(add)}
+  if(o.preplan&&touched.some(mi=>markets[mi].last[decisionIndex(mi)]))vooraf.plan({orders,markets,lastC,bal,ref,pos,C,o,t,target});
  }
  if(o.book)for(const p of pos)p.close=lastC[p.m]+(p.d<0?markets[p.m]._s:0);
  return {res:0}}
