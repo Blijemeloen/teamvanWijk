@@ -77,7 +77,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   // Optionele onderzoekstoets: alleen slagen met vier feitelijke instapdagen.
   // Geen verzonnen dagen toevoegen. De portefeuille blijft tot dan doorhandelen.
   const quarter=(t+300000)%900000===0;
-  if(eq>=100+target&&o.strictDays&&days.size>=4&&(!o.quarterTarget||quarter)){
+  if(!o.continueAfterTarget&&eq>=100+target&&o.strictDays&&days.size>=4&&(!o.quarterTarget||quarter)){
    if(o.events)o.events.push([target,t,"doel"]);
    return {res:1,t,days:days.size};
   }
