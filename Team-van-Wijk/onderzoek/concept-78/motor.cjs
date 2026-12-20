@@ -7,7 +7,7 @@ function prep(markets){// markets: [{name,H,M,cfg,S,w}]
  for(const m of markets){const H=m.H,M=m.M;m.hIdx=new Int32Array(M.length);m.last=new Uint8Array(M.length);let j=0;for(let k=0;k<M.length;k++){const ht=Math.floor(M[k].t/HR)*HR;while(j+1<H.length&&H[j+1].t<=ht)j++;m.hIdx[k]=H[j].t===ht?j:-1}
   for(let k=0;k<M.length;k++){m.last[k]=(k+1>=M.length||Math.floor(M[k+1].t/HR)!==Math.floor(M[k].t/HR))?1:0}m.ctx=m.S.init(H,{})}
  const T=[...new Set(markets.flatMap(m=>m.M.map(b=>b.t)))].sort((a,b)=>a-b);const ptr=markets.map(m=>{const a=new Int32Array(T.length).fill(-1);let j=0;for(let k=0;k<T.length;k++){while(j<m.M.length&&m.M[j].t<T[k])j++;if(j<m.M.length&&m.M[j].t===T[k])a[k]=j}return a});return {T,ptr,markets}}
-function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,markets}=P;let bal=100,pos=[],days=new Set(),ref=100,cur=-1;const locks=[];const orders=markets.map(()=>[]);const lastC=markets.map(()=>null);
+function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,markets}=P;let closing=false,bal=100,pos=[],days=new Set(),ref=100,cur=-1;const locks=[];const orders=markets.map(()=>[]);const lastC=markets.map(()=>null);
  const spread=(m,b)=>(m.cfg.sp?m.cfg.sp(b):m.cfg.sf*b.c)*(C.sp??C.k);
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY);
   if(dy!==cur){if(cur>=0){const nd=dy-cur,tri=new Date(t).getUTCDay()===4?2:0;for(const p of pos){const m=markets[p.m];const n=m.name==='XAU'?nd+tri:nd;const swap=p.u*(lastC[p.m]??p.e)*(p.d>0?m.cfg.swL:m.cfg.swS)*n*(o.swK||1);bal-=swap;if(o.book)p.net-=swap}
@@ -20,6 +20,22 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
       if(o.pays)o.pays.push({dy,amount:bal-pb,open:pos.length,interval:dy-o._last});
       o._paid=(o._paid||0)+(bal-pb);bal=pb;o._last=dy}}}}
    cur=dy;ref=Math.max(bal,bal+pos.reduce((s,p)=>s+p.u*((lastC[p.m]??p.e)-p.e)*p.d-(p.d<0?p.u*p.sp0:0),0));if(o.rec)o.rec.push([dy,ref,o._wmin??ref]);o._wmin=ref}
+  if(closing){
+   pos=pos.filter(p=>{
+    const j=ptr[p.m][k];
+    if(j<0)return true;
+    const m=markets[p.m],b=m.M[j];
+    const px=(b.o+(p.d<0?spread(m,b):0))*(1-p.d*C.slip);
+    bal+=p.u*(px-p.e)*p.d;
+    if(o.book)p.close=px;
+    return false;
+   });
+   if(!pos.length){
+    closing=false;
+    if(bal<100+target)o.stats.shortfall++;
+    else if(bal>ref-5&&bal>90)return {res:1,t,days:days.size,settled:bal};
+   }
+  }
   if(o.expireGold)for(const d of orders[0]){
    if(!d._done&&d.plan&&d.type==='stop'&&t>=(Math.floor(d.plan.t/HR)+2)*HR){
     d._done=true;o.stats.expired++;
@@ -104,12 +120,24 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   const eq=bal+pos.reduce((s,p)=>{const m=markets[p.m];return s+p.u*((p.d>0?lastC[p.m]:lastC[p.m]+(m._s||0))-p.e)*p.d},0);
   if(o.measure)o.measure(t,eq,o._paid||0);
   if(o.audit){o.audit.eq=eq;o.audit.peak=Math.max(o.audit.peak??100,eq)}
+  if(closing)continue;
   // Optionele onderzoekstoets: alleen slagen met vier feitelijke instapdagen.
   // Geen verzonnen dagen toevoegen. De portefeuille blijft tot dan doorhandelen.
   const quarter=(t+300000)%900000===0;
   if(!o.continueAfterTarget&&eq>=100+target&&o.strictDays&&days.size>=4&&(!o.quarterTarget||quarter)){
+   if(o.settle){
+    const sync=t>=o.m15from||t%1800000===900000;
+    const reserve=o.reserve?pos.reduce((v,p)=>v+p.u*lastC[p.m]*C.slip,0):0;
+    if(sync&&eq>=100+target+reserve){
+     if(!pos.length)return {res:1,t,days:days.size,settled:bal};
+     closing=true;o.stats.attempts++;
+     for(const list of orders)list.length=0;
+     continue;
+    }
+   }else{
    if(o.events)o.events.push([target,t,"doel"]);
    return {res:1,t,days:days.size};
+   }
   }
   if(eq>=100+target&&!o.strictDays){const extra=Math.max(0,4-days.size);return {res:1,t:t+extra*1.4*DAY}}
   // uurslot per markt: strategie
