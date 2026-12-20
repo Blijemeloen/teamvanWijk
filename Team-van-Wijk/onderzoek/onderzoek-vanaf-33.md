@@ -76,3 +76,12 @@
 
 - `node o2/p65.cjs` (o2/p65-resultaat.txt). Alle 28 configuraties uit p51/54/59/61/62/63 hebben vier jaren met elk 61 opgetelde uitkomsten. De jaartellingen stemmen overeen met de tekstsamenvattingen. Jaarpercentages zijn aparte simulaties, 2026 t/m 18 december. Conclusies blijven verkennend wegens hergebruik van dezelfde startdatums en prijzen. Tactieken ongewijzigd.
 - Volgende stap is om de prijsafwijking bij stopinstappen apart van die bij beschermende stops te toetsen en een instap op bevestigd uurslot te vergelijken met de bestaande trendstop. Gebruik ongewijzigde risicolimiet en vergelijk per jaar met de overeenkomstige basis.
+
+## Ronde 48 — Prijsafwijking bij openen en sluiten
+
+- `bash o2/p66.sh` (o2/p66-resultaat.txt). Verhoog bij high de ongunstige prijsafwijking van 0,006% naar 0,01% voor alleen stopinstappen of alleen beschermende stops, op goud en BTC inclusief schaduw. Gelijke 61 starts per jaar en vaste 90 kalenderdagen als ronde 32. Referenties uit p51, p59 en p62.
+- Alleen instap basis 18/24/39/20 en terugkeer 19/24/41/20. Alleen uitstap basis 18/24/38/20 en terugkeer 20/24/40/20. Het voordeel van de extra terugkeerregel in aantallen over alle starts is +5 bij high, +3 bij alleen duurdere stopinstap, +4 bij alleen duurdere stopuitstap en +1 bij beide. De extra regel gebruikt zelf een marktinstap. Ook de andere posities en schaduw veranderen. Geen eenduidige verklaring door één kostenpost.
+
+## Ronde 49 — Goudtrend pas na bevestigd uurslot
+
+- `bash o2/p67.sh` (o2/p67-resultaat.txt). Vergelijk met de mix zonder terugkeerregel. Voor eerste positie, bijplaatsen of beide moet het H1-slot boven de instapgrens liggen die volgt uit het vorige uur. Voor bijplaatsen met de huidige open posities. Geen signaal als beide uren niet aansluiten. Instap op de volgende beschikbare opening inclusief spread en dezelfde prijsafwijking als een stopinstap. Stop blijft op het niveau van het berekende ordervoorstel. Synthetische tests voor gelijk slot, ontbrekend uur, afkapping en bijplaatsen.

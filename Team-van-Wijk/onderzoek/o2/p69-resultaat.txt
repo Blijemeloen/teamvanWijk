@@ -1,0 +1,4 @@
+2023 {"n":199,"missing":0,"delay":3,"roll":3,"none":0,"invalid":0}
+2024 {"n":271,"missing":0,"delay":11,"roll":11,"none":0,"invalid":0}
+2025 {"n":367,"missing":0,"delay":10,"roll":10,"none":0,"invalid":0}
+2026 {"n":190,"missing":0,"delay":6,"roll":6,"none":0,"invalid":0}

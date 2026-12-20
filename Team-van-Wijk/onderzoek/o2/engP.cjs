@@ -1,6 +1,6 @@
 // Portefeuille-motor: meerdere markten op één FTMO-account. Beslissen per markt op het H1-slot, uitvoeren op M15. Dagverlies 5% / max 10% over het hele account.
 const DAY=864e5,HR=36e5;
-const CM={real:{k:1,slip:.00002},high:{k:1.6,slip:.00006},x3:{k:2.5,slip:.0001},spreadOnly:{k:1.6,sp:2.5,slip:.00006},commissionOnly:{k:1.6,fee:2.5,slip:.00006},slipOnly:{k:1.6,slip:.0001}};
+const CM={real:{k:1,slip:.00002},high:{k:1.6,slip:.00006},x3:{k:2.5,slip:.0001},spreadOnly:{k:1.6,sp:2.5,slip:.00006},commissionOnly:{k:1.6,fee:2.5,slip:.00006},slipOnly:{k:1.6,slip:.0001},entryOnly:{k:1.6,slip:.00006,entry:.0001},exitOnly:{k:1.6,slip:.0001,entry:.00006}};
 function prep(markets){// markets: [{name,H,M,cfg,S,w}]
  for(const m of markets){const H=m.H,M=m.M;m.hIdx=new Int32Array(M.length);m.last=new Uint8Array(M.length);let j=0;for(let k=0;k<M.length;k++){const ht=Math.floor(M[k].t/HR)*HR;while(j+1<H.length&&H[j+1].t<=ht)j++;m.hIdx[k]=H[j].t===ht?j:-1}
   for(let k=0;k<M.length;k++){m.last[k]=(k+1>=M.length||Math.floor(M[k+1].t/HR)!==Math.floor(M[k].t/HR))?1:0}m.ctx=m.S.init(H,{})}
@@ -16,12 +16,14 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(m._hNext!=null&&j===0)continue;
    if(m.ready&&!m.ready[j])orders[mi]=[];
    for(const od of orders[mi]){if(od._done)continue;let px=null;const L=od.dir>0;
-    if(od.type==='mkt')px=L?b.o+s:b.o;else if(od.type==='stop'){if(L&&b.h+s>=od.px)px=Math.max(od.px,b.o+s)*(1+C.slip);if(!L&&b.l<=od.px)px=Math.min(od.px,b.o)*(1-C.slip)}
+    if(od.type==="confirmed")px=(L?b.o+s:b.o)*(1+od.dir*(C.entry??C.slip));else if(od.type==='mkt')px=L?b.o+s:b.o;else if(od.type==='stop'){if(L&&b.h+s>=od.px)px=Math.max(od.px,b.o+s)*(1+(C.entry??C.slip));if(!L&&b.l<=od.px)px=Math.min(od.px,b.o)*(1-(C.entry??C.slip))}
     else if(od.type==='limit'){if(L&&b.l+s<od.px)px=Math.min(od.px,b.o+s);if(!L&&b.h>od.px)px=Math.max(od.px,b.o)}
     if(px==null)continue;od._done=true;if(o._stopDay===dy)continue;const dist=Math.abs(px-od.sl);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
     let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t});const rr=(target===5&&o.r2)?o.r2:o.r;let rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*bal/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(rk<=.02)continue;
     if(o.riskCap){const open=pos.reduce((q,p)=>q+p.u*Math.max(0,((lastC[p.m]??p.e)-p.sl)*p.d),0);if(open+rk>o.riskCap*bal/100){o._capped=(o._capped||0)+1;continue}}
-    let u=rk/dist;if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);bal-=u*px*m.cfg.com*(C.fee??C.k);pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:px,x:{},fresh:b.t,sp0:0});days.add(dy);if(o.events)o.events.push([target,t,"in",od.tag,px,u])}
+    // Vooraf begrote stopafwijking en instapcommissie. Geen garantie bij koerssprongen.
+    const extra=o.netRisk?Math.abs(od.sl)*C.slip+px*m.cfg.com*(C.fee??C.k):0;
+    let u=rk/(dist+extra);if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);bal-=u*px*m.cfg.com*(C.fee??C.k);pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:px,x:{},fresh:b.t,sp0:0});days.add(dy);if(o.events)o.events.push([target,t,"in",od.tag,px,u])}
    lastC[mi]=b.c;m._b=b;m._s=s}
   // equity-dieptepunt over het hele account (open posities op markten zonder bar nu: laatste slot)
   let worst=bal;for(const p of pos){const m=markets[p.m],b=ptr[p.m][k]>=0?m._b:null,s=m._s||0;const adv=b?(p.d>0?Math.max(b.l,p.sl):Math.min(b.h+s,p.sl)):(lastC[p.m]+(p.d<0?s:0));worst+=p.u*(adv-p.e)*p.d}
