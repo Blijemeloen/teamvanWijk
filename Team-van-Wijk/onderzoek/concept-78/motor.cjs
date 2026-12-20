@@ -40,7 +40,9 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    });
    if(locks[mi]&&m.reentry==='dag'&&dy>locks[mi].day)locks[mi]=null;
    if(m.ready&&!m.ready[j])orders[mi]=[];
-   for(const od of orders[mi]){if(od._done||(locks[mi]&&od.tag==='T'))continue;let px=null;const L=od.dir>0;
+   for(const od of orders[mi]){if(od._done||(locks[mi]&&od.tag==='T'))continue;
+    if(o.delayTrend&&od.tag==='T'&&t<(Math.floor(od.plan.t/HR)+1)*HR+900000){o.stats.skippedBars++;continue}
+    let px=null;const L=od.dir>0;
     if(od.type==="confirmed")px=(L?b.o+s:b.o)*(1+od.dir*(C.entry??C.slip));else if(od.type==='mkt')px=L?b.o+s:b.o;else if(od.type==='stop'){if(L&&b.h+s>=od.px)px=Math.max(od.px,b.o+s)*(1+(C.entry??C.slip));if(!L&&b.l<=od.px)px=Math.min(od.px,b.o)*(1-(C.entry??C.slip))}
     else if(od.type==='limit'){if(L&&b.l+s<od.px)px=Math.min(od.px,b.o+s);if(!L&&b.h>od.px)px=Math.max(od.px,b.o)}
     if(px==null)continue;od._done=true;if(o._stopDay===dy)continue;const dist=Math.abs(px-od.sl);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
