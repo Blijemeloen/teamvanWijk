@@ -1,6 +1,6 @@
 // Ronde 19: challenge binnen 90 d. Extra onderdelen + inhaalregel. JSON {r,a,mx,rem,cap,D,cost,gs,gsN,gsTf,bs,eth,aw,tw,bw}
 const {MK}=require('./mkt.cjs'),{api,phase}=require('./engP.cjs'),{donH,combo}=require('./stratH.cjs'),{gptA}=require('./stratA.cjs'),{wrap}=require('./cand2.cjs');
-const c=Object.assign({r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5},JSON.parse(process.argv[2]||'{}'));const DAY=864e5,endT=Date.UTC(2026,11,1);
+const c=Object.assign({r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5},JSON.parse(process.argv[2]||'{}'));const DAY=864e5,endT=Date.UTC(2026,11,c.through18===true?19:1);
 const shortOnly=s=>({...s,orders:(B,i,cc,a)=>(s.orders.call(s,B,i,cc,a)||[]).filter(o=>o.dir<0)});
 const XM=MK.XAU.M();const gold=[wrap(donH({N:48,X:24,sk:3,U:c.tu||4,step:c.ts||1,tf:c.ttf||0,both:false,tag:'T'}),c.tw),wrap(gptA({M:XM,N:120,thr:2}),c.aw)];
 if(c.gs)gold.push(wrap(shortOnly(donH({N:c.gsN,X:24,sk:3,U:2,step:1,tf:c.gsTf,tag:'S'})),c.gs));

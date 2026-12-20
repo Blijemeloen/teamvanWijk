@@ -1,0 +1,13 @@
+p47 controles OK
+strictDays=true ef=60 eg=0.5 gate=basis | 2023 20 | 2024 24 | 2025 46 | 2026 24 | 47% · min 20 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 gate=eerste | 2023 4 | 2024 20 | 2025 36 | 2026 17 | 32% · min 4 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 gate=portefeuille | 2023 1 | 2024 19 | 2025 33 | 2026 18 | 29% · min 1 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 gate=half | 2023 17 | 2024 24 | 2025 35 | 2026 20 | 39% · min 17 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 gate=goud | 2023 21 | 2024 24 | 2025 32 | 2026 18 | 39% · min 18 · verlies 0.0%
+strictDays=true ef=60 eg=0.5 gate=btc | 2023 12 | 2024 22 | 2025 46 | 2026 23 | 42% · min 12 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 gate=basis | 2023 16 | 2024 23 | 2025 40 | 2026 24 | 42% · min 16 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 gate=eerste | 2023 1 | 2024 22 | 2025 33 | 2026 18 | 30% · min 1 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 gate=portefeuille | 2023 0 | 2024 16 | 2025 28 | 2026 17 | 25% · min 0 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 gate=half | 2023 6 | 2024 22 | 2025 33 | 2026 18 | 32% · min 6 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 gate=goud | 2023 9 | 2024 24 | 2025 33 | 2026 18 | 34% · min 9 · verlies 0.0%
+cost=x3 strictDays=true ef=60 eg=0.5 gate=btc | 2023 3 | 2024 16 | 2025 39 | 2026 22 | 33% · min 3 · verlies 0.0%

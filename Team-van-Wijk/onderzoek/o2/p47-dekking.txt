@@ -1,0 +1,8 @@
+XAU 2023 {"uren":5894,"onvolledig":12,"afwijkend":0,"zonderH1":0,"buitenEinddatum":0}
+XAU 2024 {"uren":5933,"onvolledig":10,"afwijkend":0,"zonderH1":0,"buitenEinddatum":0}
+XAU 2025 {"uren":5911,"onvolledig":10,"afwijkend":0,"zonderH1":0,"buitenEinddatum":0}
+XAU 2026 {"uren":5408,"onvolledig":7,"afwijkend":0,"zonderH1":0,"buitenEinddatum":1288}
+BTC5 2023 {"uren":8447,"onvolledig":30,"afwijkend":0,"zonderH1":0,"buitenEinddatum":0}
+BTC5 2024 {"uren":8486,"onvolledig":9,"afwijkend":0,"zonderH1":0,"buitenEinddatum":0}
+BTC5 2025 {"uren":8591,"onvolledig":5,"afwijkend":0,"zonderH1":0,"buitenEinddatum":0}
+BTC5 2026 {"uren":7968,"onvolledig":8,"afwijkend":0,"zonderH1":0,"buitenEinddatum":1777}
