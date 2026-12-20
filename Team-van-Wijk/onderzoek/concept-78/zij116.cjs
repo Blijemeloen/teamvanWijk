@@ -1,5 +1,6 @@
 // Concept 116. Meet de afgelegde weg en de wisselingen rond de gemiddelde slotprijs.
 const H=3600000;
+const middle=require('./midden118.cjs');
 function band(B,i,times){
  if(i<47)return null;
  const from=i-47;
@@ -26,6 +27,7 @@ function band(B,i,times){
  return flips>=4?{mid,lo,hi}:null;
 }
 function apply(mode,list,acct,zone,bar,stats){
+ if(mode==='middle')return middle.apply(list,acct,zone,bar,stats);
  if(mode==='keep'||!zone||acct.target!==10)return list;
  if(mode==='cap2'){
   return list.map(d=>{

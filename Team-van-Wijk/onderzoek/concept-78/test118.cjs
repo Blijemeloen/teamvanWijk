@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const {order,apply}=require('./midden118.cjs');
+const z={lo:90,mid:100,hi:110};
+const b={o:91,c:92,h:93,l:90},s={o:109,c:108,l:107,h:110};
+assert.deepEqual(order(z,b),{tag:'M',dir:1,px:93,sl:88,tp:100,type:'stop',risk:.4});
+assert.deepEqual(order(z,s),{tag:'M',dir:-1,px:107,sl:112,tp:100,type:'stop',risk:.4});
+for(const bar of [{...b,h:99},{...b,c:91},{...s,c:100},{...s,l:101}])assert(!order(z,bar));
+const t=[{tag:'T'}],a=[{tag:'A'}],stats={edits:0};
+const f=(target,pos,list=t)=>apply(list,{target,pos},z,b,stats);
+assert.equal(f(5,[]),t);
+assert.equal(f(10,t),t);
+assert.equal(f(10,[],a),a);
+assert.deepEqual(f(10,[],[]),[]);
+assert.deepEqual(f(10,[{tag:'M'}]),[]);
+assert.deepEqual(f(10,[]),[order(z,b)]);
+assert.equal(stats.edits,1);
+console.log('Beide richtingen, afstand, pauze, lopende positie en fase OK');

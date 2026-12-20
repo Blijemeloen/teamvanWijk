@@ -22,7 +22,7 @@ let shadow,blocked;
 const clock=!!P.hourAudit;
 const divergence=process.argv[6]==='divergence';
 const extend=process.argv[7]==='extend';
-const side=['keep','skip','cap2'].includes(process.argv[7])?process.argv[7]:null;
+const side=['keep','skip','cap2','middle'].includes(process.argv[7])?process.argv[7]:null;
 let sideStats;
 if(side)assert(process.argv[6]==='fine');
 const restart=process.argv[7]==='restart';
@@ -108,6 +108,13 @@ for(let y=2023;y<=2026;y++){
    }
    const r=start>=until?{res:0}:phase(P,at(start),until,target,{...options(challenge),restart,extend,book,settle,reserve,m15from,preplan:true,expireGold});
    for(const restore of undo)restore();
+   if(side==='middle'){
+    const filled=book.filter(p=>p.tag==='M');
+    if(target===10){
+     row.side.fills=filled.map(p=>({t:p.t,d:p.d,net:p.net+p.d*p.u*(p.close-p.e)}));
+     assert(row.side.fills.every(p=>Number.isFinite(p.net)));
+    }else assert(!filled.length);
+   }
    if(side&&target===10){
     row.side.gain=book.filter(p=>p.m===0).reduce((v,p)=>v+p.net+p.d*p.u*(p.close-p.e),0);
     assert(Number.isFinite(row.side.gain));
