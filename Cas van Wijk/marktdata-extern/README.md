@@ -12,6 +12,9 @@ Openbare data, gevonden op Hugging Face, omgezet naar hetzelfde formaat als een 
 | US100-fut_M5_servertijd.csv | Nasdaq 100 future (NQ), zelfde bron | 2023-01-03 – 2026-10-21 |
 | EURUSD-dukascopy_M5_servertijd.csv | Dukascopy, `Rogendo/forex-dukas-copy` | 2023-01-02 – 2026-08-12 |
 | USDJPY-dukascopy_M5_servertijd.csv | Dukascopy, zelfde bron | 2023-01-02 – 2026-08-12 |
+| XAGUSD-oanda_M5_servertijd.csv | Zilver, OANDA-CFD 1m, `bunqi/OANDA_XAGUSD_Silver` | 2023-01-03 – 2026-12-11 |
+| USOIL-oanda_M5_servertijd.csv | WTI-olie, OANDA-CFD 1m, `bunqi/OANDA_WTICOUSD_West-Texas-Oil` | 2023-01-03 – 2026-12-11 |
+| GBPJPY-oanda_M5_servertijd.csv | OANDA 1m, `bunqi/OANDA_GBPJPY_GBPJPY` | 2023-01-02 – 2026-12-11 |
 
 ## Beperkingen
 - **Alleen onderzoek.** De bron zegt "research and education only".
@@ -22,4 +25,6 @@ Openbare data, gevonden op Hugging Face, omgezet naar hetzelfde formaat als een 
 - **DAX (GER40) is niet opgenomen.** De bron mengt er een ander instrument doorheen en heeft per dag te weinig minuten.
 - **Eigen MT5-exports van FTMO blijven beter.** Als die er zijn, gaan die vóór deze bestanden.
 
-Opnieuw maken: `python3 -I omzetten.py <map-met-brondata> <uitmap>`, met pandas en pyarrow geïnstalleerd.
+- OANDA-sets hebben geen licentievermelding. Alleen voor eigen onderzoek gebruiken. De grote olie-sprongen op maandag zijn echte weekendgaten.
+
+Opnieuw maken: `python3 -I omzetten.py <map-met-brondata> <uitmap>` (OANDA: `omzetten-oanda.py <oanda-map> <uitmap>`), met pandas en pyarrow geïnstalleerd.

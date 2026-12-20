@@ -289,3 +289,29 @@
   - strictDays: high 28/28/48/26, x3 19/24/43/25.
 - Oordeel: kleine maar stabiele winst bij high (+2 à 3). Bij x3 ruis. Data zijn futures met geschatte kosten.
 - Kandidaat voor 1.4 zodra echte FTMO-US100-data (MT5-export met spread) dit bevestigen. Nog steeds ver van 52/61.
+
+## Ronde 79 — Zilver, olie en GBPJPY bovenop 1.3 (Claude)
+
+- **Data:** OANDA-CFD 1m-reeksen, omgezet naar M5 in servertijd (`../marktdata-extern/`). Zie `o2/mktX.cjs`.
+  - XAGUSD, WTI-olie (USOIL) en GBPJPY, januari 2023 – 11 december 2026.
+  - Geschatte spread: zilver 6 bp, olie 4 bp, GBPJPY 1 bp + commissie.
+- **Raster:** Donchian-trend per markt bovenop 1.3, long of beide richtingen × N48/96 × gewicht 0,2/0,4. Daarna combinaties met US100, D1-trendfilter tf50, en high en x3. Invoer in o2/p38-ronde79-invoer.txt.
+- **Uitkomsten bij high** (1.3 zelf: 25/27/51/26):
+
+| Variant | Zwakste jaar | Bijzonderheden |
+|---|---|---|
+| Zilver | 17–25 | — |
+| Olie | 13–20 | maakt 2023 zwak, tot 2,5% verloren accounts |
+| GBPJPY | 17–27 | beste: long N48 w0,4 = 27/27/43/28, maar 2025 zakt |
+| tf50-varianten | 17–22 | x3 10–18 |
+
+- **Combinaties met US100:**
+
+| Variant | High | x3 |
+|---|---|---|
+| US100 alleen | 30/29/50/28 | 21/26/44/26 |
+| + GBPJPY w0,2 | 28/28/48/28 | 21/28/40/24 |
+| + zilver | — | 2026 zakt naar 16 |
+| + zilver + GBPJPY | 28/27/50/26 | — |
+
+- **Oordeel:** geen van de drie markten helpt. Ze voegen geen eigen opbrengst toe in de zwakke periodes. US100-trend (ronde 78) blijft de enige kleine verbetering. Het plafond van het zwakste jaar ligt rond 28/61.

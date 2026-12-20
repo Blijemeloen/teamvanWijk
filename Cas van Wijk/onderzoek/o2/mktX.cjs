@@ -10,6 +10,10 @@ const MKX={
  US500:mk('US500-fut_M5_servertijd.csv',{sf:.0001,com:0,swL:.00016,swS:.00006}),
  US100:mk('US100-fut_M5_servertijd.csv',{sf:.0001,com:0,swL:.00016,swS:.00006}),
  EURUSD:mk('EURUSD-dukascopy_M5_servertijd.csv',{sf:.00003,com:.00003,swL:.00008,swS:.00002}),
- USDJPY:mk('USDJPY-dukascopy_M5_servertijd.csv',{sf:.00003,com:.00003,swL:0,swS:.0002})};
+ USDJPY:mk('USDJPY-dukascopy_M5_servertijd.csv',{sf:.00003,com:.00003,swL:0,swS:.0002}),
+ // OANDA-CFD's (ronde 79). Spread geschat naar FTMO: zilver ~0,025, olie ~0,03, GBPJPY ~1,5 pip.
+ XAGUSD:mk('XAGUSD-oanda_M5_servertijd.csv',{sf:.0006,com:0,swL:.0002,swS:.0001}),
+ USOIL:mk('USOIL-oanda_M5_servertijd.csv',{sf:.0004,com:0,swL:.0002,swS:.0002}),
+ GBPJPY:mk('GBPJPY-oanda_M5_servertijd.csv',{sf:.0001,com:.00003,swL:0,swS:.0002})};
 module.exports={MKX,agg,m5};
 if(require.main===module)for(const [k,v] of Object.entries(MKX)){const H=v.H(),M=v.M();const py={};for(const b of H){const y=new Date(b.t).getUTCFullYear();py[y]=(py[y]||0)+1}console.log(k,'H1',H.length,'M15',M.length,JSON.stringify(py))}
