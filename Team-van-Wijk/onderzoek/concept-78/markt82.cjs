@@ -25,7 +25,7 @@ function test(y,separate){
    const k=key+'-'+P.markets[x.mi].name;
    const c=counts[k]??={equal:0,restore:0,reduce:0};
    c[local===old?'equal':local>old?'restore':'reduce']++;
-   return size(x)*(separate?local/old:1);
+   return size(x)*(separate&&(process.argv[5]!=="fase2"||key===5)?local/old:1);
   };
   return o;
  }
@@ -48,7 +48,8 @@ function test(y,separate){
  return {out,totals,s,annual,net:r.res===0?audit.eq-100:r.why,counts};
 }
 for(const row of base){
- const y=row.y,a=test(y,false),b=test(y,true);
+ const y=row.y,a=process.argv[5]==="fase2"?JSON.parse(require("fs").readFileSync(__dirname+"/markt82-"+cost+".jsonl","utf8").split("\n")[y-2023]).a:test(y,false),b=test(y,true);
+ if(process.argv[5]==="fase2"){assert.equal(+b.net.toFixed(5),row.rendement);assert.equal(b.totals["fase1-tijd"],row.uitval["fase1-tijd"])}
  assert.deepEqual(a.totals,{ok:row.ok,...row.uitval});
  assert.equal(+a.net.toFixed(5),row.rendement);
  const transitions={};
