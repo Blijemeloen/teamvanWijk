@@ -222,3 +222,33 @@
 - Meer blootstelling: het beste minimum is 27 (r 1,1, plafond 4,5, U4: 27/28/48/28). Zodra plafond of eenheden omhoog gaan, ontstaan verloren accounts (1–5%) en zakt het zwakste jaar (17–26).
 - Extra onderdelen: ETH 17/28/48/17 (x3 9, 4–8% verloren). Goud-short maakt 2026 13. BTC-short 22 (zoals ronde 19). bw 0,7 en aw 1,0 geven elk 26 (x3 19). Allemaal binnen ruis of slechter dan 1.3.
 - Conclusie: met goud + BTC + ETH ligt het plafond van het zwakste jaar op ongeveer 25–27/61 (≈43%) binnen 90 dagen. Het rendement per eenheid risico is de grens, niet de verliesregels. 85% (52/61) vraagt nieuwe markten.
+
+## Ronde 75 — Externe markten bovenop 1.3 (Claude)
+
+- Data: openbare M5-reeksen van Hugging Face, omgezet naar servertijd. Zie `../marktdata-extern/README.md`.
+  - US500 en US100: ES- en NQ-futures, contractwissels weggerekend.
+  - EURUSD en USDJPY: Dukascopy.
+  - DAX afgevallen: de bron mengt er een ander instrument doorheen en heeft te weinig minuten.
+- Code: `o2/mktX.cjs` laadt de reeksen, zet ze om naar H1/M15 en rekent met geschatte kosten (spread ongeveer 1 bp voor indices en 0,3 bp + commissie voor FX). `p38.cjs` heeft nieuwe optie `ext` (Donchian-trend per markt).
+- Raster: per markt long of beide richtingen × N48/96 × gewicht 0,3/0,5, daarna combinaties en x3. Invoer staat in o2/p38-ronde75-invoer.txt.
+- Uitkomsten bij high (1.3 zelf: 25/27/51/26):
+
+| Variant | Uitkomst | Verloren |
+|---|---|---|
+| US100 long N96 w0,2 (beste) | 30/29/50/28 | 0,4% |
+| US500 long N48 w0,5 | 29/29/48/28 | — |
+| Beide richtingen | slechter (2025 zakt naar 25–43) | — |
+| EURUSD | verlaagt 2023 (16–22) | — |
+| USDJPY | ongeveer gelijk | — |
+| Combinaties | niet beter dan US100 alleen | — |
+
+- Bij x3-kosten (1.3 zelf: 18/25/49/25):
+
+| Variant | Uitkomst |
+|---|---|
+| US100 w0,3 | 17/26/44/26 |
+| US100 + USDJPY | 23/26/44/27 |
+
+  Geen robuuste winst.
+- Oordeel: +2 à 3 starts in het zwakste jaar bij high. Binnen ruis, en weg bij hogere kosten. De ruwe futures-data en geschatte kosten maken dit onzeker. Ver onder 52/61. Niet ingebouwd.
+- Volgende stap: echte FTMO MT5-exports (met spread) van US100/US500 om dit te bevestigen. Daarnaast andere signaalsoorten op indices (bijvoorbeeld dip kopen na een openingsdaling) in plaats van alleen trend.

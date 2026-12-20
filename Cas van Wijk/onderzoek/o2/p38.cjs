@@ -39,6 +39,8 @@ if(c.reentry){
  mk[0].reentry=c.reentry;
 }
 if(c.eth)mk.push({name:'ETH5',H:MK.ETH5.H(),M:MK.ETH5.M(),cfg:MK.ETH5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:c.eth});
+// Ronde 75: externe markten erbij. ext=[{m:'US500',N:96,X:24,U:3,both:false,tf:0,w:.5}]; extOnly: zonder goud/BTC.
+if(c.ext){const {MKX}=require('./mktX.cjs');if(c.extOnly)mk.splice(0);for(const e of c.ext){const g=MKX[e.m];if(!g)throw Error('onbekende markt '+e.m);mk.push({name:e.m,H:g.H(),M:g.M(),cfg:g,S:donH({N:e.N||96,X:e.X||24,sk:e.sk||3,U:e.U||3,step:1,tf:e.tf||0,both:!!e.both,tag:'E'+e.m}),w:e.w??.5})}}
 if(c.coverage)for(const m of mk)m.ready=require("./p48.cjs").coverage(m,c.coverage);
 if(c.goldOnly){
  mk.splice(1);
