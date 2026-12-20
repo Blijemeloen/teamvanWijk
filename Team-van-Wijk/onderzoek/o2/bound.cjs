@@ -1,0 +1,4 @@
+// Referentie (geen strategie): altijd long of altijd short met vaste hefboom L (notioneel/saldo), dagwaardering met dag-high/low. Laat zien wat de koersbeweging zelf toelaat.
+const {bars}=require('./bars.cjs'),{starts}=require('./engine.cjs');const B=bars();
+function ph(i0,iEnd,L,dir,t){let e=100,u=L*100/B[i0].o,en=B[i0].o;for(let i=i0;i<=iEnd;i++){const b=B[i],ref=Math.max(e,100+u*(B[i-1].c-en)*dir);const lo=100+u*((dir>0?b.l:b.h)-en)*dir;if(lo<=ref-5||lo<=90)return -1;const eq=100+u*(b.c-en)*dir;if(eq>=100+t)return i+3}return 0}
+for(const dir of [1,-1])for(const L of [1,1.5,2,3,4,6]){const row=[];for(const y of [2023,2024,2025,2026]){let ok=0;const st=starts(B,y);for(const {s,k0} of st){const endK=k0+90;let iEnd=B.findIndex((b,j)=>j>=s&&b.k>endK)-1;if(iEnd<0)iEnd=B.length-1;const a=ph(s,iEnd,L,dir,10);if(a>0&&a<=iEnd){const c=ph(a,iEnd,L,dir,5);if(c>0)ok++}}row.push(y+' '+ok)}console.log(dir>0?'long ':'short','L',L,row.join('  '))}

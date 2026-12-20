@@ -1,0 +1,23 @@
+{
+ "hi48": 3719.16,
+ "xPrice": 3704.96,
+ "low24": 3653.07,
+ "bPrice": 44833.2,
+ "xLast": "2026-12-18T01:00:00.000Z",
+ "xm": "2026-12-18T01:45:00.000Z",
+ "positions": [
+  {
+   "id": "91001",
+   "ticket": "91001",
+   "market": "XAUUSD",
+   "side": "LONG",
+   "volume": 1,
+   "opened": 1797451200,
+   "entry": 3674.96,
+   "sl": 3613.07,
+   "tp": 4219.16,
+   "pref": "c1d2e3f4a5b6",
+   "strategy": "Funded goud-trend: 48-uurs uitbraak (long)"
+  }
+ ]
+}

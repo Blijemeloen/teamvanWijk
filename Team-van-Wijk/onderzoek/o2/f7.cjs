@@ -1,0 +1,4 @@
+const {fundAll}=require('./all4.cjs'),{donH}=require('./stratH.cjs');const part=+process.argv[2],np=+process.argv[3];let j=0;const L={N:48,X:24,sk:3,step:.5,tf:0,both:false};
+const mode=process.argv[4];
+if(mode==='grid')for(const [U,r] of [[4,.35],[4,.4],[5,.3],[5,.35],[6,.3],[6,.25],[8,.25],[3,.4],[3,.5]])for(const [br,bf] of [[5,.3],[4,.3],[3,.5]]){if(j++%np!==part)continue;const x=fundAll(donH({...L,U}),{r,brake:br,bf,cost:'high'});console.log(U+'×'+r,'rem',br+'/'+bf,'hoog | eruit',(x.out*100).toFixed(0).padStart(3)+'%','|',x.pm.toFixed(2)+'%/mnd')}
+if(mode==='jaar')for(const cost of ['real','high','x3'])for(const y of [2023,2024,2025]){if(j++%np!==part)continue;const x=fundAll(donH({...L,U:4}),{r:.3,brake:5,bf:.3,cost},12,y,y+1);console.log('4×0,3 startjaar',y,cost,'| eruit',(x.out*100).toFixed(0)+'%','|',x.pm.toFixed(2)+'%/mnd')}

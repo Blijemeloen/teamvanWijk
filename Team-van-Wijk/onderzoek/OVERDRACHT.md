@@ -1,0 +1,86 @@
+# Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
+
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–22).
+Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
+
+## 1. Doel van de gebruiker
+
+- Markt: XAU/USD (plus BTCUSD als tweede markt in het pakket). Beoordeel **alleen 2023 en later**.
+- FTMO 2-Step, 10k-account, hefboom 1:100. Fase 1 +10%, fase 2 +5%. Dagverlies 5%, max verlies 10% (statisch).
+  Minstens 4 handelsdagen per fase. FTMO zelf heeft geen tijdslimiet.
+- **Hoofddoel: beide fases samen binnen 90 kalenderdagen** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**.
+  Einddoel 55/61 en elk jaar positief bij hogere kosten. Maximaal 0,90% gepland risico per trade.
+- Funded: 3–4% per maand met een heel kleine kans om de account kwijt te raken.
+- Rapporteer kort, in het Nederlands, als tabel: **Jaar | Voorheen | Nieuw | Percentage**. Noem het zwakste jaar en de beperkingen.
+- Geen liveorders of brokerverbinding vanuit het onderzoek. Een echte demobevestiging blijft apart.
+- Deel geen wachtwoorden, sleutels of rekeningnummers.
+
+## 2. Mappen
+
+| Map | Inhoud |
+|---|---|
+| `../marktdata-mt5/` | Echte MT5-exports van de gebruiker: XAUUSD H1/M30/M15/M5 en BTCUSD/ETHUSD H1/M30/M15 (2023 t/m 18–19 dec 2026, servertijd, spread per balk) |
+| `data/` | Hulpdata: `fz_XAU_1h_data.csv` (XAU H1 2021–2023, alleen voor opwarmen vóór 2023), `bin/` (Binance BTC/ETH 1h, alleen opwarmen 2022), `av/` (Alpha Vantage dag: XAU, EURUSD, USDCHF, USDJPY), `etf/` (SPY/QQQ/DIA/IWM/EWG dag t/m 2026-08-28) |
+| `o2/` | Alle onderzoeksscripts (motor, strategieën, rondes p1–p43) |
+| `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en keten-test pagina → brug → nagebootste EA |
+| `../funded-tactiek-1.0/`, `../tactiek-1.1-challenge/`, `../tactiek-1.2-challenge/` | Opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
+
+Paden staan in `o2/paden.cjs`: standaard relatief aan deze map. Andere plek? Zet `TVW_DATA` (map `data`) en/of `TVW_MT5` (map met de MT5-csv's).
+
+## 3. De motor en het pakket
+
+- `o2/engP.cjs`: portefeuille-motor. Beslist per markt op het H1-slot en voert uit op M15 (stops/doelen binnen de M15-balk). Bewaakt dagverlies 5% en max 10% over het hele account. Kosten: `real`, `high` (standaard voor oordelen) en `x3`.
+- `o2/mkt.cjs`: marktdefinities (`MK.XAU`, `MK.BTC5` = MT5-BTC met Binance-opwarming) en kosten per markt (spread uit de balk, commissie, swap).
+- Het pakket (tactiek 1.0/1.1/1.2):
+  - goud-trend `donH` N48 X24 sk3 U4 step1, alleen long, gewicht 0,7 (`o2/stratH.cjs`)
+  - Azië adaptief `gptA` N120 thr2, gewicht 0,8 (`o2/stratA.cjs`, kern van de ChatGPT-strategie in `o2/stratG.cjs`)
+  - BTC5-trend `donH` N96 X24 sk3 U3, gewicht 0,5
+- Bescherming: rem relatief aan de start ×0,7/0,4/0,25/0,1 vanaf 0,5/2/4/6% onder de start, en een open-risicoplafond van 4,5% × remfactor.
+- 1.0 funded: 0,60%. 1.1 challenge: 0,70%; bij het fasedoel alles sluiten en geen nieuwe orders. 1.2: 1.1 plus een resultaatlijn-filter: schaduwcurve van het pakket (r1, zonder limiet, plafond 4,5/0,7, hoge kosten). Ligt die gisteren onder het gemiddelde van de 60 dagen ervoor, dan risico ×0,5.
+
+## 4. Snel reproduceren (vanuit deze map)
+
+```bash
+node o2/mt5.cjs                                   # controle XAU-data (balken per jaar, gaten, spread)
+node o2/p38.cjs '{"ef":60,"eg":0.5,"D":90}'       # tactiek 1.2, beide fases binnen 90 dagen  → 20 | 25 | 46 | 25
+node o2/p38.cjs '{"ef":60,"eg":0.5,"D":365}'      # tactiek 1.2, max 1 jaar                   → 56 | 61 | 61
+node o2/p38.cjs '{"D":90}'                        # tactiek 1.1, 90 dagen                     → 21 | 25 | 46 | 26
+node o2/p43.cjs                                   # bovengrens 90 dagen (achteraf beste risico per start: 35 | 37 | 57 | 34)
+node o2/p36b.cjs '{"r":0.7,"D":365}'              # variant met 2026-starts (jan–mrt, tot 1 dec 2026)
+node o2/p37f.cjs 0.7 high 4.5 365                 # bootstrap (EF/EG via omgeving, bv. EF=60 EG=0.5)
+node checks/shadow-parity.cjs ../tactiek-1.2-challenge/Programma/Team-van-Wijk.html   # → 76/76 gelijk
+bash checks/fund-run.sh checks/fund-e2e4.cjs      # keten-test 1.2 (Playwright nodig) → "fouten []"
+```
+
+Opties van `p38.cjs` (JSON, gebruik `0.8` en niet `.8`): `r` risico, `D` dagen, `cost` (`real`/`high`/`x3`), `cap`, `rem`, `aw`/`tw`/`bw` (gewichten Azië/trend/BTC), `tu`/`ts`/`ttf` (trend-eenheden/stap/tijdframe), `ef`/`eg` (filter: venster en factor; de schaduw bestaat alleen als `ef` gezet is), `eu` (risico verhogen in goed regime), `bs`/`eth`/`gs` (BTC-short, ETH, goud-short), `y26` (2026-starts meetellen).
+
+Uitkomst per jaar = aantal van de 61 verspreide starts dat beide fases haalt. "verlies" = deel van de starts dat de account kwijtraakt.
+
+## 5. Huidige stand (hoge kosten, 61 starts per jaar)
+
+| Jaar | 1.1 binnen 90 d | 1.2 binnen 90 d | 1.2 max 1 jaar | Percentage (1.2, 90 d) |
+|---|---|---|---|---|
+| 2023 | 21 | 20 | 56 | 33% |
+| 2024 | 25 | 25 | 61 | 41% |
+| 2025 | 46 | 46 | 61 | 75% |
+| 2026 | 26 | 25 | 61 (y26) | 41% |
+
+- Zwakste jaar binnen 90 dagen: 2023. Zonder tijdslimiet haalt 1.2 bijna alles, met 0,0% verlies in de bootstrap.
+- Bovengrens (`p43`): zelfs met achteraf het beste risico per start haalt dit pakket 85% binnen 90 dagen niet (35/37/57/34). **Het doel vraagt nieuwe, ongecorreleerde markten**, niet meer afstellen.
+
+## 6. Al geprobeerd en afgewezen (niet herhalen)
+
+Goud-short, ETH erbij, inhaalregel, BTC-short (+4, weg bij x3-kosten), 6 eenheden (bootstrap 5% verlies), D1-EMA-filters, mildere noodrem, dag-index/FX-trends en index-dip op dagbalken, risico verhogen in een goed regime (50–53%), andere gewichten (48–56%), goud-alleen schaduw (2026 13–21), SMC-varianten (ronde 2–9 in het log). Filtervenster ef25–80 is een plateau. ef20 is een uitschieter, dus kies niet op één beste waarde.
+
+## 7. Volgende stap (open)
+
+1. De gebruiker exporteert uit MT5 (servertijd, H1 + M15, met spread, vanaf 2023): **US500, US100, GER40, EURUSD, USDJPY**. Zet ze in `../marktdata-mt5/` met dezelfde naamvorm.
+2. Voeg per markt een `MK.<naam>` toe in `o2/mkt.cjs`, zoals `MK.BTC5`, met eigen kosten.
+3. Test eerst elke markt los (`p39`-stijl maandrendement, hoge kosten) en kijk daarna in `p38`/`p43` of de 90-dagen-bovengrens stijgt.
+4. Pas daarna inbouwen: het kantoor `Team-van-Wijk.html` (de constanten `tvwChalPack*`, het schaduwblok via `o2/bundle-shadow.cjs`) en de EA `TeamVanWijk.mq5` (`PublishLong`). Bouw een nieuwe tactiek als nieuwe map `tactiek-1.3-…`, laat 1.0–1.2 ongewijzigd en controleer met `shadow-parity.cjs` en de keten-test.
+
+## 8. Werkregels
+
+- Eén vaste regel, geen keuze achteraf per jaar. Controleer op overoptimalisatie (plateau, x3-kosten, bootstrap) en op ontbrekende of ongebruikte prijzen.
+- Werk het onderzoekslog bij met een nieuwe ronde: wat getest is, het commando, de uitkomst per jaar, het oordeel.
+- Houd bestanden onder 500 regels. Commit geen secrets of `.env`.

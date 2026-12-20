@@ -1,0 +1,2 @@
+const {fund}=require('./fund3.cjs'),{donH}=require('./stratH.cjs');const part=+process.argv[2],np=+process.argv[3];let j=0;
+for(const [U,r] of [[2,.45],[3,.45],[4,.45],[4,.6],[4,.9]])for(const pbuf of [0,3,5,8])for(const [brake,bf] of [[0,1],[5,.3]]){if(j++%np!==part)continue;const o={r,brake,bf,pbuf,cost:'high'};const x=fund(donH({N:36,X:24,sk:4,U,step:.5,tf:0}),o);console.log(`${U}x${r} buffer${pbuf} rem${brake}/${bf} | eruit ${(x.out*100).toFixed(0)}% | ${x.pm.toFixed(2)}%/mnd`)}

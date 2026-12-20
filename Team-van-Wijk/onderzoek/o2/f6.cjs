@@ -1,0 +1,2 @@
+const {fundAll}=require('./all4.cjs'),{donH}=require('./stratH.cjs');const part=+process.argv[2],np=+process.argv[3];let j=0;
+for(const [n,p] of [['#5 beide N36 X24 sk4',{N:36,X:24,sk:4,step:.5,tf:0}],['long N48 X24 sk3',{N:48,X:24,sk:3,step:.5,tf:0,both:false}]])for(const [U,r] of [[1,.3],[2,.3],[2,.45],[4,.3],[4,.45]])for(const cost of ['real','high']){if(j++%np!==part)continue;const x=fundAll(donH({...p,U}),{r,brake:5,bf:.3,cost});console.log(n.padEnd(22),U+'×'+r,'+rem',cost.padEnd(4),'| eruit 1 jaar',(x.out*100).toFixed(0).padStart(3)+'%','|',x.pm.toFixed(2)+'%/mnd')}
