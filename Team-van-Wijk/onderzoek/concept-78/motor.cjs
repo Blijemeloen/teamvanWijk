@@ -98,4 +98,4 @@ function api(markets){const P=prep(markets);const T=P.T;const at=t0=>{let lo=0,h
  const evalP=(o,years=[2023,2024,2025,2026],endT)=>{const R={};const last=(endT||T.at(-1))-90*DAY;for(const y of years){const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31),last);let ok=0,why={};for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;const r=challenge(t0,o);if(r.ok)ok++;else why[r.why]=(why[r.why]||0)+1}R[y]={ok,why}}return R};
  const fundP=(o,m=12,from=2023,to=2026,endT)=>{let n=0,out=0,paid=0;for(let t0=Date.UTC(from,0,1);t0<Date.UTC(to,0,1);t0+=7*DAY){const tEnd=t0+Math.round(m*30.44)*DAY;if(tEnd>(endT||T.at(-1)))continue;const oo={...o,payout:true};const x=phase(P,at(t0),tEnd,1e9,oo);n++;if(x.res===-1)out++;paid+=oo._paid||0}return {n,out:out/n,pm:paid/n/m}};
  return {evalP,fundP,P}}
-module.exports={api,phase,prep};
+module.exports={api,phase,prep,CM};
