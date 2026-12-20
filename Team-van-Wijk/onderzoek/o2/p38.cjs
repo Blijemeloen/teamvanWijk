@@ -17,6 +17,7 @@ if(c.gate){
 }
 if(c.reject)gold.push(wrap(require("./p49.cjs").rejection(c.reject),.5));
 if(c.retest)gold.push(wrap(require("./p52.cjs").retest(c.retest),.5));
+if(c.patient){if(c.value)throw Error("V dubbel");gold.push(require("./p63.cjs").patient(c.patient))}
 if(c.value)gold.push(wrap(require("./p59.cjs").value(c.value),.5));
 const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo(gold),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:combo(btc),w:c.bw}];
 if(c.eth)mk.push({name:'ETH5',H:MK.ETH5.H(),M:MK.ETH5.M(),cfg:MK.ETH5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:c.eth});

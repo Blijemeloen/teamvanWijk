@@ -1,0 +1,8 @@
+M15 0.25 1.6 {"n":535,"miss":218,"fill":317,"incomplete":0,"stopOnFill":24,"gap":0} 80/69/85/83
+M15 0.25 2.5 {"n":535,"miss":224,"fill":311,"incomplete":0,"stopOnFill":25,"gap":0} 80/66/84/81
+M15 0.5 1.6 {"n":535,"miss":349,"fill":186,"incomplete":0,"stopOnFill":32,"gap":0} 46/41/48/51
+M15 0.5 2.5 {"n":535,"miss":349,"fill":186,"incomplete":0,"stopOnFill":35,"gap":0} 46/41/48/51
+M5 0.25 1.6 {"n":535,"miss":218,"fill":317,"incomplete":0,"stopOnFill":10,"gap":0} 80/69/85/83
+M5 0.25 2.5 {"n":535,"miss":224,"fill":311,"incomplete":0,"stopOnFill":11,"gap":0} 80/66/84/81
+M5 0.5 1.6 {"n":535,"miss":349,"fill":186,"incomplete":0,"stopOnFill":15,"gap":0} 46/41/48/51
+M5 0.5 2.5 {"n":535,"miss":349,"fill":186,"incomplete":0,"stopOnFill":17,"gap":0} 46/41/48/51

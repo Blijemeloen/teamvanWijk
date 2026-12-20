@@ -50,3 +50,15 @@
 
 - `node o2/p60.cjs`, o2/p60-resultaat.txt. Alle 535 mogelijke terugkeer- en 947 vervolgsignalen hebben een M15-balk op de verwachte opening. Bij beide kostenprofielen ligt de gemodelleerde openingsprijs tussen stop en doel. Dit zijn signaaltellingen vóór positiecontrole. Geen bewijs voor werkelijke fills, minimale brokerafstanden, tickvolgorde of demoprestaties.
 - Volgende proef kan de terugkeerregel op goud alleen op M5 en M15 isoleren en de extra kosten per type order onderzoeken. Geen nieuwe prijzen, liveorders of brokerverbinding.
+
+## Ronde 43 — Terugkeer naar mediaan op goud zonder BTC
+
+- `bash o2/p61.sh` (o2/p61-resultaat.txt). Zelfde risico en signalen als ronde 41, BTC volledig uit simulatie en schaduw. M15 en M5 uitvoering met signalen op H1 en M15. High zonder extra instap uit ronde 36. X3 ook zonder extra instap gedraaid. Geen nieuwe prijzen. Laatste start telkens minstens 90 kalenderdagen vóór einde data.
+
+## Ronde 44 — Gevoeligheid per kostensoort
+
+- `bash o2/p62.sh` (o2/p62-resultaat.txt). Mix uit ronde 32 met en zonder de extra goudregel van ronde 41. Verhoog vanaf high steeds één kostenpost op beide markten inclusief schaduw. Spread of instapcommissie van factor 1,6 naar 2,5 of prijsafwijking bij stoporders van 0,006% naar 0,01%. Swap ongewijzigd. Referenties high en x3 in p51 en p59. De deelverschillen mogen niet worden opgeteld omdat kosten ook de handelsbeslissingen veranderen.
+
+## Ronde 45 — Limietorder bij terugkeer
+
+- `bash o2/p63.sh` (o2/p63-resultaat.txt). In de mix dezelfde signalen als ronde 41, maar gedurende het volgende uur alleen instappen bij een gunstiger prijs. Limiet op een kwart of de helft van de afstand van signaalslot naar stop. Zelfde stop en doel, risicogewicht van 0,5 naar 0,375 of 0,25 voor gelijke geplande omvang bij vulling precies op de limiet tegenover het signaalslot. Synthetische tests voor beide richtingen, omvang en dubbele positie. Bij een koerssprong kan de werkelijke omvang in het model verschillen. Geen tickdata of brokerbevestiging.
