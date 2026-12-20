@@ -163,3 +163,17 @@
 
 - `node o2/p83.cjs` (o2/p83-resultaat.txt). Alle 16 jaarrekeningen komen op twee decimalen overeen met ronde 52. Ook na afronding per groep klopt de optelling binnen 0,009 procentpunt. Alle 64 startjaartellingen van de zes proeven en de referenties bevatten 61 starts. De bijdrage van bijkopen is op beide roosters onder beide kostenmodellen negatief in 2023 en positief in 2024–2026. Dezelfde historische prijzen, 2026 t/m 18 december. Geen onafhankelijke demo of wijziging van de EA.
 - Vervolg: splits de trendseries naar vooraf meetbare uitbraaksterkte. Onderzoek of een terugval onder het eerste uitbraakniveau binnen enkele uren een bruikbaar signaal is om de hele reeks te beëindigen. Vergelijk ook normale stopuitvoering met de fijnere M5-uitvoering en toets alle jaren samen zonder selectie per jaar.
+
+## Ronde 65 — Een mislukte uitbraak vroeg sluiten
+
+- `bash o2/p84.sh M15` en `bash o2/p84.sh M5`, resultaten in o2/p84-M15.txt en o2/p84-M5.txt. Referentie p70, alleen goud met T, A en V, 61 starts per jaar en afzonderlijke jaarrekeningen. NetRisk en gezamenlijke stopgrens 3% behouden. Bij eerste T-instap bewaart de motor het oorspronkelijke 48-uurs uitbraakniveau. Alle bijkopen erven de groep zolang er nog een T open is.
+- In de eerste zes klokuren na instap controleren op een H1-slot strikt onder het niveau (een), twee opeenvolgende zulke slotstanden met beide uurstarts vanaf instap (twee) of één slot alleen bij zwakke aanloop (zwak). Sterk betekent een stijging van minstens één ATR48 over zes H1-balken tot en met het slot waarop de eerste order is aangevraagd. Die zes balken kunnen een handelspauze overspannen. Geen extra aankoop op het uitstapsignaal. Sluit de groep op de eerstvolgende beschikbare opening met ongunstige prijsafwijking. Ook in de schaduw. Geen wijziging van de andere twee regels.
+- `node o2/p87.cjs` verifieert met synthetische koersen de uitvoering van twee groepsposities op de volgende opening, ook bij een handelspauze, op beide roosters. P84 controleert de tijdsgrens, richting en het afschermen van V.
+
+## Ronde 66 — Bijdrage van sterke en zwakke aanloop
+
+- `bash o2/p85.sh` (o2/p85-resultaat.txt). Zelfde definitie als ronde 65, zonder vroege uitstap. Groepeer per eerste T-instap met alle bijkopen. Per groep netto vanaf oorspronkelijke instap tot sluiting of einde jaarproef, inclusief kosten. Controle op groepsaantal en som van de totale rekening inclusief A en V. Beschrijvende vergelijking, geen selectie van jaren.
+
+## Ronde 67 — Vóór instap filteren
+
+- `bash o2/p86.sh M15` (o2/p86-M15.txt). Bij zwakke aanloop de eerste T-order niet plaatsen (sterk) of de hele nieuwe serie inclusief bijkopen half risico geven (half). Beoordeel een nog niet ingevulde eerste order ieder uur opnieuw. Dezelfde regel in de schaduw en alle jaren. Geen vroege uitstap. Grenswaarde, overerving en risicofactor synthetisch gecontroleerd.

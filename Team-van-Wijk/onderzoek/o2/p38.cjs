@@ -21,6 +21,8 @@ if(c.patient){if(c.value)throw Error("V dubbel");gold.push(require("./p63.cjs").
 if(c.value)gold.push(wrap(require("./p59.cjs").value(c.value),.5));
 if(c.confirm)gold[0]=require("./p67.cjs").confirm(gold[0],c.confirm);
 if(c.pyramid)gold[0]=require("./p80.cjs").pyramid(gold[0],c.pyramid);
+if(c.strength)gold[0]=require("./p86.cjs").strength(gold[0],c.strength);
+if(c.failed)gold[0]=require('./p84.cjs').failed(gold[0],c.failed);
 if(c.shape)gold[0]=require("./p82.cjs").shape(gold[0],c.shape);
 if(c.replay)gold[1]=wrap(require("./p73.cjs").replay(XM,c.replay==="positief"),c.aw);
 if(c.morning)gold[1]=require("./p76.cjs").morning(gold[1],c.morning);
@@ -31,6 +33,7 @@ if(c.omit){
  gold.splice(gold.findIndex(s=>s.tag===c.omit),1);
 }
 const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo(gold),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:combo(btc),w:c.bw}];
+if(c.failed)mk[0].groupExit=true;
 if(c.eth)mk.push({name:'ETH5',H:MK.ETH5.H(),M:MK.ETH5.M(),cfg:MK.ETH5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:c.eth});
 if(c.coverage)for(const m of mk)m.ready=require("./p48.cjs").coverage(m,c.coverage);
 if(c.goldOnly){

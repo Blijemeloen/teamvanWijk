@@ -13,7 +13,7 @@ function ledger(P,at,mko,endT,c){
   }
   assert(Math.abs(sum+100-audit.eq)<1e-8);
   for(const b of Object.values(out))b.net=+b.net.toFixed(3);
-  console.log(y,c.goldOnly,c.cost,+(sum.toFixed(2)),JSON.stringify(out));
+  console.log(y,c.goldOnly,c.cost,+(sum.toFixed(2)),JSON.stringify(c.failed==="meting"?require("./p85.cjs").split(book):out));
  }
 }
 module.exports={ledger};
