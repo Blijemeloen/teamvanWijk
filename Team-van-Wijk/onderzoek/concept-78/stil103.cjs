@@ -68,6 +68,11 @@ for(const variant of (clock?['stil']:divergence?['door','terug']:cross?['stil']:
   }
   return [{...signals[i]}];
  }};
+if(process.argv[7]==='analyse'){
+ assert(process.argv[6]==='fine'&&mode==='stil'&&!shift);
+ require('./analyse120.cjs').run({P,phase,options,at,end,times,cost,auditStats,reset(){shadow=null;blocked=0}});
+ continue;
+}
 const zones=side?require('./zij116.cjs').attach(gold,side,times,()=>sideStats):null;
 if(extend)P.markets.forEach(require('./uitbreiding112.cjs').attach);
 if(cross)for(const [mi,m] of P.markets.entries()){
