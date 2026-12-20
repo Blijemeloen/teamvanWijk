@@ -5,7 +5,7 @@ function prep(markets){// markets: [{name,H,M,cfg,S,w}]
  for(const m of markets){const H=m.H,M=m.M;m.hIdx=new Int32Array(M.length);m.last=new Uint8Array(M.length);let j=0;for(let k=0;k<M.length;k++){const ht=Math.floor(M[k].t/HR)*HR;while(j+1<H.length&&H[j+1].t<=ht)j++;m.hIdx[k]=H[j].t===ht?j:-1}
   for(let k=0;k<M.length;k++){m.last[k]=(k+1>=M.length||Math.floor(M[k+1].t/HR)!==Math.floor(M[k].t/HR))?1:0}m.ctx=m.S.init(H,{})}
  const T=[...new Set(markets.flatMap(m=>m.M.map(b=>b.t)))].sort((a,b)=>a-b);const ptr=markets.map(m=>{const a=new Int32Array(T.length).fill(-1);let j=0;for(let k=0;k<T.length;k++){while(j<m.M.length&&m.M[j].t<T[k])j++;if(j<m.M.length&&m.M[j].t===T[k])a[k]=j}return a});return {T,ptr,markets}}
-function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,markets}=P;let bal=100,pos=[],days=new Set(),ref=100,cur=-1;const orders=markets.map(()=>[]);const lastC=markets.map(()=>null);
+function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,markets}=P;let bal=100,pos=[],days=new Set(),ref=100,cur=-1;const locks=[];const orders=markets.map(()=>[]);const lastC=markets.map(()=>null);
  const spread=(m,b)=>(m.cfg.sp?m.cfg.sp(b):m.cfg.sf*b.c)*(C.sp??C.k);
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY);
   if(dy!==cur){if(cur>=0){const nd=dy-cur,tri=new Date(t).getUTCDay()===4?2:0;for(const p of pos){const m=markets[p.m];const n=m.name==='XAU'?nd+tri:nd;const swap=p.u*(lastC[p.m]??p.e)*(p.d>0?m.cfg.swL:m.cfg.swS)*n*(o.swK||1);bal-=swap;if(o.book)p.net-=swap}
@@ -16,14 +16,17 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(m._hNext!=null&&j===0)continue;
    if(m.groupExit&&pos.length)pos=pos.filter(p=>{
     if(p.m!==mi||!p.exitNext)return true;
+    if(m.reentry)locks[mi]={day:dy,peak:p.group.peak};
+    if(o.book)p.group.exited=t;
     const x=b.o*(1-C.slip);
     bal+=p.u*(x-p.e)*p.d;
     if(o.book)p.close=x;
     if(o.events)o.events.push([target,t,"terugval",p.tag,x]);
     return false;
    });
+   if(locks[mi]&&m.reentry==='dag'&&dy>locks[mi].day)locks[mi]=null;
    if(m.ready&&!m.ready[j])orders[mi]=[];
-   for(const od of orders[mi]){if(od._done)continue;let px=null;const L=od.dir>0;
+   for(const od of orders[mi]){if(od._done||(locks[mi]&&od.tag==='T'))continue;let px=null;const L=od.dir>0;
     if(od.type==="confirmed")px=(L?b.o+s:b.o)*(1+od.dir*(C.entry??C.slip));else if(od.type==='mkt')px=L?b.o+s:b.o;else if(od.type==='stop'){if(L&&b.h+s>=od.px)px=Math.max(od.px,b.o+s)*(1+(C.entry??C.slip));if(!L&&b.l<=od.px)px=Math.min(od.px,b.o)*(1-(C.entry??C.slip))}
     else if(od.type==='limit'){if(L&&b.l+s<od.px)px=Math.min(od.px,b.o+s);if(!L&&b.h>od.px)px=Math.max(od.px,b.o)}
     if(px==null)continue;od._done=true;if(o._stopDay===dy)continue;const dist=Math.abs(px-od.sl);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
@@ -44,6 +47,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
      o.book.push(p);
     }
     days.add(dy);if(o.events)o.events.push([target,t,"in",od.tag,px,u])}
+   if(m.reentry)for(const p of pos)if(p.m===mi&&p.group)p.group.peak=Math.max(p.group.peak??p.group.level,b.h);
    lastC[mi]=b.c;m._b=b;m._s=s}
   // equity-dieptepunt over het hele account (open posities op markten zonder bar nu: laatste slot)
   let worst=bal;for(const p of pos){const m=markets[p.m],b=ptr[p.m][k]>=0?m._b:null,s=m._s||0;const adv=b?(p.d>0?Math.max(b.l,p.sl):Math.min(b.h+s,p.sl)):(lastC[p.m]+(p.d<0?s:0));worst+=p.u*(adv-p.e)*p.d}
@@ -64,6 +68,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   // uurslot per markt: strategie
   if(o.eqCap&&pos.length&&(!o.quarterCap||quarter)){const px=p=>lastC[p.m]+(p.d<0?(markets[p.m]._s||0):0);const open=pos.reduce((q,p)=>q+p.u*Math.max(0,(px(p)-p.sl)*p.d),0),cap=(o.lock&&eq>=100+target*o.lock?o.eqCap/2:o.eqCap)*(o.fixedBudget?Math.min(100,eq):eq)/100;if(open>cap){if(o.events)o.events.push([target,t,"cap",cap/open]);const f=cap/open;for(const p of pos){const dist=(px(p)-p.sl)*p.d;if(dist>0){p.sl=px(p)-p.d*dist*f}}o._tight=(o._tight||0)+1}}
   for(const mi of touched){const m=markets[mi],j=ptr[mi][k];if(!m.last[j])continue;const hi=m.hIdx[j];if(hi<0)continue;const H=m.H,b=H[hi],s=m._s;
+   if(locks[mi]&&m.reentry==='top'&&b.c>locks[mi].peak)locks[mi]=null;
    const mine=pos.filter(p=>p.m===mi);
    if(m.S.manage)for(const p of mine){const ns=m.S.manage(H,hi,p,m.ctx);if(ns!=null)p.sl=p.d>0?Math.max(p.sl,ns):Math.min(p.sl,ns)}
    if(m.S.exit)pos=pos.filter(p=>{if(p.m!==mi)return true;if(m.S.exit(H,hi,p,m.ctx)){if(o.book)p.close=p.d>0?b.c:b.c+s;bal+=p.u*((p.d>0?b.c:b.c+s)-p.e)*p.d;return false}return true});

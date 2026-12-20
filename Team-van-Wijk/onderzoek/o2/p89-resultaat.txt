@@ -1,0 +1,16 @@
+2023 M15 high -5.67 {"series":90,"exit":38,"same":18,"loss":16,"net":-2.217,"noNext":0}
+2024 M15 high 20.87 {"series":80,"exit":35,"same":15,"loss":11,"net":5.19,"noNext":0}
+2025 M15 high 71.63 {"series":87,"exit":37,"same":14,"loss":9,"net":15.08,"noNext":0}
+2026 M15 high 27.87 {"series":72,"exit":33,"same":14,"loss":14,"net":-6.061,"noNext":0}
+2023 M5 high -5.79 {"series":86,"exit":35,"same":15,"loss":13,"net":-0.65,"noNext":0}
+2024 M5 high 23.51 {"series":76,"exit":32,"same":12,"loss":8,"net":7.425,"noNext":0}
+2025 M5 high 74.89 {"series":89,"exit":38,"same":14,"loss":10,"net":11.501,"noNext":0}
+2026 M5 high 29.66 {"series":72,"exit":34,"same":14,"loss":14,"net":-6.248,"noNext":0}
+2023 M15 x3 -5.82 {"series":92,"exit":39,"same":19,"loss":17,"net":-2.29,"noNext":0}
+2024 M15 x3 -4.47 {"series":78,"exit":34,"same":15,"loss":10,"net":1.015,"noNext":0}
+2025 M15 x3 66.25 {"series":86,"exit":37,"same":14,"loss":9,"net":19.097,"noNext":0}
+2026 M15 x3 11.9 {"series":72,"exit":33,"same":14,"loss":14,"net":-6.089,"noNext":0}
+2023 M5 x3 -5.86 {"series":88,"exit":36,"same":16,"loss":14,"net":-0.181,"noNext":0}
+2024 M5 x3 9.82 {"series":76,"exit":32,"same":12,"loss":8,"net":7.427,"noNext":0}
+2025 M5 x3 63.75 {"series":86,"exit":37,"same":14,"loss":9,"net":14.33,"noNext":0}
+2026 M5 x3 21 {"series":71,"exit":33,"same":14,"loss":14,"net":-5.982,"noNext":0}

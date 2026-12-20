@@ -34,6 +34,10 @@ if(c.omit){
 }
 const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo(gold),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:combo(btc),w:c.bw}];
 if(c.failed)mk[0].groupExit=true;
+if(c.reentry){
+ if(c.failed!=="twee"||!["dag","top"].includes(c.reentry))throw Error("Herinstap vereist twee slotstanden");
+ mk[0].reentry=c.reentry;
+}
 if(c.eth)mk.push({name:'ETH5',H:MK.ETH5.H(),M:MK.ETH5.M(),cfg:MK.ETH5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:c.eth});
 if(c.coverage)for(const m of mk)m.ready=require("./p48.cjs").coverage(m,c.coverage);
 if(c.goldOnly){

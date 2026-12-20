@@ -184,3 +184,13 @@
 - Ronde 65 high M15 een 6/6/36/10, twee 13/14/45/16 en zwak 11/13/44/16. M5 een 9/11/38/11, twee 14/18/46/17 en zwak 11/14/42/16. Bij x3 twee M5 12/12/41/16 tegenover basis 5/9/43/16. M15 x3 twee 9/7/43/16 met verlies in de jaarproeven van 2023 en 2024. Het betere minimum op M5 bij x3 herhaalt zich niet op M15. Geen inzetwijziging.
 - Ronde 67 M15 high sterk 13/11/44/16 en half 9/9/39/16. X3 sterk 9/4/41/16 en half 5/5/34/16. Jaarproef 2023 blijft negatief in elke variant. Geen onafhankelijke data of demo. De 61 starts overlappen en de varianten zijn op dezelfde koersen onderzocht.
 - Vervolg kan na twee zwakke slotstanden de volgende herinstap onderzoeken. Meet hoeveel reeksen na de vroege sluiting binnen dezelfde sessie terugkeren en test een nieuwe instap uitsluitend na herstel van de oude top of na een nieuwe handelsdag. Vergelijk met twee én de ongewijzigde basis op M5 en M15. Geen wijzigingen in 1.0–1.2.
+
+## Ronde 69 — Hoe vaak volgt een nieuwe instap?
+
+- `bash o2/p89.sh` (o2/p89-resultaat.txt). Jaarproef met de twee slotstanden uit ronde 65, zonder beperking voor de herinstap. Per trendserie met vroege groepssluiting tellen of de eerstvolgende trendserie op dezelfde serverdatum als de uitgevoerde sluiting begint. Netto omvat die volledige volgende serie met bijkopen, kosten en eventuele waardering bij jaarafsluiting. Niet alleen de dagwinst. Geen vermenging met de overlappende challengevensters.
+- M5 high vroege sluitingen 35/32/38/34, dezelfde dag opnieuw ingestapt 15/12/14/14, daarvan verlies 13/8/10/14. Netto bijdrage in procentpunten −0,650/+7,425/+11,501/−6,248. M15 high zelfde teken voor alle jaren. In 2025 is de meerderheid verliesgevend met een positieve gezamenlijke bijdrage. Gemiste winnaars kunnen een vast verbod dus duur maken.
+
+## Ronde 70 — Hervatten na een vroege groepssluiting
+
+- `bash o2/p90.sh M15` en `bash o2/p90.sh M5` (o2/p90-M15.txt en o2/p90-M5.txt). Na twee zwakke uurstanden en daadwerkelijke sluiting blokkeert dag de volgende T-uitvoering tot een latere serverdatum. Top blokkeert T tot een voltooid uurslot strikt boven de hoogste biedprijs van de vorige serie vanaf de instapbalk, met het eerste uitbraakniveau als minimum. Pas dan kan een nieuwe reguliere stoporder volgen. Een slot gelijk aan de top telt niet. Geen verlooptermijn voor top binnen een fase. De beperking start leeg per fase en per jaarproef. A en V blijven actief. De schaduw doorloopt de regel zelfstandig. Dezelfde geplande risicogrens en netto kosten als ronde 65.
+- `node o2/p87.cjs` en `node o2/p91.cjs` controleren de uitvoeringsvolgorde, dagwissel, gelijk slot, tellen en opnieuw starten op M15 en M5. Alle synthetische proeven geslaagd.
