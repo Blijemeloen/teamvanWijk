@@ -11,7 +11,14 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
  const spread=(m,b)=>(m.cfg.sp?m.cfg.sp(b):m.cfg.sf*b.c)*(C.sp??C.k);
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY);
   if(dy!==cur){if(cur>=0){const nd=dy-cur,tri=new Date(t).getUTCDay()===4?2:0;for(const p of pos){const m=markets[p.m];const n=m.name==='XAU'?nd+tri:nd;const swap=p.u*(lastC[p.m]??p.e)*(p.d>0?m.cfg.swL:m.cfg.swS)*n*(o.swK||1);bal-=swap;if(o.book)p.net-=swap}
-    if(o.payout){o._last=o._last??dy;const pb=100+(o.pbuf||0);if(dy-o._last>=14&&bal>pb){o._paid=(o._paid||0)+(bal-pb);bal=pb;o._last=dy}}}
+    if(o.payout){o._last=o._last??dy;const pb=100+(o.pbuf||0);if(dy-o._last>=14&&bal>pb){
+     if(o.flatOnly&&pos.length){o.deferred=(o.deferred||0)+1}
+     else{
+      if(o.flatOnly)for(const list of orders)for(const d of list)if(!d._done){
+       d._done=true;o.cancelled=(o.cancelled||0)+1;
+      }
+      if(o.pays)o.pays.push({dy,amount:bal-pb,open:pos.length,interval:dy-o._last});
+      o._paid=(o._paid||0)+(bal-pb);bal=pb;o._last=dy}}}}
    cur=dy;ref=Math.max(bal,bal+pos.reduce((s,p)=>s+p.u*((lastC[p.m]??p.e)-p.e)*p.d-(p.d<0?p.u*p.sp0:0),0));if(o.rec)o.rec.push([dy,ref,o._wmin??ref]);o._wmin=ref}
   if(o.expireGold)for(const d of orders[0]){
    if(!d._done&&d.plan&&d.type==='stop'&&t>=(Math.floor(d.plan.t/HR)+2)*HR){
