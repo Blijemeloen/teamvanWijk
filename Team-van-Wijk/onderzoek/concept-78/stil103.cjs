@@ -19,12 +19,13 @@ const C=require('./motor.cjs').CM[cost];
 const lookup=new Map(gold.M.map(b=>[b.t,b]));
 const refRows=require('fs').readFileSync(__dirname+'/proef102-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='rand');
 let shadow,blocked;
+const clock=process.argv[6]==='clock';
 const divergence=process.argv[6]==='divergence';
 const cross=process.argv[6]==='cross';
 const weakDays=cross?P.markets.map(m=>require('./zwakte106.cjs').weak(m.H)):null;
 let withheld;
 const shift=process.argv[6]==='shift';
-for(const variant of (divergence?['door','terug']:cross?['stil']:shift?['basis','stil']:process.argv[6]==='uur'?['uur']:['rand','stil'])){
+for(const variant of (clock?['stil']:divergence?['door','terug']:cross?['stil']:shift?['basis','stil']:process.argv[6]==='uur'?['uur']:['rand','stil'])){
  const mode=divergence?'stil':variant;
  if(divergence)require('./verschil108.cjs').attach(P,variant,m15from,saved[1]);
  const signals=gold.H.map((b,i)=>{
@@ -121,12 +122,12 @@ for(let y=2023;y<=2026;y++){
  const annual=phase(P,at(a),Math.min(Date.UTC(y+1,0,1),end),1e9,{...options(jaar),audit,preplan:true,expireGold});
  assert(starts.size===61&&ok+Object.values(uitval).reduce((s,v)=>s+v,0)===61);
  assert(Math.max(challenge.maxRisico,jaar.maxRisico)<=.90000001);
- assert.equal(+((audit.eq-100).toFixed(5)),refs[y-2023].rendement);
+ if(!clock)assert.equal(+((audit.eq-100).toFixed(5)),refs[y-2023].rendement);
  if(mode==='rand')for(const [i,r] of rows.entries()){
   const {pnl,...old}=r;
   assert.deepEqual(old,refRows[y-2023].rows[i]);
  }else if(mode!=='basis')assert(rows.some(r=>r.blocked));
- console.log(JSON.stringify({y,cost,mode:variant,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ console.log(JSON.stringify({y,cost,hours:P.hourAudit,mode:variant,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }

@@ -11,6 +11,10 @@ const M=MK.XAU.M();
 const {P}=api([{name:'XAU',H:MK.XAU.H(),M,cfg:MK.XAU,w:1,
  S:combo([wrap(trend(48,4,'T'),.7),wrap(gptA({M,N:120,thr:2}),.8)])},
  {name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,w:.5,S:combo([wrap(trend(96,3,'B'),1)])}]);
+if(process.argv[6]==='clock'){
+ const m15from=require(src+'mt5c.cjs').load('BTCUSD','M15')[0].t;
+ P.hourAudit=require('./uren109.cjs').audit(P,m15from,end);
+}
 const rec=[],factor=new Map();
 phase(P,0,end,1e9,{r:1,netRisk:true,noLimit:true,cost,eqCap:4.5/.7,rec});
 for(let i=60;i<rec.length;i++){

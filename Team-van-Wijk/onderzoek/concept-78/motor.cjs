@@ -36,6 +36,10 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
     else if(bal>ref-5&&bal>90)return {res:1,t,days:days.size,settled:bal};
    }
   }
+  // Laat bij een gemist uurslot geen oude uurorders doorlopen.
+  if(P.hourAudit)for(const list of orders)for(const d of list){
+   if(!d._done&&t>=d.expires){d._done=true;if(o.stats)o.stats.clockExpired=(o.stats.clockExpired||0)+1}
+  }
   if(o.expireGold)for(const d of orders[0]){
    if(!d._done&&d.plan&&d.type==='stop'&&t>=(Math.floor(d.plan.t/HR)+2)*HR){
     d._done=true;o.stats.expired++;
@@ -147,7 +151,9 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    const mine=pos.filter(p=>p.m===mi);
    if(m.S.manage)for(const p of mine){const ns=m.S.manage(H,hi,p,m.ctx);if(ns!=null)p.sl=p.d>0?Math.max(p.sl,ns):Math.min(p.sl,ns)}
    if(m.S.exit)pos=pos.filter(p=>{if(p.m!==mi)return true;if(m.S.exit(H,hi,p,m.ctx)){if(o.book)p.close=p.d>0?b.c:b.c+s;bal+=p.u*((p.d>0?b.c:b.c+s)-p.e)*p.d;return false}return true});
-   orders[mi]=(m.S.orders(H,hi,m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)})||[])}
+   orders[mi]=(m.S.orders(H,hi,m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)})||[])
+   if(P.hourAudit)for(const d of orders[mi])d.expires=(Math.floor(t/HR)+2)*HR;
+  }
   for(const mi of touched){const m=markets[mi];if(!m.S.sub)continue;const add=m.S.sub(m.M,ptr[mi][k],m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)});if(add&&add.length)orders[mi]=orders[mi].filter(x=>!x._done).concat(add)}
   if(o.preplan&&touched.some(mi=>markets[mi].last[ptr[mi][k]]))vooraf.plan({orders,markets,lastC,bal,ref,pos,C,o,t,target});
  }
