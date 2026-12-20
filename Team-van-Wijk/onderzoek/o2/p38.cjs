@@ -10,6 +10,11 @@ if(c.impuls){
  if(![1,-1].includes(c.impuls))throw Error('impuls moet 1 of -1 zijn');
  gold.push(wrap(require('./p45.cjs').make(c.impuls,2).S,.5));
 }
+if(c.gate){
+ const {gate}=require('./p47.cjs');
+ gold[0]=gate(gold[0],c.gate);
+ btc[0]=gate(btc[0],c.gate);
+}
 const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo(gold),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:combo(btc),w:c.bw}];
 if(c.eth)mk.push({name:'ETH5',H:MK.ETH5.H(),M:MK.ETH5.M(),cfg:MK.ETH5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:c.eth});
 const A=api(mk),P=A.P,T=P.T;const at=t0=>{let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<t0)lo=m+1;else hi=m}return lo};

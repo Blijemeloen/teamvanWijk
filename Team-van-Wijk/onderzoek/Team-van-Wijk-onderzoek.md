@@ -470,3 +470,7 @@ Conclusie: binnen 90 dagen blijft het plafond ≈ 50–57% met deze markten; elk
 - `node o2/p38.cjs '{"D":90,"ef":60,"eg":0.5,"strictDays":true,"impuls":1}'`. Ook met impuls -1 en beide met cost x3. Drempel 2, gewicht 0,5. Het extra signaal zit ook in de schaduw. Alleen bestaande MT5-markten. De controle zonder impuls is ronde 24.
 - High: basis 20/24/46/24, volgen 15/24/48/24, tegenrichting 20/24/41/20. X3: basis 16/23/40/24, volgen 8/24/40/21, tegenrichting 16/24/39/20. Telkens 61 starts per jaar, nul gemodelleerde verliesgrensoverschrijdingen in deze proeven.
 - `node o2/p46.cjs` herhaalt p43 met dezelfde volgorde van de onderdelen als p38. Achterafselectie basis 35/37/57/34, volgen 34/39/57/34, tegenrichting 35/35/56/34. Geen voldoende stabiele verbetering, geen inbouw van 1.3. Geen onafhankelijke demo. Geen intradaytest van de vijf ontbrekende markten.
+
+## Ronde 27 — Extra trendorders en stopdekking
+- Vooraf: test bij tactiek 1.2 of wachten met een extra trendpositie tot de stop op de oudste nog open positie ten minste de instap dekt, de challenge verbetert. Vergelijk met de gezamenlijke stopwaarde per trend, halve grootte zolang ongedekt, en alleen goud of BTC. Exclusief toekomstige kosten en koerssprongen. Eén regel voor alle jaren. Geen extra markten.
+- Reproductie: `bash o2/p47.sh`. Beide fases maximaal 90 dagen samen, strictDays, ef60 eg0,5, geplande risico's gemaximeerd op 0,90% per positie. Dezelfde regel geldt voor de schaduw. Gelijke 61 startdatums per jaar voor iedere variant.
