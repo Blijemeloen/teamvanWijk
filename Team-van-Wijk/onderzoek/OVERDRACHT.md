@@ -84,7 +84,7 @@ Strenge telling (`strictDays`: vier echte instapdagen per fase), 61 starts per j
 - Bij x3-kosten zakt deze variant naar 14/22/39/23, tegen 16/23/40/24 voor 1.2. Daarom is hij **niet ingevoerd**: tactiek 1.2 blijft de beste robuuste regel.
 - Andere ChatGPT-kandidaten met een minimum van ≥ 20: ronde 34 `verkopen` 21/24/38/20 (x3: 11) en ronde 41 `terug` 20/24/42/20 (x3: 14). Ronde 32–70 (vast budget, alleen goud, vroeg sluiten, herinstap) blijven allemaal onder 1.2. Ronde 70 M15 haalt 1–13 in 2023.
 - ChatGPT-labs 2883–2893 (branch `team-van-wijk/integratie-v27-33`, alleen goud, M5, 0,80%) tellen alleen complete starts: VierLos 16/48, 33/50, 17/61, 50/58. Beste variant "Achter" 16/48, 33/50, 26/61, 50/58. Een sterk 2026, maar 2023 blijft zwak (33%).
-- **Ronde 72 (fase-risico):** fase 1 op r 1,0 en fase 2 op r2 0,8 (max 0,90% per trade) geeft binnen 90 dagen 24/27/49/27 high (39/44/80/44%) en 19/27/47/24 bij x3. Over 1 jaar is het slechter dan 1.2 (2026-starts 29 i.p.v. 61). Kandidaat voor een tactiek 1.3, nog niet ingebouwd.
+- **Ronde 72 (fase-risico):** fase 1 op r 1,0 en fase 2 op r2 0,8 (max 0,90% per trade) geeft binnen 90 dagen 24/27/49/27 high (39/44/80/44%) en 19/27/47/24 bij x3. Over 1 jaar is het slechter dan 1.2 (2026-starts 29 i.p.v. 61). Gebouwd als tactiek 1.3 (V27.42, map `../tactiek-1.3-challenge/`): met dezelfde schaduw als 1.2 25/27/51/26, x3 18/25/49/25. Ronde 73: verder afstellen geeft geen winst boven ruis.
 
 ## 6. Al geprobeerd en afgewezen (niet herhalen)
 
