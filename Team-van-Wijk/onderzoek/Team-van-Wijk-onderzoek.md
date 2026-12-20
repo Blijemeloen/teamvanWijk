@@ -495,3 +495,5 @@ Conclusie: binnen 90 dagen blijft het plafond ≈ 50–57% met deze markten; elk
 ## Ronde 32 — Vast risicobudget
 - `bash o2/p51.sh` idem, positiegrootte op maximaal beginsaldo en gezamenlijke stopafstand na de balk teruggebracht tot maximaal 3% van de laagste van beginwaarde en actuele rekeningwaarde. Geen harde limiet binnen de balk. Schaduw blijft proportioneel met aangepaste cap/r. Gepland stoprisico per trade onder 0,90% exclusief kosten en koerssprongen.
 - High 18/24/39/20 en jaarproeven +31,94/+29,48/+71,68/+8,74%. X3 14/24/39/20 en +22,13/+22,21/+66,43/+6,22%. Zie o2/p51-resultaat.txt. Minder grensproblemen, slagingsdoel gemist. 2026 gedeeltelijk. Geen onafhankelijke demo, liveorders of wijziging aan geleverde tactieken. Vervolg in apart log met verwijzing hier, onderzoek vooral trage fase 1.
+
+[Vervolg vanaf ronde 33](onderzoek-vanaf-33.md)

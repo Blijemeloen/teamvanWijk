@@ -30,7 +30,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;
   if(o.eqStop&&pos.length&&worst<=ref*(1-o.eqStop/100)){bal=worst;pos=[];o._stopDay=dy;o._stops=(o._stops||0)+1;if(o.dbg&&o._stops<=6)console.log("STOP",new Date(t).toISOString(),"ref",ref.toFixed(2),"worst",worst.toFixed(2),"pos",pos.length);for(const q of orders)q.length=0}
   const eq=bal+pos.reduce((s,p)=>{const m=markets[p.m];return s+p.u*((p.d>0?lastC[p.m]:lastC[p.m]+(m._s||0))-p.e)*p.d},0);
-  if(o.audit)o.audit.eq=eq;
+  if(o.audit){o.audit.eq=eq;o.audit.peak=Math.max(o.audit.peak??100,eq)}
   // Optionele onderzoekstoets: alleen slagen met vier feitelijke instapdagen.
   // Geen verzonnen dagen toevoegen. De portefeuille blijft tot dan doorhandelen.
   if(eq>=100+target&&o.strictDays&&days.size>=4)return {res:1,t,days:days.size};

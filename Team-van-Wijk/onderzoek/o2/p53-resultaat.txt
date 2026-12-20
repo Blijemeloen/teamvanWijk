@@ -1,0 +1,4 @@
+2023 {"m15":23553,"m5":70644,"geenM15":0,"onvolledig":11,"afwijkend":0,"spreadAnders":0,"maxSlotverschil":0}
+2024 {"m15":23711,"m5":71124,"geenM15":0,"onvolledig":5,"afwijkend":0,"spreadAnders":0,"maxSlotverschil":0}
+2025 {"m15":23621,"m5":70858,"geenM15":0,"onvolledig":3,"afwijkend":0,"spreadAnders":0,"maxSlotverschil":0}
+2026 {"m15":22907,"m5":68712,"geenM15":0,"onvolledig":8,"afwijkend":0,"spreadAnders":0,"maxSlotverschil":0}
