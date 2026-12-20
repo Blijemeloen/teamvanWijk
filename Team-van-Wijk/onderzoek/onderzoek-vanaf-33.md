@@ -199,3 +199,11 @@
 
 - `bash o2/p90.sh M15` en `M5` uitgevoerd, uitkomst in o2/p90-M15.txt en o2/p90-M5.txt. Vergeleken met ronde 65 `twee` herstelt geen van beide herinstapregels het zwakste jaar (M15 high top 1/12/43/13). Afgewezen.
 - Opnieuw nagerekend: 1.2 strict 20/24/46/24 en ronde 30 `reject:"lang"` 21/24/47/23 (zonder strictDays 21/25/48/23). Bij x3 14/22/39/23 tegen 16/23/40/24. Over rondes 23–70 en labs 2883–2893 is er geen robuuste verbetering op 1.2. Overzichtstabel staat in OVERDRACHT.md §5.
+
+## Ronde 72 — Apart risico per fase op tactiek 1.2 (Claude)
+
+- `p38.cjs` geeft nu optie `r2` door aan de motor (risico in fase 2; `engP` had die al). Het gepland risico per trade blijft begrensd op 0,90% (bij r 1,0: trend 0,70%, Azië 0,80%, BTC 0,50%).
+- Raster r 0,7–1,1 × r2 0,7–0,95, high en x3, 90 dagen, ef60 eg0,5. Zie o2/p38-fase-risico-grid.txt. Plateau: fase-1-risico 0,95–1,1 verhoogt het zwakste jaar bij high van 20 naar 23–27 en bij x3 van 16 naar 17–21. Fase-2-risico maakt weinig uit (kolom 0,85 is steeds een dip, dus ruis).
+- Kandidaat r 1,0 / r2 0,8: high 24/27/49/27 (was 20/25/46/25), x3 19/27/47/24 (was 16/24/40/25), echt 29/27/49/29, strictDays 23/26/48/26 (x3 18/26/46/23). Buren ef40 25/27/51/27, ef80 26/27/50/28. 180 dagen 30/46/61/39.
+- Nadeel: over max 1 jaar is het 56/53/61, met y26 2026 29/61 (1.2: 56/61/61/61). Dit komt niet door accountverlies maar door fase 2 die blijft hangen onder de rem (f2-tijd). Ook r2 0,7 lost dat niet op: het komt door het eerdere moment van fase 2.
+- Oordeel: duidelijke maar beperkte winst binnen 90 dagen (+4 in het zwakste jaar, gemiddeld 48% → 52%). Ver onder 85% (52/61). Ten koste van de lange termijn. Niet automatisch ingebouwd.
