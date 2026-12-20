@@ -2,13 +2,13 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {P,phase,DAY,end,at,stats,options}=require('./proef.cjs');
-const cost=process.argv[2],rule=process.argv[5],shift=process.argv[7]==='shift';
+const cost=process.argv[2],shift=process.argv[7]==='shift';
 assert(+process.argv[3]===3.5&&process.argv[4]==='gaps'&&process.argv[6]==='fine');
 const read=name=>fs.readFileSync(__dirname+'/'+name+'-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const m15from=read('sluit98')[0].m15from;
 const refs=read(shift?'normal114':'fijn111');
 assert.deepEqual(refs.map(r=>r.y),[2023,2024,2025,2026]);
-function replay(start,until,s){
+function replay(start,until,s,rule){
  const book=[],early=[],days=new Set();
  let i=0;
  function measure(t,eq){
@@ -25,15 +25,19 @@ function replay(start,until,s){
   early[days.size-1]=x;
  }
  const o={...options(s),book,measure,settle:true,reserve:true,m15from,preplan:true,expireGold:true};
- assert.equal(rule,'base');
+ const counter={edits:0};
+ const restore=rule==='base'?null:require('./start128.cjs').attach(P.markets[0],rule,book,counter);
  const result=start>=until?{res:0}:phase(P,at(start),until,5,o);
+ if(restore)restore();
  if(result.res===1){
   assert(result.settled>=105&&result.days>=4&&result.t<until);
   assert.equal(early.length,4);
  }
- return {early,status:result.res===1?'ok':'fase2-'+(result.why||'tijd'),
+ return {early,edits:restore?counter.edits:undefined,status:result.res===1?'ok':'fase2-'+(result.why||'tijd'),
   duration:result.res===1?1+Math.floor((result.t-start)/DAY):undefined};
 }
+for(const rule of process.argv[5].split(',')){
+assert(['base','morning','trend'].includes(rule));
 for(const ref of refs){
  const {y}=ref;
  assert.equal(ref.shift,shift);assert.equal(ref.mode,'stil');
@@ -49,7 +53,7 @@ for(const ref of refs){
   assert(until<=end);
   if(!first){assert.equal(prev.status,'fase1-tijd');rows.push({date,status:prev.status});continue}
   const start=t+first*DAY;
-  const r=replay(start,until,s);
+  const r=replay(start,until,s,rule);
   const row={date,first,start:new Date(start).toISOString().slice(0,10),left:90-first,...r};
   if(r.duration)row.both=first+r.duration;
   if(rule==='base'){
@@ -60,4 +64,5 @@ for(const ref of refs){
  assert(s.maxRisico<=.90000001);
  console.log(JSON.stringify({y,cost,rule,shift,ok:rows.filter(r=>r.status==='ok').length,s,rows},
    (k,v)=>typeof v==='number'?+v.toFixed(6):v));
+}
 }
