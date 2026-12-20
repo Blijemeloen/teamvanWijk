@@ -4,6 +4,7 @@ function plan({orders,markets,lastC,bal,ref,pos,C,o,t,target}){
  let left=ruimte(bal,ref,pos,C.slip);
  for(const list of orders)for(const d of list)if(!d._done&&d.plan)left-=d.plan.risk;
  const pending=[];
+ const ledger=o.local?require('./deel125.cjs').ledger(o.book,bal):null;
  for(const [mi,list] of orders.entries())for(const d of list){
   if(d._done||d.plan)continue;
   const m=markets[mi],side=d.dir;
@@ -13,7 +14,7 @@ function plan({orders,markets,lastC,bal,ref,pos,C,o,t,target}){
   const dist=side*(px-d.sl);
   if(!(dist>0)){d._done=true;o.stats.invalid++;continue}
   const rate=target===5?o.r2:o.r;
-  const want=Math.min(.9,(d.risk??1)*m.w*rate*o.sz({bal,t}))*bal/100;
+  const want=Math.min(.9,(d.risk??1)*m.w*rate*o.sz({bal,t,own:ledger?.[mi]}))*bal/100;
   pending.push({d,want,dist,px,m});
  }
  if(o.extend)pending.sort((a,b)=>Number(!!a.d.extension)-Number(!!b.d.extension));

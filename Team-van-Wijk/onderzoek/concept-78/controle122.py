@@ -25,7 +25,7 @@ def evaluate(name,shift):
         print('wijzigingen',paired,'verschillende starts fase 2 naar winst/verlies',Counter(win for dt,win in dates))
         for x in map(json.loads,Path(name+'-'+cost+'.jsonl').read_text().splitlines()):
             assert x['shift']==shift and x['experiment']==x['annualPhase']['mode']
-            assert x['challenge'].get({'smooth':'reduced','equal':'divided'}[x['experiment']],0)>0
+            assert x['challenge'].get({'smooth':'reduced','equal':'divided','local':'changed'}[x['experiment']],0)>0
             assert not x['restart'] and not x['extend']
             assert all(not r['side']['edits'] for r in x['rows'])
             if shift:
