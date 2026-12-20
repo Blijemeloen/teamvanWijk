@@ -24,7 +24,7 @@ function options(stats){
 }
 function stats(){return {gaps:0,dag:0,totaal:0,maxRisico:0,beperkt:0}}
 const at=t=>P.T.findIndex(x=>x>=t);
-if(require.main!==module){module.exports={P,phase,DAY,end,at,stats,options};return}
+if(require.main!==module){module.exports={P,phase,DAY,end,at,stats,options,factor};return}
 for(let y=2023;y<=2026;y++){
  const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31),end-90*DAY);
  const challenge=stats(),jaar=stats(),audit={},uitval={},starts=new Set();

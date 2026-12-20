@@ -62,3 +62,9 @@ Hypothese is dat minder risico na slagen het ergste verlies beperkt. Start de da
 | x3 | 0,40% | +0,19% | −4,41% | 46/102 | 26/102 |
 
 0,40% beperkt de zwaarste terugval in beide profielen. Geen aantoonbaar verschil in uitval. Selectie na slagen, sterk overlappende perioden, hergebruik van data en ontbrekende tickvolgorde beperken de conclusie. Geen demo of live-inzet. Volgende stap blijft het onderzoeken van tijdverlies per fase en markt zonder de buffers te verlagen.
+
+## Ronde 82 — Aparte risicorem per markt (concept)
+
+In concept-78 voor high en x3 met `for cost in high x3; do node markt82.cjs "$cost" 3.5 gaps > "markt82-$cost.jsonl"; done`. Toets of een zwakke markt de andere onnodig afremt. Vergelijk per markt de vorige dagreferentie met het gemiddelde van de voorgaande 60 waargenomen dagreferenties inclusief die vorige dag, in plaats van de gezamenlijke schaduwrekening. Zelfde halvering, portefeuillegrenzen en starts. Counts telt beslismomenten over ordergrootte vóór de buffercontrole, geen uitgevoerde trades. De controle reproduceert alle acht jaartotalen, uitvalcategorieën en jaarresultaten.
+
+High van 120 naar 119/244 (22/26/49/22). Tijd fase 1 van 84 naar 87, fase 2 van 40 naar 38. Vier nieuwe successen tegenover vijf verloren successen. X3 van 99 naar 103 (17/22/44/20) met acht nieuwe en vier verloren successen. Geen verliesuitval, maximaal 0,80% gepland. High jaarproeven +37,31/+44,20/+84,00/+6,42%. X3 in 2026 −1,94%. Afwijzen, geen vervolg als funded variant. Alle nieuw geslaagde starts liepen eerder vast in fase 2. Vervolgonderzoek op dezelfde overlappende data is verkennend.
