@@ -3,6 +3,7 @@ const {ruimte}=require('./bescherming.cjs');
 function plan({orders,markets,lastC,bal,ref,pos,C,o,t,target}){
  let left=ruimte(bal,ref,pos,C.slip);
  for(const list of orders)for(const d of list)if(!d._done&&d.plan)left-=d.plan.risk;
+ const pending=[];
  for(const [mi,list] of orders.entries())for(const d of list){
   if(d._done||d.plan)continue;
   const m=markets[mi],side=d.dir;
@@ -13,7 +14,13 @@ function plan({orders,markets,lastC,bal,ref,pos,C,o,t,target}){
   if(!(dist>0)){d._done=true;o.stats.invalid++;continue}
   const rate=target===5?o.r2:o.r;
   const want=Math.min(.9,(d.risk??1)*m.w*rate*o.sz({bal,t}))*bal/100;
-  const risk=Math.min(want,left);
+  pending.push({d,want,dist,px,m});
+ }
+ const requested=pending.reduce((v,p)=>v+p.want,0);
+ const share=o.proRata&&pending.length>1&&requested>left&&requested>0?Math.max(0,left/requested):1;
+ if(share<1&&left>.02)o.stats.split++;
+ for(const {d,want,dist,px,m} of pending){
+  const risk=Math.min(want*share,left);
   if(want>left)o.stats.beperkt++;
   if(risk<=.02){d._done=true;continue}
   const u=risk/(dist+Math.abs(d.sl)*C.slip+px*m.cfg.com*C.k);
