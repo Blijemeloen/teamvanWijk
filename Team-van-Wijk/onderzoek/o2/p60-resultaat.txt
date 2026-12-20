@@ -1,0 +1,4 @@
+terug 1.6 [{"n":143,"gap":0,"stop":0,"doel":0},{"n":135,"gap":0,"stop":0,"doel":0},{"n":133,"gap":0,"stop":0,"doel":0},{"n":124,"gap":0,"stop":0,"doel":0}]
+terug 2.5 [{"n":143,"gap":0,"stop":0,"doel":0},{"n":135,"gap":0,"stop":0,"doel":0},{"n":133,"gap":0,"stop":0,"doel":0},{"n":124,"gap":0,"stop":0,"doel":0}]
+door 1.6 [{"n":239,"gap":0,"stop":0,"doel":0},{"n":244,"gap":0,"stop":0,"doel":0},{"n":236,"gap":0,"stop":0,"doel":0},{"n":228,"gap":0,"stop":0,"doel":0}]
+door 2.5 [{"n":239,"gap":0,"stop":0,"doel":0},{"n":244,"gap":0,"stop":0,"doel":0},{"n":236,"gap":0,"stop":0,"doel":0},{"n":228,"gap":0,"stop":0,"doel":0}]

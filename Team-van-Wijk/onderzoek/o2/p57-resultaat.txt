@@ -1,0 +1,20 @@
+2023 {"ok":11,"why":{"f2-tijd":22,"f1-tijd":28},"jaar":31.94,"totExclusief":"2024-01-01"}
+2024 {"ok":25,"why":{"f2-tijd":7,"f1-tijd":29},"jaar":29.48,"totExclusief":"2025-01-01"}
+2025 {"ok":40,"why":{"f1-tijd":14,"f2-tijd":7},"jaar":71.68,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":7,"f1-tijd":34},"jaar":8.74,"totExclusief":"2026-12-19"}
+cap=3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true lock=0.5 | 2023 11 | 2024 25 | 2025 40 | 2026 20 | 39% · min 11 · verlies 0.0%
+2023 {"ok":12,"why":{"f2-tijd":19,"f1-tijd":30},"jaar":31.94,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f2-tijd":6,"f1-tijd":31},"jaar":29.48,"totExclusief":"2025-01-01"}
+2025 {"ok":39,"why":{"f1-tijd":11,"f2-tijd":11},"jaar":71.68,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"jaar":8.74,"totExclusief":"2026-12-19"}
+cap=3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true lock=0.75 | 2023 12 | 2024 24 | 2025 39 | 2026 20 | 39% · min 12 · verlies 0.0%
+2023 {"ok":8,"why":{"f2-tijd":19,"f1-tijd":34},"jaar":22.13,"totExclusief":"2024-01-01"}
+2024 {"ok":25,"why":{"f1-tijd":31,"f2-tijd":5},"jaar":22.21,"totExclusief":"2025-01-01"}
+2025 {"ok":37,"why":{"f1-tijd":14,"f2-tijd":10},"jaar":66.43,"totExclusief":"2026-01-01"}
+2026 {"ok":19,"why":{"f2-tijd":10,"f1-tijd":32},"jaar":6.22,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true lock=0.5 | 2023 8 | 2024 25 | 2025 37 | 2026 19 | 36% · min 8 · verlies 0.0%
+2023 {"ok":6,"why":{"f2-tijd":21,"f1-tijd":34},"jaar":22.13,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f1-tijd":32,"f2-tijd":5},"jaar":22.21,"totExclusief":"2025-01-01"}
+2025 {"ok":38,"why":{"f1-tijd":14,"f2-tijd":9},"jaar":66.43,"totExclusief":"2026-01-01"}
+2026 {"ok":19,"why":{"f2-tijd":10,"f1-tijd":32},"jaar":6.22,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true lock=0.75 | 2023 6 | 2024 24 | 2025 38 | 2026 19 | 36% · min 6 · verlies 0.0%

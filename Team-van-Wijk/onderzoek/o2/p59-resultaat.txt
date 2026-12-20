@@ -1,0 +1,21 @@
+Richting, mediaan, korte handelsdag en afkapping OK
+2023 {"ok":20,"why":{"f2-tijd":11,"f1-tijd":30},"jaar":30.72,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f2-tijd":6,"f1-tijd":31},"jaar":29,"totExclusief":"2025-01-01"}
+2025 {"ok":42,"why":{"f1-tijd":12,"f2-tijd":7},"jaar":73.52,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":10,"f1-tijd":31},"jaar":23.73,"totExclusief":"2026-12-19"}
+cap=3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug | 2023 20 | 2024 24 | 2025 42 | 2026 20 | 43% · min 20 · verlies 0.0%
+2023 {"ok":15,"why":{"f2-tijd":16,"f1-tijd":30},"jaar":24.32,"totExclusief":"2024-01-01"}
+2024 {"ok":23,"why":{"f2-tijd":11,"f1-tijd":27},"jaar":30.04,"totExclusief":"2025-01-01"}
+2025 {"ok":41,"why":{"f2-tijd":13,"f1-tijd":7},"jaar":77.46,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":9,"f1-tijd":32},"jaar":18.36,"totExclusief":"2026-12-19"}
+cap=3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=door | 2023 15 | 2024 23 | 2025 41 | 2026 20 | 41% · min 15 · verlies 0.0%
+2023 {"ok":14,"why":{"f2-tijd":15,"f1-tijd":32},"jaar":16.69,"totExclusief":"2024-01-01"}
+2024 {"ok":24,"why":{"f2-tijd":6,"f1-tijd":31},"jaar":25.22,"totExclusief":"2025-01-01"}
+2025 {"ok":39,"why":{"f1-tijd":12,"f2-tijd":10},"jaar":61.53,"totExclusief":"2026-01-01"}
+2026 {"ok":20,"why":{"f2-tijd":10,"f1-tijd":31},"jaar":7.12,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug | 2023 14 | 2024 24 | 2025 39 | 2026 20 | 40% · min 14 · verlies 0.0%
+2023 {"ok":6,"why":{"f2-tijd":18,"f1-tijd":37},"jaar":0.12,"totExclusief":"2024-01-01"}
+2024 {"ok":21,"why":{"f2-tijd":9,"f1-tijd":31},"jaar":15.57,"totExclusief":"2025-01-01"}
+2025 {"ok":35,"why":{"f2-tijd":17,"f1-tijd":9},"jaar":67.19,"totExclusief":"2026-01-01"}
+2026 {"ok":18,"why":{"f2-tijd":11,"f1-tijd":32},"jaar":16.89,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=door | 2023 6 | 2024 21 | 2025 35 | 2026 18 | 33% · min 6 · verlies 0.0%

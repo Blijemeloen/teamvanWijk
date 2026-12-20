@@ -1,0 +1,9 @@
+cap=3 strictDays=true ef=60 eg=0.5 trace=true through18=true fixedBudget=true goldOnly=M15 quarterTarget=false quarterCap=false | 2023 9 | 2024 6 | 2025 40 | 2026 16 | 29% · min 6 · verlies 0.0%
+cap=3 strictDays=true ef=60 eg=0.5 trace=true through18=true fixedBudget=true goldOnly=M5 quarterTarget=false quarterCap=false | 2023 11 | 2024 14 | 2025 43 | 2026 16 | 34% · min 11 · verlies 0.0%
+cap=3 strictDays=true ef=60 eg=0.5 trace=true through18=true fixedBudget=true goldOnly=M5 quarterTarget=true quarterCap=false | 2023 10 | 2024 14 | 2025 43 | 2026 16 | 34% · min 10 · verlies 0.0%
+cap=3 strictDays=true ef=60 eg=0.5 trace=true through18=true fixedBudget=true goldOnly=M5 quarterTarget=false quarterCap=true | 2023 9 | 2024 10 | 2025 43 | 2026 16 | 32% · min 9 · verlies 0.0%
+cap=3 strictDays=true ef=60 eg=0.5 trace=true through18=true fixedBudget=true goldOnly=M5 quarterTarget=true quarterCap=true | 2023 9 | 2024 10 | 2025 42 | 2026 16 | 32% · min 9 · verlies 0.0%
+2023 {"total":[9,11,10,9,9],"extra":3,"lost":1,"tally":{"in/stop":1,"cap/cap":2,"cap-tag/factor":1},"switches":["09-13=01100","10-01=01100","10-13=01000","10-31=10011"]}
+2024 {"total":[6,14,14,10,10],"extra":8,"lost":0,"tally":{"in/cap":1,"omvang":5,"stop/cap":1,"cap-tag/factor":1},"switches":["01-07=01111","01-13=01111","01-19=01111","01-25=01111","09-06=01100","09-19=01100","10-01=01100","11-06=01100"]}
+2025 {"total":[40,43,43,43,42],"extra":3,"lost":0,"tally":{"cap-tag/factor":1,"cap/cap":1,"stop/in":1},"switches":["01-25=01110","06-26=01111","07-26=01111"]}
+2026 {"total":[16,16,16,16,16],"extra":0,"lost":0,"tally":{},"switches":[]}

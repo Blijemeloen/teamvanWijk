@@ -30,3 +30,23 @@
 
 - `bash o2/p56.sh` met dezelfde 244 goudstarts als ronde 36. Zie o2/p56-resultaat.txt. In total en switches is de volgorde M15, M5, M5 met doeltoets alleen op kwartierslot, M5 met alleen de gezamenlijke stopaanpassing op kwartierslot, M5 met beide ingrepen. Een 1 bij een datum betekent geslaagd. De gewone stop en individuele koersdoelen blijven bij alle M5-proeven per vijf minuten werken. De gezamenlijke stopaanpassing geldt ook voor de schaduw. Als de afsluitende M5-balk ontbreekt, vervalt die kwartiercontrole.
 - extra en lost tellen tegenover M15 de gewonnen en verloren starts op M5. tally beschrijft voor deze starts het eerste afwijkende gelogde evenement per kwartier (links M15, rechts M5). De registratie omvat instap, stop, koersdoel, gezamenlijke aanscherping en fasedoel. Verschil in omvang kan ook uit de schaduw komen. Het eerste zichtbare verschil bewijst geen oorzaak. De twee basisreeksen worden automatisch vergeleken met ronde 36.
+- M15 9/6/40/16 en M5 11/14/43/16. Op M5 draaien 14 mislukkingen naar succes en één succes naar mislukking. Alleen het doel per kwartier geeft 10/14/43/16, alleen de gezamenlijke stop per kwartier 9/10/43/16, beide 9/10/42/16. In 2024 zijn vier van de acht extra geslaagde starts uit januari en vier uit september–november. Alleen die laatste vier verdwijnen bij de minder frequente gezamenlijke stopaanpassing.
+
+## Ronde 39 — Minder winst teruggeven
+
+- `bash o2/p57.sh`, zie o2/p57-resultaat.txt. Mix van ronde 32. Bij actuele rekeningwaarde boven of op de helft of driekwart van de benodigde fasewinst halveert de gezamenlijke stopruimte van 3 naar 1,5%. Eerder aangescherpte stops blijven staan. Geen aanpassing aan jaarproef of schaduw omdat daar geen haalbaar fasedoel geldt.
+- Half high 11/25/40/20, x3 8/25/37/19. Driekwart high 12/24/39/20, x3 6/24/38/19. Beide slechter in 2023 dan de referentie 18 respectievelijk 14. Afgewezen.
+
+## Ronde 40 — Schaduw op kwartierbasis
+
+- `bash o2/p58.sh` (o2/p58-resultaat.txt). Vijf van de acht gewijzigde starts van 2024 tonen eerst een afwijkende omvang. Wissel alleen de schaduw voor de risicofactor naar M15 bij goud op M5. High 11/12/43/17. Bij gelijktijdige kwartiercontrole van fasedoel en gezamenlijke stop 9/10/42/16. De schaduw verklaart het verschil slechts gedeeltelijk. Overige verschillen kunnen onder meer ontstaan door spreads en door de volgorde binnen een kwartier. Geen reconstructie van ticks.
+
+## Ronde 41 — Verdeling van de uursloten van de vorige handelsdag
+
+- `bash o2/p59.sh`, o2/p59-resultaat.txt. Mix van ronde 32 plus goud met gewicht 0,5. Vorige handelsdag minimaal 18 uursloten, maximaal vier dagen geleden. Onder- en bovengrens zijn de kwantielen 20 en 80%. Terug naar binnen na een slot buiten de band, met mediaan als doel op minstens een halve stopafstand. Alternatief door bij een tweede verder gelegen slot buiten de band, doel twee stopafstanden. Stopafstand halve bandbreedte. Signaal vóór 21 uur servertijd, twee aaneengesloten uren, volgende opening, maximaal één signaal per dag en één V-positie. Synthetische tests voor richting, doel, te korte dag en afkapping geslaagd.
+- Terug high 20/24/42/20 tegenover 18/24/39/20. X3 14/24/39/20, dezelfde jaaraantallen als de basis. Afzonderlijke jaarproeven high +30,72/+29,00/+73,52/+23,73%, x3 +16,69/+25,22/+61,53/+7,12%. Door high 15/23/41/20 en x3 6/21/35/18. Geen robuuste verbetering. Veel overlappende starts en hergebruikte koersen. Geen nieuwe tactiek voor inzet.
+
+## Ronde 42 — Uitvoerbaarheid van de extra instap
+
+- `node o2/p60.cjs`, o2/p60-resultaat.txt. Alle 535 mogelijke terugkeer- en 947 vervolgsignalen hebben een M15-balk op de verwachte opening. Bij beide kostenprofielen ligt de gemodelleerde openingsprijs tussen stop en doel. Dit zijn signaaltellingen vóór positiecontrole. Geen bewijs voor werkelijke fills, minimale brokerafstanden, tickvolgorde of demoprestaties.
+- Volgende proef kan de terugkeerregel op goud alleen op M5 en M15 isoleren en de extra kosten per type order onderzoeken. Geen nieuwe prijzen, liveorders of brokerverbinding.
