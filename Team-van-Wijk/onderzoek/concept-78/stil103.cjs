@@ -19,14 +19,15 @@ const C=require('./motor.cjs').CM[cost];
 const lookup=new Map(gold.M.map(b=>[b.t,b]));
 const refRows=require('fs').readFileSync(__dirname+'/proef102-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='rand');
 let shadow,blocked;
-for(const mode of (process.argv[6]==='uur'?['uur']:['rand','stil'])){
+const shift=process.argv[6]==='shift';
+for(const mode of (shift?['basis','stil']:process.argv[6]==='uur'?['uur']:['rand','stil'])){
  const signals=gold.H.map((b,i)=>{
   if(![0,1,2,3].every(k=>times.has(b.t+k*900000)))return null;
   return signal(gold.H,i,"rand",pause);
  });
  gold.S={...saved[0],orders(B,i,c,acct){
   const usual=saved[0].orders(B,i,c,acct);
-  if(acct.target!==10)return usual;
+  if(mode==='basis'||acct.target!==10)return usual;
   if(mode==='stil'&&shadow){
    const end=B[i].t+3600000;
    for(let t=shadow.from;t<end;t+=900000){
@@ -58,7 +59,10 @@ for(let y=2023;y<=2026;y++){
  const challenge=auditStats(),jaar=auditStats(),audit={},uitval={},starts=new Set();
  let ok=0;const rows=[];
  for(let q=0;q<61;q++){
-  const t=a+DAY*Math.round((b-a)/DAY*q/60),until=t+90*DAY;
+  const original=k=>a+DAY*Math.round((b-a)/DAY*k/60);
+  const t=!shift?original(q):q===60?b-DAY:original(q)+2*DAY;
+  if(shift)assert(t>=a&&t<=b&&t!==original(q));
+  const until=t+90*DAY;
   starts.add(t);assert(until<=end);
   let start=t;shadow=null;blocked=0;
   const row={date:new Date(t).toISOString().slice(0,10),status:'ok'};
@@ -92,8 +96,8 @@ for(let y=2023;y<=2026;y++){
  if(mode==='rand')for(const [i,r] of rows.entries()){
   const {pnl,...old}=r;
   assert.deepEqual(old,refRows[y-2023].rows[i]);
- }else assert(rows.some(r=>r.blocked));
- console.log(JSON.stringify({y,cost,mode,pause,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ }else if(mode!=='basis')assert(rows.some(r=>r.blocked));
+ console.log(JSON.stringify({y,cost,mode,pause,shift,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }
