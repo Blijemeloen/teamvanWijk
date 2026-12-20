@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict');
+const {band,apply}=require('./zij116.cjs');
+const H=3600000;
+const bars=Array.from({length:48},(_,i)=>({t:i*H,c:100+(i%2?1:-1),h:102,l:98}));
+const times=B=>new Set(B.flatMap(b=>[0,1,2,3].map(k=>b.t+k*H/4)));
+const zone=band(bars,47,times(bars));
+assert.deepEqual(zone,{mid:100,lo:98,hi:102});
+assert.equal(band(bars,46,times(bars)),null);
+const future=[...bars,{c:200,t:48*H,h:210,l:180}];
+assert.deepEqual(band(future,47,times(future)),zone);
+const missing=times(bars);missing.delete(3*H);
+assert.equal(band(bars,47,missing),null);
+const gap=k=>bars.map((b,i)=>({...b,t:b.t+(i>=24?k*H:0)}));
+assert.deepEqual(band(gap(1),47,times(gap(1))),zone);
+assert.equal(band(gap(2),47,times(gap(2))),null);
+for(const c of [i=>i,i=>10,i=>i<12||i>=36?99:101])
+ assert.equal(band(bars.map((b,i)=>({...b,c:c(i)})),47,times(bars)),null);
+const list=[{tag:'T'},{tag:'A'}],stats={edits:0};
+const run=(target,pos,z)=>apply('skip',list,{target,pos},z,null,stats);
+assert.deepEqual(run(10,[],zone),[list[1]]);
+assert.equal(run(5,[],zone),list);
+assert.equal(run(10,[],null),list);
+assert.equal(run(10,[list[0]],zone),list);
+assert.equal(stats.edits,1);
+console.log('48 uur, prijsverloop, klokgaten, toekomst, bestaande trend en fase OK');
