@@ -17,3 +17,9 @@ High M15 12/15/44/16 en x3 9/6/42/16. High M5 12/14/45/17 en x3 10/11/42/16. Zwa
 `bash concept-76/vergelijk.sh` vanuit deze map met de onderzoeksbron van a90789e, zie [uitvoer](concept-76/vergelijk.txt). Dezelfde einddatum en dageneis, bestaande high- en x3-profielen. Tactiek 1.3 gebruikt goud plus BTC, fasegebonden risico en andere portefeuillelimieten. High 24/26/50/23 (123 van 244), x3 17/25/47/21. Bij high één dagverliesoverschrijding in de 2025-challenges. Alle vier aparte doorlopende jaarproeven raken de gesimuleerde daggrens bij beide kostenprofielen. Deze motor rekent vanaf het hoogste van saldo en rekeningwaarde bij de dagwissel. Geen officiële FTMO-validatie.
 
 Goud M5 met twee uit ronde 65 high 14/18/46/17 (95 van 244) en x3 12/12/41/16. Vorige goudbasis ronde 52 high 15/14/46/17 (92 van 244). De 2023-jaarproef verslechtert van −5,74% naar −5,79%. Geen van de drie voldoet. Geen bewijs dat alleen de marktkeuze het verschil verklaart. Volgende proef kan de vaste risicobegrenzing van ronde 52 met de faseverdeling van 1.3 combineren.
+
+## Ronde 78 — Vast risicobudget bij 1.3 (concept)
+
+`bash concept-78/basis.sh` met uitvoer in concept-78/basis.txt. Behoud r 1 en r2 0,8, trendgewicht 0,7, ochtend 0,8, BTC 0,5 en schaduwplafond 6,42857 uit 1.3. NetRisk reserveert commissie en begrote stopafwijking. Pas omvang toe op hoogstens het beginsaldo. Na iedere uitvoeringsbalk de gezamenlijke stopafstand terugbrengen tot 3% van de laagste van beginwaarde en actuele rekeningwaarde. Geen harde limiet binnen de balk. De afzonderlijke jaarrekeningen blijven op fase 1 risico.
+
+High 22/27/48/22, aparte jaarproeven +32,70/+38,53/+97,85/+17,31%. X3 12/25/42/22 en −5,20/+25,23/+76,22/−3,90%. Geen gesimuleerde verliesgrensoverschrijding, wel twee negatieve stressjaren. Minder slagingen dan 1.3. Geen live-inbouw.
