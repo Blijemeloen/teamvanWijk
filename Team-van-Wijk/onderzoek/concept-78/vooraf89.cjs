@@ -1,0 +1,33 @@
+// Concept 89. Alleen voor de beschermde combinatie met markt- en stoporders.
+const {ruimte}=require('./bescherming.cjs');
+function plan({orders,markets,lastC,bal,ref,pos,C,o,t,target}){
+ let left=ruimte(bal,ref,pos,C.slip);
+ for(const list of orders)for(const d of list)if(!d._done&&d.plan)left-=d.plan.risk;
+ for(const [mi,list] of orders.entries())for(const d of list){
+  if(d._done||d.plan)continue;
+  const m=markets[mi],side=d.dir;
+  let px=lastC[mi]+(side>0?m._s:0);
+  if(d.type==='stop')px=(side>0?Math.max(px,d.px):Math.min(px,d.px))*(1+side*C.slip);
+  else if(d.type!=='mkt')throw Error('Onbekende order');
+  const dist=side*(px-d.sl);
+  if(!(dist>0)){d._done=true;o.stats.invalid++;continue}
+  const rate=target===5?o.r2:o.r;
+  const want=Math.min(.9,(d.risk??1)*m.w*rate*o.sz({bal,t}))*bal/100;
+  const risk=Math.min(want,left);
+  if(want>left)o.stats.beperkt++;
+  if(risk<=.02){d._done=true;continue}
+  const u=risk/(dist+Math.abs(d.sl)*C.slip+px*m.cfg.com*C.k);
+  d.plan={u,risk,bal,t};
+  left-=risk;
+  o.stats.maxRisico=Math.max(o.stats.maxRisico,100*risk/bal);
+ }
+}
+function fill(d,unit,t,s){
+ const p=d.plan;
+ if(!p||p.t>=t)throw Error('Geen voorafgaand plan');
+ const risk=100*p.u*unit/p.bal;
+ s.fills++;s.maxFill=Math.max(s.maxFill,risk);
+ if(risk>.90000001){s.over++;s[d.tag]++}
+ return p.u;
+}
+module.exports={plan,fill};
