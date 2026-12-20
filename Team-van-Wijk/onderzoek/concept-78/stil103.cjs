@@ -22,7 +22,9 @@ let shadow,blocked;
 const clock=!!P.hourAudit;
 const divergence=process.argv[6]==='divergence';
 const extend=process.argv[7]==='extend';
-if(extend)assert(process.argv[6]==='fine');
+const restart=process.argv[7]==='restart';
+const handoff=require('./doorstart113.cjs');
+if(extend||restart)assert(process.argv[6]==='fine');
 const cross=process.argv[6]==='cross';
 const weakDays=cross?P.markets.map(m=>require('./zwakte106.cjs').weak(m.H)):null;
 let withheld;
@@ -92,9 +94,26 @@ for(let y=2023;y<=2026;y++){
   const row={date:new Date(t).toISOString().slice(0,10),status:'ok'};
   if(cross)row.withheld=withheld;
   rows.push(row);
+  let levels={};
   for(const target of [10,5]){
    const book=[];
-   const r=start>=until?{res:0}:phase(P,at(start),until,target,{...options(challenge),extend,book,settle,reserve,m15from,preplan:true,expireGold});
+   const undo=[];
+   if(restart&&target===5)for(const [mi,tag] of ['T','B'].entries()){
+    if(levels[tag])undo.push(handoff.attach(P.markets[mi],tag,levels[tag],start,book));
+   }
+   const r=start>=until?{res:0}:phase(P,at(start),until,target,{...options(challenge),restart,extend,book,settle,reserve,m15from,preplan:true,expireGold});
+   for(const restore of undo)restore();
+   if(restart&&target===10&&r.res===1){
+    levels=handoff.levels(book,r.t);
+    row.levels=Object.keys(levels);
+   }
+   if(restart&&target===5){
+    row.restart=book.filter(p=>p.restart).map(p=>{
+     assert(levels[p.tag]&&p.t>=start&&p.t<start+2*DAY);
+     assert(book.find(x=>x.tag===p.tag)===p);
+     return p.tag;
+    });
+   }
    if(extend){
     const adds=book.filter(p=>p.extension);
     assert(adds.every(p=>p.margin>=0));
@@ -138,7 +157,7 @@ for(let y=2023;y<=2026;y++){
   const {pnl,...old}=r;
   assert.deepEqual(old,refRows[y-2023].rows[i]);
  }else if(mode!=='basis')assert(rows.some(r=>r.blocked));
- console.log(JSON.stringify({y,cost,feed:P.feed,hours:P.hourAudit,mode:variant,extend,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ console.log(JSON.stringify({y,cost,feed:P.feed,hours:P.hourAudit,mode:variant,restart,extend,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }

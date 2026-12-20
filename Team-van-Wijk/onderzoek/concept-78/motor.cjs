@@ -31,7 +31,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
     const m=markets[p.m],b=m.M[j];
     const px=(b.o+(p.d<0?spread(m,b):0))*(1-p.d*C.slip);
     bal+=p.u*(px-p.e)*p.d;
-    if(o.book)p.close=px;
+    if(o.book){p.close=px;if(o.restart)p.settledAt=t}
     return false;
    });
    if(!pos.length){
@@ -98,6 +98,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
     // Vooraf begrote stopafwijking en instapcommissie. Geen garantie bij koerssprongen.
     const extra=o.netRisk?Math.abs(od.sl)*C.slip+px*m.cfg.com*(C.fee??C.k):0;
     let u=o.preplan?vooraf.fill(od,dist+extra,t,o.stats):rk/(dist+extra);if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);bal-=u*px*m.cfg.com*(C.fee??C.k);pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:px,x:{},fresh:b.t,sp0:0});
+    if(od.restart)pos.at(-1).restart=true;
     if(od.extension){pos.at(-1).extension=true;pos.at(-1).margin=od.margin}
     if(od.group){
      const p=pos.at(-1);
