@@ -21,6 +21,9 @@ if(c.patient){if(c.value)throw Error("V dubbel");gold.push(require("./p63.cjs").
 if(c.value)gold.push(wrap(require("./p59.cjs").value(c.value),.5));
 if(c.confirm)gold[0]=require("./p67.cjs").confirm(gold[0],c.confirm);
 if(c.replay)gold[1]=wrap(require("./p73.cjs").replay(XM,c.replay==="positief"),c.aw);
+if(c.morning)gold[1]=require("./p76.cjs").morning(gold[1],c.morning);
+if(c.health)gold[1]=require("./p77.cjs").health(gold[1],XM,c.health);
+if(c.bias)gold[1]=require("./p78.cjs").bias(gold[1],c.bias);
 if(c.omit){
  if(gold.map(s=>s.tag).join("")!=="TAV"||!["T","A","V"].includes(c.omit)||c.sg)throw Error("Verwacht TAV en één uitsluiting");
  gold.splice(gold.findIndex(s=>s.tag===c.omit),1);

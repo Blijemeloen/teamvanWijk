@@ -1,0 +1,31 @@
+Trendrichting, meerdere posities en afwezigheid van trend OK
+2023 {"ok":13,"why":{"f1-tijd":33,"f2-tijd":15},"jaar":6.27,"totExclusief":"2024-01-01"}
+2024 {"ok":15,"why":{"f1-tijd":31,"f2-tijd":15},"jaar":28.69,"totExclusief":"2025-01-01"}
+2025 {"ok":43,"why":{"f1-tijd":15,"f2-tijd":3},"jaar":55.48,"totExclusief":"2026-01-01"}
+2026 {"ok":6,"why":{"f2-tijd":3,"f1-tijd":52},"jaar":13.5,"totExclusief":"2026-12-19"}
+cap=3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M15 morning=mee | 2023 13 | 2024 15 | 2025 43 | 2026 6 | 32% · min 6 · verlies 0.0%
+2023 {"ok":3,"why":{"f1-tijd":41,"f2-tijd":17},"jaar":-0.79,"totExclusief":"2024-01-01"}
+2024 {"ok":5,"why":{"f1-tijd":44,"f2-tijd":12},"jaar":11.21,"totExclusief":"2025-01-01"}
+2025 {"ok":35,"why":{"f1-tijd":14,"f2-tijd":12},"jaar":45.99,"totExclusief":"2026-01-01"}
+2026 {"ok":15,"why":{"f2-tijd":12,"f1-tijd":34},"jaar":27.63,"totExclusief":"2026-12-19"}
+cap=3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M15 morning=tegen | 2023 3 | 2024 5 | 2025 35 | 2026 15 | 24% · min 3 · verlies 0.0%
+2023 {"ok":6,"why":{"f1-tijd":40,"f2-tijd":15},"jaar":-6.22,"totExclusief":"2024-01-01"}
+2024 {"ok":26,"why":{"f2-tijd":10,"f1-tijd":25},"jaar":34.38,"totExclusief":"2025-01-01"}
+2025 {"ok":40,"why":{"f1-tijd":12,"f2-tijd":9},"jaar":50.63,"totExclusief":"2026-01-01"}
+2026 {"ok":9,"why":{"f2-tijd":15,"f1-tijd":37},"jaar":12.98,"totExclusief":"2026-12-19"}
+cap=3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M15 morning=vrij | 2023 6 | 2024 26 | 2025 40 | 2026 9 | 33% · min 6 · verlies 0.0%
+2023 {"ok":9,"why":{"f1-tijd":37,"f2-tijd":15},"jaar":-1.18,"totExclusief":"2024-01-01"}
+2024 {"ok":14,"why":{"f1-tijd":31,"f2-tijd":16},"jaar":25.97,"totExclusief":"2025-01-01"}
+2025 {"ok":42,"why":{"f1-tijd":15,"f2-tijd":4},"jaar":49.91,"totExclusief":"2026-01-01"}
+2026 {"ok":5,"why":{"f2-tijd":4,"f1-tijd":52},"jaar":11.47,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M15 morning=mee | 2023 9 | 2024 14 | 2025 42 | 2026 5 | 29% · min 5 · verlies 0.0%
+2023 {"ok":3,"why":{"f1-tijd":44,"f2-tijd":14},"jaar":-2.81,"totExclusief":"2024-01-01"}
+2024 {"ok":5,"why":{"f1-tijd":45,"f2-tijd":11},"jaar":6.14,"totExclusief":"2025-01-01"}
+2025 {"ok":32,"why":{"f1-tijd":16,"f2-tijd":13},"jaar":39.58,"totExclusief":"2026-01-01"}
+2026 {"ok":14,"why":{"f2-tijd":13,"f1-tijd":34},"jaar":25.82,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M15 morning=tegen | 2023 3 | 2024 5 | 2025 32 | 2026 14 | 22% · min 3 · verlies 0.0%
+2023 {"ok":4,"why":{"f1-tijd":43,"f2-tijd":14},"jaar":-6.21,"totExclusief":"2024-01-01"}
+2024 {"ok":19,"why":{"f2-tijd":13,"f1-tijd":29},"jaar":27.75,"totExclusief":"2025-01-01"}
+2025 {"ok":37,"why":{"f1-tijd":12,"f2-tijd":12},"jaar":43.3,"totExclusief":"2026-01-01"}
+2026 {"ok":10,"why":{"f2-tijd":13,"f1-tijd":38},"jaar":10.35,"totExclusief":"2026-12-19"}
+cap=3 cost=x3 netRisk=true strictDays=true ef=60 eg=0.5 audit=true through18=true fixedBudget=true value=terug goldOnly=M15 morning=vrij | 2023 4 | 2024 19 | 2025 37 | 2026 10 | 29% · min 4 · verlies 0.0%
