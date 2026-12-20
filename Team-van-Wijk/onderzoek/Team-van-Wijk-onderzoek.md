@@ -37,3 +37,9 @@ De filter berekent wat bij alle bestaande stops overblijft inclusief verwachte s
 | 4% | 22/24/49/24 | 6/23/42/23 | 22 / 6 |
 
 Geen uitval door de gemodelleerde verliesgrenzen. 3,5% gekozen voor controle op dezelfde prijzen. Bij high 120 van 244 tegen 123 voor 1.3. X3 99 tegen 110. Afzonderlijke jaarrekeningen 3,5% high +25,83/+44,32/+96,16/+31,86% en x3 +5,22/+34,18/+85,93/+12,35%. Maximaal gemodelleerd dagverlies 4% en maximaal verlies vanaf beginwaarde 7,80% over beide scenario's voor deze instelling. Geen garantie bij koerssprongen. De simulator kent de instapkoers al bij bepaling van de omvang. De naburige instellingen en het hergebruik van overlappende vensters geven onvoldoende zekerheid voor inzet. Geen EA-wijziging.
+
+## Ronde 80 — Dagverlies bij een opening voorbij de stop
+
+`bash concept-78/gaps.sh > concept-78/gaps.jsonl` en `node concept-78/gaptest.cjs`. De verliesgrenstoets telt nu bij geraakte stops ook een ongunstigere openingsprijs en de bestaande stopafwijking mee. Dit zat al in de geboekte sluitingsprijs van de simulator. De controle bij 3,5% reproduceert alle acht jaaruitkomsten en alle uitvalcategorieën. Jaarrekeningen samen 27 posities met een opening voorbij de stop bij high en 31 bij x3. Beide richtingen herkennen in een synthetische test een grote sprong als dagverliesoverschrijding. De veiligheidsmarge is dus geen garantie.
+
+High 22/26/49/23, x3 13/22/42/22. Geen overschrijding in deze historische meting. Resultaten in 2026 t/m 18 december. Bekende beperkingen van de data blijven gelden, waaronder onvolledige uren, BTC deels op M30, geen tickvolgorde en geen afzonderlijke validering met ongebruikte prijzen. De M5-goudreeks zit niet in deze combinatie. Alleen onderzoek, geen demo, brokerverbinding of liveorder. Volgende stap: meet per fase en markt waar winsttempo verloren gaat door de kleinere orderruimte. Laat de verliesbuffers intact.

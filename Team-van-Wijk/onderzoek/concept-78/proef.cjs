@@ -18,11 +18,11 @@ for(let i=60;i<rec.length;i++){
  if(rec[i-1][1]<mean)factor.set(rec[i][0],.5);
 }
 function options(stats){
- return {stats,r:1,r2:.8,cost,guard:true,netRisk:true,eqCap:cap,fixedBudget:true,strictDays:true,
+ return {stats,gaps:process.argv[4]==="gaps",r:1,r2:.8,cost,guard:true,netRisk:true,eqCap:cap,fixedBudget:true,strictDays:true,
   sz:({bal,t})=>(bal<94?.1:bal<96?.25:bal<98?.4:bal<99.5?.7:1)*
    (factor.get(Math.floor(t/DAY))??1)*Math.min(1,100/bal)};
 }
-function stats(){return {dag:0,totaal:0,maxRisico:0,beperkt:0}}
+function stats(){return {gaps:0,dag:0,totaal:0,maxRisico:0,beperkt:0}}
 const at=t=>P.T.findIndex(x=>x>=t);
 for(let y=2023;y<=2026;y++){
  const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31),end-90*DAY);

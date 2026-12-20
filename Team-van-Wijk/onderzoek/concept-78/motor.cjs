@@ -57,7 +57,13 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(m.reentry)for(const p of pos)if(p.m===mi&&p.group)p.group.peak=Math.max(p.group.peak??p.group.level,b.h);
    lastC[mi]=b.c;m._b=b;m._s=s}
   // equity-dieptepunt over het hele account (open posities op markten zonder bar nu: laatste slot)
-  let worst=bal;for(const p of pos){const m=markets[p.m],b=ptr[p.m][k]>=0?m._b:null,s=m._s||0;const adv=b?(p.d>0?Math.max(b.l,p.sl):Math.min(b.h+s,p.sl)):(lastC[p.m]+(p.d<0?s:0));worst+=p.u*(adv-p.e)*p.d}
+  let worst=bal;for(const p of pos){const m=markets[p.m],b=ptr[p.m][k]>=0?m._b:null,s=m._s||0;const adv=b?(p.d>0?Math.max(b.l,p.sl):Math.min(b.h+s,p.sl)):(lastC[p.m]+(p.d<0?s:0));let execution=adv;
+   if(o.gaps&&b&&(p.d>0?b.l<=p.sl:b.h+s>=p.sl)){
+    const raw=p.d>0?Math.min(p.sl,b.o):Math.max(p.sl,b.o+s);
+    execution=raw*(1-p.d*C.slip);
+    if(raw!==p.sl)o.stats.gaps++;
+   }
+   worst+=p.u*(execution-p.e)*p.d}
   if(o.stats){
    o.stats.dag=Math.max(o.stats.dag,ref-worst);
    o.stats.totaal=Math.max(o.stats.totaal,100-worst);
