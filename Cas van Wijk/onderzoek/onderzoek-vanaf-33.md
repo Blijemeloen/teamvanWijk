@@ -396,3 +396,23 @@
 
 - **Oordeel:** de macrostand voorspelt de goudtrend niet beter dan de trend zelf. Filteren kost juist de trades die fase 1 nodig heeft. Afgewezen.
 - **COT-data:** niet bereikbaar vanuit deze omgeving (CFTC weigert met 403).
+
+## Ronde 85 — Risico afstemmen op GVZ en VIX (Claude)
+
+- **Data:** CBOE-dagslot (`data/fred/GVZ.csv` en `VIX.csv`, omgezet naar FRED-formaat), t/m 18 december 2026. FRED zelf weigerde VIXCLS/GVZCLS deze keer.
+- **Code:** p38 optie `volT` {id, p, lo, hi, ref}.
+  - Risicofactor = (normaal / slot gisteren)^p, begrensd tussen lo en hi.
+  - Normaal = mediaan over 250 dagen, of 20-daags gemiddelde (`ma20`).
+  - Werkt op alle onderdelen; het plafond van 0,9% per trade blijft.
+- **Uitkomsten op 1.3** (1.3 zelf: high 25/27/51/26, x3 18/25/49/25):
+
+| Variant | High zwakste jaar | x3 zwakste jaar | Verloren |
+|---|---|---|---|
+| GVZ | 23–25 (beste ma20: 25/27/49/26) | 17–19 | — |
+| VIX | 21–26 (ma20: 27/28/45/26) | 15–18 | 0–2,5% |
+| Omgekeerd (p −1: meer risico bij hoge beweeglijkheid) | 23 | 13–14 | — |
+
+- **Oordeel:** geen verbetering.
+  - De stops staan al op ATR, dus het risico in procenten past zich al aan de werkelijke beweeglijkheid aan.
+  - Een hoge GVZ valt vaak samen met de sterke goudtrends (2025), en die zou je met deze regel juist kleiner handelen.
+  - Afgewezen.

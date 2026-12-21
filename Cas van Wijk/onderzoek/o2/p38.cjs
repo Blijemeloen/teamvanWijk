@@ -59,10 +59,16 @@ let sh=null,shV=null;if(c.ef){const o0={skip,netRisk:c.netRisk,quarterCap:c.quar
 // Ronde 81: startmoment. Alleen starten als de schaduwlijn (bekend op de startdag) 'in vorm' is.
 // startIf 'sh': schaduw boven 60-daags gemiddelde; 'up': schaduw hoger dan k dagen terug (c.sk).
 const startOk=t0=>{if(!sh)throw Error('startIf vereist ef');const d=Math.floor(t0/DAY);if(c.startIf==='sh')return sh.get(d)!==0;if(c.startIf==='up'){const v=shV.get(d-1),w=shV.get(d-1-(c.sk||20));return v!=null&&w!=null&&v>w}throw Error('startIf')};
+// Ronde 85: risico afstemmen op verwachte beweeglijkheid. volT={id:'GVZ'|'VIX',W:250,p:1,lo:.5,hi:1.5,ref:'med'|'ma20'}
+// factor = (normaal / gisteren)^p, begrensd. Normaal = mediaan over W dagen of 20-daags gemiddelde. Alleen data van vóór de handelsdag.
+let volF=()=>1;if(c.volT){const v=c.volT,S=require('./p96.cjs').series(v.id),T=S.map(x=>x[0]),X=S.map(x=>x[1]),memo=new Map();
+ volF=t=>{const d=Math.floor(t/DAY);if(memo.has(d))return memo.get(d);let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<d*DAY)lo=m+1;else hi=m}const i=lo-1;let f=1;
+  if(i>=20){const W=v.ref==='ma20'?20:(v.W||250),w=X.slice(Math.max(0,i-W),i).slice().sort((a,b)=>a-b);const n=v.ref==='ma20'?w.reduce((a,b)=>a+b,0)/w.length:w[w.length>>1];f=Math.min(v.hi??1.5,Math.max(v.lo??.5,Math.pow(n/X[i],v.p??1)))}
+  memo.set(d,f);return f}}
 const shF=t=>{if(!sh)return 1;const d=Math.floor(t/DAY);return sh.get(d)===0?(c.eg??.3):(c.eu??1)};
 const remF=b=>b<94?(c.rn??.1):b<96?.25:b<98?.4:b<99.5?.7:1;
 // inhaalregel: voortgang over het totale doel (15%) tegen verstreken tijd van de D dagen; achter → risico × (1 + a × achterstand), max mx. Rem gaat voor.
-const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true,one:!!c.one};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t})=>{const rm=(c.rem?remF(c.one&&c.trail!==0?100+bal-Math.max(100,o._hb??100):bal):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
+const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true,one:!!c.one};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t})=>{const rm=volF(t)*(c.rem?remF(c.one&&c.trail!==0?100+bal-Math.max(100,o._hb??100):bal):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
 if(c.ledger){
  require('./p81.cjs').ledger(P,at,mko,endT,c);
  process.exitCode=0;
