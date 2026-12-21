@@ -31,10 +31,11 @@ function config(s,target){
  if(experiment==='smooth')return require('./rem122.cjs').gradual(o,s);
  throw Error('Onbekende proef');
 }
-const earlyRule=['oppose','stale','confirm'].includes(process.argv[7])?process.argv[7]:null;
+const earlyRule=['oppose','stale','confirm','secure'].includes(process.argv[7])?process.argv[7]:null;
 const side=experiment||earlyRule?'keep':['keep','skip','cap2','middle'].includes(process.argv[7])?process.argv[7]:null;
 let sideStats;
 function earlyAttach(t){
+ if(earlyRule==='secure')return require('./vasthouden141.cjs').attach(gold,t,sideStats,times);
  if(earlyRule==='confirm')return require('./bevestig140.cjs').attach(gold,t,sideStats,lookup,C);
  if(earlyRule==='stale')return require('./stilstand139.cjs').attach(gold,t,sideStats,times);
  return require('./richting138.cjs').attach(gold,earlyRule,t,sideStats);
