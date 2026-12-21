@@ -1,0 +1,10 @@
+{'mode': 'open150', 'quarters': 93792, 'complete': 93765, 'partial': 27, 'missingFirst': 12, 'firstHigher': 5120, 'firstLower': 0, 'minDifferent': 0, 'adjusted': 1301, 'rawUnused': 43}
+open150 high orig [24, 25, 47, 22] {'apart': 8, 'fase2-tijd': 40, 'fase1-tijd': 86, 'ok': 118} jaar [19.06051, 42.82091, 93.893, 25.18934] risico 0.83453
+open150 high shift [28, 24, 47, 21] {'apart': 8, 'fase2-tijd': 37, 'fase1-tijd': 87, 'ok': 120} jaar [19.06051, 42.82091, 93.893, 25.18934] risico 0.83936
+open150 x3 orig [16, 24, 42, 19] {'apart': 7, 'fase2-tijd': 45, 'fase1-tijd': 98, 'ok': 101} jaar [7.31051, 31.35984, 82.31463, 3.2291] risico 0.83979
+open150 x3 shift [19, 23, 45, 20] {'apart': 7, 'fase2-tijd': 38, 'fase1-tijd': 99, 'ok': 107} jaar [7.31051, 31.35984, 82.31463, 3.2291] risico 0.84075
+{'mode': 'stress150', 'quarters': 93792, 'complete': 93765, 'partial': 27, 'missingFirst': 12, 'firstHigher': 5120, 'firstLower': 0, 'minDifferent': 0, 'adjusted': 2950, 'rawUnused': 43}
+stress150 high orig [24, 25, 47, 22] {'apart': 8, 'fase2-tijd': 40, 'fase1-tijd': 86, 'ok': 118} jaar [19.00545, 42.8, 93.89218, 25.18933] risico 0.83453
+stress150 high shift [28, 24, 47, 21] {'apart': 8, 'fase2-tijd': 37, 'fase1-tijd': 87, 'ok': 120} jaar [19.00545, 42.8, 93.89218, 25.18933] risico 0.83936
+stress150 x3 orig [16, 24, 42, 19] {'apart': 7, 'fase2-tijd': 47, 'fase1-tijd': 96, 'ok': 101} jaar [7.32643, 31.33111, 82.31349, 3.2289] risico 0.83979
+stress150 x3 shift [19, 23, 45, 20] {'apart': 7, 'fase2-tijd': 39, 'fase1-tijd': 98, 'ok': 107} jaar [7.32643, 31.33111, 82.31349, 3.2289] risico 0.84075

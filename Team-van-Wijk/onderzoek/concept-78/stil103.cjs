@@ -51,7 +51,7 @@ const table147=source147?require('./bronnen146.cjs').build(lag147).table:null;
 const addon=source147?require(london?'./londen149.cjs':'./data147.cjs'):null;
 const inputs=london?addon.build(gold.H,table147):table147;
 const modes147=london?['range','active','flow']:source147?(lag147?['dollar','real','calm']:['plain','ticks','dollar','real','calm']):[null];
-const combined=source147||!!wait144||!!earlyRule||process.argv[7]==='both';
+const combined=!!P.feed?.resolution||source147||!!wait144||!!earlyRule||process.argv[7]==='both';
 if(combined)assert(process.argv[6]==='fine');
 const restart=process.argv[7]==='restart';
 const handoff=require('./doorstart113.cjs');
