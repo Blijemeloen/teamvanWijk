@@ -34,11 +34,11 @@ function config(s,target){
 const earlyRule=['oppose','stale','confirm','secure'].includes(process.argv[7])?process.argv[7]:null;
 const side=experiment||earlyRule?'keep':['keep','skip','cap2','middle'].includes(process.argv[7])?process.argv[7]:null;
 let sideStats;
-function earlyAttach(t){
- if(earlyRule==='secure')return require('./vasthouden141.cjs').attach(gold,t,sideStats,times);
- if(earlyRule==='confirm')return require('./bevestig140.cjs').attach(gold,t,sideStats,lookup,C);
- if(earlyRule==='stale')return require('./stilstand139.cjs').attach(gold,t,sideStats,times);
- return require('./richting138.cjs').attach(gold,earlyRule,t,sideStats);
+function earlyAttach(t,rule=earlyRule){
+ if(rule==='secure')return require('./vasthouden141.cjs').attach(gold,t,sideStats,times);
+ if(rule==='confirm')return require('./bevestig140.cjs').attach(gold,t,sideStats,lookup,C);
+ if(rule==='stale')return require('./stilstand139.cjs').attach(gold,t,sideStats,times);
+ return require('./richting138.cjs').attach(gold,rule,t,sideStats);
 }
 if(side)assert(process.argv[6]==='fine');
 const combined=!!earlyRule||process.argv[7]==='both';
@@ -86,6 +86,11 @@ for(const variant of (clock?['stil']:divergence?['door','terug']:cross?['stil']:
   }
   return [{...signals[i]}];
  }};
+if(process.argv[7]==='impact'){
+ assert(process.argv[6]==='fine'&&mode==='stil'&&!shift);
+ require('./invloed142.cjs').run({P,phase,options,at,end,cost,auditStats,earlyAttach,setStats(s){sideStats=s},reset(){shadow=null;blocked=0}});
+ continue;
+}
 if(process.argv[7]==='early'){
  assert(process.argv[6]==='fine'&&mode==='stil'&&!shift);
  require('./vroeg137.cjs').run({P,phase,options,at,end,DAY,cost,auditStats,reset(){shadow=null;blocked=0}});
