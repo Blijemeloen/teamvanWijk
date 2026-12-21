@@ -1,0 +1,4 @@
+high orig verschil 2 momenten 329 max weggelaten 21 bereik verschil 1 3 zonder voordeel 0
+high shift verschil 2 momenten 328 max weggelaten 21 bereik verschil 1 3 zonder voordeel 0
+x3 orig verschil 3 momenten 329 max weggelaten 21 bereik verschil 1 4 zonder voordeel 0
+x3 shift verschil -1 momenten 328 max weggelaten 21 bereik verschil -3 1 zonder voordeel 305
