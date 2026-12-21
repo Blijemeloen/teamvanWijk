@@ -1,7 +1,7 @@
 // Concept 128. Alleen afgesloten transacties en bestaande stops zijn bekend.
 const DAY=86400000,H=3600000;
 function adjust(rule,list,book,acct,when,counter,level){
- if(acct.target!==5||!list.length)return list;
+ if(acct.target!==(rule==='firsttrend'?10:5)||!list.length)return list;
  const days=new Set();
  for(const p of book){
   days.add(Math.floor(p.t/DAY));
@@ -17,7 +17,7 @@ function adjust(rule,list,book,acct,when,counter,level){
    return {...d,risk:(d.risk??1)/2};
   });
  }
- if(rule==='trend'){
+ if(rule==='trend'||rule==='firsttrend'){
   const first=acct.pos.find(p=>p.tag==='T');
   if(!first||first.sl>=first.e)return list;
   return list.filter(d=>{
@@ -52,6 +52,9 @@ if(require.main===module){
  a.equal(f('morning',b,8*DAY),list);
  a.deepEqual(f('trend',b,7*DAY),[list[0]]);
  a.equal(f('trend',b,8*DAY),list);
+ a.equal(f('firsttrend',b,7*DAY),list);
+ a.deepEqual(f('firsttrend',b,7*DAY,10),[list[0]]);
+ a.equal(f('firsttrend',b,8*DAY,10),list);
  pos[0].sl=10;
  a.equal(f('trend',b,7*DAY),list);
  a.equal(list[0].risk,.8);

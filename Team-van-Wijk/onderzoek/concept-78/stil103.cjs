@@ -22,10 +22,10 @@ let shadow,blocked;
 const clock=!!P.hourAudit;
 const divergence=process.argv[6]==='divergence';
 const extend=process.argv[7]==='extend';
-const experiment=['smooth','equal','local'].includes(process.argv[7])?process.argv[7]:null;
+const experiment=['smooth','equal','local','firsttrend'].includes(process.argv[7])?process.argv[7]:null;
 function config(s,target){
  const o=options(s);
- if(!experiment||target!==10)return o;
+ if(!experiment||target!==10||experiment==='firsttrend')return o;
  if(experiment==='local')return require('./deel125.cjs').scale(o,s);
  if(experiment==='equal')return {...o,divide:require('./ruimte123.cjs').divide};
  if(experiment==='smooth')return require('./rem122.cjs').gradual(o,s);
@@ -117,6 +117,9 @@ for(let y=2023;y<=2026;y++){
   for(const target of [10,5]){
    const book=[];
    const undo=[];
+   if(experiment==='firsttrend'&&target===10){
+    undo.push(require('./start128.cjs').attach(gold,experiment,book,sideStats));
+   }
    if(restart&&target===5)for(const [mi,tag] of ['T','B'].entries()){
     if(levels[tag])undo.push(handoff.attach(P.markets[mi],tag,levels[tag],start,book));
    }
@@ -182,8 +185,10 @@ for(let y=2023;y<=2026;y++){
  let annualPhase;
  if(side){
   shadow=null;blocked=0;sideStats={edits:0};
-  const tracker={},s=auditStats();
-  const result=phase(P,at(a),Math.min(Date.UTC(y+1,0,1),end),10,{...config(s,10),audit:tracker,preplan:true,expireGold,continueAfterTarget:true});
+  const tracker={},s=auditStats(),annualBook=[];
+  const undo=experiment==='firsttrend'?require('./start128.cjs').attach(gold,experiment,annualBook,sideStats):null;
+  const result=phase(P,at(a),Math.min(Date.UTC(y+1,0,1),end),10,{...config(s,10),...(undo?{book:annualBook}:{}),audit:tracker,preplan:true,expireGold,continueAfterTarget:true});
+  if(undo)undo();
   annualPhase={mode:experiment||side,edits:sideStats.edits,zones:zones.filter((z,i)=>z&&gold.H[i].t>=a&&gold.H[i].t<Math.min(Date.UTC(y+1,0,1),end)).length,
    net:result.res===0?tracker.eq-100:result.why,plan:s.maxRisico,fill:s.maxFill,over:s.over};
   assert(s.maxRisico<=.90000001);
