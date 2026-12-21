@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.42</title>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.43</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <style>@font-face {
   font-family: Inter;
@@ -9859,7 +9859,7 @@ const tvwH1Tactic="Crypto-uur-uitbraak: 96-uurs hoog BTC/ETH";
 const tvwFundPack="Funded-portefeuille: goud trend + Azië-signaal + BTC-trend (0,60%)", tvwFundPackOld=["0,40%","0,45%","0,50%"].map(x=>"Funded-portefeuille: goud trend + Azië-signaal + BTC-trend ("+x+")");
 // V27.41 (onderzoek ronde 17, tactiek 1.1): zelfde onderdelen als challenge-stand op 0,80%. FTMO 2-Step heeft geen tijdslimiet; de rem houdt het account heel.
 const tvwChalPack12="Challenge-portefeuille: goud trend + Azië-signaal + BTC-trend (0,70%) + resultaatlijn-filter · tactiek 1.2";
-// V27.42 (onderzoek ronde 72): tactiek 1.3 = 1.2 met apart risico per fase: fase 1 (doel 10%) 1,00%, fase 2 (doel 5%) 0,80%. Max per trade 0,80% (Azië).
+// V27.43 (onderzoek ronde 72): tactiek 1.3 = 1.2 met apart risico per fase: fase 1 (doel 10%) 1,00%, fase 2 (doel 5%) 0,80%. Max per trade 0,80% (Azië).
 const tvwChalPack13="Challenge-portefeuille: goud trend + Azië-signaal + BTC-trend (fase 1 1,00% · fase 2 0,80%) + resultaatlijn-filter · tactiek 1.3";
 const tvwChalPack="Challenge-portefeuille: goud trend + Azië-signaal + BTC-trend (0,70%) · tactiek 1.1", tvwChalPackOld=["Challenge-portefeuille: goud trend + Azië-signaal + BTC-trend (0,80%) · tactiek 1.1"];
 // V27.41 (onderzoek ronde 18): 0,70% halveert in de bootstrap de kans op een verloren account, bijna even snel binnen een jaar.
@@ -9874,7 +9874,65 @@ const tvwFundRisk=.6, tvwFundSteps=[[.5,.7],[2,.4],[4,.25],[6,.1]];
 const tvwFundCap=4.5;
 // Tactiek 1.3: fase uit het FTMO-profiel (doel 10% = fase 1, 5% = fase 2). Onbekend doel: voorzichtig 0,80%.
 const tvwChalRisk=.7, tvwChalPhaseRisk=()=>+tvwFundedRules(tvwFundedProfile||{}).target===10?1:.8;
-const tvwFundRiskNow=()=>tvwFundMode==="challenge"?(tvwFundPhaseRisk?tvwChalPhaseRisk():tvwChalRisk)*(tvwFundFilter?tvwShadowFactor:1):tvwFundRisk;
+// V27.43 (onderzoek ronde 87): nieuwswachter. Het brein (Claude of ChatGPT met webzoeken) leest dagelijks het nieuws en geeft
+// NORMAAL / VOORZICHTIG / PAUZE. Standaard schaduw: alleen loggen. Actief mag het risico alleen verlagen (×0,5 / ×0,25), nooit verhogen.
+// Niet terug te toetsen op 2023+ (geen vrije historische nieuwsbron); daarom eerst vooruit vastleggen en later beoordelen.
+const TVW_NEWS="tvw-nieuwswachter", tvwNewsStands={NORMAAL:1,VOORZICHTIG:.5,PAUZE:.25};
+const tvwNewsLoad=()=>{try{const x=JSON.parse(localStorage.getItem(TVW_NEWS)||"{}");return {mode:["uit","schaduw","actief"].includes(x.mode)?x.mode:"schaduw",log:Array.isArray(x.log)?x.log.slice(-400):[]};}catch{return {mode:"schaduw",log:[]};}};
+let tvwWacht=tvwNewsLoad(), tvwNewsBusy=false, tvwNewsNote="";
+const tvwNewsSave=()=>{try{localStorage.setItem(TVW_NEWS,JSON.stringify(tvwWacht));}catch{}};
+const tvwNewsLast=()=>tvwWacht.log.at(-1)||null;
+const tvwNewsValid=v=>!!v&&Date.now()-v.at<26*36e5;
+function tvwNewsFactor(){const v=tvwNewsLast();return tvwWacht.mode==="actief"&&tvwNewsValid(v)?(tvwNewsStands[v.stand]??1):1;}
+function tvwNewsPrompt(){
+  return "Je bent de nieuwswachter van Team van Wijk. Het is nu "+new Date().toISOString()+" (UTC). Zoek op het web naar nieuws van de laatste 24 uur en geplande gebeurtenissen in de komende 24 uur die goud (XAU/USD) of bitcoin plotseling en sterk kunnen laten bewegen. "+
+  "Beoordeel alleen het risico op grote, plotselinge koersbewegingen of koersgaten, niet de richting. Kies precies één stand: "+
+  "NORMAAL = niets bijzonders; VOORZICHTIG = belangrijk gepland besluit of cijfer binnen 24 uur (bijvoorbeeld Fed-rentebesluit, Amerikaanse inflatie, banenrapport) of duidelijke geopolitieke spanning; "+
+  "PAUZE = uitzonderlijke situatie zoals oorlogsescalatie, noodbesluit van een centrale bank, marktstilstand of een extreme koerssprong in de laatste 24 uur. "+
+  "Gebruik alleen informatie uit de bronnen die je vindt en verzin niets. Twijfel je, kies dan VOORZICHTIG. Antwoord met JSON: "+
+  '{"stand":"NORMAAL|VOORZICHTIG|PAUZE","redenen":["hoogstens drie korte zinnen"],"gebeurtenissen":[{"wanneer_utc":"JJJJ-MM-DD UU:MM","wat":"korte omschrijving"}]}';
+}
+async function tvwNewsCheck(manual=false){
+  if(tvwNewsBusy)throw Error("De nieuwswachter is al bezig.");
+  if(!tvwLocal)throw Error("De nieuwswachter werkt alleen in het kantoor op je eigen pc.");
+  if(!tvwSettings.studyModel||!tvwSettings.studyAccount)throw Error("Kies eerst bij Instellingen een model voor "+tvwStudyName()+".");
+  tvwNewsBusy=true;tvwNewsNote="Bezig met nieuws lezen…";tvwRefresh("live");
+  try{
+    const reply=await tvwBridge(tvwStudyRoute()+"-study",{model:tvwSettings.studyModel,accountId:tvwSettings.studyAccount,prompt:tvwNewsPrompt(),json:true,search:true},{signal:AbortSignal.timeout(195000)});
+    const v=reply?.value||{}, stand=String(v.stand||"").toUpperCase();
+    if(!(stand in tvwNewsStands))throw Error("Het brein gaf geen geldige stand.");
+    const txt=(x,n)=>typeof x==="string"?x.trim().slice(0,n):"";
+    const entry={at:Date.now(),stand,engine:tvwStudyName()+" · "+tvwSettings.studyModel,mode:tvwWacht.mode,manual:!!manual,
+      redenen:(Array.isArray(v.redenen)?v.redenen:[]).map(r=>txt(r,240)).filter(Boolean).slice(0,3),
+      gebeurtenissen:(Array.isArray(v.gebeurtenissen)?v.gebeurtenissen:[]).slice(0,6).map(e=>({wanneer:txt(e?.wanneer_utc,20),wat:txt(e?.wat,160)})).filter(e=>e.wat),
+      bronnen:(Array.isArray(reply.sources)?reply.sources:[]).slice(0,6).map(b=>({url:txt(b?.url,400),title:txt(b?.title,160)})).filter(b=>/^https:/.test(b.url)),
+      zoeken:txt(reply.searchNote,160)};
+    tvwWacht.log.push(entry);tvwWacht.log=tvwWacht.log.slice(-400);tvwNewsSave();tvwNewsNote="";
+    return entry;
+  }catch(e){tvwNewsNote=e.message;throw e;}
+  finally{tvwNewsBusy=false;tvwRefresh("live");}
+}
+// Eén keer per dag vanzelf (alleen met gekozen model en niet uit).
+function tvwNewsAuto(){const v=tvwNewsLast();if(tvwWacht.mode!=="uit"&&tvwLocal&&tvwSettings.studyModel&&!tvwNewsBusy&&(!v||Date.now()-v.at>20*36e5))tvwNewsCheck(false).catch(()=>{});}
+setTimeout(()=>{tvwNewsAuto();setInterval(tvwNewsAuto,30*60000);},90000);
+function tvwNewsPanel(){
+  const v=tvwNewsLast(), valid=tvwNewsValid(v), f=tvwNewsFactor();
+  const mode=node("select",{onchange:e=>{tvwWacht.mode=e.target.value;tvwNewsSave();tvwRefresh("live");}},
+    ...[["uit","Uit"],["schaduw","Schaduw: alleen lezen en vastleggen (standaard)"],["actief","Actief: risico verlagen bij VOORZICHTIG ×0,5 en PAUZE ×0,25"]].map(([k,l])=>node("option",{value:k,selected:tvwWacht.mode===k},l)));
+  const count=k=>tvwWacht.log.filter(x=>x.stand===k).length;
+  return node("details",{class:"tvw-tile"},node("summary",{},"Nieuwswachter · "+(v?v.stand+(valid?"":" (verlopen)"):"nog geen controle")+(f<1?" · risico ×"+tvwNumber(f,2):"")),
+    node("p",{class:"small"},"Het brein ("+tvwStudyName()+" met webzoeken) leest elke dag het nieuws over goud en bitcoin en kiest NORMAAL, VOORZICHTIG of PAUZE. In de stand Actief mag het alleen het risico van nieuwe orders verlagen, nooit verhogen. Dit is niet terug te toetsen op 2023+; daarom staat het standaard op Schaduw: het logboek laat over een paar maanden zien of het had geholpen. De EA-regel SluitVoorNieuwsMin blijft daarnaast werken."),
+    field("Stand",mode),
+    v&&node("section",{},node("strong",{},v.stand+" · "+tvwFormat(v.at)+" · "+v.engine),...v.redenen.map(r=>node("p",{class:"small"},"• "+r)),
+      ...v.gebeurtenissen.map(e=>node("p",{class:"small"},"⏱ "+(e.wanneer||"?")+" UTC · "+e.wat)),
+      ...v.bronnen.map(b=>node("p",{class:"small"},node("a",{href:b.url,target:"_blank",rel:"noopener noreferrer"},b.title||b.url))),
+      v.zoeken&&node("p",{class:"small"},v.zoeken)),
+    tvwNewsNote&&node("p",{class:"small"},tvwNewsNote),
+    node("p",{class:"small"},"Logboek: "+tvwWacht.log.length+" controles · NORMAAL "+count("NORMAAL")+" · VOORZICHTIG "+count("VOORZICHTIG")+" · PAUZE "+count("PAUZE")),
+    node("div",{class:"tvw-toolbar"},tvwButton(tvwNewsBusy?"Bezig…":"Nu controleren",()=>tvwNewsCheck(true)),
+      tvwButton("Logboek kopiëren",async()=>{await navigator.clipboard.writeText(JSON.stringify(tvwWacht.log,null,1));toast("Logboek gekopieerd.");})));
+}
+const tvwFundRiskNow=()=>(tvwFundMode==="challenge"?(tvwFundPhaseRisk?tvwChalPhaseRisk():tvwChalRisk)*(tvwFundFilter?tvwShadowFactor:1):tvwFundRisk)*tvwNewsFactor();
 const tvwFundBrakeFactor=(balance,start)=>{if(!(start>0)||!Number.isFinite(balance))return 1;const drop=(1-balance/start)*100,st=tvwFundSteps.filter(([p])=>drop>p).at(-1);return st?st[1]:1;};
 // Per positie de nieuwe stop als het totaal boven het plafond komt: elke afstand tot de stop × (plafond / totaal). Alleen strakker.
 function tvwFundCapStops(positions,equity,balance,start){
@@ -11621,6 +11679,7 @@ function tvwLivePanel() {
       node("p",{class:"small"},tvwFundPack+" is voor een funded-rekening (FTMO): goud-trend (48 uur, tot 4 eenheden), het Azië-signaal om 02:00 UTC en de BTC-trend (96 uur, 3 eenheden). Vast basisrisico 0,60% (goud-trend 0,42%, Azië 0,48%, BTC 0,30% per trade). Plafond: staat er samen meer dan 4,5% van je vermogen open tot de stops (open winst telt mee), dan zet het kantoor alle stops naar verhouding strakker. Rem in stappen t.o.v. je startkapitaal (vul dat in onder Funded): ×0,7 vanaf 0,5%, ×0,4 vanaf 2%, ×0,25 vanaf 4% en ×0,1 vanaf 6% eronder. Uitbetaling: laat bij elke uitbetaling 3% van je startkapitaal in het account staan (neem alleen de winst boven start + 3% op); dat buffer verhoogt de verwachte opbrengst en de rem rekent altijd vanaf het startkapitaal. Kies de markten XAU/USD en BTC/USD, ‘Max. tegelijk open’ minstens 8 en laat het kantoor doorlopen: het beheert de stops elk uur en sluit de Azië-trade om 17:00 UTC. Nodig: TeamVanWijk 2.23 in MT5."),
       picks("strategies",[tvwChalPack13,tvwChalPack12,tvwChalPack,tvwFundPack,tvwLivePack,...tvwStrategies],m=>tvwProvenTactics.includes(m)?"✓ "+m:m)),
     tvwLearnPanel(),
+    tvwNewsPanel(),
     node("div",{class:"tvw-toolbar"},choose("auto","Automatisch traden"),choose("repeat","Meerdere trades per markt")),
     !active&&node("label",{class:"check"},confirm,"Toestemming voor automatische orders op een live-account"),
     node("div",{class:"tvw-toolbar"},active?tvwButton("Stop sessie",()=>tvwStopLive("Sessie handmatig gestopt."),"primary"):

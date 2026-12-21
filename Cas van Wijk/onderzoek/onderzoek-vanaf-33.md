@@ -438,3 +438,26 @@
   Bij 4 bp: B +0,06R (t 0,95), A −0,13R.
 - **Oordeel:** alleen B is licht positief. B is in wezen een uitbraaktrend en overlapt met de bestaande trenddelen. Ook B verliest in 2023, het jaar waar de extra opbrengst nodig is. Niet toegevoegd aan het pakket.
 - Profielen van de echte futures zouden dit pas vanaf 2025-09 kunnen toetsen; te kort voor 2023+.
+
+## Ronde 87 — Nieuwswachter met het brein (Claude)
+
+- **Doel:** een AI die dagelijks het nieuws leest, als beschermlaag.
+- **Terugtoetsen op 2023+ niet mogelijk:**
+  - Hugging Face-nieuwssets beginnen pas in oktober 2026.
+  - Alpha Vantage NEWS_SENTIMENT is historisch alleen betaald.
+  - GDELT blokkeert deze omgeving ("één verzoek per 5 seconden", ook bij grotere tussenpozen).
+- **Gebouwd in V27.43 (Snel Challenge):**
+  - Paneel Nieuwswachter onder Live sessie. Gebruikt dezelfde `claude-study`/`chatgpt-study`-route met webzoeken en JSON.
+  - Uitspraak NORMAAL/VOORZICHTIG/PAUZE met redenen, tijdstippen en bronnen. Logboek in localStorage (max 400). Eén keer per dag vanzelf.
+  - Standen Uit / Schaduw (standaard) / Actief. Actief vermenigvuldigt `tvwFundRiskNow` met 1/0,5/0,25, alleen omlaag. Een uitspraak geldt 26 uur.
+- **Controle:**
+
+| Toets | Uitkomst |
+|---|---|
+| Keten-test `checks/fund-e2e6.cjs`, fase 1 | Azië-order 0,40 / 0,20 / 0,10% |
+| Keten-test `checks/fund-e2e6.cjs`, fase 2 | 0,32 / 0,16% |
+| Paginafouten | geen |
+| Paneel rendert | ja |
+| `tests.cjs` | exit 0 |
+
+- **Beoordeling:** pas na een paar maanden schaduwlogboek (stand tegen de goudbeweging erna) beslissen of Actief helpt.

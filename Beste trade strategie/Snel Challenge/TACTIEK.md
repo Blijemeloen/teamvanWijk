@@ -1,4 +1,4 @@
-# Tactiek 1.3: challenge-stand met apart risico per fase (Team van Wijk V27.42, EA 2.23)
+# Tactiek 1.3: challenge-stand met apart risico per fase (Team van Wijk V27.43, EA 2.23)
 
 Tactiek 1.2 (`../Geen haast altijd slagen/`) met één wijziging:
 - Basisrisico per fase: fase 1 (doel 10%) 1,00%, fase 2 (doel 5%) 0,80%. Per trade: goud-trend 0,70%, Azië 0,80%, BTC 0,50% (fase 1). Nooit boven 0,90%.
@@ -22,3 +22,8 @@ Tactiek 1.2 (`../Geen haast altijd slagen/`) met één wijziging:
 - Over max 1 jaar slechter dan 1.2: 56/51/61, en starts jan–mrt 2026 29/61 (1.2: 61). Fase 2 blijft vaker hangen onder de rem.
 - Het doel van 85% binnen 90 dagen is niet gehaald. Overlappende starts op dezelfde koersen. Geen demo. EA 2.23 niet gecompileerd in dit onderzoek: eerst demo.
 - Kantoortests: keten-test fase 1 orderrisico Azië 0,40% en fase 2 0,32% (filter ×0,5), geen paginafouten (`../../Cas van Wijk/onderzoek/checks/fund-e2e5.cjs`). Regressie: funded 0,48, 1.1 0,56, 1.2 0,28. Pariteit 76/76.
+
+
+## V27.43: nieuwswachter (optioneel)
+
+Zie LEESMIJ. Standaard Schaduw (alleen vastleggen). In de stand Actief: risico ×0,5 bij VOORZICHTIG en ×0,25 bij PAUZE, nooit hoger. Niet terug getoetst. Keten-test: `Cas van Wijk/onderzoek/checks/fund-e2e6.cjs` (NEWS=uit/VOORZICHTIG/PAUZE): Azië-order fase 1 0,40/0,20/0,10%, fase 2 0,32/0,16%.

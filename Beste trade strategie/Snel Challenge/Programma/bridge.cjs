@@ -593,11 +593,11 @@ const server=http.createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)send(res,400,{error:e.message});}
 });
 server.on('error',e=>{
-  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.42 start.':e.message)
+  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.43 start.':e.message)
   process.exit(1)
 })
 server.listen(port,'127.0.0.1',()=>{
-  console.log('Team van Wijk V27.42 | '+origin+' | Houd dit venster open.')
+  console.log('Team van Wijk V27.43 | '+origin+' | Houd dit venster open.')
   if(process.platform==='win32'&&process.argv.includes('--open')){
     const browser=require('node:child_process').spawn('explorer.exe',[origin],{stdio:'ignore',detached:true})
     browser.on('error',()=>console.log('Open zelf '+origin))

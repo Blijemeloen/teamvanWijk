@@ -1,4 +1,20 @@
-﻿TEAM VAN WIJK V27.42   |   01 Computer   |   EA 2.23
+﻿TEAM VAN WIJK V27.43   |   01 Computer   |   EA 2.23
+
+NIEUW · V27.43: NIEUWSWACHTER (EA 2.23, GEEN EA-WIJZIGING)
+* Onder Live sessie > Nieuwswachter. Het brein (Claude of ChatGPT, met
+  webzoeken; kies het model bij Instellingen) leest 1x per dag het nieuws
+  over goud en bitcoin en kiest NORMAAL, VOORZICHTIG of PAUZE, met
+  redenen, tijdstippen en bronnen. Knop "Nu controleren" kan altijd.
+* Standen: Uit / Schaduw (standaard: alleen vastleggen) / Actief.
+  Actief verlaagt het risico van nieuwe orders: VOORZICHTIG x0,5,
+  PAUZE x0,25. Nooit hoger. Een uitspraak geldt 26 uur.
+* Niet getoetst op 2023-2026: er is geen vrije historische nieuwsbron.
+  Laat het daarom eerst op Schaduw staan. Kopieer na een paar maanden
+  het logboek, dan rekenen we na of het had geholpen.
+* Kost per controle een paar cent tot tientallen centen aan API-gebruik
+  (Claude-sleutel) of telt mee in je ChatGPT-gebruik.
+* De EA-regel SluitVoorNieuwsMin (MT5-kalender) blijft daarnaast werken.
+
 
 NIEUW · V27.42: TACTIEK 1.3 = 1.2 + APART RISICO PER FASE (EA 2.23)
 * Nieuw pakket "... (fase 1 1,00% · fase 2 0,80%) + resultaatlijn-filter

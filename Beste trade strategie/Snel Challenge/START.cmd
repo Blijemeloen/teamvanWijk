@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Team van Wijk V27.42 - Kantoor
+title Team van Wijk V27.43 - Kantoor
 pushd "%~dp0" || exit /b 1
 if not exist "Programma\bridge.cjs" goto ontbreekt
 
@@ -10,7 +10,7 @@ if errorlevel 1 (
  echo Installeer Node.js 22 of hoger via https://nodejs.org/
  goto einde
 )
-echo Team van Wijk V27.42
+echo Team van Wijk V27.43
 echo Het kantoor wordt gestart.
 echo Houd dit venster open. Deel de sleutel niet.
 node "Programma\bridge.cjs" --open
