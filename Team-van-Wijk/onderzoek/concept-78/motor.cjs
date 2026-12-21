@@ -66,6 +66,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(locks[mi]&&m.reentry==='dag'&&dy>locks[mi].day)locks[mi]=null;
    if(m.ready&&!m.ready[j])orders[mi]=[];
    for(const od of orders[mi]){if(od._done||(locks[mi]&&od.tag==='T'))continue;
+    if(o.wait144&&od.tag==='A'&&!o.wait144.ready(od,t,o.stats))continue;
     if(o.delayTrend&&od.tag==='T'){
      const first=(Math.floor(od.plan.t/HR)+1)*HR;
      if(t<first+900000){
@@ -98,6 +99,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
     }
     // Vooraf begrote stopafwijking en instapcommissie. Geen garantie bij koerssprongen.
     const extra=o.netRisk?Math.abs(od.sl)*C.slip+px*m.cfg.com*(C.fee??C.k):0;
+    if(o.wait144&&od.tag==='A'&&!o.wait144.fit(od,px,dist+extra,o.stats))continue;
     let u=o.preplan?vooraf.fill(od,dist+extra,t,o.stats):rk/(dist+extra);if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);bal-=u*px*m.cfg.com*(C.fee??C.k);pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:px,x:{},fresh:b.t,sp0:0});
     if(od.tag==='A')pos.at(-1).initial141=dist;
     if(od.catchup)pos.at(-1).catchup=true;
