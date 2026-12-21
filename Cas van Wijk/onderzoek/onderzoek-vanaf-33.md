@@ -416,3 +416,25 @@
   - De stops staan al op ATR, dus het risico in procenten past zich al aan de werkelijke beweeglijkheid aan.
   - Een hoge GVZ valt vaak samen met de sterke goudtrends (2025), en die zou je met deze regel juist kleiner handelen.
   - Afgewezen.
+
+## Ronde 86 — Volumeprofiel (handelsvolume per prijsniveau) op goud (Claude)
+
+- **Data:**
+  - Echte goud-futures (GC, 1m, Hugging Face syncster) lopen pas vanaf 19 september 2025. Daarom het tickvolume uit de MT5-M5-export van de gebruiker (2023 – december 2026) als vervanger.
+  - Controle op de overlap (sept 2025 – okt 2026): correlatie per uur 0,69 (log 0,72). De POC valt op 78% van de dagen in hetzelfde derde van het dagbereik. Bruikbaar als benadering.
+- **Code:** `vp/profiel.py` maakt een dagprofiel: vakken van 0,05%, POC, en een waardegebied (VA) van 70%. `vp/setups.py <kosten bp>` toetst gebeurtenissen met het profiel van de vorige dag, uitkomst in R na kosten.
+- **Setups:**
+  - A = 80%-regel: opening buiten de VA, twee H1-sloten terug erin, doel de andere VA-rand.
+  - B = uitbraak met acceptatie: opening binnen de VA, twee H1-sloten buiten de VA, stop op de POC, doel 2R.
+  - C = eerste aanraking van de VA-rand van buitenaf, inzetten op terugkaatsen.
+- **Uitkomsten bij 2 bp kosten:**
+
+| Setup | Trades | Gemiddeld | Raak | t | Per jaar |
+|---|---|---|---|---|---|
+| A | 261 | −0,08R | — | −1,0 | 2023 −0,32 |
+| B | 505 | +0,11R | 43% | +1,8 | −0,04 / +0,24 / +0,15 / +0,09 |
+| C | 314 | −0,57R | — | — | — |
+
+  Bij 4 bp: B +0,06R (t 0,95), A −0,13R.
+- **Oordeel:** alleen B is licht positief. B is in wezen een uitbraaktrend en overlapt met de bestaande trenddelen. Ook B verliest in 2023, het jaar waar de extra opbrengst nodig is. Niet toegevoegd aan het pakket.
+- Profielen van de echte futures zouden dit pas vanaf 2025-09 kunnen toetsen; te kort voor 2023+.
