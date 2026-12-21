@@ -1,0 +1,96 @@
+{
+  "2023": {
+    "sweep": {
+      "count": 65,
+      "correct": 34,
+      "long": 28,
+      "up": 31
+    },
+    "vote": {
+      "count": 15,
+      "correct": 10,
+      "long": 8,
+      "up": 5
+    }
+  },
+  "2024": {
+    "sweep": {
+      "count": 58,
+      "correct": 33,
+      "long": 32,
+      "up": 31
+    },
+    "vote": {
+      "count": 29,
+      "correct": 15,
+      "long": 28,
+      "up": 14
+    },
+    "confirm": {
+      "count": 6,
+      "correct": 3,
+      "long": 5,
+      "up": 2
+    }
+  },
+  "2025": {
+    "sweep": {
+      "count": 57,
+      "correct": 28,
+      "long": 23,
+      "up": 34
+    },
+    "vote": {
+      "count": 16,
+      "correct": 7,
+      "long": 16,
+      "up": 7
+    },
+    "confirm": {
+      "count": 3,
+      "correct": 0,
+      "long": 3,
+      "up": 0
+    }
+  },
+  "2026": {
+    "sweep": {
+      "count": 63,
+      "correct": 27,
+      "long": 32,
+      "up": 26
+    },
+    "vote": {
+      "count": 52,
+      "correct": 19,
+      "long": 49,
+      "up": 20
+    },
+    "confirm": {
+      "count": 30,
+      "correct": 13,
+      "long": 29,
+      "up": 14
+    }
+  },
+  "alle": {
+    "sweep": {
+      "count": 243,
+      "correct": 122,
+      "long": 115,
+      "up": 122
+    },
+    "vote": {
+      "count": 112,
+      "correct": 51,
+      "long": 101,
+      "up": 46
+    },
+    "confirm": {
+      "count": 39,
+      "correct": 16,
+      "long": 37,
+      "up": 16
+    }
+  }
+}
