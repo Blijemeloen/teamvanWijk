@@ -315,3 +315,53 @@
 | + zilver + GBPJPY | 28/27/50/26 | — |
 
 - **Oordeel:** geen van de drie markten helpt. Ze voegen geen eigen opbrengst toe in de zwakke periodes. US100-trend (ronde 78) blijft de enige kleine verbetering. Het plafond van het zwakste jaar ligt rond 28/61.
+
+## Ronde 80 — FTMO 1-Step in plaats van 2-Step (Claude)
+
+- **Regels (FTMO-site, december 2026):**
+  - één fase met een doel van 10%;
+  - daggrens 3% vanaf het middernachtsaldo;
+  - maximaal verlies 10%, meeschuivend vanaf het hoogste middernachtsaldo;
+  - de beste dag hoogstens 50% van de totale winst;
+  - geen minimum aantal handelsdagen, onbeperkte tijd, geen terugbetaling.
+- **Code:** `engP.cjs` heeft optie `one` (staat standaard uit; 1.3 blijft 25/27/51/26). p38 heeft `one`, en `why` toont de faalredenen per jaar.
+- **Uitkomsten bij 90 dagen, pakket 1.3:**
+
+| Rem | Risico r | High | Verloren | x3 |
+|---|---|---|---|---|
+| Rem vanaf startsaldo | 0,7 | 26/27/50/14 | 9% | — |
+| Rem vanaf startsaldo | 1,1 | — | 30% | — |
+| Rem vanaf hoogste middernachtsaldo | 0,5–1,1 | zwakste jaar 5–15 | 0–5% | zwakste jaar 3–14 |
+
+- Bij de eerste rem gaat het mis door de meeschuivende grens (f1-max).
+- **Oordeel:** slechter dan 2-Step. De daggrens van 3% en de meeschuivende verliesgrens wegen zwaarder dan het voordeel van één fase.
+
+## Ronde 81 — Startmoment kiezen (Claude)
+
+- Optie `startIf` in p38: alleen tellen als de schaduwlijn op de startdag 'in vorm' is.
+  - `sh`: boven het 60-daags gemiddelde;
+  - `up`: hoger dan k dagen terug.
+- **Uitkomsten 1.3:**
+
+| Variant | High | x3 |
+|---|---|---|
+| sh | 17/39 (44%), 21/48 (44%), 38/45 (84%), 17/34 (50%) | 31/36/81/40% |
+| up20 | 43/49/87/58% | 26/44/83/53% |
+
+- **Oordeel:** de zwakke jaren verbeteren nauwelijks. De vorm van het systeem houdt geen 90 dagen aan. Geen bruikbare hefboom.
+
+## Ronde 82 — Beschikbare tijd (Claude)
+
+- Zelfde starts, langere termijn D (high):
+
+| Termijn D | 1.3 | 1.2 |
+|---|---|---|
+| 90 | 25/27/51/26 | 20/25/46/25 |
+| 120 | 28/32/54/32 | 24/31/54/32 |
+| 150 | 29/39/58/33 | 32/39/58/28 |
+| 180 | 30/45/61/39 | 33/45/61/32 |
+| 270 | 42/50/61/31 | 42/59/61/61 |
+
+- Bij 270 dagen zijn er in 2026 alleen starts tot begin maart, door het einde van de data. Over 1 jaar haalt 1.2 56/61/61/61 (ronde 71).
+- Beide hebben 0 verloren accounts.
+- **Conclusie:** de grens is de 90-dagentermijn, niet het accountbehoud. FTMO heeft geen tijdslimiet. Met geduld slaagt 1.2 in ±92–100%.

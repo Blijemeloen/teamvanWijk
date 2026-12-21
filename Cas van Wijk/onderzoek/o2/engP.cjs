@@ -10,7 +10,9 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY);
   if(dy!==cur){if(cur>=0){const nd=dy-cur,tri=new Date(t).getUTCDay()===4?2:0;for(const p of pos){const m=markets[p.m];const n=m.name==='XAU'?nd+tri:nd;const swap=p.u*(lastC[p.m]??p.e)*(p.d>0?m.cfg.swL:m.cfg.swS)*n*(o.swK||1);bal-=swap;if(o.book)p.net-=swap}
     if(o.payout){o._last=o._last??dy;const pb=100+(o.pbuf||0);if(dy-o._last>=14&&bal>pb){o._paid=(o._paid||0)+(bal-pb);bal=pb;o._last=dy}}}
-   cur=dy;ref=Math.max(bal,bal+pos.reduce((s,p)=>s+p.u*((lastC[p.m]??p.e)-p.e)*p.d-(p.d<0?p.u*p.sp0:0),0));if(o.rec)o.rec.push([dy,ref,o._wmin??ref]);o._wmin=ref}
+   // 1-Step (o.one): dagwinst gesloten saldo bijhouden, hoogste middernachtsaldo voor de meeschuivende verliesgrens, daggrens vanaf middernachtsaldo.
+   if(o.one){if(o._ds!=null)o._best=Math.max(o._best??0,bal-o._ds);o._ds=bal;o._hb=Math.max(o._hb??100,bal)}
+   cur=dy;ref=o.one?bal:Math.max(bal,bal+pos.reduce((s,p)=>s+p.u*((lastC[p.m]??p.e)-p.e)*p.d-(p.d<0?p.u*p.sp0:0),0));if(o.rec)o.rec.push([dy,ref,o._wmin??ref]);o._wmin=ref}
   let worstAdj=0;const touched=[];
   for(let mi=0;mi<markets.length;mi++){const j=ptr[mi][k];if(j<0)continue;const m=markets[mi],b=m.M[j],s=spread(m,b);touched.push(mi);
    if(m._hNext!=null&&j===0)continue;
@@ -51,7 +53,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    lastC[mi]=b.c;m._b=b;m._s=s}
   // equity-dieptepunt over het hele account (open posities op markten zonder bar nu: laatste slot)
   let worst=bal;for(const p of pos){const m=markets[p.m],b=ptr[p.m][k]>=0?m._b:null,s=m._s||0;const adv=b?(p.d>0?Math.max(b.l,p.sl):Math.min(b.h+s,p.sl)):(lastC[p.m]+(p.d<0?s:0));worst+=p.u*(adv-p.e)*p.d}
-  if(o.rec)o._wmin=Math.min(o._wmin??worst,worst);if(!o.noLimit&&(worst<=ref-5||worst<=90))return {res:-1,t,why:worst<=90?'max':'dag'};
+  if(o.rec)o._wmin=Math.min(o._wmin??worst,worst);const DL=o.one?3:5,FL=o.one?Math.max(100,o._hb??100)-10:90;if(!o.noLimit&&(worst<=ref-DL||worst<=FL))return {res:-1,t,why:worst<=FL?'max':'dag'};
   const keep=[];for(const p of pos){const m=markets[p.m];if(ptr[p.m][k]<0){keep.push(p);continue}const b=m._b,s=m._s,L=p.d>0;const hitSL=L?b.l<=p.sl:b.h+s>=p.sl,hitTP=p.tp&&(L?b.h>p.tp:b.l+s<p.tp)&&p.fresh!==b.t;
    if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);if(o.events)o.events.push([target,t,"stop",p.tag,x]);if(o.book)p.close=x;bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){if(o.events)o.events.push([target,t,"tp",p.tag,p.tp]);if(o.book)p.close=p.tp;bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;
   if(o.eqStop&&pos.length&&worst<=ref*(1-o.eqStop/100)){bal=worst;pos=[];o._stopDay=dy;o._stops=(o._stops||0)+1;if(o.dbg&&o._stops<=6)console.log("STOP",new Date(t).toISOString(),"ref",ref.toFixed(2),"worst",worst.toFixed(2),"pos",pos.length);for(const q of orders)q.length=0}
@@ -64,7 +66,9 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(o.events)o.events.push([target,t,"doel"]);
    return {res:1,t,days:days.size};
   }
-  if(eq>=100+target&&!o.strictDays){const extra=Math.max(0,4-days.size);return {res:1,t:t+extra*1.4*DAY}}
+  // 1-Step: slagen bij doel, mits de beste dag (gesloten) hoogstens de helft van de totale winst is; anders doorhandelen.
+  if(o.one&&eq>=100+target){if(Math.max(o._best??0,eq-(o._ds??100))<=.5*(eq-100))return {res:1,t};}
+  else if(eq>=100+target&&!o.strictDays){const extra=Math.max(0,4-days.size);return {res:1,t:t+extra*1.4*DAY}}
   // uurslot per markt: strategie
   if(o.eqCap&&pos.length&&(!o.quarterCap||quarter)){const px=p=>lastC[p.m]+(p.d<0?(markets[p.m]._s||0):0);const open=pos.reduce((q,p)=>q+p.u*Math.max(0,(px(p)-p.sl)*p.d),0),cap=(o.lock&&eq>=100+target*o.lock?o.eqCap/2:o.eqCap)*(o.fixedBudget?Math.min(100,eq):eq)/100;if(open>cap){if(o.events)o.events.push([target,t,"cap",cap/open]);const f=cap/open;for(const p of pos){const dist=(px(p)-p.sl)*p.d;if(dist>0){p.sl=px(p)-p.d*dist*f}}o._tight=(o._tight||0)+1}}
   for(const mi of touched){const m=markets[mi],j=ptr[mi][k];if(!m.last[j])continue;const hi=m.hIdx[j];if(hi<0)continue;const H=m.H,b=H[hi],s=m._s;

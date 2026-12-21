@@ -52,23 +52,26 @@ if((c.quarterTarget||c.quarterCap)&&c.goldOnly!=="M5")throw Error("Alleen M5 gou
 let events;
 const skip=c.cross?require("./p72.cjs").skip.bind(null,c.cross):undefined;
 const A=api(mk),P=A.P,T=P.T;const at=t0=>{let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<t0)lo=m+1;else hi=m}return lo};
-let sh=null;if(c.ef){const o0={skip,netRisk:c.netRisk,quarterCap:c.quarterCap&&!c.shadow15,r:1,cost:c.cost,noLimit:true,rec:[]};if(c.cap)o0.eqCap=c.shCap??c.cap/c.r;if(c.shadow15&&c.goldOnly!=="M5")throw Error("shadow15 vereist M5");
- const PS=c.shadow15?require('./engP.cjs').prep([{...mk[0],M:XM}]):c.sg?require('./engP.cjs').prep([{...mk[0],S:combo([wrap(donH({N:48,X:24,sk:3,U:c.tu||4,step:c.ts||1,tf:0,both:false,tag:'T'}),c.tw),wrap(gptA({M:XM,N:120,thr:2}),c.aw)])}]):P;phase(PS,0,endT,1e9,o0);sh=new Map();const v=o0.rec.map(x=>x[1]);const days=o0.rec.map(x=>x[0]);
- for(let i=0;i<v.length;i++){let ok=1;if(i>=c.ef){let m=0;for(let j=i-c.ef;j<i;j++)m+=v[j];m/=c.ef;ok=v[i-1]>=m?1:0}if(c.dd&&i>0){let hi=0;for(let j=Math.max(0,i-(c.ddl||60));j<i;j++)hi=Math.max(hi,v[j]);if(v[i-1]<hi*(1-c.dd/100))ok=0}sh.set(days[i],ok)}}
+let sh=null,shV=null;if(c.ef){const o0={skip,netRisk:c.netRisk,quarterCap:c.quarterCap&&!c.shadow15,r:1,cost:c.cost,noLimit:true,rec:[]};if(c.cap)o0.eqCap=c.shCap??c.cap/c.r;if(c.shadow15&&c.goldOnly!=="M5")throw Error("shadow15 vereist M5");
+ const PS=c.shadow15?require('./engP.cjs').prep([{...mk[0],M:XM}]):c.sg?require('./engP.cjs').prep([{...mk[0],S:combo([wrap(donH({N:48,X:24,sk:3,U:c.tu||4,step:c.ts||1,tf:0,both:false,tag:'T'}),c.tw),wrap(gptA({M:XM,N:120,thr:2}),c.aw)])}]):P;phase(PS,0,endT,1e9,o0);sh=new Map();shV=new Map();const v=o0.rec.map(x=>x[1]);const days=o0.rec.map(x=>x[0]);
+ for(let i=0;i<v.length;i++){let ok=1;if(i>=c.ef){let m=0;for(let j=i-c.ef;j<i;j++)m+=v[j];m/=c.ef;ok=v[i-1]>=m?1:0}if(c.dd&&i>0){let hi=0;for(let j=Math.max(0,i-(c.ddl||60));j<i;j++)hi=Math.max(hi,v[j]);if(v[i-1]<hi*(1-c.dd/100))ok=0}sh.set(days[i],ok);shV.set(days[i],v[i])}}
+// Ronde 81: startmoment. Alleen starten als de schaduwlijn (bekend op de startdag) 'in vorm' is.
+// startIf 'sh': schaduw boven 60-daags gemiddelde; 'up': schaduw hoger dan k dagen terug (c.sk).
+const startOk=t0=>{if(!sh)throw Error('startIf vereist ef');const d=Math.floor(t0/DAY);if(c.startIf==='sh')return sh.get(d)!==0;if(c.startIf==='up'){const v=shV.get(d-1),w=shV.get(d-1-(c.sk||20));return v!=null&&w!=null&&v>w}throw Error('startIf')};
 const shF=t=>{if(!sh)return 1;const d=Math.floor(t/DAY);return sh.get(d)===0?(c.eg??.3):(c.eu??1)};
 const remF=b=>b<94?(c.rn??.1):b<96?.25:b<98?.4:b<99.5?.7:1;
 // inhaalregel: voortgang over het totale doel (15%) tegen verstreken tijd van de D dagen; achter → risico × (1 + a × achterstand), max mx. Rem gaat voor.
-const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t})=>{const rm=(c.rem?remF(bal):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
+const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true,one:!!c.one};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t})=>{const rm=(c.rem?remF(c.one&&c.trail!==0?100+bal-Math.max(100,o._hb??100):bal):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
 if(c.ledger){
  require('./p81.cjs').ledger(P,at,mko,endT,c);
  process.exitCode=0;
  return;
 }
-let peaks;const run=t0=>{const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const opts=mko();if(c.peaks)opts.audit={};const a=phase(P,at(t0),tEnd,10,opts);if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const b=phase(P,at(t2),tEnd,5,mko());if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
-const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0;const why={};peaks=c.peaks?[0,0,0,0]:undefined;
- for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;if(c.trace)events=[];const r=run(t0);
+let peaks;const run=t0=>{const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const opts=mko();if(c.peaks)opts.audit={};const a=phase(P,at(t0),tEnd,10,opts);if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};if(c.one)return {ok:true,d:(a.t-t0)/DAY};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const b=phase(P,at(t2),tEnd,5,mko());if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
+const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0,n=0;const why={};peaks=c.peaks?[0,0,0,0]:undefined;
+ for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);
  if(c.trace){console.log(JSON.stringify({t0,ok:r.ok,why:r.why,events}));events=undefined}
- if(!r.ok)why[r.why]=(why[r.why]||0)+1;all++;if(r.ok)ok++;else if(/max|dag/.test(r.why))ver++}okA+=ok;mn=Math.min(mn,ok);out.push(y+' '+ok);
+ if(!r.ok)why[r.why]=(why[r.why]||0)+1;all++;if(r.ok)ok++;else if(/max|dag/.test(r.why))ver++}okA+=ok;mn=Math.min(mn,ok);out.push(y+' '+ok+(c.startIf?'/'+n+' ('+Math.round(ok/n*100)+'%)':''));if(c.why)console.log(y,JSON.stringify(why));
  if(c.audit){
   const audit={},until=Math.min(Date.UTC(y+1,0,1),endT);
   const x=phase(P,at(a),until,1e9,{...mko(),audit});
