@@ -31,10 +31,11 @@ function config(s,target){
  if(experiment==='smooth')return require('./rem122.cjs').gradual(o,s);
  throw Error('Onbekende proef');
 }
-const earlyRule=['oppose','stale'].includes(process.argv[7])?process.argv[7]:null;
+const earlyRule=['oppose','stale','confirm'].includes(process.argv[7])?process.argv[7]:null;
 const side=experiment||earlyRule?'keep':['keep','skip','cap2','middle'].includes(process.argv[7])?process.argv[7]:null;
 let sideStats;
 function earlyAttach(t){
+ if(earlyRule==='confirm')return require('./bevestig140.cjs').attach(gold,t,sideStats,lookup,C);
  if(earlyRule==='stale')return require('./stilstand139.cjs').attach(gold,t,sideStats,times);
  return require('./richting138.cjs').attach(gold,earlyRule,t,sideStats);
 }
@@ -155,6 +156,12 @@ for(let y=2023;y<=2026;y++){
     }else assert(!filled.length);
    }
    if(side&&target===10){
+    if(earlyRule==='confirm'){
+     const fills=book.filter(p=>p.tag==='A'&&p.t<t+10*DAY);
+     assert(fills.length<=sideStats.proposals);
+     row.side.fills=fills.length;
+     assert(fills.every(p=>sideStats.times.includes(Math.floor(p.t/3600000)*3600000)));
+    }
     row.side.gain=book.filter(p=>p.m===0).reduce((v,p)=>v+p.net+p.d*p.u*(p.close-p.e),0);
     assert(Number.isFinite(row.side.gain));
    }
