@@ -47,12 +47,13 @@ const wait144=(first145||process.argv[7]==='wait144')?require('./kwart144.cjs'):
 const london=process.argv[7]==='london149';
 const crypto154=process.argv[7]==='crypto154';
 const context151=crypto154||process.argv[7]==='context151';
-const source147=crypto154||['context151','data147','lag147','london149'].includes(process.argv[7]);
+const insight=process.argv[7]==="inzicht156";
+const source147=insight||crypto154||['context151','data147','lag147','london149'].includes(process.argv[7]);
 const lag147=process.argv[7]==='lag147'?3:0;
-const table147=context151?require('./context151.cjs').build(crypto154):source147?require('./bronnen146.cjs').build(lag147).table:null;
+const table147=insight?require('./inzicht156.cjs').build().out:context151?require('./context151.cjs').build(crypto154):source147?require('./bronnen146.cjs').build(lag147).table:null;
 const addon=source147?require(london?'./londen149.cjs':'./data147.cjs'):null;
 const inputs=london?addon.build(gold.H,table147):table147;
-const modes147=crypto154?['lag','persistent','eth']:context151?['fed','jobs','inflation','btc','pair']:london?['range','active','flow']:source147?(lag147?['dollar','real','calm']:['plain','ticks','dollar','real','calm']):[null];
+const modes147=insight?['sweep','vote','confirm']:crypto154?['lag','persistent','eth']:context151?['fed','jobs','inflation','btc','pair']:london?['range','active','flow']:source147?(lag147?['dollar','real','calm']:['plain','ticks','dollar','real','calm']):[null];
 const combined=!!P.feed?.resolution||source147||!!wait144||!!earlyRule||process.argv[7]==='both';
 if(combined)assert(process.argv[6]==='fine');
 const restart=process.argv[7]==='restart';
