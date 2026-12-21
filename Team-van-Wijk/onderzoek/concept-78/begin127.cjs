@@ -26,12 +26,12 @@ function replay(start,until,s,rule){
  }
  const o={...options(s),book,measure,settle:true,reserve:true,m15from,preplan:true,expireGold:true};
  const counter={edits:0};
- if(rule==='protect'){
+ if(rule==='protect'||rule==='both'){
   const original=o.sz;
   o.protect132={triggered:false};
   o.sz=input=>original(input)*(o.protect132.triggered&&input.bal>=105?.1:1);
  }
- const restore=['base','protect'].includes(rule)?null:require('./start128.cjs').attach(P.markets[0],rule,book,counter);
+ const restore=['base','protect'].includes(rule)?null:require('./start128.cjs').attach(P.markets[0],rule==='both'?'trend':rule,book,counter);
  const result=start>=until?{res:0}:phase(P,at(start),until,5,o);
  if(restore)restore();
  if(o.protect132?.triggered){
@@ -51,7 +51,7 @@ function replay(start,until,s,rule){
   duration:result.res===1?1+Math.floor((result.t-start)/DAY):undefined};
 }
 for(const rule of process.argv[5].split(',')){
-assert(['base','morning','trend','catchup','protect'].includes(rule));
+assert(['base','morning','trend','catchup','protect','both','smaller'].includes(rule));
 for(const ref of refs){
  const {y}=ref;
  assert.equal(ref.shift,shift);assert.equal(ref.mode,'stil');

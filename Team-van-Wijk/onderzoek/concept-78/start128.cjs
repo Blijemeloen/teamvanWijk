@@ -17,9 +17,14 @@ function adjust(rule,list,book,acct,when,counter,level){
    return {...d,risk:(d.risk??1)/2};
   });
  }
- if(rule==='trend'||rule==='firsttrend'){
+ if(rule==='trend'||rule==='firsttrend'||rule==='smaller'){
   const first=acct.pos.find(p=>p.tag==='T');
   if(!first||first.sl>=first.e)return list;
+  if(rule==='smaller')return list.map(d=>{
+   if(d.tag!=='T')return d;
+   counter.edits++;
+   return {...d,risk:(d.risk??1)/2};
+  });
   return list.filter(d=>{
    if(d.tag!=='T')return true;
    counter.edits++;
@@ -51,11 +56,14 @@ if(require.main===module){
  a.equal(f('morning',b,7*DAY)[0].risk,.4);
  a.equal(f('morning',b,8*DAY),list);
  a.deepEqual(f('trend',b,7*DAY),[list[0]]);
+ a.deepEqual(f('smaller',b,7*DAY),[list[0],{tag:'T',risk:.35}]);
+ a.equal(f('smaller',b,8*DAY),list);
  a.equal(f('trend',b,8*DAY),list);
  a.equal(f('firsttrend',b,7*DAY),list);
  a.deepEqual(f('firsttrend',b,7*DAY,10),[list[0]]);
  a.equal(f('firsttrend',b,8*DAY,10),list);
  pos[0].sl=10;
+ a.equal(f('smaller',b,7*DAY),list);
  a.equal(f('trend',b,7*DAY),list);
  a.equal(list[0].risk,.8);
  console.log('Netto kosten, open positie, richting, daggrens en eerste stop OK');
