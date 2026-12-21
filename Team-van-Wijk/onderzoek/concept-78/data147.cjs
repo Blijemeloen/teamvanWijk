@@ -7,7 +7,7 @@ function apply(list,features,kind,counter,t){
   counter.seen++;
   const f=features?.[kind];
   if(f==null){counter.missing++;return x}
-  if(!(kind==='calm'?f:f*x.dir<0))return x;
+  if(!(typeof f==='boolean'?f:f*x.dir<0))return x;
   counter.edits++;
   counter.times.push(t);
   return {...x,risk:(x.risk??1)/2};
