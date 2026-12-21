@@ -86,6 +86,11 @@ for(const variant of (clock?['stil']:divergence?['door','terug']:cross?['stil']:
   }
   return [{...signals[i]}];
  }};
+if(process.argv[7]==='omit'){
+ assert(process.argv[6]==='fine'&&mode==='stil');
+ require('./weg143.cjs').run({P,phase,options,at,end,DAY,cost,shift,auditStats,gold,m15from,reset(){shadow=null;blocked=0}});
+ continue;
+}
 if(process.argv[7]==='impact'){
  assert(process.argv[6]==='fine'&&mode==='stil'&&!shift);
  require('./invloed142.cjs').run({P,phase,options,at,end,cost,auditStats,earlyAttach,setStats(s){sideStats=s},reset(){shadow=null;blocked=0}});
