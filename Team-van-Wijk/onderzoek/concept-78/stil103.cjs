@@ -44,7 +44,11 @@ function earlyAttach(t,rule=earlyRule){
 if(side)assert(process.argv[6]==='fine');
 const first145=process.argv[7]==='first145';
 const wait144=(first145||process.argv[7]==='wait144')?require('./kwart144.cjs'):null;
-const combined=!!wait144||!!earlyRule||process.argv[7]==='both';
+const source147=['data147','lag147'].includes(process.argv[7]);
+const lag147=process.argv[7]==='lag147'?3:0;
+const table147=source147?require('./bronnen146.cjs').build(lag147).table:null;
+const modes147=source147?(lag147?['dollar','real','calm']:['plain','ticks','dollar','real','calm']):[null];
+const combined=source147||!!wait144||!!earlyRule||process.argv[7]==='both';
 if(combined)assert(process.argv[6]==='fine');
 const restart=process.argv[7]==='restart';
 const handoff=require('./doorstart113.cjs');
@@ -53,7 +57,7 @@ const cross=process.argv[6]==='cross';
 const weakDays=cross?P.markets.map(m=>require('./zwakte106.cjs').weak(m.H)):null;
 let withheld;
 const shift=process.argv[6]==='shift'||process.argv[8]==='shift';
-for(const variant of (clock?['stil']:divergence?['door','terug']:cross?['stil']:shift?['basis','stil']:process.argv[6]==='uur'?['uur']:['rand','stil'])){
+for(const kind of modes147)for(const variant of (clock?['stil']:divergence?['door','terug']:cross?['stil']:shift?['basis','stil']:process.argv[6]==='uur'?['uur']:['rand','stil'])){
  const mode=divergence?'stil':variant;
  if(divergence)require('./verschil108.cjs').attach(P,variant,m15from,saved[1]);
  const signals=gold.H.map((b,i)=>{
@@ -144,6 +148,7 @@ for(let y=2023;y<=2026;y++){
   for(const target of [10,5]){
    const book=[];
    const undo=[];
+   if(kind&&target===10)undo.push(require('./data147.cjs').attach(gold,table147,kind,row.side={}));
    if(earlyRule&&target===10)undo.push(earlyAttach(t));
    if(experiment==='firsttrend'&&target===10){
     undo.push(require('./start128.cjs').attach(gold,experiment,book,sideStats));
@@ -227,13 +232,13 @@ for(let y=2023;y<=2026;y++){
   }
  }
  let annualPhase;
- if(side){
+ if(side||kind){
   shadow=null;blocked=0;sideStats={edits:0};
   const tracker={},s=auditStats(),annualBook=[];
-  const undo=earlyRule?earlyAttach(a):experiment==='firsttrend'?require('./start128.cjs').attach(gold,experiment,annualBook,sideStats):null;
+  const undo=kind?require('./data147.cjs').attach(gold,table147,kind,sideStats):earlyRule?earlyAttach(a):experiment==='firsttrend'?require('./start128.cjs').attach(gold,experiment,annualBook,sideStats):null;
   const result=phase(P,at(a),Math.min(Date.UTC(y+1,0,1),end),10,{...config(s,10),...(undo?{book:annualBook}:{}),audit:tracker,preplan:true,expireGold,continueAfterTarget:true});
   if(undo)undo();
-  annualPhase={mode:earlyRule||experiment||side,edits:sideStats.edits,zones:zones.filter((z,i)=>z&&gold.H[i].t>=a&&gold.H[i].t<Math.min(Date.UTC(y+1,0,1),end)).length,
+  annualPhase={mode:kind||earlyRule||experiment||side,edits:sideStats.edits,zones:kind?undefined:zones.filter((z,i)=>z&&gold.H[i].t>=a&&gold.H[i].t<Math.min(Date.UTC(y+1,0,1),end)).length,
    net:result.res===0?tracker.eq-100:result.why,plan:s.maxRisico,fill:s.maxFill,over:s.over};
   assert(s.maxRisico<=.90000001);
  }
@@ -245,7 +250,7 @@ for(let y=2023;y<=2026;y++){
   const {pnl,...old}=r;
   assert.deepEqual(old,refRows[y-2023].rows[i]);
  }else if(mode!=='basis')assert(rows.some(r=>r.blocked));
- console.log(JSON.stringify({y,cost,first145:first145||undefined,wait144:wait144?true:undefined,earlyRule:earlyRule||undefined,combined:combined||undefined,experiment:experiment||undefined,annualPhase,feed:P.feed,hours:P.hourAudit,mode:variant,restart,extend,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ console.log(JSON.stringify({y,cost,kind:kind||undefined,extraDays:kind?lag147:undefined,first145:first145||undefined,wait144:wait144?true:undefined,earlyRule:earlyRule||undefined,combined:combined||undefined,experiment:experiment||undefined,annualPhase,feed:P.feed,hours:P.hourAudit,mode:variant,restart,extend,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }
