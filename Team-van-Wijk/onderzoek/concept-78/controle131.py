@@ -9,7 +9,7 @@ def verify(name,shifted,profile):
     changes={}
     for rule,rows in tests.items():
         fills=[r['adjusted'] for r in rows.values() if 'adjusted' in r]
-        print(rule,'uitgevoerd',len(fills),'uniek',len(set(fills)))
+        if rule=='catchup':print(rule,'uitgevoerd',len(fills),'uniek',len(set(fills)))
         changes[rule]={(r['start'],r['status']=='ok') for d,r in rows.items() if r['status']!=base[d]['status']}
         for d,r in rows.items():
             if rule=='catchup' and 'adjusted' not in r:

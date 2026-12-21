@@ -26,9 +26,18 @@ function replay(start,until,s,rule){
  }
  const o={...options(s),book,measure,settle:true,reserve:true,m15from,preplan:true,expireGold:true};
  const counter={edits:0};
- const restore=rule==='base'?null:require('./start128.cjs').attach(P.markets[0],rule,book,counter);
+ if(rule==='protect'){
+  const original=o.sz;
+  o.protect132={triggered:false};
+  o.sz=input=>original(input)*(o.protect132.triggered&&input.bal>=105?.1:1);
+ }
+ const restore=['base','protect'].includes(rule)?null:require('./start128.cjs').attach(P.markets[0],rule,book,counter);
  const result=start>=until?{res:0}:phase(P,at(start),until,5,o);
  if(restore)restore();
+ if(o.protect132?.triggered){
+  counter.edits++;
+  assert(o.protect132.days>=1&&o.protect132.days<4);
+ }
  const adjusted=book.filter(p=>p.catchup);
  if(adjusted.length){
   assert(rule==='catchup'&&adjusted.length===1&&adjusted[0]===book.find(p=>p.tag==='T'));
@@ -38,11 +47,11 @@ function replay(start,until,s,rule){
   assert(result.settled>=105&&result.days>=4&&result.t<until);
   assert.equal(early.length,4);
  }
- return {early,...(adjusted.length?{adjusted:adjusted[0].t}:{}),edits:restore?counter.edits:undefined,status:result.res===1?'ok':'fase2-'+(result.why||'tijd'),
+ return {early,...(adjusted.length?{adjusted:adjusted[0].t}:{}),edits:rule==='base'?undefined:counter.edits,status:result.res===1?'ok':'fase2-'+(result.why||'tijd'),
   duration:result.res===1?1+Math.floor((result.t-start)/DAY):undefined};
 }
 for(const rule of process.argv[5].split(',')){
-assert(['base','morning','trend','catchup'].includes(rule));
+assert(['base','morning','trend','catchup','protect'].includes(rule));
 for(const ref of refs){
  const {y}=ref;
  assert.equal(ref.shift,shift);assert.equal(ref.mode,'stil');

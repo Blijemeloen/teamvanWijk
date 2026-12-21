@@ -37,7 +37,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(!pos.length){
     closing=false;
     if(bal<100+target)o.stats.shortfall++;
-    else if(bal>ref-5&&bal>90)return {res:1,t,days:days.size,settled:bal};
+    else if((!o.protect132||days.size>=4)&&bal>ref-5&&bal>90)return {res:1,t,days:days.size,settled:bal};
    }
   }
   // Laat bij een gemist uurslot geen oude uurorders doorlopen.
@@ -154,12 +154,19 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   // Optionele onderzoekstoets: alleen slagen met vier feitelijke instapdagen.
   // Geen verzonnen dagen toevoegen. De portefeuille blijft tot dan doorhandelen.
   const quarter=(t+300000)%900000===0;
-  if(!o.continueAfterTarget&&eq>=100+target&&o.strictDays&&days.size>=4&&(!o.quarterTarget||quarter)){
+  // Alleen voor de fase 2-proef. Eenmalig sluiten vóór dag vier geeft geen vrijstelling.
+  const earlyGoal=o.protect132&&!o.protect132.triggered&&target===5&&days.size<4;
+  if(!o.continueAfterTarget&&eq>=100+target&&o.strictDays&&(days.size>=4||earlyGoal)&&(!o.quarterTarget||quarter)){
    if(o.settle){
     const sync=P.aligned||t>=o.m15from||t%1800000===900000;
     const reserve=o.reserve?pos.reduce((v,p)=>v+p.u*lastC[p.m]*C.slip,0):0;
     if(sync&&eq>=100+target+reserve){
-     if(!pos.length)return {res:1,t,days:days.size,settled:bal};
+     if(earlyGoal){
+      o.protect132.triggered=true;
+      o.protect132.days=days.size;
+      for(const list of orders)list.length=0;
+      if(!pos.length)continue;
+     }else if(!pos.length)return {res:1,t,days:days.size,settled:bal};
      closing=true;o.stats.attempts++;
      for(const list of orders)list.length=0;
      continue;
