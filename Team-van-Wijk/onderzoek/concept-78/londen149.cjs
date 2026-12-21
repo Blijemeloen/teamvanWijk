@@ -39,7 +39,7 @@ function attach(m,signals,kind,counter){
   if(kind!=='range'&&!signal.active||kind==='flow'&&!signal.flow)return usual;
   const {dir,sl,tp}=signal;
   counter.edits++;counter.times.push(when);
-  return [{tag:'L',type:'mkt',dir,sl,tp,risk:.4,group:{start:null}}];
+  return [{tag:'L',type:'mkt',dir,sl,tp,risk:.4,london149:when,group:{start:null}}];
  },manage(B,i,p,c){
   if(p.tag!=='L')return old.manage(B,i,p,c);
   if(B[i].t+H>=p.t+6*H)p.exitNext=true;

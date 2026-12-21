@@ -44,10 +44,13 @@ function earlyAttach(t,rule=earlyRule){
 if(side)assert(process.argv[6]==='fine');
 const first145=process.argv[7]==='first145';
 const wait144=(first145||process.argv[7]==='wait144')?require('./kwart144.cjs'):null;
-const source147=['data147','lag147'].includes(process.argv[7]);
+const london=process.argv[7]==='london149';
+const source147=['data147','lag147','london149'].includes(process.argv[7]);
 const lag147=process.argv[7]==='lag147'?3:0;
 const table147=source147?require('./bronnen146.cjs').build(lag147).table:null;
-const modes147=source147?(lag147?['dollar','real','calm']:['plain','ticks','dollar','real','calm']):[null];
+const addon=source147?require(london?'./londen149.cjs':'./data147.cjs'):null;
+const inputs=london?addon.build(gold.H,table147):table147;
+const modes147=london?['range','active','flow']:source147?(lag147?['dollar','real','calm']:['plain','ticks','dollar','real','calm']):[null];
 const combined=source147||!!wait144||!!earlyRule||process.argv[7]==='both';
 if(combined)assert(process.argv[6]==='fine');
 const restart=process.argv[7]==='restart';
@@ -148,7 +151,7 @@ for(let y=2023;y<=2026;y++){
   for(const target of [10,5]){
    const book=[];
    const undo=[];
-   if(kind&&target===10)undo.push(require('./data147.cjs').attach(gold,table147,kind,row.side={}));
+   if(kind&&target===10)undo.push(addon.attach(gold,inputs,kind,row.side={}));
    if(earlyRule&&target===10)undo.push(earlyAttach(t));
    if(experiment==='firsttrend'&&target===10){
     undo.push(require('./start128.cjs').attach(gold,experiment,book,sideStats));
@@ -165,6 +168,13 @@ for(let y=2023;y<=2026;y++){
     o.sz=x=>sz(x)*(o.protect132.triggered&&x.bal>=105?.1:1);
    }
    const r=start>=until?{res:0}:phase(P,at(start),until,target,o);
+   if(london){
+    const filled=book.filter(p=>p.tag==='L');
+    if(target===10){
+     row.side.fills=filled.length;
+     assert(filled.every(p=>row.side.times.includes(p.t)&&p.d*(p.tp-p.e)>0));
+    }else assert(!filled.length);
+   }
    if(wait144)assert(book.filter(p=>p.tag==='A').every(p=>p.t%3600000===(o.wait144?900000:0)));
    if(o.protect132)row.earlyGoal=o.protect132.triggered;
    for(const restore of undo)restore();
@@ -235,7 +245,7 @@ for(let y=2023;y<=2026;y++){
  if(side||kind){
   shadow=null;blocked=0;sideStats={edits:0};
   const tracker={},s=auditStats(),annualBook=[];
-  const undo=kind?require('./data147.cjs').attach(gold,table147,kind,sideStats):earlyRule?earlyAttach(a):experiment==='firsttrend'?require('./start128.cjs').attach(gold,experiment,annualBook,sideStats):null;
+  const undo=kind?addon.attach(gold,inputs,kind,sideStats):earlyRule?earlyAttach(a):experiment==='firsttrend'?require('./start128.cjs').attach(gold,experiment,annualBook,sideStats):null;
   const result=phase(P,at(a),Math.min(Date.UTC(y+1,0,1),end),10,{...config(s,10),...(undo?{book:annualBook}:{}),audit:tracker,preplan:true,expireGold,continueAfterTarget:true});
   if(undo)undo();
   annualPhase={mode:kind||earlyRule||experiment||side,edits:sideStats.edits,zones:kind?undefined:zones.filter((z,i)=>z&&gold.H[i].t>=a&&gold.H[i].t<Math.min(Date.UTC(y+1,0,1),end)).length,

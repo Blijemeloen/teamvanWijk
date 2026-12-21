@@ -9,7 +9,8 @@ def load(name,cost):
     return [json.loads(l) for l in Path(name+'-'+cost+'.jsonl').read_text().splitlines()]
 
 def verify(name='data147'):
-    kinds={'data147':['plain','ticks','dollar','real','calm'],'lag147':['dollar','real','calm']
+    kinds={'data147':['plain','ticks','dollar','real','calm'],'lag147':['dollar','real','calm'],
+           'london149':['range','active','flow']
            }[name]
     annual={}
     for cost in ('high','x3'):
@@ -42,9 +43,10 @@ def verify(name='data147'):
                         if r.get('first')==a.get('first'):
                             for f in ('status','both','earlyGoal','wait'):assert a.get(f)==r.get(f)
                         side=r['side']
-                        for key in ('seen','missing','edits'):
+                        for key in ('seen','missing','edits','fills'):
                             stats[key]+=side.get(key,0)
                         assert len(side['times'])==side['edits']<=side['seen']
+                        if name=='london149':assert side['fills']<=side['edits']
                         if not side['edits']:assert a=={key:v for key,v in r.items() if key!='side'}
                         for t in side['times']:
                             assert 0<=(datetime.fromtimestamp(t/1000,timezone.utc).date()-dt).days<r.get('first',90)
@@ -60,7 +62,7 @@ def verify(name='data147'):
                 annual[cost,k]=yr
                 print(cost,prefix or 'orig',k,[x['ok'] for x in src],
                       ' '.join(f'{key}={stats[key]}' for key in ('ok','first','plus','minus','disjoint','fase1-tijd','fase2-tijd','edits','seen','missing')),
-                      'uniek',len(moments),'stop',max(x['challenge']['maxFill'] for x in src),
+                      *(['instappen',stats['fills']] if name=='london149' else []),'uniek',len(moments),'stop',max(x['challenge']['maxFill'] for x in src),
                       'uitval',244-sum(stats[key] for key in ('ok','fase1-tijd','fase2-tijd')),
                       'jaar',[round(a['net'],2) if isinstance(a['net'],float) else a['net'] for a in yr])
 if __name__=='__main__':verify(*sys.argv[1:])
