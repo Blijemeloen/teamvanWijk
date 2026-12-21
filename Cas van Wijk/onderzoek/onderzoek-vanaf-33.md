@@ -461,3 +461,35 @@
 | `tests.cjs` | exit 0 |
 
 - **Beoordeling:** pas na een paar maanden schaduwlogboek (stand tegen de goudbeweging erna) beslissen of Actief helpt.
+
+## Ronde 88 — Spelregels en kosten als hefboom (Claude)
+
+- p38 heeft nieuwe opties `t1`/`t2` (fasedoelen, standaard 10/5). Uitkomsten op 1.3, high, 90 dagen:
+
+| Variant | Uitkomst |
+|---|---|
+| 1.3 zelf | 25/27/51/26 |
+| Kosten echt | 29/27/51/28 (0,4% verloren) |
+| Kosten x3 | 18/25/49/25 |
+| Doelen 8/5 (andere prop-firma's) | 27/30/51/28 (x3: 18/27/50/28) |
+| Doelen 8/4 | 28/30/51/28 |
+| Doelen 6/6 | 27/30/50/30 |
+| Doelen 8/5, 120 dagen | 29/36/54/35 |
+
+- **Oordeel:** lagere doelen en betere uitvoering geven elk maar +2 à 4 starts. In de mislukte vensters verdient het pakket vrijwel niets. Het tekort zit dus in de opbrengst in die perioden, niet in de hoogte van het doel of de kosten.
+
+## Ronde 89 — Paarhandel, markt-neutraal (Claude)
+
+- **Code:** `paren/paren.py` op H1:
+  - spread = log A − beta·log B, met rollende beta (500 u) en z-score (100 u), alleen uit het verleden;
+  - instap bij |z| > zin, uit bij z = 0, stop bij |z| > 4, maximaal 120 u;
+  - beide benen even zwaar, na kosten.
+- **Uitkomsten:**
+
+| Paar | Instap | Gemiddeld | Per jaar |
+|---|---|---|---|
+| XAU/XAG | z 2 | +2,7 bp/trade | −1,4 / +8,4 / +2,6 / −5,7% |
+| XAU/XAG | z 1,5 en 2,5 | negatief | — |
+| US500/US100 | z 2 | +2,3 bp | −0,8 / +5,4 / +0,4 / −1,6% |
+
+- **Oordeel:** geen betrouwbare markt-neutrale opbrengst. Afgewezen.

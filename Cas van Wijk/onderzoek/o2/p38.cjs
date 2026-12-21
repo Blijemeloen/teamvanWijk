@@ -74,7 +74,7 @@ if(c.ledger){
  process.exitCode=0;
  return;
 }
-let peaks;const run=t0=>{const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const opts=mko();if(c.peaks)opts.audit={};const a=phase(P,at(t0),tEnd,10,opts);if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};if(c.one)return {ok:true,d:(a.t-t0)/DAY};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const b=phase(P,at(t2),tEnd,5,mko());if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
+let peaks;const run=t0=>{const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const opts=mko();if(c.peaks)opts.audit={};const a=phase(P,at(t0),tEnd,c.t1??10,opts);if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};if(c.one)return {ok:true,d:(a.t-t0)/DAY};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const b=phase(P,at(t2),tEnd,c.t2??5,mko());if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
 const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0,n=0;const why={};peaks=c.peaks?[0,0,0,0]:undefined;
  for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);
  if(c.trace){console.log(JSON.stringify({t0,ok:r.ok,why:r.why,events}));events=undefined}
