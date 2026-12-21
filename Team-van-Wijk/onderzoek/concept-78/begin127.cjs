@@ -29,15 +29,20 @@ function replay(start,until,s,rule){
  const restore=rule==='base'?null:require('./start128.cjs').attach(P.markets[0],rule,book,counter);
  const result=start>=until?{res:0}:phase(P,at(start),until,5,o);
  if(restore)restore();
+ const adjusted=book.filter(p=>p.catchup);
+ if(adjusted.length){
+  assert(rule==='catchup'&&adjusted.length===1&&adjusted[0]===book.find(p=>p.tag==='T'));
+  assert(new Set(book.filter(p=>p.t<=adjusted[0].t).map(p=>Math.floor(p.t/DAY))).size<=4);
+ }
  if(result.res===1){
   assert(result.settled>=105&&result.days>=4&&result.t<until);
   assert.equal(early.length,4);
  }
- return {early,edits:restore?counter.edits:undefined,status:result.res===1?'ok':'fase2-'+(result.why||'tijd'),
+ return {early,...(adjusted.length?{adjusted:adjusted[0].t}:{}),edits:restore?counter.edits:undefined,status:result.res===1?'ok':'fase2-'+(result.why||'tijd'),
   duration:result.res===1?1+Math.floor((result.t-start)/DAY):undefined};
 }
 for(const rule of process.argv[5].split(',')){
-assert(['base','morning','trend'].includes(rule));
+assert(['base','morning','trend','catchup'].includes(rule));
 for(const ref of refs){
  const {y}=ref;
  assert.equal(ref.shift,shift);assert.equal(ref.mode,'stil');

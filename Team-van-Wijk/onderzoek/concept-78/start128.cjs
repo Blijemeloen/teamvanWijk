@@ -1,12 +1,13 @@
 // Concept 128. Alleen afgesloten transacties en bestaande stops zijn bekend.
 const DAY=86400000,H=3600000;
-function adjust(rule,list,book,acct,when,counter){
+function adjust(rule,list,book,acct,when,counter,level){
  if(acct.target!==5||!list.length)return list;
  const days=new Set();
  for(const p of book){
   days.add(Math.floor(p.t/DAY));
   if(days.size>4||days.size===4&&Math.floor(p.t/DAY)<Math.floor(when/DAY))return list;
  }
+ if(rule==='catchup')return require('./herstel131.cjs').change(list,level,book,counter);
  if(rule==='morning'){
   const prev=book.findLast(p=>p.tag==='A'&&p.close!=null);
   if(!prev||prev.net+prev.u*prev.d*(prev.close-prev.e)>=0)return list;
@@ -29,8 +30,9 @@ function adjust(rule,list,book,acct,when,counter){
 }
 function attach(m,rule,book,counter){
  const old=m.S;
+ if(rule==='catchup')m.levels131??=require('./herstel131.cjs').prepare(m);
  m.S={...old,orders(B,i,c,acct){
-  return adjust(rule,old.orders(B,i,c,acct),book,acct,B[i].t+H,counter);
+  return adjust(rule,old.orders(B,i,c,acct),book,acct,B[i].t+H,counter,m.levels131?.[i]);
  }};
  return ()=>{m.S=old};
 }
