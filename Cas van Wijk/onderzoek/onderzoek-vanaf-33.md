@@ -493,3 +493,34 @@
 | US500/US100 | z 2 | +2,3 bp | −0,8 / +5,4 / +0,4 / −1,6% |
 
 - **Oordeel:** geen betrouwbare markt-neutrale opbrengst. Afgewezen.
+
+## Ronde 90 — Leren welke eigen trades werken (Claude)
+
+**Opzet, vastgelegd vóór het trainen**
+
+- **Leerstof:** alle gesloten trades van tactiek 1.3 vanaf 2023 met hun uitkomst in R (`leer/trades.cjs`), afgekapt op 6R.
+- **Tijd:** elk kwartaal opnieuw trainen op trades die vóór dat kwartaal al gesloten waren. Eerste voorspelling 2024-01-01. 2023 is alleen leerjaar en zegt dus niets over het model.
+- **Kenmerken:** beweeglijkheid, trendkwaliteit, afstand tot 200-uurs gemiddelde, momentum 20/60 dagen, plek in de 60-daagse range, uur, weekdag, EURUSD, GVZ, VIX, reële rente (twee dagen vertraagd), zilver en de laatste 10 eigen trades. Alles bekend vóór de order.
+- **Gebruik:** risico × 0,5 tot 1,5 naar de rang van de voorspelling binnen hetzelfde onderdeel (gemiddeld 1 op de leerdata). De grens van 0,90% per trade blijft.
+- **Hoofdmodel:** één ridge-model over alle onderdelen, straf 300. Nevenmodellen: ridge per onderdeel en kleine boosting. Meer varianten niet.
+- **Oordeel:** alleen 2024, 2025 en 2026 bij high en x3, tegen 1.3 én tegen 20 placebo's met geschudde uitkomsten. Slagen betekent: beter dan 1.3 in elk van die jaren en beter dan minstens 19 van de 20 placebo's.
+
+**Uitkomst: afgewezen**
+
+- **Code:** `leer/trades.cjs`, `leer/model.py` (scikit-learn alleen voor boosting), `leer/toets.py`, optie `meta` in `o2/p38.cjs`. Alle regels in `leer/ronde90-uitslag.txt`. De basis 25/27/51/26 is na de wijziging gelijk gebleven.
+- **Leerstof:** 2091 trades bij high, 2108 bij x3.
+
+| Model | high 2024/25/26 | x3 2024/25/26 | Rangcorrelatie high |
+|---|---|---|---|
+| Tactiek 1.3 | 27/51/26 | 25/49/25 | — |
+| Ridge (hoofdmodel) | 26/47/24 | 26/45/24 | −0,05 / −0,02 / −0,13 |
+| Ridge per onderdeel | 29/50/30 | 27/46/28 | +0,08 / −0,04 / −0,01 |
+| Boosting | 29/46/24 | 27/44/24 | −0,02 / −0,03 / −0,02 |
+| 20 placebo's, laagste–hoogste | 24–30 / 37–52 / 20–29 | 24–29 / 35–47 / 17–30 | — |
+| Met voorkennis (controle) | 61/61/49 | 61/61/44 | — |
+
+- **Hoofdmodel:** slechter dan 1.3 en middenin de placebo's.
+- **Per onderdeel:** in 2024 en 2026 iets hoger, in 2025 lager dan 1.3. Dat haalt de vooraf gestelde lat niet, en de voorspelling rangschikt trades in 2025 en 2026 niet. Het is bovendien de beste van drie modellen en de placebo's zijn alleen met het hoofdmodel gemaakt. Niet gebruiken.
+- **Ruis:** willekeurig schuiven met het risico geeft al 24–30, 37–52 en 20–29 starts. Een verschil van 2 tot 4 starts is dus geen bewijs. Dat geldt ook voor de kleine winst van US100 (ronde 75/78) en van lagere doelen (ronde 88).
+- **Bovengrens:** zelfs met vooraf weten welke trades winnen (risico ×1,5 of ×0,5) komt 2026 op 49/61, onder de 52. Trades kiezen of wegen binnen dit pakket haalt 85% in 2026 dus niet, met deze grenzen aan het risico.
+- **Beperking:** 2023 is alleen leerjaar. EURUSD ontbreekt vanaf augustus 2026.
