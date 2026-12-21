@@ -1,0 +1,5 @@
+Ticks 1446686 ongeldig 0 M5 1323
+Overlappende M5 1323 gelijke eerste biedprijs 66
+Mediaan absoluut verschil eerste biedprijs USD 0.05
+Mediaan spread in punten bij eerste tick, laagste tick en MT5 7 5 10
+Eerste spread hoger dan minimum binnen vijf minuten 800
