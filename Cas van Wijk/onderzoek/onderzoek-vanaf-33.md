@@ -365,3 +365,34 @@
 - Bij 270 dagen zijn er in 2026 alleen starts tot begin maart, door het einde van de data. Over 1 jaar haalt 1.2 56/61/61/61 (ronde 71).
 - Beide hebben 0 verloren accounts.
 - **Conclusie:** de grens is de 90-dagentermijn, niet het accountbehoud. FTMO heeft geen tijdslimiet. Met geduld slaagt 1.2 in ±92–100%.
+
+## Ronde 83 — Nieuwsverrassingen (Claude)
+
+- **Data:** Forex Factory-kalender (Hugging Face `Ehsanrs2/Forex_Factory_Calendar`, MIT), met werkelijke en verwachte cijfers t/m april 2025. Niet in de repo opgenomen (68 MB).
+- **Methode:** 585 USD-high-impactcijfers vanaf 2023, tegen goud M5 in servertijd. Werkloosheid krijgt een omgekeerd teken.
+- **Uitkomst (goud tegen de USD-verrassing in, na 3 bp kosten):**
+
+| Instap | Na 1 uur | Na 4 uur | Na 24 uur |
+|---|---|---|---|
+| Vóór het cijfer (meting met vooruitkijken, niet handelbaar) | +3,3 bp, t 3,5 | — | — |
+| 5 minuten na het cijfer (eerlijk) | +2,1 bp, raak 43% | +1,2 bp, t 0,7 | +7,2 bp, t 2,0 |
+
+- **Oordeel:** de beweging zit vrijwel volledig in de eerste minuten. Wat overblijft (enkele bp per gebeurtenis) is te klein voor de challenge.
+
+## Ronde 84 — Macrofilter: reële rente, dollar, inflatieverwachting (Claude)
+
+- **Data:** FRED (`data/fred/`):
+  - DFII10: 10-jaars reële rente;
+  - DTWEXBGS: brede dollarindex;
+  - T10YIE: inflatieverwachting.
+- **Losse meting:** het 20-daagse goudrendement verschilt per regime, maar wisselend per periode. Een dalende dollar over 20 dagen geeft +142 bp, een dalende reële rente over 60 dagen +176 bp. Andere vensters geven het omgekeerde, en in 2026 klopt het verband niet.
+- **Code:** `o2/p96.cjs`, in p38 als optie `macro` {id, L, lo}. Gebruikt alleen waarden van vóór de handelsdag. In een ongunstig regime gaat het risico van de goudtrend × lo.
+- **Uitkomsten op 1.3** (1.3 zelf: high 25/27/51/26, x3 18/25/49/25):
+
+| Filter | High zwakste jaar | x3 zwakste jaar |
+|---|---|---|
+| Alle varianten | 17–24 | 7–17 |
+| Dollar L20 lo0,5 | 22/27/48/28 | — |
+
+- **Oordeel:** de macrostand voorspelt de goudtrend niet beter dan de trend zelf. Filteren kost juist de trades die fase 1 nodig heeft. Afgewezen.
+- **COT-data:** niet bereikbaar vanuit deze omgeving (CFTC weigert met 403).

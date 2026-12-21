@@ -20,6 +20,7 @@ if(c.retest)gold.push(wrap(require("./p52.cjs").retest(c.retest),.5));
 if(c.patient){if(c.value)throw Error("V dubbel");gold.push(require("./p63.cjs").patient(c.patient))}
 if(c.value)gold.push(wrap(require("./p59.cjs").value(c.value),.5));
 if(c.prot){const {protect}=require('./p94.cjs');gold[0]=protect(gold[0],c.prot);if(c.protB)btc[0]=protect(btc[0],c.prot)}
+if(c.macro){const {macro}=require('./p96.cjs');gold[0]=macro(gold[0],c.macro);if(c.macroA)gold[1]=macro(gold[1],c.macro)}
 if(c.confirm)gold[0]=require("./p67.cjs").confirm(gold[0],c.confirm);
 if(c.pyramid)gold[0]=require("./p80.cjs").pyramid(gold[0],c.pyramid);
 if(c.strength)gold[0]=require("./p86.cjs").strength(gold[0],c.strength);
