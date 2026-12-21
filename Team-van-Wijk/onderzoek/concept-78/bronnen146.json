@@ -1,0 +1,52 @@
+{
+  "summary": {
+    "EURUSD": {
+      "rows": 1453,
+      "blanks": 0,
+      "from": "2021-05-26",
+      "until": "2026-12-18"
+    },
+    "USDJPY": {
+      "rows": 1230,
+      "blanks": 0,
+      "from": "2022-04-04",
+      "until": "2026-12-18"
+    },
+    "USDCHF": {
+      "rows": 1453,
+      "blanks": 0,
+      "from": "2021-05-26",
+      "until": "2026-12-18"
+    },
+    "DFII10": {
+      "rows": 5994,
+      "blanks": 257,
+      "from": "2003-01-02",
+      "until": "2026-12-17"
+    },
+    "GVZ": {
+      "rows": 4338,
+      "blanks": 0,
+      "from": "2009-09-18",
+      "until": "2026-12-18"
+    },
+    "VIX": {
+      "rows": 9341,
+      "blanks": 0,
+      "from": "1990-01-02",
+      "until": "2026-12-18"
+    }
+  },
+  "audit": {
+    "bars": 281338,
+    "full": 23412,
+    "partial": 56,
+    "mismatch": 0,
+    "unmatched": 0,
+    "opposite": 1566,
+    "days": 1226,
+    "noFX": 0,
+    "noReal": 0,
+    "noVol": 0
+  }
+}
