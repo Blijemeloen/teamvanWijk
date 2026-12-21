@@ -25,7 +25,7 @@ const extend=process.argv[7]==='extend';
 const experiment=['smooth','equal','local','firsttrend'].includes(process.argv[7])?process.argv[7]:null;
 function config(s,target){
  const o=options(s);
- if(wait144)o.wait144=wait144;
+ if(wait144&&(!first145||target===10))o.wait144=wait144;
  if(!experiment||target!==10||experiment==='firsttrend')return o;
  if(experiment==='local')return require('./deel125.cjs').scale(o,s);
  if(experiment==='equal')return {...o,divide:require('./ruimte123.cjs').divide};
@@ -42,7 +42,8 @@ function earlyAttach(t,rule=earlyRule){
  return require('./richting138.cjs').attach(gold,rule,t,sideStats);
 }
 if(side)assert(process.argv[6]==='fine');
-const wait144=process.argv[7]==='wait144'?require('./kwart144.cjs'):null;
+const first145=process.argv[7]==='first145';
+const wait144=(first145||process.argv[7]==='wait144')?require('./kwart144.cjs'):null;
 const combined=!!wait144||!!earlyRule||process.argv[7]==='both';
 if(combined)assert(process.argv[6]==='fine');
 const restart=process.argv[7]==='restart';
@@ -159,7 +160,7 @@ for(let y=2023;y<=2026;y++){
     o.sz=x=>sz(x)*(o.protect132.triggered&&x.bal>=105?.1:1);
    }
    const r=start>=until?{res:0}:phase(P,at(start),until,target,o);
-   if(wait144)assert(book.filter(p=>p.tag==='A').every(p=>p.t%3600000===900000));
+   if(wait144)assert(book.filter(p=>p.tag==='A').every(p=>p.t%3600000===(o.wait144?900000:0)));
    if(o.protect132)row.earlyGoal=o.protect132.triggered;
    for(const restore of undo)restore();
    if(side==='middle'){
@@ -244,7 +245,7 @@ for(let y=2023;y<=2026;y++){
   const {pnl,...old}=r;
   assert.deepEqual(old,refRows[y-2023].rows[i]);
  }else if(mode!=='basis')assert(rows.some(r=>r.blocked));
- console.log(JSON.stringify({y,cost,wait144:wait144?true:undefined,earlyRule:earlyRule||undefined,combined:combined||undefined,experiment:experiment||undefined,annualPhase,feed:P.feed,hours:P.hourAudit,mode:variant,restart,extend,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
+ console.log(JSON.stringify({y,cost,first145:first145||undefined,wait144:wait144?true:undefined,earlyRule:earlyRule||undefined,combined:combined||undefined,experiment:experiment||undefined,annualPhase,feed:P.feed,hours:P.hourAudit,mode:variant,restart,extend,pause,shift,cross,rows,ok,uitval,challenge,jaar,rendement:annual.res===0?audit.eq-100:annual.why},
  (k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
 }
