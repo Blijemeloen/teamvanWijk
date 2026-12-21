@@ -31,9 +31,13 @@ function config(s,target){
  if(experiment==='smooth')return require('./rem122.cjs').gradual(o,s);
  throw Error('Onbekende proef');
 }
-const earlyRule=['oppose'].includes(process.argv[7])?process.argv[7]:null;
+const earlyRule=['oppose','stale'].includes(process.argv[7])?process.argv[7]:null;
 const side=experiment||earlyRule?'keep':['keep','skip','cap2','middle'].includes(process.argv[7])?process.argv[7]:null;
 let sideStats;
+function earlyAttach(t){
+ if(earlyRule==='stale')return require('./stilstand139.cjs').attach(gold,t,sideStats,times);
+ return require('./richting138.cjs').attach(gold,earlyRule,t,sideStats);
+}
 if(side)assert(process.argv[6]==='fine');
 const combined=!!earlyRule||process.argv[7]==='both';
 if(combined)assert(process.argv[6]==='fine');
@@ -125,7 +129,7 @@ for(let y=2023;y<=2026;y++){
   for(const target of [10,5]){
    const book=[];
    const undo=[];
-   if(earlyRule&&target===10)undo.push(require('./richting138.cjs').attach(gold,earlyRule,t,sideStats));
+   if(earlyRule&&target===10)undo.push(earlyAttach(t));
    if(experiment==='firsttrend'&&target===10){
     undo.push(require('./start128.cjs').attach(gold,experiment,book,sideStats));
    }
@@ -204,7 +208,7 @@ for(let y=2023;y<=2026;y++){
  if(side){
   shadow=null;blocked=0;sideStats={edits:0};
   const tracker={},s=auditStats(),annualBook=[];
-  const undo=earlyRule?require('./richting138.cjs').attach(gold,earlyRule,a,sideStats):experiment==='firsttrend'?require('./start128.cjs').attach(gold,experiment,annualBook,sideStats):null;
+  const undo=earlyRule?earlyAttach(a):experiment==='firsttrend'?require('./start128.cjs').attach(gold,experiment,annualBook,sideStats):null;
   const result=phase(P,at(a),Math.min(Date.UTC(y+1,0,1),end),10,{...config(s,10),...(undo?{book:annualBook}:{}),audit:tracker,preplan:true,expireGold,continueAfterTarget:true});
   if(undo)undo();
   annualPhase={mode:earlyRule||experiment||side,edits:sideStats.edits,zones:zones.filter((z,i)=>z&&gold.H[i].t>=a&&gold.H[i].t<Math.min(Date.UTC(y+1,0,1),end)).length,
