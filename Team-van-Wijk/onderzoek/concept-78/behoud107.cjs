@@ -6,14 +6,14 @@ function options(s){return {...config(s),preplan:true,expireGold:true}}
 const cost=process.argv[2];
 assert(+process.argv[3]===3.5 && process.argv[4]==='gaps');
 const source=process.argv[5]||'stil103';
-assert(['stil103','fijn111','door113','keten135'].includes(source));
+assert(['stil103','fijn111','door113','keten135','context151'].includes(source));
 assert.equal(source!=='stil103',!!P.fineUntil);
-const data=require('fs').readFileSync(__dirname+'/'+source+'-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='stil');
+const data=require('fs').readFileSync(__dirname+'/'+source+'-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='stil'&&(source!=='context151'||x.kind==='pair'));
 assert.deepEqual(data.map(x=>x.y),[2023,2024,2025,2026]);
 if(P.fineUntil)for(const x of data){
  assert.deepEqual(x.feed,P.feed);
  assert.deepEqual(x.hours,P.hourAudit);
- assert.equal(!!x.combined,source==='keten135');
+ assert.equal(!!x.combined,['keten135','context151'].includes(source));
  assert(!x.shift&&!x.extend&&!!x.restart===(source==='door113'));
 }
 const starts=[];

@@ -1,0 +1,38 @@
+Gedeelde vervolgdatums 38
+high 90 0 te laat 0 uniek 43 disjunct 9 uitval 0 min 11 opname 36 tot stop 0.41029 dag 2.6904 totaal 4.93668
+maanden 25 mediaan 0.2018 verlies 12 vanaf 5 6
+Gedeelde vervolgdatums 38
+high 90 2 te laat 0 uniek 43 disjunct 9 uitval 0 min 14 opname 32 tot stop 0.41246 dag 2.6904 totaal 4.93668
+maanden 25 mediaan 0.4964 verlies 11 vanaf 5 7
+Gedeelde vervolgdatums 38
+high 90 None te laat 0 uniek 43 disjunct 9 uitval 0 min 14 opname 0 tot stop 0.41029 dag 2.6904 totaal 4.93668
+maanden 25 mediaan 0.4956 verlies 11 vanaf 5 7
+Gedeelde vervolgdatums 29
+high 365 0 te laat 31 uniek 33 disjunct 3 uitval 0 min 0 opname 33 tot stop 0.41029 dag 2.6904 totaal 6.20156
+maanden 43 mediaan 0.1001 verlies 20 vanaf 5 9
+Per maand na kosten, voor winstdeling {'2023-05': -0.698, '2023-06': -0.32, '2023-07': -0.87, '2023-08': -0.53, '2023-09': -0.774, '2023-10': 0.663, '2023-11': -0.182, '2023-12': 2.635, '2024-01': -0.797, '2024-02': 0.745, '2024-03': 13.295, '2024-04': 0.053, '2024-05': -0.534, '2024-06': -1.266, '2024-07': 1.071, '2024-08': -0.566, '2024-09': -0.23, '2024-10': 1.177, '2024-11': 12.167, '2024-12': -3.65, '2025-01': 0.5, '2025-02': -0.726, '2025-03': 2.847, '2025-04': 8.06, '2025-05': 0.931, '2025-06': -1.659, '2025-07': 3.966, '2025-08': -2.385, '2025-09': 5.248, '2025-10': 14.436, '2025-11': 7.234, '2025-12': 5.095, '2026-01': 12.47, '2026-02': -0.387, '2026-03': -2.31, '2026-04': -1.78, '2026-05': 0.2, '2026-06': -0.943, '2026-07': 0.1, '2026-08': 6.257, '2026-09': 4.206, '2026-10': -2.074, '2026-11': 0.128}
+Gedeelde vervolgdatums 29
+high 365 2 te laat 31 uniek 33 disjunct 3 uitval 0 min 0 opname 33 tot stop 0.41246 dag 2.6904 totaal 6.20156
+maanden 43 mediaan 0.177 verlies 20 vanaf 5 11
+Gedeelde vervolgdatums 29
+high 365 None te laat 31 uniek 33 disjunct 3 uitval 0 min 0 opname 0 tot stop 0.41838 dag 3.0479 totaal 6.20156
+maanden 43 mediaan 0.5992 verlies 20 vanaf 5 11
+Gedeelde vervolgdatums 31
+x3 90 0 te laat 0 uniek 35 disjunct 8 uitval 0 min 15 opname 29 tot stop 0.41614 dag 2.67491 totaal 5.26689
+maanden 22 mediaan 0.0168 verlies 11 vanaf 5 4
+Gedeelde vervolgdatums 31
+x3 90 2 te laat 0 uniek 35 disjunct 8 uitval 0 min 16 opname 24 tot stop 0.41395 dag 2.67491 totaal 5.26689
+maanden 22 mediaan 0.2492 verlies 10 vanaf 5 5
+Gedeelde vervolgdatums 31
+x3 90 None te laat 0 uniek 35 disjunct 8 uitval 0 min 16 opname 0 tot stop 0.41395 dag 2.67491 totaal 5.26689
+maanden 22 mediaan 0.2122 verlies 10 vanaf 5 5
+Gedeelde vervolgdatums 23
+x3 365 0 te laat 30 uniek 25 disjunct 3 uitval 0 min 0 opname 25 tot stop 0.41614 dag 2.67491 totaal 6.28273
+maanden 43 mediaan -0.1289 verlies 23 vanaf 5 6
+Per maand na kosten, voor winstdeling {'2023-05': -0.648, '2023-06': -0.288, '2023-07': -0.871, '2023-08': -0.585, '2023-09': -0.913, '2023-10': 2.168, '2023-11': -0.679, '2023-12': 1.744, '2024-01': -1.276, '2024-02': 0.805, '2024-03': 10.678, '2024-04': -0.129, '2024-05': -0.37, '2024-06': -1.196, '2024-07': -0.074, '2024-08': -0.568, '2024-09': -0.202, '2024-10': 0.713, '2024-11': 8.695, '2024-12': -3.65, '2025-01': 0.324, '2025-02': -0.759, '2025-03': 2.399, '2025-04': 6.829, '2025-05': 0.783, '2025-06': -1.72, '2025-07': 3.124, '2025-08': -2.549, '2025-09': 2.191, '2025-10': 11.595, '2025-11': 6.868, '2025-12': 4.828, '2026-01': 11.474, '2026-02': -0.699, '2026-03': -2.539, '2026-04': -1.661, '2026-05': 0.16, '2026-06': -0.781, '2026-07': -0.247, '2026-08': 1.716, '2026-09': 1.787, '2026-10': -1.645, '2026-11': 0.231}
+Gedeelde vervolgdatums 23
+x3 365 2 te laat 30 uniek 25 disjunct 3 uitval 0 min 1 opname 25 tot stop 0.41395 dag 2.67491 totaal 6.17883
+maanden 43 mediaan 0.1613 verlies 21 vanaf 5 9
+Gedeelde vervolgdatums 23
+x3 365 None te laat 30 uniek 25 disjunct 3 uitval 0 min 2 opname 0 tot stop 0.41395 dag 3.02311 totaal 6.17883
+maanden 43 mediaan 0.2561 verlies 19 vanaf 5 11
