@@ -79,6 +79,11 @@ for(const variant of (clock?['stil']:divergence?['door','terug']:cross?['stil']:
   }
   return [{...signals[i]}];
  }};
+if(process.argv[7]==='early'){
+ assert(process.argv[6]==='fine'&&mode==='stil'&&!shift);
+ require('./vroeg137.cjs').run({P,phase,options,at,end,DAY,cost,auditStats,reset(){shadow=null;blocked=0}});
+ continue;
+}
 if(process.argv[7]==='analyse'){
  assert(process.argv[6]==='fine'&&mode==='stil'&&!shift);
  require('./analyse120.cjs').run({P,phase,options,at,end,times,cost,auditStats,reset(){shadow=null;blocked=0}});
