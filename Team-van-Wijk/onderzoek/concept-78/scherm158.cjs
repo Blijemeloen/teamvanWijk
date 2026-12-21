@@ -8,6 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.setContent(require('node:fs').readFileSync('Marktinzicht.html','utf8'));
   assert.equal(await p.locator('#day option').count(),1024);
   assert.match(await p.innerText('#total'),/118/);
+  await p.selectOption('#rule','edge');assert.match(await p.innerText('#total'),/119/);assert.match(await p.innerText('#test'),/391 van 792/);assert.match(await p.innerText('#compare'),/86 . 39/);assert.match(await p.innerText('#net'),/bp/);
   await p.click('#example');assert.match(await p.innerText('#why'),/bevestigen/);
   await p.click('#prev');await p.click('#next');
   await p.selectOption('#rule','vote');await p.selectOption('#cost',{index:2});
