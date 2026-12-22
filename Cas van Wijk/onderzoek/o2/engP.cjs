@@ -9,14 +9,17 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
  const spread=(m,b)=>(m.cfg.sp?m.cfg.sp(b):m.cfg.sf*b.c)*(C.sp??C.k);
  // Ronde 106, praktijk (o2/praktijk.cjs): o.uit(t) = kantoor staat stil (geen instap, stop opschuiven, plafond of doel), o.poll = instap pas als het kantoor kijkt,
  // o.spMax = de EA weigert als de spread meer dan dit deel van de stopafstand is, o.lot = hele loten, o.dstop = geen instap onder dit dagverlies, o.capF = plafond x remfactor, o.eqb = risico over vermogen in plaats van saldo.
+ // Ronde 107 (o2/p107.cjs): o.mt = meter voor risico per idee en marge, o.dl = dagverlies in %, o.dagbal = dagverlies vanaf het saldo om middernacht (letterlijke tekst van FTMO), o.op = plan geeft de rekening zelf op (res -2),
+ // o.wknd = alles dicht vóór een marktpauze van meer dan 2 uur (weekend, feestdag), zoals verplicht op een funded Standard-rekening.
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY),uit=!!o.uit&&o.uit(t);
   if(dy!==cur){if(cur>=0){const nd=dy-cur,tri=new Date(t).getUTCDay()===4?2:0;for(const p of pos){const m=markets[p.m];const n=m.name==='XAU'?nd+tri:nd;const swap=p.u*(lastC[p.m]??p.e)*(p.d>0?m.cfg.swL:m.cfg.swS)*n*(o.swK||1);bal-=swap;if(o.book)p.net-=swap}
     if(o.payout){o._last=o._last??dy;const pb=100+(o.pbuf||0);if(dy-o._last>=14&&bal>pb){o._paid=(o._paid||0)+(bal-pb);if(o._wref!=null)o._wref-=bal-pb;bal=pb;o._last=dy}}}
    // 1-Step (o.one): dagwinst gesloten saldo bijhouden, hoogste middernachtsaldo voor de meeschuivende verliesgrens, daggrens vanaf middernachtsaldo.
    if(o.one){if(o._ds!=null)o._best=Math.max(o._best??0,bal-o._ds);o._ds=bal;o._hb=Math.max(o._hb??100,bal)}
-   cur=dy;o._b0=bal;ref=o.one?bal:Math.max(bal,bal+pos.reduce((s,p)=>s+p.u*((lastC[p.m]??p.e)-p.e)*p.d-(p.d<0?p.u*p.sp0:0),0));if(o.rec)o.rec.push([dy,ref,o._wmin??ref]);o._wmin=ref;
+   cur=dy;o._b0=bal;ref=o.one||o.dagbal?bal:Math.max(bal,bal+pos.reduce((s,p)=>s+p.u*((lastC[p.m]??p.e)-p.e)*p.d-(p.d<0?p.u*p.sp0:0),0));if(o.rec)o.rec.push([dy,ref,o._wmin??ref]);o._wmin=ref;
    // Weekgrens (o.wk in %): na zoveel verlies sinds maandag 00:00 servertijd geen nieuwe instap meer tot de volgende maandag. o.wkDicht sluit dan ook alles.
-   if(o.wk){const w=Math.floor((dy+3)/7);if(w!==o._week){o._week=w;o._wref=ref;o._wstop=false}}}
+   if(o.wk){const w=Math.floor((dy+3)/7);if(w!==o._week){o._week=w;o._wref=ref;o._wstop=false}}
+   if(o.op&&o.op({eq:bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,left:(tEnd-t)/DAY,t}))return {res:-2,t}}
   let worstAdj=0;const touched=[];
   for(let mi=0;mi<markets.length;mi++){const j=ptr[mi][k];if(j<0)continue;const m=markets[mi],b=m.M[j],s=spread(m,b);touched.push(mi);
    if(m._hNext!=null&&j===0)continue;
@@ -37,12 +40,12 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
     else if(od.type==='limit'){if(L&&b.l+s<od.px)px=Math.min(od.px,b.o+s);if(!L&&b.h>od.px)px=Math.max(od.px,b.o)}
     if(px==null)continue;if(o.spMax&&s/(C.sp??C.k)>o.spMax*Math.abs(px-od.sl)){o.breed&&o.breed(od);if(od.type==='mkt')od._done=true;continue}od._done=true;if(o._stopDay===dy||o._wstop)continue;const dist=Math.abs(px-od.sl);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
     if(o.skip&&m.name==="XAU"&&o.skip(od,pos,mi))continue;
-    let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t,tag:od.tag,dir:od.dir});const rr=(target===5&&o.r2)?o.r2:o.r;let rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*(o.eqb?bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0):bal)/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(rk<=.02)continue;
+    let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t,tag:od.tag,dir:od.dir});const rr=(target===5&&o.r2)?o.r2:o.r;let rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*(o.eqb?bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0):bal)/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(o.mt)rk=o.mt.ruimte(mi,od.dir,t,rk);if(rk<=.02)continue;
     if(o.dstop&&bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0)-o._b0-rk<-o.dstop*o._b0/100){o._dstop=(o._dstop||0)+1;continue}
     if(o.riskCap){const open=pos.reduce((q,p)=>q+p.u*Math.max(0,((lastC[p.m]??p.e)-p.sl)*p.d),0);if(open+rk>o.riskCap*bal/100){o._capped=(o._capped||0)+1;continue}}
     // Vooraf begrote stopafwijking en instapcommissie. Geen garantie bij koerssprongen.
     const extra=o.netRisk?Math.abs(od.sl)*C.slip+px*m.cfg.com*(C.fee??C.k):0;
-    let u=rk/(dist+extra);if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);if(o.lot&&o.lot[m.name]){const e=o.lot[m.name]*100/o.lot.acc,top=.9*bal/100/(dist+extra)/e;let n=Math.floor(u/e+(o.lot.rond||0)+1e-9);if(o.lot.rond)n=Math.min(n,Math.floor(top+1e-9));if(n<1&&o.lot.min&&u/e>=o.lot.min&&top>=1)n=1;o._lotN=(o._lotN||0)+1;if(n<1){o._klein=(o._klein||0)+1;continue}u=n*e}bal-=u*px*m.cfg.com*(C.fee??C.k);pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:px,x:{},fresh:b.t,sp0:0,plan:rk,ctx:o._ctx});
+    let u=rk/(dist+extra);if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);if(o.lot&&o.lot[m.name]){const e=o.lot[m.name]*100/o.lot.acc,top=.9*bal/100/(dist+extra)/e;let n=Math.floor(u/e+(o.lot.rond||0)+1e-9);if(o.lot.rond)n=Math.min(n,Math.floor(top+1e-9));if(n<1&&o.lot.min&&u/e>=o.lot.min&&top>=1)n=1;o._lotN=(o._lotN||0)+1;if(n<1){o._klein=(o._klein||0)+1;continue}u=n*e}if(o.mt&&!o.mt.past(u*px,m.name,pos,bal,markets,p=>lastC[p.m]??p.e))continue;bal-=u*px*m.cfg.com*(C.fee??C.k);pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:px,x:{},fresh:b.t,sp0:0,plan:rk,ctx:o._ctx});
     if(od.group){
      const p=pos.at(-1);
      p.group=od.group.start==null?{...od.group,start:b.t}:od.group;
@@ -52,15 +55,16 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
      p.bucket=p.tag==='T'?'T'+pos.filter(x=>x.tag==='T'&&x.m===mi).length:p.tag;
      p.net=-u*px*m.cfg.com*(C.fee??C.k);
      o.book.push(p);
+     if(o.mt)o.mt.open(p,mi,t);
     }
     days.add(dy);if(o.events)o.events.push([target,t,"in",od.tag,px,u])}
    if(m.reentry)for(const p of pos)if(p.m===mi&&p.group)p.group.peak=Math.max(p.group.peak??p.group.level,b.h);
    lastC[mi]=b.c;m._b=b;m._s=s}
   // equity-dieptepunt over het hele account (open posities op markten zonder bar nu: laatste slot)
   let worst=bal;for(const p of pos){const m=markets[p.m],b=ptr[p.m][k]>=0?m._b:null,s=m._s||0;const adv=b?(p.d>0?Math.max(b.l,p.sl):Math.min(b.h+s,p.sl)):(lastC[p.m]+(p.d<0?s:0));worst+=p.u*(adv-p.e)*p.d}
-  if(o.rec)o._wmin=Math.min(o._wmin??worst,worst);const DL=o.one?3:5,FL=o.one?Math.max(100,o._hb??100)-10:90;if(!o.noLimit&&(worst<=ref-DL||worst<=FL))return {res:-1,t,why:worst<=FL?'max':'dag'};
+  if(o.rec)o._wmin=Math.min(o._wmin??worst,worst);const DL=o.dl??(o.one?3:5),FL=o.one?Math.max(100,o._hb??100)-10:90;if(!o.noLimit&&(worst<=ref-DL||worst<=FL))return {res:-1,t,why:worst<=FL?'max':'dag'};
   const keep=[];for(const p of pos){const m=markets[p.m];if(ptr[p.m][k]<0){keep.push(p);continue}const b=m._b,s=m._s,L=p.d>0;const hitSL=L?b.l<=p.sl:b.h+s>=p.sl,hitTP=p.tp&&(L?b.h>p.tp:b.l+s<p.tp)&&p.fresh!==b.t;
-   if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);if(o.events)o.events.push([target,t,"stop",p.tag,x]);if(o.book)p.tc=t,p.close=x;bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){if(o.events)o.events.push([target,t,"tp",p.tag,p.tp]);if(o.book)p.tc=t,p.close=p.tp;bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;
+   if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);if(o.events)o.events.push([target,t,"stop",p.tag,x]);if(o.book)p.tc=t,p.close=x;bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){if(o.events)o.events.push([target,t,"tp",p.tag,p.tp]);if(o.book)p.tc=t,p.close=p.tp;bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;if(o.mt)o.mt.bar(t,pos,p=>{const b=ptr[p.m][k]>=0?markets[p.m]._b:null;return b?(p.d>0?b.l:b.h+(markets[p.m]._s||0)):lastC[p.m]??p.e},bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),markets,p=>lastC[p.m]??p.e);
   if(o.eqStop&&pos.length&&worst<=ref*(1-o.eqStop/100)){bal=worst;pos=[];o._stopDay=dy;o._stops=(o._stops||0)+1;if(o.dbg&&o._stops<=6)console.log("STOP",new Date(t).toISOString(),"ref",ref.toFixed(2),"worst",worst.toFixed(2),"pos",pos.length);for(const q of orders)q.length=0}
   const eq=bal+pos.reduce((s,p)=>{const m=markets[p.m];return s+p.u*((p.d>0?lastC[p.m]:lastC[p.m]+(m._s||0))-p.e)*p.d},0);
   if(o.wk&&!o._wstop&&eq<=o._wref*(1-o.wk/100)){o._wstop=true;o._wn=(o._wn||0)+1;if(o.events)o.events.push([target,t,'weekgrens',eq,o._wref]);if(o.wkDicht){for(const p of pos){const m=markets[p.m],x=(p.d>0?lastC[p.m]:lastC[p.m]+(m._s||0))*(1-p.d*C.slip);bal+=p.u*(x-p.e)*p.d}pos=[];for(const q of orders)q.length=0}}
@@ -75,6 +79,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
   // 1-Step: slagen bij doel, mits de beste dag (gesloten) hoogstens de helft van de totale winst is; anders doorhandelen.
   if(o.one&&eq>=100+target){if(Math.max(o._best??0,eq-(o._ds??100))<=.5*(eq-100))return {res:1,t};}
   else if(!uit&&eq>=100+target&&!o.strictDays){const extra=Math.max(0,4-days.size);return {res:1,t:t+extra*1.4*DAY}}
+  if(o.wknd)for(const mi of touched){const m=markets[mi],j=ptr[mi][k];if(m.M[j+1]&&m.M[j+1].t-m.M[j].t>81e5){pos=pos.filter(p=>{if(p.m!==mi)return true;const x=(p.d>0?m._b.c:m._b.c+m._s)*(1-p.d*C.slip);if(o.book)p.tc=t,p.close=x;bal+=p.u*(x-p.e)*p.d;return false});orders[mi]=[]}}
   // uurslot per markt: strategie
   if(!uit&&o.eqCap&&pos.length&&(!o.quarterCap||quarter)){const px=p=>lastC[p.m]+(p.d<0?(markets[p.m]._s||0):0);const open=pos.reduce((q,p)=>q+p.u*Math.max(0,(px(p)-p.sl)*p.d),0),cap=(o.lock&&eq>=100+target*o.lock?o.eqCap/2:o.eqCap)*(o.fixedBudget?Math.min(100,eq):eq)*(o.capF?o.capF(bal):1)/100;if(open>cap){if(o.events)o.events.push([target,t,"cap",cap/open]);const f=cap/open;for(const p of pos){const dist=(px(p)-p.sl)*p.d;if(dist>0){p.sl=px(p)-p.d*dist*f}}o._tight=(o._tight||0)+1}}
   for(const mi of touched){const m=markets[mi],j=ptr[mi][k];if(!m.last[j])continue;const hi=m.hIdx[j];if(hi<0)continue;const H=m.H,b=H[hi],s=m._s;
