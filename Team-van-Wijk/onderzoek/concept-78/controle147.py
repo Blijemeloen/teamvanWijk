@@ -9,7 +9,7 @@ def load(name,cost):
     return [json.loads(l) for l in Path(name+'-'+cost+'.jsonl').read_text().splitlines()]
 
 def verify(name='data147'):
-    kinds={'learn162':['negative','stopRisk','both'],'netto159':['centered','edge','aligned'],'inzicht156':['sweep','vote','confirm'],'crypto154':['lag','persistent','eth'],'context151':['fed','jobs','inflation','btc','pair'],'data147':['plain','ticks','dollar','real','calm'],'lag147':['dollar','real','calm'],
+    kinds={'flat164':['flat'],'learn162':['negative','stopRisk','both'],'netto159':['centered','edge','aligned'],'inzicht156':['sweep','vote','confirm'],'crypto154':['lag','persistent','eth'],'context151':['fed','jobs','inflation','btc','pair'],'data147':['plain','ticks','dollar','real','calm'],'lag147':['dollar','real','calm'],
            'london149':['range','active','flow']
            }[name]
     annual={}
