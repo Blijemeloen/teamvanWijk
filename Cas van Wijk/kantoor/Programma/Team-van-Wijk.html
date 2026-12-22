@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.44</title>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.45</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <style>@font-face {
   font-family: Inter;
@@ -1459,8 +1459,10 @@ fieldset legend{margin-bottom:4px}
   <button type="button" data-act="section" data-key="funded" data-nav="funded">Funded</button>
   <button type="button" data-act="jobs" data-key="jobs" data-nav="jobs">Opdrachten</button>
   <button type="button" data-act="knowledge" data-key="knowledge" data-nav="knowledge">Kennisbank</button>
+  <button type="button" data-act="hulp" data-key="hulp" data-nav="hulp">Controle</button>
   <button type="button" data-act="section" data-key="settings" data-nav="settings">Instellingen</button>
-</nav><div class="headright"><span class="clock"><i data-i="clock"></i><time id="clock"></time><small>AMS</small></span><button class="icononly" data-act="theme" aria-label="Thema wisselen"><i data-i="sun"></i></button><button class="avataruser" data-act="company" aria-label="Over Team van Wijk">VW</button></div></div></header>
+</nav><div class="headright"><button type="button" id="noodstop" class="noodstop" data-act="noodstop" hidden>Noodstop</button><span class="clock"><i data-i="clock"></i><time id="clock"></time><small>AMS</small></span><button class="icononly" data-act="theme" aria-label="Thema wisselen"><i data-i="sun"></i></button><button class="avataruser" data-act="company" aria-label="Over Team van Wijk">VW</button></div></div></header>
+<div id="noodbalk" class="noodbalk" role="alert" hidden></div>
 <main><div id="savewarning" class="notes error" role="alert" hidden></div><section class="herohead"><div><div class="eyebrow accent"><span class="line"></span>FOREX &amp; GOUD</div><h1 id="pagetitle">Tradingkantoor</h1><p id="pagedesc">Jouw AI-team op één werkvloer.</p></div><div class="stats" id="stats"></div></section>
 <div id="overview"><div class="dashboard"><section class="panel office-card"><div class="panehead"><div class="titleico"><i data-i="box"></i><h2>Kantoorvloer</h2></div><span class="live"><b></b>LIVE</span></div><div class="viewport" id="viewport"><div class="floorinfo"><span class="flooricon">⌖</span> HQ · TRADING FLOOR</div><div id="scene" aria-label="Interactieve isometrische kantoorvloer"></div><div class="viewtools"><button data-act="labels" title="Naambordjes" aria-label="Naambordjes" aria-pressed="false"><i data-i="tag"></i></button><span></span><button data-act="zoomout" aria-label="Uitzoomen"><i data-i="minus"></i></button><button data-act="zoomin" aria-label="Inzoomen"><i data-i="plus"></i></button><span></span><button data-act="center" title="Centreer" aria-label="Centreer"><i data-i="focus"></i></button></div></div><div class="officefoot"><span><i data-i="mouse"></i>Sleep om te schuiven</span><span><i data-i="zoom"></i>Scroll om te zoomen</span><span class="mobilehint"><i data-i="focus"></i>Sleep of knijp om te navigeren</span></div></section>
 <aside class="panel console"><nav id="paneltabs" class="paneltabs" aria-label="Kantoorpaneel">
@@ -3622,6 +3624,7 @@ function nav(page) {
     ],
     team: ["Je team", "Beheer de specialisten op de kantoorvloer."],
     koers: ["Koers", "De live koers met het geheugen erin."],
+    hulp: ["Controle", "Demo-meter, noodstop, nieuwsagenda en controle van je verbinding."],
   };
   id("pagetitle").textContent = heads[page][0];
   id("pagedesc").textContent = heads[page][1];
@@ -13543,6 +13546,7 @@ if(tvwLocal&&tvwRequestedTab==="verbinding"){
   view.connectionMode="chatgpt";
 }
 boot();</script>
+<script src="./hulp.js"></script>
 
 <script type="text/plain" id="third-party-licenses">
 Three.js r128

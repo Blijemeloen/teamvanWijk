@@ -1,4 +1,24 @@
-﻿TEAM VAN WIJK V27.44   |   01 Computer   |   EA 2.23
+﻿TEAM VAN WIJK V27.45   |   01 Computer   |   EA 2.23
+
+NIEUW · V27.45: KOPJE CONTROLE (EA 2.23, GEEN EA-WIJZIGING)
+* DEMO-METER: laat zien of je demo van 1.3 loopt zoals de test. Vul een
+  keer de startdatum, het startsaldo en de fase in. Vergeleken wordt met
+  244 starts in 2023-2026 (hoge kosten). Laag = 1 op de 10 starts,
+  ongewoon laag = 1 op de 50. Het zegt niet of 1.3 blijft verdienen.
+* NOODSTOP: de rode knop rechtsboven. Blokkeert direct alle nieuwe orders
+  van het kantoor, ook na opnieuw starten. Open trades blijven staan. Zo
+  lang je live sessie loopt, schuift het kantoor hun stops nog op. De
+  noodstop sluit geen trades en stopt geen orders die je zelf in MT5
+  plaatst.
+* NIEUWSAGENDA: het grote dollarnieuws van deze week in Nederlandse tijd,
+  en wanneer het kantoor geen nieuwe orders voor goud en bitcoin plaatst.
+* CONTROLEER NU: kijkt of MT5, de EA, de koersen, de historie, de agenda,
+  de sessie en 1.3 goed staan, en wat je anders moet doen.
+* Alle tactieken, ook 1.3, zijn gelijk aan V27.44.
+* Bijwerken vanaf V27.43 of V27.44: zie BIJWERKEN hieronder. Instellingen
+  en trades blijven bewaard. Start daarna je live sessie opnieuw. Zolang
+  er geen sessie loopt, schuiven de stops niet op.
+
 
 NIEUW · V27.44: KOPJE KOERS (EA 2.23, GEEN EA-WIJZIGING)
 * Boven in het menu, naast Overzicht. Kies een van de tien forexparen en

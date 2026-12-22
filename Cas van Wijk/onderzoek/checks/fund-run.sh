@@ -4,7 +4,7 @@
 # TVW_PROG = map met bridge.cjs (standaard: Beste trade strategie/Geen haast altijd slagen/Programma = tactiek 1.2).
 cd "$(dirname "$0")/.."
 PROG=${TVW_PROG:-"$PWD/../../Beste trade strategie/Geen haast altijd slagen/Programma"}
-pkill -f mock-ea-fund.cjs; pkill -f "$PROG/bridge.cjs"; sleep 1
+pkill -f mock-ea-fund.cjs; pkill -f "Programma/bridge.cjs"; sleep 1
 rm -rf run34 && mkdir -p run34/app run34/local
 export START_REAL=$(date +%s%3N) TVW_FAKE_NOW=1797559230000
 (APPDATA="$PWD/run34/app" nohup node -r ./checks/mock/fake-clock.cjs checks/mock/mock-ea-fund.cjs "$PWD/run34/app" > run34/mock-ea-fund.out 2>&1 &)

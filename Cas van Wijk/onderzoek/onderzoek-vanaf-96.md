@@ -45,6 +45,7 @@ Eerdere rondes: `Team-van-Wijk-onderzoek.md` (1–32) en `onderzoek-vanaf-33.md`
 | 2025 | 95,7 / 110 | 30% | 99,1 / 110 | 13% |
 | 2026 | 94,9 / 98,2 | 59% | 93,6 / 97,0 | 59% |
 
+- **Dag voor dag (kantoor V27.45, demo-meter):** `p38.cjs` met `"lijn":[3,6,…,90]` en `"doel":10` of `5` geeft alle 244 starts per dag. De samenvatting staat in `../kantoor/Programma/meterlijn.json` (dag, laagste 2%, laagste 10%, midden, hoogste 10%, % onder start, weinig en midden aantal instappen). 14% van de starts zakt ergens in 90 dagen onder de 2%-lijn. Ketentest: `checks/hulp-e2e.cjs`.
 - Circa 35 tot 40 instappen per 30 dagen. Onder 94 na 30 dagen is ongewoon slecht en reden om kosten en uitvoering na te kijken.
 
 ## Ronde 97 — Oudere jaren als onafhankelijke controle (Claude)
