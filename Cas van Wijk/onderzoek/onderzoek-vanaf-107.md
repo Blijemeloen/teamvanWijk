@@ -68,3 +68,7 @@ Uitgangspunt is de eenvoudige versie met hoogstens vijf pogingen (oude jaren 590
 - *J1, meer markten in dezelfde rekening:* US100 en US500, of EURUSD, USDJPY en GBPJPY, of alle vijf plus olie. Beide kanten, 96/24 uur, 3 eenheden, gewicht 0,3 of 0,6. Zes versies.
 - *J2, lager risico in fase 2:* 0,4, 0,6 of 0,8 keer het risico van fase 1 (nu gelijk).
 - **Kiezen** op 2018–2022, hoog en x3 samen, per groep de beste. Alleen als die minstens 30 starts (van 1.830) beter is dan 1.147 gaat hij één keer naar 2023–2026. **Overnemen als** alle drie metingen minstens gelijk zijn en het zwakste jaar op MT5 minstens 9 starts beter is.
+
+**Vervolg K (vastgelegd vóór de uitkomst): wat kost 85% in elk jaar?**
+
+Twee rekeningen (rekening 1 met hoogstens vijf pogingen, indexen met hoogstens drie, 2% per idee, 2 dagen controle) halen op MT5 88/88/100/87%, maar bij kleine verschuivingen zakt het zwakste jaar tot 74%, en op x3 en OANDA blijft 2026 onder 85%. *K:* een derde rekening op valuta (H3, de enige kandidaat zonder overlap met de andere twee), zelfde regels. Vraag: haalt elk jaar dan op alle drie metingen 85%, en hoeveel challenges koop je daarvoor? Alleen meten.
