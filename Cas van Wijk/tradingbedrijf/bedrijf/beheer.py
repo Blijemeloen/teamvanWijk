@@ -168,9 +168,9 @@ def werk_bij(zip_pad=None, doel=None):
         print("De download is niet compleet. Er is niets veranderd.")
         return 1
     oud = inst.THUIS / "backups" / f"programma-{VERSIE}-{time.strftime('%Y%m%d-%H%M%S')}"
-    shutil.copytree(doel, oud, ignore=shutil.ignore_patterns("startdata", "node_modules", "__pycache__"))
+    shutil.copytree(doel, oud, ignore=shutil.ignore_patterns("startdata", "node_modules", "__pycache__"), copy_function=shutil.copyfile)
     shutil.rmtree(doel / "web/dist", ignore_errors=True)
-    shutil.copytree(nieuw, doel, dirs_exist_ok=True)
+    shutil.copytree(nieuw, doel, dirs_exist_ok=True, copy_function=shutil.copyfile)
     print(f"Bijgewerkt. De vorige versie staat in {oud}")
     return 0
 
