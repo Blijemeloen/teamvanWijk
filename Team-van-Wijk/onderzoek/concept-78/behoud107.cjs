@@ -6,9 +6,10 @@ function options(s){return {...config(s),preplan:true,expireGold:true}}
 const cost=process.argv[2];
 assert(+process.argv[3]===3.5 && process.argv[4]==='gaps');
 const source=process.argv[5]||'stil103';
+const filter162=process.argv[7]==='stopRisk'?'stopRisk':'both';
 assert(['stil103','fijn111','door113','keten135','context151','learn162'].includes(source));
 assert.equal(source!=='stil103',!!P.fineUntil);
-const data=require('fs').readFileSync(__dirname+'/'+source+'-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='stil'&&(source!=='learn162'||x.kind==='both')&&(source!=='context151'||x.kind==='pair'));
+const data=require('fs').readFileSync(__dirname+'/'+source+'-'+cost+'.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.mode==='stil'&&(source!=='learn162'||x.kind===filter162)&&(source!=='context151'||x.kind==='pair'));
 assert.deepEqual(data.map(x=>x.y),[2023,2024,2025,2026]);
 if(P.fineUntil)for(const x of data){
  assert.deepEqual(x.feed,P.feed);
@@ -88,7 +89,7 @@ for(const buffer of [0,2,null]){
   rows.push(row);
  }
  assert(s.maxRisico<=.400001&&s.fills>0);
- console.log(JSON.stringify({source:P.fineUntil?source:undefined,cost,horizon,buffer,r,payout,passed,late,unique:dates.size,failed:rows.filter(x=>x.fail).length,
+ console.log(JSON.stringify({filter162:filter162==='stopRisk'?filter162:undefined,source:P.fineUntil?source:undefined,cost,horizon,buffer,r,payout,passed,late,unique:dates.size,failed:rows.filter(x=>x.fail).length,
   full:summary(rows.filter(x=>!x.fail).map(x=>x.full)),withdrawals:rows.filter(x=>x.paid>0).length,s,blocks:summary(blocks),calendar:summary(calendar),
   distinct:new Set(rows.flatMap(x=>Object.keys(x.months))).size,rows},(k,v)=>typeof v==='number'?+v.toFixed(5):v));
 }
