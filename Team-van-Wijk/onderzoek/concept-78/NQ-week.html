@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'unsafe-inline'">
+<title>NQ • Weektest</title>
+<style>
+body{background:#102436;color:#edf6ff;font:17px/1.5 system-ui;margin:6vh auto;padding:0 20px;max-width:680px}
+small,a{color:#7eeed3}h1{line-height:1.15}section{background:#19364c;padding:22px;border-radius:16px}
+input,button,a{font:inherit;padding:9px;border-radius:7px;max-width:100%;box-sizing:border-box}
+label{display:inline-grid;margin:0 8px 18px 0;max-width:100%;gap:5px}
+button{border:none;background:#7eeed3;color:#102436;font-weight:bold;cursor:pointer}
+progress{width:100%;accent-color:#7eeed3}pre{overflow:auto;font-size:14px}a{display:block}
+</style>
+<small>TEAM VAN WIJK &nbsp; / &nbsp; CONCEPT 178</small>
+<h1>Nasdaq-futures · weektest</h1>
+<p>Open in Edge of Chrome op je pc. Kies één uitgepakt Ticksstart NQ MBO-bestand. De standaardinstellingen zijn voor de week van 7 april 2025. Controleer het contractsymbool.</p>
+<section>
+<label>Parquet-bestand<input id="file" type="file" accept=".parquet"></label><br>
+<label>Contract<input id="symbol" value="NQM5" size="9"></label>
+<label>Maandag<input id="date" type="date" value="2025-04-07"></label><br>
+<button id="go">Start lokale test</button>
+<p id="msg" role="status">Het bestand blijft op je computer. Internet is nodig voor de leesbibliotheken van jsDelivr.</p>
+<progress id="bar" max="100" value="0"></progress>
+<a hidden style="display:none" id="save" download="NQ-resultaten.json">Bewaar NQ-resultaten.json</a>
+<pre id="out"></pre>
+</section>
+<p>09.30–16.00 New York · 10 seconden per balk · drie filters bij drie vertragingen. Punten inclusief bied-laatverschil, vóór commissie. Ontbrekende dagen en lege intervallen vragen controle. Geen liveorders.</p>
+<script>
+async function replay(file,contract,startDate,progress,lib){
+ const {parquetMetadataAsync,parquetRead,compressors}=lib
+ const meta=await parquetMetadataAsync(file),columns=['ts_recv','action','side','price','size','order_id','flags','symbol']
+ const orders=new Map(),bid=new Map(),ask=new Map(),days=[]
+ let bestB=0,bestA=Infinity,prev=0n,rows=0,base=0
+ function level(b,p,z){
+  const book=b?bid:ask,v=(book.get(p)||0)+z
+  if(v<0)throw Error('Negatief volume')
+  if(v){
+   book.set(p,v)
+   if(b)bestB=Math.max(bestB,p)
+   else bestA=Math.min(bestA,p)
+  }else{
+   book.delete(p)
+   if(b&&p===bestB){bestB=0;for(const k of book.keys())if(k>bestB)bestB=k}
+   if(!b&&p===bestA){bestA=Infinity;for(const k of book.keys())if(k<bestA)bestA=k}
+  }
+ }
+ const sec=1000000000,zone=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'})
+ for(let k=0;k<5;k++){
+  const t=Date.parse(startDate+'T00:00:00Z')+86400000*k
+  if(new Date(t).getUTCDay()%6===0)continue
+  const offset=12-Number(zone.format(t+43200000))
+  const sims=[]
+  for(const ms of [10,100,500])for(const filter of [0,1,2])sims.push({ms,filter,d:0,e:0,n:0,wins:0,tp:0,sl:0,time:0,ticks:0,R:0})
+  days.push({date:new Date(t).toISOString().slice(0,10),open:BigInt(t+(9.5+offset)*3600000)*1000000n,sims,bars:[],j:0,prints:0,invalid:0,events:0})
+ }
+ function signal(day,j){
+  if(j<14||j>=2333)return
+  const a=day.bars,x=a[j-2],y=a[j-1]
+  if(!x||!y)return
+  let h=0,l=Infinity,v=0
+  for(let k=j-14;k<j-2;k++){
+   if(!a[k])return
+   h=Math.max(h,a[k].h);l=Math.min(l,a[k].l);v+=a[k].v
+  }
+  const d=Number(x.l<l)-Number(x.h>h)
+  if(!d||x.c<=l||x.c>=h||d*(y.c-x.c)<=0)return
+  for(const s of day.sims){
+   if(s.d||s.filter&&(x.delta*d>=0||y.delta*d<=0))continue
+   if(s.filter===2&&(12*x.v<v||4*Math.abs(x.delta)<x.v))continue
+   s.d=d;s.stop=(d>0?Math.min(x.l,y.l):Math.max(x.h,y.h))-d
+   s.due=j*10*sec+s.ms*1000000
+  }
+ }
+ let di=0
+ for(const group of meta.row_groups){
+  const end=base+Number(group.num_rows),data={}
+  await parquetRead({file,metadata:meta,compressors,columns,rowStart:base,rowEnd:end,onChunk:({columnName:k,columnData:v,rowStart:i})=>{
+   const a=data[k]??=new Array(end-base)
+   for(let j=0;j<v.length;j++)a[i-base+j]=v[j]
+  }})
+  if(columns.some(k=>!data[k]||data[k][0]==null||data[k].at(-1)==null))throw Error('Onbekend Parquet-schema')
+  for(let i=0;i<end-base;i++){
+   if(data.symbol[i]!==contract)continue
+   const ts=BigInt(data.ts_recv[i]),a=data.action[i],b=data.side[i]==='B',z=Number(data.size[i]),p=Math.round(Number(data.price[i])/250000000),id=data.order_id[i]
+   if(ts<prev)throw Error('Bestand niet op ontvangsttijd gesorteerd')
+   prev=ts;rows++
+   if(a==='R'){orders.clear();bid.clear();ask.clear();bestB=0;bestA=Infinity}
+   if(a==='A'||a==='M'||a==='C'||a==='F'){
+    const o=orders.get(id)
+    if(a==='A'||a==='M'){
+     if(o)level(o.b,o.p,-o.z)
+     orders.set(id,{b,p,z});level(b,p,z)
+    }else if(o){
+     level(o.b,o.p,-Math.min(o.z,z));o.z-=z
+     if(o.z<=0)orders.delete(id)
+    }
+   }
+   while(di<days.length&&ts>=days[di].open+23400000000000n)di++
+   if(di>=days.length||ts<days[di].open)continue
+   const day=days[di],t=Number(ts-day.open)
+   while((day.j+1)*10*sec<=t)signal(day,++day.j)
+   if(a==='T'){
+    const x=day.bars[day.j]??={h:0,l:Infinity,v:0,delta:0}
+    x.h=Math.max(x.h,p);x.l=Math.min(x.l,p);x.c=p;x.v+=z
+    x.delta+=b?z:data.side[i]==='A'?-z:0;day.prints++
+   }
+   if(!(Number(data.flags[i])&128))continue
+   day.events++
+   if(!bestB||!Number.isFinite(bestA)||bestB>=bestA){day.invalid++;continue}
+   for(const s of day.sims){
+    const d=s.d
+    if(!d||t<s.due)continue
+    if(!s.e){
+     const entry=d>0?bestA:bestB,risk=d*(entry-s.stop)
+     if(t-s.due>sec||risk<=bestA-bestB){s.d=0;continue}
+     s.e=entry;s.target=entry+d*Math.ceil(risk*1.5);s.until=t+60*sec
+    }
+    const x=d>0?bestB:bestA
+    if((x-s.stop)*d<=0)s.sl++
+    else if((x-s.target)*d>=0)s.tp++
+    else if(t>=s.until)s.time++
+    else continue
+    const ticks=(x-s.e)*d
+    s.n++;s.ticks+=ticks;s.wins+=Number(ticks>0);s.R+=ticks/Math.abs(s.e-s.stop)
+    s.e=s.d=0
+   }
+  }
+  base=end
+  await progress(Math.floor(100*end/Number(meta.num_rows)))
+ }
+ if(!rows||!days.some(x=>x.prints))throw Error('Geen passende NQ-sessie. Controleer contract en begindatum.')
+ return {version:178,contract,rows,days:days.filter(x=>x.prints).map(x=>({
+  date:x.date,prints:x.prints,events:x.events,invalid:x.invalid,empty:2340-x.bars.filter(Boolean).length,
+  results:x.sims.map(({filter,ms,n,wins,tp,sl,time,ticks,R,d})=>({filter,ms,n,wins,tp,sl,time,points:ticks/4,R:+R.toFixed(5),unfinished:!!d}))
+ }))}
+}
+const el=id=>document.getElementById(id)
+el('go').onclick=async()=>{
+ const f=el('file').files[0],m=el('msg'),save=el('save'),date=el('date').value,sym=el('symbol').value.trim().toUpperCase()
+ el('go').disabled=true;el('out').textContent='';el('bar').value=0
+ if(save.href)URL.revokeObjectURL(save.href)
+ save.style.display='none'
+ try{
+  if(!f||!sym||!date||new Date(date).getUTCDay()!==1)throw Error('Kies een bestand, contract en maandag.')
+  m.textContent='Leesbibliotheken laden…'
+  const lib={...await import('https://cdn.jsdelivr.net/npm/hyparquet@1.35.3/+esm'),...await import('https://cdn.jsdelivr.net/npm/hyparquet-compressors@1.1.5/+esm')}
+  const update=async n=>{
+   el('bar').value=n;m.textContent='Bezig · '+n+'% · Laat dit venster open. Dit kan enkele minuten duren.'
+   await new Promise(r=>setTimeout(r,15))
+  }
+  await update(0)
+  const res=await replay({byteLength:f.size,slice:(i,j)=>f.slice(i,j).arrayBuffer()},sym,date,update,lib)
+  save.href=URL.createObjectURL(new Blob([JSON.stringify(res)],{type:'application/json'}))
+  save.hidden=false;save.style.display='block'
+  m.textContent=res.days.length+' van 5 dagen met trades in de bron. Deel alleen het resultaatbestand.'
+  el('out').textContent=res.days.map(d=>d.date+' · lege intervallen '+d.empty+' · ongeldige quotes '+d.invalid+'\n100 ms · prijs / delta / streng in punten\n'+d.results.filter(s=>s.ms===100).map(s=>s.points).join(' / ')).join('\n\n')
+ }catch(e){m.textContent='Gestopt. '+e.message+' Controleer internet en bestandsformaat.'}
+ finally{el('go').disabled=false}
+}
+</script></html>
