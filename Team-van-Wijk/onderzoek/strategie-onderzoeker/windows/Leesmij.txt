@@ -1,4 +1,4 @@
-Team van Wijk | Onderzoeker 2.1 (proefversie voor Windows 10/11 met .NET Framework 4.8)
+Team van Wijk | Onderzoeker 2.2 (proefversie voor Windows 10/11 met .NET Framework 4.8)
 Pak alles uit. Start Onderzoeker.exe. Er is geen installatie of beheerdersrecht nodig.
 Het programma is niet digitaal ondertekend. Schakel beveiliging niet uit.
 
@@ -11,10 +11,10 @@ Het programma is niet digitaal ondertekend. Schakel beveiliging niet uit.
    in het kader. Laat de muis los en stil staan. Controleer via Open map het PNG.
 4. Klik op Start automatisch omhoog scrollen en klik opnieuw in het kader.
    De muis moet boven de berichten blijven. Het programma bewaart eerst een PNG
-   en stuurt dan per twee seconden een muiswielstap omhoog voor oudere berichten.
+   en daarna standaard een foto per 8 tikken omhoog, met 250 ms per tik.
    Blijf erbij. Windows bepaalt hoe groot een stap is. Selecteer alleen het scrollende deel zonder vaste balken.
 5. Beweeg de muis buiten het kader of druk STOP. Open map toont de laatste reeks.
-   Per reeks maximaal 30 PNG's of 300 metingen. Na drie herhalingen zonder beweging stopt het.
+   Per reeks maximaal 30 PNG's of 300 fotomomenten. Na drie herhalingen zonder beweging stopt het.
    De test en elke reeks krijgen een eigen map onder %LOCALAPPDATA%\TeamVanWijk\Beelden.
 
 Het programma leest zichtbare schermpixels. Ook namen, meldingen en vensters
@@ -24,12 +24,11 @@ Geen upload, accountkoppeling, automatische handelsanalyse of handelsopdrachten.
 Als het beeld zwart blijft controleer dan de selectie en probeer Discord in
 een apart zichtbaar Edge-venster met dezelfde titelwoorden. Beveiligingen aan laten.
 
-Nieuw in 2.1
-Na het eerste beeld meet de app per stap de verschuiving in pixels. De teller
-toont het percentage van de volgende pagina. Alleen volle pagina's worden
-opgeslagen. Een onvolledig laatste stuk vervalt bij stoppen. Een bericht of
-grafiek kan over twee bestanden verdeeld zijn. Bekijk voor leesvolgorde
-het hoogste nummer eerst. Vergelijking werkt binnen een reeks op zichtbare
-beeldpatronen, zonder tekstherkenning. Bij animaties of later geladen beelden
-kan de aansluiting afwijken. Bij onzekere overlap pauzeert de app en stopt
-na drie mislukte metingen. Selecteer dan een hoger kader met meer tekst.
+Nieuw in 2.2
+Geen overlapcontrole. De hoogte van het kader hoeft niet te veranderen.
+Tikken per foto (1-20) en ms/tik (150-2000) zijn instelbaar voor Start.
+Voorbeeld: 8 x 250 ms is circa 2 seconden plus verwerkingstijd.
+Het programma telt gestuurde wielstappen. Windows en Discord bepalen de afstand.
+Controleer de eerste drie foto's. Ontbreken berichten, probeer 6 of 4 tikken.
+Bij te veel dubbele tekst probeer 9 of 10. Laden grafieken te traag, verhoog
+ms/tik naar 500. Alleen exact gelijke opeenvolgende beelden worden overgeslagen.
