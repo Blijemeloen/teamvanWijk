@@ -7,7 +7,7 @@ FX={'EURUSD':.00007,'GBPUSD':.0001,'USDJPY':.011,'USDCHF':.000122,'USDCAD':.0001
 IX={'US500':('SPX500USD',.6),'US100':('NAS100USD',1.6),'US30':('US30USD',2.2),'US2000':('US2000USD',1.0),'GER40':('DE30EUR',1.58),'UK100':('UK100GBP',1.3),'FRA40':('FR40EUR',1.6),'EU50':('EU50EUR',1.7),'JP225':('JP225USD',10),'AUS200':('AU200AUD',1.61),'HK50':('HK33HKD',8)}
 EN={'WTI':('WTICOUSD',.03),'BRENT':('BCOUSD',.03),'NATGAS':('NATGASUSD',.007)}
 OB={'US02':('USB02YUSD',0),'US05':('USB05YUSD',0),'US10':('USB10YUSD',0),'US30Y':('USB30YUSD',0),'BUND':('DE10YBEUR',0),'GILT':('UK10YBGBP',0)}
-BRON={**{k:(k,v) for k,v in FX.items()},**IX,**EN,**OB,'XAU':('XAUUSD',.5)}
+BRON={**{k:(k,v) for k,v in FX.items()},**IX,**EN,**OB,'XAU':('XAUUSD',.5),'KOPER':('XCUUSD',.01)}
 # beurstijden (plaatselijk): zone, opening, slot in minuten
 NY,LO,BE,TO,SY,HK='America/New_York','Europe/London','Europe/Berlin','Asia/Tokyo','Australia/Sydney','Asia/Hong_Kong'
 SES={**{k:(NY,570,960) for k in('US500','US100','US30','US2000')},'GER40':(BE,540,1050),'FRA40':(BE,540,1050),'EU50':(BE,540,1050),'UK100':(LO,480,990),'JP225':(TO,540,900),'AUS200':(SY,600,960),'HK50':(HK,570,960),'WTI':(NY,540,870),'BRENT':(NY,540,870),**{k:(LO,480,1020) for k in list(FX)[:10]}}

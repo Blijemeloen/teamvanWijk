@@ -233,3 +233,39 @@ Elke regel komt uit een publicatie en krijgt de instelling van de bron. Dezelfde
 5. Uit: slot op een halfuur terug binnen de grens of over de VWAP van de dag, de stop op 0,5 dagbeweging (14 dagen), of het slot van de beurs.
 
 **Eis bij de controle:** Sharpe positief bij hoog en x3, en minstens 3 van de 4 jaren positief bij hoog. Daarnaast ter vergelijking US500 en US100 op de futures-koersen (tweede bron). **Voorbehoud:** in ronde 94 bleek de gewone ruiszone op US500 en US100 in 2023–2026 al verliesgevend; het gat en de eerste trade zijn nieuw.
+
+**Controle van regel G op 2023–2026: mislukt, regel afgewezen** (`breed/ronde99-controle-G.txt`)
+
+| Sharpe | bruto | echt | hoog | x3 | hoog per jaar 2023/24/25/26 |
+|---|---|---|---|---|---|
+| Vier markten samen | 0,11 | −0,27 | −0,66 | −1,04 | −1,23 / 0,01 / −0,97 / −0,73 |
+| US100 | 0,75 | 0,59 | 0,42 | 0,26 | −0,38 / 2,42 / −1,24 / −0,12 |
+| US100 futures (tweede bron) | 0,88 | 0,71 | 0,53 | 0,36 | 0,16 / 2,38 / −1,05 / −0,78 |
+| US500 futures (tweede bron) | −0,01 | −0,26 | −0,50 | −0,75 | −1,17 / 0,57 / −1,69 / −1,20 |
+
+- Vijftien van de zestien jaren winst was dus geen garantie. Beide koersbronnen geven hetzelfde beeld.
+- **Waar het effect bleef** (ter informatie, na de controle bekeken, bruto Sharpe van regel G per vier jaar vanaf 2007): VS 1,73/1,85/1,21/0,78/0,09; Europa 0,30/0,44/1,29/1,29/−0,30; Azië 0,45/1,59/1,00/1,38/0,28; **olie 0,78/1,32/1,62/0,96/0,90**. Bij olie blijft er bij geschatte echte kosten 0,26/0,69/1,20/0,65/0,50 over, bij hoge kosten te weinig (WTI 0,19 en Brent 0,29 op 2007–2022).
+
+**Stap 3, vastgelegd vóór de uitkomsten:** effecten die nog niet getest waren. Strengere eis omdat het aantal toetsen oploopt: **t ≥ 3** bij hoge kosten op 2007–2022, verder dezelfde eisen, daarna één controle op 2023–2026.
+
+| Nr | Regel | Bron | Markten |
+|---|---|---|---|
+| 10 | Gotobi: dollar-yen kopen tot de Tokio-fix op betaaldagen (5, 10, 15, 20, 25, 30; valt die in het weekend, dan de werkdag ervoor), daarna verkopen tot 02:00 New York | Ito, Yamada 2017 | USDJPY |
+| 11 | IBS: kopen als het slot in de onderste 20% van de dagrange ligt, verkopen in de bovenste 20%, één dag vasthouden | Pagonidis 2013 | VS, Europa, Azië |
+| 12 | Maandwissel: kopen van het slot vóór de laatste beursdag tot het slot van de derde beursdag | McConnell, Xu 2008 | VS, Europa, Azië |
+| 13 | Andere markten als signaal voor goud: richting van de afgelopen 1, 5 en 20 dagen van US10Y, EURUSD, USDJPY, US500, olie en koper, mee of tegen | eigen | goud |
+| 14 | De Londen-uitbraak van goud (ronde 97 F) exact, grenzen geschaald naar de beweeglijkheid | mql5 777540 | 10 valutaparen, 4 goedkope indexen, olie |
+| 15 | Ruiszone op olie zuiniger maken: regel G, langere dag (Londen-opening tot 14:30 New York), alleen op de dag van de voorraadcijfers (woensdag) | eigen | WTI, Brent |
+
+**Uitkomst stap 3 op 2007–2022: 65 toetsen, twee halen de eis, allebei gotobi** (`breed/ronde99-stap3-keuze.txt`)
+
+| Regel | t bruto | t echt | t hoog | t x3 | Sharpe hoog 07–14 / 15–22 | 2018 / 2021 / 2022 |
+|---|---|---|---|---|---|---|
+| Gotobi, verkopen na de fix | 6,6 | 5,4 | 4,1 | 2,8 | 1,35 / 0,67 | −0,3 / −1,2 / 1,9 |
+| Gotobi heen en terug | 7,9 | 5,9 | 3,8 | 1,6 | 1,19 / 0,61 | −0,5 / −0,4 / 1,5 |
+| Dezelfde verkoop op andere dagen (ter vergelijking) | 4,0 | 1,8 | −0,3 | −2,5 | 0,32 / −0,61 | −1,6 / −2,5 / −2,2 |
+
+- Net niet: regel G op olie, alleen woensdag (t hoog 2,96; 2018/2021/2022 1,3/1,2/0,6) en IBS-koop op VS-indexen (t 3,2, maar 2018/2021/2022 samen negatief).
+- Goud volgt andere markten niet bruikbaar: 36 toetsen, hoogste t bij hoge kosten 0,9. Maandwissel en Londen-uitbraak buiten goud: niets.
+
+**Keuze voor de ene controle (vastgelegd vóór 2023–2026 bekeken is): "gotobi, verkopen na de fix".** Op een betaaldag (5, 10, 15, 20, 25, 30 of de laatste dag van februari; in het weekend de vrijdag ervoor) USDJPY verkopen om 09:55 Tokio en sluiten om 02:00 New York. De versie heen en terug loopt alleen ter vergelijking mee.

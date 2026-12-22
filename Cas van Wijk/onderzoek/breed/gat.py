@@ -46,3 +46,17 @@ if __name__=='__main__' and sys.argv[2]=='raster':
         for v in (1.25,1.5,1.75):
             for st in (None,.5,.75,1,1.5):
                 k=(90,v,ex,'heel',st);e,h,x=f(k);print(ex,v,'stop',st,f"{sr(h[:'2014']):.2f}/{sr(h['2015':]):.2f} | t {t(h):.1f} x3 {t(x):.1f} | "+'/'.join(f'{sr(h[y]):.1f}' for y in ('2018','2021','2022')),'| %.0f'%np.mean([X[n][k][3] for n in GOED]))
+VAST=dict(N=90,vm=1.5,uit='band',stop=.5)# definitieve regel G, vastgezet vóór de controle (commit a62f560)
+def futures(n):
+    # tweede koersbron: ES/NQ-futures in servertijd (New York + 7 uur)
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','marktdata-extern',f'{n}-fut_M5_servertijd.csv');x=pd.read_csv(p,sep='\t');x.columns=[c.strip('<>').lower() for c in x.columns]
+    t=pd.to_datetime(x.date+' '+x.time,format='%Y.%m.%d %H:%M:%S' if x.time.iloc[0].count(':')==2 else '%Y.%m.%d %H:%M')-pd.Timedelta(hours=7);u=t.dt.tz_localize('America/New_York',ambiguous='NaT',nonexistent='NaT').dt.tz_convert('UTC');k=u.notna().to_numpy()
+    v=[c for c in x.columns if 'vol' in c][0];return dict(t=u[k].dt.as_unit('s').astype('int64').to_numpy(),o=x.open.to_numpy()[k],h=x.high.to_numpy()[k],l=x.low.to_numpy()[k],c=x.close.to_numpy()[k],v=x[v].to_numpy()[k].astype(float))
+def ctrl(a):
+    n,bron=a;d=laad(U,n) if bron=='oanda' else futures(n);D=R.dagen(d,n);T=gat(D,**VAST);k=kosten(U,n);j=pd.to_datetime(T.dag*86400,unit='s');z=j>='2023';return (n,bron),[reeks(T,k*m,'2023','2026-12-10') for m in (0,1,2,3)],T[z].assign(datum=j[z],k=k)
+if __name__=='__main__' and sys.argv[2]=='controle':
+    with mp.Pool(4) as P:X=P.map(ctrl,[(n,'oanda') for n in GOED]+[('US500','fut'),('US100','fut')],chunksize=1)
+    X={k:(r,T) for k,r,T in X};J=range(2023,2027);toon=lambda nm,r:print(nm.ljust(16),' '.join(f"{c} {sr(x):5.2f}" for c,x in zip(('bruto','echt','hoog','x3'),r)),'| hoog per jaar',' '.join(f"{y}: {sr(r[2][str(y)]):5.2f}" for y in J))
+    toon('GROEP',[sum(X[n,'oanda'][0][m] for n in GOED)/4 for m in range(4)])
+    for k in X:toon(' '.join(k),X[k][0])
+    for k,(r,T) in X.items():q=(T.r*(T.p/T.e-1)-2*T.k)/T.ds;print(' '.join(k).ljust(16),'trades',len(T),'R per trade hoog %.3f'%q.mean(),'raak %.0f%%'%(100*np.mean(q>0)),' per jaar',' '.join(f"{y}: {q[T.datum.dt.year==y].mean():+.3f} (n{int((T.datum.dt.year==y).sum())})" for y in J))
