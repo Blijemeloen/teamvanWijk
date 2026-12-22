@@ -1,0 +1,435 @@
+RONDE 105: ORDERFLOW SNIPING (22 december 2026)
+
+HERKOMST (alles openbaar, geen ruwe data in GitHub)
+data.binance.vision, vanaf /data/futures/um/ tenzij anders vermeld:
+  monthly/aggTrades/<MUNT>/<MUNT>-aggTrades-JJJJ-MM.zip   alle trades     -> unzip -p x.zip | trades > maand.csv  (gcc -O2 -o trades flow/trades.c -lm)
+  daily/metrics/<MUNT>/<MUNT>-metrics-JJJJ-MM-DD.zip      posities        -> flow/oi.py
+  monthly/klines/<MUNT>/5m/  en  /data/spot/monthly/klines/BTCUSDT/5m/     -> flow/klines.py
+  daily/bookDepth/<MUNT>/<MUNT>-bookDepth-JJJJ-MM-DD.zip  orderboek       -> flow/boek.py
+huggingface.co/datasets: CarlosSilva1/xauusd-ticks (CC-BY 4.0) -> flow/goudticks.py ; dwjoeikr/cn-futures-ticks -> flow/shanghai.py ; ticksstart/cme-nq-futures-order-book-mbo-1-day (alleen controle)
+github syncster-data/historical-market-data (NQ, minuten) -> flow/nqbalken.py
+Omgeving: TVW_FLOW = map met <MUNT>_M5.csv en OI_<MUNT>.csv, TVW_OUD = oude koersen (ronde 97).
+
+CONTROLES OP DE DATA
+Eigen balken uit losse trades tegenover officiële balken, BTC jan 2024: 8928 van 8928, slot gelijk, volume 0,006% verschil.
+  BTC 2020-2022: in april, mei en nov 2020 en aug-nov 2022 ontbreken hele dagen in de maandbestanden (7.300 van 315.600 balken); L, K, M en O gebruiken daarom de officiële balken.
+Posities: stempel = einde van de 5 minuten; koop/verkoop-verhouding gelijk aan eigen trades (1,00). Orderboek: klok klopt binnen 30 seconden (prijs uit het boek tegenover de koers).
+Shanghai: eerste uur tegenover wereldgoud corr 0,78 (2014-2022) en 0,89 (2023-2026). MT5-klok = New York + 7 uur, ook voor crypto (0,99-1,00 rond elke klokwissel 2021-2026).
+Hoe echt is een geschatte delta? NQ, één dag alle orders: geschat tegenover echt 0,51, koers zelf 0,60, boven de koers -0,14. Goud COMEX 0,57 en +0,31. Quote-orderflow op goud (zoals MT5-indicatoren) tegenover echte goudtrades 0,05-0,14.
+
+A T/M G, LOS (R per trade, beste varianten per markt)
+BTC kies balken 308284 2020-01-01 2023-01-01 | varianten 136 | winst echt 6 hoog 6 x3 4 | haalt de eis 0
+  E 2 2R 4u            n    17 echt 0.685 hoog 0.678 t 2.25 x3 0.473 helften 0.611/0.990 jaar 0.073/1.15/0.99 wint 47%
+  E 2 2R 24u           n    17 echt 0.706 hoog 0.703 t 2.04 x3 0.699 helften 0.642/0.990 jaar 0.052/1.231/0.99 wint 59%
+  E 2 4R 4u            n    17 echt 0.392 hoog 0.375 t 1.16 x3 0.353 helften 0.097/1.672 jaar 0.002/0.192/1.672 wint 41%
+ETH kies balken 313562 2020-01-01 2023-01-01 | varianten 136 | winst echt 7 hoog 4 x3 3 | haalt de eis 0
+  E 1 4R 24u           n  1785 echt 0.044 hoog 0.026 t 0.67 x3 0.001 helften 0.061/-0.007 jaar 0.051/0.043/-0.015 wint 32%
+  B 3/1 4R 4u          n    37 echt 0.144 hoog 0.106 t 0.45 x3 0.059 helften -0.002/0.499 jaar 0.054/0.075/0.414 wint 43%
+  B 3/1 4R 24u         n    37 echt 0.108 hoog 0.088 t 0.27 x3 0.067 helften 0.114/-0.005 jaar 0.3/-0.325/-0.393 wint 27%
+NQ kies balken 729066 2016-05-30 2026-10-21 | varianten 192 | winst echt 29 hoog 20 x3 9 | haalt de eis 0
+  E 2 2R 24u NY        n    18 echt 0.371 hoog 0.352 t 1.27 x3 0.331 helften 0.408/0.282 jaar 0.654/0.529/0.133/0/0.99/-0.464/1.066 wint 56%
+  E 1 4R 24u           n  1685 echt 0.077 hoog 0.046 t 1.25 x3 0.014 helften -0.006/0.097 jaar 0.004/-0.17/0.242/-0.108/0.023/0.127/0.161 wint 38%
+  E 1 2R 24u           n  1685 echt 0.074 hoog 0.035 t 1.12 x3 -0.000 helften -0.007/0.075 jaar -0.068/-0.119/0.177/-0.045/-0.004/0.122/0.121 wint 41%
+XAUQ kies balken 354790 2021-05-24 2026-05-22 | varianten 96 | winst echt 11 hoog 4 x3 2 | haalt de eis 0
+  E 1 4R 24u           n   223 echt 0.215 hoog 0.177 t 1.53 x3 0.131 helften 0.529/-0.179 jaar 0.601/-0.085 wint 37%
+  E 1 2R 24u           n   223 echt 0.085 hoog 0.053 t 0.60 x3 -0.004 helften 0.268/-0.165 jaar 0.328/-0.117 wint 41%
+  C 3/1 4R 4u          n    46 echt 0.187 hoog 0.074 t 0.32 x3 0.032 helften -0.046/0.279 jaar 0.006/0.148 wint 35%
+XAUT kies balken 354790 2021-05-24 2026-05-22 | varianten 96 | winst echt 16 hoog 7 x3 3 | haalt de eis 0
+  E 1 4R 24u           n   212 echt 0.149 hoog 0.126 t 1.08 x3 0.102 helften 0.578/-0.360 jaar 0.687/-0.241 wint 37%
+  C 3/1 4R 4u          n    35 echt 0.212 hoog 0.176 t 0.70 x3 0.136 helften 0.115/0.280 jaar 0.315/0.044 wint 43%
+  E 1 2R 24u           n   212 echt 0.100 hoog 0.057 t 0.63 x3 -0.002 helften 0.347/-0.256 jaar 0.431/-0.189 wint 42%
+XAUP toets balken 69673 2025-12-11 2026-12-01 | varianten 128 | winst echt 27 hoog 19 x3 15 | haalt de eis 0
+  E 0 4R 24u           n   663 echt 0.298 hoog 0.273 t 3.67 x3 0.248 helften 0.000/0.273 jaar 0/0/0.602/0.266 wint 35%
+  E 1 4R 24u           n   298 echt 0.305 hoog 0.266 t 2.45 x3 0.252 helften 0.000/0.266 jaar 0/0/0.463/0.259 wint 36%
+  E 0 2R 24u           n   663 echt 0.135 hoog 0.122 t 2.25 x3 0.109 helften 0.000/0.122 jaar 0/0/0.308/0.118 wint 40%
+QQQ toets balken 47015 2026-04-06 2026-12-01 | varianten 256 | winst echt 64 hoog 40 x3 29 | haalt de eis 0
+  C 2/1 2R 24u         n    93 echt 0.278 hoog 0.268 t 1.73 x3 0.226 helften 0.000/0.268 jaar 0/0/0/0.268 wint 44%
+  C 2/1 2R 4u          n    93 echt 0.267 hoog 0.242 t 1.66 x3 0.166 helften 0.000/0.242 jaar 0/0/0/0.242 wint 46%
+  E 1 4R 24u NY        n    50 echt 0.227 hoog 0.202 t 1.31 x3 0.172 helften 0.000/0.202 jaar 0/0/0/0.202 wint 56%
+
+GEMIDDELD PER REGEL, MET EN ZONDER ORDERFLOW (laatste cijfer = versie, 0 = zonder orderflow bij A, C, D en E)
+BTC-kies.json (gemiddelde R per trade)
+  A 24u 0          n   2109 zonder kosten   0.005 (t 0.5) echt  -0.078 hoog  -0.148 beste t  -3.37
+  A 24u 1          n    869 zonder kosten   0.019 (t 0.6) echt  -0.042 hoog  -0.085 beste t  -1.34
+  A 24u 2          n   1160 zonder kosten  -0.008 (t 0.3) echt  -0.085 hoog  -0.158 beste t  -3.14
+  A dag 0          n   2195 zonder kosten  -0.040 (t -0.8) echt  -0.143 hoog  -0.233 beste t  -6.23
+  A dag 1          n   1110 zonder kosten  -0.044 (t -0.4) echt  -0.140 hoog  -0.216 beste t  -3.89
+  A dag 2          n    543 zonder kosten   0.036 (t 1.1) echt  -0.040 hoog  -0.105 beste t  -1.31
+  A week 0         n    708 zonder kosten  -0.114 (t -1.5) echt  -0.272 hoog  -0.353 beste t  -5.79
+  A week 1         n    346 zonder kosten  -0.065 (t -0.3) echt  -0.157 hoog  -0.226 beste t  -2.34
+  A week 2         n    133 zonder kosten  -0.123 (t -0.5) echt  -0.232 hoog  -0.326 beste t  -1.67
+  B 1 0            n    257 zonder kosten  -0.050 (t 0.1) echt  -0.148 hoog  -0.186 beste t  -1.33
+  B 1 1            n    160 zonder kosten  -0.184 (t -1.2) echt  -0.248 hoog  -0.285 beste t  -1.98
+  B 3 0            n    213 zonder kosten  -0.113 (t -0.4) echt  -0.166 hoog  -0.185 beste t  -1.33
+  B 3 1            n     57 zonder kosten  -0.069 (t 0.7) echt  -0.090 hoog  -0.122 beste t   0.49
+  C 2 0            n    662 zonder kosten  -0.219 (t -3.3) echt  -0.257 hoog  -0.287 beste t  -5.00
+  C 2 1            n    567 zonder kosten  -0.179 (t -2.8) echt  -0.209 hoog  -0.231 beste t  -3.51
+  C 2 2            n    271 zonder kosten  -0.191 (t -2.1) echt  -0.220 hoog  -0.243 beste t  -2.84
+  C 3 0            n    299 zonder kosten  -0.266 (t -3.1) echt  -0.285 hoog  -0.305 beste t  -3.84
+  C 3 1            n    268 zonder kosten  -0.249 (t -3.2) echt  -0.275 hoog  -0.296 beste t  -3.47
+  C 3 2            n    139 zonder kosten  -0.203 (t -1.5) echt  -0.229 hoog  -0.254 beste t  -1.65
+  D 1 0            n  16228 zonder kosten  -0.044 (t -2.4) echt  -0.123 hoog  -0.179 beste t -11.98
+  D 1 1            n   2531 zonder kosten  -0.025 (t -0.2) echt  -0.067 hoog  -0.096 beste t  -2.94
+  D 2 0            n   9878 zonder kosten  -0.053 (t -2.7) echt  -0.130 hoog  -0.183 beste t  -9.79
+  D 2 1            n   1529 zonder kosten  -0.057 (t -1.0) echt  -0.102 hoog  -0.127 beste t  -3.01
+  E 0              n   2118 zonder kosten  -0.035 (t -0.1) echt  -0.058 hoog  -0.076 beste t  -1.26
+  E 1              n   1734 zonder kosten  -0.042 (t -0.6) echt  -0.066 hoog  -0.084 beste t  -1.65
+  E 2              n     17 zonder kosten   0.568 (t 2.3) echt   0.556 hoog   0.547 beste t   2.25
+  F 3 -1           n  18610 zonder kosten   0.022 (t 2.3) echt  -0.231 hoog  -0.382 beste t -28.77
+  F 3 1            n  18610 zonder kosten  -0.049 (t -3.1) echt  -0.184 hoog  -0.272 beste t -19.64
+  F 4 -1           n   7551 zonder kosten   0.043 (t 2.2) echt  -0.221 hoog  -0.372 beste t -17.21
+  F 4 1            n   7551 zonder kosten  -0.053 (t -1.4) echt  -0.183 hoog  -0.268 beste t -11.93
+  G zg1 -1         n   6770 zonder kosten  -0.065 (t -1.7) echt  -0.194 hoog  -0.283 beste t -12.39
+  G zg1 1          n   6770 zonder kosten  -0.007 (t 0.9) echt  -0.096 hoog  -0.154 beste t  -5.27
+  G zg2 -1         n   6754 zonder kosten  -0.037 (t -0.6) echt  -0.188 hoog  -0.282 beste t -12.54
+  G zg2 1          n   6754 zonder kosten  -0.022 (t 0.5) echt  -0.134 hoog  -0.212 beste t  -7.90
+ETH-kies.json (gemiddelde R per trade)
+  A 24u 0          n   2278 zonder kosten  -0.024 (t -0.5) echt  -0.121 hoog  -0.186 beste t  -4.74
+  A 24u 1          n    948 zonder kosten   0.027 (t 0.7) echt  -0.053 hoog  -0.108 beste t  -1.62
+  A 24u 2          n   1073 zonder kosten  -0.057 (t -0.7) echt  -0.161 hoog  -0.223 beste t  -4.61
+  A dag 0          n   2130 zonder kosten   0.036 (t 1.5) echt  -0.121 hoog  -0.200 beste t  -3.97
+  A dag 1          n   1082 zonder kosten   0.067 (t 1.8) echt  -0.073 hoog  -0.143 beste t  -1.53
+  A dag 2          n    505 zonder kosten   0.021 (t 0.7) echt  -0.090 hoog  -0.157 beste t  -1.67
+  A week 0         n    686 zonder kosten  -0.029 (t -0.1) echt  -0.134 hoog  -0.198 beste t  -2.87
+  A week 1         n    356 zonder kosten   0.030 (t 0.5) echt  -0.037 hoog  -0.104 beste t  -0.85
+  A week 2         n    119 zonder kosten  -0.127 (t -0.7) echt  -0.219 hoog  -0.237 beste t  -1.53
+  B 1 0            n    326 zonder kosten   0.017 (t 1.0) echt  -0.085 hoog  -0.173 beste t  -1.16
+  B 1 1            n    136 zonder kosten  -0.195 (t -0.5) echt  -0.247 hoog  -0.275 beste t  -1.45
+  B 3 0            n    241 zonder kosten  -0.046 (t -0.4) echt  -0.090 hoog  -0.180 beste t  -1.65
+  B 3 1            n     37 zonder kosten   0.110 (t 0.8) echt   0.073 hoog   0.039 beste t   0.45
+  C 2 0            n    610 zonder kosten  -0.179 (t -2.9) echt  -0.222 hoog  -0.248 beste t  -3.75
+  C 2 1            n    539 zonder kosten  -0.189 (t -2.7) echt  -0.224 hoog  -0.254 beste t  -3.45
+  C 2 2            n    108 zonder kosten  -0.260 (t -1.9) echt  -0.288 hoog  -0.303 beste t  -2.29
+  C 3 0            n    267 zonder kosten  -0.257 (t -2.8) echt  -0.298 hoog  -0.333 beste t  -3.37
+  C 3 1            n    234 zonder kosten  -0.254 (t -2.6) echt  -0.283 hoog  -0.315 beste t  -2.97
+  C 3 2            n     55 zonder kosten  -0.290 (t -1.5) echt  -0.309 hoog  -0.325 beste t  -1.79
+  D 1 0            n  16148 zonder kosten  -0.012 (t -0.1) echt  -0.094 hoog  -0.152 beste t  -9.47
+  D 1 1            n   2619 zonder kosten  -0.013 (t 1.0) echt  -0.066 hoog  -0.099 beste t  -1.28
+  D 2 0            n   9777 zonder kosten  -0.023 (t -1.2) echt  -0.108 hoog  -0.165 beste t  -9.11
+  D 2 1            n   1613 zonder kosten   0.006 (t 0.8) echt  -0.053 hoog  -0.090 beste t  -1.04
+  E 0              n   2428 zonder kosten   0.007 (t 1.1) echt  -0.028 hoog  -0.048 beste t  -0.77
+  E 1              n   1785 zonder kosten   0.055 (t 2.3) echt   0.018 hoog  -0.002 beste t   0.67
+  E 2              n     37 zonder kosten  -0.296 (t -1.3) echt  -0.310 hoog  -0.324 beste t  -1.38
+  F 3 -1           n  22778 zonder kosten   0.038 (t 4.1) echt  -0.253 hoog  -0.409 beste t -35.77
+  F 3 1            n  22778 zonder kosten  -0.024 (t -1.0) echt  -0.189 hoog  -0.294 beste t -23.86
+  F 4 -1           n  10625 zonder kosten   0.034 (t 2.7) echt  -0.262 hoog  -0.428 beste t -26.16
+  F 4 1            n  10625 zonder kosten  -0.049 (t -1.9) echt  -0.210 hoog  -0.312 beste t -16.98
+  G zg1 -1         n   7514 zonder kosten  -0.025 (t 0.6) echt  -0.192 hoog  -0.296 beste t -13.32
+  G zg1 1          n   7514 zonder kosten  -0.010 (t 0.9) echt  -0.128 hoog  -0.200 beste t  -8.08
+  G zg2 -1         n   5598 zonder kosten  -0.004 (t 1.4) echt  -0.172 hoog  -0.265 beste t -10.49
+  G zg2 1          n   5598 zonder kosten   0.038 (t 2.4) echt  -0.126 hoog  -0.215 beste t  -8.16
+NQ-kies.json (gemiddelde R per trade)
+  A 24u 0          n   4089 zonder kosten  -0.057 (t -1.8) echt  -0.171 hoog  -0.283 beste t  -9.60
+  A 24u 0 NY       n   1507 zonder kosten  -0.008 (t 0.6) echt  -0.119 hoog  -0.209 beste t  -4.40
+  A 24u 1          n   2463 zonder kosten  -0.012 (t 0.1) echt  -0.114 hoog  -0.216 beste t  -5.15
+  A 24u 1 NY       n    860 zonder kosten   0.035 (t 1.3) echt  -0.061 hoog  -0.139 beste t  -2.38
+  A 24u 2          n    905 zonder kosten  -0.012 (t 0.2) echt  -0.101 hoog  -0.191 beste t  -2.76
+  A 24u 2 NY       n    585 zonder kosten  -0.075 (t -0.9) echt  -0.155 hoog  -0.225 beste t  -3.19
+  A dag 0          n   3561 zonder kosten   0.018 (t 1.4) echt  -0.115 hoog  -0.237 beste t  -6.75
+  A dag 0 NY       n   1156 zonder kosten   0.030 (t 1.0) echt  -0.082 hoog  -0.201 beste t  -4.01
+  A dag 1          n   2275 zonder kosten   0.034 (t 1.7) echt  -0.092 hoog  -0.206 beste t  -4.22
+  A dag 1 NY       n    681 zonder kosten   0.022 (t 0.7) echt  -0.075 hoog  -0.171 beste t  -2.50
+  A dag 2          n    543 zonder kosten   0.077 (t 1.4) echt  -0.019 hoog  -0.124 beste t  -1.18
+  A dag 2 NY       n    370 zonder kosten  -0.015 (t 0.6) echt  -0.083 hoog  -0.194 beste t  -1.94
+  A week 0         n   1548 zonder kosten  -0.041 (t -0.8) echt  -0.197 hoog  -0.308 beste t  -7.29
+  A week 0 NY      n    545 zonder kosten   0.005 (t 0.1) echt  -0.138 hoog  -0.228 beste t  -3.33
+  A week 1         n    935 zonder kosten  -0.067 (t -1.2) echt  -0.195 hoog  -0.298 beste t  -5.74
+  A week 1 NY      n    309 zonder kosten  -0.014 (t -0.1) echt  -0.087 hoog  -0.160 beste t  -1.79
+  A week 2         n    225 zonder kosten  -0.069 (t -0.0) echt  -0.141 hoog  -0.226 beste t  -1.60
+  A week 2 NY      n    149 zonder kosten  -0.039 (t 0.0) echt  -0.074 hoog  -0.154 beste t  -0.88
+  B 1 0            n    194 zonder kosten  -0.102 (t -0.9) echt  -0.191 hoog  -0.298 beste t  -2.73
+  B 1 0 NY         n    110 zonder kosten  -0.063 (t -0.3) echt  -0.150 hoog  -0.228 beste t  -1.31
+  B 1 1            n     41 zonder kosten  -0.056 (t -0.0) echt  -0.082 hoog  -0.198 beste t  -0.66
+  B 1 1 NY         n     25 zonder kosten   0.330 (t 1.2) echt   0.293 hoog   0.147 beste t   0.66
+  B 3 0            n    193 zonder kosten  -0.106 (t 0.0) echt  -0.237 hoog  -0.339 beste t  -2.42
+  B 3 0 NY         n    110 zonder kosten  -0.094 (t -0.0) echt  -0.157 hoog  -0.273 beste t  -1.39
+  B 3 1            n     25 zonder kosten   0.025 (t 0.5) echt  -0.117 hoog  -0.326 beste t  -0.50
+  B 3 1 NY         n     14 zonder kosten   0.044 (t 0.3) echt  -0.014 hoog  -0.268 beste t  -0.54
+  C 2 0            n   1460 zonder kosten  -0.052 (t -0.4) echt  -0.143 hoog  -0.200 beste t  -3.47
+  C 2 0 NY         n   1161 zonder kosten  -0.015 (t 0.4) echt  -0.101 hoog  -0.164 beste t  -2.81
+  C 2 1            n   1301 zonder kosten  -0.004 (t 0.3) echt  -0.083 hoog  -0.138 beste t  -2.90
+  C 2 1 NY         n   1085 zonder kosten   0.011 (t 0.4) echt  -0.067 hoog  -0.121 beste t  -2.31
+  C 3 0            n    536 zonder kosten  -0.097 (t -1.3) echt  -0.197 hoog  -0.257 beste t  -3.79
+  C 3 0 NY         n    400 zonder kosten  -0.077 (t -0.9) echt  -0.159 hoog  -0.224 beste t  -2.86
+  C 3 1            n    488 zonder kosten  -0.036 (t -0.3) echt  -0.126 hoog  -0.181 beste t  -2.45
+  C 3 1 NY         n    388 zonder kosten  -0.050 (t -0.6) echt  -0.123 hoog  -0.173 beste t  -2.29
+  D 1 0            n  20458 zonder kosten   0.005 (t 1.8) echt  -0.093 hoog  -0.174 beste t -12.19
+  D 1 0 NY         n   4093 zonder kosten  -0.030 (t -0.7) echt  -0.088 hoog  -0.140 beste t  -5.70
+  D 1 1            n   3407 zonder kosten   0.010 (t 1.1) echt  -0.043 hoog  -0.085 beste t  -2.34
+  D 1 1 NY         n   2240 zonder kosten   0.024 (t 1.2) echt  -0.025 hoog  -0.066 beste t  -1.70
+  D 2 0            n  13835 zonder kosten   0.027 (t 3.1) echt  -0.075 hoog  -0.155 beste t  -8.25
+  D 2 0 NY         n   2810 zonder kosten  -0.048 (t -1.1) echt  -0.107 hoog  -0.160 beste t  -5.44
+  D 2 1            n   2368 zonder kosten  -0.019 (t 0.1) echt  -0.076 hoog  -0.122 beste t  -3.16
+  D 2 1 NY         n   1574 zonder kosten  -0.004 (t 0.2) echt  -0.052 hoog  -0.095 beste t  -2.40
+  E 0              n   4734 zonder kosten   0.040 (t 2.3) echt  -0.001 hoog  -0.040 beste t  -0.60
+  E 0 NY           n   1683 zonder kosten   0.068 (t 2.9) echt   0.037 hoog   0.006 beste t   0.34
+  E 1              n   1685 zonder kosten   0.078 (t 3.4) echt   0.049 hoog   0.016 beste t   1.25
+  E 1 NY           n   1058 zonder kosten   0.068 (t 2.3) echt   0.041 hoog   0.010 beste t   0.46
+  E 2              n    115 zonder kosten   0.133 (t 1.6) echt   0.063 hoog   0.014 beste t   0.80
+  E 2 NY           n     18 zonder kosten   0.360 (t 1.4) echt   0.336 hoog   0.309 beste t   1.27
+XAUQ-kies.json (gemiddelde R per trade)
+
+H. REKENMODEL (toets 2021 en 2022, geleerd op eerdere jaren)
+BTC 1u koers      lineair IC per jaar +0.016 +0.002 | sterkste 5%: +5.5 bp bruto (t +2.0 over 597 dagen), na kosten -1.3 || bomen   IC per jaar +0.019 +0.018 | sterkste 5%: +5.1 bp bruto (t +2.1 over 560 dagen), na kosten -1.7
+BTC 1u koers+flow lineair IC per jaar +0.061 +0.031 | sterkste 5%: +11.5 bp bruto (t +4.0 over 362 dagen), na kosten +4.7 || bomen   IC per jaar +0.028 +0.032 | sterkste 5%: +6.9 bp bruto (t +2.8 over 532 dagen), na kosten +0.1
+BTC 4u koers      lineair IC per jaar +0.006 -0.020 | sterkste 5%: -1.3 bp bruto (t -0.1 over 381 dagen), na kosten -8.1 || bomen   IC per jaar +0.013 +0.009 | sterkste 5%: +0.0 bp bruto (t +0.0 over 405 dagen), na kosten -6.8
+BTC 4u koers+flow lineair IC per jaar +0.086 +0.040 | sterkste 5%: +33.7 bp bruto (t +3.2 over 271 dagen), na kosten +26.9 || bomen   IC per jaar +0.030 +0.048 | sterkste 5%: +20.0 bp bruto (t +2.0 over 406 dagen), na kosten +13.2
+BTC 24u koers      lineair IC per jaar -0.054 -0.024 | sterkste 5%: -37.2 bp bruto (t -1.2 over 175 dagen), na kosten -44.0 || bomen   IC per jaar -0.018 -0.006 | sterkste 5%: +3.2 bp bruto (t +0.1 over 275 dagen), na kosten -3.6
+BTC 24u koers+flow lineair IC per jaar +0.086 +0.006 | sterkste 5%: +89.8 bp bruto (t +2.5 over 180 dagen), na kosten +83.0 || bomen   IC per jaar +0.017 +0.009 | sterkste 5%: -16.4 bp bruto (t -0.4 over 234 dagen), na kosten -23.2
+Uitsplitsing (lineair, samenhang met de komende 4 uur, 2021/2022): long/short-verhouding alleen +0,098/+0,034; delta alleen +0,024/+0,017; open posities ongeveer 0; grote trades -0,009/+0,035.
+
+S. SHANGHAI, 2014-2022
+dagen 2192 20140102 20221230 | controle klok: Shanghai eerste uur tegenover wereldgoud corr 0.775 | druk met eigen prijsbeweging in dat uur 0.34
+  z_eerste    ->r_2_4   n 2143 corr +0.011 t +0.5 | mee met het teken +0.0 bp t +0.1, |z|>1 -0.1 bp t -0.1 (n 634) | per jaar 14:+0 15:-1 16:+2 17:-1 18:+1 19:+0 20:+0 21:-1 22:-0
+  z_eerste    ->r_2_8   n 2143 corr -0.021 t -1.0 | mee met het teken -0.2 bp t -0.2, |z|>1 +0.5 bp t +0.4 (n 634) | per jaar 14:+4 15:-1 16:-2 17:+1 18:+0 19:+2 20:+1 21:-2 22:-3
+  z_eerste    ->r_2_17  n 2120 corr -0.009 t -0.4 | mee met het teken +0.2 bp t +0.1, |z|>1 +0.5 bp t +0.2 (n 626) | per jaar 14:+4 15:+1 16:-2 17:+4 18:+2 19:-1 20:+15 21:-12 22:-9
+  z_eerste_oi ->r_2_4   n 2143 corr -0.000 t -0.0 | mee met het teken +0.3 bp t +0.7, |z|>1 +0.5 bp t +0.4 (n 538) | per jaar 14:-1 15:+0 16:+3 17:+0 18:-1 19:+0 20:-1 21:+0 22:+1
+  z_eerste_oi ->r_2_8   n 2143 corr +0.012 t +0.5 | mee met het teken +0.5 bp t +0.7, |z|>1 +0.9 bp t +0.5 (n 538) | per jaar 14:-0 15:+2 16:+2 17:+4 18:-2 19:+1 20:-1 21:-0 22:-0
+  z_eerste_oi ->r_2_17  n 2120 corr +0.021 t +0.9 | mee met het teken -0.7 bp t -0.4, |z|>1 +2.5 bp t +0.7 (n 531) | per jaar 14:+5 15:+3 16:-3 17:+2 18:-3 19:-2 20:-0 21:+1 22:-9
+  z_nacht     ->r_2_4   n 1991 corr -0.016 t -0.7 | mee met het teken -0.1 bp t -0.3, |z|>1 -0.7 bp t -0.7 (n 634) | per jaar 14:-1 15:+0 16:-2 17:-0 18:-1 19:+0 20:+0 21:+2 22:-1
+  z_nacht     ->r_2_8   n 1991 corr -0.018 t -0.8 | mee met het teken +0.2 bp t +0.3, |z|>1 -1.8 bp t -1.4 (n 634) | per jaar 14:+1 15:-2 16:+0 17:-1 18:-0 19:+0 20:+1 21:+3 22:+0
+  z_nacht     ->r_2_17  n 1970 corr +0.005 t +0.2 | mee met het teken +1.5 bp t +0.9, |z|>1 -0.6 bp t -0.2 (n 629) | per jaar 14:-3 15:+2 16:+1 17:-2 18:+4 19:+4 20:-10 21:+11 22:+2
+  z_dag       ->r_7_13  n 2144 corr +0.057 t +2.6 | mee met het teken +0.0 bp t +0.0, |z|>1 +4.2 bp t +2.6 (n 663) | per jaar 14:-0 15:-1 16:+2 17:+3 18:-3 19:-2 20:+1 21:+2 22:-2
+  z_dag       ->r_7_20  n 2078 corr +0.048 t +2.2 | mee met het teken -1.0 bp t -0.6, |z|>1 +6.9 bp t +2.3 (n 650) | per jaar 14:-1 15:-1 16:+5 17:-2 18:-0 19:-4 20:-3 21:-1 22:-1
+  z_dag       ->r_dag   n 2125 corr +0.033 t +1.5 | mee met het teken -2.2 bp t -1.1, |z|>1 +4.6 bp t +1.4 (n 657) | per jaar 14:+0 15:-5 16:+5 17:-3 18:+1 19:-4 20:-2 21:-7 22:-4
+  z_dag       ->r_5d    n 2122 corr +0.034 t +1.6 | mee met het teken -1.3 bp t -0.3, |z|>1 +11.0 bp t +1.4 (n 658) | per jaar 14:+23 15:-14 16:+13 17:+4 18:+4 19:+1 20:-27 21:-19 22:+6
+  z_dag5      ->r_dag   n 2121 corr +0.036 t +1.7 | mee met het teken +1.0 bp t +0.5, |z|>1 +7.8 bp t +2.3 (n 736) | per jaar 14:+2 15:+0 16:+3 17:+3 18:+4 19:+0 20:-1 21:-6 22:+3
+  z_dag5      ->r_5d    n 2118 corr +0.056 t +2.6 | mee met het teken +5.5 bp t +1.3, |z|>1 +17.9 bp t +2.4 (n 734) | per jaar 14:+22 15:+25 16:+15 17:+9 18:+4 19:+19 20:-19 21:-28 22:+6
+  doi1        ->r_7_13  n 2143 corr +0.007 t +0.3 | mee met het teken -0.3 bp t -0.3, |z|>1 +1.0 bp t +0.5 (n 569) | per jaar 14:-0 15:+2 16:-2 17:-0 18:+1 19:-1 20:+7 21:-5 22:-4
+  doi1        ->r_7_20  n 2077 corr +0.013 t +0.6 | mee met het teken +0.4 bp t +0.3, |z|>1 +1.0 bp t +0.3 (n 556) | per jaar 14:+5 15:+2 16:-9 17:-3 18:+4 19:+0 20:+12 21:-1 22:-6
+  doi1        ->r_dag   n 2124 corr +0.025 t +1.1 | mee met het teken +0.1 bp t +0.0, |z|>1 +3.0 bp t +0.7 (n 564) | per jaar 14:-2 15:+1 16:-7 17:-3 18:+8 19:-1 20:+7 21:+2 22:-4
+  doi1        ->r_5d    n 2121 corr -0.020 t -0.9 | mee met het teken -5.9 bp t -1.4, |z|>1 -3.2 bp t -0.4 (n 565) | per jaar 14:-21 15:-7 16:-22 17:-9 18:+12 19:+3 20:-13 21:-1 22:+2
+  doi5        ->r_dag   n 2120 corr -0.019 t -0.9 | mee met het teken -1.5 bp t -0.8, |z|>1 -2.7 bp t -0.8 (n 725) | per jaar 14:+4 15:-1 16:-8 17:-3 18:+2 19:+3 20:-7 21:-5 22:+2
+  doi5        ->r_5d    n 2117 corr -0.018 t -0.8 | mee met het teken -4.1 bp t -0.9, |z|>1 -9.0 bp t -1.2 (n 726) | per jaar 14:-1 15:+1 16:+3 17:+0 18:+10 19:+9 20:-46 21:-9 22:-4
+kosten hoog ongeveer 2.3 bp per trade
+Als filter op 1.3 (A = Azië, T = goudtrend):
+A 2014-2022 alle -0.056R (n 2038, t -1.3)
+  z_eerste    tegen -0.058R (n 888, t -0.9) mee -0.017R (n 1005, t -0.3) | laag -0.078R (n 631, t -1.0) midden -0.124R (n 631, t -1.6) hoog +0.094R (n 631, t 1.1) | rang t 3.0
+  z_eerste_oi tegen -0.067R (n 928, t -1.0) mee -0.007R (n 965, t -0.1) | laag -0.091R (n 631, t -1.2) midden +0.009R (n 631, t 0.1) hoog -0.027R (n 631, t -0.3) | rang t 0.6
+  z_nacht     tegen -0.097R (n 881, t -1.5) mee +0.020R (n 878, t 0.3) | laag -0.004R (n 586, t -0.1) midden -0.042R (n 586, t -0.5) hoog -0.070R (n 587, t -0.9) | rang t 1.4
+  z_dag       tegen -0.059R (n 964, t -0.9) mee -0.041R (n 999, t -0.7) | laag -0.082R (n 654, t -1.0) midden -0.133R (n 654, t -1.9) hoog +0.064R (n 655, t 0.8) | rang t -0.1
+T 2014-2022 alle +0.018R (n 1525, t 0.4)
+  z_dag       tegen +0.113R (n 657, t 1.5) mee -0.083R (n 812, t -1.5) | laag +0.039R (n 489, t 0.5) midden +0.002R (n 488, t 0.0) hoog -0.027R (n 492, t -0.3) | rang t 0.1
+  z_dag5      tegen -0.062R (n 725, t -1.3) mee +0.069R (n 740, t 0.9) | laag -0.085R (n 488, t -1.4) midden -0.020R (n 487, t -0.3) hoog +0.117R (n 490, t 1.2) | rang t 0.1
+  doi1        tegen -0.018R (n 743, t -0.3) mee +0.026R (n 725, t 0.4) | laag -0.039R (n 489, t -0.5) midden -0.030R (n 489, t -0.4) hoog +0.081R (n 490, t 1.0) | rang t 1.4
+  doi5        tegen -0.044R (n 847, t -0.8) mee +0.070R (n 618, t 0.9) | laag -0.054R (n 488, t -0.7) midden +0.104R (n 487, t 1.5) hoog -0.037R (n 490, t -0.5) | rang t 1.7
+Regel SA op 2023-2026: laag +0,197R (289), midden +0,285R (260), hoog +0,107R (278).
+Regel SD (Shanghai dicht), Azië: 2014-2022 open -0,040R (1920), dicht -0,325R (118, t -2,6); 2023-2026 open +0,194R (827), dicht -0,124R (57, t -0,5). Per jaar 2023-2026 dicht: +0,31 / -0,38 / +0,28 / -0,48. Script: flow/shfilter.cjs.
+
+T. INSTAPPEN VAN 1.3 NAAR ORDERFLOW
+B BTC oud high 2020-2022 alle n  442   0.220R t   2.1
+  1u ervoor       laag n  142   0.081R t   0.4 | midden n  143   0.197R t   1.1 | hoog n  143   0.413R t   2.4 | rang-corr 0.080 t 1.7
+  4u ervoor       laag n  142  -0.051R t  -0.4 | midden n  143   0.259R t   1.2 | hoog n  143   0.482R t   2.5 | rang-corr 0.099 t 2.1
+  24u ervoor      laag n  142   0.087R t   0.4 | midden n  143   0.101R t   0.8 | hoog n  143   0.503R t   2.5 | rang-corr 0.056 t 1.2
+  instapkwartier  laag n  142   0.111R t   0.7 | midden n  143  -0.009R t  -0.1 | hoog n  143   0.590R t   2.4 | rang-corr 0.057 t 1.2
+  kwartier erna   laag n  142  -0.107R t  -0.7 | midden n  143   0.182R t   1.2 | hoog n  143   0.615R t   2.6 | rang-corr 0.198 t 4.1
+  uur erna        laag n  142  -0.307R t  -2.2 | midden n  143   0.117R t   0.8 | hoog n  143   0.878R t   3.6 | rang-corr 0.315 t 6.5
+B BTC mt5 high 2023-2026 ORDERFLOW alle n  578   0.395R t   2.5
+  1u ervoor       tegen n  107   0.515R t   1.5 | mee n  466   0.376R t   2.1 || laag n  191   0.252R t   1.2 | midden n  191   0.515R t   1.5 | hoog n  191   0.439R t   1.8 | rang-corr 0.047 t 1.1
+  4u ervoor       tegen n   74  -0.082R t  -0.3 | mee n  499   0.474R t   2.7 || laag n  191   0.076R t   0.5 | midden n  191   0.659R t   1.8 | hoog n  191   0.471R t   1.9 | rang-corr 0.043 t 1.0
+  24u ervoor      tegen n   99   0.027R t   0.1 | mee n  474   0.480R t   2.6 || laag n  191   0.065R t   0.4 | midden n  191   0.536R t   1.6 | hoog n  191   0.605R t   2.1 | rang-corr 0.055 t 1.3
+  instapkwartier  tegen n  123   0.359R t   1.2 | mee n  449   0.409R t   2.2 || laag n  190   0.268R t   1.1 | midden n  191   0.085R t   0.4 | hoog n  191   0.842R t   2.4 | rang-corr 0.083 t 2.0
+  kwartier erna   tegen n  304   0.341R t   1.4 | mee n  268   0.464R t   2.4 || laag n  190   0.314R t   1.2 | midden n  191   0.433R t   1.3 | hoog n  191   0.448R t   2.0 | rang-corr 0.096 t 2.3
+  uur erna        tegen n  293   0.068R t   0.4 | mee n  280   0.751R t   2.8 || laag n  191   0.109R t   0.5 | midden n  191  -0.003R t  -0.0 | hoog n  191   1.100R t   2.9 | rang-corr 0.164 t 3.9
+T XAUQ oud high 2021-2022 alle n  363  -0.281R t  -5.5
+  1u ervoor       laag n   99  -0.295R t  -2.9 | midden n   99  -0.444R t  -5.5 | hoog n   99  -0.153R t  -1.3 | rang-corr 0.040 t 0.7
+  4u ervoor       laag n   99  -0.476R t  -5.5 | midden n   99  -0.347R t  -3.7 | hoog n   99  -0.070R t  -0.6 | rang-corr 0.147 t 2.5
+  24u ervoor      laag n   99  -0.392R t  -5.1 | midden n   99  -0.412R t  -4.1 | hoog n   99  -0.089R t  -0.8 | rang-corr 0.076 t 1.3
+  instapkwartier  laag n  100  -0.526R t  -6.5 | midden n  100  -0.150R t  -1.5 | hoog n  100  -0.225R t  -2.0 | rang-corr 0.065 t 1.1
+  kwartier erna   laag n   99  -0.455R t  -5.7 | midden n   99  -0.296R t  -2.8 | hoog n  100  -0.167R t  -1.5 | rang-corr 0.094 t 1.6
+  uur erna        laag n   99  -0.481R t  -5.2 | midden n   99  -0.287R t  -3.1 | hoog n  100  -0.150R t  -1.4 | rang-corr 0.168 t 2.9
+
+L. TEGEN DE MASSA (long/short-verhouding van gewone Binance-accounts), kiesjaren, 24 varianten
+  w24 z1 stop1.5 z=0 of 24u   n  818 zonder kosten +0.319 hoog +0.274 t 4.72 x3 +0.249 per jaar 0.179/0.267/0.327
+  w24 z1 stop1.5 vast 8u      n 1197 zonder kosten +0.168 hoog +0.123 t 3.51 x3 +0.096 per jaar 0.007/0.159/0.112
+  w24 z1 stop3 z=0 of 24u     n  818 zonder kosten +0.179 hoog +0.155 t 4.80 x3 +0.142 per jaar 0.144/0.139/0.189
+  w24 z1 stop3 vast 8u        n 1197 zonder kosten +0.083 hoog +0.059 t 3.00 x3 +0.046 per jaar 0.009/0.08/0.047
+  w24 z1.5 stop1.5 z=0 of 24u n  452 zonder kosten +0.400 hoog +0.337 t 3.88 x3 +0.312 per jaar 0.294/0.33/0.369
+  w24 z1.5 stop1.5 vast 8u    n  636 zonder kosten +0.231 hoog +0.179 t 3.44 x3 +0.152 per jaar 0.058/0.209/0.174
+  w24 z1.5 stop3 z=0 of 24u   n  452 zonder kosten +0.255 hoog +0.231 t 4.74 x3 +0.217 per jaar 0.239/0.218/0.251
+  w24 z1.5 stop3 vast 8u      n  636 zonder kosten +0.129 hoog +0.106 t 3.75 x3 +0.093 per jaar 0.07/0.131/0.08
+  w24 z2 stop1.5 z=0 of 24u   n  245 zonder kosten +0.542 hoog +0.484 t 3.51 x3 +0.453 per jaar 0.604/0.358/0.654
+  w24 z2 stop1.5 vast 8u      n  336 zonder kosten +0.265 hoog +0.216 t 2.77 x3 +0.191 per jaar 0.164/0.223/0.226
+  w24 z2 stop3 z=0 of 24u     n  245 zonder kosten +0.343 hoog +0.318 t 4.31 x3 +0.304 per jaar 0.328/0.304/0.339
+  w24 z2 stop3 vast 8u        n  336 zonder kosten +0.168 hoog +0.145 t 3.53 x3 +0.131 per jaar 0.136/0.17/0.112
+  w72 z1 stop1.5 z=0 of 24u   n  616 zonder kosten +0.374 hoog +0.324 t 4.21 x3 +0.290 per jaar 0.358/0.333/0.295
+  w72 z1 stop1.5 vast 8u      n 1188 zonder kosten +0.151 hoog +0.104 t 3.00 x3 +0.077 per jaar 0.166/0.142/0.031
+  w72 z1 stop3 z=0 of 24u     n  616 zonder kosten +0.238 hoog +0.212 t 5.04 x3 +0.196 per jaar 0.198/0.232/0.188
+  w72 z1 stop3 vast 8u        n 1188 zonder kosten +0.095 hoog +0.072 t 3.78 x3 +0.058 per jaar 0.112/0.094/0.027
+  w72 z1.5 stop1.5 z=0 of 24u n  325 zonder kosten +0.621 hoog +0.555 t 4.64 x3 +0.526 per jaar 0.487/0.474/0.7
+  w72 z1.5 stop1.5 vast 8u    n  593 zonder kosten +0.288 hoog +0.236 t 4.45 x3 +0.207 per jaar 0.33/0.264/0.166
+  w72 z1.5 stop3 z=0 of 24u   n  325 zonder kosten +0.359 hoog +0.334 t 5.20 x3 +0.320 per jaar 0.333/0.343/0.322
+  w72 z1.5 stop3 vast 8u      n  593 zonder kosten +0.160 hoog +0.135 t 4.75 x3 +0.122 per jaar 0.162/0.164/0.087
+  w72 z2 stop1.5 z=0 of 24u   n  145 zonder kosten +0.736 hoog +0.678 t 3.61 x3 +0.650 per jaar 0.876/0.457/0.88
+  w72 z2 stop1.5 vast 8u      n  249 zonder kosten +0.343 hoog +0.298 t 3.70 x3 +0.271 per jaar 0.258/0.296/0.319
+  w72 z2 stop3 z=0 of 24u     n  145 zonder kosten +0.438 hoog +0.413 t 4.04 x3 +0.399 per jaar 0.402/0.381/0.46
+  w72 z2 stop3 vast 8u        n  249 zonder kosten +0.180 hoog +0.157 t 3.65 x3 +0.142 per jaar 0.122/0.198/0.12
+Vaste regel (72 uur, z 1,5, stop 3 ATR, uit bij z=0 of 24 uur) op twaalf munten:
+ADA 2022 2022       n   98 zonder 0.139 echt 0.113 hoog 0.097 t 0.67 (25bp) x3 0.073 koop/verkoop 0.025/0.192 helften 0.190/0.020 jaar 0.097
+ADA 2023 2026       n  585 zonder 0.102 echt 0.073 hoog 0.056 t 1.08 (23bp) x3 0.030 koop/verkoop 0.146/-0.020 helften 0.041/0.067 jaar 0.035/0.047/0.108/-0.002
+AVAX 2022 2022       n  111 zonder 0.106 echt 0.081 hoog 0.068 t 0.80 (71bp) x3 0.050 koop/verkoop 0.021/0.145 helften 0.066/0.070 jaar 0.068
+AVAX 2023 2026       n  507 zonder 0.037 echt 0.012 hoog -0.004 t -0.09 (-10bp) x3 -0.026 koop/verkoop 0.035/-0.044 helften -0.049/0.047 jaar -0.037/-0.059/0.017/0.092
+BCH 2022 2022       n  110 zonder 0.139 echt 0.115 hoog 0.099 t 0.89 (33bp) x3 0.076 koop/verkoop 0.041/0.170 helften 0.010/0.193 jaar 0.099
+BCH 2023 2026       n  542 zonder -0.017 echt -0.046 hoog -0.065 t -1.49 (-17bp) x3 -0.091 koop/verkoop -0.057/-0.075 helften -0.071/-0.060 jaar -0.102/-0.049/0/-0.126
+BNB 2022 2022       n  103 zonder 0.076 echt 0.046 hoog 0.018 t 0.18 (35bp) x3 -0.009 koop/verkoop 0.117/-0.104 helften -0.068/0.109 jaar 0.018
+BNB 2023 2026       n  456 zonder -0.026 echt -0.069 hoog -0.099 t -2.06 (-26bp) x3 -0.137 koop/verkoop -0.094/-0.105 helften -0.112/-0.087 jaar -0.188/-0.051/-0.107/-0.063
+BTC 2022 2022       n  117 zonder 0.205 echt 0.191 hoog 0.180 t 1.63 (69bp) x3 0.166 koop/verkoop 0.124/0.249 helften 0.228/0.129 jaar 0.18
+BTC 2023 2026       n  451 zonder 0.143 echt 0.116 hoog 0.101 t 1.68 (11bp) x3 0.079 koop/verkoop 0.150/0.047 helften 0.172/0.024 jaar 0.132/0.21/-0.08/0.154
+DOGE 2022 2022       n   90 zonder 0.031 echt 0.009 hoog -0.009 t -0.07 (-8bp) x3 -0.029 koop/verkoop -0.044/0.061 helften -0.080/0.062 jaar -0.009
+DOGE 2023 2026       n  592 zonder 0.020 echt -0.010 hoog -0.027 t -0.63 (-5bp) x3 -0.050 koop/verkoop -0.069/0.016 helften -0.073/0.020 jaar -0.285/0.085/0.171/-0.199
+DOT 2022 2022       n  100 zonder -0.072 echt -0.095 hoog -0.108 t -1.18 (-15bp) x3 -0.127 koop/verkoop -0.122/-0.092 helften -0.172/-0.040 jaar -0.108
+DOT 2023 2026       n  481 zonder 0.079 echt 0.051 hoog 0.033 t 0.76 (3bp) x3 0.008 koop/verkoop -0.013/0.081 helften -0.045/0.123 jaar -0.01/-0.075/0.066/0.205
+ETH 2022 2022       n  113 zonder 0.374 echt 0.356 hoog 0.336 t 2.84 (146bp) x3 0.319 koop/verkoop 0.180/0.548 helften 0.306/0.371 jaar 0.336
+ETH 2023 2026       n  448 zonder 0.159 echt 0.131 hoog 0.115 t 2.13 (25bp) x3 0.090 koop/verkoop 0.031/0.216 helften 0.131/0.100 jaar 0.101/0.16/0.131/0.057
+LINK 2022 2022       n  108 zonder 0.057 echt 0.037 hoog 0.024 t 0.29 (25bp) x3 0.006 koop/verkoop 0.074/-0.038 helften 0.065/-0.014 jaar 0.024
+LINK 2023 2026       n  494 zonder 0.071 echt 0.045 hoog 0.027 t 0.54 (15bp) x3 0.003 koop/verkoop 0.036/0.017 helften 0.057/-0.003 jaar 0.035/0.078/0.065/-0.094
+LTC 2022 2022       n  111 zonder 0.022 echt -0.002 hoog -0.020 t -0.22 (19bp) x3 -0.042 koop/verkoop -0.060/0.033 helften -0.011/-0.027 jaar -0.02
+LTC 2023 2026       n  480 zonder 0.074 echt 0.041 hoog 0.020 t 0.44 (8bp) x3 -0.008 koop/verkoop -0.006/0.048 helften 0.039/0.003 jaar 0.024/0.052/0.057/-0.07
+SOL 2022 2022       n  110 zonder 0.110 echt 0.092 hoog 0.081 t 0.92 (75bp) x3 0.062 koop/verkoop -0.008/0.242 helften 0.096/0.064 jaar 0.081
+SOL 2023 2026       n  460 zonder 0.127 echt 0.100 hoog 0.083 t 1.67 (22bp) x3 0.058 koop/verkoop 0.100/0.062 helften 0.136/0.027 jaar 0.151/0.116/-0.012/0.092
+XRP 2022 2022       n  101 zonder -0.027 echt -0.053 hoog -0.070 t -0.63 (-34bp) x3 -0.094 koop/verkoop -0.078/-0.058 helften -0.226/0.037 jaar -0.07
+XRP 2023 2026       n  494 zonder 0.061 echt 0.029 hoog 0.009 t 0.16 (6bp) x3 -0.022 koop/verkoop 0.005/0.013 helften -0.070/0.094 jaar -0.148/-0.013/0.068/0.126
+Te laat handelen, BTC 2023-2026, hoog: 0 min +0,101 (t 1,68), 5 min +0,087 (1,55), 15 min +0,090 (1,62), 30 min +0,097 (1,71), 60 min +0,086 (1,54).
+In de pakketmotor (H1-slot, M15-uitvoering) met de spread van de eigen broker, 2023-2026: BTC hoog +0,099 (t 1,7), x3 +0,081; ETH hoog +0,042 (t 0,8), x3 -0,003.
+
+K. KOOPDRUK VOOR EEN BTC-TRENDINSTAP (4 uur, grens 0,9)
+  BTC futures 2020-2022 onder -0,095R (174) boven +0,425R (268) t 2,66 | 2023-2026 onder -0,023R (226) boven +0,663R (352) t 2,52
+  BTC spot 2018-2019 onder +0,365R (49) boven +0,655R (190) t 0,61 | 2020-2022 +0,141 / +0,282 | 2023-2026 +0,476 / +0,336
+BTC  2020-2022 onder -0.134R (170) boven +0.377R (265) verschil +0.511 | 2023-2026 onder -0.009R (235) boven +0.526R (361) verschil +0.536 | 2020-2026 onder -0.062R (405) boven +0.463R (626) verschil +0.525
+XRP  2020-2022 onder +0.133R (262) boven -0.072R (146) verschil -0.205 | 2023-2026 onder +0.111R (337) boven +0.256R (179) verschil +0.145 | 2020-2026 onder +0.121R (599) boven +0.109R (325) verschil -0.012
+LTC  2020-2022 onder -0.175R (324) boven -0.064R (144) verschil +0.111 | 2023-2026 onder -0.183R (349) boven -0.035R (224) verschil +0.148 | 2020-2026 onder -0.179R (673) boven -0.046R (368) verschil +0.133
+ETH  2020-2022 onder +0.114R (194) boven +0.602R (260) verschil +0.488 | 2023-2026 onder +0.167R (250) boven +0.067R (326) verschil -0.100 | 2020-2026 onder +0.144R (444) boven +0.305R (586) verschil +0.161
+DOGE 2020-2022 onder +0.333R (216) boven +0.820R (88) verschil +0.487 | 2023-2026 onder +0.366R (307) boven -0.040R (230) verschil -0.406 | 2020-2026 onder +0.352R (523) boven +0.198R (318) verschil -0.154
+ADA  2020-2022 onder +0.269R (269) boven +0.299R (115) verschil +0.030 | 2023-2026 onder +0.224R (307) boven -0.021R (202) verschil -0.245 | 2020-2026 onder +0.245R (576) boven +0.095R (317) verschil -0.150
+DOT  2020-2022 onder -0.195R (264) boven -0.121R (95) verschil +0.075 | 2023-2026 onder +0.002R (355) boven +0.225R (162) verschil +0.224 | 2020-2026 onder -0.082R (619) boven +0.097R (257) verschil +0.180
+SOL  2020-2022 onder +0.073R (226) boven -0.307R (117) verschil -0.380 | 2023-2026 onder +0.024R (297) boven +0.425R (252) verschil +0.401 | 2020-2026 onder +0.045R (523) boven +0.193R (369) verschil +0.148
+AVAX 2020-2022 onder +0.310R (214) boven -0.177R (117) verschil -0.486 | 2023-2026 onder +0.112R (316) boven +0.053R (228) verschil -0.059 | 2020-2026 onder +0.192R (530) boven -0.025R (345) verschil -0.217
+BNB  2020-2022 onder +0.075R (313) boven +0.422R (126) verschil +0.347 | 2023-2026 onder -0.071R (338) boven -0.057R (280) verschil +0.013 | 2020-2026 onder -0.000R (651) boven +0.092R (406) verschil +0.092
+LINK 2020-2022 onder -0.262R (321) boven +0.317R (153) verschil +0.579 | 2023-2026 onder -0.055R (369) boven +0.046R (216) verschil +0.101 | 2020-2026 onder -0.151R (690) boven +0.158R (369) verschil +0.310
+BCH  2020-2022 onder -0.056R (317) boven -0.182R (130) verschil -0.125 | 2023-2026 onder +0.124R (329) boven -0.009R (223) verschil -0.132 | 2020-2026 onder +0.035R (646) boven -0.072R (353) verschil -0.108
+
+M. DRUKTE-INDEX BTC: samenhang per halfjaar, kiesjaren
+vooruit 1 uur ['2020H2', '2021H1', '2021H2', '2022H1', '2022H2']
+  ls           -0.032 -0.055 -0.017 +0.005 +0.006 | gem -0.019 t -1.6 | na aftrek koers -0.029 t -2.1
+  premie       +0.001 -0.031 -0.015 -0.040 -0.010 | gem -0.019 t -2.6 | na aftrek koers -0.026 t -3.1
+  future-spot  +0.007 +0.022 -0.030 -0.010 -0.007 | gem -0.003 t -0.4 | na aftrek koers +0.007 t +0.9
+  index        -0.006 -0.044 -0.035 -0.031 -0.010 | gem -0.025 t -3.4 | na aftrek koers -0.030 t -3.6
+vooruit 4 uur ['2020H2', '2021H1', '2021H2', '2022H1', '2022H2']
+  ls           -0.071 -0.107 -0.050 +0.003 -0.019 | gem -0.049 t -2.5 | na aftrek koers -0.070 t -3.4
+  premie       -0.007 -0.034 -0.016 -0.073 -0.032 | gem -0.032 t -2.9 | na aftrek koers -0.036 t -3.3
+  future-spot  +0.025 +0.031 -0.013 -0.009 +0.006 | gem +0.008 t +0.9 | na aftrek koers +0.016 t +1.7
+  index        -0.021 -0.079 -0.050 -0.059 -0.031 | gem -0.048 t -4.7 | na aftrek koers -0.056 t -5.0
+vooruit 24 uur ['2020H2', '2021H1', '2021H2', '2022H1', '2022H2']
+  ls           -0.138 -0.126 -0.098 +0.002 -0.037 | gem -0.080 t -3.0 | na aftrek koers -0.109 t -4.6
+  premie       -0.043 -0.051 -0.005 -0.147 -0.052 | gem -0.060 t -2.5 | na aftrek koers -0.059 t -2.6
+  future-spot  +0.013 +0.035 -0.004 +0.009 +0.057 | gem +0.022 t +2.0 | na aftrek koers +0.024 t +2.0
+  index        -0.103 -0.095 -0.056 -0.099 -0.055 | gem -0.081 t -7.6 | na aftrek koers -0.093 t -9.1
+BTC DRUKZ.csv tegen 2020-2022 varianten 96 | winst zonder kosten 72 hoog 69 x3 62 | t>=3, x3 en alle jaren positief 24
+  ls           z1.5 stop3 vast 4u    n  1010 zonder 0.093 t 6.1 hoog 0.070 t 4.64 (28.6bp) x3 0.057 jaar 0.030/0.107/0.040
+  index        z2 stop3 z=0/24u      n   443 zonder 0.199 t 5.3 hoog 0.171 t 4.64 (57.2bp) x3 0.156 jaar 0.074/0.237/0.134
+  index        z1.5 stop3 z=0/24u    n   795 zonder 0.146 t 5.5 hoog 0.120 t 4.59 (38.0bp) x3 0.105 jaar 0.080/0.138/0.112
+  ls           z1.5 stop3 vast 8u    n   605 zonder 0.143 t 5.2 hoog 0.120 t 4.46 (46.5bp) x3 0.107 jaar 0.070/0.160/0.088
+  index        z2.5 stop1.5 z=0/24u  n   247 zonder 0.457 t 4.8 hoog 0.401 t 4.34 (70.1bp) x3 0.364 jaar 0.152/0.446/0.412
+  ls           z1.5 stop3 z=0/24u    n   330 zonder 0.267 t 4.5 hoog 0.244 t 4.20 (82.1bp) x3 0.231 jaar 0.273/0.296/0.155
+  ls           z1 stop3 z=0/24u      n   630 zonder 0.189 t 4.7 hoog 0.163 t 4.12 (55.6bp) x3 0.150 jaar 0.146/0.208/0.104
+Ter informatie 2023 - nov 2026:
+vooruit 1 uur ['2023H1', '2023H2', '2024H1', '2024H2', '2025H1', '2025H2', '2026H1', '2026H2']
+  ls           -0.017 +0.025 -0.001 -0.014 +0.001 +0.032 +0.002 +0.013 | gem +0.005 t +0.8 | na aftrek koers -0.020 t -2.0
+  premie       -0.023 -0.013 +0.016 +0.007 -0.004 +0.011 +0.019 +0.016 | gem +0.004 t +0.7 | na aftrek koers +0.001 t +0.1
+  future-spot  +0.021 +0.010 +0.027 -0.009 +0.015 +0.011 -0.009 -0.004 | gem +0.008 t +1.6 | na aftrek koers +0.017 t +3.2
+  index        -0.013 +0.011 +0.013 -0.007 +0.002 +0.033 +0.009 +0.014 | gem +0.008 t +1.6 | na aftrek koers +0.001 t +0.2
+vooruit 4 uur ['2023H1', '2023H2', '2024H1', '2024H2', '2025H1', '2025H2', '2026H1', '2026H2']
+  ls           -0.036 +0.054 +0.002 -0.037 +0.001 +0.049 -0.019 +0.010 | gem +0.003 t +0.2 | na aftrek koers -0.036 t -2.5
+  premie       -0.049 -0.016 +0.014 +0.001 -0.042 +0.025 +0.019 +0.028 | gem -0.002 t -0.2 | na aftrek koers -0.005 t -0.5
+  future-spot  +0.025 +0.017 +0.060 -0.001 +0.023 -0.014 +0.001 -0.053 | gem +0.007 t +0.6 | na aftrek koers +0.015 t +1.3
+  index        -0.054 +0.033 +0.027 -0.023 -0.019 +0.034 +0.006 -0.008 | gem -0.001 t -0.0 | na aftrek koers -0.013 t -1.2
+vooruit 24 uur ['2023H1', '2023H2', '2024H1', '2024H2', '2025H1', '2025H2', '2026H1', '2026H2']
+  ls           -0.068 +0.078 -0.011 -0.130 -0.030 +0.016 -0.032 +0.059 | gem -0.015 t -0.6 | na aftrek koers -0.052 t -1.8
+  premie       -0.096 -0.064 +0.004 -0.017 -0.021 +0.016 -0.014 +0.018 | gem -0.022 t -1.5 | na aftrek koers -0.021 t -1.5
+  future-spot  +0.025 -0.018 -0.031 +0.058 +0.043 -0.034 -0.024 -0.062 | gem -0.005 t -0.4 | na aftrek koers -0.003 t -0.2
+  index        -0.070 +0.011 -0.026 -0.060 -0.025 -0.001 -0.027 +0.021 | gem -0.022 t -2.0 | na aftrek koers -0.034 t -2.9
+  index        z1.5 stop3 z=0/24u    n  1414 zonder 0.065 t 3.1 hoog 0.023 t 1.14 (5.1bp) x3 0.001 jaar 0.052/0.066/-0.005/-0.012
+
+O. ORDERBOEK BTC, kiesjaren 2023-2024
+vooruit 1 uur ['2023H1', '2023H2', '2024H1', '2024H2']
+  1% 5m        +0.089 +0.103 +0.067 +0.077 | gem +0.084 t +10.7 | na aftrek koers +0.026 t +3.7
+  1% 1u        +0.064 +0.071 +0.043 +0.028 | gem +0.052 t +5.2 | na aftrek koers +0.012 t +1.4
+  1% 4u        +0.037 +0.048 +0.044 +0.021 | gem +0.037 t +6.3 | na aftrek koers +0.013 t +2.5
+  2% 5m        +0.091 +0.094 +0.086 +0.066 | gem +0.085 t +13.2 | na aftrek koers +0.033 t +5.4
+  2% 1u        +0.067 +0.062 +0.066 +0.023 | gem +0.054 t +5.1 | na aftrek koers +0.020 t +1.7
+  2% 4u        +0.023 +0.038 +0.049 +0.010 | gem +0.030 t +3.5 | na aftrek koers +0.007 t +0.9
+  5% 5m        +0.059 +0.050 +0.046 +0.033 | gem +0.047 t +8.6 | na aftrek koers +0.022 t +3.0
+  5% 1u        +0.034 +0.034 +0.037 +0.019 | gem +0.031 t +7.6 | na aftrek koers +0.014 t +3.3
+  5% 4u        +0.004 +0.028 +0.022 +0.015 | gem +0.017 t +3.3 | na aftrek koers +0.007 t +1.8
+vooruit 4 uur ['2023H1', '2023H2', '2024H1', '2024H2']
+  1% 5m        +0.062 +0.073 +0.045 +0.055 | gem +0.059 t +9.8 | na aftrek koers +0.013 t +4.3
+  1% 1u        +0.044 +0.068 +0.046 +0.032 | gem +0.048 t +6.2 | na aftrek koers +0.008 t +1.0
+  1% 4u        +0.022 +0.044 +0.030 +0.032 | gem +0.032 t +7.3 | na aftrek koers +0.001 t +0.2
+  2% 5m        +0.065 +0.075 +0.080 +0.052 | gem +0.068 t +11.0 | na aftrek koers +0.020 t +1.5
+  2% 1u        +0.042 +0.065 +0.071 +0.029 | gem +0.052 t +5.2 | na aftrek koers +0.010 t +0.6
+  2% 4u        +0.003 +0.038 +0.054 +0.026 | gem +0.030 t +2.8 | na aftrek koers -0.003 t -0.2
+  5% 5m        +0.060 +0.054 +0.049 +0.056 | gem +0.055 t +22.7 | na aftrek koers +0.027 t +4.1
+  5% 1u        +0.038 +0.048 +0.043 +0.048 | gem +0.044 t +17.7 | na aftrek koers +0.022 t +4.0
+  5% 4u        +0.014 +0.039 +0.039 +0.038 | gem +0.033 t +5.3 | na aftrek koers +0.016 t +2.3
+vooruit 24 uur ['2023H1', '2023H2', '2024H1', '2024H2']
+  1% 5m        -0.072 +0.017 +0.044 +0.028 | gem +0.004 t +0.2 | na aftrek koers -0.019 t -0.7
+  1% 1u        -0.086 +0.018 +0.034 +0.013 | gem -0.005 t -0.2 | na aftrek koers -0.020 t -0.7
+  1% 4u        -0.109 +0.001 +0.043 +0.007 | gem -0.014 t -0.4 | na aftrek koers -0.031 t -0.9
+  2% 5m        -0.042 +0.024 +0.107 -0.005 | gem +0.021 t +0.7 | na aftrek koers -0.007 t -0.2
+  2% 1u        -0.051 +0.020 +0.103 -0.022 | gem +0.013 t +0.4 | na aftrek koers -0.011 t -0.3
+  2% 4u        -0.064 +0.002 +0.106 -0.035 | gem +0.002 t +0.1 | na aftrek koers -0.024 t -0.7
+  5% 5m        +0.083 +0.064 +0.104 -0.009 | gem +0.060 t +2.5 | na aftrek koers +0.046 t +3.3
+  5% 1u        +0.074 +0.059 +0.103 -0.014 | gem +0.056 t +2.2 | na aftrek koers +0.042 t +3.1
+  5% 4u        +0.061 +0.050 +0.099 -0.023 | gem +0.047 t +1.8 | na aftrek koers +0.033 t +2.5
+BTC BOEKZ.csv mee 2023-2024 varianten 216 | winst zonder kosten 97 hoog 27 x3 10 | t>=3, x3 en alle jaren positief 0
+  5% 4u        z2.5 stop3 z=0/24u    n    74 zonder 0.187 t 1.7 hoog 0.155 t 1.46 (43.9bp) x3 0.136 jaar 0.207/0.100
+  5% 5m        z2 stop3 z=0/24u      n   323 zonder 0.105 t 2.1 hoog 0.070 t 1.46 (14.4bp) x3 0.044 jaar 0.113/0.027
+  5% 1u        z2.5 stop3 z=0/24u    n   108 zonder 0.141 t 1.6 hoog 0.110 t 1.25 (41.3bp) x3 0.093 jaar 0.195/0.025
+  5% 5m        z2 stop1.5 z=0/24u    n   323 zonder 0.168 t 2.0 hoog 0.094 t 1.19 (7.0bp) x3 0.061 jaar 0.137/0.051
+  5% 1u        z2.5 stop3 vast 8u    n   158 zonder 0.083 t 1.5 hoog 0.053 t 0.98 (19.6bp) x3 0.036 jaar 0.102/0.003
+  5% 5m        z2 stop3 vast 4u      n   636 zonder 0.052 t 2.4 hoog 0.020 t 0.92 (6.9bp) x3 -0.001 jaar 0.026/0.013
+  5% 1u        z2 stop3 z=0/24u      n   220 zonder 0.086 t 1.4 hoog 0.044 t 0.76 (16.3bp) x3 0.017 jaar 0.087/0.000
+  5% 5m        z2.5 stop3 z=0/24u    n   181 zonder 0.078 t 1.2 hoog 0.042 t 0.67 (21.0bp) x3 0.026 jaar 0.105/-0.023
+  5% 5m        z1.5 stop1.5 z=0/24u  n   564 zonder 0.096 t 1.8 hoog 0.028 t 0.55 (3.2bp) x3 -0.018 jaar 0.115/-0.059
+  2% 5m        z2.5 stop3 z=0/24u    n   401 zonder 0.049 t 1.5 hoog 0.017 t 0.54 (8.0bp) x3 -0.001 jaar 0.005/0.030
+Orderboek goud (XAUUSDT) en Nasdaq (QQQUSDT) op Binance, per twee maanden:
+XAU vooruit 1 uur; spreiding 36.2 bp; kosten hoog 2.3 bp
+  boek 1% 5m   -0.027 +0.042 +0.002 +0.044 -0.011 -0.084 gem -0.006 t -0.3 | na koers -0.003 | |z|>1,5: -4.9 bp (n 531)
+  boek 2% 5m   -0.066 +0.022 +0.005 +0.087 -0.037 -0.045 gem -0.006 t -0.2 | na koers +0.006 | |z|>1,5: -2.7 bp (n 550)
+  boek 5% 5m   -0.045 +0.052 +0.025 +0.048 -0.008 +0.006 gem +0.013 t +0.9 | na koers +0.018 | |z|>1,5: +0.2 bp (n 572)
+XAU vooruit 4 uur; spreiding 69.7 bp; kosten hoog 2.3 bp
+  boek 1% 5m   -0.028 +0.008 -0.049 +0.035 -0.041 -0.161 gem -0.039 t -1.4 | na koers -0.030 | |z|>1,5: -8.7 bp (n 531)
+  boek 2% 5m   -0.040 +0.051 -0.053 +0.136 -0.072 -0.171 gem -0.025 t -0.6 | na koers -0.009 | |z|>1,5: -6.7 bp (n 550)
+  boek 5% 5m   -0.008 +0.067 +0.056 +0.092 +0.048 +0.024 gem +0.046 t +3.3 | na koers +0.049 | |z|>1,5: +1.4 bp (n 572)
+QQQ vooruit 1 uur; spreiding 29.4 bp; kosten hoog 2.8 bp
+  boek 1% 5m   +0.101 -0.008 +0.004 +0.011 -0.061 gem +0.009 t +0.4 | na koers +0.015 | |z|>1,5: -0.4 bp (n 288)
+  boek 2% 5m   +0.138 +0.018 +0.018 +0.004 -0.077 gem +0.020 t +0.6 | na koers +0.027 | |z|>1,5: -0.2 bp (n 315)
+  boek 5% 5m   +0.137 +0.011 +0.012 +0.004 -0.084 gem +0.016 t +0.5 | na koers +0.019 | |z|>1,5: +0.3 bp (n 417)
+QQQ vooruit 4 uur; spreiding 60.1 bp; kosten hoog 2.8 bp
+  boek 1% 5m   +0.206 -0.031 +0.004 -0.034 -0.097 gem +0.010 t +0.2 | na koers +0.016 | |z|>1,5: -3.7 bp (n 288)
+  boek 2% 5m   +0.290 +0.000 -0.031 -0.044 -0.137 gem +0.016 t +0.2 | na koers +0.019 | |z|>1,5: +1.7 bp (n 315)
+  boek 5% 5m   +0.323 -0.001 -0.010 -0.012 -0.153 gem +0.029 t +0.4 | na koers +0.027 | |z|>1,5: +1.4 bp (n 417)
+
+IN 1.3 (o2/p38.cjs, 183 starts per jaar, binnen 90 dagen; mt = MT5 2023-2026, oa = OANDA/Binance 2023-2026, oud = 2018-2022; w = % verloren)
+LB3/5/8 = L op BTC met gewicht 0,3/0,5/0,8 (massa=[{n:"BTC",w:.5}]); LBE5 = ook ETH; K05/K09/K13 = koopdruk 4 uur met grens 0,5/0,9/1,3 (meta uit flow/koopdruk.cjs meta); K8u/K24u = 8 en 24 uur, grens 0,9;
+KL35/KL55 = K05 met L 0,3/0,5; SD = geen Azië-instap op werkdagen dat Shanghai dicht is.
+variant                mt_high                    mt_x3                      oa_high                    oud_high                   oud_x3                     
+K05                    90/80/151/74 =395(+10) w0.165/79/141/74 =359(+7) w0.1 46/73/143/62 =324(+7) w0.1 17/59/75/36/19 =206(+43) w1.10/56/46/34/11 =147(+15) w0.0
+K09                    88/77/144/76 =385(+0) w0.1 64/76/128/76 =344(-8) w0.1 46/69/131/61 =307(-10) w0.117/57/65/39/19 =197(+34) w1.12/38/45/26/11 =122(-10) w0.9
+K13                    90/78/150/75 =393(+8) w0.1 66/76/128/73 =343(-9) w0.1 43/73/132/63 =311(-6) w0.1 17/58/62/51/6 =194(+31) w1.13/47/45/27/5 =127(-5) w1.0 
+K24u                   62/78/144/81 =365(-20) w0.146/76/132/77 =331(-21) w0.140/75/137/65 =317(+0) w0.1 7/50/59/47/6 =169(+6) w1.0 0/51/48/29/0 =128(-4) w1.0 
+K8u                    84/78/150/78 =390(+5) w0.1 61/75/142/74 =352(+0) w0.1 48/69/139/64 =320(+3) w0.1 17/60/66/38/20 =201(+38) w0.93/55/49/23/4 =134(+2) w0.1 
+KL35                   78/83/149/75 =385(+0) w0.5 69/83/133/73 =358(+6) w0.4 48/82/132/75 =337(+20) w0.517/59/72/46/19 =213(+50) w1.10/56/49/29/11 =145(+13) w0.0
+KL55                   92/81/148/79 =400(+15) w0.573/78/122/73 =346(-6) w0.7 50/73/115/66 =304(-13) w1.117/59/48/37/11 =172(+9) w1.10/56/39/23/10 =128(-4) w0.0
+LB3                    73/85/149/75 =382(-3) w0.4 59/82/145/83 =369(+17) w0.751/81/140/75 =347(+30) w1.68/60/53/29/10 =160(-3) w1.00/60/37/22/10 =129(-3) w0.0
+LB5                    84/80/156/83 =403(+18) w0.766/76/133/83 =358(+6) w0.5 53/75/126/67 =321(+4) w1.0 8/60/43/28/10 =149(-14) w1.00/60/32/17/10 =119(-13) w0.0
+LB8                    74/85/133/73 =365(-20) w2.356/85/105/56 =302(-50) w2.753/75/104/71 =303(-14) w2.58/60/62/48/18 =196(+33) w2.00/60/33/27/10 =130(-2) w1.0
+LBE5                   54/81/141/70 =346(-39) w0.131/74/103/63 =271(-81) w0.141/80/128/63 =312(-5) w0.1 8/60/43/28/10 =149(-14) w1.30/60/32/17/9 =118(-14) w0.0
+SD                     81/84/159/83 =407(+22) w0.845/75/140/68 =328(-24) w0.855/76/146/70 =347(+30) w0.87/66/55/44/9 =181(+18) w1.00/61/33/28/9 =131(-1) w0.0 
+basis                  75/81/151/78 =385(+0) w0.1 56/77/144/75 =352(+0) w0.1 50/71/132/64 =317(+0) w0.1 8/60/49/37/9 =163(+0) w1.0 0/60/34/29/9 =132(+0) w0.0
+
+HOE LANG DUURT 1.3 (61 starts per jaar, hoge kosten, optie hz)
+binnen 90/120/150/180/210/240/270/300/330/365 dagen: 2023 25/28/29/30/36/39/41/45/49/56 | 2024 27/32/39/45/47/47/50/50/51/51 | 2025 51/54/58/61/61/61/61/61/61/61 | samen 56%/62%/69%/74%/79%/80%/83%/85%/88%/92% | verloren 0.0%
+2026, starts t/m 3 juli (150 dagen) en t/m 3 februari (300 dagen):
+binnen 90/120/150 dagen: 2026 17/27/33 | samen 28%/44%/54% | verloren 0.0%
+binnen 90/120/150/180/210/240/270/300 dagen: 2026 22/22/22/22/24/49/49/49 | samen 36%/36%/36%/36%/39%/80%/80%/80% | verloren 0.0%

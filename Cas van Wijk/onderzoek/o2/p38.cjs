@@ -53,7 +53,10 @@ if(c.omit){
 }
 // Ronde 103 B: snT/snB = [kanaallengtes] geeft elke trendeenheid van goud/BTC een eigen lengte in plaats van bijkopen.
 if(c.snT)gold.splice(0,1,...require('./p103.cjs').snelheden(c.snT,'T').map(s=>wrap(s,c.tw)));if(c.snB)btc.splice(0,1,...require('./p103.cjs').snelheden(c.snB,'B').map(s=>wrap(s,1)));
+// Ronde 105 L: tegen de massa (flow/massa.cjs, TVW_FLOW). massa=[{n:'BTC',w:.5},{n:'ETH',w:.5}]: BTC loopt mee in de BTC-markt, elke andere munt krijgt een eigen markt.
+const LM=c.massa&&require('../flow/massa.cjs');if(LM)for(const e of c.massa)if(e.n==='BTC')btc.push(wrap(LM.deel(e),e.w/c.bw));
 const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo(gold),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:combo(btc),w:c.bw}];
+if(LM)for(const e of c.massa)if(e.n!=='BTC'){const g=e.n==='ETH'&&!c.oud?MK.ETH5:LM.markt(e.n);mk.push({name:e.n,H:g.H(),M:g.M(),cfg:g,S:LM.deel(e),w:e.w})}
 if(c.failed)mk[0].groupExit=true;
 if(c.reentry){
  if(c.failed!=="twee"||!["dag","top"].includes(c.reentry))throw Error("Herinstap vereist twee slotstanden");

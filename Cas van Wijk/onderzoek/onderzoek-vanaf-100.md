@@ -319,3 +319,117 @@ Alle cijfers: `info/ronde104-orb.txt`. Code: `scalp/orb.cjs`. De handel springt 
 - **Ter informatie op 2023–2026** (niets haalde de eis, dus geen echte controle): die variant +0,058R, t 0,56, bij x3 nul, en 2023 en 2024 negatief. Van de tien beste oude varianten komt er geen boven t 0,6.
 - **Online:** een vooraf vastgelegde studie met 225 varianten op futures (2010–2026) vindt na kosten niets (SSRN 7428398). Op goudfutures 2008–2026 verlies over 4.716 trades (thinridge.io). Een nabouw van het bekende QQQ-artikel houdt alleen winst op het fonds zelf en vrijwel niets op futures (tradeassay.com).
 - **Oordeel:** niet naast 1.3 getest en niet inbouwen.
+
+## Ronde 105: orderflow sniping met echte koop- en verkoopdruk (Claude)
+
+**Vraag van Cas:** kijk naar orderflow sniping, voor 85% in elk jaar binnen 90 dagen. Sniping = heel precies instappen, met een krappe stop, op het moment dat de agressieve kant vastloopt of omslaat.
+
+**Nieuw:** eerdere proeven hadden alleen dagcijfers (ronde 96), tikvolume (ronde 86, 174) of uurcijfers (ronde 175). Nu alle losse trades en quotes.
+
+| Bron | Wat | Kiezen | Controle |
+|---|---|---|---|
+| Binance futures BTC en ETH, alle trades | koper of verkoper agressief, per 5 minuten en per prijsstap van 0,02% | 2020–2022 | 2023 – nov 2026 |
+| XAU/USD-ticks (Hugging Face `CarlosSilva1/xauusd-ticks`, CC-BY 4.0) | orderflow uit de beste bied- en laatprijs met grootte (Cont, Kukanov, Stoikov 2014) en op-min-neer-ticks | mei 2021 – dec 2022 | 2023 – mei 2026 |
+| Binance futures XAUUSDT, alle trades | echte agressieve kant op goud | – | dec 2025 – nov 2026 |
+| Goudfutures Shanghai (Hugging Face `dwjoeikr/cn-futures-ticks`) | volume, quotes en open posities per halve seconde, opening 01:00 UTC | 2014–2022 | 2023 – dec 2026 |
+
+**Regels, vast vóór de uitkomst.** Delta = agressief gekocht min verkocht per 5 minuten; z = tegenover de laatste 24 uur. ATR = 48 uur op H1. Instap op de volgende opening, stop 0,1 ATR voorbij het uiterste, doel 2 of 4 keer de inzet, dicht na 4 of 24 uur. Alles ook gespiegeld voor verkoop.
+
+- **A. Sweep:** prijs door de top of bodem van gisteren, de laatste 24 uur of vorige week (hoogstens 1 ATR), en binnen 30 minuten terug. Drie versies: alleen prijs; met omslag van de delta; met eerst agressie de verkeerde kant op (z ≤ −2) en dan de omslag.
+- **B. Absorptie:** veel agressie (z ≥ 2,5) maar de prijs beweegt nauwelijks mee. Handel tegen de agressie in.
+- **C. Uitputting:** 2 of 3 ATR in een uur met drie keer normaal volume, daarna de eerste omslag. Bij BTC en ETH ook met daling van open posities (gedwongen sluiten).
+- **D. Terugval in de trend:** 96-uurstrend zoals in 1.3, minstens 1 ATR terug, dan een duidelijke omslag van de delta (z ≥ 2) met de trend mee.
+- **E. Uitbraak met agressie:** slot buiten het 24-uursbereik met z ≥ 2 tegenover zonder.
+- **F. Gestapelde onbalans:** drie of meer prijsstappen op rij met drie keer zoveel kopers als verkopers (alleen echte trades).
+- **G. Grote spelers:** nettokoop in trades vanaf 1 miljoen dollar, z ≥ 2,5, mee.
+- **H. Rekenmodel:** alle orderflow-kenmerken samen voorspellen de komende 1, 4 en 24 uur, per jaar geleerd op eerdere jaren.
+- **S. Shanghai:** koopdruk van het eerste uur (01:00–01:55 UTC) voor de goudkoers vanaf 02:00 UTC, los en als filter op het Azië-onderdeel; dagelijkse koopdruk en verandering van open posities (1 en 5 dagen) los en als halvering van de goudtrend.
+- **T. Betere instap voor 1.3:** instappen van 1.3 op goud en BTC met de orderflow mee, tegen, of uitgesteld tot de omslag.
+
+- **N. Nasdaq-future (op vraag van Cas, vastgelegd vóór de uitkomst):** echte trades van NQ over meerdere jaren zijn alleen betaald te krijgen. Wel gratis: minuutbalken met echt beursvolume, mei 2016 – okt 2026 (`syncster-data`). Delta geschat uit die minuten op twee manieren: volume keer de richting van de minuut, en het aandeel volgens de grootte van de beweging (Easley, López de Prado en O'Hara, 2012). Eerst meten welke het best lijkt op echte agressie, op één dag met alle orders (24 aug 2026, proefbestand ticksstart); alleen die gebruiken. Regels A t/m E en H, de hele dag en alleen in de New Yorkse sessie (instap 16:30–21:00 servertijd, dicht om 22:55). Kosten van de US100-CFD. Kiezen 2016–2022, controle 2023 – okt 2026.
+
+**Eis los:** hoge kosten, t ≥ 3 op de kiesjaren, beide helften positief, x3 positief, en beter dan dezelfde regel zonder orderflow. Daarna op de controlejaren positief en t ≥ 1,65. **Eis in 1.3:** beter in alle vijf metingen, zwakste jaar minstens 3 starts erbij, hoogstens 1% verloren. Wat de kiesjaren niet haalt, wordt niet alsnog op de controlejaren uitgekozen.
+
+**Verwachting vooraf uit andermans toetsen:** voetafdruk-, delta- en absorptieregels op Nasdaq, S&P, goudfutures, BTC en ETH houden na kosten niets over. Alleen herstel na een gedwongen verkoopgolf lijkt groter dan de kosten.
+
+### Ronde 105: tussenstand op de kiesjaren en vastgelegde vervolgregel (vóór de controlejaren geschreven)
+
+- **Sniping zelf (A t/m G):** BTC 2020–2022 met echte trades 0 van 136 varianten, Nasdaq 2016–2022 0 van 192, goudquotes 0 van 192. Vóór kosten zit er bij BTC vrijwel niets in; op Nasdaq alleen bij de uitbraak (+0,08R), en dat gaat op aan kosten.
+- **H, rekenmodel op BTC:** koers alleen voorspelt niets, met alle kenmerken wel (samenhang met de komende 4 uur 0,086 in 2021 en 0,040 in 2022). Uitsplitsing: dat komt vrijwel volledig van **één** kenmerk, de long/short-verhouding van gewone Binance-accounts, niet van de orderflow.
+- **Klok nagemeten:** de stempel is het einde van de 5 minuten; de koop/verkoop-verhouding uit dezelfde bestanden is gelijk aan die uit mijn losse trades (1,00). Geen vooruitkijken.
+- **Richting:** tegen de massa in, in alle vijf halfjaren van 2020-2 t/m 2022-2 en bij alle vensters van 3 uur tot een week.
+- **Handelsregel L (`flow/massa.cjs`), 24 varianten op 2020–2022:** alle 24 positief bij hoog en x3, 22 met t ≥ 3 en beide helften positief.
+
+**Vastgelegd als enige regel L:** z = afwijking van het 72-uursgemiddelde, gedeeld door de spreiding over 30 dagen. Koop bij z ≤ −1,5, verkoop bij z ≥ 1,5, stop 3 ATR (48 uur, H1), dicht als z door 0 gaat of na 24 uur, één positie tegelijk. Op de kiesjaren +0,334R bij hoge kosten, t 5,2.
+
+**Controle, eisen vooraf:** (1) BTC 2023 – dec 2026 positief bij hoog en x3, t ≥ 1,65, en geen enkel jaar onder −0,05R; (2) nog steeds goed als het signaal 5, 15, 30 of 60 minuten te laat komt; (3) dezelfde regel zonder aanpassing op ETH en de tien munten van ronde 95 (XRP, LTC, ADA, DOGE, DOT, SOL, AVAX, LINK, BNB, BCH): minstens 8 van de 11 positief vóór kosten; (4) pas dan in 1.3, met de vaste eisen (alle vijf metingen, zwakste jaar minstens +3, hoogstens 1% verloren).
+
+**Uitkomst controle L, eis 1 en 2 (vóór de meting in 1.3 geschreven):** BTC 2023 – nov 2026 bij hoge kosten +0,101R, t 1,68, x3 +0,079R, per jaar +0,132 / +0,210 / **−0,080** / +0,154. Eén jaar zakt onder de grens van −0,05R, dus **eis 1 is net niet gehaald**. Met 5 tot 60 minuten vertraging blijft het positief (+0,086 tot +0,097R, t 1,5 tot 1,7). ETH: 2022 +0,336R (t 2,8), 2023–2026 +0,115R (t 2,1), elk jaar positief; met de spread van de eigen broker blijft daar +0,042R van over en bij x3 niets. De meting in 1.3 telt daarom **alleen als informatie**, niet als kandidaat, tenzij de tien andere munten iets anders laten zien.
+
+**T, goud:** de hint van 2021–2022 (instappen met veel quoteflow in de 4 uur ervoor zijn beter) keert in 2023 – mei 2026 om (weinig +0,68R, veel +0,18R). Vervalt.
+
+**T, BTC-trend, vastgelegd vóór de meting in 1.3 en vóór 2018–2019:** instappen van 1.3 op BTC in vijf groepen naar netto koopdruk (agressieve koop min verkoop) in de 4 uur ervoor, grenzen uit 2020–2022:
+
+| Koopdruk 4 uur ervoor | 1 (laag) | 2 | 3 | 4 | 5 (hoog) |
+|---|---|---|---|---|---|
+| 2020–2022, hoge kosten | +0,02R | −0,23R | +0,43R | +0,14R | +0,73R |
+| 2023–2026, zelfde grenzen | +0,06R | −0,10R | +0,82R | +0,61R | +0,56R |
+
+- Met alleen de koersbeweging in die 4 uur is er geen vast patroon (−0,13/+0,39/+0,16/+0,01/+0,67R en −0,04/+0,68/+0,81/+0,23/+0,37R). Hier voegt orderflow dus wél iets toe. Ik zag de controlejaren al vóór deze regel, dus die tellen niet als schone toets.
+- **Regel K:** een BTC-trendinstap (ook bijkopen) alleen als z over 4 uur ≥ 0,9 is (som van de delta gedeeld door de spreiding van de 24 uur ervoor × wortel van het aantal balken).
+- **Schone toets:** 2018–2019 met de koop/verkoop-cijfers van Binance spot (nog niet bekeken). Eis: instappen onder de grens slechter dan erboven.
+- **In 1.3:** vaste eisen (alle vijf metingen beter, zwakste jaar minstens +3 van 61, hoogstens 1% verloren). Buren 0,5 en 1,3, en 8 en 24 uur, moeten dezelfde kant op wijzen.
+- **Uitkomst schone toets K op 2018–2019 (spot):** onder de grens +0,365R (49 instappen), erboven +0,655R (190). Juiste kant, in beide jaren, maar veel te weinig instappen om iets te bewijzen (t 0,6). Met spotcijfers verdwijnt het verschil bovendien in 2023–2026 (−0,14R); met futurescijfers is het +0,52R (t 2,7) in 2020–2022 en +0,69R (t 2,5) in 2023–2026.
+- **Tweede schone toets, vastgelegd vóór het kijken:** dezelfde trendregel en dezelfde grens (4 uur, 0,9) op ETH en de tien munten van ronde 95 met hun eigen futurescijfers, 2020–2022 en 2023–2026 apart. Eis: boven min onder positief bij minstens 8 van de 11 munten over de hele tijd, en gemiddeld positief in beide perioden.
+
+**Uitkomst L op de andere munten:** vóór kosten positief bij 9 van de 11 (eis 8), dus het effect is echt. Maar klein: gemiddeld +0,06R vóór kosten en +0,01R na hoge kosten in 2023–2026. Alleen BTC, ETH en SOL houden iets over.
+**Uitkomst K op de andere munten:** boven min onder positief bij 6 van de 11 (eis 8), gemiddeld +0,08R in 2020–2022 en +0,01R in 2023–2026. **Niet gehaald.** Wat bij BTC te zien is, is dus waarschijnlijk toeval of iets van BTC alleen.
+
+**Twee laatste delen, vastgelegd vóór het kijken**
+
+- **M. Drukte-index BTC:** drie maten voor "te veel handelaren met hefboom aan één kant" samen, elk als z over 30 dagen en even zwaar: long/short-verhouding (afwijking van 72 uur), premie van de future op spot (gemiddelde 1 uur) en koopdruk op futures min spot (4 uur). Kiesjaren sept 2020 – 2022 (daar is de richting tegen de massa al gezien), controle 2023–2026. Handelsregel gelijk aan L. Alleen verder als hij op de kiesjaren beter is dan L alleen (t 5,2).
+- **O. Het orderboek zelf, BTC:** openbaar vanaf 2023. Verschil tussen klaarstaande koop- en verkooporders binnen 1, 2 en 5% van de koers, gemiddeld over 5 minuten, 1 en 4 uur, als z over 30 dagen. Kiezen op 2023–2024, controleren op 2025 – nov 2026. Eis: t ≥ 3 bij hoge kosten op de kiesjaren en beide jaren positief, daarna controle met t ≥ 1,65 en beide jaren positief.
+
+
+**S als filter, vastgelegd vóór de controlejaren:** op 2014–2022 (hoge kosten, 1.893 instappen) verdient het Azië-onderdeel alleen iets als de koopdruk in Shanghai (01:00–01:55 UTC) sterk dezelfde kant op wijst: laagste derde −0,08R, midden −0,12R, hoogste derde +0,09R (rang-t 3,0). Regel **SA**: Azië-instap tussen 02:00 en 08:00 UTC alleen bij z × richting boven de grens van dat hoogste derde; zonder Shanghai-dag gewoon door. Ook half risico in plaats van overslaan. Goudtrend met dagdruk of open posities: geen verband (rang-t 0,1 tot 1,7).
+**Uitkomst SA:** draait om op 2023–2026 (hoogste derde +0,11R, laagste +0,20R, midden +0,29R). Vervalt. Bijvangst: op Chinese feestdagen (Shanghai dicht, ongeveer 18 werkdagen per jaar) verliest het Azië-onderdeel, −0,33R in 2014–2022 (118 instappen) en −0,12R in 2023–2026 (57). Achteraf gevonden; regel **SD** = die dagen geen Azië-instap.
+
+### Uitkomst ronde 105: orderflow sniping brengt 85% niet dichterbij
+
+Alle cijfers en de herkomst van de bestanden: `info/ronde105-orderflow.txt`. Code: map `flow/`, opties `massa` en `meta` in `o2/p38.cjs`.
+
+| Deel | Kiesjaren | Getoetst | Haalt de eis |
+|---|---|---|---|
+| A–G op BTC, alle echte trades | 2020–2022 | 136 | 0 |
+| A–G op ETH, alle echte trades | 2020–2022 | 136 | 0 |
+| A–E op Nasdaq-future, geschatte delta | 2016–2022 | 192 | 0 |
+| A–E op goud, orderflow uit quotes (twee manieren) | mei 2021 – 2022 | 192 | 0 |
+| Ter informatie: goud, echte trades op Binance | dec 2025 – nov 2026 | 128 | 0 |
+| Ter informatie: Nasdaq (QQQ), echte trades op Binance | apr – nov 2026 | 256 | 0 |
+| O. Orderboek BTC | 2023–2024 | 216 | 0 |
+| S. Goudfutures Shanghai, los en als filter | 2014–2022 | 29 | 0 |
+| L. Tegen de massa, BTC | sept 2020 – 2022 | 24 | wel, maar controle net niet (2025 −0,08R) |
+| K. Koopdruk vóór BTC-instap | 2020–2022 | 1 regel | wel op BTC, niet op 11 andere munten |
+
+- **Nasdaq (vraag van Cas):** futures zijn de juiste plek, want alleen daar is de orderflow echt. Maar de beste regel (uitbraak met agressie) houdt op de Nasdaq +0,08R over vóór kosten en +0,02R erna (1.685 trades, 2016–2022). Met acht maanden echte Nasdaq-trades op Binance haalt ook niets de eis, en het Nasdaq-orderboek daar voorspelt niets.
+- **Orderboek BTC:** voorspelt de komende 1 tot 4 uur echt (rangcorrelatie 0,08 en 0,07, in alle vier de halfjaren; klok nagemeten). Twee derde daarvan is gewoon terugveren van de koers. Na hoge kosten komt geen van de 216 varianten boven t 1,5. Goud (Binance, 1 jaar): zwak verband met de komende 4 uur (0,05), sterke standen leveren niets op.
+- **M. Drukte-index:** op de kiesjaren t 4,6, onder de vooraf genoemde 5,2 (op precies dezelfde koersen haalt L 4,2 tot 4,5). Ter informatie op 2023–2026: +0,02R, t 1,1. **Het massa-effect is na 2022 grotendeels verdwenen:** samenhang met de komende 4 uur van −0,05 naar 0,00.
+
+**In 1.3, geslaagde starts binnen 90 dagen (183 per jaar):**
+
+| Variant | 2023 | 2024 | 2025 | 2026 | MT5 x3 | OANDA hoog | Oud hoog | Oud x3 |
+|---|---|---|---|---|---|---|---|---|
+| **1.3** | 75 | 81 | 151 | 78 | 352 | 317 | 163 | 132 |
+| L op BTC, gewicht 0,5 | 84 | 80 | 156 | 83 | 358 | 321 | 149 | 119 |
+| L op BTC en ETH, 0,5 | 54 | 81 | 141 | 70 | 271 | 312 | 149 | 118 |
+| K, grens 0,5 | 90 | 80 | 151 | 74 | 359 | 324 | 206 | 147 |
+| K, grens 0,9 | 88 | 77 | 144 | 76 | 344 | 307 | 197 | 122 |
+| K 0,5 met L 0,3 | 78 | 83 | 149 | 75 | 358 | 337 | 213 | 145 |
+| SD, geen Azië op Chinese feestdagen | 81 | 84 | 159 | 83 | 328 | 347 | 181 | 131 |
+
+- **Geen enkele variant haalt de eis.** Het zwakste jaar gaat hoogstens van 41% naar 44% (nodig: 85%). L en SD zakken op de oude jaren of bij x3. K met grens 0,5 is in alle vijf totalen iets beter, maar het zwakste jaar wordt 74 in plaats van 75, en op andere munten werkt de regel niet.
+- **Ruis:** SD slaat maar zo'n 14 instappen per jaar over en verschuift het totaal toch tussen −24 en +30 starts. Verschillen kleiner dan ongeveer 30 op 732 zeggen dus niets.
+- **Hoe lang duurt 85% dan wel?** 1.3 met hoge kosten, 61 starts: binnen 90 / 180 / 270 / 365 dagen in 2023 25/30/41/56, 2024 27/45/50/51, 2025 51/61/61/61. Tactiek 1.2 haalt binnen 1 jaar 56/61/61 (zie `OVERDRACHT.md`).
+- **Volglijst:** SD (logisch, vooraf bekend, maar te klein) en K op BTC.
+- **Grens van deze ronde:** echte trades van de CME (goud en Nasdaq) zijn alleen betaald te krijgen; ik had er één proefdag van. Limietorders in de wachtrij zijn niet na te bootsen, en bij FTMO handel je een CFD en niet het boek zelf.
+- **Los bevestigd door de andere sessie** (ronde 177, werkbranch, `Team-van-Wijk/onderzoek`): het volledige NQ-boek van 24 augustus 2026 nagebouwd en negen snipingregels getoetst met 10, 100 en 500 ms vertraging. Alle negen verliezen, ook zonder commissie. Eén dag, dus geen bewijs op zichzelf.
