@@ -25,6 +25,9 @@ header strong{font-size:18px;letter-spacing:-.2px}
 #kopjes{display:flex;gap:3px;border:1px solid var(--lijn);border-radius:12px;padding:3px;margin-left:8px}
 #kopjes button{border:0;background:none;padding:6px 18px;border-radius:9px;font-weight:600;color:var(--zacht);flex:1 0 auto}
 #kopjes [aria-pressed=true]{background:var(--ink);color:#0b1016}
+.inkantoor header .mid>svg,.inkantoor header strong{display:none}.inkantoor #kopjes{margin-left:0}
+/* zelfde randen als het kantoor */
+.inkantoor .mid{max-width:1540px;padding-inline:clamp(20px,3.3vw,62px)}@media(max-width:780px){.inkantoor .mid{padding-inline:17px}}
 #alarm{background:var(--mint);color:#08231a;position:sticky;top:0;z-index:5}
 #alarm .mid{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-block:10px;font-weight:600}
 #alarm button{background:#08231a;color:#eafff6;border:0;min-height:44px}

@@ -30,6 +30,7 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 | `breed/` | Ronde 99: ophalen en toetsen van 50+ markten (OANDA via Hugging Face, 5 minuten en dag, vanaf 2005). Koersen zelf staan niet in de repo |
 | `niveau/` | Ronde 100: forex vanaf 1971, vaak bezochte niveaus en orderblocks. Bouwt ook het geheugen voor `../forex-geheugen/` (`geheugen.cjs`, `kansen.py`, `groei.cjs`). Ronde 101: 1:3 met Fibonacci (`fibo.cjs`, `fibo.py`) |
 | `../forex-geheugen/` | Programma dat sterke niveaus en orderblocks van tien paren toont en meldt, met een live koers op pc en telefoon (alleen lezen, geen orders). Test: `node test/test.cjs` in die map |
+| `../kantoor/` | Kantoor V27.44 = `Snel Challenge` V27.43 plus het kopje Koers. `Programma/koers.cjs` start `../forex-geheugen/` als apart proces; in de zip staat dat programma in `Programma/koers/`. Tactieken en EA zijn gelijk |
 | `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en keten-test pagina → brug → nagebootste EA |
 | `../tactieken/1.0 funded/`, `../tactieken/1.1 challenge/` | Oudere opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
 | `../../Beste trade strategie/Snel Challenge/` (tactiek 1.3), `../../Beste trade strategie/Geen haast altijd slagen/` (tactiek 1.2) | De beste tactieken: kantoor + EA + `TACTIEK.md` |

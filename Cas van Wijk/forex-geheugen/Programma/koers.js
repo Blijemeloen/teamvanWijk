@@ -10,7 +10,7 @@ window.Koersblad=function(h){
   // kaarsen: uit MT5, of zonder MT5 de dagkoersen uit het geheugen
   function balken(p){
     const k=kaars[p],m=g(p),s=m.s;if(k&&k.frames&&k.frames[tf])return{balken:k.frames[tf],duur:K.DUUR[tf],na:k.verschuiving,live:true};
-    if(st.live&&!k)return null; // komt eraan
+    if(st.wacht||st.live&&!k)return null; // komt eraan
     return{balken:[...m.dagen,[s.dag,s.dop,s.dh,s.dl,s.dc]].map(x=>[x[0]*K.DAG,...x.slice(1)]),duur:K.DAG,na:0};
   }
   async function haalKaarsen(p){
@@ -34,7 +34,7 @@ window.Koersblad=function(h){
     feit.push(['Gemiddelde dag',getal(m.s.at/m.pip)+' pips']);if(!k.live)feit.push(['Koers',k.wat]);
     zet($('lfeiten'),feit.map(([a,x])=>`<li>${a} <b>${h.esc(x)}</b></li>`).join(''));
     zet($('periode'),b&&!b.live?'':Object.entries(TF).map(([x,y])=>`<button type="button" data-tf="${x}" aria-pressed="${x===tf}">${y}</button>`).join(''));
-    $('melding').textContent=b&&!b.live?(st.live?'Je ziet dagkoersen uit het geheugen. De grafiek loopt live mee zodra er koersen zijn.':'Hier zie je dagkoersen. Live volgen kan met Forex-geheugen op je pc, en op je telefoon via de knop ‘Op je telefoon’ op de pc.'):'';
+    $('melding').textContent=st.wacht?'Live koers ophalen':b&&!b.live?(st.live?'Je ziet dagkoersen uit het geheugen. De grafiek loopt live mee zodra er koersen zijn.':'Hier zie je dagkoersen. Live volgen kan op je pc, onder Koers in Team van Wijk. Via de knop ‘Op je telefoon’ kijk je daar ook op je telefoon mee.'):'';
     if(!b){$('grafiek').innerHTML='';return;}
     window.tekenKaarsen($('grafiek'),$('tip'),{...h.basis(p),...b,atr:m.s.at,fijn:x=>fijn(p,x),pips:x=>getal(pips(p,x))});
     $('grafiek').setAttribute('aria-label',`Kaarsen van ${naam(p)}, ${TF[b.live?tf:'D1']}. ${zin(p)}`);
@@ -56,19 +56,21 @@ window.Koersblad=function(h){
   async function ronde(){
     if(bezig)return;bezig=true;clearTimeout(klokje);
     try{
-      const q=await haal('live'),p=st.paar,nu=JSON.stringify([q.q,q.kaarsen[p],q.versie,p]);st.live=true;
+      const q=await haal('live'),p=st.paar,nu=JSON.stringify([q.q,q.kaarsen[p],q.versie,p]);st.live=true;st.wacht=false;
       for(const[x,[b,a,c,t]]of Object.entries(q.q)){const v=st.koers[x];if(v&&v.live&&v.prijs!==b)pijl[x]=b>v.prijs?1:-1;st.koers[x]={prijs:b,laat:a,cijfers:c,t:t*1000,live:true,wat:'MT5 om '+h.klok(t*1000)};}
       if(moet||q.versie!==versie){moet=false;await h.haalStand();versie=q.versie;}
       if(kaars[p]?.tijd!==q.kaarsen[p])await haalKaarsen(p);bijwerken(p);
-      bron(q);if(nu!==vorige&&!document.hidden){vorige=nu;h.teken();}
+      bron(q);if(nu!==vorige&&!weg()){vorige=nu;h.teken();}
     }catch(e){
-      if(e.code===404)return false; // deze pagina staat ergens anders, zonder het programma
-      if(!st.live){st.live=true;h.teken();}
-      meld(e.code===401?'De code klopt niet meer. Scan de QR-code op je pc opnieuw.':h.sleutel?'Geen contact met je pc. Staat Forex-geheugen daar nog aan?':'Geen contact met het programma. Staat het START-venster nog open?',false);
+      const eerst=st.wacht||!st.live;st.wacht=false;if(e.code===404){h.teken();return false;} // deze pagina staat ergens anders, zonder het programma
+      if(eerst){st.live=true;h.teken();}
+      meld(e.code===401?'De code klopt niet meer. Scan de QR-code op je pc opnieuw.':h.sleutel?'Geen contact met je pc. Staat het START-venster daar nog open?':'Geen contact met het programma. Staat het START-venster nog open?',false);
     }finally{bezig=false;}
-    klokje=setTimeout(ronde,document.hidden?5000:1000);return true;
+    klokje=setTimeout(ronde,weg()?5000:1000);return true;
   }
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.live)ronde();});
+  // niet in beeld: ander tabblad, of een ander kopje in het kantoor. Zodra je terug bent meteen weer de laatste koers
+  function weg(){return document.hidden||!innerWidth;}
+  let was=false;const terug=()=>{const w=weg();if(was&&!w&&st.live)ronde();was=w;};document.addEventListener('visibilitychange',terug);addEventListener('resize',terug);
 
   // meekijken op de telefoon: alleen op de pc zelf in te stellen
   async function mee(aan){

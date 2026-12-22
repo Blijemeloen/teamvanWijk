@@ -7,12 +7,14 @@ const bew={lees(k,s){try{return JSON.parse(localStorage.getItem('fxgeheugen-'+k)
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const naam=p=>p.slice(0,3)+'/'+p.slice(3),cijfers=p=>p.endsWith('JPY')?2:4,getal=(x,d=0)=>x.toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
 const datum=(d,jaar=true)=>new Date(d*864e5).toLocaleDateString('nl-NL',{day:'numeric',month:'short',...(jaar?{year:'numeric'}:{}),timeZone:'UTC'}),klok=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
-const st={paar:PAREN.includes(bew.lees('paar'))?bew.lees('paar'):'EURUSD',periode:PER[bew.lees('periode')]?bew.lees('periode'):'05',kop:bew.lees('kop')||(location.protocol==='http:'?'koers':'geheugen'),g:{},vast:{},koers:{},dag:{},zones:{},keus:{},log:[],live:false,mcp:null,gezien:new Set(bew.lees('gezien',[]))};
+const st={paar:PAREN.includes(bew.lees('paar'))?bew.lees('paar'):'EURUSD',periode:PER[bew.lees('periode')]?bew.lees('periode'):'05',kop:bew.lees('kop')||(location.protocol==='http:'?'koers':'geheugen'),g:{},vast:{},koers:{},dag:{},zones:{},keus:{},log:[],live:false,wacht:location.protocol==='http:',mcp:null,gezien:new Set(bew.lees('gezien',[]))};
 // alleen verversen als er iets verandert, en de toetsenbordfocus houden
 const zet=(el,html)=>{
   if(el._h===html)return;const a=document.activeElement,s=el.contains(a)?['p','per','tf','kop','kies'].filter(k=>a.dataset[k]).map(k=>`[data-${k}="${a.dataset[k]}"]`)[0]:'';
   el.innerHTML=el._h=html;if(s)el.querySelector(s)?.focus({preventScroll:true});
 };
+// in het kantoor van Team van Wijk (kopje Koers) staan logo en naam al bovenin
+const inKantoor=location.search==='?kantoor';if(inKantoor)document.documentElement.classList.add('inkantoor');
 // op de telefoon staat de sleutel in de link van de QR-code. Hij blijft in het adres staan, zodat hij ook op je startscherm werkt
 const sleutel=location.protocol==='http:'?(location.hash.match(/^#sleutel=([\w-]{32})$/)||[])[1]||bew.lees('sleutel',''):'';if(sleutel)bew.zet('sleutel',sleutel);
 async function haal(route){const r=await fetch(route,{cache:'no-store',headers:sleutel?{Authorization:'Bearer '+sleutel}:{},signal:AbortSignal.timeout?.(6000)});if(!r.ok)throw Object.assign(Error(route),{code:r.status});return r.json();}
@@ -116,11 +118,12 @@ const los=()=>setTimeout(()=>{druk=0;if(later)teken();},0);
 addEventListener('pointerdown',()=>druk=Date.now(),true);for(const x of['pointerup','pointercancel','dragend'])addEventListener(x,los,true);
 const LEGENDA={koers:'<li><i style="background:#e6eef3"></i>Omhoog</li><li><i style="background:#7d93a7"></i>Omlaag</li>',geheugen:'<li><i style="background:var(--mint);width:10px;height:10px;border-radius:50%"></i>Draaide op het gekozen niveau</li>'};
 function teken(){
+  if(!innerWidth)return; // staat in het kantoor achter een ander kopje
   if(Date.now()-druk<2000){later=true;return;}later=false;tekenParen();
   const live=st.kop==='koers';$('live').hidden=!live;$('kop').hidden=$('sub').hidden=live;
   zet($('kopjes'),[['koers','Koers'],['geheugen','Geheugen']].map(([x,t])=>`<button type="button" data-kop="${x}" aria-pressed="${x===st.kop}">${t}</button>`).join(''));
   if(!g(st.paar))return;
-  $('koersform').hidden=koers(st.paar).live;if(!st.live)$('bron').textContent='Geheugen tot en met '+datum(g(st.paar).s.dag);
+  $('koersform').hidden=koers(st.paar).live||st.wacht;if(!st.live&&!st.wacht)$('bron').textContent='Geheugen tot en met '+datum(g(st.paar).s.dag);
   if(live)blad.teken();else{$('melding').textContent='';tekenKaart();if($('alarm').hidden)document.title='Forex-geheugen';}
   zet($('legenda'),LEGENDA[live?'koers':'geheugen']+'<li><i style="background:var(--niveau)"></i>Sterk niveau</li><li><i style="background:var(--blok)"></i>Vers, sterk orderblock</li><li>Tik in de grafiek om een prijs te kiezen</li>');
   tekenLadder();tekenNiveau();tekenBoek();if(document.activeElement!==$('koers'))$('koers').value=tekst(st.paar,koers(st.paar).prijs);
@@ -133,6 +136,7 @@ function alarm(e){
   const z=e.soort==='niveau'&&zones(e.paar).find(z=>e.k>=z.k1-1&&e.k<=z.k2+1),waar=e.soort==='niveau'?`sterk niveau ${tekst(e.paar,z?z.prijs:e.k*K.G*K.pipVan(e.paar))}: hier draaide de prijs ${z?z.n:+e.n} keer`:`een vers ${esc(e.tf)}-orderblock op ${tekst(e.paar,e.l)} – ${tekst(e.paar,e.h)}`;
   $('alarmtekst').textContent=`${klok(e.t)} ${naam(e.paar)} raakt ${waar}`;$('alarm').hidden=false;$('alarmkijk').onclick=()=>{st.keus[e.paar]=e.soort==='niveau'?{k:e.k}:{blok:{l:e.l,h:e.h}};kiesPaar(e.paar);$('alarm').hidden=true;teken();};
   document.title='● '+naam(e.paar)+' op niveau';piep();
+  if(inKantoor)parent.postMessage({koersmelding:$('alarmtekst').textContent},'http://127.0.0.1:18764');
   if('Notification'in window&&Notification.permission==='granted')try{new Notification(naam(e.paar)+' op niveau',{body:$('alarmtekst').textContent});}catch{}
 }
 $('alarmweg').onclick=()=>{$('alarm').hidden=true;teken();};

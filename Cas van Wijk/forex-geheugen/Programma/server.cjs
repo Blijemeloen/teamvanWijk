@@ -10,7 +10,8 @@ const opslag=path.join(process.env.LOCALAPPDATA||appdata,'ForexGeheugen');
 const PAGINA={'/':['index.html','text/html']};
 for(const f of['kern.js','grafiek.js','koers.js','pagina.js',...['kansen',...PAREN].map(p=>`geheugen/${p}.js`)])PAGINA['/'+f]=[f,'text/javascript'];
 PAGINA['/icoon.png']=['icoon.png','image/png'];
-const stand={};let log=[],bezig=false,versie=Date.now(),live={tijd:0,verbonden:false,q:{}};
+const KANTOOR='http://127.0.0.1:18764'; // het Team van Wijk-kantoor op deze pc mag de pagina onder Koers tonen, verder niemand
+const stand={};let log=[],klaar=false,bezig=false,versie=Date.now(),live={tijd:0,verbonden:false,q:{}};
 
 async function bewaar(naam,data){
   const f=path.join(opslag,naam),tmp=f+'.tmp';await fs.mkdir(opslag,{recursive:true});
@@ -65,19 +66,19 @@ async function koersen(){
 async function kaarsen(p){
   try{const f=path.join(bron,p+'.txt'),t=(await fs.stat(f)).mtimeMs,q=K.leesKaarsen(await fs.readFile(f,'utf8'));return q?{tijd:t,...q}:{tijd:0};}catch{return{tijd:0};}
 }
-const KOP={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Vary':'Accept-Encoding',
-  'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"};
+const kop=kader=>({'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Vary':'Accept-Encoding',
+  'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors "+kader});
 const vast=new Map; // pagina's en geheugen, ingepakt voor de telefoon
 // lokaal: de pc zelf. Anders de telefoon: de pagina mag, maar gegevens alleen met de sleutel (mag)
 async function bedien(req,res,{host,mag,lokaal}){
-  const klein=/\bgzip\b/.test(req.headers['accept-encoding']||''),GZ={'Content-Encoding':'gzip'};
+  const KOP=kop(lokaal?KANTOOR:"'none'"),klein=/\bgzip\b/.test(req.headers['accept-encoding']||''),GZ={'Content-Encoding':'gzip'};
   const stuur=(code,type,data,extra)=>{res.writeHead(code,{...KOP,'Content-Type':type.startsWith('image')?type:type+'; charset=utf-8','Cache-Control':'no-store',...extra});res.end(data);};
   const json=x=>{const t=JSON.stringify(x);if(klein&&t.length>1400)stuur(200,'application/json',zlib.gzipSync(t),GZ);else stuur(200,'application/json',t);};
   try{
     if(req.headers.host!==host)return stuur(403,'text/plain','Gebruik http://'+host);
     const url=new URL(req.url,'http://'+host),route=url.pathname,f=PAGINA[route];
     if(lokaal&&route==='/telefoon'&&req.method==='POST'){
-      if(req.headers.origin!==origin||!/^application\/json\b/.test(req.headers['content-type']||''))return stuur(403,'text/plain','Alleen vanuit het programma zelf.');
+      if(req.headers.origin!=='http://'+host||!/^application\/json\b/.test(req.headers['content-type']||''))return stuur(403,'text/plain','Alleen vanuit het programma zelf.');
       let t='';for await(const x of req){t+=x;if(t.length>200)return stuur(413,'text/plain','Te lang.');}
       let aan;try{aan=JSON.parse(t).aan;}catch{}if(typeof aan!=='boolean')return stuur(400,'text/plain','Onbekende keuze.');
       return json(await telefoon.zet(aan));
@@ -97,20 +98,22 @@ async function bedien(req,res,{host,mag,lokaal}){
     stuur(404,'text/plain','Onbekende pagina.');
   }catch(e){if(!res.headersSent)stuur(500,'text/plain','Er ging iets mis.');else res.end();console.error(e.message);}
 }
-const server=http.createServer((req,res)=>bedien(req,res,{host:'127.0.0.1:'+poort,lokaal:true}));
+// het kantoor opent de pagina via localhost: dan geeft de browser haar een eigen proces, los van de handel
+const server=http.createServer((req,res)=>klaar?bedien(req,res,{host:(req.headers.host==='localhost:'+poort?'localhost:':'127.0.0.1:')+poort,lokaal:true}):res.writeHead(503,{'Content-Type':'text/plain; charset=utf-8'}).end('Het geheugen laadt nog.'));
 const telefoon=require('./telefoon.cjs')({bedien,bewaar,lees});
 server.on('error',e=>{console.error(e.code==='EADDRINUSE'?'Forex-geheugen draait al. Open '+origin:e.message);process.exit(1);});
-(async()=>{
-  for(const p of PAREN)await laad(p);
-  log=await lees('logboek.json')||[];await ronde();
-  const aantal=PAREN.filter(p=>stand[p].prijs).length;
-  server.listen(poort,'127.0.0.1',async()=>{
-    const mee=await telefoon.start();
+// eerst de poort, dan pas het geheugen: zo schrijven nooit twee programma's tegelijk in dezelfde bestanden
+server.listen(poort,'127.0.0.1',async()=>{
+  try{
+    for(const p of PAREN)await laad(p);
+    log=await lees('logboek.json')||[];await ronde();klaar=true;
+    const aantal=PAREN.filter(p=>stand[p].prijs).length,mee=await telefoon.start();
     console.log('Forex-geheugen | '+origin+' | Houd dit venster open.');if(mee.length)console.log('Je telefoon kan meekijken via '+mee.join(' en ')+'.');
     console.log(aantal?`Koersen uit MT5 voor ${aantal} van de ${PAREN.length} paren.`:'Nog geen koersen uit MT5. Zet MT5 aan met de EA TeamVanWijk en AlleenMeekijken op false. Het geheugen werkt ook zonder.');
-    setInterval(ronde,+process.env.FOREX_RONDE||5000);
+    setInterval(ronde,+process.env.FOREX_RONDE||5000);if(process.send)process.send('klaar');
     if(process.platform==='win32'&&process.argv.includes('--open')){
       const b=require('node:child_process').spawn('explorer.exe',[origin],{stdio:'ignore',detached:true});b.on('error',()=>console.log('Open zelf '+origin));b.unref();
     }
-  });
-})().catch(e=>{console.error(e.message);process.exit(1);});
+  }catch(e){console.error(e.message);process.exit(1);}
+});
+process.on('disconnect',()=>process.exit(0)); // gestart door het kantoor en dat is nu gesloten
