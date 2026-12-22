@@ -11,7 +11,7 @@ Bijgewerkt: 22 december 2026, versie 0.1.0. "Werkt" betekent hier: echt uitgevoe
 | Procedure van 16 stappen, 24 medewerkers, AI-brein, opleidingen, server | Werkt | 29 tests, plus een echte toets met qwen3:1.7b |
 | Dashboard, 22 pagina's | Werkt | Alle pagina's bekeken op pc- en telefoonformaat, met en zonder MT5. Sluiten van een trade, noodstop, grenzen, rapport en demo vrijgeven bediend |
 | INSTALLEREN, START, STOP, CONTROLE | Werken met Windows-Python 3.12 onder Wine op Linux | Schone installatie, dubbel starten, stoppen; alle tests ook daar geslaagd |
-| UPDATE | Bijwerken zelf getest | Niet het hele .bat-bestand op Windows |
+| UPDATE | Bijwerken getest met een zip uit git | Het downloaden van GitHub zelf kon hier niet worden getest |
 
 ## GitHub-projecten
 

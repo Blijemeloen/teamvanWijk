@@ -147,8 +147,12 @@ def werk_bij(zip_pad=None, doel=None):
     if zip_pad is None:
         print("Nieuwste versie ophalen van GitHub (Blijemeloen/teamvanWijk). Dit kan een paar minuten duren...")
         zip_pad = werk / "nieuw.zip"
-        with urllib.request.urlopen(BRON, timeout=60) as a, open(zip_pad, "wb") as f:
-            shutil.copyfileobj(a, f)
+        try:
+            with urllib.request.urlopen(BRON, timeout=60) as a, open(zip_pad, "wb") as f:
+                shutil.copyfileobj(a, f)
+        except OSError as e:
+            print(f"Downloaden lukte niet ({e}). Er is niets veranderd. Haal de zip anders zelf op via github.com/Blijemeloen/teamvanWijk, knop Code, Download ZIP.")
+            return 1
     nieuw = werk / "nieuw"
     with zipfile.ZipFile(zip_pad) as z:
         for i in z.infolist():
@@ -165,6 +169,7 @@ def werk_bij(zip_pad=None, doel=None):
         return 1
     oud = inst.THUIS / "backups" / f"programma-{VERSIE}-{time.strftime('%Y%m%d-%H%M%S')}"
     shutil.copytree(doel, oud, ignore=shutil.ignore_patterns("startdata", "node_modules", "__pycache__"))
+    shutil.rmtree(doel / "web/dist", ignore_errors=True)
     shutil.copytree(nieuw, doel, dirs_exist_ok=True)
     print(f"Bijgewerkt. De vorige versie staat in {oud}")
     return 0
