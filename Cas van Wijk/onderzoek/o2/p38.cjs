@@ -68,9 +68,10 @@ let volF=()=>1;if(c.volT){const v=c.volT,S=require('./p96.cjs').series(v.id),T=S
   if(i>=20){const W=v.ref==='ma20'?20:(v.W||250),w=X.slice(Math.max(0,i-W),i).slice().sort((a,b)=>a-b);const n=v.ref==='ma20'?w.reduce((a,b)=>a+b,0)/w.length:w[w.length>>1];f=Math.min(v.hi??1.5,Math.max(v.lo??.5,Math.pow(n/X[i],v.p??1)))}
   memo.set(d,f);return f}}
 const shF=t=>{if(!sh)return 1;const d=Math.floor(t/DAY);return sh.get(d)===0?(c.eg??.3):(c.eu??1)};
-const remF=b=>b<94?(c.rn??.1):b<96?.25:b<98?.4:b<99.5?.7:1;
+// Ronde 91: b1/b2 = eigen remstappen [98-99,5 | 96-98 | 94-96 | onder 94] voor fase 1 en fase 2.
+const remF=(b,target)=>{const R=(target===5?c.b2:c.b1)||[.7,.4,.25,c.rn??.1];return b<94?R[3]:b<96?R[2]:b<98?R[1]:b<99.5?R[0]:1};
 // inhaalregel: voortgang over het totale doel (15%) tegen verstreken tijd van de D dagen; achter → risico × (1 + a × achterstand), max mx. Rem gaat voor.
-const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true,one:!!c.one};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t})=>{const rm=volF(t)*(c.rem?remF(c.one&&c.trail!==0?100+bal-Math.max(100,o._hb??100):bal):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
+const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true,one:!!c.one};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t})=>{const rm=volF(t)*(c.rem?remF(c.one&&c.trail!==0?100+bal-Math.max(100,o._hb??100):bal,target):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
 if(c.ledger){
  require('./p81.cjs').ledger(P,at,mko,endT,c);
  process.exitCode=0;

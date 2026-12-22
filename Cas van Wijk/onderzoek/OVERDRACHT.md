@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg vanaf 33 in `onderzoek-vanaf-33.md`, t/m ronde 74).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg vanaf 33 in `onderzoek-vanaf-33.md`, t/m ronde 92).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -10,7 +10,8 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 - Markt: XAU/USD (plus BTCUSD als tweede markt in het pakket). Beoordeel **alleen 2023 en later**.
 - FTMO 2-Step, 10k-account, hefboom 1:100. Fase 1 +10%, fase 2 +5%. Dagverlies 5%, max verlies 10% (statisch).
   Minstens 4 handelsdagen per fase. FTMO zelf heeft geen tijdslimiet.
-- **Hoofddoel: beide fases samen binnen 90 kalenderdagen** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**.
+- **Hoofddoel sinds 2026-12-22: beide fases samen binnen 1 jaar** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**. Bouw daarvoor door op **tactiek 1.2**.
+  Binnen 90 dagen mag sneller, maar is geen eis meer (het oude hoofddoel; tactiek 1.3 is daar de beste).
   Einddoel 55/61 en elk jaar positief bij hogere kosten. Maximaal 0,90% gepland risico per trade.
 - Funded: 3–4% per maand met een heel kleine kans om de account kwijt te raken.
 - Rapporteer kort, in het Nederlands, als tabel: **Jaar | Voorheen | Nieuw | Percentage**. Noem het zwakste jaar en de beperkingen.
@@ -62,6 +63,21 @@ Opties van `p38.cjs` (JSON, gebruik `0.8` en niet `.8`): `r` risico, `D` dagen, 
 Uitkomst per jaar = aantal van de 61 verspreide starts dat beide fases haalt. "verlies" = deel van de starts dat de account kwijtraakt.
 
 ## 5. Huidige stand (hoge kosten, 61 starts per jaar)
+
+**Basis voor het 1-jaarsdoel: tactiek 1.2**
+
+| Jaar | 1 jaar, hoge kosten | 1 jaar, extra hoge kosten (x3) | 18 maanden, hoge kosten |
+|---|---|---|---|
+| 2023 | 56 | 46 | 61 |
+| 2024 | 61 | 57 | 61 |
+| 2025 | 61 | 61 | 61 (starts begin 2025) |
+| 2026 (starts jan–feb, tot 1 dec) | 61 | 20 | niet te meten |
+
+- 0 accounts verloren. Alle missers zijn tijd op, meestal in fase 2 onder de rem.
+- Bootstrap binnen 1 jaar: 79–83% (hoge kosten), 70–74% (x3). Binnen 2 jaar 95–96%.
+- Afgewezen als verbetering: mildere rem (ronde 91), extra markt US100/US500/zilver/ETH (ronde 92), leren welke trades werken (ronde 90, op 1.3).
+
+**Oudere vergelijking**
 
 | Jaar | 1.1 binnen 90 d | 1.2 binnen 90 d | 1.2 max 1 jaar | Percentage (1.2, 90 d) |
 |---|---|---|---|---|

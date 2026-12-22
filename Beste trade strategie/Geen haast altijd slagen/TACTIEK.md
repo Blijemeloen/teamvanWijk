@@ -17,5 +17,6 @@ Zonder deadline = max 1 jaar; 2026: starts jan–mrt, tot 1 dec 2026. Hoge koste
 
 ## Beperkingen
 - 3× kosten: 46/57/61/20. 2026 is in feite één marktperiode (overlappende starts).
-- Bootstrap (4000 paden): binnen 1 jaar 81–83% (gelijk aan 1.1), verloren 0,0%.
+- Bootstrap (4000 paden, nagerekend in ronde 91): binnen 1 jaar 79–83%, bij 3× kosten 70–74%, binnen 2 jaar 95–96%, verloren 0,0–0,1%.
+- Binnen 18 maanden: 61/61 voor starts in 2023, 2024 en begin 2025 (3× kosten 49/58/61).
 - Binnen 90 dagen geen verbetering. EA 2.23 niet gecompileerd in dit onderzoek: eerst demo.

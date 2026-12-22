@@ -524,3 +524,44 @@
 - **Ruis:** willekeurig schuiven met het risico geeft al 24–30, 37–52 en 20–29 starts. Een verschil van 2 tot 4 starts is dus geen bewijs. Dat geldt ook voor de kleine winst van US100 (ronde 75/78) en van lagere doelen (ronde 88).
 - **Bovengrens:** zelfs met vooraf weten welke trades winnen (risico ×1,5 of ×0,5) komt 2026 op 49/61, onder de 52. Trades kiezen of wegen binnen dit pakket haalt 85% in 2026 dus niet, met deze grenzen aan het risico.
 - **Beperking:** 2023 is alleen leerjaar. EURUSD ontbreekt vanaf augustus 2026.
+
+## Ronde 91 — Doorbouwen op 1.2 met 1 jaar als doel (Claude)
+
+**Nieuw doel van de gebruiker (2026-12-22):** beide fases binnen 1 jaar is goed. Basis is tactiek 1.2 (`Beste trade strategie/Geen haast altijd slagen`).
+
+**Opzet, vastgelegd vóór de test**
+
+- **Startpunt 1.2, 365 dagen:** high 56/61/61/61, x3 46/57/61/20. Alle missers zijn tijd op (x3: 7 in fase 1, 52 in fase 2), 0 accounts verloren. Starts in 2026 lopen van januari t/m februari, tot 1 december.
+- **Hefboom:** de rem na verlies (nu ×0,7/0,4/0,25/0,1 onder 99,5/98/96/94) per fase milder, en risico r en r2 0,70/0,85/1,00. Vijf remvormen per fase, samen 225 combinaties. Onderdelen, instap en uitstap blijven gelijk.
+- **Kiezen:** met blok-bootstrap op dagresultaten (`o2/p97.cjs`), op slagen binnen 365 dagen bij x3, met hoogstens 1,0% verloren accounts bij high en x3. Bij bijna gelijke uitkomst de zachtste wijziging.
+- **Kruiscontrole:** kiezen op dagen uit 2023–2024 en beoordelen op 2025–2026, en andersom.
+- **Slagen:** in de echte motor elk jaar minstens 52/61 bij high én x3, nergens slechter dan 1.2, buren ook goed, hoogstens 1% verloren.
+
+**Uitkomst ronde 91: afgewezen**
+
+- **Fout gevonden:** de toevalsgenerator in de oude bootstrapscripts (`p19`–`p37f`) herhaalt zich na circa 14.500 trekkingen. Hersteld in `p37f.cjs` en `p97.cjs`. De eerdere uitkomst verandert nauwelijks: 1.2 haalt binnen 1 jaar 82–83% (high) en 74% (x3), 0,0–0,1% verloren, binnen 2 jaar 95–96% (high). `p97` geeft 79% en 70%, omdat het filter daar al 60 dagen aanloop heeft.
+- **Gekozen volgens de regel:** alleen fase 2 iets milder (×0,85/0,6/0,4/0,2). Bootstrap 81/73%, verloren 0,4/0,8%. De kruiscontrole koos steeds andere varianten, met hoogstens 2–3 punten winst.
+- **Echte motor, 1 jaar:** high 54/61/61/61, x3 43/59/61/20, tegen 56/61/61/61 en 46/57/61/20 voor 1.2. Slechter in 2023, dus niet overnemen. Milder in fase 1 laat 2026 bij high terugvallen naar 29.
+- **Langer dan een jaar (1.2):** binnen 540 dagen high 61/61/61 en x3 49/58/61 (starts 2023, 2024 en begin 2025). Binnen 700 dagen 61/61 bij beide kosten (starts 2023 en 2024). Alle missers waren tijd op.
+- **Code:** opties `b1`/`b2` in `o2/p38.cjs`, invoer `o2/p38-ronde91-invoer.txt`.
+
+## Ronde 92 — Extra markt bij 1.2 met 1 jaar als doel (Claude)
+
+**Opzet vooraf:** 1.2 plus één trendmarkt (N96 X24, zelfde regel als BTC): US100, US500, zilver of ETH, gewicht 0,1/0,2/0,35. Slagen: elk jaar ≥52/61 bij high én x3 binnen 1 jaar, nergens slechter dan 1.2, buurgewichten ook goed, hoogstens 1% verloren.
+
+**Uitkomst ronde 92: afgewezen**
+
+| Extra markt (gewicht 0,1 / 0,2 / 0,35) | Zwakste jaar high | Zwakste jaar x3 | 2026 bij x3 |
+|---|---|---|---|
+| Geen (1.2) | 56 | 20 | 20 |
+| US100 | 57 / 50 / 43 | 20 / 20 / 10 | 20 / 20 / 10 |
+| US500 | 57 / 56 / 56 | 20 / 12 / 21 | 20 / 12 / 21 |
+| Zilver | 56 / 53 / 28 | 21 / 23 / 23 | 21 / 23 / 23 |
+| ETH | 53 / 55 / 35 | 20 / 51 / 14 | 20 / 57 / 14 |
+
+- Niemand haalt ≥52 bij high én x3. ETH 0,2 (x3 53/51/61/57) staat alleen: beide buren vallen terug naar 14–20.
+- 2026 springt per kleine wijziging tussen 10 en 61. De starts liggen in januari en februari en lopen door dezelfde markt, dus 2026 telt in feite als één waarneming. Niet op afstellen.
+- US100 en US500 zijn futures tot 21 oktober 2026 met geschatte kosten.
+- Invoer: `o2/p38-ronde92-invoer.txt`.
+
+**Vervolg:** 1.2 blijft de basis voor het 1-jaarsdoel. Open punt is niet de kans op verlies (0%), maar tijd: 2023 en 2026 bij x3. Beoordeel nieuwe ideeën op 365 en 540 dagen, high en x3, met `p37f`/`p97` ernaast.
