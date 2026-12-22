@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md` en `onderzoek-vanaf-100.md`, t/m ronde 106).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md`, `onderzoek-vanaf-100.md` en `onderzoek-vanaf-107.md`, t/m ronde 107).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -12,10 +12,11 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 - Sinds 22 december 2026 ook aandacht voor **forex** (euro, dollar, yen): alles onthouden wat er aan koersen is en melden als de prijs op een vaak bezocht niveau of orderblock komt. Daarvoor is het programma `../forex-geheugen/`.
 - FTMO 2-Step, 10k-account, hefboom 1:100. Fase 1 +10%, fase 2 +5%. Dagverlies 5%, max verlies 10% (statisch).
   Minstens 4 handelsdagen per fase. FTMO zelf heeft geen tijdslimiet.
-- **Hoofddoel: beide fases samen binnen 90 dagen** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**. Beste tactiek daarvoor is **1.3**. Dit doel is nog niet gehaald (53% met hoge kosten, zwakste jaar 41%).
+- **Hoofddoel: beide fases samen binnen 90 dagen** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**. Beste tactiek daarvoor is **1.3**. Dit doel is nog niet gehaald (53% met hoge kosten, zwakste jaar 41%). Met een nieuwe challenge na elk verlies (hoogstens vijf, ronde 107) is het 85% samen, zwakste jaar 70%.
   Einddoel 55/61 en elk jaar positief bij hogere kosten. Maximaal 0,90% gepland risico per trade.
   Binnen 1 jaar is **1.2** de beste (sectie 5); Cas wil dat die bewaard blijft.
-- **Niet inbouwen zonder een duidelijk ja van Cas:** 1.4, 1.4b, "1.5" (het risicoplan van ronde 103), weekgrens, en de proefregels K, L en SD.
+- **Niet inbouwen zonder een duidelijk ja van Cas:** 1.4, 1.4b, "1.5" (het risicoplan van ronde 103), de herstart van ronde 107, meerdere rekeningen naast elkaar, een grens per idee, weekgrens, en de proefregels K, L en SD.
+- **Rekeningtype bij FTMO: Standard, niet Swing** (ronde 107). Swing heeft te weinig hefboom voor 1.3 en sinds 17 december 2026 in sommige landen zwaardere eisen (fase 2 6%, dagverlies 3%). Oudere teksten die Swing aanraden gaan over een andere tactiek.
 - Funded: 3–4% per maand met een heel kleine kans om de account kwijt te raken.
 - Rapporteer kort, in het Nederlands, als tabel: **Jaar | Voorheen | Nieuw | Percentage**. Noem het zwakste jaar en de beperkingen.
 - Geen liveorders of brokerverbinding vanuit het onderzoek. Een echte demobevestiging blijft apart.
@@ -66,6 +67,8 @@ bash checks/fund-run.sh checks/fund-e2e4.cjs      # keten-test 1.2 (Playwright n
 ```
 
 Praktijk nabootsen (ronde 106): geef `p38.cjs` een `prak` mee, bijvoorbeeld `{"r":1,"r2":0.8,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"starts":183,"prak":{"lot":10000,"rond":0.5,"min":0.25}}`. Alle opties staan bovenaan `o2/praktijk.cjs`, alle uitkomsten in `info/ronde106-praktijk.txt`.
+
+Nieuwe challenge na een verlies (ronde 107): `{"r":1,"r2":1,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"starts":183,"wacht":2,"idee":{"max":2},"poging":{"K":5,"b":1.25}}` geeft 153/155/183/128. `poging` = hoogstens K rekeningen na elkaar (vast risico `b` of een berekend `plan` uit `o2/p107.cjs`), `wacht` = dagen controle tussen de fases, `idee` = grens (`max`) en marge (`hef`) per markt en richting, `wknd` = dicht voor het weekend, `dl` en `dagbal` = andere daggrens, `btcfase` en `anders` = afgewezen proeven. Uitkomsten in `info/ronde107-herstart.txt`, losse narekening in `info/ronde107-keten.cjs`.
 
 Opties van `p38.cjs` (JSON, gebruik `0.8` en niet `.8`): `r` risico, `D` dagen, `cost` (`real`/`high`/`x3`), `cap`, `rem`, `aw`/`tw`/`bw` (gewichten Azië/trend/BTC), `tu`/`ts`/`ttf` (trend-eenheden/stap/tijdframe), `ef`/`eg` (filter: venster en factor; de schaduw bestaat alleen als `ef` gezet is), `eu` (risico verhogen in goed regime), `bs`/`eth`/`gs` (BTC-short, ETH, goud-short), `y26` (2026-starts meetellen), `hz` (bv. `[365,730,1095]`: geslaagd per termijn, met `D` als langste).
 
@@ -138,9 +141,11 @@ Ronde 105 (vraag van Cas): orderflow sniping op BTC, ETH, goud en de Nasdaq-futu
 
 Ronde 106 (vraag van Cas: "Verbeter alles"): (A) het kantoor week live af van de test; nagebootst haalde V27.45 21–24% van de starts in plaats van 53%. Grootste oorzaken: afronden van lots op een kleine rekening, het leerfilter, en gemiste of late instappen. V27.46 herstelt dat tot 48–53%. (B) Twee tot vier challenges naast elkaar: kans op minstens één geslaagde stijgt in het zwakste jaar van 41% naar 52–63%, maar alleen met het risicoplan van ronde 103, en 85% wordt niet gehaald. (C) Indexen, valuta en startmaand als eigen rekening: afgewezen.
 
+Ronde 107 (1.3, 90 dagen): na een verloren rekening meteen een nieuwe challenge, op vast risico 1,25 keer 1.3 en zonder rem. Met de FTMO-regels van nu 84/85/100/70% (samen 85%), in de praktijk 73–83%, op 2018–2022 55%. Prijs: 46% van de eerste rekeningen gaat verloren, gemiddeld 1,8 challenges; met één challenge is het niet beter dan 1.3. Een tweede en derde rekening op indexen en valuta brengen elk jaar op MT5 boven 85%, maar niet op x3 en OANDA, en kosten 4 tot 7 challenges per start. Afgewezen: BTC short of niets in dalende fases (halvering, MVRV, Fear & Greed, stablecoins), indexen met DIX, GEX en VIX3M, de andere kant op als 1.3 uit vorm is, meer markten in dezelfde rekening, lager risico in fase 2.
+
 ## 7. Volgende stap (open)
 
-**Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. Let op vanaf welke dag V27.46 draait: trades van V27.45 weken af van de test (ronde 106). (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? Het oudere plan hieronder is achterhaald door ronde 99.
+**Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. Let op vanaf welke dag V27.46 draait: trades van V27.45 weken af van de test (ronde 106). (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? (4) Voor elke aankoop bij FTMO het bestelformulier nalezen: doel fase 2 en dagverlies kunnen per land verschillen (ronde 107). Het oudere plan hieronder is achterhaald door ronde 99.
 
 Update ronde 24–26. Controleer beschikbaarheid met `node o2/p44.cjs`. De vijf extra markten zijn bij deze controle niet beschikbaar en blijven op verzoek buiten de simulatie. Gebruik voor de toets met vier afzonderlijke instapdagen per fase `node o2/p38.cjs '{"ef":60,"eg":0.5,"D":90,"strictDays":true}'`. Dit laat de simulatie bij vroeg doelbereik doorhandelen tot beide eisen tegelijk gelden. De originele instellingen en de geleverde tactieken zijn ongewijzigd. De BTC-impuls uit ronde 25–26 is afgewezen.
 
