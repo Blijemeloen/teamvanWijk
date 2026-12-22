@@ -239,3 +239,83 @@ Alle cijfers: `info/ronde102-weekgrens.txt`. Invoer voor `o2/p38.cjs`: `wk` (pro
 | 2018–2022 apart | 54 | 57 | 38 |
 
 De echte agenda heeft minder nieuwsdagen, dus het echte effect is waarschijnlijk kleiner. De nieuwsregel maakt 1.3 in deze test niet beter; hij beschermt tegen uitschieters en ruime spreads rond nieuws, en die zitten niet in de koersen van deze test.
+
+## Ronde 103: 1.3 binnen 90 dagen, risico per moment, meer snelheden en Londen (Claude)
+
+**Opzet, vastgelegd vóór de uitkomst**
+
+- **A. Risicostuur.** 1.3 haalt 47% van de starts niet, steeds door tijd en nooit door verlies. De vaste rem kijkt niet naar de resterende dagen. Bereken daarom met dynamisch programmeren het beste risico per fase, stand (stap 0,5%), resterende dagen en resultaatlijn (aan of uit). Keuze per instap: 0, 0,1, 0,25, 0,5, 0,75, 1 of 1,25 keer het risico van fase 1, nooit boven 0,90% per trade. Een verloren rekening telt als −L geslaagde start, L = 0,5, 1 of 2.
+  - Leren op dagresultaten van 2018–2022, toetsen op 2023–2026. Daarna andersom. Leren en toetsen dus nooit op dezelfde jaren.
+- **B. Meer snelheden.** In plaats van bijkopen op één kanaal krijgt elke eenheid een eigen kanaallengte. BTC: 48, 96 en 192 uur. Goud: 24, 48, 96 en 192 uur. Zelfde risico per eenheid, zelfde uitstap. Los en samen.
+- **C. Londen-uitbraak** (ronde 97) op gewicht 0,4 naast 1.3. Gewicht 0,8 is al bekend: 28/29/40/29 en 75 van 305 op de oude jaren.
+- **D. Samen:** wat in A, B of C beter is, in één pakket.
+- **Vijf metingen:** MT5 2023–2026 hoog en x3, OANDA/Binance 2023–2026 hoog, OANDA/Binance 2018–2022 hoog en x3.
+- **Overnemen alleen als** het totaal in alle vijf metingen minstens gelijk is aan 1.3, het zwakste jaar op MT5 (hoog) minstens 3 starts beter is, geen jaar op MT5 meer dan 3 starts verliest, en hoogstens 1% van de rekeningen verloren gaat.
+
+**Tussenstand ronde 103 (vastgelegd vóór het vervolg).** De stuurtabel van A is op alle vijf metingen beter binnen 90 dagen. Maar de laagste stand is in de helft van de starts ongeveer 91, vlak boven de verliesgrens, en binnen 1 jaar slagen er minder dan bij 1.3 (179 tegen 197 van 244). "0% verloren" verbergt dus rekeningen die vastzitten op −9%.
+
+- **A2. Ook later slagen telt.** Zelfde berekening, maar wie na 90 dagen nog leeft krijgt a keer de kans om binnen 1 jaar alsnog te slagen (a = 0,5, 0,75 of 0,9). Straf L = 1. Na dag 90 geldt het plan voor de rest van het jaar.
+- **Eis A2:** binnen 90 dagen in alle vijf metingen minstens gelijk aan 1.3 en samen op MT5 (hoog) minstens 5 procentpunt beter; binnen 1 jaar niet minder dan 1.3 op MT5 en op de oude jaren; hoogstens 1% verloren op MT5. De laagste stand wordt apart gemeld.
+
+### Uitkomst ronde 103: sneller kan, maar het kost veiligheid
+
+Alle cijfers: `info/ronde103-risicostuur.txt`. Code: `o2/p103.cjs`, opties `leer`, `stuur`, `regel`, `snT`, `snB` en `starts` in `o2/p38.cjs`.
+
+**Stuurtabel voor alleen 90 dagen (L = 2), per testjaar geleerd zonder dat jaar en het jaar erna.** 183 starts per jaar.
+
+| Jaar | 1.3 | Stuurtabel |
+|---|---|---|
+| 2023 | 75 (41%) | 108 (59%) |
+| 2024 | 81 (44%) | 81 (44%) |
+| 2025 | 151 (83%) | 163 (89%) |
+| 2026 | 78 (43%) | 89 (49%) |
+| Samen MT5 hoog | 53% | 60% |
+| Samen MT5 x3 | 48% | 58% |
+| OANDA/Binance 2023–2026 | 43% | 52% |
+| Oud 2018–2022 hoog / x3 | 18% / 14% | 32% / 30% |
+
+- **Echt effect:** tabellen uit 2018–2022, 2018–2020 of 2020–2022 zijn op 2023–2026 ook beter (405 tot 444 van 732, 1.3: 385). Straf 2, 3 en 5 geven hetzelfde. Zonder straf gaat de helft van de rekeningen verloren.
+- **Blok-bootstrap** (6.000 paden, dagresultaten 2023–2026): 1.3 38%, tabel uit oude jaren 53%, vuistregel 48–51%.
+- **Wat de tabel doet:** ongeveer 0,75 keer risico tot 6% verlies in plaats van al afremmen bij 0,5%; gas terug vanaf 2,5% voor het doel; wachten als de resultaatlijn uit vorm is en er nog veel dagen over zijn.
+- **De prijs:** na 90 dagen staat 25% van de rekeningen (182 van 732) onder 92, dus bijna op de verliesgrens. Bij 1.3 is dat 1 rekening. Doorgaan tot 1 jaar: 1.3 haalt 81%, de stuurtabel 70%. Op de oude jaren gaat 2,5% echt verloren (1.3: 1,0%).
+- **Vier echte instapdagen per fase:** 433 tegen 372. **Echte kosten** (vuistregel): 435 tegen 405.
+- **A2, later slagen telt mee:** a = 0,25 geeft 55% binnen 90 dagen en 73% binnen 1 jaar; a = 0,5 54% en 77%; a = 0,75 53% en 79%. Elke stap veiliger kost de winst binnen 90 dagen.
+- **Hogere vloer** (`v` = 2): 55–56% binnen 90 dagen en 2% onder 92, maar bij x3 en op OANDA ongeveer gelijk aan 1.3 en binnen 1 jaar slechter.
+- **B. Meer snelheden:** afgewezen (goud 128, BTC 128, samen 116; 1.3: 129).
+- **C. Londen op 0,4:** totaal gelijk (129). Samen met de stuurtabel 446–450 bij hoog, maar niet beter bij OANDA en de oude jaren, en 2025 zakt. Niet toegevoegd.
+- **Oordeel:** geen vervanger van 1.3. Van de vooraf gestelde eisen haalt de stuurtabel "beter in alle vijf metingen" en "geen jaar slechter", maar niet "hoogstens 1% verloren" op de oude jaren en niet "zwakste jaar 3 starts beter" (2024 blijft 44%). A2 haalt de eis op 1 jaar niet. Wel een eerlijke keuze voor wie snelheid boven veiligheid zet. Niet ingebouwd.
+- **85% in elk jaar** blijft buiten bereik: ook met het beste risicoplan blijft het zwakste jaar 44%.
+
+## Ronde 104: opening range breakout (Claude)
+
+**Vraag van Cas:** is opening range breakout (ORB) iets voor 1.3? Dat is: het bereik van de eerste minuten na een beursopening afwachten en meegaan met de uitbraak.
+
+**Al getest en afgevallen:** bereik van 30 minuten bij Londen, COMEX en New York op negen markten (ronde 94), eerste 5-minutenkaars op indexen en olie 2007–2022 (ronde 99), vier vormen op goud bij New York (rondes 149 en 168–171). De Londen-uitbraak uit het Aziatische bereik (ronde 97) was de enige die in oude en nieuwe jaren positief bleef.
+
+**Opzet, vastgelegd vóór de uitkomst**
+
+- **Nieuw:** filters en bevestiging. Alle combinaties van:
+  - opening: Tokio, Londen, COMEX, New York (BTC: ook middernacht UTC);
+  - bereik: 5, 15, 30 of 60 minuten (BTC vanaf 15);
+  - doel: 1,5R, 3R of het einde van de dag;
+  - filter: geen, met de dagtrend mee, bovengemiddelde handel in het bereik, smal bereik, of alleen in de richting van de eerste beweging;
+  - instap: direct op de rand, of pas na een slot erbuiten.
+- **Stop:** andere kant van het bereik. Eén trade per dag, instap binnen 3 uur, dicht aan het einde van de dag.
+- **Kiezen op oude koersen:** goud 2007–2022, BTC 2018–2022, US100 2007–2022. Eis bij hoge kosten: t minstens 3, beide helften positief, en positief bij x3.
+- **Controle op 2023–2026, één keer:** positief bij hoog en x3, en minstens 3 van de 4 jaren positief bij hoog.
+- **Daarna pas** naast 1.3 in de challenge-toets.
+
+### Uitkomst ronde 104: opening range breakout afgewezen
+
+Alle cijfers: `info/ronde104-orb.txt`. Code: `scalp/orb.cjs`. De handel springt op de gebruikte openingsminuten omhoog, dus de tijden kloppen.
+
+| Markt, oude jaren | Varianten | Winst bij echte kosten | Winst bij hoge kosten | Winst bij x3 | Haalt de eis |
+|---|---|---|---|---|---|
+| Goud 2007–2022 | 480 | 235 | 70 | 12 | 0 |
+| BTC 2018–2022 | 270 | 101 | 48 | 19 | 0 |
+| US100 2007–2022 | 240 | 66 | 10 | 0 | 0 |
+
+- **Beste op goud:** Londen, bereik 30 minuten, meer handel dan normaal, vasthouden tot het einde van de dag: +0,157R, t 2,65. De eis was 3, en bij 480 pogingen is 2,65 niet bijzonder.
+- **Ter informatie op 2023–2026** (niets haalde de eis, dus geen echte controle): die variant +0,058R, t 0,56, bij x3 nul, en 2023 en 2024 negatief. Van de tien beste oude varianten komt er geen boven t 0,6.
+- **Online:** een vooraf vastgelegde studie met 225 varianten op futures (2010–2026) vindt na kosten niets (SSRN 7428398). Op goudfutures 2008–2026 verlies over 4.716 trades (thinridge.io). Een nabouw van het bekende QQQ-artikel houdt alleen winst op het fonds zelf en vrijwel niets op futures (tradeassay.com).
+- **Oordeel:** niet naast 1.3 getest en niet inbouwen.

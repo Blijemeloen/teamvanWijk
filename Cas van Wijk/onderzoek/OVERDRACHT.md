@@ -127,6 +127,10 @@ Ronde 101 (idee van Cas): 1:3 met Fibonacci (38,2/50/61,8/78,6%, stop voorbij he
 
 Ronde 102 (vraag van Cas): weekgrens van 2, 3, 4 of 5% (geen nieuwe orders tot maandag, of ook alles sluiten) op 1.3, 1.2 en 1.0. Geen verbetering: minder geslaagde starts bij 2–4%, geen verschil bij 5%, en niet minder verloren rekeningen in 2023–2026.
 
+Ronde 103 (1.3, 90 dagen): risicoplan per moment, berekend uit andere jaren (`o2/p103.cjs`). Binnen 90 dagen 60% in plaats van 53% (MT5, 183 starts per jaar) en beter op alle vijf metingen, maar na 90 dagen staat 25% van de rekeningen vlak boven de verliesgrens en binnen 1 jaar slaagt 70% in plaats van 81%. Geen vervanger; keuze voor de gebruiker (snelheid of veiligheid). Vijf mildere versies geven die winst weer weg. Trendeenheden op verschillende snelheden en Londen op 0,4: geen verbetering.
+
+Ronde 104 (vraag van Cas): opening range breakout met filters op goud, BTC en US100, 990 varianten. Geen enkele haalt de eis op de oude jaren.
+
 ## 7. Volgende stap (open)
 
 **Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? Het oudere plan hieronder is achterhaald door ronde 99.

@@ -1,0 +1,43 @@
+Ronde 104 opening range breakout. Gekozen op oude jaren, high kosten.
+
+XAU 480 varianten | winst bij echte kosten 235 | hoog 70 | x3 12
+Londen 30m dag volume rand         n 1912 R 0.157 t 2.65 x3 0.075 helften 0.245/0.065
+Tokio 60m dag trend slot           n 1761 R 0.150 t 2.32 x3 0.072 helften 0.362/-0.042
+Londen 30m dag volume slot         n 1838 R 0.116 t 2.21 x3 0.052 helften 0.188/0.043
+Tokio 60m dag smal rand            n 2206 R 0.140 t 1.96 x3 0.034 helften 0.363/-0.080
+Londen 60m dag trend rand          n 2514 R 0.088 t 1.95 x3 0.009 helften 0.205/-0.034
+Tokio 60m dag smal slot            n 2129 R 0.117 t 1.89 x3 0.027 helften 0.317/-0.072
+Tokio 60m dag trend rand           n 2447 R 0.110 t 1.77 x3 -0.002 helften 0.365/-0.097
+Londen 60m dag volume rand         n 1823 R 0.082 t 1.71 x3 0.019 helften 0.149/0.012
+Londen 15m dag volume rand         n 1906 R 0.118 t 1.70 x3 0.024 helften 0.246/-0.014
+Londen 15m dag volume slot         n 1864 R 0.104 t 1.67 x3 0.025 helften 0.178/0.028
+Londen 30m dag trend slot          n 2001 R 0.083 t 1.56 x3 0.015 helften 0.165/-0.003
+Londen 60m dag volume slot         n 1676 R 0.071 t 1.55 x3 0.021 helften 0.108/0.031
+
+BTC5 270 varianten | winst bij echte kosten 101 | hoog 48 | x3 19
+NewYork 60m 3R volume rand         n 829 R 0.070 t 1.66 x3 0.040 helften -0.052/0.149
+NewYork 60m 1.5R volume rand       n 829 R 0.052 t 1.51 x3 0.008 helften -0.080/0.138
+Middernacht 15m dag trend slot     n 905 R 0.154 t 1.41 x3 0.059 helften 0.252/0.083
+Middernacht 60m dag geen rand      n 1723 R 0.078 t 1.35 x3 0.012 helften 0.126/0.046
+NewYork 60m dag volume rand        n 829 R 0.061 t 1.29 x3 0.030 helften -0.014/0.109
+Middernacht 60m dag trend rand     n 1104 R 0.099 t 1.28 x3 0.037 helften 0.167/0.050
+NewYork 15m dag volume rand        n 867 R 0.126 t 1.26 x3 0.048 helften 0.142/0.116
+NewYork 30m dag volume rand        n 849 R 0.077 t 1.23 x3 0.028 helften 0.002/0.128
+NewYork 30m 3R volume rand         n 849 R 0.060 t 1.20 x3 0.018 helften -0.151/0.204
+Middernacht 60m dag smal rand      n 992 R 0.100 t 1.19 x3 0.025 helften 0.119/0.087
+NewYork 30m dag kaars slot         n 1016 R 0.055 t 0.96 x3 0.005 helften 0.067/0.048
+Middernacht 60m dag trend slot     n 786 R 0.076 t 0.90 x3 0.036 helften 0.085/0.070
+
+US100 240 varianten | winst bij echte kosten 66 | hoog 10 | x3 0
+NewYork 30m dag kaars rand         n 3351 R 0.015 t 0.72 x3 -0.019 helften 0.028/0.002
+NewYork 30m 3R kaars rand          n 3351 R 0.012 t 0.61 x3 -0.023 helften 0.022/0.002
+NewYork 5m dag volume rand         n 1964 R 0.019 t 0.42 x3 -0.027 helften 0.056/-0.017
+NewYork 5m dag kaars slot          n 2632 R 0.013 t 0.41 x3 -0.034 helften 0.028/-0.002
+NewYork 5m 3R kaars slot           n 2632 R 0.007 t 0.25 x3 -0.039 helften 0.012/0.002
+NewYork 15m dag kaars slot         n 2690 R 0.003 t 0.13 x3 -0.031 helften 0.000/0.006
+Londen 60m dag volume rand         n 1821 R 0.007 t 0.13 x3 -0.057 helften 0.007/0.006
+NewYork 15m 3R kaars slot          n 2690 R 0.002 t 0.07 x3 -0.032 helften 0.003/0.000
+NewYork 5m dag geen rand           n 4119 R 0.002 t 0.06 x3 -0.056 helften -0.040/0.044
+NewYork 60m 3R kaars rand          n 2956 R 0.000 t 0.01 x3 -0.032 helften -0.007/0.007
+NewYork 30m 1.5R kaars rand        n 3351 R -0.000 t -0.01 x3 -0.031 helften 0.008/-0.008
+NewYork 60m dag kaars rand         n 2956 R -0.001 t -0.06 x3 -0.033 helften -0.007/0.005
