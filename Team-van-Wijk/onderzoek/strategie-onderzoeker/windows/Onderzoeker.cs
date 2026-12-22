@@ -56,7 +56,8 @@ class App:Form {
  bool single,waiting;
  int saved,repeats,tries;
  DateTime until,next;
- Pages pages;
+ Interval plan;
+ readonly NumericUpDown every=new NumericUpDown(),delay=new NumericUpDown();
  static string TitleOf(IntPtr h){
   StringBuilder t=new StringBuilder(1024);GetWindowText(h,t,t.Capacity);return t.ToString();
  }
@@ -80,7 +81,7 @@ class App:Form {
   c.Text=text;c.SetBounds(12,y,326,h);Controls.Add(c);
  }
  public App(){
-  Text="Team van Wijk  |  Onderzoeker 2.1";TopMost=true;
+  Text="Team van Wijk  |  Onderzoeker 2.2";TopMost=true;
   Font=new Font("Segoe UI",10);StartPosition=FormStartPosition.Manual;Location=new Point(8,35);
   FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;MinimizeBox=false;
   ClientSize=new Size(350,568);BackColor=Color.FromArgb(16,31,47);ForeColor=Color.White;
@@ -89,7 +90,13 @@ class App:Form {
   Add(test,"2   Test en bewaar 1 PNG",124,36);
   Add(auto,"3   Start automatisch omhoog scrollen",165,38);
   Add(stop,"STOP   of beweeg buiten het kader",208,37);
-  Add(info,"Kies een gebied. De beelden blijven op deze pc. Gebruik alleen met toestemming.",255,83);
+  Add(new Label(),"Tikken per foto",252,25);Controls[Controls.Count-1].Width=118;Add(every,"",252,26);every.SetBounds(130,250,51,26);
+  every.Minimum=1;every.Maximum=20;every.Value=8;
+  Add(new Label(),"ms/tik",252,25);Controls[Controls.Count-1].SetBounds(192,252,65,25);
+  Add(delay,"",250,26);delay.SetBounds(257,250,81,26);
+  delay.Minimum=150;delay.Maximum=2000;delay.Increment=50;delay.Value=250;
+
+  Add(info,"Kies een gebied. Gebruik alleen met toestemming.",281,59);
   Add(count,"0 PNG-bestanden",341,24);
   Add(preview,"",368,140);preview.SizeMode=PictureBoxSizeMode.Zoom;
   Add(folder,"Open map met beelden",519,37);
@@ -110,18 +117,18 @@ class App:Form {
   test.Click+=delegate{Begin(true);};auto.Click+=delegate{Begin(false);};
   stop.Click+=delegate{End("Gestopt.");};
   folder.Click+=delegate{try{Process.Start("explorer.exe","\""+dir+"\"");}catch(Exception e){info.Text=e.Message;}};
-  timer.Interval=150;timer.Tick+=delegate{try{Step();}catch(Exception e){End("Fout: "+e.Message);}};
+  timer.Interval=50;timer.Tick+=delegate{try{Step();}catch(Exception e){End("Fout: "+e.Message);}};
   FormClosing+=delegate{timer.Stop();};
  }
  void Begin(bool one){
   single=one;waiting=true;until=DateTime.UtcNow.AddSeconds(12);
-  saved=repeats=tries=0;pages=new Pages(box.Width,box.Height);count.Text="0 PNG in deze reeks";
+  saved=repeats=tries=0;plan=new Interval((int)every.Value,(int)delay.Value);every.Enabled=delay.Enabled=false;count.Text="0 PNG in deze reeks";
   select.Enabled=test.Enabled=auto.Enabled=folder.Enabled=false;stop.Enabled=true;
   info.Text="Klik binnen 12 seconden op een lege plek in het kader in Discord. Laat de muis daar staan.";
   timer.Start();
  }
  void End(string text){
-  timer.Stop();pages=null;info.Text=text;select.Enabled=test.Enabled=auto.Enabled=true;
+  timer.Stop();plan=null;every.Enabled=delay.Enabled=true;info.Text=text;select.Enabled=test.Enabled=auto.Enabled=true;
   stop.Enabled=false;folder.Enabled=Directory.Exists(dir);
  }
  void Step(){
@@ -138,34 +145,31 @@ class App:Form {
   }
   if(!Safe()){End("Gestopt. Controleer muispositie, venster, titel en vrije zichtlijn naar het kader.");return;}
   if(now<next)return;
-  using(Bitmap image=new Bitmap(box.Width,box.Height,PixelFormat.Format24bppRgb)){
-   using(Graphics g=Graphics.FromImage(image))g.CopyFromScreen(box.Location,Point.Empty,box.Size);
-   if(!Safe()){End("Venster veranderd. Gestopt.");return;}
-   tries++;
-   byte[] page=pages.Push(Pages.Read(image));
-   repeats=pages.Still;
-   if(pages.Unknown>0){
-    if(pages.Unknown>=3){End("Overlap onduidelijk. Kies alleen scrollende berichten, zonder vaste balken. Maak het kader hoger.");return;}
-    info.Text="Overlap controleren. Scrollen tijdelijk gepauzeerd.";
-    next=DateTime.UtcNow.AddSeconds(1);return;
+  if(plan.Due){
+   using(Bitmap image=new Bitmap(box.Width,box.Height,PixelFormat.Format24bppRgb)){
+    using(Graphics g=Graphics.FromImage(image))g.CopyFromScreen(box.Location,Point.Empty,box.Size);
+    if(!Safe()){End("Venster veranderd. Gestopt.");return;}
+    tries++;
+    byte[] data;
+    using(MemoryStream ms=new MemoryStream()){image.Save(ms,ImageFormat.Png);data=ms.ToArray();}
+    if(plan.Changed(data)){
+     string path=Path.Combine(dir,"Beeld-"+(saved+1).ToString("000")+".png");
+     File.WriteAllBytes(path,data);
+     if(new FileInfo(path).Length!=data.Length)throw new IOException("Opslag mislukt.");
+     saved++;repeats=0;
+     Image old=preview.Image;preview.Image=new Bitmap(image);if(old!=null)old.Dispose();
+    }else repeats++;
    }
-   if(page!=null){
-    string path=Path.Combine(dir,"Beeld-"+(saved+1).ToString("000")+".png");
-    using(Bitmap output=pages.Render(page)){
-     output.Save(path,ImageFormat.Png);
-     if(new FileInfo(path).Length==0)throw new IOException("Opslag mislukt.");
-     saved++;
-     Image old=preview.Image;preview.Image=new Bitmap(output);if(old!=null)old.Dispose();
-    }
-   }
-   count.Text=saved+" PNG  |  Volgende pagina "+(100*pages.Pending/box.Height)+"%";
+   count.Text=saved+" PNG in deze reeks";
+   if(single){End("Test opgeslagen. Controleer het beeld via Open map. Start maakt een nieuwe map.");return;}
+   if(Rules.Limit(saved,repeats,tries)){End(repeats>=3?"Beeld verandert niet. Controleer de muispositie.":"Reeks klaar. Controleer de beelden.");return;}
   }
-  if(single){End("Test opgeslagen. Controleer het beeld via Open map. Start maakt een nieuwe map.");return;}
-  if(Rules.Limit(saved,repeats,tries)){End(repeats>=3?"Beeld verandert niet. Controleer of de muis boven de berichten staat.":"Reeks klaar. Controleer de beelden.");return;}
   if(!Safe()){End("Gestopt voor scrollen.");return;}
-  info.Text="Actief. Elke 2 seconden een scrollstap omhoog. Stop door de muis buiten het kader te bewegen.";
+  info.Text="Actief. Beweeg buiten het kader om te stoppen.";
   mouse_event(0x0800,0,0,120,UIntPtr.Zero);
-  next=DateTime.UtcNow.AddSeconds(2);
+  plan.Scrolled();
+  count.Text=saved+" PNG  |  Tik "+((plan.Steps-1)%plan.Every+1)+" van "+plan.Every;
+  next=DateTime.UtcNow.AddMilliseconds(plan.Delay);
  }
  [STAThread] static void Main(){
   SetProcessDPIAware();Application.EnableVisualStyles();Application.Run(new App());
