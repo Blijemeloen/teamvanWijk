@@ -125,6 +125,8 @@ Ronde 100 (forex, 2005–2026, tien paren): handelen op vaak bezochte niveaus, r
 
 Ronde 101 (idee van Cas): 1:3 met Fibonacci (38,2/50/61,8/78,6%, stop voorbij het begin of krap, drie groottes van beweging), met en zonder trend, sterk niveau of vers orderblock, en 1:3 op die niveaus zonder Fibonacci. 90 toetsen, geen enkele haalt de eis. 24–25 winnaars per 100, 27–28 nodig. Fibonacci-percentages doen het niet anders dan de percentages ernaast.
 
+Ronde 102 (vraag van Cas): weekgrens van 2, 3, 4 of 5% (geen nieuwe orders tot maandag, of ook alles sluiten) op 1.3, 1.2 en 1.0. Geen verbetering: minder geslaagde starts bij 2–4%, geen verschil bij 5%, en niet minder verloren rekeningen in 2023–2026.
+
 ## 7. Volgende stap (open)
 
 **Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? Het oudere plan hieronder is achterhaald door ronde 99.

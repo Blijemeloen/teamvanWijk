@@ -1,0 +1,143 @@
+Ronde 102. A = geen nieuwe orders tot maandag, B = ook alles sluiten. weg = rekening kwijt, diep = laagste stand fase 1 (slechtste 10% / midden), grens = keren per start dat de weekgrens ingreep.
+
+== 1.3, 90 dagen | 2023-2026 (MT5) | kosten high
+zonder  2023 25 weg 0 diep 93.6/95.7 grens 0 | 2024 27 weg 0 diep 93.7/96.1 grens 0 | 2025 51 weg 0 diep 94.6/97.8 grens 0 | 2026 26 weg 0 diep 92.9/95.1 grens 0 
+2% A    2023 18 weg 0 diep 93.8/95.5 grens 1.31 | 2024 26 weg 0 diep 93.7/95.8 grens 1.44 | 2025 48 weg 0 diep 94.8/97.8 grens 1.61 | 2026 27 weg 0 diep 93/95.5 grens 1.21 
+2% B    2023 20 weg 0 diep 94/95.8 grens 1.34 | 2024 26 weg 0 diep 93.7/96 grens 1.52 | 2025 44 weg 0 diep 95.2/97.4 grens 2 | 2026 27 weg 0 diep 93/95.5 grens 1.2 
+3% A    2023 19 weg 0 diep 93.7/95.2 grens 0.72 | 2024 25 weg 0 diep 93.7/96.1 grens 0.52 | 2025 51 weg 0 diep 94.6/97.8 grens 0.7 | 2026 26 weg 0 diep 92.9/95.1 grens 0.38 
+3% B    2023 19 weg 0 diep 93.7/95.4 grens 0.7 | 2024 25 weg 0 diep 93.7/96.1 grens 0.54 | 2025 50 weg 0 diep 94.7/97.8 grens 0.66 | 2026 26 weg 0 diep 92.9/95.1 grens 0.36 
+4% A    2023 22 weg 0 diep 93.6/95.6 grens 0.28 | 2024 27 weg 0 diep 93.7/96.2 grens 0.07 | 2025 49 weg 0 diep 94.6/97.8 grens 0.26 | 2026 26 weg 0 diep 92.9/95.1 grens 0.07 
+4% B    2023 21 weg 0 diep 93.7/95.4 grens 0.28 | 2024 26 weg 0 diep 93.7/96.1 grens 0.07 | 2025 47 weg 0 diep 94.6/97.8 grens 0.3 | 2026 26 weg 0 diep 92.9/95.1 grens 0.07 
+5% A    2023 25 weg 0 diep 93.6/95.6 grens 0.15 | 2024 27 weg 0 diep 93.7/96.1 grens 0 | 2025 51 weg 0 diep 94.6/97.8 grens 0.08 | 2026 26 weg 0 diep 92.9/95.1 grens 0 
+5% B    2023 25 weg 0 diep 93.6/95.6 grens 0.15 | 2024 27 weg 0 diep 93.7/96.1 grens 0 | 2025 51 weg 0 diep 94.6/97.8 grens 0.08 | 2026 26 weg 0 diep 92.9/95.1 grens 0 
+
+== 1.3, 90 dagen | 2023-2026 (MT5) | kosten x3
+zonder  2023 18 weg 0 diep 93.7/95 grens 0 | 2024 25 weg 0 diep 93.7/95.5 grens 0 | 2025 49 weg 0 diep 94.5/97.7 grens 0 | 2026 25 weg 0 diep 92.8/96 grens 0 
+2% A    2023 14 weg 0 diep 93.8/95 grens 1.44 | 2024 25 weg 0 diep 93.5/95.5 grens 1.54 | 2025 46 weg 0 diep 94.9/97.7 grens 1.51 | 2026 27 weg 0 diep 92.9/96.2 grens 1.3 
+2% B    2023 9 weg 0 diep 93.9/95.5 grens 1.41 | 2024 25 weg 0 diep 93.7/95.6 grens 1.48 | 2025 43 weg 0 diep 94.5/97.7 grens 1.46 | 2026 26 weg 0 diep 93/96.1 grens 1.25 
+3% A    2023 18 weg 0 diep 93.8/95.2 grens 0.61 | 2024 25 weg 0 diep 93.5/95.6 grens 0.62 | 2025 47 weg 0 diep 94.6/97.7 grens 0.62 | 2026 26 weg 0 diep 92.8/96 grens 0.38 
+3% B    2023 18 weg 0 diep 93.8/95.2 grens 0.67 | 2024 25 weg 0 diep 93.5/95.5 grens 0.64 | 2025 48 weg 0 diep 94.6/97.5 grens 0.62 | 2026 26 weg 0 diep 92.8/96 grens 0.34 
+4% A    2023 17 weg 0 diep 93.7/94.9 grens 0.33 | 2024 25 weg 0 diep 93.7/95.5 grens 0.13 | 2025 45 weg 0 diep 94.5/97.7 grens 0.28 | 2026 25 weg 0 diep 92.8/96 grens 0.07 
+4% B    2023 17 weg 0 diep 93.7/94.9 grens 0.39 | 2024 25 weg 0 diep 93.7/95.5 grens 0.13 | 2025 45 weg 0 diep 94.5/97.7 grens 0.28 | 2026 25 weg 0 diep 92.8/96 grens 0.07 
+5% A    2023 19 weg 0 diep 93.7/94.9 grens 0.15 | 2024 25 weg 0 diep 93.7/95.5 grens 0.03 | 2025 49 weg 0 diep 94.5/97.7 grens 0.08 | 2026 25 weg 0 diep 92.8/96 grens 0 
+5% B    2023 19 weg 0 diep 93.7/94.9 grens 0.15 | 2024 25 weg 0 diep 93.7/95.5 grens 0.03 | 2025 49 weg 0 diep 94.5/97.7 grens 0.11 | 2026 25 weg 0 diep 92.8/96 grens 0 
+
+== 1.3, 90 dagen | 2018-2022 (OANDA/Binance) | kosten high
+zonder  2018 1 weg 0 diep 93.7/94.8 grens 0 | 2019 20 weg 3 diep 93.3/94.5 grens 0 | 2020 17 weg 0 diep 94.5/96.8 grens 0 | 2021 13 weg 0 diep 93.6/94.8 grens 0 | 2022 3 weg 0 diep 93.6/94.2 grens 0 
+2% A    2018 1 weg 0 diep 93.7/95.2 grens 1.16 | 2019 20 weg 2 diep 93.3/94.8 grens 1.08 | 2020 16 weg 0 diep 93.9/97.5 grens 1.41 | 2021 14 weg 0 diep 93.5/94.8 grens 1.28 | 2022 3 weg 0 diep 93.6/94.4 grens 1.39 
+2% B    2018 1 weg 0 diep 93.8/95.2 grens 1.05 | 2019 16 weg 2 diep 93.4/94.8 grens 1.1 | 2020 16 weg 0 diep 94/96.7 grens 1.39 | 2021 9 weg 0 diep 93.6/94.5 grens 1.46 | 2022 3 weg 0 diep 93.7/94.4 grens 1.39 
+3% A    2018 1 weg 0 diep 93.8/94.9 grens 0.26 | 2019 20 weg 3 diep 93.3/94.4 grens 0.43 | 2020 18 weg 0 diep 94.2/96.8 grens 0.66 | 2021 13 weg 0 diep 93.6/94.9 grens 0.56 | 2022 3 weg 0 diep 93.6/94.2 grens 0.72 
+3% B    2018 1 weg 0 diep 93.8/95.2 grens 0.26 | 2019 19 weg 3 diep 93.3/94.4 grens 0.46 | 2020 17 weg 0 diep 94.2/96.8 grens 0.64 | 2021 12 weg 0 diep 93.5/95 grens 0.54 | 2022 3 weg 0 diep 93.6/94.2 grens 0.66 
+4% A    2018 1 weg 0 diep 93.8/94.8 grens 0.18 | 2019 20 weg 3 diep 93.3/94.5 grens 0.21 | 2020 18 weg 0 diep 94.5/96.6 grens 0.26 | 2021 13 weg 0 diep 93.6/94.8 grens 0.2 | 2022 3 weg 0 diep 93.6/94.2 grens 0.36 
+4% B    2018 1 weg 0 diep 93.7/94.9 grens 0.18 | 2019 19 weg 3 diep 93.3/94.5 grens 0.21 | 2020 18 weg 0 diep 94.5/96.6 grens 0.26 | 2021 13 weg 0 diep 93.6/94.5 grens 0.2 | 2022 3 weg 0 diep 93.6/94.2 grens 0.38 
+5% A    2018 1 weg 0 diep 93.7/94.8 grens 0.1 | 2019 20 weg 3 diep 93.3/94.5 grens 0.13 | 2020 17 weg 0 diep 94.5/96.8 grens 0.07 | 2021 13 weg 0 diep 93.6/94.8 grens 0.18 | 2022 3 weg 0 diep 93.6/94.2 grens 0.23 
+5% B    2018 1 weg 0 diep 93.8/94.8 grens 0.1 | 2019 16 weg 3 diep 93.3/94.5 grens 0.13 | 2020 18 weg 0 diep 94.5/96.8 grens 0.07 | 2021 13 weg 0 diep 93.6/94.4 grens 0.18 | 2022 3 weg 0 diep 93.6/94.2 grens 0.16 
+
+== 1.3, 90 dagen | 2018-2022 (OANDA/Binance) | kosten x3
+zonder  2018 0 weg 0 diep 93.5/94.3 grens 0 | 2019 20 weg 0 diep 93.3/94.3 grens 0 | 2020 10 weg 0 diep 94.3/96.5 grens 0 | 2021 10 weg 0 diep 93.2/94.3 grens 0 | 2022 3 weg 0 diep 93.4/94 grens 0 
+2% A    2018 0 weg 0 diep 93.6/94.5 grens 1.03 | 2019 20 weg 0 diep 93.3/94.9 grens 1.1 | 2020 9 weg 0 diep 93.8/96.4 grens 1.84 | 2021 9 weg 0 diep 93.3/94.3 grens 1.36 | 2022 3 weg 0 diep 93.5/94.1 grens 1.51 
+2% B    2018 0 weg 0 diep 93.6/94.5 grens 1.05 | 2019 16 weg 0 diep 93.3/94.8 grens 1.23 | 2020 10 weg 0 diep 93.8/96.4 grens 1.72 | 2021 10 weg 0 diep 93.4/94.3 grens 1.44 | 2022 3 weg 0 diep 93.5/94 grens 1.49 
+3% A    2018 0 weg 0 diep 93.5/94.4 grens 0.21 | 2019 19 weg 0 diep 93.3/94.6 grens 0.46 | 2020 9 weg 0 diep 93.9/96.4 grens 0.9 | 2021 7 weg 0 diep 93.3/94.3 grens 0.57 | 2022 3 weg 0 diep 93.4/94 grens 0.69 
+3% B    2018 0 weg 0 diep 93.5/94.4 grens 0.21 | 2019 17 weg 0 diep 93.3/94.6 grens 0.48 | 2020 10 weg 0 diep 94.1/96.5 grens 0.89 | 2021 10 weg 0 diep 93.2/94.3 grens 0.56 | 2022 3 weg 0 diep 93.4/94 grens 0.67 
+4% A    2018 0 weg 0 diep 93.5/94.4 grens 0.11 | 2019 20 weg 0 diep 93.3/94.3 grens 0.2 | 2020 9 weg 0 diep 94.3/96.3 grens 0.41 | 2021 10 weg 0 diep 93.2/94.3 grens 0.21 | 2022 3 weg 0 diep 93.5/94 grens 0.36 
+4% B    2018 0 weg 0 diep 93.5/94.4 grens 0.11 | 2019 18 weg 0 diep 93.3/94.3 grens 0.2 | 2020 9 weg 0 diep 93.9/96.5 grens 0.36 | 2021 10 weg 0 diep 93.2/94.3 grens 0.21 | 2022 3 weg 0 diep 93.5/94 grens 0.36 
+5% A    2018 0 weg 0 diep 93.5/94.4 grens 0.07 | 2019 20 weg 0 diep 93.3/94.3 grens 0.05 | 2020 10 weg 0 diep 94.3/96.5 grens 0.15 | 2021 10 weg 0 diep 93.2/94.3 grens 0.1 | 2022 3 weg 0 diep 93.5/94 grens 0.25 
+5% B    2018 0 weg 0 diep 93.5/94.4 grens 0.07 | 2019 18 weg 0 diep 93.3/94.3 grens 0.05 | 2020 10 weg 0 diep 94.3/96.5 grens 0.16 | 2021 10 weg 0 diep 93.2/94.3 grens 0.1 | 2022 3 weg 0 diep 93.5/94 grens 0.18 
+
+== 1.2, 1 jaar | 2023-2026 (MT5) | kosten high
+zonder  2023 56 weg 0 diep 93.7/96.3 grens 0 | 2024 61 weg 0 diep 94.5/96.7 grens 0 | 2025 61 weg 0 diep 95.7/98 grens 0 | 2026 61 weg 0 diep 93.3/93.4 grens 0 
+2% A    2023 56 weg 0 diep 93.8/95.9 grens 2.28 | 2024 60 weg 0 diep 94.5/96.7 grens 1.33 | 2025 61 weg 0 diep 95.8/98.1 grens 1.69 | 2026 61 weg 0 diep 93.3/93.4 grens 0.92 
+2% B    2023 56 weg 0 diep 93.9/96.2 grens 2.3 | 2024 59 weg 0 diep 94.5/96.5 grens 1.44 | 2025 61 weg 0 diep 95.7/98.1 grens 1.54 | 2026 61 weg 0 diep 93.2/93.4 grens 0.85 
+3% A    2023 56 weg 0 diep 93.7/96.3 grens 0.8 | 2024 61 weg 0 diep 94.5/96.7 grens 0.25 | 2025 61 weg 0 diep 95.7/98 grens 0.36 | 2026 61 weg 0 diep 93.3/93.4 grens 0.1 
+3% B    2023 56 weg 0 diep 93.7/96.5 grens 0.8 | 2024 61 weg 0 diep 94.5/96.7 grens 0.26 | 2025 61 weg 0 diep 95.7/98 grens 0.39 | 2026 61 weg 0 diep 93.3/93.4 grens 0.1 
+4% A    2023 56 weg 0 diep 93.7/96.3 grens 0.13 | 2024 61 weg 0 diep 94.5/96.7 grens 0.08 | 2025 61 weg 0 diep 95.7/98 grens 0 | 2026 61 weg 0 diep 93.3/93.4 grens 0 
+4% B    2023 56 weg 0 diep 93.7/96.3 grens 0.13 | 2024 61 weg 0 diep 94.5/96.7 grens 0.08 | 2025 61 weg 0 diep 95.7/98 grens 0 | 2026 61 weg 0 diep 93.3/93.4 grens 0 
+5% A    2023 56 weg 0 diep 93.7/96.3 grens 0 | 2024 61 weg 0 diep 94.5/96.7 grens 0.02 | 2025 61 weg 0 diep 95.7/98 grens 0 | 2026 61 weg 0 diep 93.3/93.4 grens 0 
+5% B    2023 56 weg 0 diep 93.7/96.3 grens 0 | 2024 61 weg 0 diep 94.5/96.7 grens 0.02 | 2025 61 weg 0 diep 95.7/98 grens 0 | 2026 61 weg 0 diep 93.3/93.4 grens 0 
+
+== 1.2, 1 jaar | 2023-2026 (MT5) | kosten x3
+zonder  2023 46 weg 0 diep 93.7/96.2 grens 0 | 2024 57 weg 0 diep 94.2/96.3 grens 0 | 2025 61 weg 0 diep 95.6/97.6 grens 0 | 2026 20 weg 0 diep 93.4/93.5 grens 0 
+2% A    2023 31 weg 0 diep 93.8/95.7 grens 2.2 | 2024 52 weg 0 diep 94.2/96.3 grens 1.3 | 2025 61 weg 0 diep 95.7/98.1 grens 1.62 | 2026 21 weg 0 diep 93.4/93.5 grens 1.03 
+2% B    2023 29 weg 0 diep 93.8/95.6 grens 2.34 | 2024 53 weg 0 diep 94.3/95.6 grens 1.21 | 2025 61 weg 0 diep 95.8/98 grens 1.54 | 2026 23 weg 0 diep 93.4/93.5 grens 0.82 
+3% A    2023 47 weg 0 diep 93.7/96.2 grens 0.84 | 2024 57 weg 0 diep 94.2/96.3 grens 0.26 | 2025 61 weg 0 diep 95.6/97.9 grens 0.49 | 2026 20 weg 0 diep 93.4/93.5 grens 0.11 
+3% B    2023 46 weg 0 diep 93.8/96.1 grens 0.9 | 2024 56 weg 0 diep 94.2/96.5 grens 0.26 | 2025 61 weg 0 diep 95.6/97.7 grens 0.56 | 2026 20 weg 0 diep 93.4/93.5 grens 0.11 
+4% A    2023 46 weg 0 diep 93.7/96.2 grens 0.13 | 2024 57 weg 0 diep 94.2/96.3 grens 0.1 | 2025 61 weg 0 diep 95.6/97.6 grens 0.02 | 2026 20 weg 0 diep 93.4/93.5 grens 0 
+4% B    2023 46 weg 0 diep 93.7/96.1 grens 0.16 | 2024 57 weg 0 diep 94.2/96.3 grens 0.1 | 2025 61 weg 0 diep 95.6/97.7 grens 0.02 | 2026 20 weg 0 diep 93.4/93.5 grens 0 
+5% A    2023 46 weg 0 diep 93.7/96.2 grens 0 | 2024 57 weg 0 diep 94.2/96.3 grens 0.03 | 2025 61 weg 0 diep 95.6/97.6 grens 0 | 2026 20 weg 0 diep 93.4/93.5 grens 0 
+5% B    2023 46 weg 0 diep 93.7/96.2 grens 0 | 2024 57 weg 0 diep 94.2/96.3 grens 0.03 | 2025 61 weg 0 diep 95.6/97.6 grens 0 | 2026 20 weg 0 diep 93.4/93.5 grens 0 
+
+== 1.2, 1 jaar | 2018-2022 (OANDA/Binance) | kosten high
+zonder  2018 0 weg 0 diep 92.7/93.4 grens 0 | 2019 34 weg 0 diep 93.4/95.3 grens 0 | 2020 39 weg 0 diep 95.1/97.3 grens 0 | 2021 6 weg 0 diep 92.2/93.2 grens 0 | 2022 0 weg 0 diep 92.2/93.1 grens 0 
+2% A    2018 5 weg 0 diep 92.7/93.6 grens 0.84 | 2019 42 weg 0 diep 93.4/95.3 grens 1.59 | 2020 37 weg 0 diep 95.1/97.8 grens 3.08 | 2021 6 weg 0 diep 92.1/93.2 grens 1.44 | 2022 6 weg 0 diep 92.1/92.8 grens 1.98 
+2% B    2018 2 weg 0 diep 92.7/93.5 grens 1.39 | 2019 38 weg 0 diep 93.4/95.3 grens 1.84 | 2020 32 weg 0 diep 94.7/97.7 grens 3.33 | 2021 2 weg 0 diep 92.1/93.1 grens 1.66 | 2022 11 weg 0 diep 92.1/93.3 grens 1.44 
+3% A    2018 0 weg 0 diep 92.7/93.4 grens 0.3 | 2019 34 weg 0 diep 93.4/95.3 grens 0.69 | 2020 35 weg 0 diep 95.1/97.3 grens 1.39 | 2021 6 weg 0 diep 92.2/94.1 grens 0.74 | 2022 0 weg 0 diep 92.2/93.2 grens 0.93 
+3% B    2018 0 weg 0 diep 92.7/93.4 grens 0.3 | 2019 26 weg 0 diep 93.3/95.1 grens 0.75 | 2020 29 weg 0 diep 95.1/96.9 grens 1.72 | 2021 6 weg 0 diep 92.1/94.3 grens 0.79 | 2022 0 weg 0 diep 92.2/93.2 grens 0.9 
+4% A    2018 0 weg 0 diep 92.7/93.4 grens 0.08 | 2019 34 weg 0 diep 93.4/95.3 grens 0.16 | 2020 53 weg 0 diep 95.1/97.3 grens 0.38 | 2021 6 weg 0 diep 92.2/93.4 grens 0.26 | 2022 0 weg 0 diep 92.2/93.1 grens 0.26 
+4% B    2018 0 weg 0 diep 92.7/93.4 grens 0.08 | 2019 32 weg 0 diep 93.4/95.3 grens 0.16 | 2020 53 weg 0 diep 95.1/97.3 grens 0.38 | 2021 6 weg 0 diep 92.2/93.2 grens 0.28 | 2022 0 weg 0 diep 92.2/93.2 grens 0.26 
+5% A    2018 0 weg 0 diep 92.7/93.4 grens 0 | 2019 34 weg 0 diep 93.4/95.3 grens 0 | 2020 50 weg 0 diep 95.1/97.3 grens 0.31 | 2021 6 weg 0 diep 92.2/93.2 grens 0 | 2022 0 weg 0 diep 92.2/93.1 grens 0.03 
+5% B    2018 0 weg 0 diep 92.7/93.4 grens 0 | 2019 34 weg 0 diep 93.4/95.3 grens 0 | 2020 38 weg 0 diep 95.1/97.3 grens 0.31 | 2021 6 weg 0 diep 92.2/93.2 grens 0 | 2022 0 weg 0 diep 92.2/93.1 grens 0.03 
+
+== 1.2, 1 jaar | 2018-2022 (OANDA/Binance) | kosten x3
+zonder  2018 6 weg 0 diep 92.1/92.7 grens 0 | 2019 33 weg 0 diep 93.3/95.3 grens 0 | 2020 15 weg 0 diep 95.1/97.2 grens 0 | 2021 1 weg 0 diep 91.8/92.5 grens 0 | 2022 0 weg 0 diep 91.9/92.5 grens 0 
+2% A    2018 9 weg 0 diep 92.1/92.9 grens 0.74 | 2019 32 weg 0 diep 93.3/95.3 grens 2.1 | 2020 22 weg 0 diep 94.5/96.9 grens 4.28 | 2021 5 weg 0 diep 91.8/92.8 grens 1.16 | 2022 5 weg 0 diep 91.7/92.5 grens 1.16 
+2% B    2018 2 weg 0 diep 92.1/92.9 grens 1.2 | 2019 28 weg 0 diep 93.1/95.1 grens 2.52 | 2020 15 weg 0 diep 94.4/97.1 grens 3.05 | 2021 1 weg 0 diep 91.8/92.8 grens 1.13 | 2022 8 weg 0 diep 91.8/92.6 grens 1.25 
+3% A    2018 5 weg 0 diep 92.1/92.8 grens 0.39 | 2019 37 weg 0 diep 93.3/95.3 grens 0.93 | 2020 15 weg 0 diep 93.3/96.4 grens 2.48 | 2021 1 weg 0 diep 91.8/92.5 grens 0.56 | 2022 0 weg 0 diep 91.9/92.5 grens 0.67 
+3% B    2018 1 weg 0 diep 92.1/92.8 grens 0.54 | 2019 23 weg 0 diep 92.8/95.1 grens 1.03 | 2020 15 weg 0 diep 93.5/96.4 grens 2.64 | 2021 1 weg 0 diep 91.8/92.6 grens 0.49 | 2022 0 weg 0 diep 91.9/92.5 grens 0.66 
+4% A    2018 6 weg 0 diep 92.1/92.7 grens 0.05 | 2019 33 weg 0 diep 93.3/95.3 grens 0.21 | 2020 16 weg 0 diep 95.1/97.2 grens 0.87 | 2021 1 weg 0 diep 91.8/92.5 grens 0.26 | 2022 0 weg 0 diep 91.9/92.5 grens 0.16 
+4% B    2018 6 weg 0 diep 92.1/92.8 grens 0.05 | 2019 23 weg 0 diep 93.3/95.3 grens 0.21 | 2020 16 weg 0 diep 93.6/97.2 grens 0.69 | 2021 1 weg 0 diep 91.8/92.5 grens 0.26 | 2022 0 weg 0 diep 91.9/92.5 grens 0.16 
+5% A    2018 6 weg 0 diep 92.1/92.7 grens 0 | 2019 33 weg 0 diep 93.3/95.3 grens 0 | 2020 15 weg 0 diep 95.1/97.2 grens 0.07 | 2021 1 weg 0 diep 91.8/92.5 grens 0 | 2022 0 weg 0 diep 91.9/92.5 grens 0.05 
+5% B    2018 6 weg 0 diep 92.1/92.7 grens 0 | 2019 33 weg 0 diep 93.3/95.3 grens 0 | 2020 15 weg 0 diep 95.1/97 grens 0.07 | 2021 1 weg 0 diep 91.8/92.5 grens 0 | 2022 0 weg 0 diep 91.9/92.5 grens 0.05 
+
+== 1.0 funded, winst per maand | 2023-2026 (MT5) | kosten high
+zonder  2023 2.48 (kwijt 0%) | 2024 3.14 (kwijt 0%) | 2025 5.89 (kwijt 0%) | 2026 0.38 (kwijt 0%) 
+2% A    2023 2.14 (kwijt 0%) | 2024 2.85 (kwijt 0%) | 2025 5.62 (kwijt 0%) | 2026 0.46 (kwijt 0%) 
+2% B    2023 2.14 (kwijt 0%) | 2024 2.89 (kwijt 0%) | 2025 5.42 (kwijt 0%) | 2026 0.39 (kwijt 0%) 
+3% A    2023 2.22 (kwijt 0%) | 2024 3.16 (kwijt 0%) | 2025 5.61 (kwijt 0%) | 2026 0.48 (kwijt 0%) 
+3% B    2023 2.41 (kwijt 0%) | 2024 3.17 (kwijt 0%) | 2025 5.62 (kwijt 0%) | 2026 0.48 (kwijt 0%) 
+4% A    2023 2.48 (kwijt 0%) | 2024 3.14 (kwijt 0%) | 2025 5.90 (kwijt 0%) | 2026 0.38 (kwijt 0%) 
+4% B    2023 2.48 (kwijt 0%) | 2024 3.14 (kwijt 0%) | 2025 5.91 (kwijt 0%) | 2026 0.38 (kwijt 0%) 
+5% A    2023 2.48 (kwijt 0%) | 2024 3.14 (kwijt 0%) | 2025 5.89 (kwijt 0%) | 2026 0.38 (kwijt 0%) 
+5% B    2023 2.48 (kwijt 0%) | 2024 3.14 (kwijt 0%) | 2025 5.89 (kwijt 0%) | 2026 0.38 (kwijt 0%) 
+
+== 1.0 funded, winst per maand | 2023-2026 (MT5) | kosten x3
+zonder  2023 1.28 (kwijt 0%) | 2024 2.28 (kwijt 0%) | 2025 5.16 (kwijt 0%) | 2026 0.07 (kwijt 0%) 
+2% A    2023 1.28 (kwijt 0%) | 2024 2.40 (kwijt 0%) | 2025 5.07 (kwijt 0%) | 2026 0.09 (kwijt 0%) 
+2% B    2023 1.27 (kwijt 0%) | 2024 2.31 (kwijt 0%) | 2025 4.62 (kwijt 0%) | 2026 0.10 (kwijt 0%) 
+3% A    2023 1.20 (kwijt 0%) | 2024 2.33 (kwijt 0%) | 2025 4.84 (kwijt 0%) | 2026 0.07 (kwijt 0%) 
+3% B    2023 1.17 (kwijt 0%) | 2024 2.34 (kwijt 0%) | 2025 4.85 (kwijt 0%) | 2026 0.07 (kwijt 0%) 
+4% A    2023 1.28 (kwijt 0%) | 2024 2.29 (kwijt 0%) | 2025 5.16 (kwijt 0%) | 2026 0.07 (kwijt 0%) 
+4% B    2023 1.28 (kwijt 0%) | 2024 2.29 (kwijt 0%) | 2025 5.17 (kwijt 0%) | 2026 0.07 (kwijt 0%) 
+5% A    2023 1.28 (kwijt 0%) | 2024 2.28 (kwijt 0%) | 2025 5.16 (kwijt 0%) | 2026 0.07 (kwijt 0%) 
+5% B    2023 1.28 (kwijt 0%) | 2024 2.28 (kwijt 0%) | 2025 5.16 (kwijt 0%) | 2026 0.07 (kwijt 0%) 
+
+== 1.0 funded, winst per maand | 2018-2022 (OANDA/Binance) | kosten high
+zonder  2018 -0.03 (kwijt 0%) | 2019 1.13 (kwijt 2%) | 2020 1.21 (kwijt 0%) | 2021 -0.37 (kwijt 0%) | 2022 -0.28 (kwijt 0%) 
+2% A    2018 -0.07 (kwijt 0%) | 2019 1.22 (kwijt 2%) | 2020 1.05 (kwijt 0%) | 2021 -0.35 (kwijt 0%) | 2022 -0.18 (kwijt 0%) 
+2% B    2018 -0.06 (kwijt 0%) | 2019 0.96 (kwijt 2%) | 2020 0.88 (kwijt 0%) | 2021 -0.34 (kwijt 0%) | 2022 -0.07 (kwijt 0%) 
+3% A    2018 -0.07 (kwijt 0%) | 2019 1.00 (kwijt 2%) | 2020 0.90 (kwijt 0%) | 2021 -0.39 (kwijt 0%) | 2022 -0.28 (kwijt 0%) 
+3% B    2018 -0.14 (kwijt 0%) | 2019 0.84 (kwijt 2%) | 2020 0.96 (kwijt 0%) | 2021 -0.39 (kwijt 0%) | 2022 -0.23 (kwijt 0%) 
+4% A    2018 -0.03 (kwijt 0%) | 2019 1.13 (kwijt 2%) | 2020 1.13 (kwijt 0%) | 2021 -0.37 (kwijt 0%) | 2022 -0.28 (kwijt 0%) 
+4% B    2018 -0.03 (kwijt 0%) | 2019 1.13 (kwijt 2%) | 2020 1.10 (kwijt 0%) | 2021 -0.37 (kwijt 0%) | 2022 -0.28 (kwijt 0%) 
+5% A    2018 -0.03 (kwijt 0%) | 2019 1.13 (kwijt 2%) | 2020 1.21 (kwijt 0%) | 2021 -0.37 (kwijt 0%) | 2022 -0.28 (kwijt 0%) 
+5% B    2018 -0.03 (kwijt 0%) | 2019 1.13 (kwijt 2%) | 2020 1.21 (kwijt 0%) | 2021 -0.37 (kwijt 0%) | 2022 -0.28 (kwijt 0%) 
+
+== 1.0 funded, winst per maand | 2018-2022 (OANDA/Binance) | kosten x3
+zonder  2018 -0.19 (kwijt 0%) | 2019 0.70 (kwijt 2%) | 2020 0.63 (kwijt 0%) | 2021 -0.32 (kwijt 15%) | 2022 -0.34 (kwijt 7%) 
+2% A    2018 -0.21 (kwijt 0%) | 2019 0.70 (kwijt 2%) | 2020 0.52 (kwijt 0%) | 2021 -0.35 (kwijt 11%) | 2022 -0.22 (kwijt 13%) 
+2% B    2018 -0.26 (kwijt 0%) | 2019 0.62 (kwijt 2%) | 2020 0.57 (kwijt 0%) | 2021 -0.31 (kwijt 13%) | 2022 -0.12 (kwijt 13%) 
+3% A    2018 -0.22 (kwijt 0%) | 2019 0.61 (kwijt 2%) | 2020 0.42 (kwijt 0%) | 2021 -0.34 (kwijt 13%) | 2022 -0.33 (kwijt 7%) 
+3% B    2018 -0.27 (kwijt 0%) | 2019 0.42 (kwijt 2%) | 2020 0.47 (kwijt 0%) | 2021 -0.33 (kwijt 15%) | 2022 -0.33 (kwijt 7%) 
+4% A    2018 -0.19 (kwijt 0%) | 2019 0.70 (kwijt 2%) | 2020 0.63 (kwijt 0%) | 2021 -0.32 (kwijt 15%) | 2022 -0.34 (kwijt 7%) 
+4% B    2018 -0.19 (kwijt 0%) | 2019 0.70 (kwijt 2%) | 2020 0.53 (kwijt 0%) | 2021 -0.32 (kwijt 15%) | 2022 -0.34 (kwijt 7%) 
+5% A    2018 -0.19 (kwijt 0%) | 2019 0.70 (kwijt 2%) | 2020 0.62 (kwijt 0%) | 2021 -0.32 (kwijt 15%) | 2022 -0.34 (kwijt 7%) 
+5% B    2018 -0.19 (kwijt 0%) | 2019 0.70 (kwijt 2%) | 2020 0.62 (kwijt 0%) | 2021 -0.32 (kwijt 15%) | 2022 -0.34 (kwijt 7%) 
+
+== 1.3 met nieuwsregel op elke werkdag (servertijd in minuten: 930 = 15.30, 1020 = 17.00, 1260 = 21.00)
+nieuws=930,1020,1260 | 2023 26 | 2024 25 | 2025 46 | 2026 25 | 50% · min 25 · verlies 0.0%
+nieuws=930 | 2023 23 | 2024 26 | 2025 48 | 2026 23 | 49% · min 23 · verlies 0.0%
+cost=x3 nieuws=930,1020,1260 | 2023 20 | 2024 22 | 2025 42 | 2026 26 | 45% · min 20 · verlies 0.0%
+cost=x3 nieuws=930 | 2023 16 | 2024 25 | 2025 44 | 2026 26 | 45% · min 16 · verlies 0.0%
+nieuws=930,1020,1260 oud=true years=2018,2019,2020,2021,2022 | 2018 2 | 2019 16 | 2020 6 | 2021 10 | 2022 4 | 12% · min 2 · verlies 0.3%
+nieuws=930 oud=true years=2018,2019,2020,2021,2022 | 2018 7 | 2019 20 | 2020 13 | 2021 13 | 2022 4 | 19% · min 4 · verlies 1.0%
+cost=x3 nieuws=930,1020,1260 oud=true years=2018,2019,2020,2021,2022 | 2018 0 | 2019 16 | 2020 4 | 2021 9 | 2022 4 | 11% · min 0 · verlies 0.3%
+cost=x3 nieuws=930 oud=true years=2018,2019,2020,2021,2022 | 2018 5 | 2019 18 | 2020 9 | 2021 11 | 2022 3 | 15% · min 3 · verlies 0.0%
