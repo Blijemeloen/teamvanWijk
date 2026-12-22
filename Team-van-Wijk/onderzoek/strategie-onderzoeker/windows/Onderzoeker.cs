@@ -16,7 +16,7 @@ public static class Rules {
   return same && inside && clear && !keys;
  }
  public static bool Limit(int saved,int repeats,int attempts) {
-  return saved>=30 || repeats>=3 || attempts>=40;
+  return saved>=30 || repeats>=3 || attempts>=300;
  }
 }
 class Selection:Form {
@@ -56,7 +56,7 @@ class App:Form {
  bool single,waiting;
  int saved,repeats,tries;
  DateTime until,next;
- byte[] previous;
+ Pages pages;
  static string TitleOf(IntPtr h){
   StringBuilder t=new StringBuilder(1024);GetWindowText(h,t,t.Capacity);return t.ToString();
  }
@@ -80,7 +80,7 @@ class App:Form {
   c.Text=text;c.SetBounds(12,y,326,h);Controls.Add(c);
  }
  public App(){
-  Text="Team van Wijk  |  Onderzoeker 2";TopMost=true;
+  Text="Team van Wijk  |  Onderzoeker 2.1";TopMost=true;
   Font=new Font("Segoe UI",10);StartPosition=FormStartPosition.Manual;Location=new Point(8,35);
   FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;MinimizeBox=false;
   ClientSize=new Size(350,568);BackColor=Color.FromArgb(16,31,47);ForeColor=Color.White;
@@ -115,13 +115,13 @@ class App:Form {
  }
  void Begin(bool one){
   single=one;waiting=true;until=DateTime.UtcNow.AddSeconds(12);
-  saved=repeats=tries=0;previous=null;count.Text="0 PNG in deze reeks";
+  saved=repeats=tries=0;pages=new Pages(box.Width,box.Height);count.Text="0 PNG in deze reeks";
   select.Enabled=test.Enabled=auto.Enabled=folder.Enabled=false;stop.Enabled=true;
   info.Text="Klik binnen 12 seconden op een lege plek in het kader in Discord. Laat de muis daar staan.";
   timer.Start();
  }
  void End(string text){
-  timer.Stop();info.Text=text;select.Enabled=test.Enabled=auto.Enabled=true;
+  timer.Stop();pages=null;info.Text=text;select.Enabled=test.Enabled=auto.Enabled=true;
   stop.Enabled=false;folder.Enabled=Directory.Exists(dir);
  }
  void Step(){
@@ -142,17 +142,23 @@ class App:Form {
    using(Graphics g=Graphics.FromImage(image))g.CopyFromScreen(box.Location,Point.Empty,box.Size);
    if(!Safe()){End("Venster veranderd. Gestopt.");return;}
    tries++;
-   byte[] data;
-   using(MemoryStream ms=new MemoryStream()){image.Save(ms,ImageFormat.Png);data=ms.ToArray();}
-   if(previous!=null && System.Linq.Enumerable.SequenceEqual(previous,data))repeats++;
-   else{
-    string path=Path.Combine(dir,"Beeld-"+(saved+1).ToString("000")+".png");
-    File.WriteAllBytes(path,data);
-    if(new FileInfo(path).Length!=data.Length)throw new IOException("Opslag mislukt.");
-    previous=data;repeats=0;saved++;
-    Image old=preview.Image;preview.Image=new Bitmap(image);if(old!=null)old.Dispose();
-    count.Text=saved+" PNG in deze reeks";
+   byte[] page=pages.Push(Pages.Read(image));
+   repeats=pages.Still;
+   if(pages.Unknown>0){
+    if(pages.Unknown>=3){End("Overlap onduidelijk. Kies alleen scrollende berichten, zonder vaste balken. Maak het kader hoger.");return;}
+    info.Text="Overlap controleren. Scrollen tijdelijk gepauzeerd.";
+    next=DateTime.UtcNow.AddSeconds(1);return;
    }
+   if(page!=null){
+    string path=Path.Combine(dir,"Beeld-"+(saved+1).ToString("000")+".png");
+    using(Bitmap output=pages.Render(page)){
+     output.Save(path,ImageFormat.Png);
+     if(new FileInfo(path).Length==0)throw new IOException("Opslag mislukt.");
+     saved++;
+     Image old=preview.Image;preview.Image=new Bitmap(output);if(old!=null)old.Dispose();
+    }
+   }
+   count.Text=saved+" PNG  |  Volgende pagina "+(100*pages.Pending/box.Height)+"%";
   }
   if(single){End("Test opgeslagen. Controleer het beeld via Open map. Start maakt een nieuwe map.");return;}
   if(Rules.Limit(saved,repeats,tries)){End(repeats>=3?"Beeld verandert niet. Controleer of de muis boven de berichten staat.":"Reeks klaar. Controleer de beelden.");return;}
