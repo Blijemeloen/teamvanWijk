@@ -1,0 +1,74 @@
+== 1.2 maand oud high
+2018 gemiddeld -0.08 midden -0.39 slechtste 10% -0.57 in de min 66% kwijt 0% 
+2019 gemiddeld 1.25 midden 1.28 slechtste 10% 0.00 in de min 10% kwijt 2% {"dag 2019-04-04T06:15":1}
+2020 gemiddeld 1.46 midden 1.46 slechtste 10% 0.66 in de min 3% kwijt 0% 
+2021 gemiddeld -0.17 midden -0.28 slechtste 10% -0.64 in de min 64% kwijt 0% 
+2022 gemiddeld -0.39 midden -0.54 slechtste 10% -0.61 in de min 90% kwijt 0% 
+== 1.2 challenge1j oud high
+| 2018 0 | 2019 34 | 2020 39 | 2021 6 | 2022 0 | 26% · min 0 · verlies 0.0%
+== 1.2 maand MT5 nieuw high
+2023 gemiddeld 2.35 midden 2.33 slechtste 10% 0.91 in de min 0% kwijt 0% 
+2024 gemiddeld 2.52 midden 2.27 slechtste 10% 0.85 in de min 0% kwijt 0% 
+2025 gemiddeld 5.92 midden 5.96 slechtste 10% 4.13 in de min 0% kwijt 0% 
+2026 gemiddeld 1.16 midden 0.54 slechtste 10% 0.50 in de min 0% kwijt 0% 
+== 1.2 challenge1j MT5 nieuw high
+| 2023 56 | 2024 61 | 2025 61 | 2026 61 | 98% · min 56 · verlies 0.0%
+== 1.2 maand OANDA nieuw high
+2023 gemiddeld 0.48 midden 0.44 slechtste 10% -0.45 in de min 41% kwijt 0% 
+2024 gemiddeld 2.19 midden 2.16 slechtste 10% 0.65 in de min 8% kwijt 0% 
+2025 gemiddeld 4.79 midden 4.94 slechtste 10% 3.06 in de min 0% kwijt 0% 
+2026 gemiddeld 0.27 midden -0.40 slechtste 10% -0.44 in de min 66% kwijt 0% 
+== 1.2 challenge1j OANDA nieuw high
+| 2023 27 | 2024 55 | 2025 61 | 2026 15 | 65% · min 15 · verlies 0.0%
+== 1.2 maand oud x3
+2018 gemiddeld -0.34 midden -0.53 slechtste 10% -0.62 in de min 75% kwijt 0% 
+2019 gemiddeld 0.88 midden 0.84 slechtste 10% -0.08 in de min 18% kwijt 2% {"dag 2019-04-04T06:15":1}
+2020 gemiddeld 0.36 midden 0.19 slechtste 10% -0.21 in de min 39% kwijt 0% 
+2021 gemiddeld -0.34 midden -0.58 slechtste 10% -0.68 in de min 77% kwijt 0% 
+2022 gemiddeld -0.46 midden -0.58 slechtste 10% -0.63 in de min 92% kwijt 0% 
+== 1.2 challenge1j oud x3
+| 2018 6 | 2019 33 | 2020 15 | 2021 1 | 2022 0 | 18% · min 0 · verlies 0.0%
+== 1.2 maand MT5 nieuw x3
+2023 gemiddeld 1.34 midden 1.27 slechtste 10% 0.54 in de min 5% kwijt 0% 
+2024 gemiddeld 1.95 midden 1.65 slechtste 10% 0.83 in de min 3% kwijt 0% 
+2025 gemiddeld 5.28 midden 5.39 slechtste 10% 3.89 in de min 0% kwijt 0% 
+2026 gemiddeld 1.06 midden 0.48 slechtste 10% 0.42 in de min 0% kwijt 0% 
+== 1.2 challenge1j MT5 nieuw x3
+| 2023 46 | 2024 57 | 2025 61 | 2026 20 | 75% · min 20 · verlies 0.0%
+== 1.4b maand oud high
+2018 gemiddeld -0.11 midden -0.40 slechtste 10% -0.61 in de min 70% kwijt 0% 
+2019 gemiddeld 1.25 midden 1.45 slechtste 10% -0.45 in de min 26% kwijt 2% {"dag 2019-04-04T06:15":1}
+2020 gemiddeld 0.99 midden 0.89 slechtste 10% -0.20 in de min 13% kwijt 0% 
+2021 gemiddeld -0.15 midden -0.35 slechtste 10% -0.66 in de min 61% kwijt 0% 
+2022 gemiddeld -0.17 midden -0.49 slechtste 10% -0.55 in de min 84% kwijt 0% 
+== 1.4b challenge1j oud high
+| 2018 4 | 2019 41 | 2020 37 | 2021 11 | 2022 14 | 35% · min 4 · verlies 0.0%
+== 1.4b maand MT5 nieuw high
+2023 gemiddeld 2.83 midden 2.89 slechtste 10% 1.08 in de min 2% kwijt 0% 
+2024 gemiddeld 2.24 midden 2.02 slechtste 10% 0.96 in de min 2% kwijt 0% 
+2025 gemiddeld 4.88 midden 4.49 slechtste 10% 3.23 in de min 0% kwijt 0% 
+2026 gemiddeld 3.02 midden 3.26 slechtste 10% 1.18 in de min 0% kwijt 0% 
+== 1.4b challenge1j MT5 nieuw high
+| 2023 56 | 2024 54 | 2025 61 | 2026 61 | 95% · min 54 · verlies 0.0%
+== 1.4b maand OANDA nieuw high
+2023 gemiddeld 0.76 midden 0.74 slechtste 10% -0.32 in de min 23% kwijt 0% 
+2024 gemiddeld 1.83 midden 1.96 slechtste 10% -0.05 in de min 11% kwijt 0% 
+2025 gemiddeld 3.88 midden 3.79 slechtste 10% 2.62 in de min 0% kwijt 0% 
+2026 gemiddeld 0.97 midden 0.84 slechtste 10% -0.11 in de min 18% kwijt 0% 
+== 1.4b challenge1j OANDA nieuw high
+| 2023 42 | 2024 47 | 2025 61 | 2026 50 | 82% · min 42 · verlies 0.0%
+== 1.4b maand oud x3
+2018 gemiddeld -0.31 midden -0.57 slechtste 10% -0.64 in de min 72% kwijt 0% 
+2019 gemiddeld 0.97 midden 1.21 slechtste 10% -0.50 in de min 28% kwijt 2% {"dag 2019-04-04T06:15":1}
+2020 gemiddeld 0.39 midden 0.40 slechtste 10% -0.47 in de min 43% kwijt 0% 
+2021 gemiddeld -0.29 midden -0.63 slechtste 10% -0.71 in de min 69% kwijt 0% 
+2022 gemiddeld -0.31 midden -0.54 slechtste 10% -0.61 in de min 87% kwijt 0% 
+== 1.4b challenge1j oud x3
+| 2018 0 | 2019 34 | 2020 25 | 2021 11 | 2022 4 | 24% · min 0 · verlies 0.0%
+== 1.4b maand MT5 nieuw x3
+2023 gemiddeld 1.89 midden 1.85 slechtste 10% 0.63 in de min 5% kwijt 0% 
+2024 gemiddeld 1.46 midden 1.61 slechtste 10% -0.06 in de min 20% kwijt 0% 
+2025 gemiddeld 4.26 midden 4.17 slechtste 10% 2.84 in de min 0% kwijt 0% 
+2026 gemiddeld 1.82 midden 1.14 slechtste 10% 0.76 in de min 0% kwijt 0% 
+== 1.4b challenge1j MT5 nieuw x3
+| 2023 52 | 2024 35 | 2025 61 | 2026 61 | 86% · min 35 · verlies 0.0%

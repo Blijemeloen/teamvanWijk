@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md` en `onderzoek-vanaf-96.md`, t/m ronde 97).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md` en `onderzoek-vanaf-96.md`, t/m ronde 98).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -65,7 +65,7 @@ Uitkomst per jaar = aantal van de 61 verspreide starts dat beide fases haalt. "v
 
 ## 5. Huidige stand (hoge kosten, 61 starts per jaar)
 
-**Let op (ronde 97):** ongewijzigd op 2018–2022 haalt 1.2 binnen 1 jaar maar 26% en 1.3 binnen 90 dagen 18%. Het Azië-onderdeel heeft daar geen voordeel. De cijfers hieronder gelden voor een sterk stijgende goudmarkt. Een verbetering telt alleen als hij op oude én nieuwe jaren en op beide koersbronnen beter is. Kandidaat 1.4: 1.2 + Londen-uitbraak 0,8 + BTC 0,9 (`londen`, `bw` in p38).
+**Let op (ronde 97):** ongewijzigd op 2018–2022 haalt 1.2 binnen 1 jaar maar 26% en 1.3 binnen 90 dagen 18%. Het Azië-onderdeel heeft daar geen voordeel. De cijfers hieronder gelden voor een sterk stijgende goudmarkt. Een verbetering telt alleen als hij op oude én nieuwe jaren en op beide koersbronnen beter is. Kandidaat 1.4b: 1.2 + Londen-uitbraak 0,8 met BTC-gewicht 0,5 (`londen` in p38): challenge binnen 1 jaar oud 35% (1.2: 26%), nieuw 56/54/61/61. Als funded gelijkwaardig aan 1.2. Niet ingebouwd (ronde 98). BTC 0,9 is afgewezen: accountverlies in 2022 en 2023. Volgende stap: een onderdeel dat in 2018, 2021 en 2022 verdient.
 
 **Basis voor het 1-jaarsdoel: tactiek 1.2**
 

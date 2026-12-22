@@ -139,3 +139,37 @@ Bruto, in % van het startsaldo, gemiddelde van 61 starts, 12 maanden handelen (s
 - Kandidaat 1.4 bij x3: 0,19 (oud) en 2,29 (nieuw).
 - **Account kwijt:** 1.3 in 18/66/41/0% van de starts 2023–2026 (vooral 7 mei 2025, dagverlies). 1.3 is dus alleen voor de challenge. Kandidaat 1.4 in 21% van de starts 2023 (12 april 2023, dagverlies). Met BTC-gewicht 0,5 in plaats van 0,9 is dat 0% in 2023–2026, met 2,83/2,24/4,88/3,02 per maand; oude jaren nog niet gerekend. 1.0 en 1.2 bij high: 0% vanaf 2023, 2% in 2019.
 - De eerdere 3,6–3,9% per maand voor 1.0 gold alleen voor 2023–2026.
+
+## Ronde 98 — Kandidaat 1.4 met het gewone BTC-deel (Claude)
+
+**Opzet vooraf:** 1.4b = tactiek 1.2 (0,70%, filter 60 dagen × 0,5, plafond 4,5%) plus Londen-uitbraak 0,8, met BTC-gewicht 0,5. Geen verdere afstelling. Vergelijken met 1.2.
+
+- **Funded:** geslaagd bij 0% verloren accounts bij high in elk jaar 2018–2026, en een gemiddelde maandwinst die in de oude én de nieuwe jaren niet lager is dan die van 1.2, bij high en x3.
+- **Challenge binnen 1 jaar:** geslaagd als de oude jaren samen beter zijn dan 1.2 (79/305) en geen nieuw jaar meer dan 3 starts verliest. Uit ronde 97 G was al bekend: 107/305 en 56/54/61/61, dus 2024 is 7 slechter. Die eis is daarmee al niet gehaald.
+
+**Uitkomst ronde 98: niet geslaagd als vervanger, wel gelijkmatiger in de challenge** (`oud/ronde98-uitslag.txt`)
+
+Winst per maand als funded account, gemiddelde over de startjaren:
+
+| Koersen | 1.2 | 1.4b |
+|---|---|---|
+| Oud 2018–2022, high | 0,41% | 0,36% |
+| Oud 2018–2022, x3 | 0,02% | 0,09% |
+| Nieuw 2023–2026 MT5, high | 2,99% | 3,24% |
+| Nieuw 2023–2026 MT5, x3 | 2,41% | 2,36% |
+| Nieuw 2023–2026 OANDA, high | 1,93% | 1,86% |
+
+Challenge binnen 1 jaar, geslaagde starts:
+
+| Koersen | 1.2 | 1.4b |
+|---|---|---|
+| Oud, high (2018–2022) | 0/34/39/6/0 = 26% | 4/41/37/11/14 = 35% |
+| Oud, x3 | 6/33/15/1/0 = 18% | 0/34/25/11/4 = 24% |
+| Nieuw MT5, high (2023–2026) | 56/61/61/61 = 98% | 56/54/61/61 = 95% |
+| Nieuw MT5, x3 | 46/57/61/20 = 75% | 52/35/61/61 = 86% |
+| Nieuw OANDA, high | 27/55/61/15 = 65% | 42/47/61/50 = 82% |
+
+- **Funded:** eis niet gehaald. In 2019 gaat 1 van de 61 starts verloren (4 april 2019, net als bij 1.2) en de maandwinst is op de oude jaren iets lager. Alle verschillen zijn klein: 1.4b is als funded tactiek gelijkwaardig aan 1.2.
+- **Het BTC-gewicht verklaart de verliezen:** van 0,9 naar 0,5 daalt het aantal verloren accounts van 21% (2023) en 7% (2022) naar 0%. De maandwinst op de oude jaren zakt mee van 0,63% naar 0,36%.
+- **Challenge:** eis niet gehaald door 2024 (−7 bij high, −22 bij x3). Wel hoger in totaal bij vier van de vijf vergelijkingen, en minder afhankelijk van de koersbron.
+- **Oordeel:** niet inbouwen als vervanger. Geen van beide verdient in 2018, 2021 en 2022. Het ontbreekt aan een onderdeel dat dan wel wint; verder schuiven met deze gewichten lost dat niet op.
