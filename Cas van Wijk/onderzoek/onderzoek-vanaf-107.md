@@ -26,6 +26,8 @@ Vooraf bekend, want al gemeten in ronde 106: 1.3 zonder BTC-longs deed het in 20
 - **C. Tweede poging binnen dezelfde 90 dagen.** Zonder rem beweegt 1.3 ongeveer 2,3% per dag. Eén poging duurt dan gemiddeld 3 tot 4 weken, dus er past een nieuwe in. Zelfde tactiek en zelfde signalen, nooit twee rekeningen tegelijk, dus geen tegengestelde posities.
   - *Plan met herstart:* het dynamisch programmeren van ronde 103, uitgebreid met het aantal pogingen (1, 2 of 3). Na een verloren rekening start de volgende dag een nieuwe. Het plan mag een rekening ook zelf opgeven. Elke extra rekening kost λ in de berekening.
   - *Leren en toetsen nooit op dezelfde jaren:* tabel uit 2018–2022 voor 2023–2026 en andersom. λ (0,05 / 0,15 / 0,3) wordt gekozen binnen 2018–2022, steeds met het testjaar en het jaar erna weggelaten.
+  - *Laatste poging (aangevuld vóór de eerste uitkomst van C):* een verloren laatste rekening telt als −2, zoals in ronde 103, of als −λ, dan kost hij niet meer dan het inschrijfgeld. Ook deze keuze valt op 2018–2022. Bij het risicoplan is het basisrisico in fase 2 gelijk aan fase 1, zoals in ronde 103.
+  - *Echte wachttijd:* de gekozen versie ook met 2 dagen controle door FTMO tussen fase 1 en 2.
   - *Eenvoudige versie:* vast risico b (0,75 / 1 / 1,25 keer), geen rem, na verlies opnieuw. b gekozen op 2018–2022.
   - **Doel gehaald als** elk jaar 2023–2026 op MT5 hoog minstens 85% haalt. **Zinvol als** het zwakste jaar minstens 10 procentpunt beter is dan één poging met hetzelfde plan en alle vijf metingen beter zijn. Altijd erbij: gemiddeld aantal rekeningen, inschrijfgeld, en hoeveel starts met niets eindigen.
   - Ook met een grens per idee van 2 en 3%, omdat FTMO daarop controleert na het slagen.
