@@ -1,0 +1,5 @@
+// Ronde 94: Sharpe per jaar van pakket 1.3 (r 1, plafond 4,5%, zonder rem of filter) uit dagresultaten.
+const O='../o2/',{MK}=require(O+'mkt.cjs'),{api,phase}=require(O+'engP.cjs'),{donH,combo}=require(O+'stratH.cjs'),{gptA}=require(O+'stratA.cjs'),{wrap}=require(O+'cand2.cjs'),XM=MK.XAU.M();
+const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo([wrap(donH({N:48,X:24,sk:3,U:4,step:1,tf:0,both:false,tag:'T'}),.7),wrap(gptA({M:XM,N:120,thr:2}),.8)]),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:.5}];
+const A=api(mk);for(const cost of ['high','x3']){const o={r:1,cost,noLimit:true,rec:[],eqCap:4.5};phase(A.P,0,Date.UTC(2026,11,1),1e9,o);const Y={};for(let i=1;i<o.rec.length;i++){const [d0,a]=o.rec[i-1],b=o.rec[i][1],y=new Date(d0*864e5).getUTCFullYear();if(y>=2023)(Y[y]??=[]).push(b/a-1)}
+ console.log(cost,Object.entries(Y).map(([y,x])=>{const m=x.reduce((a,b)=>a+b,0)/x.length,s=Math.sqrt(x.reduce((a,b)=>a+(b-m)**2,0)/x.length);return `${y}: Sharpe ${(m/s*Math.sqrt(365.25*x.length/x.length)).toFixed(1)}`}).join(' | '))}

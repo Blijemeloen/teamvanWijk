@@ -2,6 +2,9 @@
 const {MK}=require('./mkt.cjs'),{api,phase}=require('./engP.cjs'),{donH,combo}=require('./stratH.cjs'),{gptA}=require('./stratA.cjs'),{wrap}=require('./cand2.cjs');
 const c=Object.assign({r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5},JSON.parse(process.argv[2]||'{}'));const DAY=864e5,endT=Date.UTC(2026,11,c.through18===true?19:1);
 const shortOnly=s=>({...s,orders:(B,i,cc,a)=>(s.orders.call(s,B,i,cc,a)||[]).filter(o=>o.dir<0)});
+// Ronde 95: btcF = BTC met FTMO-commissie (6,5 bp heen en terug, vast) en halve spread; altw = 10 crypto's met de BTC-trendregel.
+if(c.btcF){const k={real:1,high:1.6,x3:2.5}[c.cost],s0=MK.BTC5.sp;MK.BTC5.com=.00065/k;MK.BTC5.sp=b=>s0(b)/2}
+if(c.altw)c.ext=(c.ext||[]).concat((c.alts||['XRP','LTC','ADA','DOGE','DOT','SOL','AVAX','LINK','BNB','BCH']).map(m=>({m,N:c.altN||96,X:24,sk:3,U:c.altU||3,both:!!c.altB,w:c.altw})));
 const XM=MK.XAU.M();const gold=[wrap(donH({N:48,X:24,sk:3,U:c.tu||4,step:c.ts||1,tf:c.ttf||0,both:false,tag:'T'}),c.tw),wrap(gptA({M:XM,N:120,thr:2}),c.aw)];
 if(c.gs)gold.push(wrap(shortOnly(donH({N:c.gsN,X:24,sk:3,U:2,step:1,tf:c.gsTf,tag:'S'})),c.gs));
 const btc=[wrap(donH({N:96,X:24,sk:3,U:3,step:1,tf:c.btf||0,both:false,tag:'B'}),1)];if(c.bs)btc.push(wrap(shortOnly(donH({N:96,X:24,sk:3,U:2,step:1,tf:50,tag:'BS'})),c.bs/c.bw));
@@ -23,6 +26,9 @@ if(c.prot){const {protect}=require('./p94.cjs');gold[0]=protect(gold[0],c.prot);
 if(c.macro){const {macro}=require('./p96.cjs');gold[0]=macro(gold[0],c.macro);if(c.macroA)gold[1]=macro(gold[1],c.macro)}
 // Ronde 90: risicofactor per onderdeel, richting en uur uit leer/model.py (alleen verleden). Uren zonder voorspelling: ×1.
 if(c.meta){const F=JSON.parse(require('fs').readFileSync(c.meta,'utf8')),mt=s=>({...s,orders:(B,i,cc,a)=>(s.orders.call(s,B,i,cc,a)||[]).map(o=>({...o,risk:(o.risk??1)*(F[o.tag+'|'+o.dir+'|'+B[i].t]??1)}))});gold[0]=mt(gold[0]);gold[1]=mt(gold[1]);btc[0]=mt(btc[0])}
+// Ronde 94: nacht={w,b,sk} goud in de Aziatische uren; snel={w,N,X,sk,U} extra kortere goudtrend.
+if(c.nacht)gold.push(wrap(require('./p99.cjs').nacht(c.nacht),c.nacht.w));
+if(c.snel)gold.push(wrap(donH({N:c.snel.N||24,X:c.snel.X||12,sk:c.snel.sk||1.6,U:c.snel.U||1,step:1,tf:0,both:false,tag:'M'}),c.snel.w));
 // Ronde 93: patroonsignalen erbij. pat={f:bestand,g:gewicht goud,b:gewicht BTC (telt nog mee met bw)}
 if(c.pat){const {pattern}=require('./p98.cjs');if(c.pat.g)gold.push(wrap(pattern(c.pat.f,'XAU'),c.pat.g));if(c.pat.b)btc.push(wrap(pattern(c.pat.f,'BTC5'),c.pat.b/c.bw))}
 if(c.confirm)gold[0]=require("./p67.cjs").confirm(gold[0],c.confirm);

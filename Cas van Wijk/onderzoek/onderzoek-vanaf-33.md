@@ -597,3 +597,57 @@
 - Bij x3 is 2023+2024 samen 112 met driehoek, 103 zonder en 95–110 bij willekeurig kopen. Een zwakke aanwijzing, geen bewijs. 2026 bij x3 blijft op 21–23 en springt ook bij willekeurige trades tussen 20 en 61.
 - **Besluit:** niet inbouwen. De driehoekregel staat vast in `patronen/bekend.py`. Pas opnieuw beoordelen op nieuwe prijzen na 19 december 2026, zonder de regel aan te passen.
 - **Code:** `patronen/` (data, basis, lijken, buren, bekend, toets), `o2/p98.cjs`, optie `pat` in `o2/p38.cjs`. Uitvoer in `patronen/ronde93-*.txt`.
+
+## Ronde 94 — Breed zoeken voor 90 dagen: 5-minutenscalps en regels van internet (Claude)
+
+**Vraag van de gebruiker:** terug naar 1.3 en 90 dagen, super breed denken, ook mini-scalps, ideeën van internet, 85% bewezen met geschiedenis.
+
+**Hoe goed moet het zijn?** Simulatie met dikstaartige dagresultaten en de rem van 1.3: Sharpe 2 → 38%, 3 → 54%, 4 → 68%, 5 → 80% slaagt binnen 90 dagen. 85% vraagt dus een Sharpe van ongeveer 5. Dat kan alleen met veel winstbronnen die niet samen bewegen.
+
+**Opzet, vastgelegd vóór de test** (`scalp/`)
+
+- **Regels met bron:** Londen-uitbraak uit Azië-range met OCO, stop overkant ≤0,6%, 2,5R, break-even 1,5R (mql5 777540); 30-minuten-uitbraak Londen, COMEX en New York en Donchian M15 en RSI-terugveer (mql5 782288); ruiszone-momentum met VWAP-stop (Zarattini, Aziz, Barbon); eerste half uur voorspelt laatste half uur (Gao e.a.); nachtrendement goud (Blose e.a.); volatiliteitsuitbraak vanaf de dagopening (Williams/Crabel); Bollinger-terugveer in Azië.
+- **Markten:** goud M5 (MT5, echte spread) als hoofdmarkt. Daarnaast US100, US500, zilver, olie, EURUSD, USDJPY, GBPJPY (M5, geschatte kosten) en BTC (M15/M30).
+- **Uitvoering:** per M5-balk, bij twijfel eerst de stop, winstdoel niet op de instapbalk. Kosten high en x3.
+- **Kiezen en toetsen:** per soort en markt de beste instelling kiezen op alleen 2023–2024 (hoogste t bij high). Overleven = in 2025 én 2026 positief bij high én x3. Daarna de overlevers samen naast 1.3 in de challenge-toets, 90 dagen, 61 starts per jaar.
+- **Winstpercentage:** apart laten zien wat een tactiek met circa 85% winnende trades netto oplevert.
+
+**Uitkomst ronde 94: geen scalp werkt na kosten, 1.3 blijft**
+
+- **Raster:** 1.710 varianten (11 soorten, 9 markten). 90 (5%) positief na hoge kosten en nachtrente. Van 99 gekozen instellingen waren er 27 positief in 2023–2024 en 9 daarvan ook in 2025–2026. RSI- en Bollinger-scalps, openingsuitbraken en het eerste halfuur zijn gemiddeld negatief in kiezen én toetsen.
+- **Overlever:** Donchian M15 op goud, alleen koop (N96, 3 ATR): high +0,13/+0,20/+0,53/+0,07R, x3 +0,08/+0,16/+0,49/+0,05R. Lijkt sterk op onderdeel T van 1.3.
+- **Londen-uitbraak uit mql5 777540, exacte regels:** high −0,016/+0,111/+0,031/+0,121R, t 1,5 (nog zonder nachtrente, de trade sluit dezelfde dag). Positief, maar veel kleiner dan de maker meldt.
+- **Goud in Aziatische uren (01–10u, koop):** high +0,5/+2,4/+6,7/+0,6 bp per nacht, t 1,8; x3 −1,2/+1,0/+5,4/−0,7.
+- **Hoog winstpercentage is geen bewijs:** doel 0,15% en stop 1% geeft 86% winnende trades (2.046 trades) en toch −52R.
+- **Naast 1.3, 90 dagen** (`o2/p38-ronde94-invoer.txt`):
+
+| Variant | high | x3 |
+|---|---|---|
+| 1.3 | 25/27/51/26 | 18/25/49/25 |
+| + Aziatische uren 0,5 | 25/27/50/28 | 20/25/45/25 |
+| + M15-trend 0,3 | 24/29/54/28 | 20/28/46/29 |
+| + M15-trend 0,5 | 26/31/49/29 | 19/28/46/26 |
+| + beide 0,5 | 29/32/53/22 | 24/29/49/22 |
+
+- Alles binnen de ruis van ronde 90 (±3 tot 5 starts) en geen variant beter in elk jaar bij beide kosten. Niet inbouwen. M15-trend op de volglijst.
+- **Meerdere accounts tegelijk** (`scalp/accounts.cjs`): minstens één van vier (1.3, goudtrend, Azië, BTC) slaagt in 30/30/53/36 (high) en 21/28/51/34 (x3). Ook geen 52.
+- **Waarom 85% in 90 dagen zo ver weg is:** nodig is een Sharpe van circa 5. Pakket 1.3 per jaar: high 2023: Sharpe 1.3 | 2024: Sharpe 2.1 | 2025: Sharpe 3.1 | 2026: Sharpe 1.3; x3 2023: Sharpe 1.3 | 2024: Sharpe 1.7 | 2025: Sharpe 2.8 | 2026: Sharpe 1.0 (`scalp/sharpe.cjs`).
+
+## Ronde 95 — Mand van crypto's naast 1.3 (Claude)
+
+**Opzet vooraf:** Zarattini, Pagani en Barbon melden Sharpe > 1,5 met Donchian-trend op 20 crypto's. Tien munten die eind 2022 al groot waren (XRP, LTC, ADA, DOGE, DOT, SOL, AVAX, LINK, BNB, BCH; openbare Binance-koersen, `crypto/haal.sh`). Regel exact gelijk aan BTC in 1.3 (N96 X24, 3 ATR, 3 eenheden), geen afstelling. Kosten: FTMO-commissie 0,0325% per kant, spread 5 bp, nachtrente als BTC. Gewicht per munt 0,05/0,1/0,2, alleen koop en beide kanten. Slagen: 90 dagen in elk jaar beter dan 1.3 bij high en x3, buren ook, hoogstens 1% verloren. Ook 1.3 zelf met de echte FTMO-commissie op BTC.
+
+**Uitkomst ronde 95: afgewezen**
+
+| Variant | high | x3 |
+|---|---|---|
+| 1.3 | 25/27/51/26 | 18/25/49/25 |
+| 1.3 met FTMO-commissie op BTC | 24/27/50/26 | 16/25/48/25 |
+| + 10 crypto's 0,05 koop | 14/26/49/26 | 11/25/50/26 |
+| + 10 crypto's 0,1 koop | 11/29/48/27 | 10/25/45/25 |
+| + 10 crypto's 0,2 koop | 15/30/43/29 | 13/28/38/28 |
+| + 10 crypto's, beide kanten (0,05/0,1/0,2) | zwakste jaar 16/13/9 | zwakste jaar 10/8/6 |
+
+- De munten bewegen samen met BTC en verliezen in 2023 en 2025. Bij 0,2 gaat 3 tot 5% van de accounts verloren.
+- **Kosten BTC:** FTMO rekent 0,0325% per kant (ftmo.com, 25 juli 2025). Ons model rekende minder commissie maar meer spread. Voor 1.3 scheelt dat hooguit 2 starts per jaar (optie `btcF`).
+- Koersen staan niet in de repo (circa 60 MB); `bash crypto/haal.sh <map>` haalt ze op, daarna `TVW_ALT=<map>`.

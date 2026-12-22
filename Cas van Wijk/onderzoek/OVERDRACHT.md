@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg vanaf 33 in `onderzoek-vanaf-33.md`, t/m ronde 93).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg vanaf 33 in `onderzoek-vanaf-33.md`, t/m ronde 95).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -76,6 +76,7 @@ Uitkomst per jaar = aantal van de 61 verspreide starts dat beide fases haalt. "v
 - 0 accounts verloren. Alle missers zijn tijd op, meestal in fase 2 onder de rem.
 - Bootstrap binnen 1 jaar: 79–83% (hoge kosten), 70–74% (x3). Binnen 2 jaar 95–96%.
 - Afgewezen als verbetering: mildere rem (ronde 91), extra markt US100/US500/zilver/ETH (ronde 92), leren welke trades werken (ronde 90, op 1.3), grafiekpatronen en gelijkende momenten (ronde 93).
+- **90 dagen (gebruiker wil dit ook verbeteren, basis 1.3):** 85% vraagt een Sharpe van circa 5. Afgewezen: 1.710 varianten scalps en dagregels van internet op 9 markten (ronde 94), mand van 10 crypto's (ronde 95). Volglijst: M15-goudtrend en driehoek omhoog, pas beoordelen op prijzen na 19 december 2026.
 
 **Oudere vergelijking**
 

@@ -1,0 +1,6 @@
+// Toont de rasteruitslag. Gebruik: node scalp/toon.cjs <uitmap>
+const fs=require('fs'),d=process.argv[2];let t=0,p=0,A=[];for(const f of fs.readdirSync(d).filter(f=>/^r-/.test(f))){const j=JSON.parse(fs.readFileSync(d+'/'+f));t+=j.tot;p+=j.pos;A.push(...j.rows)}
+console.log(`${t} varianten, ${p} (${(p/t*100).toFixed(0)}%) positief na hoge kosten; ${A.length} gekozen, ${A.filter(r=>r.kies.m>0).length} positief in 23-24, daarvan ${A.filter(r=>r.kies.m>0&&r.toets.m>0).length} ook in 25-26; overlevers ${A.filter(r=>r.over).length}`);
+const f=v=>v.map(z=>(z>=0?'+':'')+z.toFixed(2)).join('/');A.sort((a,b)=>b.over-a.over||b.toets.t-a.toets.t);
+for(const r of A)if(r.over||r.markt==='XAU')console.log((r.over?'* ':'  ')+r.markt.padEnd(6),r.soort.padEnd(16),`n${r.n}`.padEnd(6),`win ${(r.win*100).toFixed(0)}%`,'high',f(r.h),'x3',f(r.x3),`t kies ${r.kies.t.toFixed(1)} toets ${r.toets.t.toFixed(1)}`,JSON.stringify(r.inst));
+const g={};for(const r of A){(g[r.soort]??=[]).push(r)}console.log('\nper soort: gemiddelde R kiezen -> toetsen (high), aantal markten positief in toets');for(const [k,v] of Object.entries(g))console.log(k.padEnd(16),(v.reduce((s,r)=>s+r.kies.m,0)/v.length).toFixed(3),'->',(v.reduce((s,r)=>s+r.toets.m,0)/v.length).toFixed(3),`${v.filter(r=>r.toets.m>0).length}/${v.length}`);
