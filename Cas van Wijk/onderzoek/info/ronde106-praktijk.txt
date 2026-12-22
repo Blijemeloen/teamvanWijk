@@ -1,0 +1,97 @@
+RONDE 106: WAT KOST DE PRAKTIJK, EN MEERDERE CHALLENGES NAAST ELKAAR (22 december 2026)
+
+HERHALEN (vanuit deze map)
+Basis 1.3: node o2/p38.cjs '{"r":1,"r2":0.8,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"starts":183}'          -> 75 | 81 | 151 | 78
+Praktijk:  zelfde regel met "prak":{...}; alle opties staan bovenaan o2/praktijk.cjs. V27.45 op 10.000 dollar:
+           "prak":{"leer":true,"nieuws":"nieuws.json","poll":5,"dstop":3,"capRem":true,"eqb":true,"lot":10000,"azie02":true,"uit":"heropening"}
+           V27.46: "prak":{"nieuws":"nieuws.json","half":false,"poll":5,"dstop":3,"eqb":true,"lot":10000,"rond":0.5,"min":0.25}   (zonder poll = kijkt meteen)
+Funded 1.0: {"r":0.6,"cap":4.5,"D":365,"maand":true,"cost":"high","prak":{"capRem":true,...}}; V27.46 voor 1.0: "rond":0.5,"min":0.5 en capRem blijft
+Oude jaren: "oud":true,"years":[2018,2019,2020,2021,2022]   Extra kosten: "cost":"x3"
+Omgeving:  TVW_OUD = oude koersen (ronde 97), TVW_FLOW = map met BTC_M5.csv (ronde 105, voor poll)
+nieuws.json = lijst met servertijden in ms van groot dollarnieuws uit de ForexFactory-lijst van ronde 99, echt t/m 7 april 2025; daarna dezelfde weken van een of twee jaar eerder.
+Het leerfilter wordt rechtstreeks uit ../kantoor/Programma/Team-van-Wijk.html gelezen en begint elke fase leeg.
+Elke minuut kijken is niet te meten (koersen per 5 minuten). De echte uitkomst ligt tussen 'elke 5 minuten' en 'kijkt meteen'.
+De starts overlappen: verschillen van een paar starts zeggen niets.
+
+A. TACTIEK 1.3 IN DE PRAKTIJK: starts die beide fases binnen 90 dagen halen, van 183 per jaar
+                                                               2023/2024/2025/2026 hoge kosten    2023-2026, kosten x3               2018/2019/2020/2021/2022 hoge kosten
+1.3 zoals in de test                                           75/81/151/78  53% (kwijt 0.1%)     56/77/144/75  48% (kwijt 0.1%)     8/60/49/37/9  18% (kwijt 1.0%)
+Leren van trades grijpt in                                     57/62/112/59  40% (kwijt 0.1%)     39/63/93/51  34% (kwijt 0.1%)      6/42/33/26/0  12% (kwijt 0.8%)
+Azië-signaal van precies 02:00 UTC gemist                      49/84/133/81  47% (kwijt 0.3%)     27/80/125/75  42% (kwijt 0.1%)     1/61/79/23/8  19% (kwijt 0.3%)
+eerste uur na dagpauze/weekend geen goud                       52/80/150/75  49% (kwijt 0.1%)     49/80/143/71  47% (kwijt 0.1%)     8/62/49/37/9  18% (kwijt 1.0%)
+nieuws: geen order rond het bericht + half risico ervoor       61/75/151/75  49% (kwijt 0.1%)     44/73/127/73  43% (kwijt 0.1%)     2/59/54/45/11  19% (kwijt 0.0%)
+  alleen geen order rond het bericht                           76/80/152/79  53% (kwijt 0.1%)     48/74/140/73  46% (kwijt 0.4%)     3/60/52/45/9  18% (kwijt 0.0%)
+  alleen half risico in de 4 uur ervoor                        73/77/138/75  50% (kwijt 0.1%)     46/76/127/73  44% (kwijt 0.1%)     22/54/49/41/11  19% (kwijt 0.4%)
+plafond 4,5% x remfactor                                       57/76/145/77  48% (kwijt 0.1%)     29/76/138/77  44% (kwijt 0.3%)     8/62/47/36/7  17% (kwijt 0.0%)
+geen order onder 3% dagverlies                                 75/81/151/78  53% (kwijt 0.1%)     -                                  -
+risico over vermogen in plaats van saldo                       75/81/154/81  53% (kwijt 0.1%)     -                                  -
+kijkt elke 5 minuten (en later instap)                         65/74/151/75  50% (kwijt 0.3%)     -                                  -
+kijkt elke 15 minuten                                          71/65/141/70  47% (kwijt 0.5%)     -                                  -
+elke dag een uur uit (19-20 uur)                               74/82/146/78  52% (kwijt 0.1%)     -                                  -
+elke nacht uit (23.00-07.30)                                   40/52/96/67  35% (kwijt 0.0%)      -                                  3/60/108/0/0  19% (kwijt 0.3%)
+elk weekend uit                                                64/82/125/77  48% (kwijt 1.0%)     -                                  -
+een dag per week uit                                           71/78/121/73  47% (kwijt 0.5%)     -                                  -
+een week per vier uit                                          26/70/108/20  31% (kwijt 2.7%)     -                                  9/59/68/36/0  19% (kwijt 1.7%)
+lots naar beneden, rekening 10.000                             61/76/96/55  39% (kwijt 0.0%)      47/77/71/57  34% (kwijt 0.0%)      8/60/31/35/11  16% (kwijt 0.9%)
+lots naar beneden, 25.000                                      71/76/146/63  49% (kwijt 0.0%)     46/76/120/64  42% (kwijt 0.0%)     9/61/37/40/10  17% (kwijt 1.1%)
+lots naar beneden, 50.000                                      77/79/149/74  52% (kwijt 0.0%)     -                                  -
+lots naar beneden, 100.000                                     75/79/148/78  52% (kwijt 0.1%)     -                                  -
+dichtstbijzijnde lot, kleinste vanaf een kwart, 10.000         76/81/152/70  52% (kwijt 0.1%)     48/79/141/75  47% (kwijt 0.1%)     8/58/49/39/10  18% (kwijt 1.1%)
+  zelfde, 25.000                                               72/78/150/78  52% (kwijt 0.0%)     40/76/139/78  45% (kwijt 0.4%)     18/61/44/36/9  18% (kwijt 1.0%)
+V27.45 compleet, 10.000                                        6/52/51/42  21% (kwijt 0.0%)       5/40/44/46  18% (kwijt 0.0%)       0/34/18/20/0  8% (kwijt 0.0%)
+V27.45 compleet, 100.000                                       8/50/63/53  24% (kwijt 0.4%)       8/50/60/49  23% (kwijt 0.3%)       0/38/28/16/0  9% (kwijt 0.0%)
+V27.46 compleet, 10.000, kijkt elke 5 minuten                  66/73/143/67  48% (kwijt 0.3%)     30/75/139/81  44% (kwijt 0.3%)     0/58/55/44/0  17% (kwijt 0.0%)
+V27.46 compleet, 25.000, elke 5 minuten                        71/75/139/74  49% (kwijt 0.5%)     43/75/138/76  45% (kwijt 0.4%)     0/57/43/43/0  16% (kwijt 0.0%)
+V27.46 compleet, 100.000, elke 5 minuten                       67/74/144/75  49% (kwijt 0.3%)     32/72/131/72  42% (kwijt 0.3%)     0/58/46/43/0  16% (kwijt 0.0%)
+V27.46 compleet, 10.000, kijkt meteen                          77/77/151/70  51% (kwijt 0.1%)     41/77/145/74  46% (kwijt 0.1%)     3/62/42/38/10  17% (kwijt 0.0%)
+V27.46 compleet, 25.000, meteen                                76/78/148/80  52% (kwijt 0.1%)     43/75/138/76  45% (kwijt 0.4%)     3/66/63/42/9  20% (kwijt 0.0%)
+V27.46 compleet, 100.000, meteen                               76/80/154/80  53% (kwijt 0.1%)     42/74/140/74  45% (kwijt 0.4%)     3/65/50/44/9  19% (kwijt 0.0%)
+
+   Grenzen van de EA (zelfde telling)
+EA weigert bij spread boven 15% van de stop                    73/81/151/78  52% (kwijt 0.1%)     -                                  8/60/49/37/9  18% (kwijt 1.0%)
+  zelfde, spread 1,6 keer zo groot                             72/81/151/78  52% (kwijt 0.1%)     -                                  -
+MaxLots 1 (goud), rekening 50.000                              77/81/150/80  53% (kwijt 0.1%)     -                                  -
+MaxLots 1, 100.000                                             70/74/150/78  51% (kwijt 0.1%)     -                                  4/59/49/7/11  14% (kwijt 0.7%)
+MaxLots 2, 100.000                                             78/80/150/78  53% (kwijt 0.1%)     -                                  -
+geen lotgrens, 100.000                                         76/80/150/78  52% (kwijt 0.1%)     -                                  -
+MaxLots 1, 200.000                                             61/79/152/84  51% (kwijt 0.5%)     -                                  -
+geen lotgrens, 200.000                                         73/81/151/78  52% (kwijt 0.1%)     -                                  -
+
+B. FUNDED 1.0 IN DE PRAKTIJK: gemiddeld bruto % per maand over 1 jaar, 61 starts per jaar
+1.0 zoals in de test                                           2.99/3.05/5.90/0.24                -                                  -0.09/1.16/1.23/-0.36
+Leren van trades grijpt in                                     1.46/1.08/2.83/0.18                -                                  1.24/1.02/0.43/-0.15
+nieuws: geen order + half risico                               2.41/3.00/5.81/0.20                -                                  -0.06/1.17/1.29/-0.30  kwijt 0/0/0/2%
+  alleen geen order rond het bericht                           2.60/2.93/5.89/0.39                -                                  -0.03/1.33/1.30/-0.32  kwijt 0/0/0/2%
+lots naar beneden, 10.000                                      1.90/1.93/3.47/0.65                -                                  0.06/0.76/1.26/-0.17
+V27.45 (zonder de twee gemiste instapmomenten), 10.000         0.80/0.34/0.90/-0.29               -                                  0.98/1.02/0.63/-0.03
+V27.45 (zelfde), 100.000                                       0.71/0.74/2.86/0.16                -                                  0.83/0.94/0.53/-0.08
+V27.46 compleet, 10.000, elke 5 minuten                        1.32/1.75/5.10/0.53                -                                  -0.04/1.49/1.00/-0.23
+V27.46 compleet, 10.000, kijkt meteen                          2.57/3.28/5.62/0.46                -                                  -0.01/1.35/1.25/-0.29
+V27.46 met kwartregel, 100.000, elke 5 minuten                 1.92/2.25/5.54/0.55                -                                  -0.07/1.08/1.12/-0.25  kwijt 0/0/0/2%
+niet gekozen: kleinste lot al vanaf een kwart, 10.000          3.66/2.39/5.61/0.82                -                                  -0.00/1.36/1.20/-0.16  kwijt 0/0/0/33%
+
+C. MEERDERE CHALLENGES TEGELIJK: kans dat minstens een van de rekeningen binnen 90 dagen beide fases haalt (% van 183 starts per jaar)
+   Elke rekening met een eigen deel van 1.3, 0,90% per trade en het risicoplan uit ronde 103 ("regel":{}). kwijt = aandeel rekeningen dat verloren gaat.
+                                                    2023/24/25/26 MT5, hoge kosten                  MT5, kosten x3                                  2023/24/25/26 OANDA, hoge kosten                2018/19/20/21/22, hoge kosten
+1.3, een rekening                                   41/44/83/43 (kwijt 0.1%, per rekening 53%)      31/42/79/41 (kwijt 0.1%, per rekening 48%)      27/39/72/35 (kwijt 0.1%, per rekening 43%)      4/33/27/20/5 (kwijt 1.0%, per rekening 18%)     
+1.3 met risicoplan                                  56/43/89/37 (kwijt 0.0%, per rekening 56%)      55/39/83/37 (kwijt 0.0%, per rekening 53%)      37/43/80/27 (kwijt 0.0%, per rekening 46%)      17/39/51/35/8 (kwijt 1.1%, per rekening 30%)    
+GA (goud: trend + Azië)                             43/49/89/50 (kwijt 0.0%, per rekening 58%)      31/32/78/48 (kwijt 0.3%, per rekening 47%)      39/39/79/40 (kwijt 0.0%, per rekening 49%)      9/32/48/37/1 (kwijt 1.0%, per rekening 25%)     
+AB (Azië + BTC)                                     42/42/67/32 (kwijt 0.0%, per rekening 46%)      38/41/55/30 (kwijt 0.0%, per rekening 41%)      37/40/41/32 (kwijt 0.0%, per rekening 38%)      28/39/32/43/14 (kwijt 0.4%, per rekening 31%)   
+G (goud-trend)                                      28/45/71/38 (kwijt 1.1%, per rekening 45%)      28/43/71/29 (kwijt 1.0%, per rekening 43%)      26/44/71/25 (kwijt 1.1%, per rekening 41%)      4/42/39/0/0 (kwijt 0.0%, per rekening 17%)      
+GB (goud-trend + BTC)                               48/44/77/40 (kwijt 1.4%, per rekening 52%)      40/42/77/40 (kwijt 1.5%, per rekening 50%)      48/43/73/40 (kwijt 2.2%, per rekening 51%)      11/56/62/0/0 (kwijt 0.2%, per rekening 26%)     
+2: G en AB                                          59/56/89/52 (kwijt 0.5%, per rekening 46%)      57/55/89/51 (kwijt 0.5%, per rekening 42%)      50/56/78/52 (kwijt 0.5%, per rekening 39%)      32/54/71/43/14 (kwijt 0.2%, per rekening 24%)   
+2: GA en GB                                         57/53/91/53 (kwijt 0.7%, per rekening 55%)      44/48/84/53 (kwijt 0.9%, per rekening 48%)      58/51/84/51 (kwijt 1.1%, per rekening 50%)      19/56/68/37/1 (kwijt 0.6%, per rekening 25%)    
+3: GA, GB en AB                                     66/54/95/56 (kwijt 0.5%, per rekening 52%)      54/49/93/55 (kwijt 0.6%, per rekening 46%)      65/51/86/54 (kwijt 0.7%, per rekening 46%)      38/60/83/45/15 (kwijt 0.5%, per rekening 27%)   
+2: G en AB zonder risicoplan                        39/48/81/52 (kwijt 0.5%, per rekening 39%)      33/48/79/48 (kwijt 1.0%, per rekening 34%)      38/48/78/43 (kwijt 0.0%, per rekening 33%)      17/36/54/30/6 (kwijt 0.3%, per rekening 16%)    
+2: GA en GB zonder risicoplan                       47/40/81/51 (kwijt 1.2%, per rekening 46%)      38/38/77/50 (kwijt 1.8%, per rekening 42%)      42/38/76/48 (kwijt 2.5%, per rekening 44%)      9/46/58/26/5 (kwijt 0.1%, per rekening 16%)     
+3: GA, GB en AB zonder risicoplan                   61/45/83/51 (kwijt 1.1%, per rekening 44%)      48/45/78/50 (kwijt 1.5%, per rekening 40%)      58/43/77/48 (kwijt 1.6%, per rekening 40%)      23/51/67/37/7 (kwijt 0.3%, per rekening 18%)    
+4: GA, AB, Londen+BTC en 1.3 (met plan)             64/60/97/56 (kwijt 0.0%, per rekening 49%)      62/55/96/54 (kwijt 0.1%, per rekening 44%)      62/57/90/51 (kwijt 0.0%, per rekening 43%)      36/69/72/45/20 (kwijt 0.6%, per rekening 28%)
+   Zonder risicoplan helpt een tweede rekening het zwakste jaar niet (39-40% tegen 41% voor een rekening).
+   Instellingen naast de basis: G {"aw":0,"bw":0,"tw":0.9}  GA {"bw":0,"tw":0.9,"aw":0.9}  GB {"aw":0,"tw":0.9,"bw":0.9}  AB {"tw":0,"aw":0.9,"bw":0.9}  Londen+BTC {"londen":0.9,"aw":0,"tw":0,"bw":0.9}
+   "vec":"bestand.json" schrijft per start 1 (gehaald), 0 (tijd op) of x (kwijt); daarmee zijn de rekeningen naast elkaar te leggen.
+   Het beste viertal achteraf (uit 21 delen, 5.985 combinaties) haalt 63/64/97/86; geen enkel stel haalt 85% in elk jaar.
+
+D. INDEXEN ALS EIGEN REKENING (US100 + US500, 96-uurs uitbraak, alleen kopen), starts van 183 per jaar
+   2023/24/25/26:     zonder risicoplan 51/24/0/4, met 46/58/0/70 (x3 zonder: 22/8/0/4)
+   2018/19/20/21/22:  zonder risicoplan 8/26/3/19/1, met 20/2/6/11/2
+   Dat 2026 er goed uitzag, was toeval. Valuta (EURUSD, USDJPY, GBPJPY) 2018-2022: 0/25/35/29/47, met plan 2/28/49/52/54 en 11% kwijt.
