@@ -1,0 +1,4 @@
+high orig flat [26, 26, 47, 23] ok=122 first=151 plus=9 minus=5 disjoint=9 fase1-tijd=93 fase2-tijd=29 edits=7450 seen=8394 missing=944 uniek 780 stop 0.81146 uitval 0 jaar [42.55, 50.72, 86.64, 8.78]
+high shift flat [28, 25, 49, 22] ok=124 first=153 plus=7 minus=3 disjoint=9 fase1-tijd=91 fase2-tijd=29 edits=7452 seen=8368 missing=916 uniek 778 stop 0.83533 uitval 0 jaar [42.55, 50.72, 86.64, 8.78]
+x3 orig flat [16, 25, 40, 22] ok=103 first=142 plus=7 minus=5 disjoint=7 fase1-tijd=102 fase2-tijd=39 edits=7877 seen=8860 missing=983 uniek 781 stop 0.8111 uitval 0 jaar [9.82, 45.54, 69.78, 3.79]
+x3 shift flat [17, 24, 42, 21] ok=104 first=147 plus=3 minus=6 disjoint=7 fase1-tijd=97 fase2-tijd=43 edits=7851 seen=8767 missing=916 uniek 779 stop 0.83411 uitval 0 jaar [9.82, 45.54, 69.78, 3.79]
