@@ -177,6 +177,24 @@ function leesKaarsen(tekst){
   for(const f of Object.keys(frames))uit[f]=frames[f].map(b=>[b[0]+v,...b.slice(1)]).sort((a,b)=>a[0]-b[0]);
   return{frames:uit,verschuiving:v};
 }
+// Koersregels uit status.txt van de EA (elke 3 seconden nieuw). Alleen de koersen van deze paren gaan verder:
+// rekening, saldo en posities staan in hetzelfde bestand en worden hier nooit gelezen of doorgegeven.
+function leesKoersen(tekst,paren){
+  const r=tekst.split(/\r?\n/),kop=r[0].split(';'),q={};if(kop[0]!=='2.0')return null;
+  for(const x of r.slice(1)){
+    const[s,p,b,a,c,,t]=x.split(';'),v=[b,a,c,t].map(Number);
+    if(s==='Q'&&paren.includes(p)&&v.every(Number.isFinite)&&v[0]>0&&v[1]>=v[0]&&v[2]>=0&&v[2]<=8&&v[3]>0)q[p]=v; // [bied, laat, cijfers, tijd in UTC-seconden]
+  }
+  return{verbonden:kop[6]==='1',q};
+}
+// verwerkt een live koers in de lopende kaarsen. ts = servertijd van de koers
+function tik(frames,prijs,ts){
+  for(const f of Object.keys(frames)){
+    const z=frames[f],b=z[z.length-1],t=Math.floor(ts/DUUR[f])*DUUR[f];if(!b||t<b[0])continue;
+    if(t>b[0]){z.push([t,prijs,prijs,prijs,prijs]);z.shift();continue;}
+    if(prijs>b[2])b[2]=prijs;if(prijs<b[3])b[3]=prijs;b[4]=prijs;
+  }
+}
 // aankomst op een sterk niveau of vers, sterk orderblock in het logboek: één regel per niveau per aankomst. Geeft de nieuwe regels terug.
 function noteer(log,g,k,r,t,dag,live){
   const{sterk,blok}=g.aankomst(k,r),paar=g.paar,zelfde=(x,s)=>x.soort===s&&x.paar===paar&&x.kant===r,nieuw=[];
@@ -191,6 +209,6 @@ function uitslagen(log,g){
   for(const e of log)if(!e.uit&&e.paar===g.paar)for(let i=g.bez.length-1;i>=0&&g.bez[i][1]>=e.dag-15;i--){const b=g.bez[i];if(b[0]===e.k&&b[2]===e.kant&&b[1]===e.dag){e.uit=b[3];n++;break;}}
   return n;
 }
-wereld.Kern={G,DAG,DUUR,STERK,MINST,pipVan,Blok,Geheugen,keten,leesKaarsen,noteer,uitslagen};
+wereld.Kern={G,DAG,DUUR,STERK,MINST,pipVan,Blok,Geheugen,keten,leesKaarsen,leesKoersen,tik,noteer,uitslagen};
 if(typeof module!=='undefined'&&module.exports)module.exports=wereld.Kern;
 })(typeof window==='undefined'?globalThis:window);

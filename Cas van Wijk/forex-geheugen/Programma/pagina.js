@@ -7,12 +7,15 @@ const bew={lees(k,s){try{return JSON.parse(localStorage.getItem('fxgeheugen-'+k)
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const naam=p=>p.slice(0,3)+'/'+p.slice(3),cijfers=p=>p.endsWith('JPY')?2:4,getal=(x,d=0)=>x.toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
 const datum=(d,jaar=true)=>new Date(d*864e5).toLocaleDateString('nl-NL',{day:'numeric',month:'short',...(jaar?{year:'numeric'}:{}),timeZone:'UTC'}),klok=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
-const st={paar:PAREN.includes(bew.lees('paar'))?bew.lees('paar'):'EURUSD',periode:PER[bew.lees('periode')]?bew.lees('periode'):'05',g:{},vast:{},koers:{},dag:{},zones:{},keus:{},log:[],live:false,mcp:null,gezien:new Set(bew.lees('gezien',[]))};
+const st={paar:PAREN.includes(bew.lees('paar'))?bew.lees('paar'):'EURUSD',periode:PER[bew.lees('periode')]?bew.lees('periode'):'05',kop:bew.lees('kop')||(location.protocol==='http:'?'koers':'geheugen'),g:{},vast:{},koers:{},dag:{},zones:{},keus:{},log:[],live:false,mcp:null,gezien:new Set(bew.lees('gezien',[]))};
 // alleen verversen als er iets verandert, en de toetsenbordfocus houden
 const zet=(el,html)=>{
-  if(el._h===html)return;const a=document.activeElement,s=el.contains(a)?['p','per','kies'].filter(k=>a.dataset[k]).map(k=>`[data-${k}="${a.dataset[k]}"]`)[0]:'';
+  if(el._h===html)return;const a=document.activeElement,s=el.contains(a)?['p','per','tf','kop','kies'].filter(k=>a.dataset[k]).map(k=>`[data-${k}="${a.dataset[k]}"]`)[0]:'';
   el.innerHTML=el._h=html;if(s)el.querySelector(s)?.focus({preventScroll:true});
 };
+// op de telefoon staat de sleutel in de link van de QR-code. Hij blijft in het adres staan, zodat hij ook op je startscherm werkt
+const sleutel=location.protocol==='http:'?(location.hash.match(/^#sleutel=([\w-]{32})$/)||[])[1]||bew.lees('sleutel',''):'';if(sleutel)bew.zet('sleutel',sleutel);
+async function haal(route){const r=await fetch(route,{cache:'no-store',headers:sleutel?{Authorization:'Bearer '+sleutel}:{},signal:AbortSignal.timeout?.(6000)});if(!r.ok)throw Object.assign(Error(route),{code:r.status});return r.json();}
 const g=p=>st.g[p],tekst=(p,x,s)=>getal(x,s&&s<g(p).pip*.999?cijfers(p)+1:cijfers(p));
 
 // koers: uit MT5, opgehaald, zelf ingevuld of anders het laatste slot in het geheugen
@@ -54,6 +57,14 @@ function keuze(p){ // gekozen niveau of orderblock, anders het dichtstbijzijnde 
   if(c&&c.k!==undefined){const s=z.find(q=>c.k>=q.k1-1&&c.k<=q.k2+1);return s?{zone:s,k:s.k}:{k:c.k};}
   const d=dichtst(p);return!d?{k:Math.round(koers(p).prijs/g(p).pip/K.G)}:d.z?{zone:d.z,k:d.z.k}:{blok:d.b,k:rand(p,d.b)};
 }
+// wat beide grafieken nodig hebben: de niveaus, het gekozen niveau en wat er gebeurt als je wijst of tikt
+function basis(p){
+  const m=g(p),c=keuze(p),q=m.sterkte(c.k),pr=c.k*K.G*m.pip;
+  return{prijs:koers(p).prijs,pip:m.pip,zones:zones(p).map(z=>({...z,gekozen:z===c.zone})),blokken:blokken(p).map(b=>({...b,gekozen:b.l===c.blok?.l&&b.h===c.blok?.h})),
+    keus:c.blok?{lo:c.blok.l,hi:c.blok.h,zone:true,van:c.blok.d,naam:`Vers ${c.blok.tf}-orderblock`,kort:c.blok.tf+'-blok'}:{lo:q.lo*m.pip,hi:q.hi*m.pip,zone:!!c.zone,naam:`${tekst(p,pr)} · ${q.n} keer gedraaid`,kort:tekst(p,pr)},
+    tekst:(x,s)=>tekst(p,x,s),datum,kies:(x,r)=>{st.keus[p]=r&&r.zone?{k:r.zone.k}:r&&r.blok?{blok:r.blok}:{k:Math.round(x/m.pip/K.G)};teken();},
+    tel:(x,r)=>{if(r&&r.blok)return{kop:`Vers ${r.blok.tf}-orderblock`,sub:`${tekst(p,r.blok.l)} – ${tekst(p,r.blok.h)}`};const n=r&&r.zone?r.zone.k:Math.round(x/m.pip/K.G),s=m.sterkte(n);return{kop:`${tekst(p,n*K.G*m.pip)}: ${s.n} keer gedraaid`,sub:`${r?'Sterk niveau, g':'G'}ewoon is ${getal(s.o,s.o<3?1:0)}`};}};
+}
 function tekenKaart(){
   const p=st.paar,m=g(p),k=koers(p),d=dichtst(p),c=keuze(p),q=m.sterkte(c.k);
   const kant=d&&d.ver>0?'onder':'boven',n=d&&(d.z||bijNiveau(p,k.prijs).sort((a,b)=>Math.abs(a.ver)-Math.abs(b.ver))[0]?.z);
@@ -61,17 +72,15 @@ function tekenKaart(){
   $('sub').textContent=(d&&d.b?`Het blok loopt van ${tekst(p,d.b.l)} tot ${tekst(p,d.b.h)} en is van ${datum(d.b.d)}. `:'')+(n?`${d.b?`Het dichtstbijzijnde sterke niveau is ${tekst(p,n.prijs)}: daar`:'Daar'} draaide de prijs ${n.n} keer sinds 2005. Voor een prijs in die buurt is ${Math.round(n.o)} keer gewoon. `:'')+`${k.wat}: ${tekst(p,k.prijs)}.`;
   zet($('periode'),Object.entries(PER).filter(([x])=>x!=='alles'||m.oud.length).map(([x,t])=>`<button type="button" data-per="${x}" aria-label="${t}" aria-pressed="${x===st.periode}">${t.replace('Vanaf ','<span>Vanaf </span>')}</button>`).join(''));
   const w=m.venster(),in_=(x,f)=>Math.abs(x-c.k*K.G)<=f*w;
-  window.tekenGrafiek($('grafiek'),$('tip'),{reeks:reeks(p),prijs:k.prijs,pip:m.pip,zones:zones(p).map(z=>({...z,gekozen:z===c.zone})),
-    blokken:blokken(p).map(b=>({...b,gekozen:b.l===c.blok?.l&&b.h===c.blok?.h})),keus:c.blok?{lo:c.blok.l,hi:c.blok.h,zone:true,van:c.blok.d,naam:`Vers ${c.blok.tf}-orderblock`,kort:c.blok.tf+'-blok'}:{lo:q.lo*m.pip,hi:q.hi*m.pip,zone:!!c.zone,naam:`${tekst(p,c.k*K.G*m.pip)} · ${q.n} keer gedraaid`,kort:tekst(p,c.k*K.G*m.pip)},
-    draai:m.draai,stippen:c.blok?[]:[...m.oud.filter(x=>in_(x[0],3)).map(x=>[x[0]*m.pip,x[1],true]),...m.draai.filter(x=>x[0]>=q.lo&&x[0]<=q.hi).map(x=>[x[0]*m.pip,x[1],false])],
-    tekst:(x,s)=>tekst(p,x,s),datum,kies:(x,r)=>{st.keus[p]=r&&r.zone?{k:r.zone.k}:r&&r.blok?{blok:r.blok}:{k:Math.round(x/m.pip/K.G)};teken();},
-    tel:(x,r)=>{if(r&&r.blok)return{kop:`Vers ${r.blok.tf}-orderblock`,sub:`${tekst(p,r.blok.l)} – ${tekst(p,r.blok.h)}`};const n=r&&r.zone?r.zone.k:Math.round(x/m.pip/K.G),s=m.sterkte(n);return{kop:`${tekst(p,n*K.G*m.pip)}: ${s.n} keer gedraaid`,sub:`${r?'Sterk niveau, g':'G'}ewoon is ${getal(s.o,s.o<3?1:0)}`};}});
+  window.tekenGrafiek($('grafiek'),$('tip'),{...basis(p),reeks:reeks(p),draai:m.draai,
+    stippen:c.blok?[]:[...m.oud.filter(x=>in_(x[0],3)).map(x=>[x[0]*m.pip,x[1],true]),...m.draai.filter(x=>x[0]>=q.lo&&x[0]<=q.hi).map(x=>[x[0]*m.pip,x[1],false])]});
   $('grafiek').setAttribute('aria-label',`Koers van ${naam(p)} met ${zones(p).length} sterke niveaus. De tabel ernaast noemt de dichtstbijzijnde.`);
 }
 function tekenLadder(){
   const p=st.paar,m=g(p),k=koers(p).prijs,c=keuze(p),z=zones(p),rijen=[],mx=Math.max(1,...z.map(x=>x.n));
   for(const x of[...z.filter(x=>x.prijs>k).sort((a,b)=>a.prijs-b.prijs).slice(0,4),...z.filter(x=>x.prijs<=k).sort((a,b)=>b.prijs-a.prijs).slice(0,4)])rijen.push({p:x.prijs,v:x.prijs-k,op:k>=x.lo&&k<=x.hi,n:x.n,kies:'z'+x.k,aan:c.zone&&c.zone.k===x.k});
   for(const{b,ver:v}of[-1,0,1].flatMap(r=>bijBlok(p,k).filter(x=>Math.sign(x.ver)===r&&Math.abs(x.ver)<8*m.s.at).sort((x,y)=>Math.abs(x.ver)-Math.abs(y.ver)).slice(0,r?2:9))){rijen.push({p:v>0?b.l:v<0?b.h:(b.l+b.h)/2,v,op:!v,b,kies:'b'+b.l+'_'+b.h,aan:c.blok&&c.blok.l===b.l&&c.blok.h===b.h});}
+  $('gedraaid').innerHTML=`<b>Gedraaid</b> betekent: de koers maakte hier een top of bodem en liep daarna minstens een gemiddelde dag terug. Voor ${naam(p)} is dat nu ${getal(m.s.at/m.pip)} pips.`;
   rijen.push({p:k,nu:true});rijen.sort((a,b)=>b.p-a.p||(a.nu?1:-1));
   zet($('ladder').tBodies[0],rijen.map(r=>r.nu?`<tr class="koers"><td colspan="2">Koers nu</td><td>${tekst(p,k)}</td></tr>`:
     `<tr${r.aan?' class="gekozen"':''}><td><button type="button" data-kies="${r.kies}">${r.b?`${tekst(p,r.b.l)} – ${tekst(p,r.b.h)}<small>${r.b.tf}-orderblock</small>`:tekst(p,r.p)}</button></td><td>${r.b?'<small>nog niet geraakt</small>':`<div class="meter"><i style="width:${(r.n/mx*78).toFixed(0)}px"></i>${r.n}</div>`}</td><td>${r.op?'hier':getal(pips(p,r.v))+' pips'}</td></tr>`).join(''));
@@ -84,7 +93,7 @@ function tekenNiveau(){
   zet($('niveau'),`<h2>${naam(p)} op ${kop}</h2><p class="zacht">${soort}${!c.blok&&hier.length?`, in een vers ${hier[0].tf}-orderblock`:''}</p>
   <dl><div><dt>keer gedraaid sinds 2005, binnen ${getal(w,w<4?1:0)} pips</dt><dd>${q.n}</dd></div><div><dt>keer is gewoon in deze buurt</dt><dd>${getal(q.o,q.o<3?1:0)}</dd></div>${m.oud.length?`<div><dt>keer gedraaid van 1971 tot 2005, ruwer gemeten</dt><dd>${oud}</dd></div>`:''}</dl>
   ${bz.length?`<p><b>${bz.length} keer aangekomen sinds 2005</b></p><div class="deel" role="img" aria-label="${D} keer gedraaid, ${B} keer doorgebroken, ${O} keer onduidelijk">${[['d',D],['b',B],['o',O]].filter(x=>x[1]).map(([k,x])=>`<span class="${k}" style="flex:${x} 1 0">${x/bz.length>.08?x:''}</span>`).join('')}</div>
-  <div class="uitleg"><span style="--k:var(--niveau)">Draaide</span><span style="--k:#566a7c">Brak door</span>${O?`<span style="--k:#34424f">Onduidelijk (${O})</span>`:''}</div>
+  <div class="uitleg"><span style="--k:var(--niveau)">Draaide: ging eerst ${getal(.5*m.s.at/m.pip)} pips terug</span><span style="--k:#566a7c">Brak door: ging eerst ${getal(.5*m.s.at/m.pip)} pips verder</span>${O?`<span style="--k:#34424f">Onduidelijk (${O})</span>`:''}</div>
   <table><thead><tr><th scope="col">Laatste aankomsten</th><th scope="col">Kwam van</th><th scope="col">Wat gebeurde er</th></tr></thead><tbody>${bz.slice(0,8).map(b=>`<tr><td>${datum(b[1])}</td><td>${b[2]>0?'boven':'onder'}</td><td>${UIT[b[3]]}</td></tr>`).join('')}</tbody></table>`:'<p>Hier kwam de prijs sinds 2005 nog niet van minstens één dagbeweging ver aan.</p>'}`);
 }
 function tekenKans(){
@@ -92,6 +101,7 @@ function tekenKans(){
   $('kans').innerHTML=`<h2>Een sterk niveau is geen instapsignaal</h2><p>Van de 100 keer dat de prijs sinds 2023 bij een sterk niveau aankwam, draaide hij er ${Math.round(k.sterk[N][0])} keer. Een muntje opgooien geeft 50.</p>
   <div class="kansen">${R.map(([x,t,c])=>`<div class="${c}"><span>${t}</span><div class="baan"><i style="width:${k[x][N][0]}%"></i><s></s><u style="left:${k[x][V][0]}%"></u></div><b>${Math.round(k[x][N][0])}</b></div>`).join('')}</div>
   <div class="uitleg"><span style="--k:#566a7c">Balk: draaide per 100 keer, 2023 tot en met 2026</span><span style="--k:var(--ink)">Stip: 2005 tot en met 2022</span><span style="--k:var(--zacht)">Streep: 50</span></div>
+  <p>Ook niet met Fibonacci en een doel van 3 keer je inzet: sinds 2023 raakten 24 van de 100 trades het doel, en er waren er 27 tot 28 nodig om uit de kosten te komen.</p>
   <p>Orderblocks deden het sinds 2023 beter (${Math.round(k.blok[N][0])}), maar in de achttien jaar ervoor niet (${Math.round(k.blok[V][0])}). Reken er dus niet op.</p>
   <p class="zacht">Gemeten op ${getal(Object.keys(k).length?k.gewoon[V][2]+k.gewoon[N][2]+k.sterk[V][2]+k.sterk[N][2]:0)} aankomsten bij gewone en sterke niveaus van tien paren. Na spread en commissie hield geen van deze vier groepen in beide periodes winst over.</p>`;
 }
@@ -101,35 +111,41 @@ function tekenBoek(){
   <table><thead><tr><th scope="col">Wanneer</th><th scope="col">Paar</th><th scope="col">Waar</th><th scope="col">Uitkomst</th></tr></thead><tbody>${l.slice(0,25).map(e=>`<tr><td>${datum(e.dag,false)}${e.live?' '+klok(e.t):''}</td><td>${naam(e.paar)}</td><td>${e.soort==='niveau'?'niveau '+tekst(e.paar,e.k*K.G*K.pipVan(e.paar)):esc(e.tf)+'-orderblock '+tekst(e.paar,e.kant>0?e.h:e.l)}</td><td>${UIT[e.uit]||'loopt nog'}</td></tr>`).join('')}</tbody></table>`:
   `<p class="zacht">Elke aankomst op een sterk niveau of vers orderblock komt hier te staan, met wat er daarna gebeurde. ${st.live||g(st.paar).s.tot>st.vast[st.paar].s.tot?'Er was er nog geen.':'Dat begint zodra er nieuwe koersen binnenkomen.'}</p>`));
 }
-function teken(){tekenParen();if(!g(st.paar))return;$('koersform').hidden=koers(st.paar).live;if(!st.live)$('bron').textContent='Geheugen tot en met '+datum(g(st.paar).s.dag);tekenKaart();tekenLadder();tekenNiveau();tekenBoek();if(document.activeElement!==$('koers'))$('koers').value=tekst(st.paar,koers(st.paar).prijs);}
+let druk=0,later=false; // niets verversen onder een vinger of muisknop: anders gaat een tik verloren
+const los=()=>setTimeout(()=>{druk=0;if(later)teken();},0);
+addEventListener('pointerdown',()=>druk=Date.now(),true);for(const x of['pointerup','pointercancel','dragend'])addEventListener(x,los,true);
+const LEGENDA={koers:'<li><i style="background:#e6eef3"></i>Omhoog</li><li><i style="background:#7d93a7"></i>Omlaag</li>',geheugen:'<li><i style="background:var(--mint);width:10px;height:10px;border-radius:50%"></i>Draaide op het gekozen niveau</li>'};
+function teken(){
+  if(Date.now()-druk<2000){later=true;return;}later=false;tekenParen();
+  const live=st.kop==='koers';$('live').hidden=!live;$('kop').hidden=$('sub').hidden=live;
+  zet($('kopjes'),[['koers','Koers'],['geheugen','Geheugen']].map(([x,t])=>`<button type="button" data-kop="${x}" aria-pressed="${x===st.kop}">${t}</button>`).join(''));
+  if(!g(st.paar))return;
+  $('koersform').hidden=koers(st.paar).live;if(!st.live)$('bron').textContent='Geheugen tot en met '+datum(g(st.paar).s.dag);
+  if(live)blad.teken();else{$('melding').textContent='';tekenKaart();if($('alarm').hidden)document.title='Forex-geheugen';}
+  zet($('legenda'),LEGENDA[live?'koers':'geheugen']+'<li><i style="background:var(--niveau)"></i>Sterk niveau</li><li><i style="background:var(--blok)"></i>Vers, sterk orderblock</li><li>Tik in de grafiek om een prijs te kiezen</li>');
+  tekenLadder();tekenNiveau();tekenBoek();if(document.activeElement!==$('koers'))$('koers').value=tekst(st.paar,koers(st.paar).prijs);
+}
 
 // melding
 let geluid=null;
 function piep(){if(!geluid)return;const t=geluid.currentTime+.02;for(const[i,f]of[[0,660],[.2,880]]){const o=geluid.createOscillator(),v=geluid.createGain();o.frequency.value=f;o.connect(v).connect(geluid.destination);v.gain.setValueAtTime(.0001,t+i);v.gain.exponentialRampToValueAtTime(.3,t+i+.02);v.gain.exponentialRampToValueAtTime(.0001,t+i+.18);o.start(t+i);o.stop(t+i+.2);}}
 function alarm(e){
-  const m=K.pipVan(e.paar),waar=e.soort==='niveau'?`sterk niveau ${tekst(e.paar,e.k*K.G*m)}: hier draaide de prijs ${+e.n} keer`:`een vers ${esc(e.tf)}-orderblock op ${tekst(e.paar,e.l)} – ${tekst(e.paar,e.h)}`;
-  $('alarmtekst').textContent=`${klok(e.t)} ${naam(e.paar)} raakt ${waar}`;$('alarm').hidden=false;$('alarmkijk').onclick=()=>{st.keus[e.paar]=e.soort==='niveau'?{k:e.k}:{blok:{l:e.l,h:e.h}};kiesPaar(e.paar);$('alarm').hidden=true;document.title='Forex-geheugen';};
+  const z=e.soort==='niveau'&&zones(e.paar).find(z=>e.k>=z.k1-1&&e.k<=z.k2+1),waar=e.soort==='niveau'?`sterk niveau ${tekst(e.paar,z?z.prijs:e.k*K.G*K.pipVan(e.paar))}: hier draaide de prijs ${z?z.n:+e.n} keer`:`een vers ${esc(e.tf)}-orderblock op ${tekst(e.paar,e.l)} – ${tekst(e.paar,e.h)}`;
+  $('alarmtekst').textContent=`${klok(e.t)} ${naam(e.paar)} raakt ${waar}`;$('alarm').hidden=false;$('alarmkijk').onclick=()=>{st.keus[e.paar]=e.soort==='niveau'?{k:e.k}:{blok:{l:e.l,h:e.h}};kiesPaar(e.paar);$('alarm').hidden=true;teken();};
   document.title='● '+naam(e.paar)+' op niveau';piep();
   if('Notification'in window&&Notification.permission==='granted')try{new Notification(naam(e.paar)+' op niveau',{body:$('alarmtekst').textContent});}catch{}
 }
-$('alarmweg').onclick=()=>{$('alarm').hidden=true;document.title='Forex-geheugen';};
+$('alarmweg').onclick=()=>{$('alarm').hidden=true;teken();};
 $('geluid').onclick=()=>{
   if(geluid){geluid.close();geluid=null;}else{geluid=new(window.AudioContext||window.webkitAudioContext)();piep();if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();}
-  $('geluid').textContent=geluid?'Geluid uitzetten':'Geluid aanzetten';$('geluid').setAttribute('aria-pressed',!!geluid);
+  $('geluid').querySelector('span').textContent=geluid?'Geluid aan':'Geluid uit';$('geluid').setAttribute('aria-pressed',!!geluid);
 };
 
-// live uit MT5 via de lokale server
+// het geheugen en logboek van de lokale server: alleen wat deze pagina nog niet heeft. De koers zelf komt via koers.js
 async function haalStand(){
-  let q;try{const r=await fetch('stand',{cache:'no-store'});if(!r.ok)throw 0;q=await r.json();if(!q.paren)throw 0;}
-  catch{if(st.live){$('bron').textContent='Geen contact met het programma. Staat het START-venster nog open?';$('bron').className='';}return st.live;}
-  st.live=true;st.log=q.log;let vers=0;
-  for(const p of PAREN){
-    const x=q.paren[p];if(!x||!st.vast[p])continue;
-    if(x.groei.s.tot!==g(p).s.tot)st.g[p]=K.Geheugen.van(st.vast[p],x.groei);
-    if(x.prijs){st.koers[p]={prijs:x.prijs,wat:'MT5 om '+klok(x.tijd),live:true};st.dag[p]=x.dag;vers=Math.max(vers,x.tijd);}
-  }
-  const oud=q.nu-vers>180000;$('bron').textContent=!vers?'Nog geen koersen uit MT5. Zet de EA TeamVanWijk aan met AlleenMeekijken op false.':oud?'Laatste koers uit MT5: '+klok(vers):'Live uit MT5, '+klok(vers);$('bron').className=vers&&!oud?'live':'';$('geluid').hidden=false;
-  const nieuw=q.log.filter(e=>e.live&&q.nu-e.t<900000&&!st.gezien.has(e.id)),teken_=JSON.stringify([PAREN.map(p=>[q.paren[p].prijs,q.paren[p].tijd]),q.log.map(e=>e.uit)]);if(teken_!==st.teken){st.teken=teken_;teken();}
+  const q=await haal('stand?'+PAREN.filter(g).map(p=>p+'='+g(p).s.tot).join('&'));st.log=q.log;
+  for(const p of PAREN){const x=q.paren[p];if(!x||!st.vast[p])continue;if(x.groei)st.g[p]=K.Geheugen.van(st.vast[p],x.groei);if(x.dag)st.dag[p]=x.dag;}
+  $('geluid').hidden=false;const nieuw=q.log.filter(e=>e.live&&q.nu-e.t<900000&&!st.gezien.has(e.id));
   for(const e of nieuw){st.gezien.add(e.id);alarm(e);}if(nieuw.length)bew.zet('gezien',[...st.gezien].slice(-200));
   return true;
 }
@@ -164,11 +180,13 @@ $('koersform').onsubmit=e=>{
   $('fout').textContent='';st.koers[p]={prijs:x,wat:'Zelf ingevuld'};bew.zet('koers-'+p,{prijs:x,t:Date.now(),zelf:true});$('koers').blur();teken();
 };
 
-function kiesPaar(p){st.paar=p;bew.zet('paar',p);$('fout').textContent='';teken();document.querySelector(`#paren [data-p="${p}"]`)?.scrollIntoView({block:'nearest',inline:'nearest'});}
+const blad=window.Koersblad({st,bew,g,koers,dichtst,basis,tekst,naam,cijfers,getal,pips,klok,esc,zet,haal,haalStand,teken,sleutel});
+function kiesPaar(p){st.paar=p;bew.zet('paar',p);$('fout').textContent='';blad.paar();teken();document.querySelector(`#paren [data-p="${p}"]`)?.scrollIntoView({block:'nearest',inline:'nearest'});}
 $('paren').onclick=e=>{const b=e.target.closest('[data-p]');if(b)kiesPaar(b.dataset.p);};
-$('periode').onclick=e=>{const b=e.target.closest('[data-per]');if(b){st.periode=b.dataset.per;bew.zet('periode',st.periode);tekenKaart();}};
-$('ladder').onclick=e=>{const b=e.target.closest('[data-kies]');if(!b)return;const s=b.dataset.kies,p=st.paar;st.keus[p]=s[0]==='z'?{k:+s.slice(1)}:{blok:(([l,h])=>({l,h}))(s.slice(1).split('_').map(Number))};tekenKaart();tekenLadder();tekenNiveau();};
-window.grafiekMuis($('grafiek'),$('tip'));new ResizeObserver(()=>{if(g(st.paar))tekenKaart();}).observe($('vak'));
+$('periode').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tf)return blad.kies(b.dataset.tf);st.periode=b.dataset.per;bew.zet('periode',st.periode);tekenKaart();};
+$('kopjes').onclick=e=>{const b=e.target.closest('[data-kop]');if(b){st.kop=b.dataset.kop;bew.zet('kop',st.kop);teken();}};
+$('ladder').onclick=e=>{const b=e.target.closest('[data-kies]');if(!b)return;const s=b.dataset.kies,p=st.paar;st.keus[p]=s[0]==='z'?{k:+s.slice(1)}:{blok:(([l,h])=>({l,h}))(s.slice(1).split('_').map(Number))};teken();};
+window.grafiekMuis($('grafiek'),$('tip'));new ResizeObserver(()=>{if(g(st.paar))teken();}).observe($('vak'));
 
 const script=s=>new Promise((ok,nee)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=()=>nee(Error(s));document.head.append(e);});
 async function laad(p){
@@ -178,11 +196,13 @@ async function laad(p){
 }
 const start=async d=>{
   if(d&&d.keus)Object.assign(st.keus,d.keus); // keuzes van voor een nieuwe versie van de pagina
-  tekenParen();tekenKans();
-  try{await laad(st.paar);teken();for(const p of PAREN)if(p!==st.paar){await laad(p);tekenParen();}}
-  catch{$('kop').textContent='Het geheugen laadt niet';$('sub').textContent='Pak de hele map uit en laat Programma naast START.cmd staan.';return;}
-  if(/^https?:$/.test(location.protocol)&&await haalStand())setInterval(haalStand,5000);
-  else{teken();const m=window.claude&&window.claude.use?await Promise.resolve(window.claude.use('mcp')).catch(()=>null):null;if(m){st.mcp=m;$('haal').hidden=false;}}
+  tekenKans();teken();
+  try{
+    await laad(st.paar);teken();const live=location.protocol==='http:'&&await blad.start();
+    for(const p of PAREN)if(p!==st.paar&&!g(p)){await laad(p);tekenParen();}
+    if(live)return void blad.opnieuw(); // nu alle paren er zijn: ook hun groei ophalen
+  }catch{$('kop').hidden=$('sub').hidden=false;$('live').hidden=true;$('kop').textContent='Het geheugen laadt niet';$('sub').textContent='Pak de hele map uit en laat Programma naast START.cmd staan.';return;}
+  teken();const m=window.claude&&window.claude.use?await Promise.resolve(window.claude.use('mcp')).catch(()=>null):null;if(m){st.mcp=m;$('haal').hidden=false;}
 };
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({keus:st.keus}));

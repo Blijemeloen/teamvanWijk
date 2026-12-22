@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forex-geheugen</title>
-<meta name="claude:search" content="Donkere marktpagina die voor tien valutaparen onthoudt op welke prijzen de koers vaak draaide. Kies een paar, bekijk de grafiek met sterke niveaus en orderblocks, tik op een prijs en lees wat er bij eerdere aankomsten gebeurde. Ook bekend als niveaukaart, steun en weerstand, support and resistance map.">
+<meta name="claude:search" content="Donkere marktpagina voor tien valutaparen met twee koppen. Koers toont kaarsen met sterke niveaus en orderblocks erin. Geheugen toont op welke prijzen de koers sinds 1971 vaak draaide. Kies een paar, tik op een prijs en lees wat er bij eerdere aankomsten gebeurde. Ook bekend als niveaukaart, steun en weerstand, support and resistance map.">
+<meta name="theme-color" content="#0b1016"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="icoon.png"><link rel="apple-touch-icon" href="icoon.png">
 <style>
 :root{color-scheme:dark;--bg:#0b1016;--vlak:#0f1620;--hoog:#18222d;--lijn:#2a3541;--ink:#edf3f5;--zacht:#a6b5c5;--mint:#65e5ac;--niveau:#2fb684;--blok:#338ced;--rooster:#1b2631}
 *{box-sizing:border-box;min-width:0}
@@ -20,6 +22,9 @@ header strong{font-size:18px;letter-spacing:-.2px}
 #bron{color:var(--zacht);font-size:14px;margin-left:auto;display:flex;align-items:center;gap:8px}
 #bron::before{content:"";width:9px;height:9px;border-radius:50%;background:#6c7d8d;flex:none}
 #bron.live::before{background:var(--mint)}
+#kopjes{display:flex;gap:3px;border:1px solid var(--lijn);border-radius:12px;padding:3px;margin-left:8px}
+#kopjes button{border:0;background:none;padding:6px 18px;border-radius:9px;font-weight:600;color:var(--zacht);flex:1 0 auto}
+#kopjes [aria-pressed=true]{background:var(--ink);color:#0b1016}
 #alarm{background:var(--mint);color:#08231a;position:sticky;top:0;z-index:5}
 #alarm .mid{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-block:10px;font-weight:600}
 #alarm button{background:#08231a;color:#eafff6;border:0;min-height:44px}
@@ -40,13 +45,36 @@ h2{font-size:22px;line-height:1.2;letter-spacing:-.3px;margin:0 0 6px}
 p{margin:0 0 12px;max-width:68ch}
 .zacht,small{color:var(--zacht)}
 #sub{margin:10px 0 0;font-size:17px;color:#cfd9e0}
+#live{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 44px;align-items:end}
+#live h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;letter-spacing:0}
+#lpaar{flex-basis:100%;font-size:20px;color:var(--zacht);line-height:1.3}
+#lprijs{font-size:clamp(52px,8vw,84px);line-height:1.02;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+#lprijs sup{font-size:.5em;line-height:0;vertical-align:.68em;letter-spacing:0}
+#lpijl{font-size:22px;color:var(--zacht)}.stil #lprijs{color:var(--zacht)}.stil #lpijl{display:none}
+#lsub{margin:0;font-size:18px;color:#dfe7ec}
+#lfeiten{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:6px 0 8px;padding:0;font-size:15px;color:var(--zacht)}
+#lfeiten b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#melding:empty{display:none}
+#gedraaid{margin:12px 0 0;font-size:15px;color:var(--zacht)}#gedraaid b{color:var(--ink)}
+.omhoog{fill:#e6eef3}.omlaag{fill:#7d93a7}
+.kaarsen .zone{opacity:.24}.kaarsen .zone.gekozen{opacity:.4}.kaarsen .blok{opacity:.26}.kaarsen .blok.gekozen{opacity:.45}
+#beeld:has(#koersform[hidden]) #rechts{grid-area:1/2/3/3}
+#geluid{display:flex;align-items:center;gap:8px}#geluid[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+dialog{border:1px solid var(--lijn);border-radius:16px;background:var(--vlak);color:var(--ink);padding:clamp(18px,4vw,28px);width:min(640px,calc(100vw - 32px))}
+dialog::backdrop{background:#05080cd9}
+dialog ol{padding-left:22px;margin:16px 0}dialog li{margin:0 0 6px}
+.hoofd{background:var(--mint);border-color:var(--mint);color:#08231a;font-weight:600;margin-bottom:12px}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:560px}
+.codes figure{margin:0}.codes figcaption{margin-bottom:8px;color:var(--zacht)}.codes b{color:var(--ink)}
+.codes svg{display:block;width:100%;max-width:270px;background:#fff;border-radius:12px}
+#meeweg{margin-top:14px}
 #periode{display:flex;flex-wrap:wrap;gap:6px}
 #periode button{padding:6px 13px;background:none}
 #periode [aria-pressed=true]{background:var(--ink);color:#0b1016;border-color:var(--ink)}
 form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 form label{color:var(--zacht);font-size:15px}
 input{width:112px;min-height:44px;border:1px solid var(--lijn);border-radius:10px;background:var(--bg);padding:8px 12px}
-#beeld{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:14px 28px;align-items:start;margin-top:18px}
+#beeld{display:grid;grid-template-columns:minmax(0,1fr) 372px;grid-template-rows:auto 1fr;gap:14px 28px;align-items:start;margin-top:18px}
 #periode{grid-area:1/1}#koersform{grid-area:1/2}#links{grid-area:2/1}#rechts{grid-area:2/2}
 #vak{position:relative}
 #grafiek{display:block;width:100%;height:480px;touch-action:pan-y;cursor:crosshair}
@@ -103,8 +131,8 @@ summary::before{content:"+";font-size:22px;color:var(--mint);width:16px}
 details[open] summary::before{content:"–"}
 details li{margin:0 0 9px;max-width:76ch}
 #fout{color:#ffb3a8}
-@media(max-width:1000px){#beeld>*{grid-area:auto}#paren{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:184px;overflow-x:auto;scroll-snap-type:x proximity}#beeld{grid-template-columns:minmax(0,1fr);gap:18px}.twee{grid-template-columns:minmax(0,1fr)}#grafiek{height:400px}}
-@media(max-width:600px){#grafiek{height:360px}#bron{margin-left:0;flex-basis:100%}#periode button{padding:6px 11px;font-size:14px}#periode span{display:none}dl{gap:12px}dd{font-size:28px}dt{font-size:13px}.kansen>div{grid-template-columns:112px minmax(0,1fr) 34px;gap:9px;font-size:15px}table{font-size:15px}}
+@media(max-width:1000px){#beeld>*,#beeld:has(#koersform[hidden]) #rechts{grid-area:auto}#live{grid-template-columns:minmax(0,1fr)}#lsub{margin-top:10px}#paren{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:184px;overflow-x:auto;scroll-snap-type:x proximity}#beeld{grid-template-columns:minmax(0,1fr);gap:18px}.twee{grid-template-columns:minmax(0,1fr)}#grafiek{height:400px}}
+@media(max-width:600px){#grafiek{height:360px}#kopjes{order:1;flex:1 0 calc(100% - 64px);margin-left:0}#geluid{order:2;padding:8px 13px}#geluid span{display:none}#lpaar{font-size:18px}#lsub{font-size:16px}#lfeiten{gap:2px 18px;font-size:14px}#periode button{padding:6px 11px;font-size:14px}#periode span{display:none}dl{gap:12px}dd{font-size:28px}dt{font-size:13px}.kansen>div{grid-template-columns:112px minmax(0,1fr) 34px;gap:9px;font-size:15px}table{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){#paren button,button{transition:border-color .15s,background .15s}}
 </style>
 </head>
@@ -112,21 +140,24 @@ details li{margin:0 0 9px;max-width:76ch}
 <header><div class="mid">
 <svg width="36" height="36" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#65e5ac"/><path transform="translate(4 4)" d="m5 11 7 16 6-12 5 9 8-17h-6l-3 8-5-9-5 12-3-7z" fill="#10372c"/></svg>
 <strong>Forex-geheugen</strong>
-<span id="bron" role="status">Geheugen laden</span>
-<button id="geluid" type="button" aria-pressed="false" hidden>Geluid aanzetten</button>
+<nav id="kopjes" aria-label="Onderdelen"></nav>
+<span id="bron">Geheugen laden</span>
+<button id="telefoon" type="button" hidden>Op je telefoon</button>
+<button id="geluid" type="button" aria-pressed="false" aria-label="Geluid bij een melding" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Geluid uit</span></button>
 </div></header>
 <div id="alarm" role="alert" hidden><div class="mid"><span id="alarmtekst"></span><button type="button" id="alarmkijk">Bekijk</button><button type="button" id="alarmweg">Sluit</button></div></div>
 <div class="mid"><nav id="paren" aria-label="Valutaparen"></nav></div>
 <main>
 <section id="kaart"><div class="mid">
+<div id="live" hidden><h1><span id="lpaar"></span><span id="lprijs"></span><span id="lpijl" role="img"></span></h1><div><p id="lsub"></p><ul id="lfeiten"></ul></div></div>
 <h1 id="kop">Even het geheugen openen</h1>
 <p id="sub">55 jaar koersen, op elke prijs geteld.</p>
 <div id="beeld">
 <div id="periode" role="group" aria-label="Periode van de grafiek"></div>
-<div id="links"><div id="vak"><svg id="grafiek" role="img" aria-label="Koersgrafiek met sterke niveaus"></svg><div id="tip" hidden></div></div>
-<ul id="legenda"><li><i style="background:var(--niveau)"></i>Sterk niveau</li><li><i style="background:var(--blok)"></i>Vers, sterk orderblock</li><li><i style="background:var(--mint);width:10px;height:10px;border-radius:50%"></i>Draaide op het gekozen niveau</li><li>Tik in de grafiek om een prijs te kiezen</li></ul></div>
+<div id="links"><p id="melding" class="zacht"></p><div id="vak"><svg id="grafiek" role="img" aria-label="Koersgrafiek met sterke niveaus"></svg><div id="tip" hidden></div></div>
+<ul id="legenda"></ul></div>
 <form id="koersform"><label for="koers">Koers nu</label><input id="koers" inputmode="decimal" autocomplete="off"><button type="submit">Zet koers</button><button type="button" id="haal" hidden>Haal koers op</button><span id="fout" role="status"></span></form>
-<div id="rechts"><h2>Niveaus rond de koers</h2><table id="ladder"><thead><tr><th scope="col">Prijs</th><th scope="col">Gedraaid</th><th scope="col">Afstand</th></tr></thead><tbody></tbody></table></div>
+<div id="rechts"><h2>Niveaus rond de koers</h2><table id="ladder"><thead><tr><th scope="col">Prijs</th><th scope="col">Gedraaid</th><th scope="col">Afstand</th></tr></thead><tbody></tbody></table><p id="gedraaid"></p></div>
 </div>
 </div></section>
 <section class="mid twee">
@@ -134,18 +165,22 @@ details li{margin:0 0 9px;max-width:76ch}
 <div><div id="kans"></div><div id="boek"></div></div>
 </section>
 <section class="mid" style="padding-top:0"><details><summary>Zo werkt het geheugen</summary><ul>
-<li><b>Draaipunt:</b> een top of bodem waar de prijs minstens één gemiddelde dagbeweging van terugliep.</li>
+<li><b>Koers:</b> de verkoopprijs (bid) uit MT5, elke 3 seconden nieuw. De lichte kaarsen gingen omhoog, de donkere omlaag. Groen en blauw komen uit het geheugen.</li>
+<li><b>Draaipunt, of gedraaid:</b> een top of bodem waar de prijs minstens één gemiddelde dagbeweging van terugliep. Gewoon is hoe vaak een prijs in die buurt gemiddeld een top of bodem was.</li>
 <li><b>Sterk niveau:</b> een prijs met minstens 5 draaipunten sinds 2005, en duidelijk meer dan de prijzen eromheen.</li>
 <li><b>Orderblock:</b> de laatste tegengestelde kaars voor een uitbraak, op H4 of D1. Je ziet alleen blokken die nog niet zijn teruggeraakt en waar de uitbraak minstens één dagbeweging groot was.</li>
 <li><b>Aankomst:</b> de prijs raakt een niveau nadat hij er minstens één dagbeweging vandaan was. Hij draaide als hij daarna eerst een halve dagbeweging terugliep, en brak door als hij eerst een halve dagbeweging verder ging.</li>
 <li><b>Koersen:</b> vanaf 2005 elke vijf minuten (OANDA), vanaf 1971 de officiële dagkoers van de Fed en de ECB voor zes paren. De euro van voor 1999 is omgerekend uit de Duitse mark. AUD/USD, NZD/USD, USD/CAD en USD/CHF beginnen in 2005.</li>
-<li><b>Op de pc</b> komen nieuwe koersen elke minuut uit MT5, via de EA TeamVanWijk met AlleenMeekijken op false. Het geheugen groeit dan vanzelf door en je krijgt een melding bij een sterk niveau of vers orderblock.</li>
-<li><b>Op de telefoon</b> haalt een knop de koers en de laatste dagen op via je eigen Alpha Vantage-koppeling, hooguit 25 aanvragen per dag. Zonder pc krijg je geen meldingen.</li>
+<li><b>Op de pc</b> komen de koersen uit MT5, via de EA TeamVanWijk met AlleenMeekijken op false. Het geheugen groeit dan vanzelf door en je krijgt een melding bij een sterk niveau of vers orderblock.</li>
+<li><b>Op je telefoon</b> kijk je live mee met je pc. Zet dat op de pc aan met de knop ‘Op je telefoon’. De pc, MT5 en dit programma moeten aan staan.</li>
+<li><b>Zonder pc</b>, op de losse pagina in Claude, haalt een knop de koers en de laatste dagen op via je eigen Alpha Vantage-koppeling, hooguit 25 aanvragen per dag. Dat is niet live en geeft geen meldingen.</li>
 <li><b>Dit programma plaatst nooit orders.</b> Het is een geheugen, geen signaal.</li>
 </ul></details></section>
 </main>
+<dialog id="meekijk" aria-labelledby="meekop"><h2 id="meekop">Koers op je telefoon</h2><div id="mee"></div><button type="button" id="meeweg">Sluit</button></dialog>
 <script src="kern.js"></script>
 <script src="grafiek.js"></script>
+<script src="koers.js"></script>
 <script src="geheugen/kansen.js"></script>
 <script src="pagina.js"></script>
 </body>
