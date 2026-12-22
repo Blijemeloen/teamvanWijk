@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg vanaf 33 in `onderzoek-vanaf-33.md`, t/m ronde 96).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md` en `onderzoek-vanaf-96.md`, t/m ronde 97).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -8,6 +8,7 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 ## 1. Doel van de gebruiker
 
 - Markt: XAU/USD (plus BTCUSD als tweede markt in het pakket). Beoordeel **alleen 2023 en later**.
+  Sinds 22 december 2026 mag 2007–2022 als extra controle en informatiebron (goud OANDA, BTC Binance; `oud/`). Zet oude jaren altijd apart.
 - FTMO 2-Step, 10k-account, hefboom 1:100. Fase 1 +10%, fase 2 +5%. Dagverlies 5%, max verlies 10% (statisch).
   Minstens 4 handelsdagen per fase. FTMO zelf heeft geen tijdslimiet.
 - **Hoofddoel sinds 2026-12-22: beide fases samen binnen 1 jaar** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**. Bouw daarvoor door op **tactiek 1.2**.
@@ -64,6 +65,8 @@ Uitkomst per jaar = aantal van de 61 verspreide starts dat beide fases haalt. "v
 
 ## 5. Huidige stand (hoge kosten, 61 starts per jaar)
 
+**Let op (ronde 97):** ongewijzigd op 2018–2022 haalt 1.2 binnen 1 jaar maar 26% en 1.3 binnen 90 dagen 18%. Het Azië-onderdeel heeft daar geen voordeel. De cijfers hieronder gelden voor een sterk stijgende goudmarkt. Een verbetering telt alleen als hij op oude én nieuwe jaren en op beide koersbronnen beter is. Kandidaat 1.4: 1.2 + Londen-uitbraak 0,8 + BTC 0,9 (`londen`, `bw` in p38).
+
 **Basis voor het 1-jaarsdoel: tactiek 1.2**
 
 | Jaar | 1 jaar, hoge kosten | 1 jaar, extra hoge kosten (x3) | 18 maanden, hoge kosten |
@@ -76,7 +79,7 @@ Uitkomst per jaar = aantal van de 61 verspreide starts dat beide fases haalt. "v
 - 0 accounts verloren. Alle missers zijn tijd op, meestal in fase 2 onder de rem.
 - Bootstrap binnen 1 jaar: 79–83% (hoge kosten), 70–74% (x3). Binnen 2 jaar 95–96%.
 - Afgewezen als verbetering: mildere rem (ronde 91), extra markt US100/US500/zilver/ETH (ronde 92), leren welke trades werken (ronde 90, op 1.3), grafiekpatronen en gelijkende momenten (ronde 93).
-- **90 dagen (gebruiker wil dit ook verbeteren, basis 1.3):** 85% vraagt een Sharpe van circa 5. Afgewezen: 1.710 varianten scalps en dagregels van internet op 9 markten (ronde 94), mand van 10 crypto's (ronde 95). Volglijst: M15-goudtrend en driehoek omhoog, pas beoordelen op prijzen na 19 december 2026. Marktinformatie (posities en geldstromen BTC, GLD-voorraad, wereldrisico, rente; ronde 96) helpt ook niet in elk jaar. Volglijst: rentecurve voor goud en toptraders min massa voor BTC.
+- **90 dagen (gebruiker wil dit ook verbeteren, basis 1.3):** 85% vraagt een Sharpe van circa 5. Afgewezen: 1.710 varianten scalps en dagregels van internet op 9 markten (ronde 94), mand van 10 crypto's (ronde 95). Volglijst: M15-goudtrend en driehoek omhoog, pas beoordelen op prijzen na 19 december 2026. Marktinformatie (posities en geldstromen BTC, GLD-voorraad, wereldrisico, rente; ronde 96) helpt ook niet in elk jaar. De rentecurve is in ronde 97 afgewezen op 2007–2022.
 - **Demo:** de gebruiker zet 1.3 vanaf 22 december 2026 op een demo. Vergelijk met de tabel 'Wat is normaal op de demo' in ronde 96.
 
 **Oudere vergelijking**

@@ -18,7 +18,9 @@ Cijfers per jaar: 2023 · 2024 · 2025 · 2026. \*2026: starts januari–maart, 
 | 2025 | 61/61 (100%) | 61/61 (100%) | 61/61 (100%, starts begin 2025) |
 | 2026* | 61/61 (100%) | 20/61 (33%) | niet te meten |
 
-Met geschudde marktperiodes slaagt ongeveer 80% binnen 1 jaar en 95% binnen 2 jaar. "Altijd slagen" is dus geen garantie. Het zijn backtests, nog geen bevestiging op een demo.
+**Let op (controle van 22 december 2026):** op oudere jaren (2018–2022) halen dezelfde regels veel minder. 1.2 slaagt daar binnen 1 jaar in 26% van de starts (0 · 34 · 39 · 6 · 0 van 61), 1.3 binnen 90 dagen in 18% (1 · 20 · 17 · 13 · 3 van 61). De cijfers hierboven komen voor een groot deel door de sterke goudmarkt sinds 2023. Koop er nog geen betaalde challenge op; test eerst op een demo.
+
+Met geschudde marktperiodes uit 2023–2026 slaagt ongeveer 80% binnen 1 jaar en 95% binnen 2 jaar. "Altijd slagen" is dus geen garantie. Het zijn backtests, nog geen bevestiging op een demo.
 
 ## Zo gebruik je een tactiek
 1. Download de map en start `START.cmd` (Windows). Lees eerst `LEESMIJ.txt`.

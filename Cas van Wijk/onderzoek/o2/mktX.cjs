@@ -17,6 +17,6 @@ const MKX={
  GBPJPY:mk('GBPJPY-oanda_M5_servertijd.csv',{sf:.0001,com:.00003,swL:0,swS:.0002})};
 // Ronde 95: 10 crypto's (crypto/haal.sh, map via TVW_ALT). Commissie 0,0325% per kant (FTMO), spread ruim geschat op 5 bp. com × 1,6 (high) = 6,4 bp heen en terug.
 const alt=c=>()=>cache['A'+c]??=fs.readFileSync(process.env.TVW_ALT+'/m15/'+c+'.csv','utf8').trim().split('\n').map(l=>{const x=l.split(',');return {t:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4]}});
-for(const c of ['XRP','LTC','ADA','DOGE','DOT','SOL','AVAX','LINK','BNB','BCH'])MKX[c]={H:()=>agg(alt(c)(),HR),M:alt(c),sf:.0005,com:.0004,swL:.0006,swS:.0006};
+if(process.env.TVW_ALT)for(const c of ['XRP','LTC','ADA','DOGE','DOT','SOL','AVAX','LINK','BNB','BCH'])MKX[c]={H:()=>agg(alt(c)(),HR),M:alt(c),sf:.0005,com:.0004,swL:.0006,swS:.0006};
 module.exports={MKX,agg,m5};
 if(require.main===module)for(const [k,v] of Object.entries(MKX)){const H=v.H(),M=v.M();const py={};for(const b of H){const y=new Date(b.t).getUTCFullYear();py[y]=(py[y]||0)+1}console.log(k,'H1',H.length,'M15',M.length,JSON.stringify(py))}

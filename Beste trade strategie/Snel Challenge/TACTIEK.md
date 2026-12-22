@@ -27,3 +27,15 @@ Tactiek 1.2 (`../Geen haast altijd slagen/`) met één wijziging:
 ## V27.43: nieuwswachter (optioneel)
 
 Zie LEESMIJ. Standaard Schaduw (alleen vastleggen). In de stand Actief: risico ×0,5 bij VOORZICHTIG en ×0,25 bij PAUZE, nooit hoger. Niet terug getoetst. Keten-test: `Cas van Wijk/onderzoek/checks/fund-e2e6.cjs` (NEWS=uit/VOORZICHTIG/PAUZE): Azië-order fase 1 0,40/0,20/0,10%, fase 2 0,32/0,16%.
+
+## Controle op oudere jaren (22 december 2026)
+
+Dezelfde regels, zonder aanpassing, op 2018–2022. Aantal geslaagde starts van de 61, hoge kosten.
+
+| Tactiek | 2018 | 2019 | 2020 | 2021 | 2022 | Samen |
+|---|---|---|---|---|---|---|
+| 1.3 binnen 90 dagen | 1 (2%) | 20 (33%) | 17 (28%) | 13 (21%) | 3 (5%) | 18% |
+
+- De resultaten vanaf 2023 komen dus voor een groot deel door de sterke goudmarkt. Reken er niet op dat ze zo blijven.
+- Accounts gingen er bijna niet verloren (1,0%). De missers haalden het doel niet op tijd.
+- Gebruik deze tactiek eerst op een demo. Details: `../../Cas van Wijk/onderzoek/onderzoek-vanaf-96.md`, ronde 97.

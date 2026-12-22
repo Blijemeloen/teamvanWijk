@@ -1,0 +1,4 @@
+// Ronde 97 E: goudtrend T met dagfilter (EMA tf), alleen koop of beide kanten. node oud/trend.cjs <van> <tot>
+const {MK}=require('../o2/mkt.cjs'),{api,phase}=require('../o2/engP.cjs'),{donH}=require('../o2/stratH.cjs');const [a,z]=process.argv.slice(2).map(Number);require('./laad.cjs').laad(MK,a,z);const H=MK.XAU.H(),M=MK.XAU.M();
+for(const both of [false,true])for(const tf of [0,50,100,200]){const P=api([{name:'XAU',H,M,cfg:MK.XAU,S:donH({N:48,X:24,sk:3,U:4,step:1,tf,both,tag:'T'}),w:.7}]).P,o={r:1,cost:'high',noLimit:true,rec:[]};phase(P,0,Date.UTC(z+1,0,1),1e9,o);const Y={};for(let i=1;i<o.rec.length;i++){const y=new Date(o.rec[i-1][0]*864e5).getUTCFullYear();if(y>=a)(Y[y]??=[]).push(o.rec[i][1]/o.rec[i-1][1]-1)}
+ console.log(JSON.stringify({both,tf,van:a,y:Object.fromEntries(Object.entries(Y).map(([y,x])=>[y,x]))}))}

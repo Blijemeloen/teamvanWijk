@@ -3,7 +3,9 @@ const {load}=require('../o2/mt5.cjs'),{m5}=require('../o2/mktX.cjs'),{MK}=requir
 const CM={real:[1,.00002],high:[1.6,.00006],x3:[2.5,.0001]};
 const EXT={US500:['US500-fut',.0001,0],US100:['US100-fut',.0001,0],EURUSD:['EURUSD-dukascopy',.00003,.00003],USDJPY:['USDJPY-dukascopy',.00003,.00003],XAGUSD:['XAGUSD-oanda',.0006,0],USOIL:['USOIL-oanda',.0004,0],GBPJPY:['GBPJPY-oanda',.0001,.00003]};
 const SW_={XAU:[.0002,.00005],BTC5:[.0006,.0006],US500:[.00016,.00006],US100:[.00016,.00006],EURUSD:[.00008,.00002],USDJPY:[0,.0002],XAGUSD:[.0002,.0001],USOIL:[.0002,.0002],GBPJPY:[0,.0002]};
-function market(n){let B,com;if(n==='XAU'){B=load('M5').map(b=>({...b,s:Math.max(b.sp||0,8)/100}));com=.00003}
+// Ronde 97: oud=true neemt OANDA-goud vanaf 2006 (oud/laad.cjs) met de spread van nu (0,4 bp).
+function market(n,oud){let B,com;if(oud){if(n!=='XAU')throw Error('oud alleen voor goud');B=require('../oud/laad.cjs').csv('XAU_M5',0,1e15).map(b=>({...b,s:.00004*b.c}));com=.00003}
+ else if(n==='XAU'){B=load('M5').map(b=>({...b,s:Math.max(b.sp||0,8)/100}));com=.00003}
  else if(n==='BTC5'){B=MK.BTC5.M().map(b=>({...b,s:MK.BTC5.sp(b),v:b.v||1}));com=.00005}
  else{const [f,sf,c]=EXT[n];B=m5(f+'_M5_servertijd.csv').map(b=>({...b,s:sf*b.c}));com=c}
  // dagindeling + ATR over 288 balken + VWAP vanaf dagopening

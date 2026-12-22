@@ -1,6 +1,8 @@
 // Ronde 19: challenge binnen 90 d. Extra onderdelen + inhaalregel. JSON {r,a,mx,rem,cap,D,cost,gs,gsN,gsTf,bs,eth,aw,tw,bw}
 const {MK}=require('./mkt.cjs'),{api,phase}=require('./engP.cjs'),{donH,combo}=require('./stratH.cjs'),{gptA}=require('./stratA.cjs'),{wrap}=require('./cand2.cjs');
-const c=Object.assign({r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5},JSON.parse(process.argv[2]||'{}'));const DAY=864e5,endT=Date.UTC(2026,11,c.through18===true?19:1);
+const c=Object.assign({r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5},JSON.parse(process.argv[2]||'{}'));const DAY=864e5,endT=Date.UTC(2026,11,c.through18===true?19:1),JR=c.years||[2023,2024,2025,2026];
+// Ronde 97: oud=true rekent op OANDA-goud en Binance-BTC (oud/laad.cjs), years = te tellen startjaren.
+if(c.oud)require('../oud/laad.cjs').laad(MK,Math.min(...JR),Math.min(2026,Math.max(...JR)+Math.ceil(c.D/365)),{deel:c.oudDeel,mtSp:c.mtSp});
 const shortOnly=s=>({...s,orders:(B,i,cc,a)=>(s.orders.call(s,B,i,cc,a)||[]).filter(o=>o.dir<0)});
 // Ronde 95: btcF = BTC met FTMO-commissie (6,5 bp heen en terug, vast) en halve spread; altw = 10 crypto's met de BTC-trendregel.
 if(c.btcF){const k={real:1,high:1.6,x3:2.5}[c.cost],s0=MK.BTC5.sp;MK.BTC5.com=.00065/k;MK.BTC5.sp=b=>s0(b)/2}
@@ -29,6 +31,8 @@ if(c.meta){const F=JSON.parse(require('fs').readFileSync(c.meta,'utf8')),mt=s=>(
 // Ronde 96: marktinformatie. info={T:bron,A:bron,B:bron,lo} halveert risico op ongunstige dagen; infoG/infoB={id,w,sk} = eigen koopsignaal.
 if(c.info){const {gate}=require('./p100.cjs');if(c.info.T)gold[0]=gate(gold[0],c.info.T,c.info.lo);if(c.info.A)gold[1]=gate(gold[1],c.info.A,c.info.lo);if(c.info.B)btc[0]=gate(btc[0],c.info.B,c.info.lo)}
 if(c.infoG)gold.push(wrap(require('./p100.cjs').eigen(c.infoG),c.infoG.w));if(c.infoB)btc.push(wrap(require('./p100.cjs').eigen(c.infoB),c.infoB.w/c.bw));
+// Ronde 97: londen=gewicht, eigen onderdeel L (o2/p101.cjs). aw=0 of tw=0 zet Azië of goudtrend uit.
+if(c.londen)gold.push(wrap(require('./p101.cjs').londen(c.lon||{}),c.londen));
 // Ronde 94: nacht={w,b,sk} goud in de Aziatische uren; snel={w,N,X,sk,U} extra kortere goudtrend.
 if(c.nacht)gold.push(wrap(require('./p99.cjs').nacht(c.nacht),c.nacht.w));
 if(c.snel)gold.push(wrap(donH({N:c.snel.N||24,X:c.snel.X||12,sk:c.snel.sk||1.6,U:c.snel.U||1,step:1,tf:0,both:false,tag:'M'}),c.snel.w));
@@ -90,9 +94,9 @@ if(c.ledger){
 }
 let peaks;const run=t0=>{const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const opts=mko();if(c.peaks)opts.audit={};const a=phase(P,at(t0),tEnd,c.t1??10,opts);if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};if(c.one)return {ok:true,d:(a.t-t0)/DAY};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const b=phase(P,at(t2),tEnd,c.t2??5,mko());if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
 // Ronde 96: na=N → stand van fase 1 na N dagen (100 = start), over dezelfde 61 starts per jaar.
-if(c.na){for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31),endT-c.D*DAY),V=[];let tr=0;for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;events=[];const o=mko();o.audit={};const x=phase(P,at(t0),t0+c.na*DAY,10,o);V.push(x.res===1?110:x.res<0?90:o.audit.eq);tr+=events.filter(e=>e[2]==='in').length}
+if(c.na){for(const y of JR){const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31),endT-c.D*DAY),V=[];let tr=0;for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;events=[];const o=mko();o.audit={};const x=phase(P,at(t0),t0+c.na*DAY,10,o);V.push(x.res===1?110:x.res<0?90:o.audit.eq);tr+=events.filter(e=>e[2]==='in').length}
  events=undefined;V.sort((p,q)=>p-q);const k=f=>V[Math.round(60*f)].toFixed(1);console.log(y,'na',c.na,'dagen | 10% slechtste',k(.1),'| midden',k(.5),'| 10% beste',k(.9),'| onder start',Math.round(V.filter(v=>v<100).length/.61)+'%','| instappen per start',(tr/61).toFixed(0))}process.exit()}
-const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0,n=0;const why={};peaks=c.peaks?[0,0,0,0]:undefined;
+const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of JR){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0,n=0;const why={};peaks=c.peaks?[0,0,0,0]:undefined;
  for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);
  if(c.trace){console.log(JSON.stringify({t0,ok:r.ok,why:r.why,events}));events=undefined}
  if(!r.ok)why[r.why]=(why[r.why]||0)+1;all++;if(r.ok)ok++;else if(/max|dag/.test(r.why))ver++}okA+=ok;mn=Math.min(mn,ok);out.push(y+' '+ok+(c.startIf?'/'+n+' ('+Math.round(ok/n*100)+'%)':''));if(c.why)console.log(y,JSON.stringify(why));
