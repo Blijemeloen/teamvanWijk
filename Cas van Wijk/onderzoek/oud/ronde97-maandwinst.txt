@@ -1,0 +1,81 @@
+== 1.0 funded 0,60% high
+2023 gemiddeld 2.48 midden 2.49 slechtste 10% 0.91 in de min 0% kwijt 0%
+2024 gemiddeld 3.14 midden 2.74 slechtste 10% 1.65 in de min 0% kwijt 0%
+2025 gemiddeld 5.89 midden 5.97 slechtste 10% 3.23 in de min 0% kwijt 0%
+2026 gemiddeld 0.38 midden -0.42 slechtste 10% -0.45 in de min 52% kwijt 0%
+== 1.0 funded 0,60% high
+2018 gemiddeld -0.03 midden -0.34 slechtste 10% -0.60 in de min 66% kwijt 0%
+2019 gemiddeld 1.13 midden 1.12 slechtste 10% -0.17 in de min 15% kwijt 2%
+2020 gemiddeld 1.21 midden 1.15 slechtste 10% 0.28 in de min 3% kwijt 0%
+2021 gemiddeld -0.37 midden -0.60 slechtste 10% -0.78 in de min 82% kwijt 0%
+2022 gemiddeld -0.28 midden -0.48 slechtste 10% -0.63 in de min 84% kwijt 0%
+== 1.0 funded 0,60% x3
+2023 gemiddeld 1.28 midden 1.15 slechtste 10% 0.15 in de min 8% kwijt 0%
+2024 gemiddeld 2.28 midden 1.96 slechtste 10% 0.84 in de min 3% kwijt 0%
+2025 gemiddeld 5.16 midden 5.30 slechtste 10% 2.65 in de min 0% kwijt 0%
+2026 gemiddeld 0.07 midden -0.46 slechtste 10% -0.50 in de min 67% kwijt 0%
+== 1.0 funded 0,60% x3
+2018 gemiddeld -0.19 midden -0.39 slechtste 10% -0.63 in de min 75% kwijt 0%
+2019 gemiddeld 0.70 midden 0.90 slechtste 10% -0.42 in de min 41% kwijt 2%
+2020 gemiddeld 0.63 midden 0.22 slechtste 10% -0.31 in de min 23% kwijt 0%
+2021 gemiddeld -0.32 midden -0.50 slechtste 10% -0.74 in de min 69% kwijt 15%
+2022 gemiddeld -0.34 midden -0.53 slechtste 10% -0.66 in de min 85% kwijt 7%
+== 1.2 0,70% high
+2023 gemiddeld 2.35 midden 2.33 slechtste 10% 0.91 in de min 0% kwijt 0%
+2024 gemiddeld 2.52 midden 2.27 slechtste 10% 0.85 in de min 0% kwijt 0%
+2025 gemiddeld 5.92 midden 5.96 slechtste 10% 4.13 in de min 0% kwijt 0%
+2026 gemiddeld 1.16 midden 0.54 slechtste 10% 0.50 in de min 0% kwijt 0%
+== 1.2 0,70% high
+2018 gemiddeld -0.08 midden -0.39 slechtste 10% -0.57 in de min 66% kwijt 0%
+2019 gemiddeld 1.25 midden 1.28 slechtste 10% 0.00 in de min 10% kwijt 2%
+2020 gemiddeld 1.46 midden 1.46 slechtste 10% 0.66 in de min 3% kwijt 0%
+2021 gemiddeld -0.17 midden -0.28 slechtste 10% -0.64 in de min 64% kwijt 0%
+2022 gemiddeld -0.39 midden -0.54 slechtste 10% -0.61 in de min 90% kwijt 0%
+== 1.2 0,70% x3
+2023 gemiddeld 1.34 midden 1.27 slechtste 10% 0.54 in de min 5% kwijt 0%
+2024 gemiddeld 1.95 midden 1.65 slechtste 10% 0.83 in de min 3% kwijt 0%
+2025 gemiddeld 5.28 midden 5.39 slechtste 10% 3.89 in de min 0% kwijt 0%
+2026 gemiddeld 1.06 midden 0.48 slechtste 10% 0.42 in de min 0% kwijt 0%
+== 1.2 0,70% x3
+2018 gemiddeld -0.34 midden -0.53 slechtste 10% -0.62 in de min 75% kwijt 0%
+2019 gemiddeld 0.88 midden 0.84 slechtste 10% -0.08 in de min 18% kwijt 2%
+2020 gemiddeld 0.36 midden 0.19 slechtste 10% -0.21 in de min 39% kwijt 0%
+2021 gemiddeld -0.34 midden -0.58 slechtste 10% -0.68 in de min 77% kwijt 0%
+2022 gemiddeld -0.46 midden -0.58 slechtste 10% -0.63 in de min 92% kwijt 0%
+== 1.4 kandidaat 0,70% high
+2023 gemiddeld 2.89 midden 3.20 slechtste 10% 0.20 in de min 0% kwijt 21%
+2024 gemiddeld 2.81 midden 2.96 slechtste 10% 0.41 in de min 5% kwijt 0%
+2025 gemiddeld 4.78 midden 4.67 slechtste 10% 3.31 in de min 0% kwijt 0%
+2026 gemiddeld 1.60 midden 1.24 slechtste 10% 0.99 in de min 0% kwijt 0%
+== 1.4 kandidaat 0,70% high
+2018 gemiddeld 0.67 midden 0.28 slechtste 10% -0.54 in de min 41% kwijt 0%
+2019 gemiddeld 1.48 midden 1.90 slechtste 10% -0.51 in de min 30% kwijt 3%
+2020 gemiddeld 1.09 midden 1.19 slechtste 10% -0.34 in de min 23% kwijt 0%
+2021 gemiddeld -0.12 midden -0.34 slechtste 10% -0.68 in de min 61% kwijt 0%
+2022 gemiddeld 0.04 midden -0.14 slechtste 10% -0.47 in de min 67% kwijt 7%
+== 1.4 kandidaat 0,70% x3
+2023 gemiddeld 1.76 midden 1.73 slechtste 10% 0.10 in de min 5% kwijt 16%
+2024 gemiddeld 1.88 midden 1.87 slechtste 10% -0.10 in de min 23% kwijt 0%
+2025 gemiddeld 4.65 midden 4.40 slechtste 10% 3.03 in de min 0% kwijt 0%
+2026 gemiddeld 0.87 midden 0.01 slechtste 10% 0.01 in de min 0% kwijt 0%
+== 1.4 kandidaat 0,70% x3
+2018 gemiddeld 0.14 midden 0.00 slechtste 10% -0.57 in de min 49% kwijt 0%
+2019 gemiddeld 1.12 midden 1.53 slechtste 10% -0.53 in de min 31% kwijt 2%
+2020 gemiddeld 0.34 midden 0.25 slechtste 10% -0.49 in de min 43% kwijt 0%
+2021 gemiddeld -0.29 midden -0.47 slechtste 10% -0.73 in de min 75% kwijt 0%
+2022 gemiddeld -0.34 midden -0.55 slechtste 10% -0.63 in de min 90% kwijt 0%
+== 1.3 basisrisico 1,00% high (ongeschikt voor funded)
+2023 gemiddeld 2.19 midden 2.01 slechtste 10% 0.38 in de min 0% kwijt 18% {"dag 2023-04-12T18:00":6,"dag 2023-04-12T16:30":4,"dag 2023-04-12T19:00":1}
+2024 gemiddeld 1.47 midden 1.81 slechtste 10% 0.00 in de min 3% kwijt 66% {"dag 2025-05-07T22:15":40}
+2025 gemiddeld 4.13 midden 4.02 slechtste 10% 0.92 in de min 0% kwijt 41% {"dag 2025-05-07T22:15":21,"dag 2025-07-23T16:30":3,"dag 2025-07-23T18:45":1}
+2026 gemiddeld 0.70 midden -0.11 slechtste 10% -0.13 in de min 54% kwijt 0% 
+2018 gemiddeld -0.06 midden -0.34 slechtste 10% -0.62 in de min 75% kwijt 0% 
+2019 gemiddeld 0.77 midden 0.77 slechtste 10% -0.49 in de min 33% kwijt 10% {"dag 2019-04-04T06:15":1,"dag 2019-04-04T05:15":1,"dag 2019-09-04T09:00":4}
+2020 gemiddeld 1.68 midden 1.65 slechtste 10% -0.29 in de min 20% kwijt 0% 
+2021 gemiddeld -0.14 midden -0.59 slechtste 10% -0.78 in de min 67% kwijt 0% 
+2022 gemiddeld -0.47 midden -0.59 slechtste 10% -0.70 in de min 92% kwijt 0% 
+== 1.4 met BTC-gewicht 0,5 high
+2023 gemiddeld 2.83 midden 2.89 slechtste 10% 1.08 in de min 2% kwijt 0% 
+2024 gemiddeld 2.24 midden 2.02 slechtste 10% 0.96 in de min 2% kwijt 0% 
+2025 gemiddeld 4.88 midden 4.49 slechtste 10% 3.23 in de min 0% kwijt 0% 
+2026 gemiddeld 3.02 midden 3.26 slechtste 10% 1.18 in de min 0% kwijt 0% 

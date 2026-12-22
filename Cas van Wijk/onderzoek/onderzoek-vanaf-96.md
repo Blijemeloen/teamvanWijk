@@ -117,3 +117,25 @@ Eerdere rondes: `Team-van-Wijk-onderzoek.md` (1–32) en `onderzoek-vanaf-33.md`
 - Geen mix voldoet aan de vooraf gestelde eis (hoogstens 3 starts minder per nieuw jaar). 1.2 + Londen + BTC 0,9 komt het dichtst bij: 2024 −5. Bij x3 op MT5 56/45/58/24 tegen 46/57/61/20; op OANDA 2023–2026 36/55/56/19 tegen 27/55/61/15.
 - **Oordeel:** nog niet inbouwen als vervanger. Wel de beste kandidaat (werknaam 1.4). Vanaf nu telt een verbetering alleen als hij op oude én nieuwe jaren en op beide koersbronnen beter is.
 - **Beperking:** kosten van nu op oude koersen; Binance-BTC is geen FTMO-prijs; de Londen-regel is in 2026 gepubliceerd, dus de maker kan oude jaren hebben gebruikt.
+
+**H. Winst per maand als funded account** (vraag van de gebruiker; optie `maand` in p38, `oud/ronde97-maandwinst.txt`)
+
+Bruto, in % van het startsaldo, gemiddelde van 61 starts, 12 maanden handelen (starts 2026: tot 1 december), elke 14 dagen uitbetalen boven een buffer van 3%, high.
+
+| Startjaar | 1.0 funded (0,60%) | 1.2 | 1.3 | Kandidaat 1.4 |
+|---|---|---|---|---|
+| 2018 | −0,03 | −0,08 | −0,06 | 0,67 |
+| 2019 | 1,13 | 1,25 | 0,77 | 1,48 |
+| 2020 | 1,21 | 1,46 | 1,68 | 1,09 |
+| 2021 | −0,37 | −0,17 | −0,14 | −0,12 |
+| 2022 | −0,28 | −0,39 | −0,47 | 0,04 |
+| 2023 | 2,48 | 2,35 | 2,19 | 2,89 |
+| 2024 | 3,14 | 2,52 | 1,47 | 2,81 |
+| 2025 | 5,89 | 5,92 | 4,13 | 4,78 |
+| 2026 | 0,38 | 1,16 | 0,70 | 1,60 |
+| Gemiddeld 2018–2022 | 0,33 | 0,41 | 0,36 | 0,63 |
+| Gemiddeld 2023–2026 | 2,97 | 2,99 | 2,12 | 3,02 |
+
+- Kandidaat 1.4 bij x3: 0,19 (oud) en 2,29 (nieuw).
+- **Account kwijt:** 1.3 in 18/66/41/0% van de starts 2023–2026 (vooral 7 mei 2025, dagverlies). 1.3 is dus alleen voor de challenge. Kandidaat 1.4 in 21% van de starts 2023 (12 april 2023, dagverlies). Met BTC-gewicht 0,5 in plaats van 0,9 is dat 0% in 2023–2026, met 2,83/2,24/4,88/3,02 per maand; oude jaren nog niet gerekend. 1.0 en 1.2 bij high: 0% vanaf 2023, 2% in 2019.
+- De eerdere 3,6–3,9% per maand voor 1.0 gold alleen voor 2023–2026.
