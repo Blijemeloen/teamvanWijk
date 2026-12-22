@@ -191,3 +191,51 @@ Scripts: `niveau/fibo.cjs`, `niveau/fibo.py`, `niveau/fibo_steekproef.py`. Alle 
 ### Conclusie ronde 101
 
 1:3 met Fibonacci verdient niet, ook niet samen met sterke niveaus of verse orderblocks. Van elke 100 trades halen er 24 tot 25 het doel, dat is gelijk aan toeval, en er zijn er 27 tot 28 nodig. Of het oog van een handelaar daar 3 tot 4 winnaars per 100 aan toevoegt, is met oude koersen niet te meten. Dat vraagt een oefenperiode zonder geld.
+
+## Ronde 102: weekgrens op 1.3, 1.2 en 1.0 (Claude)
+
+**Vraag van Cas:** helpt een weekgrens, dus na een bepaald weekverlies geen nieuwe orders meer tot maandag?
+
+**Opzet, vastgelegd vóór de uitkomst**
+
+- **Regel A:** het vermogen (gesloten en open) ligt W% of meer onder dat van maandag 00:00 servertijd. Dan geen nieuwe instap meer tot de volgende maandag. Open trades houden hun stop en beheer. W = 2, 3, 4 en 5.
+- **Regel B:** zelfde, maar alles wordt dan ook gesloten.
+- **Op:** 1.3 (beide fases binnen 90 dagen), 1.2 (binnen 1 jaar) en 1.0 (funded, winst per maand over 1 jaar). 61 starts per jaar.
+- **Koersen:** MT5 2023–2026 en als aparte controle OANDA en Binance 2018–2022. Kosten hoog en x3.
+- **Overnemen alleen als** in geen enkel jaar meer dan 1 start van de 61 verloren gaat tegenover zonder weekgrens, bij beide kostenniveaus, én er minder rekeningen sneuvelen of de diepste stand (slechtste 10%) minstens 0,5 punt beter wordt. Bij 1.0: hoogstens 0,1 punt winst per maand inleveren.
+- Een uitbetaling telt niet als weekverlies.
+
+### Uitkomst ronde 102: de weekgrens wordt niet ingebouwd
+
+Alle cijfers: `info/ronde102-weekgrens.txt`. Invoer voor `o2/p38.cjs`: `wk` (procent), `wkDicht` (regel B), `wkStat` (telling).
+
+**1.3, beide fases binnen 90 dagen, geslaagd van 61, regel A**
+
+| Jaar | Zonder | 2% | 3% | 4% | 5% |
+|---|---|---|---|---|---|
+| 2023 | 25 | 18 | 19 | 22 | 25 |
+| 2024 | 27 | 26 | 25 | 27 | 27 |
+| 2025 | 51 | 48 | 51 | 49 | 51 |
+| 2026 | 26 | 27 | 26 | 26 | 26 |
+| 2023–2026, x3 | 117 | 112 | 116 | 112 | 118 |
+| 2018–2022 apart | 54 | 54 | 55 | 55 | 54 |
+
+- **Rekeningen kwijt:** 0 in 2023–2026, met en zonder weekgrens. In 2019 3 van 61 zonder, 2 met 2%, 3 met 3% of meer.
+- **Diepste stand (slechtste 10%):** met regel A hoogstens 0,4 punt beter (eis 0,5). Alleen 2% met alles sluiten haalt in 2025 0,6 punt, maar kost daar 7 geslaagde starts.
+- **Regel B (ook alles sluiten)** is meestal gelijk aan of slechter dan A.
+- **1.2 binnen 1 jaar:** vanaf 3% vrijwel gelijk op 2023–2026. 2% kost bij x3 in 2023 15 starts (46 naar 31), al helpt het op 2018–2022 bij hoge kosten (79 naar 96). Bij 4% stijgt 2020 van 39 naar 53, maar met x3 kosten maar van 15 naar 16, en in geen ander jaar. Eén marktperiode, dus geen bewijs.
+- **1.0 funded:** 4% en 5% veranderen niets. 2% en 3% kosten in 2023 en 2025 bij hoge kosten 0,1 tot 0,5 punt per maand.
+- **Waarschijnlijke reden:** 1.3 heeft al een rem die het risico verlaagt vanaf 0,5% onder de start, een plafond op het open risico en een dagfilter. Na een slechte week moet hij juist mee kunnen doen aan het herstel.
+- **Controle:** de weekgrens greep in één proef 446 keer in, zonder instap daarna in dezelfde week. Zonder weekgrens blijft 1.3 25/27/51/26.
+
+**Toegevoegd na de opzet, alleen verkennend: nieuws.** Het kantoor plaatst van 30 minuten voor tot 15 minuten na groot dollarnieuws geen order en halveert in de 4 uur ervoor het risico. Dat zat niet in de test van 1.3. Zwaarste geval, alsof er elke werkdag zulk nieuws is (servertijd, `nieuws` in `p38.cjs`):
+
+| Jaar | 1.3 zonder nieuwsregel | Elke dag om 15.30 | Elke dag om 15.30, 17.00 en 21.00 |
+|---|---|---|---|
+| 2023 | 25 | 23 | 26 |
+| 2024 | 27 | 26 | 25 |
+| 2025 | 51 | 48 | 46 |
+| 2026 | 26 | 23 | 25 |
+| 2018–2022 apart | 54 | 57 | 38 |
+
+De echte agenda heeft minder nieuwsdagen, dus het echte effect is waarschijnlijk kleiner. De nieuwsregel maakt 1.3 in deze test niet beter; hij beschermt tegen uitschieters en ruime spreads rond nieuws, en die zitten niet in de koersen van deze test.

@@ -9,10 +9,12 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
  const spread=(m,b)=>(m.cfg.sp?m.cfg.sp(b):m.cfg.sf*b.c)*(C.sp??C.k);
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY);
   if(dy!==cur){if(cur>=0){const nd=dy-cur,tri=new Date(t).getUTCDay()===4?2:0;for(const p of pos){const m=markets[p.m];const n=m.name==='XAU'?nd+tri:nd;const swap=p.u*(lastC[p.m]??p.e)*(p.d>0?m.cfg.swL:m.cfg.swS)*n*(o.swK||1);bal-=swap;if(o.book)p.net-=swap}
-    if(o.payout){o._last=o._last??dy;const pb=100+(o.pbuf||0);if(dy-o._last>=14&&bal>pb){o._paid=(o._paid||0)+(bal-pb);bal=pb;o._last=dy}}}
+    if(o.payout){o._last=o._last??dy;const pb=100+(o.pbuf||0);if(dy-o._last>=14&&bal>pb){o._paid=(o._paid||0)+(bal-pb);if(o._wref!=null)o._wref-=bal-pb;bal=pb;o._last=dy}}}
    // 1-Step (o.one): dagwinst gesloten saldo bijhouden, hoogste middernachtsaldo voor de meeschuivende verliesgrens, daggrens vanaf middernachtsaldo.
    if(o.one){if(o._ds!=null)o._best=Math.max(o._best??0,bal-o._ds);o._ds=bal;o._hb=Math.max(o._hb??100,bal)}
-   cur=dy;ref=o.one?bal:Math.max(bal,bal+pos.reduce((s,p)=>s+p.u*((lastC[p.m]??p.e)-p.e)*p.d-(p.d<0?p.u*p.sp0:0),0));if(o.rec)o.rec.push([dy,ref,o._wmin??ref]);o._wmin=ref}
+   cur=dy;ref=o.one?bal:Math.max(bal,bal+pos.reduce((s,p)=>s+p.u*((lastC[p.m]??p.e)-p.e)*p.d-(p.d<0?p.u*p.sp0:0),0));if(o.rec)o.rec.push([dy,ref,o._wmin??ref]);o._wmin=ref;
+   // Weekgrens (o.wk in %): na zoveel verlies sinds maandag 00:00 servertijd geen nieuwe instap meer tot de volgende maandag. o.wkDicht sluit dan ook alles.
+   if(o.wk){const w=Math.floor((dy+3)/7);if(w!==o._week){o._week=w;o._wref=ref;o._wstop=false}}}
   let worstAdj=0;const touched=[];
   for(let mi=0;mi<markets.length;mi++){const j=ptr[mi][k];if(j<0)continue;const m=markets[mi],b=m.M[j],s=spread(m,b);touched.push(mi);
    if(m._hNext!=null&&j===0)continue;
@@ -31,7 +33,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    for(const od of orders[mi]){if(od._done||(locks[mi]&&od.tag==='T'))continue;let px=null;const L=od.dir>0;
     if(od.type==="confirmed")px=(L?b.o+s:b.o)*(1+od.dir*(C.entry??C.slip));else if(od.type==='mkt')px=L?b.o+s:b.o;else if(od.type==='stop'){if(L&&b.h+s>=od.px)px=Math.max(od.px,b.o+s)*(1+(C.entry??C.slip));if(!L&&b.l<=od.px)px=Math.min(od.px,b.o)*(1-(C.entry??C.slip))}
     else if(od.type==='limit'){if(L&&b.l+s<od.px)px=Math.min(od.px,b.o+s);if(!L&&b.h>od.px)px=Math.max(od.px,b.o)}
-    if(px==null)continue;od._done=true;if(o._stopDay===dy)continue;const dist=Math.abs(px-od.sl);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
+    if(px==null)continue;od._done=true;if(o._stopDay===dy||o._wstop)continue;const dist=Math.abs(px-od.sl);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
     if(o.skip&&m.name==="XAU"&&o.skip(od,pos,mi))continue;
     let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t});const rr=(target===5&&o.r2)?o.r2:o.r;let rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*bal/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(rk<=.02)continue;
     if(o.riskCap){const open=pos.reduce((q,p)=>q+p.u*Math.max(0,((lastC[p.m]??p.e)-p.sl)*p.d),0);if(open+rk>o.riskCap*bal/100){o._capped=(o._capped||0)+1;continue}}
@@ -58,7 +60,8 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    if(hitSL){const x=L?Math.min(p.sl,b.o)*(1-C.slip):Math.max(p.sl,b.o+s)*(1+C.slip);if(o.events)o.events.push([target,t,"stop",p.tag,x]);if(o.book)p.tc=t,p.close=x;bal+=p.u*(x-p.e)*p.d;continue}if(hitTP){if(o.events)o.events.push([target,t,"tp",p.tag,p.tp]);if(o.book)p.tc=t,p.close=p.tp;bal+=p.u*(p.tp-p.e)*p.d;continue}keep.push(p)}pos=keep;
   if(o.eqStop&&pos.length&&worst<=ref*(1-o.eqStop/100)){bal=worst;pos=[];o._stopDay=dy;o._stops=(o._stops||0)+1;if(o.dbg&&o._stops<=6)console.log("STOP",new Date(t).toISOString(),"ref",ref.toFixed(2),"worst",worst.toFixed(2),"pos",pos.length);for(const q of orders)q.length=0}
   const eq=bal+pos.reduce((s,p)=>{const m=markets[p.m];return s+p.u*((p.d>0?lastC[p.m]:lastC[p.m]+(m._s||0))-p.e)*p.d},0);
-  if(o.audit){o.audit.eq=eq;o.audit.peak=Math.max(o.audit.peak??100,eq)}
+  if(o.wk&&!o._wstop&&eq<=o._wref*(1-o.wk/100)){o._wstop=true;o._wn=(o._wn||0)+1;if(o.events)o.events.push([target,t,'weekgrens',eq,o._wref]);if(o.wkDicht){for(const p of pos){const m=markets[p.m],x=(p.d>0?lastC[p.m]:lastC[p.m]+(m._s||0))*(1-p.d*C.slip);bal+=p.u*(x-p.e)*p.d}pos=[];for(const q of orders)q.length=0}}
+  if(o.audit){o.audit.laag=Math.min(o.audit.laag??100,eq);o.audit.eq=eq;o.audit.peak=Math.max(o.audit.peak??100,eq)}
   // Optionele onderzoekstoets: alleen slagen met vier feitelijke instapdagen.
   // Geen verzonnen dagen toevoegen. De portefeuille blijft tot dan doorhandelen.
   const quarter=(t+300000)%900000===0;
