@@ -7,6 +7,7 @@ const {fundedGuard}=require('./funded-guard.cjs');
 const {chatgptStudy}=require('./chatgpt-study.cjs');
 const {claudeStudy}=require('./claude-study.cjs');
 const koersdeel=require('./koers.cjs');
+const hulpdeel=require('./hulp.cjs');
 const port=18764, origin='http://127.0.0.1:'+port, key=crypto.randomBytes(32).toString('hex');
 const appdata=process.env.APPDATA;
 if(!appdata) throw Error('Windows APPDATA is niet beschikbaar.');
@@ -17,6 +18,7 @@ const files={
   '/':['Team-van-Wijk.html','text/html; charset=utf-8'],
   '/goudtest':['goudtest.html','text/html; charset=utf-8'],
   '/Team-van-Wijk.html':['Team-van-Wijk.html','text/html; charset=utf-8'],
+  '/hulp.js':['hulp.js','text/javascript; charset=utf-8'],
   '/TeamVanWijk.mq5':['../TeamVanWijk.mq5','text/plain; charset=utf-8'],
   '/manifest.webmanifest':['manifest.webmanifest','application/manifest+json'],
   '/icon.svg':['icon.svg','image/svg+xml']
@@ -29,6 +31,10 @@ const eva=fundedGuard({status,portfolioSnapshot,optionalRead,writeAtomic});
 const chatgpt=chatgptStudy({origin,home:process.env.LOCALAPPDATA||appdata});
 const claude=claudeStudy({home:process.env.LOCALAPPDATA||appdata});
 const koers=koersdeel(origin);
+const hulp=hulpdeel({root,versie:'V27.45',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,
+  agenda:()=>remote(calendarUrl,10800000),sessie:()=>active,
+  // Noodstop: haal orders terug die MT5 nog niet heeft opgepakt.
+  annuleer:async()=>{let geannuleerd=0,opgepakt=0;for(const id of [...queued.keys()])await cancel(id).then(()=>geannuleerd++,()=>opgepakt++);return {geannuleerd,opgepakt};}});
 const tickerId=/^[a-f0-9]{32}$/;
 const kPath=(...a)=>path.join(root,...a);
 async function optionalRead(...parts){
@@ -335,6 +341,7 @@ function cleanDrawing(drawing,at,levels){
   return {frames,annotations,levels};
 }
 async function submit(o){
+  hulp.bewaken();
   const now=Date.now(), fields=['at','expires','reference','entry','sl','tp','risk'];
   if(!tickerId.test(o.id)||!fields.every(f=>typeof o[f]==='number'&&Number.isFinite(o[f])&&o[f]>0)||!markets.includes(String(o.market).replace('/',''))||!['LONG','SHORT'].includes(o.side)||!['market','entry'].includes(o.mode)||!['handmatig','opdracht','live'].includes(o.source))throw Error('Ongeldige order.');
   if(o.at>now+1000||now-o.at>10000||o.expires<=now||o.expires>now+600000||now-o.reference>=900000||o.reference>now+60000)throw Error('Order of koers verlopen.');
@@ -397,6 +404,7 @@ async function submit(o){
   const plan={entry:o.entry,stop:o.sl,target:o.tp,risk:o.risk};
   await writeAtomic('trade-reasons',reasonFile,JSON.stringify({reason,strategy,trigger,plan,audit,origin:o.source,at:now}));
   reasonCache.delete('trade-reasons/'+reasonFile);
+  hulp.bewaken();
   await writeAtomic('orders',o.id+'.ord',value);
   queued.set(o.id,item);recent.set(o.id,item);
   if(o.source==='live'){active.orders.push(item);active.last=now;}
@@ -526,6 +534,9 @@ const server=http.createServer(async(req,res)=>{
         return send(res,200,body,file[1]);
       }
       if(route==='/tvw/status')return send(res,200,await status());
+      if(route==='/tvw/hulp')return send(res,200,hulp.stand());
+      if(route==='/tvw/meter')return send(res,200,await hulp.meter());
+      if(route==='/tvw/controle')return send(res,200,await hulp.controle());
       if(route==='/tvw/koers')return send(res,200,await koers.stand());
       if(route==='/tvw/funded-pick')return send(res,200,tests.pick());
       if(route==='/tvw/funded-guard')return send(res,200,await eva.current());
@@ -566,6 +577,8 @@ const server=http.createServer(async(req,res)=>{
     if(route==='/tvw/claude-models')return send(res,200,await claude.models());
     if(route==='/tvw/claude-study')return send(res,200,await claude.study(o));
     if(route==='/tvw/claude-disconnect'){await claude.disconnect();return send(res,200,{disconnected:true});}
+    if(route==='/tvw/noodstop')return send(res,200,await hulp.noodstop(o,f=>{const p=mutation.then(f);mutation=p.catch(()=>{});return p;}));
+    if(route==='/tvw/meter-instellen')return send(res,200,await hulp.instellen(o));
     const job=mutation.then(async()=>{
       if(route==='/tvw/funded-guard')return eva.configure(o);
       if(route==='/tvw/mobile-inbox')return {draft:await draft()}
@@ -596,11 +609,11 @@ const server=http.createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)send(res,400,{error:e.message});}
 });
 server.on('error',e=>{
-  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.44 start.':e.message)
+  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.45 start.':e.message)
   process.exit(1)
 })
 server.listen(port,'127.0.0.1',()=>{
-  console.log('Team van Wijk V27.44 | '+origin+' | Houd dit venster open.')
+  console.log('Team van Wijk V27.45 | '+origin+' | Houd dit venster open.')
   koers.start()
   if(process.platform==='win32'&&process.argv.includes('--open')){
     const browser=require('node:child_process').spawn('explorer.exe',[origin],{stdio:'ignore',detached:true})
