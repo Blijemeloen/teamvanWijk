@@ -59,7 +59,7 @@ p{margin:0 0 12px;max-width:68ch}
 .omhoog{fill:#e6eef3}.omlaag{fill:#7d93a7}
 .kaarsen .zone{opacity:.24}.kaarsen .zone.gekozen{opacity:.4}.kaarsen .blok{opacity:.26}.kaarsen .blok.gekozen{opacity:.45}
 #beeld:has(#koersform[hidden]) #rechts{grid-area:1/2/3/3}
-#geluid{display:flex;align-items:center;gap:8px}#geluid[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+#geluid{display:flex;align-items:center;gap:8px}#geluid[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}#geluid[aria-pressed=false] .aan,#geluid[aria-pressed=true] .uit{display:none}
 dialog{border:1px solid var(--lijn);border-radius:16px;background:var(--vlak);color:var(--ink);padding:clamp(18px,4vw,28px);width:min(640px,calc(100vw - 32px))}
 dialog::backdrop{background:#05080cd9}
 dialog ol{padding-left:22px;margin:16px 0}dialog li{margin:0 0 6px}
@@ -143,7 +143,7 @@ details li{margin:0 0 9px;max-width:76ch}
 <nav id="kopjes" aria-label="Onderdelen"></nav>
 <span id="bron">Geheugen laden</span>
 <button id="telefoon" type="button" hidden>Op je telefoon</button>
-<button id="geluid" type="button" aria-pressed="false" aria-label="Geluid bij een melding" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Geluid uit</span></button>
+<button id="geluid" type="button" aria-pressed="false" aria-label="Geluid bij een melding" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="aan" d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="uit" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Geluid aanzetten</span></button>
 </div></header>
 <div id="alarm" role="alert" hidden><div class="mid"><span id="alarmtekst"></span><button type="button" id="alarmkijk">Bekijk</button><button type="button" id="alarmweg">Sluit</button></div></div>
 <div class="mid"><nav id="paren" aria-label="Valutaparen"></nav></div>

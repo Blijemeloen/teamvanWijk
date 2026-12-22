@@ -138,7 +138,7 @@ function alarm(e){
 $('alarmweg').onclick=()=>{$('alarm').hidden=true;teken();};
 $('geluid').onclick=()=>{
   if(geluid){geluid.close();geluid=null;}else{geluid=new(window.AudioContext||window.webkitAudioContext)();piep();if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();}
-  $('geluid').querySelector('span').textContent=geluid?'Geluid aan':'Geluid uit';$('geluid').setAttribute('aria-pressed',!!geluid);
+  $('geluid').querySelector('span').textContent=geluid?'Geluid uitzetten':'Geluid aanzetten';$('geluid').setAttribute('aria-pressed',!!geluid);
 };
 
 // het geheugen en logboek van de lokale server: alleen wat deze pagina nog niet heeft. De koers zelf komt via koers.js
