@@ -1,0 +1,35 @@
+Team van Wijk | Onderzoeker 2.1 (proefversie voor Windows 10/11 met .NET Framework 4.8)
+Pak alles uit. Start Onderzoeker.exe. Er is geen installatie of beheerdersrecht nodig.
+Het programma is niet digitaal ondertekend. Schakel beveiliging niet uit.
+
+1. Open forex-discussion in de Discord-desktopapp. De venstertitel moet Discord
+   en forex-discussion bevatten. Zet meldingen uit. Gebruik alleen met toestemming.
+2. Zet het kleine paneel naast de berichten, bijvoorbeeld boven de kanaallijst.
+   Kies berichtgebied. Sleep van linksboven naar rechtsonder om de berichten.
+   Laat het paneel buiten de selectie. Esc annuleert de selectie.
+3. Klik op Test en klik binnen 12 seconden op een lege plek tussen de berichten
+   in het kader. Laat de muis los en stil staan. Controleer via Open map het PNG.
+4. Klik op Start automatisch omhoog scrollen en klik opnieuw in het kader.
+   De muis moet boven de berichten blijven. Het programma bewaart eerst een PNG
+   en stuurt dan per twee seconden een muiswielstap omhoog voor oudere berichten.
+   Blijf erbij. Windows bepaalt hoe groot een stap is. Selecteer alleen het scrollende deel zonder vaste balken.
+5. Beweeg de muis buiten het kader of druk STOP. Open map toont de laatste reeks.
+   Per reeks maximaal 30 PNG's of 300 metingen. Na drie herhalingen zonder beweging stopt het.
+   De test en elke reeks krijgen een eigen map onder %LOCALAPPDATA%\TeamVanWijk\Beelden.
+
+Het programma leest zichtbare schermpixels. Ook namen, meldingen en vensters
+voor het kader kunnen in beeld komen. De titelcontrole is geen identiteitscontrole.
+Geen automatische anonimisering. Controleer en verwijder zelf gevoelige beelden.
+Geen upload, accountkoppeling, automatische handelsanalyse of handelsopdrachten.
+Als het beeld zwart blijft controleer dan de selectie en probeer Discord in
+een apart zichtbaar Edge-venster met dezelfde titelwoorden. Beveiligingen aan laten.
+
+Nieuw in 2.1
+Na het eerste beeld meet de app per stap de verschuiving in pixels. De teller
+toont het percentage van de volgende pagina. Alleen volle pagina's worden
+opgeslagen. Een onvolledig laatste stuk vervalt bij stoppen. Een bericht of
+grafiek kan over twee bestanden verdeeld zijn. Bekijk voor leesvolgorde
+het hoogste nummer eerst. Vergelijking werkt binnen een reeks op zichtbare
+beeldpatronen, zonder tekstherkenning. Bij animaties of later geladen beelden
+kan de aansluiting afwijken. Bij onzekere overlap pauzeert de app en stopt
+na drie mislukte metingen. Selecteer dan een hoger kader met meer tekst.
