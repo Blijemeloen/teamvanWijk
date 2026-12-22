@@ -1,0 +1,32 @@
+AUDUSD 38394 bezoeken, 0 afwijkingen met motor.cjs (0 keer omgeving 1 pip anders afgerond) | 3915 orderblocks H4/D1, 0 afwijkingen | draaipunten 2433 vanaf 2005 en 0 daarvoor | 171 kB
+EURGBP 25980 bezoeken, 0 afwijkingen met motor.cjs (0 keer omgeving 1 pip anders afgerond) | 3878 orderblocks H4/D1, 0 afwijkingen | draaipunten 2357 vanaf 2005 en 1305 daarvoor | 189 kB
+EURJPY 62083 bezoeken, 0 afwijkingen met motor.cjs (16 keer omgeving 1 pip anders afgerond) | 3706 orderblocks H4/D1, 0 afwijkingen | draaipunten 2423 vanaf 2005 en 1297 daarvoor | 299 kB
+EURUSD 44368 bezoeken, 0 afwijkingen met motor.cjs (0 keer omgeving 1 pip anders afgerond) | 3889 orderblocks H4/D1, 0 afwijkingen | draaipunten 2343 vanaf 2005 en 1286 daarvoor | 251 kB
+GBPJPY 83088 bezoeken, 0 afwijkingen met motor.cjs (0 keer omgeving 1 pip anders afgerond) | 3699 orderblocks H4/D1, 0 afwijkingen | draaipunten 2439 vanaf 2005 en 1341 daarvoor | 357 kB
+GBPUSD 56443 bezoeken, 0 afwijkingen met motor.cjs (40 keer omgeving 1 pip anders afgerond) | 3906 orderblocks H4/D1, 0 afwijkingen | draaipunten 2367 vanaf 2005 en 1307 daarvoor | 291 kB
+NZDUSD 35631 bezoeken, 0 afwijkingen met motor.cjs (0 keer omgeving 1 pip anders afgerond) | 3856 orderblocks H4/D1, 0 afwijkingen | draaipunten 2373 vanaf 2005 en 0 daarvoor | 160 kB
+USDCAD 41185 bezoeken, 0 afwijkingen met motor.cjs (21 keer omgeving 1 pip anders afgerond) | 3870 orderblocks H4/D1, 0 afwijkingen | draaipunten 2388 vanaf 2005 en 0 daarvoor | 186 kB
+USDCHF 37959 bezoeken, 0 afwijkingen met motor.cjs (0 keer omgeving 1 pip anders afgerond) | 3923 orderblocks H4/D1, 0 afwijkingen | draaipunten 2318 vanaf 2005 en 0 daarvoor | 173 kB
+USDJPY 47555 bezoeken, 0 afwijkingen met motor.cjs (0 keer omgeving 1 pip anders afgerond) | 3795 orderblocks H4/D1, 0 afwijkingen | draaipunten 2518 vanaf 2005 en 1189 daarvoor | 268 kB
+gewoon         2005-2022 draait 49.8% ±0.4 n 334416 | verschil met gewoon +0.0 t 0.0 | trade op terugdraaien na gewone kosten -4.1% van de inzet
+gewoon         2023-2026 draait 50.8% ±0.7 n 61221 | verschil met gewoon +0.0 t 0.0 | trade op terugdraaien na gewone kosten -3.1% van de inzet
+sterk          2005-2022 draait 47.9% ±1.0 n 6025 | verschil met gewoon -1.9 t -1.8 | trade op terugdraaien na gewone kosten -7.7% van de inzet
+sterk          2023-2026 draait 47.1% ±2.0 n 1333 | verschil met gewoon -3.8 t -1.9 | trade op terugdraaien na gewone kosten -10.5% van de inzet
+rond           2005-2022 draait 49.0% ±0.4 n 39179 | verschil met gewoon -0.8 t -5.3 | trade op terugdraaien na gewone kosten -5.7% van de inzet
+rond           2023-2026 draait 50.0% ±0.8 n 7201 | verschil met gewoon -0.8 t -2.2 | trade op terugdraaien na gewone kosten -4.8% van de inzet
+blok           2005-2022 draait 50.8% ±1.1 n 18182 | verschil met gewoon +1.0 t 1.0 | trade op terugdraaien na gewone kosten -2.1% van de inzet
+blok           2023-2026 draait 55.2% ±2.0 n 3565 | verschil met gewoon +4.4 t 2.4 | trade op terugdraaien na gewone kosten +5.8% van de inzet
+sterk en blok  2005-2022 draait 46.1% ±4.5 n 257 | verschil met gewoon -3.7 t -0.8 | trade op terugdraaien na gewone kosten -11.5% van de inzet
+sterk en blok  2023-2026 draait 44.4% ±7.7 n 54 | verschil met gewoon -6.4 t -0.8 | trade op terugdraaien na gewone kosten -15.8% van de inzet
+
+Doorgroeien met echte koersen, 1 september t/m 11 december 2026 (groei.cjs): zelfde draaipunten / aantal bezoeken / zelfde verse orderblocks
+AUDUSD 29 draaipunten, 308 bezoeken | elk uur 100% / 100% / 24 van 24 | elke dag 100% / 99% / 24 van 24 | elke week 100% / 97% / 24 van 24 | in een keer 79% / 84% / 22 van 24
+EURGBP 40 draaipunten, 154 bezoeken | elk uur 100% / 100% / 18 van 18 | elke dag 100% / 99% / 17 van 18 | elke week 100% / 94% / 18 van 18 | in een keer 78% / 70% / 16 van 18
+EURJPY 45 draaipunten, 718 bezoeken | elk uur 100% / 100% / 24 van 24 | elke dag 100% / 98% / 24 van 24 | elke week 91% / 94% / 24 van 24 | in een keer 56% / 70% / 19 van 24
+EURUSD 36 draaipunten, 382 bezoeken | elk uur 100% / 100% / 19 van 19 | elke dag 100% / 99% / 19 van 19 | elke week 94% / 95% / 19 van 19 | in een keer 83% / 75% / 17 van 19
+GBPJPY 40 draaipunten, 850 bezoeken | elk uur 100% / 100% / 20 van 20 | elke dag 100% / 98% / 20 van 20 | elke week 98% / 93% / 20 van 20 | in een keer 58% / 70% / 20 van 20
+GBPUSD 29 draaipunten, 411 bezoeken | elk uur 100% / 100% / 25 van 25 | elke dag 100% / 100% / 25 van 25 | elke week 97% / 95% / 25 van 25 | in een keer 83% / 81% / 24 van 25
+NZDUSD 33 draaipunten, 275 bezoeken | elk uur 100% / 100% / 18 van 18 | elke dag 100% / 99% / 18 van 18 | elke week 100% / 96% / 18 van 18 | in een keer 70% / 79% / 17 van 18
+USDCAD 32 draaipunten, 431 bezoeken | elk uur 100% / 100% / 20 van 20 | elke dag 100% / 98% / 20 van 20 | elke week 94% / 95% / 20 van 20 | in een keer 59% / 79% / 20 van 20
+USDCHF 30 draaipunten, 382 bezoeken | elk uur 100% / 100% / 13 van 13 | elke dag 100% / 98% / 13 van 13 | elke week 100% / 93% / 13 van 13 | in een keer 73% / 79% / 13 van 13
+USDJPY 40 draaipunten, 595 bezoeken | elk uur 100% / 100% / 26 van 26 | elke dag 100% / 98% / 26 van 26 | elke week 95% / 91% / 26 van 26 | in een keer 80% / 72% / 26 van 26

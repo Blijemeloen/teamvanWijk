@@ -101,3 +101,29 @@ Zelfde paren en jaren om te kiezen, zelfde eisen (t ≥ 3 bij hoog, beide helfte
 ### Conclusie ronde 100
 
 Geen regel op forexniveaus of orderblocks verdient na kosten. Het programma mag sterke niveaus dus **tonen en melden**, maar er niet zelf op handelen, en moet de echte kansen erbij zetten.
+
+### Forex-geheugen (programma)
+
+Map `../forex-geheugen/`. Start op de pc met `START.cmd`, naast MT5 met de EA TeamVanWijk (`AlleenMeekijken` op false). Alleen lezen, nooit orders. Het geheugen bevat alle draaipunten en aankomsten van tien paren sinds 2005, dagkoersen sinds 1971 voor zes paren, en groeit door met koersen uit MT5.
+
+- **Sterk niveau in het programma:** minstens 5 draaipunten binnen 0,1 ATR (minimaal 2,5 pips) en z ≥ 2,5 ten opzichte van de omgeving (1,5 ATR). **Orderblock:** H4 of D1, nog niet teruggeraakt, uitbraak minstens 1 ATR.
+- **Kansen die het programma toont** (`niveau/kansen.py`, tien paren, halve ATR, resultaat van een trade tegen de beweging in na gewone kosten):
+
+| Soort | 2005–2022 draait | Resultaat | 2023–2026 draait | Resultaat |
+|---|---|---|---|---|
+| Gewoon niveau | 49,8% | −4,1% van de inzet | 50,8% | −3,1% |
+| Sterk niveau | 47,9% | −7,7% | 47,1% | −10,5% |
+| Rond getal | 49,0% | −5,7% | 50,0% | −4,8% |
+| Vers, sterk orderblock | 50,8% | −2,1% | 55,2% (t 2,4) | +5,8% |
+
+- Het orderblock is alleen beter in 2023–2026 en vooral in de vijf euro-, yen- en pondparen. In de achttien jaar ervoor niet. Geen regel dus.
+- **Controles:** de rekenkern geeft op tien paren dezelfde 472.686 bezoeken en 38.437 orderblocks als de onderzoeksmotor (0 afwijkingen, `niveau/ronde100-geheugen.txt`). Doorgroeien met echte koersen van september tot en met 11 december 2026 (`niveau/groei.cjs`):
+
+| Hoe vaak het programma bijwerkt | Zelfde draaipunten | Aantal aankomsten | Zelfde verse orderblocks |
+|---|---|---|---|
+| Elk uur | 100% | 100% | 207 van 207 |
+| Elke dag | 100% | 98–100% | 206 van 207 |
+| Elke week | 91–100% | 91–97% | 207 van 207 |
+| Eén keer na ruim drie maanden | 56–83% | 70–84% | 194 van 207 |
+
+- **Later te toetsen:** het logboek van het programma (`%LOCALAPPDATA%\ForexGeheugen\logboek.json`) is een echte test vooraf. Vergelijk na circa drie maanden de verse orderblocks met de 55,2% hierboven.

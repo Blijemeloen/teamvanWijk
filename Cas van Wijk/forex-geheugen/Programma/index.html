@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forex-geheugen</title>
+<meta name="claude:search" content="Donkere marktpagina die voor tien valutaparen onthoudt op welke prijzen de koers vaak draaide. Kies een paar, bekijk de grafiek met sterke niveaus en orderblocks, tik op een prijs en lees wat er bij eerdere aankomsten gebeurde. Ook bekend als niveaukaart, steun en weerstand, support and resistance map.">
+<style>
+:root{color-scheme:dark;--bg:#0b1016;--vlak:#0f1620;--hoog:#18222d;--lijn:#2a3541;--ink:#edf3f5;--zacht:#a6b5c5;--mint:#65e5ac;--niveau:#2fb684;--blok:#338ced;--rooster:#1b2631}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--lijn);border-radius:10px;background:var(--hoog);padding:8px 14px}
+button:hover{border-color:#486072}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.mid{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header .mid{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-block:12px}
+header strong{font-size:18px;letter-spacing:-.2px}
+#bron{color:var(--zacht);font-size:14px;margin-left:auto;display:flex;align-items:center;gap:8px}
+#bron::before{content:"";width:9px;height:9px;border-radius:50%;background:#6c7d8d;flex:none}
+#bron.live::before{background:var(--mint)}
+#alarm{background:var(--mint);color:#08231a;position:sticky;top:0;z-index:5}
+#alarm .mid{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-block:10px;font-weight:600}
+#alarm button{background:#08231a;color:#eafff6;border:0;min-height:44px}
+#alarm button+button{background:none;color:inherit;text-decoration:underline}
+#alarm span{flex:1 1 260px}
+#paren{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-block:4px 16px}
+#paren button{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 10px;text-align:left;padding:8px 13px;background:none;line-height:1.35;scroll-snap-align:start}
+#paren b,#paren span,#paren small{white-space:nowrap}
+#paren b{font-size:15px;font-weight:600;color:var(--zacht)}
+#paren span{font-size:18px;font-weight:600;text-align:right}
+#paren small{font-size:13px;color:var(--zacht);grid-column:1/-1}
+#paren [aria-pressed=true]{background:var(--hoog);border-color:var(--mint)}
+#paren .op{background:var(--mint);border-color:var(--mint);color:#08231a}
+#paren .op b,#paren .op small{color:#08231a}
+#kaart{background:var(--vlak);border-block:1px solid var(--lijn);padding-block:clamp(20px,3vw,34px) 18px}
+h1{font-size:clamp(27px,4.2vw,44px);line-height:1.08;letter-spacing:-1px;margin:0;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;letter-spacing:-.3px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.zacht,small{color:var(--zacht)}
+#sub{margin:10px 0 0;font-size:17px;color:#cfd9e0}
+#periode{display:flex;flex-wrap:wrap;gap:6px}
+#periode button{padding:6px 13px;background:none}
+#periode [aria-pressed=true]{background:var(--ink);color:#0b1016;border-color:var(--ink)}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+form label{color:var(--zacht);font-size:15px}
+input{width:112px;min-height:44px;border:1px solid var(--lijn);border-radius:10px;background:var(--bg);padding:8px 12px}
+#beeld{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:14px 28px;align-items:start;margin-top:18px}
+#periode{grid-area:1/1}#koersform{grid-area:1/2}#links{grid-area:2/1}#rechts{grid-area:2/2}
+#vak{position:relative}
+#grafiek{display:block;width:100%;height:480px;touch-action:pan-y;cursor:crosshair}
+#grafiek text{font-size:12.5px;fill:var(--zacht)}
+#grafiek .naam{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--vlak);stroke-width:4px;stroke-linejoin:round}
+.rooster{stroke:var(--rooster)}
+.bereik{fill:#8fa3b5;opacity:.26}.slot{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}
+.zone{fill:var(--niveau);opacity:.3}.zone.gekozen{opacity:.6}
+.los{fill:var(--ink);opacity:.18}
+.blok{fill:var(--blok);opacity:.34}.blok.gekozen{opacity:.65}
+.aantal{fill:#41566a}.veel{fill:var(--niveau)}
+.stip{fill:var(--mint);stroke:var(--vlak);stroke-width:2}.stip.oud{fill:var(--vlak);stroke:var(--mint)}
+.nu{stroke:var(--zacht);stroke-width:1.5;stroke-dasharray:6 4}.nuvak{fill:var(--ink)}#grafiek .nutekst{fill:#0b1016;font-weight:700}
+.kruis{stroke:var(--zacht);stroke-width:1}
+#tip{position:absolute;pointer-events:none;background:#0b1016;border:1px solid #486072;border-radius:9px;padding:8px 11px;font-size:14px;line-height:1.4;max-width:250px}
+#tip b,#tip span{display:block}#tip span{color:var(--zacht)}
+#legenda{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:10px 0 0;padding:0;font-size:14px;color:var(--zacht)}
+#legenda li{display:flex;align-items:center;gap:7px}
+#legenda i{width:16px;height:9px;border-radius:2px;flex:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:14px;color:var(--zacht);text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--lijn)}
+td{padding:9px 8px 9px 0;border-bottom:1px solid var(--rooster);vertical-align:middle}
+th:last-child,td:last-child{padding-right:0;text-align:right}
+#ladder td{padding-block:2px}
+#ladder button{border:0;background:none;padding:6px 0;text-align:left;font-weight:600;width:100%;line-height:1.25}
+#ladder button small{display:block;font-weight:400;font-size:13px}
+#ladder tr.gekozen{background:var(--hoog);box-shadow:-10px 0 0 var(--hoog),10px 0 0 var(--hoog)}
+#ladder .koers td{padding-block:9px;border-block:1px solid var(--ink);font-weight:700}
+.meter{display:flex;align-items:center;gap:8px}
+.meter i{height:12px;border-radius:0 4px 4px 0;background:var(--niveau);flex:none}
+main>section.mid{padding-block:clamp(26px,3.6vw,46px)}
+.twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 56px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;margin:16px 0 20px}
+dt{font-size:14px;color:var(--zacht);line-height:1.3}
+dd{margin:0;font-size:34px;font-weight:600;letter-spacing:-1px;line-height:1.1}
+dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.deel{display:flex;gap:2px;margin:6px 0 4px}
+.deel span{height:28px;border-radius:4px;font-size:14px;font-weight:600;line-height:28px;padding-left:9px;overflow:visible;white-space:nowrap}
+.deel .d{background:var(--niveau);color:#06140f}.deel .b{background:#566a7c;color:#fff}.deel .o{background:#34424f}
+.uitleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--zacht);margin-bottom:18px}
+.uitleg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--k)}
+.kansen{margin:20px 0 6px;position:relative}
+.kansen>div{display:grid;grid-template-columns:148px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:7px 0}
+.kansen .baan{position:relative;height:20px;border-left:1px solid #486072}
+.kansen .baan i{position:absolute;inset:2px auto 2px 0;border-radius:0 4px 4px 0;background:#566a7c}
+.kansen .sterk .baan i{background:var(--niveau)}.kansen .blok_ .baan i{background:var(--blok)}
+.kansen .baan u{position:absolute;top:3px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
+.kansen .baan s{position:absolute;left:50%;top:-8px;bottom:-8px;border-left:1.5px dashed var(--zacht)}
+.kansen b{font-size:20px;text-align:right}
+#boek{margin-top:34px}
+details{border-top:1px solid var(--lijn);padding-top:14px}
+summary{cursor:pointer;font-size:18px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px}
+summary::before{content:"+";font-size:22px;color:var(--mint);width:16px}
+details[open] summary::before{content:"–"}
+details li{margin:0 0 9px;max-width:76ch}
+#fout{color:#ffb3a8}
+@media(max-width:1000px){#beeld>*{grid-area:auto}#paren{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:184px;overflow-x:auto;scroll-snap-type:x proximity}#beeld{grid-template-columns:minmax(0,1fr);gap:18px}.twee{grid-template-columns:minmax(0,1fr)}#grafiek{height:400px}}
+@media(max-width:600px){#grafiek{height:360px}#bron{margin-left:0;flex-basis:100%}#periode button{padding:6px 11px;font-size:14px}#periode span{display:none}dl{gap:12px}dd{font-size:28px}dt{font-size:13px}.kansen>div{grid-template-columns:112px minmax(0,1fr) 34px;gap:9px;font-size:15px}table{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){#paren button,button{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header><div class="mid">
+<svg width="36" height="36" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#65e5ac"/><path transform="translate(4 4)" d="m5 11 7 16 6-12 5 9 8-17h-6l-3 8-5-9-5 12-3-7z" fill="#10372c"/></svg>
+<strong>Forex-geheugen</strong>
+<span id="bron" role="status">Geheugen laden</span>
+<button id="geluid" type="button" aria-pressed="false" hidden>Geluid aanzetten</button>
+</div></header>
+<div id="alarm" role="alert" hidden><div class="mid"><span id="alarmtekst"></span><button type="button" id="alarmkijk">Bekijk</button><button type="button" id="alarmweg">Sluit</button></div></div>
+<div class="mid"><nav id="paren" aria-label="Valutaparen"></nav></div>
+<main>
+<section id="kaart"><div class="mid">
+<h1 id="kop">Even het geheugen openen</h1>
+<p id="sub">55 jaar koersen, op elke prijs geteld.</p>
+<div id="beeld">
+<div id="periode" role="group" aria-label="Periode van de grafiek"></div>
+<div id="links"><div id="vak"><svg id="grafiek" role="img" aria-label="Koersgrafiek met sterke niveaus"></svg><div id="tip" hidden></div></div>
+<ul id="legenda"><li><i style="background:var(--niveau)"></i>Sterk niveau</li><li><i style="background:var(--blok)"></i>Vers, sterk orderblock</li><li><i style="background:var(--mint);width:10px;height:10px;border-radius:50%"></i>Draaide op het gekozen niveau</li><li>Tik in de grafiek om een prijs te kiezen</li></ul></div>
+<form id="koersform"><label for="koers">Koers nu</label><input id="koers" inputmode="decimal" autocomplete="off"><button type="submit">Zet koers</button><button type="button" id="haal" hidden>Haal koers op</button><span id="fout" role="status"></span></form>
+<div id="rechts"><h2>Niveaus rond de koers</h2><table id="ladder"><thead><tr><th scope="col">Prijs</th><th scope="col">Gedraaid</th><th scope="col">Afstand</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div></section>
+<section class="mid twee">
+<div id="niveau"></div>
+<div><div id="kans"></div><div id="boek"></div></div>
+</section>
+<section class="mid" style="padding-top:0"><details><summary>Zo werkt het geheugen</summary><ul>
+<li><b>Draaipunt:</b> een top of bodem waar de prijs minstens één gemiddelde dagbeweging van terugliep.</li>
+<li><b>Sterk niveau:</b> een prijs met minstens 5 draaipunten sinds 2005, en duidelijk meer dan de prijzen eromheen.</li>
+<li><b>Orderblock:</b> de laatste tegengestelde kaars voor een uitbraak, op H4 of D1. Je ziet alleen blokken die nog niet zijn teruggeraakt en waar de uitbraak minstens één dagbeweging groot was.</li>
+<li><b>Aankomst:</b> de prijs raakt een niveau nadat hij er minstens één dagbeweging vandaan was. Hij draaide als hij daarna eerst een halve dagbeweging terugliep, en brak door als hij eerst een halve dagbeweging verder ging.</li>
+<li><b>Koersen:</b> vanaf 2005 elke vijf minuten (OANDA), vanaf 1971 de officiële dagkoers van de Fed en de ECB voor zes paren. De euro van voor 1999 is omgerekend uit de Duitse mark. AUD/USD, NZD/USD, USD/CAD en USD/CHF beginnen in 2005.</li>
+<li><b>Op de pc</b> komen nieuwe koersen elke minuut uit MT5, via de EA TeamVanWijk met AlleenMeekijken op false. Het geheugen groeit dan vanzelf door en je krijgt een melding bij een sterk niveau of vers orderblock.</li>
+<li><b>Op de telefoon</b> haalt een knop de koers en de laatste dagen op via je eigen Alpha Vantage-koppeling, hooguit 25 aanvragen per dag. Zonder pc krijg je geen meldingen.</li>
+<li><b>Dit programma plaatst nooit orders.</b> Het is een geheugen, geen signaal.</li>
+</ul></details></section>
+</main>
+<script src="kern.js"></script>
+<script src="grafiek.js"></script>
+<script src="geheugen/kansen.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

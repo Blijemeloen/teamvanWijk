@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md` en `onderzoek-vanaf-96.md`, t/m ronde 99).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md` en `onderzoek-vanaf-100.md`, t/m ronde 100).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -9,6 +9,7 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 
 - Markt: XAU/USD (plus BTCUSD als tweede markt in het pakket). Beoordeel **alleen 2023 en later**.
   Sinds 22 december 2026 mag 2007–2022 als extra controle en informatiebron (goud OANDA, BTC Binance; `oud/`). Zet oude jaren altijd apart.
+- Sinds 22 december 2026 ook aandacht voor **forex** (euro, dollar, yen): alles onthouden wat er aan koersen is en melden als de prijs op een vaak bezocht niveau of orderblock komt. Daarvoor is het programma `../forex-geheugen/`.
 - FTMO 2-Step, 10k-account, hefboom 1:100. Fase 1 +10%, fase 2 +5%. Dagverlies 5%, max verlies 10% (statisch).
   Minstens 4 handelsdagen per fase. FTMO zelf heeft geen tijdslimiet.
 - **Hoofddoel sinds 2026-12-22: beide fases samen binnen 1 jaar** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**. Bouw daarvoor door op **tactiek 1.2**.
@@ -27,6 +28,8 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 | `data/` | Hulpdata: `fz_XAU_1h_data.csv` (XAU H1 2021–2023, alleen voor opwarmen vóór 2023), `bin/` (Binance BTC/ETH 1h, alleen opwarmen 2022), `av/` (Alpha Vantage dag: XAU, EURUSD, USDCHF, USDJPY), `etf/` (SPY/QQQ/DIA/IWM/EWG dag t/m 2026-08-28) |
 | `o2/` | Alle onderzoeksscripts (motor, strategieën, rondes p1–p46) |
 | `breed/` | Ronde 99: ophalen en toetsen van 50+ markten (OANDA via Hugging Face, 5 minuten en dag, vanaf 2005). Koersen zelf staan niet in de repo |
+| `niveau/` | Ronde 100: forex vanaf 1971, vaak bezochte niveaus en orderblocks. Bouwt ook het geheugen voor `../forex-geheugen/` (`geheugen.cjs`, `kansen.py`, `groei.cjs`) |
+| `../forex-geheugen/` | Programma dat sterke niveaus en orderblocks van tien paren toont en meldt (alleen lezen, geen orders). Test: `node test/test.cjs` in die map |
 | `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en keten-test pagina → brug → nagebootste EA |
 | `../tactieken/1.0 funded/`, `../tactieken/1.1 challenge/` | Oudere opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
 | `../../Beste trade strategie/Snel Challenge/` (tactiek 1.3), `../../Beste trade strategie/Geen haast altijd slagen/` (tactiek 1.2) | De beste tactieken: kantoor + EA + `TACTIEK.md` |
@@ -117,9 +120,11 @@ Goud-short, ETH erbij, inhaalregel, BTC-short (+4, weg bij x3-kosten), 6 eenhede
 
 Ronde 99 (zie de conclusie daar): ruiszone, openingsuitbraak, laatste halfuur, nacht, dip/IBS, dagtrend, maandwissel, pre-Fed en openingsgat op indexen; fixings, betaaldagen, nieuws en trend op valuta; voorraadcijfers en trend op olie; trend op granen en metalen; obligaties en andere markten als signaal voor goud; BTC-verkoop in het pakket; mix zonder Azië. Het openingsgat en de betaaldagen van dollar-yen leken goed op 2007–2022 en vielen af op 2023–2026.
 
+Ronde 100 (forex, 2005–2026, tien paren): handelen op vaak bezochte niveaus, ronde getallen, top of bodem van vorige dag/week/maand/jaar en orderblocks (H1/H4/D1, ook sterk, vers of met de trend mee), wachten op een bevestigingskaars, meegaan met de doorbraak, en een rekenmodel met alle kenmerken samen. Niets verdient na kosten. Niveaus van vóór 2005 voegen niets toe.
+
 ## 7. Volgende stap (open)
 
-**Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. Het oudere plan hieronder is achterhaald door ronde 99.
+**Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? Het oudere plan hieronder is achterhaald door ronde 99.
 
 Update ronde 24–26. Controleer beschikbaarheid met `node o2/p44.cjs`. De vijf extra markten zijn bij deze controle niet beschikbaar en blijven op verzoek buiten de simulatie. Gebruik voor de toets met vier afzonderlijke instapdagen per fase `node o2/p38.cjs '{"ef":60,"eg":0.5,"D":90,"strictDays":true}'`. Dit laat de simulatie bij vroeg doelbereik doorhandelen tot beide eisen tegelijk gelden. De originele instellingen en de geleverde tactieken zijn ongewijzigd. De BTC-impuls uit ronde 25–26 is afgewezen.
 
