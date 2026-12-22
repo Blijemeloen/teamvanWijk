@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo";
+
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-nacht: #0b111c;
+  --color-vlak: #121a28;
+  --color-vlak2: #1a2435;
+  --color-lijn: #26334a;
+  --color-tekst: #e8ecf3;
+  --color-zacht: #9aa7bd;
+  --color-goud: #d9b25f;
+  --color-op: #3fbf83;
+  --color-neer: #ef6b6b;
+  --color-let: #e9a23b;
+}
+
+html { color-scheme: dark; }
+body { @apply bg-nacht text-tekst text-[15px] leading-relaxed antialiased; font-variant-numeric: tabular-nums; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+:focus-visible { outline: 2px solid var(--color-goud); outline-offset: 2px; }
+input, select, textarea { @apply bg-nacht border border-lijn rounded-md px-3 py-2 text-tekst w-full; }
+input[type=checkbox] { @apply w-5 h-5; accent-color: var(--color-goud); }
+th { @apply text-left font-medium text-zacht text-[13px] py-2 pr-4 whitespace-nowrap; }
+td { @apply py-2 pr-4 align-top border-t border-lijn; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
