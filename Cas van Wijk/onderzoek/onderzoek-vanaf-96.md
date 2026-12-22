@@ -173,3 +173,63 @@ Challenge binnen 1 jaar, geslaagde starts:
 - **Het BTC-gewicht verklaart de verliezen:** van 0,9 naar 0,5 daalt het aantal verloren accounts van 21% (2023) en 7% (2022) naar 0%. De maandwinst op de oude jaren zakt mee van 0,63% naar 0,36%.
 - **Challenge:** eis niet gehaald door 2024 (−7 bij high, −22 bij x3). Wel hoger in totaal bij vier van de vijf vergelijkingen, en minder afhankelijk van de koersbron.
 - **Oordeel:** niet inbouwen als vervanger. Geen van beide verdient in 2018, 2021 en 2022. Het ontbreekt aan een onderdeel dat dan wel wint; verder schuiven met deze gewichten lost dat niet op.
+
+## Ronde 99 — Een onderdeel dat verdient als goud en bitcoin niet stijgen (Claude)
+
+**Vraag van de gebruiker:** zoek gericht in valuta, indexen, olie en obligaties.
+
+**Wat kan bij FTMO?** De handelsurentabel van FTMO (10 december 2026) noemt valuta, 14 indexen, olie, gas, metalen, landbouw, aandelen en crypto. **Geen obligaties.** Die tellen hier alleen als signaal.
+
+**Koersen:** OANDA via Hugging Face (`bunqi`), dag voor 47 markten en 5 minuten voor 24 markten, vanaf 2002–2005 (`breed/haal.py`). Eerder onderzoek naar deze markten ging alleen over 2023 en later (rondes 40, 75, 77–79, 94).
+
+**Opzet, vastgelegd vóór de uitkomsten**
+
+Elke regel komt uit een publicatie en krijgt de instelling van de bron. Dezelfde instelling geldt voor alle markten in een groep. De groep telt als geheel (elke markt even veel risico), niet de beste markt eruit.
+
+| Nr | Regel | Bron | Groepen |
+|---|---|---|---|
+| 1 | Ruiszone: meegaan als de koers buiten de normale dagbeweging komt, elk halfuur kijken, uit bij grens/VWAP of slot. 1a: 14 dagen × 1; 1b: 90 dagen × 1,5 | Zarattini, Aziz, Barbon 2024 | VS, Europa, Azië, olie, valuta |
+| 2 | Laatste halfuur volgt 2a het eerste halfuur, 2b de hele dag tot dan toe | Gao e.a. 2018; Baltussen e.a. 2021 | VS, Europa, Azië, olie |
+| 3 | Eerste 5-minutenkaars geeft de richting, stop aan de andere kant, doel 10R of slot | Zarattini, Aziz 2023 | VS, Europa, Azië, olie |
+| 4 | Nacht kopen (18:00 New York tot de beursopening): 4a altijd, 4b alleen na een dalende dag | Boyarchenko e.a. 2023 | VS, Europa |
+| 5 | Index-dip: RSI(2) onder 10 boven het 200-daags gemiddelde, uit boven het 5-daags | Connors 2009 | VS, Europa, Azië |
+| 6 | Dagtrend: gemiddelde richting van 1, 3 en 12 maanden, beide kanten | Moskowitz e.a. 2012 | VS, Europa, Azië, energie, 28 valutaparen |
+| 7 | De BTC-trendregel uit 1.2/1.3 exact (N96, X24, 3 ATR, 3 eenheden), beide kanten | eigen onderdeel B | VS, Europa, Azië, energie, 10 valutaparen |
+| 8 | Dollar rond de fixings: 8a kopen tot Tokio-fix, 8b verkopen erna, 8c kopen tot ECB-fix, 8d verkopen na Londen-fix | Krohn, Mueller, Whelan 2024 | 7 dollarparen |
+| 9 | Obligaties als signaal: 9a index kopen als index én obligatie 12 maanden stijgen, verkopen als beide dalen; 9b valuta volgt het renteverschil (3 maanden); 9c goud- en BTC-trend alleen bij stijgende obligaties (3 maanden) | Pitkäjärvi e.a. 2020; 9b en 9c eigen | VS, Europa, Azië, 3 valutaparen, goud, BTC |
+
+- **Aantal toetsen:** 50. Puur door toeval haalt ongeveer één op de 160 toetsen t 2,5.
+- **Kosten:** echt = spread van FTMO (fxverify, 14 november 2026, en een losse meting) plus commissie plus 0,4 bp slippage heen en terug. **Hoog = 2×, x3 = 3×.** Als deel van de prijs van nu, ook op oude koersen. Nachtrente erbij.
+- **Kiezen op 2007–2022:** t ≥ 2,5 bij hoge kosten, positief in 2007–2014 én 2015–2022, positief bij x3, en 2018 + 2021 + 2022 samen positief.
+- **Controle op 2023–2026, één keer:** positief bij hoog en x3, en minstens 3 van de 4 jaren positief bij hoog.
+- **Daarna in het pakket:** gewicht 0,3/0,5/0,8 kiezen op 2018–2022, en alleen goed als de oude jaren duidelijk beter zijn en geen nieuw jaar meer dan 3 starts verliest (1.2 binnen 1 jaar, 1.3 binnen 90 dagen).
+
+**Uitkomst stap 1: geen van de 50 toetsen haalt de eis**
+
+- Vóór kosten zijn de ruiszone (VS t 5,0, olie t 5,0, Azië t 5,7) en de dollar rond de fixings (t 6,6 en 6,0) echt en in beide helften positief. Bij hoge kosten blijft er t 0,8 of minder van over.
+- De trendregel van goud en BTC verliest op indexen (t −4,1) en valuta (t −2,6). Dagtrend, index-dip en obligaties als signaal: t onder 1.
+- Obligaties als filter op goud: t van 0,7 naar 0,9. Op BTC: slechter (2,4 naar 1,1).
+
+**Stap 2, vastgelegd vóór verder kijken:** het effect is er, de kosten zijn het probleem. Dus minder en grotere trades op de goedkoopste markten.
+
+- **Markten op kosten gekozen, niet op winst:** hoge kosten onder 3% van een dagbeweging. Dat zijn GER40 (1,8%), US100 (1,9%), US30 (2,0%) en US500 (2,7%). De volgende zit op 3,5%.
+- **Knoppen van de ruiszone:** aantal dagen 14/90, multiplicator 1/1,5/2/2,5, laatste instap (hele dag of alleen eerste helft), uitstap (grens/VWAP of vasthouden), één of meer trades per dag, en twee filters: alleen na een smalle dag (NR4, uit het artikel) en alleen bij bovengemiddelde beweeglijkheid.
+- **Kiezen op 2007–2022:** het midden van een gebied waar ook de buren goed zijn, niet de beste losse uitkomst. Dezelfde eisen als in stap 1.
+- **Controle op 2023–2026:** één keer, met één gekozen instelling.
+
+**Vondst op 2007–2022: alleen met het openingsgat mee**
+
+- Ruiszone-trades in de richting van het gat (opening tegen het slot van gisteren) verdienen, trades ertegenin niet. Gevonden op de vier goedkope markten (bruto t 6,2 tegen −0,1). Bevestigd op negen andere indexen en oliesoorten die niet meededen (t 7,5 tegen 0,0). Niet bij valuta, die geen echt openingsgat heeft.
+- De eerste trade van de dag draagt vrijwel de hele winst.
+- **Buren (`breed/gat.py`):** alle 20 combinaties van 14–120 dagen en multiplicator 1–1,75 hebben bij hoge kosten een Sharpe van 0,85–1,50 (2007–2014) en 0,59–0,95 (2015–2022). Stop 0,25 tot 1,5 dagbeweging: geen verschil. Elk kwartier of uur kijken, of 5–15 minuten later instappen: Sharpe 0,7–1,2, blijft positief in beide helften.
+- Per jaar bij hoge kosten positief in 15 van de 16 jaren; 2021 nul.
+
+**Definitieve regel G ("openingsgat"), vastgezet vóór de controle op 2023–2026**
+
+1. Markten GER40, US100, US30, US500, elk even veel risico. Beursuren: Frankfurt 09:00–17:30, New York 09:30–16:00.
+2. Richting = opening tegen het slot van de vorige beursdag. Alleen in die richting handelen.
+3. Grens = opening (bij koop hoogstens, bij verkoop minstens) ± 1,5 × de gemiddelde beweging vanaf de opening op dat tijdstip over 90 dagen.
+4. Elk halfuur kijken. Eerste slot buiten de grens = instap op de volgende balk. Eén trade per dag per markt.
+5. Uit: slot op een halfuur terug binnen de grens of over de VWAP van de dag, de stop op 0,5 dagbeweging (14 dagen), of het slot van de beurs.
+
+**Eis bij de controle:** Sharpe positief bij hoog en x3, en minstens 3 van de 4 jaren positief bij hoog. Daarnaast ter vergelijking US500 en US100 op de futures-koersen (tweede bron). **Voorbehoud:** in ronde 94 bleek de gewone ruiszone op US500 en US100 in 2023–2026 al verliesgevend; het gat en de eerste trade zijn nieuw.
