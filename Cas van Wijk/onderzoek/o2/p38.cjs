@@ -15,6 +15,7 @@ if(c.impuls){
  if(![1,-1].includes(c.impuls))throw Error('impuls moet 1 of -1 zijn');
  gold.push(wrap(require('./p45.cjs').make(c.impuls,2).S,.5));
 }
+if(c.btcfase)btc[0]=wrap(require('./p107.cjs').btcfase(c.btcfase,{N:96,X:24,sk:3,U:3,step:1,tf:0,tag:'B'}),1);
 if(c.gate){
  const {gate}=require('./p47.cjs');
  gold[0]=gate(gold[0],c.gate);
@@ -98,15 +99,19 @@ if(c.leer){const Q=require('./p103.cjs'),X=Q.dagen({P,phase,sh,k0:at(Date.UTC(JR
 // {jaar} in de bestandsnaam = een eigen tabel per startjaar (geleerd zonder dat jaar).
 const stJ={},ST=c.stuur?.includes('{jaar}')?x=>{const y=new Date(startT).getUTCFullYear();return (stJ[y]??=require('./p103.cjs').stuur(c.stuur.replace('{jaar}',y)))(x)}:c.stuur?require('./p103.cjs').stuur(c.stuur):c.regel?require('./p103.cjs').regel(c.regel):null;
 // Ronde 106: prak={...} bootst het echte kantoor na (hele loten, leerfilter, nieuws, stilstand, kijkmomenten). Zie praktijk.cjs.
+// Ronde 107: idee={max,hef} meet of begrenst het risico per idee, dl en dagbal = andere daggrens, wacht = extra dagen tussen fase 1 en 2,
+// poging={K,plan} of {K,b} = hoogstens K rekeningen na elkaar binnen dezelfde D dagen, met een plan (o2/p107.cjs) of vast risico b. PK = pogingen die nog over zijn.
+let PK=0;const PG=c.poging,P107=PG||c.idee?require('./p107.cjs'):null,plJ={},PL=PG?.plan?x=>{const f=PG.plan.replace('{jaar}',new Date(startT).getUTCFullYear());return (plJ[f]??=P107.stuur(f))({...x,k:PK})}:PG?.b?()=>PG.b:null;
 const PR=c.prak?require('./praktijk.cjs').maak({...c.prak,oud:c.oud},mk):null;
-const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true,one:!!c.one,wk:c.wk,wkDicht:c.wkDicht};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t,eqNow})=>{const nw=nwF(t);if(!nw)return 0;if(ST)return nw*ST({eq:eqNow(),target,left,el:(t-startT)/DAY,s:sh.get(Math.floor(t/DAY))===0?0:1});const rm=nw*volF(t)*(c.rem?remF(c.one&&c.trail!==0?100+bal-Math.max(100,o._hb??100):bal,target):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return PR?PR.zet(o):o};
+let MT=[];const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true,one:!!c.one,wk:c.wk,wkDicht:c.wkDicht};if(c.cap)o.eqCap=c.cap;if(c.dl)o.dl=c.dl;if(c.dagbal)o.dagbal=true;if(c.wknd)o.wknd=true;if(c.idee){o.book=[];o.mt=P107.meter(c.idee);MT.push(o.mt)}if(PG?.plan)o.op=x=>PL({...x,s:sh.get(Math.floor(x.t/DAY))===0?0:1})==='op';if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t,eqNow})=>{const nw=nwF(t);if(!nw)return 0;if(PL){const f=PL({eq:eqNow(),target,left,s:sh.get(Math.floor(t/DAY))===0?0:1});return f==='op'?0:nw*f}if(ST)return nw*ST({eq:eqNow(),target,left,el:(t-startT)/DAY,s:sh.get(Math.floor(t/DAY))===0?0:1});const rm=nw*volF(t)*(c.rem?remF(c.one&&c.trail!==0?100+bal-Math.max(100,o._hb??100):bal,target):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return PR?PR.zet(o):o};
 if(c.ledger){
  require('./p81.cjs').ledger(P,at,mko,endT,c);
  process.exitCode=0;
  return;
 }
 // Ronde 102: wkStat=true telt per jaar hoe vaak de weekgrens ingreep en hoe diep fase 1 zakte.
-let WS=null;let peaks;const run=t0=>{startT=t0;const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const opts=mko();if(c.peaks||WS)opts.audit={};const a=phase(P,at(t0),tEnd,c.t1??10,opts);if(WS){WS.wk+=opts._wn||0;WS.laag.push(a.res<0?90:opts.audit.laag??100);if(a.res!==1)WS.eind.push(a.res<0?90:opts.audit.eq??100)}if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};if(c.one)return {ok:true,d:(a.t-t0)/DAY};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const o2=mko();if(WS)o2.audit={};const b=phase(P,at(t2),tEnd,c.t2??5,o2);if(WS&&b.res!==1)WS.eind.push(b.res<0?90:o2.audit.eq??100);if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
+let WS=null;let peaks;const een=(t0,tEnd)=>{const opts=mko();if(c.peaks||WS)opts.audit={};const a=phase(P,at(t0),tEnd,c.t1??10,opts);if(WS){WS.wk+=opts._wn||0;WS.laag.push(a.res<0?90:opts.audit.laag??100);if(a.res!==1)WS.eind.push(a.res<0?90:opts.audit.eq??100)}if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,t:a.t,why:a.res===-2?'f1-op':a.res<0?'f1-'+a.why:'f1-tijd'};if(c.one)return {ok:true,d:(a.t-t0)/DAY};const t2=(Math.floor(a.t/DAY)+1+(c.wacht||0))*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const o2=mko();if(WS)o2.audit={};const b=phase(P,at(t2),tEnd,c.t2??5,o2);if(WS&&b.res!==1)WS.eind.push(b.res<0?90:o2.audit.eq??100);if(b.res!==1)return {ok:false,t:b.t,why:b.res===-2?'f2-op':b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
+const run=t0=>{startT=t0;MT=[];const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;if(!PG)return een(t0,tEnd);let t=t0,n=0,r;for(PK=PG.K-1;PK>=0&&t<tEnd;PK--){n++;r=een(t,tEnd);if(r.ok)return {...r,n,d:r.d+(t-t0)/DAY};if(/tijd/.test(r.why))break;t=(Math.floor(r.t/DAY)+(/op$/.test(r.why)?0:1))*DAY}return {...r,n}};
 // Ronde 97: maand=true → bruto winst per maand in % van het startsaldo als funded account over D dagen (geen doel, elke 14 dagen uitbetalen boven 100+pbuf), 61 starts per jaar.
 if(c.maand){for(const y of JR){const a=Date.UTC(y,0,1),b=y===2026?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY),V=[],W={};let weg=0;for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY,e=Math.min(t0+c.D*DAY,endT),o=mko();o.audit={};o.payout=true;o.pbuf=c.pbuf??3;const x=phase(P,at(t0),e,1e9,o);if(x.res<0){weg++;const k=x.why+' '+new Date(x.t).toISOString().slice(0,16);W[k]=(W[k]||0)+1}V.push(((o._paid||0)+(x.res<0?0:o.audit.eq-100))/((e-t0)/DAY/30.44))}
  V.sort((p,q)=>p-q);const g=V.reduce((p,q)=>p+q,0)/61;console.log(y,'gemiddeld',g.toFixed(2),'midden',V[30].toFixed(2),'slechtste 10%',V[6].toFixed(2),'in de min',Math.round(V.filter(v=>v<0).length/.61)+'%','kwijt',(weg/.61).toFixed(0)+'%',weg?JSON.stringify(W):'')}process.exit()}
@@ -119,9 +124,10 @@ if(c.na){for(const y of JR){const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31)
 // Ronde 99: hz=[365,730,1095] telt per termijn hoeveel starts binnen zoveel dagen slagen (D = langste termijn).
 const HZ=c.hz?JR.map(()=>c.hz.map(()=>0)):null;
 const Q=c.starts||61;// starts=N: dichter startrooster per jaar
+const PN=JR.map(()=>[0,0,0,0,0,0]),ID=JR.map(()=>[]);// ronde 107: aantal gekochte rekeningen per start, en per start het slechtste idee en de hoogste marge
 const VEC=c.vec?{}:null;// Ronde 106: vec=bestand schrijft per jaar een teken per start: 1 = geslaagd, 0 = tijd op, x = rekening kwijt
 const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of JR){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0,n=0;const why={};if(c.wkStat)WS={wk:0,laag:[],eind:[]};peaks=c.peaks?[0,0,0,0]:undefined;
- for(let q=0;q<Q;q++){const t0=a+Math.round((b-a)/DAY*q/(Q-1))*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);if(VEC)VEC[y]=(VEC[y]||'')+(r.ok?1:/max|dag/.test(r.why)?'x':0);if(HZ&&r.ok)c.hz.forEach((h,i)=>{if(r.d<=h)HZ[JR.indexOf(y)][i]++});
+ for(let q=0;q<Q;q++){const t0=a+Math.round((b-a)/DAY*q/(Q-1))*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);if(PG)PN[JR.indexOf(y)][r.n]++;if(c.idee)ID[JR.indexOf(y)].push([MT.reduce((m,q)=>Math.min(m,q.slechtste()),0),MT.reduce((m,q)=>Math.max(m,q.T.marge),0)]);if(VEC)VEC[y]=(VEC[y]||'')+(r.ok?1:/max|dag/.test(r.why)?'x':0);if(HZ&&r.ok)c.hz.forEach((h,i)=>{if(r.d<=h)HZ[JR.indexOf(y)][i]++});
  if(c.trace){console.log(JSON.stringify({t0,ok:r.ok,why:r.why,events}));events=undefined}
  if(!r.ok)why[r.why]=(why[r.why]||0)+1;all++;if(r.ok)ok++;else if(/max|dag/.test(r.why))ver++}okA+=ok;mn=Math.min(mn,ok);out.push(y+' '+ok+(c.startIf?'/'+n+' ('+Math.round(ok/n*100)+'%)':''));if(c.why)console.log(y,JSON.stringify(why));if(WS){WS.laag.sort((p,q)=>p-q);console.log('WS',JSON.stringify({y,ok,weg:Object.entries(why).filter(([k])=>/max|dag/.test(k)).reduce((q,x)=>q+x[1],0),grens:+(WS.wk/Q).toFixed(2),diep10:+WS.laag[Math.round((Q-1)*.1)].toFixed(1),diep50:+WS.laag[(Q-1)>>1].toFixed(1),bijnaKwijt:WS.eind.filter(v=>v<92).length,eindMidden:+(WS.eind.sort((p,q)=>p-q)[WS.eind.length>>1]??0).toFixed(1)}))}
  if(c.audit){
@@ -131,7 +137,10 @@ const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of JR){const a=Date.UTC(y,0
   console.log(y,JSON.stringify({ok,why,peaks,jaar:x.res===0?+(audit.eq-100).toFixed(2):x.why,totExclusief:new Date(until).toISOString().slice(0,10)}));
  }
 }
-if(VEC)require('fs').writeFileSync(c.vec,JSON.stringify(VEC));if(PR&&c.prak.stat)console.log('praktijk',JSON.stringify(PR.T));
+if(VEC)require('fs').writeFileSync(c.vec,JSON.stringify(VEC));
+if(PG)console.log('rekeningen per start:',JR.map((y,i)=>y+' '+(PN[i].reduce((q,n,j)=>q+n*j,0)/Q).toFixed(2)).join(' | '),'| samen',(PN.reduce((q,r)=>q+r.reduce((a,n,j)=>a+n*j,0),0)/all).toFixed(2));
+if(c.idee)for(let i=0;i<JR.length;i++){const k=(v,f)=>v.slice().sort((a,b)=>a-b)[Math.round((v.length-1)*f)],d=ID[i].map(x=>x[0]),m=ID[i].map(x=>x[1]),deel=g=>Math.round(d.filter(x=>x<-g).length/d.length*100)+'%';console.log('idee',JR[i],'slechtste idee per start: midden',k(d,.5).toFixed(2),'diepste',k(d,0).toFixed(2),'| starts met een idee onder -1/-1,5/-2/-3%:',[1,1.5,2,3].map(deel).join(' / '),c.idee.hef?'| marge midden '+Math.round(k(m,.5)*100)+'% hoogste '+Math.round(k(m,1)*100)+'% boven 100%: '+Math.round(m.filter(x=>x>1).length/m.length*100)+'%':'')}
+if(PR&&c.prak.stat)console.log('praktijk',JSON.stringify(PR.T));
 if(HZ)console.log('binnen '+c.hz.join('/')+' dagen:',JR.map((y,i)=>y+' '+HZ[i].join('/')).join(' | '),'| samen',c.hz.map((h,i)=>(HZ.reduce((q,x)=>q+x[i],0)/all*100).toFixed(0)+'%').join('/'),'| verloren',(ver/all*100).toFixed(1)+'%');
 const k=Object.entries(c).filter(([x,v])=>v!==({ef:undefined,r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5})[x]).map(([x,v])=>x+'='+v).join(' ')||'basis';
 console.log(k.padEnd(34),'|',out.join(' | '),`| ${(okA/all*100).toFixed(0)}% · min ${mn} · verlies ${(ver/all*100).toFixed(1)}%`);

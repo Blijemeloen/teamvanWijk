@@ -35,3 +35,17 @@ Vooraf bekend, want al gemeten in ronde 106: 1.3 zonder BTC-longs deed het in 20
   - *D1:* DIX (aandeel aankopen in dark pools) minstens 45%, dan 20 handelsdagen long. *D2:* VIX onder VIX3M, dan de volgende dag long. *D3:* GEX in de laagste 20% van een jaar, dan 5 dagen long. *D4:* minstens twee van de drie.
   - **Door naar de motor als** de Sharpe na kosten over 2011–2022 minstens 1 is en in beide helften minstens 0,7. Anders afgewezen.
 - **Metingen B en C:** de vijf vaste metingen (MT5 2023–2026 hoog en x3, OANDA/Binance 2023–2026 hoog, OANDA/Binance 2018–2022 hoog en x3), 183 starts per jaar.
+
+**Tussenstand en vervolg (vastgelegd vóór de uitkomst van E, F en G)**
+
+Drie pogingen met het gekozen plan halen op MT5 77/89/100/60% van de starts (2023–2026). De missers zitten in twee aaneengesloten periodes: starts van half april tot begin juli 2023 en van half januari tot eind april 2026. In die maanden verliest 1.3 zelf, omdat het pakket alleen koopt terwijl goud en BTC dalen of stilstaan. Extra pogingen helpen daar niet. E is dus bedacht met kennis van die periodes, daarom valt elke keuze alleen op 2018–2022.
+
+- **E. De andere kant op als 1.3 uit vorm is.** Uit vorm = de resultaatlijn van 1.3 (alleen long, zoals nu) ligt onder zijn gemiddelde van 60 dagen. Alleen op die dagen mogen er bij komen:
+  - *E1:* goudtrend short, precies gespiegeld (48 uur in, 24 uur uit, 4 eenheden, gewicht 0,7). *E2:* BTC-trend short, gespiegeld (96/24 uur, 3 eenheden, gewicht 0,5). *E3:* allebei.
+  - *E4:* trend in beide richtingen op zeven andere markten (US100, US500, EURUSD, USDJPY, GBPJPY, zilver, olie; 96/24 uur, 3 eenheden, gewicht 0,4), zoals CTAG in ronde 106.
+  - Elke versie *erbij* of als *wissel* (dan openen de longtrends op goud en BTC niet zolang 1.3 uit vorm is). Samen acht versies.
+  - Per versie een eigen plan met drie pogingen (λ 0,05, laatste poging 0,05), geleerd zonder het testjaar en het jaar erna.
+  - **Kiezen:** meeste geslaagde starts op 2018–2022, hoog en x3 samen. Alleen als dat beter is dan zonder (1.017) gaat de beste één keer naar 2023–2026.
+  - **Overnemen als** alle drie metingen van 2023–2026 minstens gelijk zijn en het zwakste jaar op MT5 minstens 9 van 183 starts beter is.
+- **F. Vier of vijf pogingen**, zelfde plan. Oude jaren eerst, dan 2023–2026.
+- **G. Eenvoudig plan:** op de oude jaren was vast risico 1,25 keer zonder rem even goed als het berekende plan (533 en 498 tegen 528 en 489). Zelfde controle op 2023–2026, met de nadelen erbij.
