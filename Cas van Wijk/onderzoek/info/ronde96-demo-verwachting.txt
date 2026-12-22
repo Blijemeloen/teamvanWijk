@@ -1,0 +1,8 @@
+2023 na 30 dagen | 10% slechtste 95.2 | midden 98.6 | 10% beste 110.0 | onder start 56% | instappen per start 35
+2024 na 30 dagen | 10% slechtste 95.4 | midden 99.1 | 10% beste 110.0 | onder start 54% | instappen per start 40
+2025 na 30 dagen | 10% slechtste 95.7 | midden 110.0 | 10% beste 110.0 | onder start 30% | instappen per start 34
+2026 na 30 dagen | 10% slechtste 94.9 | midden 98.2 | 10% beste 110.0 | onder start 59% | instappen per start 39
+2023 na 60 dagen | 10% slechtste 94.3 | midden 110.0 | 10% beste 110.0 | onder start 48% | instappen per start 59
+2024 na 60 dagen | 10% slechtste 95.0 | midden 110.0 | 10% beste 110.0 | onder start 41% | instappen per start 67
+2025 na 60 dagen | 10% slechtste 99.1 | midden 110.0 | 10% beste 110.0 | onder start 13% | instappen per start 48
+2026 na 60 dagen | 10% slechtste 93.6 | midden 97.0 | 10% beste 110.0 | onder start 59% | instappen per start 69

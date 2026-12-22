@@ -1,0 +1,9 @@
+goud gewoon vasthouden           0.9   1.6   2.7  -0.4 | alles 0.95
+arXiv lambda 0.8  slot zelfde dag   0.0   1.1   2.3   0.3 | alles 1.07 | onze hoge kosten   0.0   1.0   2.3   0.3 | alles 1.05
+arXiv lambda 0.8  slot dag erna     -0.2   1.6   2.3   0.5 | alles 1.19 | onze hoge kosten  -0.2   1.6   2.2   0.5 | alles 1.17
+arXiv lambda 0.9  slot zelfde dag   0.0   1.0   2.5   0.4 | alles 1.13 | onze hoge kosten  -0.0   1.0   2.4   0.4 | alles 1.11
+arXiv lambda 0.9  slot dag erna     -0.2   1.6   2.3   0.6 | alles 1.22 | onze hoge kosten  -0.3   1.6   2.3   0.5 | alles 1.20
+arXiv lambda 0.94 slot zelfde dag  -0.0   0.9   2.6   0.6 | alles 1.18 | onze hoge kosten  -0.1   0.9   2.6   0.5 | alles 1.16
+arXiv lambda 0.94 slot dag erna     -0.3   1.6   2.4   0.6 | alles 1.24 | onze hoge kosten  -0.4   1.6   2.4   0.6 | alles 1.22
+arXiv lambda 0.97 slot zelfde dag  -0.1   0.9   2.6   0.6 | alles 1.20 | onze hoge kosten  -0.1   0.9   2.6   0.6 | alles 1.18
+arXiv lambda 0.97 slot dag erna     -0.3   1.5   2.5   0.5 | alles 1.26 | onze hoge kosten  -0.3   1.5   2.5   0.5 | alles 1.24

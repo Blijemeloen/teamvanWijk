@@ -26,6 +26,9 @@ if(c.prot){const {protect}=require('./p94.cjs');gold[0]=protect(gold[0],c.prot);
 if(c.macro){const {macro}=require('./p96.cjs');gold[0]=macro(gold[0],c.macro);if(c.macroA)gold[1]=macro(gold[1],c.macro)}
 // Ronde 90: risicofactor per onderdeel, richting en uur uit leer/model.py (alleen verleden). Uren zonder voorspelling: ×1.
 if(c.meta){const F=JSON.parse(require('fs').readFileSync(c.meta,'utf8')),mt=s=>({...s,orders:(B,i,cc,a)=>(s.orders.call(s,B,i,cc,a)||[]).map(o=>({...o,risk:(o.risk??1)*(F[o.tag+'|'+o.dir+'|'+B[i].t]??1)}))});gold[0]=mt(gold[0]);gold[1]=mt(gold[1]);btc[0]=mt(btc[0])}
+// Ronde 96: marktinformatie. info={T:bron,A:bron,B:bron,lo} halveert risico op ongunstige dagen; infoG/infoB={id,w,sk} = eigen koopsignaal.
+if(c.info){const {gate}=require('./p100.cjs');if(c.info.T)gold[0]=gate(gold[0],c.info.T,c.info.lo);if(c.info.A)gold[1]=gate(gold[1],c.info.A,c.info.lo);if(c.info.B)btc[0]=gate(btc[0],c.info.B,c.info.lo)}
+if(c.infoG)gold.push(wrap(require('./p100.cjs').eigen(c.infoG),c.infoG.w));if(c.infoB)btc.push(wrap(require('./p100.cjs').eigen(c.infoB),c.infoB.w/c.bw));
 // Ronde 94: nacht={w,b,sk} goud in de Aziatische uren; snel={w,N,X,sk,U} extra kortere goudtrend.
 if(c.nacht)gold.push(wrap(require('./p99.cjs').nacht(c.nacht),c.nacht.w));
 if(c.snel)gold.push(wrap(donH({N:c.snel.N||24,X:c.snel.X||12,sk:c.snel.sk||1.6,U:c.snel.U||1,step:1,tf:0,both:false,tag:'M'}),c.snel.w));
@@ -86,6 +89,9 @@ if(c.ledger){
  return;
 }
 let peaks;const run=t0=>{const tEnd=c.y26&&t0>=Date.UTC(2026,0,1)?endT:t0+c.D*DAY;const opts=mko();if(c.peaks)opts.audit={};const a=phase(P,at(t0),tEnd,c.t1??10,opts);if(c.peaks&&a.res===0){const v=opts.audit.peak;peaks[v<105?0:v<108?1:v<110?2:3]++}if(a.res!==1)return {ok:false,why:a.res<0?'f1-'+a.why:'f1-tijd'};if(c.one)return {ok:true,d:(a.t-t0)/DAY};const t2=(Math.floor(a.t/DAY)+1)*DAY;if(t2>=tEnd)return {ok:false,why:'f1-tijd'};const b=phase(P,at(t2),tEnd,c.t2??5,mko());if(b.res!==1)return {ok:false,why:b.res<0?'f2-'+b.why:'f2-tijd'};return {ok:true,d:(b.t-t0)/DAY}};
+// Ronde 96: na=N → stand van fase 1 na N dagen (100 = start), over dezelfde 61 starts per jaar.
+if(c.na){for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31),endT-c.D*DAY),V=[];let tr=0;for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;events=[];const o=mko();o.audit={};const x=phase(P,at(t0),t0+c.na*DAY,10,o);V.push(x.res===1?110:x.res<0?90:o.audit.eq);tr+=events.filter(e=>e[2]==='in').length}
+ events=undefined;V.sort((p,q)=>p-q);const k=f=>V[Math.round(60*f)].toFixed(1);console.log(y,'na',c.na,'dagen | 10% slechtste',k(.1),'| midden',k(.5),'| 10% beste',k(.9),'| onder start',Math.round(V.filter(v=>v<100).length/.61)+'%','| instappen per start',(tr/61).toFixed(0))}process.exit()}
 const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of [2023,2024,2025,2026]){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0,n=0;const why={};peaks=c.peaks?[0,0,0,0]:undefined;
  for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);
  if(c.trace){console.log(JSON.stringify({t0,ok:r.ok,why:r.why,events}));events=undefined}
