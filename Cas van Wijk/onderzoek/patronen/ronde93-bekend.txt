@@ -1,0 +1,28 @@
+55 toetsen; t > 2: 1 ; t < -2: 1 ; elk jaar plus bij high en x3: 2
+  XAU  H1 hoofdschouder koop    n=  36 t=+2.0 extra high +0.29/-0.57/+0.78/+1.03 x3 +0.30/-0.56/+0.78/+1.03 netto +0.63/+0.61
+  BTC5 H4 omhullend     koop    n=  53 t=+1.8 extra high +2.37/+0.23/+0.21/-0.01 x3 +2.37/+0.23/+0.21/-0.01 netto +0.46/+0.45
+* XAU  H1 driehoek      koop    n= 194 t=+1.7 extra high +0.39/+0.26/+0.09/+0.07 x3 +0.40/+0.27/+0.10/+0.08 netto +0.27/+0.25
+  XAU  H1 dubbel        koop    n= 106 t=+1.5 extra high +0.09/+0.71/+0.17/-0.20 x3 +0.10/+0.71/+0.18/-0.19 netto +0.30/+0.28
+  BTC5 H1 driehoek      koop    n= 272 t=+1.3 extra high +0.34/-0.04/+0.23/+0.09 x3 +0.36/-0.05/+0.24/+0.10 netto +0.15/+0.13
+  XAU  H1 hoofdschouder verkoop n=  31 t=+1.3 extra high +0.54/+0.81/-0.05/+0.34 x3 +0.54/+0.82/-0.04/+0.34 netto +0.29/+0.27
+  XAU  H1 dubbel        verkoop n= 124 t=+1.1 extra high -0.06/+0.25/+0.03/+0.32 x3 -0.05/+0.21/-0.00/+0.32 netto +0.07/+0.03
+  XAU  H4 binnenbalk    koop    n=  62 t=+1.1 extra high -0.00/+0.08/+0.41/+0.14 x3 +0.01/+0.08/+0.41/+0.14 netto +0.31/+0.30
+  BTC5 H4 drie          koop    n=  20 t=+1.1 extra high -1.26/+1.12/+0.57/-0.67 x3 -1.24/+1.11/+0.57/-0.66 netto +0.48/+0.47
+* BTC5 H1 omhullend     verkoop n= 177 t=+1.1 extra high +0.28/+0.10/+0.04/+0.10 x3 +0.28/+0.11/+0.05/+0.04 netto +0.05/+0.00
+  XAU  H1 driehoek      verkoop n= 193 t=+0.9 extra high -0.02/-0.11/+0.25/+0.24 x3 -0.01/-0.10/+0.26/+0.24 netto -0.03/-0.05
+  XAU  H4 omhullend     verkoop n=  47 t=+0.9 extra high +0.30/+0.15/+0.19/-0.03 x3 +0.31/+0.15/+0.19/-0.03 netto -0.01/-0.02
+  XAU  H1 vlag          verkoop n=  35 t=+0.8 extra high +0.08/+0.66/-0.33/+0.22 x3 +0.09/+0.67/-0.32/+0.22 netto +0.10/+0.08
+  XAU  H1 binnenbalk    verkoop n= 198 t=+0.8 extra high +0.11/+0.57/-0.22/+0.01 x3 +0.10/+0.57/-0.21/+0.01 netto -0.02/-0.04
+  ...
+  BTC5 H1 ster          verkoop n=  32 t=-1.7 extra high -0.12/-0.10/-0.42/-0.44 x3 -0.18/-0.10/-0.41/-0.42 netto -0.35/-0.40
+  XAU  H4 speld         koop    n=  20 t=-1.9 extra high -1.01/-0.81/-0.94/+0.13 x3 -0.99/-0.81/-0.94/+0.14 netto -0.49/-0.49
+  XAU  H1 speld         koop    n=  76 t=-2.0 extra high +0.20/-0.51/-0.25/-0.49 x3 +0.21/-0.49/-0.24/-0.49 netto -0.22/-0.23
+  BTC5 H1 speld         koop    n= 132 t=-2.3 extra high -0.32/-0.34/-0.04/-0.14 x3 -0.30/-0.34/-0.03/-0.13 netto -0.23/-0.25
+
+C. elk kwartaal alleen bewezen patronen (verleden: n>=30, t>1,5)
+        exh    exx     rh     rx   n
+y                                   
+2024  0.290  0.287  0.331  0.296  38
+2025 -0.180 -0.174 -0.175 -0.190  91
+2026 -0.013 -0.010 -0.073 -0.083  89
+t extra R -0.32

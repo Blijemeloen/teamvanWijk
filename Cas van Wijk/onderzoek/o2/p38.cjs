@@ -23,6 +23,8 @@ if(c.prot){const {protect}=require('./p94.cjs');gold[0]=protect(gold[0],c.prot);
 if(c.macro){const {macro}=require('./p96.cjs');gold[0]=macro(gold[0],c.macro);if(c.macroA)gold[1]=macro(gold[1],c.macro)}
 // Ronde 90: risicofactor per onderdeel, richting en uur uit leer/model.py (alleen verleden). Uren zonder voorspelling: ×1.
 if(c.meta){const F=JSON.parse(require('fs').readFileSync(c.meta,'utf8')),mt=s=>({...s,orders:(B,i,cc,a)=>(s.orders.call(s,B,i,cc,a)||[]).map(o=>({...o,risk:(o.risk??1)*(F[o.tag+'|'+o.dir+'|'+B[i].t]??1)}))});gold[0]=mt(gold[0]);gold[1]=mt(gold[1]);btc[0]=mt(btc[0])}
+// Ronde 93: patroonsignalen erbij. pat={f:bestand,g:gewicht goud,b:gewicht BTC (telt nog mee met bw)}
+if(c.pat){const {pattern}=require('./p98.cjs');if(c.pat.g)gold.push(wrap(pattern(c.pat.f,'XAU'),c.pat.g));if(c.pat.b)btc.push(wrap(pattern(c.pat.f,'BTC5'),c.pat.b/c.bw))}
 if(c.confirm)gold[0]=require("./p67.cjs").confirm(gold[0],c.confirm);
 if(c.pyramid)gold[0]=require("./p80.cjs").pyramid(gold[0],c.pyramid);
 if(c.strength)gold[0]=require("./p86.cjs").strength(gold[0],c.strength);

@@ -565,3 +565,35 @@
 - Invoer: `o2/p38-ronde92-invoer.txt`.
 
 **Vervolg:** 1.2 blijft de basis voor het 1-jaarsdoel. Open punt is niet de kans op verlies (0%), maar tijd: 2023 en 2026 bij x3. Beoordeel nieuwe ideeën op 365 en 540 dagen, high en x3, met `p37f`/`p97` ernaast.
+
+## Ronde 93 — Patronen herkennen (Claude)
+
+**Vraag van de gebruiker:** kijk in de geschiedenis, herken "dit zag er toen zo uit" en handel daarop.
+
+**Opzet, vastgelegd vóór de test** (`patronen/`, goud en BTC, alleen 2023 en later)
+
+- **Eén meetlat:** instap op de volgende uuropening, stop 2 ATR(48), uitstap na vaste tijd, kosten high en x3 inclusief swap, uitkomst in R. Bij twijfel binnen een balk geldt de stop. Vergelijking met de gemiddelde trade in dezelfde richting in hetzelfde jaar ("extra R"), want goud steeg sterk.
+- **A. Gelijkende momenten:** elke 4 uur de vorm van de laatste W uren (24 punten, schaalvrij) vergelijken met alle eerdere momenten waarvan de afloop al bekend was. Voorspelling = gemiddelde afloop van de 50 meest gelijkende min het gemiddelde van alle eerdere momenten. Handelen bij de sterkste 20%, met de grens uit het verleden. W 24/72/240 en looptijd 12/24/72 uur. Hoofdvariant W72, looptijd 24. Placebo: 100 keer willekeurige buren.
+- **B. Bekende patronen:** dubbele top/bodem, hoofd-schouders, driehoek, vlag, omhullende kaars, speldkaars, binnenbalk-uitbraak, drie soldaten/kraaien en ster, op H1 en H4, beide richtingen.
+- **C. Leren welke patronen werken:** elk kwartaal alleen patronen handelen die tot dan toe minstens 30 keer voorkwamen met t > 1,5 op extra R. Dit is de eerlijke toets van B.
+- **Slagen:** extra R positief in elk jaar bij high én x3, en A beter dan 95% van de placebo's of B met t > 3,2 (correctie voor circa 70 toetsen). Alleen dan door naar tactiek 1.2 met het 1-jaarsdoel.
+
+**Uitkomst ronde 93: nog geen bruikbaar patroon, driehoek op de volglijst**
+
+- **A. Gelijkende momenten:**
+  - Goud: hoofdvariant (W72, 24 uur) extra R +0,25/−0,24/−0,11/−0,31, slechter dan alle 100 placebo's. Ook de andere vormen falen.
+  - BTC W240/24 uur leek goed (+0,18/+0,19/+0,11/+0,22, beter dan 100% van de placebo's), beste van 18. Geen plateau: raster 1 uur later t 0,2, 100 buren t 0,3, venster 200 of 360 uur t −0,2 en −0,7. Toeval.
+- **B. Bekende patronen:** 55 toetsen, één met t > 2 en ook één met t < −2. Geen enkele haalt t 3,2. Alleen "driehoek omhoog" op goud H1 (194 trades, extra +0,39/+0,26/+0,09/+0,07, t 1,7) en "omhullend verkoop" op BTC H1 (netto ongeveer 0) zijn elk jaar positief. BTC-driehoek omhoog: +0,34/−0,04/+0,23/+0,09.
+- **C. Leren welke patronen werken:** extra R 2024 +0,29 (38 trades), 2025 −0,18 (91), 2026 −0,01 (89). Werkt niet vooruit.
+- **Driehoek bij 1.2, 1 jaar (verkennend, viel buiten de vooraf gestelde lat):**
+
+| Variant | high 23/24/25/26 | x3 23/24/25/26 |
+|---|---|---|
+| 1.2 | 56/61/61/61 | 46/57/61/20 |
+| + driehoek goud en BTC 0,3 | 55/61/61/61 | 52/60/61/22 |
+| + driehoek goud en BTC 0,5 | 59/61/61/61 | 54/59/61/21 |
+| + 10x willekeurig kopen 0,3 (laagste–hoogste) | 54–58 / 58–61 / 61 / 22–61 | 45–54 / 50–57 / 61 / 20–61 |
+
+- Bij x3 is 2023+2024 samen 112 met driehoek, 103 zonder en 95–110 bij willekeurig kopen. Een zwakke aanwijzing, geen bewijs. 2026 bij x3 blijft op 21–23 en springt ook bij willekeurige trades tussen 20 en 61.
+- **Besluit:** niet inbouwen. De driehoekregel staat vast in `patronen/bekend.py`. Pas opnieuw beoordelen op nieuwe prijzen na 19 december 2026, zonder de regel aan te passen.
+- **Code:** `patronen/` (data, basis, lijken, buren, bekend, toets), `o2/p98.cjs`, optie `pat` in `o2/p38.cjs`. Uitvoer in `patronen/ronde93-*.txt`.

@@ -1,0 +1,32 @@
+high 1.2 | 2023 56 | 2024 61 | 2025 61 | 2026 61 | 98% · min 56 · verlies 0.0%
+high driehoek goud 0.3 BTC 0 | 2023 57 | 2024 61 | 2025 61 | 2026 61 | 98% · min 57 · verlies 0.0%
+high driehoek goud 0.5 BTC 0 | 2023 57 | 2024 61 | 2025 61 | 2026 55 | 96% · min 55 · verlies 0.0%
+high driehoek goud 0 BTC 0.3 | 2023 57 | 2024 60 | 2025 61 | 2026 55 | 95% · min 55 · verlies 0.0%
+high driehoek goud 0.3 BTC 0.3 | 2023 55 | 2024 61 | 2025 61 | 2026 61 | 98% · min 55 · verlies 0.0%
+high driehoek goud 0.5 BTC 0.5 | 2023 59 | 2024 61 | 2025 61 | 2026 61 | 99% · min 59 · verlies 0.0%
+high willekeurig1 0.3/0.3 | 2023 54 | 2024 61 | 2025 61 | 2026 61 | 97% · min 54 · verlies 0.0%
+high willekeurig2 0.3/0.3 | 2023 55 | 2024 61 | 2025 61 | 2026 22 | 82% · min 22 · verlies 0.0%
+high willekeurig3 0.3/0.3 | 2023 56 | 2024 58 | 2025 61 | 2026 61 | 97% · min 56 · verlies 0.0%
+high willekeurig4 0.3/0.3 | 2023 58 | 2024 61 | 2025 61 | 2026 55 | 96% · min 55 · verlies 0.0%
+high willekeurig5 0.3/0.3 | 2023 56 | 2024 58 | 2025 61 | 2026 61 | 97% · min 56 · verlies 0.0%
+high willekeurig6 0.3/0.3 | 2023 55 | 2024 60 | 2025 61 | 2026 61 | 97% · min 55 · verlies 0.0%
+high willekeurig7 0.3/0.3 | 2023 56 | 2024 61 | 2025 61 | 2026 61 | 98% · min 56 · verlies 0.0%
+high willekeurig8 0.3/0.3 | 2023 54 | 2024 59 | 2025 61 | 2026 61 | 96% · min 54 · verlies 0.0%
+high willekeurig9 0.3/0.3 | 2023 57 | 2024 59 | 2025 61 | 2026 61 | 98% · min 57 · verlies 0.0%
+high willekeurig10 0.3/0.3 | 2023 54 | 2024 60 | 2025 61 | 2026 61 | 97% · min 54 · verlies 0.0%
+x3 1.2 | 2023 46 | 2024 57 | 2025 61 | 2026 20 | 75% · min 20 · verlies 0.0%
+x3 driehoek goud 0.3 BTC 0 | 2023 47 | 2024 55 | 2025 61 | 2026 61 | 92% · min 47 · verlies 0.0%
+x3 driehoek goud 0.5 BTC 0 | 2023 53 | 2024 60 | 2025 61 | 2026 23 | 81% · min 23 · verlies 0.0%
+x3 driehoek goud 0 BTC 0.3 | 2023 47 | 2024 53 | 2025 61 | 2026 20 | 74% · min 20 · verlies 0.0%
+x3 driehoek goud 0.3 BTC 0.3 | 2023 52 | 2024 60 | 2025 61 | 2026 22 | 80% · min 22 · verlies 0.0%
+x3 driehoek goud 0.5 BTC 0.5 | 2023 54 | 2024 59 | 2025 61 | 2026 21 | 80% · min 21 · verlies 0.0%
+x3 willekeurig1 0.3/0.3 | 2023 46 | 2024 55 | 2025 61 | 2026 23 | 76% · min 23 · verlies 0.0%
+x3 willekeurig2 0.3/0.3 | 2023 52 | 2024 54 | 2025 61 | 2026 21 | 77% · min 21 · verlies 0.0%
+x3 willekeurig3 0.3/0.3 | 2023 53 | 2024 57 | 2025 61 | 2026 26 | 81% · min 26 · verlies 0.0%
+x3 willekeurig4 0.3/0.3 | 2023 54 | 2024 55 | 2025 61 | 2026 21 | 78% · min 21 · verlies 0.0%
+x3 willekeurig5 0.3/0.3 | 2023 51 | 2024 50 | 2025 61 | 2026 20 | 75% · min 20 · verlies 0.0%
+x3 willekeurig6 0.3/0.3 | 2023 45 | 2024 50 | 2025 61 | 2026 61 | 89% · min 45 · verlies 0.0%
+x3 willekeurig7 0.3/0.3 | 2023 54 | 2024 55 | 2025 61 | 2026 50 | 90% · min 50 · verlies 0.0%
+x3 willekeurig8 0.3/0.3 | 2023 46 | 2024 54 | 2025 61 | 2026 61 | 91% · min 46 · verlies 0.0%
+x3 willekeurig9 0.3/0.3 | 2023 54 | 2024 52 | 2025 61 | 2026 21 | 77% · min 21 · verlies 0.0%
+x3 willekeurig10 0.3/0.3 | 2023 46 | 2024 54 | 2025 61 | 2026 61 | 91% · min 46 · verlies 0.0%
