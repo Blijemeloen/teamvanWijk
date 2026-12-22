@@ -27,12 +27,13 @@ const recent=new Map(), upstream=new Map(), queued=new Map();
 const reasonCache=new Map();
 const closeRequests=new Map();
 let active=null, mutation=Promise.resolve();
+const gestopt=new Set(); // V27.46: sessies die iemand zelf heeft gestopt. Die komen niet vanzelf terug.
 const eva=fundedGuard({status,portfolioSnapshot,optionalRead,writeAtomic});
 const chatgpt=chatgptStudy({origin,home:process.env.LOCALAPPDATA||appdata});
 const claude=claudeStudy({home:process.env.LOCALAPPDATA||appdata});
 const koers=koersdeel(origin);
-const hulp=hulpdeel({root,versie:'V27.45',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,
-  agenda:()=>remote(calendarUrl,10800000),sessie:()=>active,
+const hulp=hulpdeel({root,versie:'V27.46',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,
+  agenda,agendaStand:()=>({at:agendaMemo?.at||0,fout:agendaFout}),sessie:()=>active,
   // Noodstop: haal orders terug die MT5 nog niet heeft opgepakt.
   annuleer:async()=>{let geannuleerd=0,opgepakt=0;for(const id of [...queued.keys()])await cancel(id).then(()=>geannuleerd++,()=>opgepakt++);return {geannuleerd,opgepakt};}});
 const tickerId=/^[a-f0-9]{32}$/;
@@ -374,6 +375,8 @@ async function submit(o){
   if(!await checkNews(market,now))throw Error('Nieuwsvenster actief of agenda ontbreekt.');
   if(o.source==='live'){
     if(!active||o.binding!==active.binding||o.sessionId!==active.id||active.end<=now||String(active.account)!==String(t.account))throw Error('Live-sessie ontbreekt of is verlopen.');
+    // Een doorlopende sessie telt orders en verliezen over de laatste 24 uur.
+    if(active.rolling)active.orders=active.orders.filter(x=>x.at>now-86400000);
     const sessionOrders=[...active.orders], states=await Promise.all(sessionOrders.map(x=>result(x.id)));
     const taken=states.filter(x=>['accepted','queued','unknown'].includes(x.state));
     if(taken.length>=active.total||t.open+t.pending+states.filter(x=>x.state==='queued').length>=active.open)throw Error('Orderlimiet van de sessie bereikt.');
@@ -415,6 +418,36 @@ function relevant(m){
   return markets.slice(2,14).includes(m)?[m.slice(0,3),m.slice(3)]:['USD'];
 }
 const calendarUrl='https://nfs.faireconomy.media/ff_calendar_thisweek.json';
+// Nieuwsagenda: elke 3 uur vers. V27.46: lukt ophalen niet, dan telt de laatste goede lijst zolang die over deze week gaat.
+// Eerder lag de handel dan stil tot de site het weer deed.
+let agendaMemo=null, agendaFout='', agendaWeer=0, agendaBezig=null;
+const nyDag=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+const nyWeek=t=>Math.floor((Date.parse(nyDag.format(t))/86400000-3)/7); // de week van de agenda begint op zondag
+function dezeWeek(lijst,now){
+  const t=lijst.map(e=>Date.parse(e?.date)).filter(Number.isFinite).sort((a,b)=>a-b);
+  return t.length>0&&nyWeek(t[t.length>>1])===nyWeek(now);
+}
+function agenda(){
+  if(agendaMemo&&Date.now()-agendaMemo.at<10800000)return Promise.resolve(agendaMemo.lijst);
+  return agendaBezig??=haalAgenda().finally(()=>{agendaBezig=null;});
+}
+async function haalAgenda(){
+  const now=Date.now();
+  if(!agendaMemo)try{
+    const d=JSON.parse(await optionalRead('kantoor-hulp','agenda.json')||'null');
+    if(Array.isArray(d?.lijst)&&d.at>0&&d.at<=now&&dezeWeek(d.lijst,now))agendaMemo=d;
+    if(agendaMemo&&now-agendaMemo.at<10800000)return agendaMemo.lijst;
+  }catch{}
+  if(now>=agendaWeer)try{
+    const lijst=await remote(calendarUrl,0);
+    if(!Array.isArray(lijst)||!lijst.length)throw Error('lege agenda');
+    agendaMemo={at:now,lijst};agendaFout='';
+    await writeAtomic('kantoor-hulp','agenda.json',JSON.stringify(agendaMemo)).catch(()=>{});
+    return lijst;
+  }catch(e){agendaFout=e.message;agendaWeer=now+300000;}
+  if(agendaMemo&&dezeWeek(agendaMemo.lijst,now))return agendaMemo.lijst;
+  throw Error(agendaFout||'geen agenda');
+}
 let alphaDay='', alphaCount=0, alphaLast=0, alphaChain=Promise.resolve();
 const alphaMemo=new Map();
 function alphaQuote(market){
@@ -439,13 +472,14 @@ function alphaQuote(market){
 }
 async function checkNews(market,now){
   try{
-    const news=await remote(calendarUrl,10800000);
-    return Array.isArray(news)&&news.length>0&&!news.some(e=>e.impact==='High'&&relevant(market).includes(e.country)&&Date.parse(e.date)>=now-900000&&Date.parse(e.date)<=now+1800000);
+    const news=await agenda();
+    return !news.some(e=>e.impact==='High'&&relevant(market).includes(e.country)&&Date.parse(e.date)>=now-900000&&Date.parse(e.date)<=now+1800000);
   }catch{return false;}
 }
 async function session(o,t) {
   const bounded=(x,low,high)=>typeof x==='number'&&x>=low&&x<=high;
   if(!t.ready||t.binding!==o.binding||String(t.account)!==String(o.account)||!tickerId.test(o.id)||!bounded(o.end,Date.now(),Date.now()+86400000)||!bounded(o.total,1,50)||!bounded(o.open,1,10)||!bounded(o.cooldown,0,120)||!bounded(o.losses,1,20))throw Error('De sessie of accountgegevens zijn ongeldig.');
+  if(gestopt.has(o.id))throw Error('Deze sessie is gestopt. Begin zelf een nieuwe sessie.');
   if(active&&active.end>Date.now())throw Error('Er loopt al een automatische sessie.');
   if(tests.running())throw Error('Wacht tot de backtest klaar is.');
   let pick=null;
@@ -460,7 +494,35 @@ async function session(o,t) {
     if((pick.program==='ftmo-2'||guard.program==='ftmo-2')&&(guard.program!==pick.program||guard.capital!==pick.capital))
       throw Error('Kies in Funded voor FTMO 2-Step en controleer het startkapitaal. Vernieuw de grensmeting.');
   }
-  return {id:o.id,account:t.account,binding:t.binding,pick,end:o.end,total:o.total,open:o.open,cooldown:o.cooldown,repeat:o.repeat===true,losses:o.losses,orders:[],last:0};
+  return {id:o.id,account:t.account,binding:t.binding,pick,end:o.end,total:o.total,open:o.open,cooldown:o.cooldown,repeat:o.repeat===true,losses:o.losses,orders:[],last:0,
+    // Doorlopend kan alleen op een demo- of challenge-rekening. Met echt geld bevestig je elke 24 uur zelf.
+    rolling:o.doorlopend===true&&!pick&&t.demo,beat:Date.now(),stil:0};
+}
+// Levensteken van de pagina, elke ronde. Een doorlopende sessie krijgt er telkens 24 uur bij.
+function verleng(o){
+  if(!tickerId.test(o.id))throw Error('Ongeldige sessie.');
+  if(gestopt.has(o.id))return {stand:'gestopt'};
+  if(active?.id!==o.id)return {stand:active?.end>Date.now()?'ander':'weg'};
+  active.beat=Date.now();active.stil=0;
+  // Stilstand telt ook als het kantoor wel draait, maar MT5 dicht is of geen verbinding heeft.
+  if(active.rolling){active.end=Date.now()+86400000;if(o.klaar===true)hulp.hartslag();}
+  return {stand:'loopt',end:active.end};
+}
+// V27.46: valt een doorlopende sessie stil (tabblad dicht of in slaap), dan opent het kantoor zichzelf opnieuw. Hooguit een keer per uur.
+let heropend=0;
+function openKantoor(){
+  const browser=require('node:child_process').spawn('explorer.exe',[origin],{stdio:'ignore',detached:true})
+  browser.on('error',()=>console.log('Open zelf '+origin))
+  browser.unref()
+}
+const vanzelf=process.platform==='win32'&&process.argv.includes('--open');
+function waak(now){
+  if(!active?.rolling||now-active.beat<600000)return;
+  // Twee minuten wachten: na de slaapstand van de pc meldt de pagina zich meestal zelf weer.
+  if(++active.stil<12||now-heropend<3600000)return;
+  heropend=now;
+  console.log(new Date(now).toLocaleString('nl-NL')+' De live sessie geeft al '+Math.round((now-active.beat)/60000)+' minuten geen teken. '+(vanzelf?'Het kantoor wordt opnieuw geopend.':'Open '+origin));
+  if(vanzelf)openKantoor();
 }
 async function cancel(id){
   if(!tickerId.test(id))throw Error('Ongeldig ordernummer.');
@@ -544,7 +606,7 @@ const server=http.createServer(async(req,res)=>{
       if(route==='/tvw/gold-history')return send(res,200,await longGold());
       if(route==='/tvw/btc-history')return send(res,200,await longBtc());
       if(route==='/tvw/position-chart')return send(res,200,await positionChart(u.searchParams.get('market'),u.searchParams.get('frame')));
-      if(route==='/tvw/calendar')return send(res,200,await remote(calendarUrl,10800000));
+      if(route==='/tvw/calendar')return send(res,200,await agenda());
       const alpha=route.match(/^\/tvw\/alpha\/(EURUSD|GBPUSD|USDJPY)$/);
       if(alpha)return send(res,200,await alphaQuote(alpha[1]));
       const match=route.match(/^\/tvw\/result\/([a-f0-9]{32})$/);
@@ -593,9 +655,13 @@ const server=http.createServer(async(req,res)=>{
         const proposed=await session(o,await status(false));
         if(tests.running())throw Error('Wacht tot de backtest klaar is.');
         active=proposed;
+        if(active.rolling)hulp.hartslag();
         return {active:true};
       }
+      if(route==='/tvw/session-verleng')return verleng(o);
       if(route==='/tvw/session-stop'){
+        // opnieuw: dezelfde sessie meldt zich na herladen of een herstart van MT5 meteen weer aan.
+        if(o.opnieuw!==true&&tickerId.test(o.id)){gestopt.add(o.id);hulp.hartslag(true);}
         if(active?.id===o.id){
           const ending=active;active=null;
           await Promise.allSettled(ending.orders.map(x=>cancel(x.id)));
@@ -609,21 +675,18 @@ const server=http.createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)send(res,400,{error:e.message});}
 });
 server.on('error',e=>{
-  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.45 start.':e.message)
+  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.46 start.':e.message)
   process.exit(1)
 })
 server.listen(port,'127.0.0.1',()=>{
-  console.log('Team van Wijk V27.45 | '+origin+' | Houd dit venster open.')
+  console.log('Team van Wijk V27.46 | '+origin+' | Houd dit venster open.')
   koers.start()
-  if(process.platform==='win32'&&process.argv.includes('--open')){
-    const browser=require('node:child_process').spawn('explorer.exe',[origin],{stdio:'ignore',detached:true})
-    browser.on('error',()=>console.log('Open zelf '+origin))
-    browser.unref()
-  }
+  if(vanzelf)openKantoor()
 })
 setInterval(()=>{
   const now=Date.now();
   for(const [id,x] of recent)if(now-x.at>600000)recent.delete(id);
   for(const [id,x] of queued)if(x.expires<=now)result(id).catch(()=>{});
   for(const [id,x] of closeRequests)if(x.expires<=now)closeResult(id).catch(()=>{});
+  waak(now);
 },10000).unref();
