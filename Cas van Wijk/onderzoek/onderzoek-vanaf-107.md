@@ -60,3 +60,11 @@ Stand: E en D zijn afgewezen, de eenvoudige versie (vast risico 1,25 keer 1.3, g
   - **Kiezen:** meeste geslaagde starts samen met rekening 1 op 2018–2022, hoog en x3 samen. Alleen de beste gaat één keer naar 2023–2026.
   - **Doel gehaald als** elk jaar op MT5 hoog minstens 85% haalt. Erbij: x3, OANDA, aantal rekeningen en kosten, en dezelfde uitgave aan extra pogingen op rekening 1.
 - **I. Grens per idee en echte wachttijd** op de eenvoudige versie: hoogstens 2% per idee, en 2 dagen controle tussen de fases. FTMO kijkt daar na het slagen naar.
+
+**Vervolg J (vastgelegd vóór de uitkomst): beter binnen één rekening**
+
+Uitgangspunt is de eenvoudige versie met hoogstens vijf pogingen (oude jaren 590 en 557, samen 1.147).
+
+- *J1, meer markten in dezelfde rekening:* US100 en US500, of EURUSD, USDJPY en GBPJPY, of alle vijf plus olie. Beide kanten, 96/24 uur, 3 eenheden, gewicht 0,3 of 0,6. Zes versies.
+- *J2, lager risico in fase 2:* 0,4, 0,6 of 0,8 keer het risico van fase 1 (nu gelijk).
+- **Kiezen** op 2018–2022, hoog en x3 samen, per groep de beste. Alleen als die minstens 30 starts (van 1.830) beter is dan 1.147 gaat hij één keer naar 2023–2026. **Overnemen als** alle drie metingen minstens gelijk zijn en het zwakste jaar op MT5 minstens 9 starts beter is.
