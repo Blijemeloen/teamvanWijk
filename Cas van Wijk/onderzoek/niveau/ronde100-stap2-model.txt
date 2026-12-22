@@ -1,0 +1,8 @@
+== 0.5 ATR, elk blok van 3 jaar voorspeld door een model dat die jaren niet zag
+   voorspeld->echt 41.4->44.7±1.1 | 45.1->46.4±0.8 | 47.5->48.3±0.7 | 49.4->49.3±0.6 | 51.3->50.4±0.7 | 53.7->51.8±0.7 | 57.2->55.4±1.3
+  keuze draaien 40082 doorbraak 59122 | bruto 5.8% t 4.5 | echt 3.2% t 2.5 | hoog 0.5% t 0.4 helften 2.7/-2.8 | x3 -2.1%
+   zwaarste kenmerken: draaipunten +0.160, geen draai +0.096, dagen -0.088, piek -0.080, trend +0.066, NY 8-12u -0.065, nooit -0.059, trend x uur -0.051, trend x tijd op prijs -0.046, NY 3-8u -0.043, leeftijd +0.043, laatste jaar +0.040
+== 1.0 ATR, elk blok van 3 jaar voorspeld door een model dat die jaren niet zag
+   voorspeld->echt 41.9->44.2±1.4 | 45.2->47.0±0.9 | 47.5->49.0±0.8 | 49.3->49.6±0.8 | 51.2->50.6±0.9 | 53.5->50.8±1.2 | 57.2->50.7±1.9
+  keuze draaien 61783 doorbraak 92235 | bruto 3.0% t 2.3 | echt 1.5% t 1.2 | hoog 0.1% t 0.1 helften 1.6/-2.0 | x3 -1.4%
+   zwaarste kenmerken: draaipunten +0.171, dagen -0.105, geen draai +0.103, ema -0.083, leeftijd +0.074, trend +0.062, NY 8-12u -0.058, trend x tijd op prijs -0.058, nooit -0.055, piek -0.054, tijd op prijs +0.044, trend x uur -0.043

@@ -1,0 +1,30 @@
+== log 1.0 ATR echt
+   voorspeld->echt 41.2->46.9±1.7 | 45.0->47.0±0.9 | 47.4->48.0±0.8 | 49.3->49.3±0.8 | 51.6->51.0±0.9 | 55.4->51.7±1.3 | 66.8->49.2±5.2
+  drempel 1.0x hoge kosten: draaien 70705 doorbraak 92514 | bruto 3.4% t 2.2 | echt 1.9% t 1.2 | hoog 0.4% t 0.3 helften 2.4/-2.2 | x3 -1.0%
+  drempel 1.5x hoge kosten: draaien 59979 doorbraak 72577 | bruto 3.6% t 2.0 | echt 2.2% t 1.2 | hoog 0.8% t 0.4 helften 2.7/-1.9 | x3 -0.6%
+  drempel 2.0x hoge kosten: draaien 51696 doorbraak 55318 | bruto 3.7% t 1.8 | echt 2.4% t 1.2 | hoog 1.1% t 0.5 helften 3.1/-1.8 | x3 -0.2%
+== log 0.5 ATR echt
+   voorspeld->echt 41.1->45.5±1.1 | 44.9->46.4±0.7 | 47.4->47.9±0.6 | 49.3->49.6±0.6 | 51.3->50.1±0.7 | 53.9->52.6±0.8 | 58.3->54.0±1.4
+  drempel 1.0x hoge kosten: draaien 45081 doorbraak 58631 | bruto 4.6% t 4.0 | echt 2.0% t 1.7 | hoog -0.7% t -0.6 helften 1.3/-3.5 | x3 -3.4%
+  drempel 1.5x hoge kosten: draaien 30196 doorbraak 33260 | bruto 4.2% t 2.8 | echt 1.9% t 1.2 | hoog -0.5% t -0.3 helften 1.8/-3.7 | x3 -2.9%
+  drempel 2.0x hoge kosten: draaien 20455 doorbraak 18673 | bruto 4.0% t 1.8 | echt 1.9% t 0.8 | hoog -0.2% t -0.1 helften 2.1/-3.7 | x3 -2.3%
+== log 0.5 ATR _nul1
+   voorspeld->echt 43.5->49.0±1.3 | 47.5->50.9±0.8 | 49.5->49.9±0.6 | 50.8->50.5±0.6 | 52.0->50.4±0.6 | 53.6->51.8±0.7 | 56.7->51.1±1.6
+  drempel 1.0x hoge kosten: draaien 54738 doorbraak 38725 | bruto -0.5% t -0.4 | echt -2.8% t -1.9 | hoog -5.1% t -3.4 helften -2.6/-10.7 | x3 -7.3%
+  drempel 1.5x hoge kosten: draaien 27805 doorbraak 26681 | bruto -1.5% t -0.8 | echt -3.4% t -1.8 | hoog -5.3% t -2.8 helften -2.9/-13.0 | x3 -7.2%
+  drempel 2.0x hoge kosten: draaien 16742 doorbraak 19813 | bruto -0.9% t -0.4 | echt -2.6% t -1.2 | hoog -4.3% t -1.9 helften -2.8/-10.8 | x3 -6.0%
+== boom 0.5 ATR echt
+   voorspeld->echt 43.1->46.2±1.2 | 46.3->47.3±0.8 | 48.1->48.0±0.6 | 49.5->49.0±0.7 | 51.1->50.0±0.8 | 53.3->51.9±0.9 | 56.8->55.2±1.8
+  drempel 1.0x hoge kosten: draaien 41234 doorbraak 35386 | bruto 3.0% t 1.8 | echt 0.5% t 0.3 | hoog -2.0% t -1.2 helften -0.7/-4.0 | x3 -4.4%
+  drempel 1.5x hoge kosten: draaien 27217 doorbraak 14108 | bruto 2.9% t 1.3 | echt 0.8% t 0.3 | hoog -1.3% t -0.6 helften -0.6/-3.0 | x3 -3.4%
+  drempel 2.0x hoge kosten: draaien 18585 doorbraak 6126 | bruto 2.7% t 0.9 | echt 0.9% t 0.3 | hoog -0.9% t -0.3 helften 0.2/-4.1 | x3 -2.8%
+== boom 1.0 ATR echt
+   voorspeld->echt 43.0->46.9±1.8 | 46.4->47.4±1.0 | 48.1->48.9±0.8 | 49.3->50.0±0.8 | 50.9->49.8±0.9 | 55.0->50.2±1.3 | 64.6->50.9±5.4
+  drempel 1.0x hoge kosten: draaien 58957 doorbraak 78619 | bruto 2.0% t 1.3 | echt 0.6% t 0.4 | hoog -0.8% t -0.5 helften 0.6/-3.0 | x3 -2.2%
+  drempel 1.5x hoge kosten: draaien 49940 doorbraak 50420 | bruto 2.3% t 1.2 | echt 1.0% t 0.5 | hoog -0.3% t -0.2 helften 1.3/-3.3 | x3 -1.6%
+  drempel 2.0x hoge kosten: draaien 43439 doorbraak 31519 | bruto 1.6% t 0.7 | echt 0.5% t 0.2 | hoog -0.7% t -0.3 helften 0.7/-3.8 | x3 -1.8%
+== boom 0.5 ATR _nul1
+   voorspeld->echt 44.7->49.8±1.7 | 48.2->50.7±0.8 | 49.9->49.7±0.7 | 50.9->51.2±0.6 | 51.9->50.7±0.7 | 54.0->51.8±1.0 | 58.0->48.3±1.9
+  drempel 1.0x hoge kosten: draaien 61718 doorbraak 25362 | bruto -0.8% t -0.5 | echt -3.0% t -1.7 | hoog -5.2% t -2.8 helften -3.9/-8.3 | x3 -7.3%
+  drempel 1.5x hoge kosten: draaien 41159 doorbraak 15780 | bruto -1.4% t -0.6 | echt -3.2% t -1.4 | hoog -5.1% t -2.2 helften -3.7/-9.7 | x3 -6.9%
+  drempel 2.0x hoge kosten: draaien 30185 doorbraak 11392 | bruto -2.1% t -0.8 | echt -3.7% t -1.3 | hoog -5.3% t -1.9 helften -4.0/-11.9 | x3 -6.9%

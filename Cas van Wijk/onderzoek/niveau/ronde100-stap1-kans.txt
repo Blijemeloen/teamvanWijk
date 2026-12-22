@@ -1,0 +1,137 @@
+KEUZE ['EURUSD', 'USDJPY', 'EURJPY', 'GBPUSD', 'GBPJPY'] 2005-2022
+== barriere 0,5 ATR
+alles 48.81% ±0.50 (n 240629, onbeslist 0.0%) | kosten gemiddeld 0.032 van de inzet
+  draaipunten ooit             0 48.9±1.0 (43842) | 1-2 47.9±0.6 (70465) | 3-5 48.5±0.6 (68793) | 6-9 50.0±0.7 (41913) | 10+ 50.7±1.0 (15616) || laatste-eerste +1.8 t 1.3
+  draaipunten laatste jaar     0 48.5±0.7 (96885) | 1 48.8±0.5 (66435) | 2 48.7±0.6 (39531) | 3-4 49.4±0.7 (30163) | 5+ 51.6±1.4 (7615) || laatste-eerste +3.1 t 2.1
+  draaipunten t.o.v. omgeving  minder 49.4±0.6 (82551) | gelijk 48.4±0.6 (89366) | meer 48.8±0.6 (47613) | veel meer 48.2±0.7 (15776) | piek 47.1±1.3 (5323) || laatste-eerste -2.3 t -1.8
+  draaipunten zelfde kant      0 48.8±0.8 (73736) | 1 48.2±0.6 (56314) | 2-3 49.1±0.6 (67570) | 4-6 49.1±0.7 (34618) | 7+ 49.6±1.3 (8391) || laatste-eerste +0.8 t 0.6
+  dagen bezocht                0 43.7±2.5 (8989) | 1-19 49.2±1.0 (61941) | 20-99 48.8±0.6 (133987) | 100-299 49.3±0.8 (35712) | 300+ nan±nan (0)
+  achter elkaar gehouden       nooit bezocht 42.6±2.9 (9109) | laatst gebroken 50.2±0.5 (118888) | 1x 48.6±0.7 (60883) | 2x 47.4±0.8 (28344) | 3x+ 46.6±0.8 (23405) || laatste-eerste +4.0 t 1.4
+  rond getal                   ..5 48.8±0.5 (120364) | ..0 48.9±0.5 (96400) | 50 48.4±0.6 (11918) | 00 48.2±0.6 (11947) || laatste-eerste -0.7 t -2.1
+  tijd op prijs 60 dagen       weinig 47.7±0.7 (91918) | minder 48.6±0.6 (51044) | gelijk 49.2±0.7 (25199) | meer 49.4±0.6 (35956) | veel 51.0±0.8 (36512) || laatste-eerste +3.3 t 3.4
+  laatste draaipunt geleden    nooit 48.9±1.0 (43842) | >250 d 48.1±0.8 (53043) | 61-250 d 50.2±0.7 (47110) | 21-60 d 48.7±0.7 (38308) | 6-20 d 48.9±0.8 (31748) | 0-5 d 47.7±0.8 (26578) || laatste-eerste -1.2 t -1.2
+  top/bodem vorige dag         geen 48.6±0.5 (204332) | zelfde kant 49.7±0.6 (35735) | andere kant 55.0±4.8 (562) || laatste-eerste +6.3 t 1.3
+  top/bodem vorige week        geen 48.9±0.5 (219763) | zelfde kant 48.2±0.9 (18580) | andere kant 48.6±2.4 (2286) || laatste-eerste -0.3 t -0.1
+  top/bodem vorige maand       geen 48.9±0.5 (231235) | zelfde kant 45.8±1.5 (6733) | andere kant 48.6±2.1 (2661) || laatste-eerste -0.3 t -0.1
+  top/bodem vorig jaar         geen 48.8±0.5 (238126) | zelfde kant 46.1±3.0 (1442) | andere kant 47.4±3.5 (1061) || laatste-eerste -1.4 t -0.4
+  orderblock H1                geen 49.2±0.6 (120645) | al geraakt 48.2±0.6 (96202) | vers 49.6±0.8 (23191) | vers+sterk 50.4±4.8 (591) || laatste-eerste +1.3 t 0.3
+  orderblock H4                geen 49.2±0.6 (118986) | al geraakt 48.6±0.6 (98999) | vers 46.7±1.1 (19622) | vers+sterk 50.3±2.5 (3022) || laatste-eerste +1.1 t 0.4
+  orderblock D1                geen 49.3±0.6 (150299) | al geraakt 47.7±0.7 (73942) | vers 47.8±1.8 (8250) | vers+sterk 50.1±1.9 (8138) || laatste-eerste +0.8 t 0.4
+  voorbij rond getal (pips)    -50..-45 48.3±0.6 (23867) | -40.. 49.0±0.6 (24098) | -30.. 49.1±0.6 (24145) | -20.. 48.8±0.6 (24038) | -10..-5 48.6±0.6 (24004) | 0..5 48.1±0.6 (23930) | 10.. 48.3±0.6 (24044) | 20.. 48.8±0.5 (24150) | 30.. 49.6±0.6 (24203) | 40.. 49.4±0.6 (24150) || laatste-eerste +1.1 t 3.9
+== barriere 0,25 ATR
+alles 48.39% ±0.40 (n 240633, onbeslist 0.0%) | kosten gemiddeld 0.064 van de inzet
+  draaipunten ooit             0 48.3±0.7 (43844) | 1-2 48.6±0.5 (70465) | 3-5 48.1±0.5 (68794) | 6-9 48.8±0.7 (41914) | 10+ 48.1±0.8 (15616) || laatste-eerste -0.2 t -0.1
+  draaipunten laatste jaar     0 48.1±0.6 (96887) | 1 48.7±0.4 (66435) | 2 48.2±0.5 (39533) | 3-4 48.7±0.6 (30163) | 5+ 49.4±1.1 (7615) || laatste-eerste +1.4 t 1.3
+  draaipunten t.o.v. omgeving  minder 49.2±0.5 (82555) | gelijk 48.3±0.5 (89366) | meer 48.1±0.5 (47613) | veel meer 46.9±0.7 (15776) | piek 45.0±1.1 (5323) || laatste-eerste -4.1 t -3.6
+  draaipunten zelfde kant      0 48.5±0.6 (73738) | 1 48.8±0.5 (56314) | 2-3 48.3±0.5 (67572) | 4-6 47.8±0.7 (34618) | 7+ 48.2±1.1 (8391) || laatste-eerste -0.3 t -0.2
+  dagen bezocht                0 44.5±2.0 (8989) | 1-19 49.0±0.6 (61943) | 20-99 48.2±0.5 (133989) | 100-299 49.1±0.6 (35712) | 300+ nan±nan (0)
+  achter elkaar gehouden       nooit bezocht 44.1±2.5 (9109) | laatst gebroken 49.2±0.4 (118892) | 1x 48.7±0.5 (60883) | 2x 46.9±0.7 (28344) | 3x+ 47.0±0.7 (23405) || laatste-eerste +2.9 t 1.1
+  rond getal                   ..5 48.4±0.4 (120366) | ..0 48.7±0.4 (96402) | 50 47.0±0.6 (11918) | 00 47.1±0.5 (11947) || laatste-eerste -1.3 t -3.4
+  tijd op prijs 60 dagen       weinig 46.7±0.6 (91918) | minder 48.7±0.5 (51046) | gelijk 49.5±0.6 (25199) | meer 49.3±0.6 (35958) | veel 50.5±0.6 (36512) || laatste-eerste +3.7 t 4.8
+  laatste draaipunt geleden    nooit 48.3±0.7 (43844) | >250 d 47.9±0.8 (53043) | 61-250 d 49.6±0.6 (47110) | 21-60 d 49.2±0.5 (38310) | 6-20 d 47.9±0.7 (31748) | 0-5 d 46.8±0.7 (26578) || laatste-eerste -1.5 t -1.6
+  top/bodem vorige dag         geen 48.4±0.4 (204336) | zelfde kant 48.1±0.5 (35735) | andere kant 58.0±3.8 (562) || laatste-eerste +9.6 t 2.5
+  top/bodem vorige week        geen 48.6±0.4 (219767) | zelfde kant 45.4±0.8 (18580) | andere kant 51.4±2.0 (2286) || laatste-eerste +2.8 t 1.4
+  top/bodem vorige maand       geen 48.5±0.4 (231239) | zelfde kant 45.2±1.3 (6733) | andere kant 49.3±2.0 (2661) || laatste-eerste +0.8 t 0.4
+  top/bodem vorig jaar         geen 48.4±0.4 (238130) | zelfde kant 44.0±2.7 (1442) | andere kant 48.4±3.2 (1061) || laatste-eerste +0.0 t 0.0
+  orderblock H1                geen 48.8±0.5 (120649) | al geraakt 47.7±0.5 (96202) | vers 49.3±0.8 (23191) | vers+sterk 44.5±3.5 (591) || laatste-eerste -4.3 t -1.3
+  orderblock H4                geen 48.5±0.5 (118990) | al geraakt 48.1±0.5 (98999) | vers 49.0±0.8 (19622) | vers+sterk 50.4±3.1 (3022) || laatste-eerste +1.9 t 0.6
+  orderblock D1                geen 48.9±0.4 (150303) | al geraakt 47.5±0.5 (73942) | vers 47.2±1.4 (8250) | vers+sterk 49.2±1.7 (8138) || laatste-eerste +0.3 t 0.2
+  voorbij rond getal (pips)    -50..-45 47.2±0.5 (23867) | -40.. 49.2±0.5 (24098) | -30.. 49.7±0.5 (24145) | -20.. 48.6±0.5 (24040) | -10..-5 47.6±0.5 (24004) | 0..5 46.8±0.5 (23930) | 10.. 47.9±0.5 (24044) | 20.. 48.7±0.5 (24150) | 30.. 49.5±0.5 (24204) | 40.. 48.6±0.5 (24151) || laatste-eerste +1.4 t 3.8
+== barriere 1 ATR
+alles 49.05% ±0.64 (n 236144, onbeslist 1.9%) | kosten gemiddeld 0.016 van de inzet
+  draaipunten ooit             0 48.7±1.1 (43161) | 1-2 48.3±0.8 (69242) | 3-5 48.8±0.7 (67598) | 6-9 50.3±0.9 (41121) | 10+ 51.3±1.4 (15022) || laatste-eerste +2.6 t 1.6
+  draaipunten laatste jaar     0 49.1±0.8 (95427) | 1 48.6±0.7 (65197) | 2 48.9±0.8 (38690) | 3-4 49.4±0.9 (29463) | 5+ 51.5±1.6 (7367) || laatste-eerste +2.4 t 1.3
+  draaipunten t.o.v. omgeving  minder 49.1±0.8 (81035) | gelijk 48.8±0.7 (87713) | meer 49.3±0.7 (46697) | veel meer 49.0±0.9 (15473) | piek 50.1±1.4 (5226) || laatste-eerste +1.0 t 0.8
+  draaipunten zelfde kant      0 48.6±0.9 (72474) | 1 48.8±0.8 (55353) | 2-3 49.4±0.8 (66374) | 4-6 49.4±0.9 (33875) | 7+ 50.8±1.8 (8068) || laatste-eerste +2.2 t 1.2
+  dagen bezocht                0 47.0±3.1 (8910) | 1-19 48.6±1.1 (60715) | 20-99 49.4±0.7 (131534) | 100-299 49.0±1.1 (34985) | 300+ nan±nan (0)
+  achter elkaar gehouden       nooit bezocht 46.1±3.8 (9025) | laatst gebroken 49.9±0.7 (116574) | 1x 49.2±0.8 (59715) | 2x 48.5±0.9 (27872) | 3x+ 46.3±1.0 (22958) || laatste-eerste +0.2 t 0.0
+  rond getal                   ..5 49.1±0.6 (118113) | ..0 49.1±0.6 (94615) | 50 48.6±0.7 (11702) | 00 48.8±0.7 (11714) || laatste-eerste -0.3 t -1.2
+  tijd op prijs 60 dagen       weinig 48.3±0.9 (90522) | minder 48.9±0.8 (49927) | gelijk 50.3±0.9 (24647) | meer 49.3±0.8 (35253) | veel 50.2±0.9 (35795) || laatste-eerste +1.9 t 1.7
+  laatste draaipunt geleden    nooit 48.7±1.1 (43161) | >250 d 49.5±1.0 (52266) | 61-250 d 50.1±0.9 (46156) | 21-60 d 49.0±0.8 (37553) | 6-20 d 48.7±1.0 (30895) | 0-5 d 47.4±1.0 (26113) || laatste-eerste -1.3 t -1.1
+  top/bodem vorige dag         geen 49.0±0.7 (200656) | zelfde kant 49.1±0.7 (34927) | andere kant 46.5±5.8 (561) || laatste-eerste -2.5 t -0.4
+  top/bodem vorige week        geen 49.1±0.7 (215780) | zelfde kant 49.3±1.0 (18103) | andere kant 44.9±2.5 (2261) || laatste-eerste -4.2 t -1.6
+  top/bodem vorige maand       geen 49.1±0.6 (226947) | zelfde kant 47.1±1.6 (6586) | andere kant 46.1±2.4 (2611) || laatste-eerste -3.0 t -1.3
+  top/bodem vorig jaar         geen 49.1±0.6 (233730) | zelfde kant 48.6±3.3 (1388) | andere kant 46.1±3.6 (1026) || laatste-eerste -3.0 t -0.8
+  orderblock H1                geen 49.3±0.7 (118636) | al geraakt 48.6±0.8 (94207) | vers 49.5±0.9 (22722) | vers+sterk 51.3±4.5 (579) || laatste-eerste +2.0 t 0.4
+  orderblock H4                geen 49.1±0.7 (116712) | al geraakt 49.1±0.8 (97154) | vers 47.7±1.2 (19282) | vers+sterk 53.3±2.5 (2996) || laatste-eerste +4.2 t 1.7
+  orderblock D1                geen 49.6±0.7 (147536) | al geraakt 47.8±0.9 (72479) | vers 49.5±2.3 (8157) | vers+sterk 50.0±2.2 (7972) || laatste-eerste +0.4 t 0.2
+  voorbij rond getal (pips)    -50..-45 48.7±0.7 (23411) | -40.. 49.2±0.7 (23637) | -30.. 49.0±0.7 (23677) | -20.. 48.7±0.7 (23570) | -10..-5 48.9±0.7 (23552) | 0..5 48.7±0.7 (23474) | 10.. 49.0±0.7 (23617) | 20.. 49.4±0.7 (23729) | 30.. 49.5±0.7 (23769) | 40.. 49.4±0.7 (23708) || laatste-eerste +0.7 t 3.1
+== als trade 1:1 op 0,5 ATR (t per week; winst in % van de inzet)
+  draaipunten ooit             0              n  43842 | bruto  -2.2 t  -1.1 | echt  -5.1 t  -2.4 | hoog  -8.1 t  -3.7 | helften  -7.3/-10.6 | x3 -11.0
+  draaipunten ooit             1-2            n  70465 | bruto  -4.2 t  -3.2 | echt  -7.3 t  -5.5 | hoog -10.5 t  -7.6 | helften -10.0/-11.5 | x3 -13.6
+  draaipunten ooit             3-5            n  68793 | bruto  -2.9 t  -2.5 | echt  -6.3 t  -5.2 | hoog  -9.6 t  -7.7 | helften  -6.0/-13.4 | x3 -13.0
+  draaipunten ooit             6-9            n  41913 | bruto  -0.1 t  -0.0 | echt  -3.4 t  -2.4 | hoog  -6.8 t  -4.5 | helften  -3.9/ -8.3 | x3 -10.2
+  draaipunten ooit             10+            n  15616 | bruto   1.4 t   0.7 | echt  -1.7 t  -0.8 | hoog  -4.9 t  -2.3 | helften  -2.6/ -5.5 | x3  -8.0
+  draaipunten laatste jaar     0              n  96885 | bruto  -3.1 t  -2.1 | echt  -6.2 t  -4.1 | hoog  -9.3 t  -6.0 | helften  -7.2/-12.2 | x3 -12.4
+  draaipunten laatste jaar     1              n  66435 | bruto  -2.4 t  -2.3 | echt  -5.7 t  -5.1 | hoog  -8.9 t  -7.9 | helften  -8.4/ -9.5 | x3 -12.1
+  draaipunten laatste jaar     2              n  39531 | bruto  -2.6 t  -2.2 | echt  -5.9 t  -4.9 | hoog  -9.1 t  -7.4 | helften  -8.6/ -9.7 | x3 -12.4
+  draaipunten laatste jaar     3-4            n  30163 | bruto  -1.2 t  -0.9 | echt  -4.5 t  -3.2 | hoog  -7.8 t  -5.5 | helften  -6.1/ -9.9 | x3 -11.2
+  draaipunten laatste jaar     5+             n   7615 | bruto   3.1 t   1.1 | echt  -0.0 t  -0.0 | hoog  -3.2 t  -1.1 | helften  -1.7/ -4.8 | x3  -6.3
+  draaipunten t.o.v. omgeving  minder         n  82551 | bruto  -1.1 t  -0.9 | echt  -4.3 t  -3.3 | hoog  -7.5 t  -5.7 | helften  -6.3/ -8.9 | x3 -10.6
+  draaipunten t.o.v. omgeving  gelijk         n  89366 | bruto  -3.1 t  -2.7 | echt  -6.3 t  -5.2 | hoog  -9.6 t  -7.7 | helften  -7.9/-11.7 | x3 -12.8
+  draaipunten t.o.v. omgeving  meer           n  47613 | bruto  -2.4 t  -2.1 | echt  -5.7 t  -4.8 | hoog  -8.9 t  -7.3 | helften  -7.9/-10.2 | x3 -12.2
+  draaipunten t.o.v. omgeving  veel meer      n  15776 | bruto  -3.6 t  -2.4 | echt  -6.8 t  -4.4 | hoog -10.0 t  -6.4 | helften  -8.1/-12.3 | x3 -13.2
+  draaipunten t.o.v. omgeving  piek           n   5323 | bruto  -5.7 t  -2.2 | echt  -8.7 t  -3.4 | hoog -11.8 t  -4.6 | helften -11.7/-11.8 | x3 -14.8
+  draaipunten zelfde kant      0              n  73736 | bruto  -2.3 t  -1.5 | echt  -5.4 t  -3.4 | hoog  -8.4 t  -5.2 | helften  -7.9/ -9.8 | x3 -11.4
+  draaipunten zelfde kant      1              n  56314 | bruto  -3.7 t  -2.9 | echt  -6.9 t  -5.3 | hoog -10.1 t  -7.6 | helften  -9.7/-10.8 | x3 -13.3
+  draaipunten zelfde kant      2-3            n  67570 | bruto  -1.8 t  -1.6 | echt  -5.2 t  -4.4 | hoog  -8.5 t  -7.0 | helften  -5.7/-11.2 | x3 -11.9
+  draaipunten zelfde kant      4-6            n  34618 | bruto  -1.9 t  -1.2 | echt  -5.2 t  -3.3 | hoog  -8.6 t  -5.3 | helften  -4.6/-10.5 | x3 -11.9
+  draaipunten zelfde kant      7+             n   8391 | bruto  -0.7 t  -0.3 | echt  -3.7 t  -1.4 | hoog  -6.7 t  -2.6 | helften  -2.8/ -7.9 | x3  -9.7
+  dagen bezocht                0              n   8989 | bruto -12.7 t  -1.8 | echt -15.5 t  -2.1 | hoog -18.4 t  -2.5 | helften -14.9/-31.4 | x3 -21.2
+  dagen bezocht                1-19           n  61941 | bruto  -1.7 t  -0.8 | echt  -4.6 t  -2.3 | hoog  -7.5 t  -3.6 | helften  -7.5/ -7.5 | x3 -10.4
+  dagen bezocht                20-99          n 133987 | bruto  -2.3 t  -2.0 | echt  -5.4 t  -4.5 | hoog  -8.5 t  -6.7 | helften  -6.7/-10.8 | x3 -11.6
+  dagen bezocht                100-299        n  35712 | bruto  -1.3 t  -0.8 | echt  -5.6 t  -3.3 | hoog  -9.9 t  -5.5 | helften  -8.7/-10.0 | x3 -14.1
+  achter elkaar gehouden       nooit bezocht  n   9109 | bruto -14.8 t  -1.9 | echt -17.9 t  -2.2 | hoog -21.0 t  -2.6 | helften -17.9/-35.4 | x3 -24.0
+  achter elkaar gehouden       laatst gebroken n 118888 | bruto   0.4 t   0.4 | echt  -2.8 t  -2.6 | hoog  -6.0 t  -5.4 | helften  -3.7/ -8.8 | x3  -9.2
+  achter elkaar gehouden       1x             n  60883 | bruto  -2.9 t  -2.1 | echt  -6.1 t  -4.4 | hoog  -9.3 t  -6.5 | helften  -8.1/-10.8 | x3 -12.5
+  achter elkaar gehouden       2x             n  28344 | bruto  -5.3 t  -3.3 | echt  -8.5 t  -5.2 | hoog -11.7 t  -7.0 | helften -12.4/-10.8 | x3 -14.9
+  achter elkaar gehouden       3x+            n  23405 | bruto  -6.8 t  -3.9 | echt -10.0 t  -5.7 | hoog -13.3 t  -7.4 | helften -12.8/-14.0 | x3 -16.6
+  rond getal                   ..5            n 120364 | bruto  -2.3 t  -2.3 | echt  -5.5 t  -5.2 | hoog  -8.7 t  -8.0 | helften  -7.5/-10.3 | x3 -11.9
+  rond getal                   ..0            n  96400 | bruto  -2.2 t  -2.2 | echt  -5.4 t  -5.1 | hoog  -8.6 t  -7.9 | helften  -7.2/-10.5 | x3 -11.8
+  rond getal                   50             n  11918 | bruto  -3.3 t  -2.6 | echt  -6.5 t  -5.1 | hoog  -9.7 t  -7.4 | helften  -8.0/-11.8 | x3 -12.9
+  rond getal                   00             n  11947 | bruto  -3.6 t  -3.1 | echt  -6.9 t  -5.6 | hoog -10.1 t  -8.0 | helften  -9.3/-11.1 | x3 -13.3
+  tijd op prijs 60 dagen       weinig         n  91918 | bruto  -4.6 t  -3.0 | echt  -7.8 t  -4.8 | hoog -10.9 t  -6.5 | helften  -9.3/-12.9 | x3 -14.1
+  tijd op prijs 60 dagen       minder         n  51044 | bruto  -2.7 t  -2.1 | echt  -6.0 t  -4.5 | hoog  -9.2 t  -6.8 | helften  -7.3/-11.6 | x3 -12.4
+  tijd op prijs 60 dagen       gelijk         n  25199 | bruto  -1.7 t  -1.2 | echt  -4.9 t  -3.4 | hoog  -8.1 t  -5.6 | helften  -7.3/ -9.2 | x3 -11.4
+  tijd op prijs 60 dagen       meer           n  35956 | bruto  -1.3 t  -1.0 | echt  -4.5 t  -3.4 | hoog  -7.8 t  -5.8 | helften  -6.4/ -9.5 | x3 -11.0
+  tijd op prijs 60 dagen       veel           n  36512 | bruto   2.1 t   1.3 | echt  -1.2 t  -0.7 | hoog  -4.4 t  -2.7 | helften  -4.3/ -4.4 | x3  -7.6
+  laatste draaipunt geleden    nooit          n  43842 | bruto  -2.2 t  -1.1 | echt  -5.1 t  -2.4 | hoog  -8.1 t  -3.7 | helften  -7.3/-10.6 | x3 -11.0
+  laatste draaipunt geleden    >250 d         n  53043 | bruto  -3.8 t  -2.4 | echt  -7.1 t  -4.2 | hoog -10.4 t  -5.8 | helften  -7.0/-12.6 | x3 -13.6
+  laatste draaipunt geleden    61-250 d       n  47110 | bruto   0.3 t   0.3 | echt  -3.0 t  -2.2 | hoog  -6.3 t  -4.4 | helften  -5.2/ -7.7 | x3  -9.6
+  laatste draaipunt geleden    21-60 d        n  38308 | bruto  -2.6 t  -1.9 | echt  -5.9 t  -4.2 | hoog  -9.3 t  -6.4 | helften  -8.9/ -9.8 | x3 -12.6
+  laatste draaipunt geleden    6-20 d         n  31748 | bruto  -2.1 t  -1.3 | echt  -5.3 t  -3.2 | hoog  -8.4 t  -5.0 | helften  -8.1/ -8.9 | x3 -11.6
+  laatste draaipunt geleden    0-5 d          n  26578 | bruto  -4.7 t  -2.8 | echt  -7.8 t  -4.7 | hoog -11.0 t  -6.5 | helften  -9.9/-12.3 | x3 -14.1
+  top/bodem vorige dag         geen           n 204332 | bruto  -2.7 t  -2.5 | echt  -5.9 t  -5.3 | hoog  -9.1 t  -7.9 | helften  -8.0/-10.6 | x3 -12.4
+  top/bodem vorige dag         zelfde kant    n  35735 | bruto  -0.6 t  -0.5 | echt  -3.8 t  -3.0 | hoog  -7.0 t  -5.5 | helften  -4.5/-10.3 | x3 -10.1
+  top/bodem vorige dag         andere kant    n    562 | bruto  10.0 t   1.0 | echt   6.8 t   0.7 | hoog   3.6 t   0.4 | helften  -1.0/ 10.5 | x3   0.5
+  top/bodem vorige week        geen           n 219763 | bruto  -2.3 t  -2.2 | echt  -5.5 t  -5.1 | hoog  -8.7 t  -7.8 | helften  -7.3/-10.5 | x3 -11.9
+  top/bodem vorige week        zelfde kant    n  18580 | bruto  -3.6 t  -1.9 | echt  -6.8 t  -3.7 | hoog -10.0 t  -5.5 | helften -10.0/-10.0 | x3 -13.2
+  top/bodem vorige week        andere kant    n   2286 | bruto  -2.8 t  -0.6 | echt  -6.1 t  -1.3 | hoog  -9.4 t  -2.0 | helften  -8.0/-11.1 | x3 -12.7
+  top/bodem vorige maand       geen           n 231235 | bruto  -2.2 t  -2.1 | echt  -5.4 t  -5.0 | hoog  -8.6 t  -7.8 | helften  -7.4/-10.2 | x3 -11.8
+  top/bodem vorige maand       zelfde kant    n   6733 | bruto  -8.4 t  -2.9 | echt -11.7 t  -3.9 | hoog -15.0 t  -5.0 | helften -13.6/-16.9 | x3 -18.3
+  top/bodem vorige maand       andere kant    n   2661 | bruto  -2.8 t  -0.7 | echt  -6.0 t  -1.4 | hoog  -9.2 t  -2.2 | helften  -0.8/-21.2 | x3 -12.4
+  top/bodem vorig jaar         geen           n 238126 | bruto  -2.3 t  -2.3 | echt  -5.5 t  -5.2 | hoog  -8.7 t  -8.0 | helften  -7.4/-10.4 | x3 -12.0
+  top/bodem vorig jaar         zelfde kant    n   1442 | bruto  -7.8 t  -1.3 | echt -11.0 t  -1.8 | hoog -14.3 t  -2.3 | helften  -7.8/-23.3 | x3 -17.6
+  top/bodem vorig jaar         andere kant    n   1061 | bruto  -5.2 t  -0.7 | echt  -8.3 t  -1.2 | hoog -11.4 t  -1.6 | helften -20.0/ -1.9 | x3 -14.5
+  orderblock H1                geen           n 120645 | bruto  -1.7 t  -1.4 | echt  -4.8 t  -4.1 | hoog  -8.0 t  -6.5 | helften  -6.6/ -9.8 | x3 -11.2
+  orderblock H1                al geraakt     n  96202 | bruto  -3.7 t  -3.1 | echt  -6.9 t  -5.7 | hoog -10.2 t  -8.1 | helften  -9.2/-11.5 | x3 -13.4
+  orderblock H1                vers           n  23191 | bruto  -0.8 t  -0.5 | echt  -4.0 t  -2.5 | hoog  -7.2 t  -4.4 | helften  -5.5/ -9.4 | x3 -10.4
+  orderblock H1                vers+sterk     n    591 | bruto   0.8 t   0.1 | echt  -2.3 t  -0.2 | hoog  -5.5 t  -0.6 | helften  21.6/-17.3 | x3  -8.7
+  orderblock H4                geen           n 118986 | bruto  -1.5 t  -1.2 | echt  -4.7 t  -3.7 | hoog  -7.8 t  -6.0 | helften  -6.1/-10.1 | x3 -11.0
+  orderblock H4                al geraakt     n  98999 | bruto  -2.7 t  -2.2 | echt  -6.0 t  -4.8 | hoog  -9.2 t  -7.3 | helften  -8.3/-10.3 | x3 -12.5
+  orderblock H4                vers           n  19622 | bruto  -6.6 t  -3.1 | echt  -9.8 t  -4.5 | hoog -13.0 t  -5.9 | helften -12.7/-13.5 | x3 -16.3
+  orderblock H4                vers+sterk     n   3022 | bruto   0.7 t   0.1 | echt  -2.6 t  -0.5 | hoog  -5.8 t  -1.1 | helften  -3.5/ -8.4 | x3  -9.1
+  orderblock D1                geen           n 150299 | bruto  -1.4 t  -1.2 | echt  -4.5 t  -3.8 | hoog  -7.6 t  -6.3 | helften  -6.4/ -9.2 | x3 -10.7
+  orderblock D1                al geraakt     n  73942 | bruto  -4.5 t  -3.2 | echt  -7.9 t  -5.5 | hoog -11.3 t  -7.6 | helften -10.0/-12.7 | x3 -14.6
+  orderblock D1                vers           n   8250 | bruto  -4.3 t  -1.2 | echt  -7.6 t  -2.1 | hoog -10.9 t  -2.9 | helften -10.9/-10.8 | x3 -14.1
+  orderblock D1                vers+sterk     n   8138 | bruto   0.2 t   0.1 | echt  -3.0 t  -0.8 | hoog  -6.3 t  -1.6 | helften  -2.7/-10.5 | x3  -9.6
+  voorbij rond getal (pips)    -50..-45       n  23867 | bruto  -3.4 t  -2.8 | echt  -6.6 t  -5.3 | hoog  -9.8 t  -7.7 | helften  -7.9/-12.1 | x3 -13.0
+  voorbij rond getal (pips)    -40..          n  24098 | bruto  -2.0 t  -1.7 | echt  -5.2 t  -4.3 | hoog  -8.4 t  -6.7 | helften  -6.4/-11.0 | x3 -11.6
+  voorbij rond getal (pips)    -30..          n  24145 | bruto  -1.7 t  -1.5 | echt  -4.9 t  -4.1 | hoog  -8.1 t  -6.5 | helften  -6.7/-10.0 | x3 -11.3
+  voorbij rond getal (pips)    -20..          n  24038 | bruto  -2.4 t  -2.1 | echt  -5.6 t  -4.9 | hoog  -8.8 t  -7.4 | helften  -7.7/-10.3 | x3 -12.0
+  voorbij rond getal (pips)    -10..-5        n  24004 | bruto  -2.7 t  -2.4 | echt  -6.0 t  -5.0 | hoog  -9.2 t  -7.5 | helften  -7.9/-10.8 | x3 -12.4
+  voorbij rond getal (pips)    0..5           n  23930 | bruto  -3.9 t  -3.3 | echt  -7.1 t  -5.8 | hoog -10.3 t  -8.2 | helften  -9.5/-11.3 | x3 -13.5
+  voorbij rond getal (pips)    10..           n  24044 | bruto  -3.3 t  -2.8 | echt  -6.5 t  -5.4 | hoog  -9.7 t  -7.9 | helften  -8.7/-11.0 | x3 -12.9
+  voorbij rond getal (pips)    20..           n  24150 | bruto  -2.4 t  -2.2 | echt  -5.7 t  -5.0 | hoog  -8.9 t  -7.6 | helften  -8.0/-10.0 | x3 -12.1
+  voorbij rond getal (pips)    30..           n  24203 | bruto  -0.8 t  -0.7 | echt  -4.0 t  -3.4 | hoog  -7.2 t  -5.9 | helften  -5.8/ -8.9 | x3 -10.4
+  voorbij rond getal (pips)    40..           n  24150 | bruto  -1.2 t  -1.0 | echt  -4.4 t  -3.6 | hoog  -7.6 t  -6.1 | helften  -6.1/ -9.6 | x3 -10.8

@@ -33,3 +33,71 @@ Mark omgerekend naar euro met de vaste koers 1,95583. Scripts: `niveau/oud.py`, 
 - **Eis om het als kans te tonen:** verschil met gewone niveaus t ≥ 3 en dezelfde richting in beide controles. Anders toont het programma het niveau zonder voorspelling.
 - **Controle op de rekenmethode:** dezelfde toets op kunstmatige koersen (richting van elke balk willekeurig omgedraaid) moet overal ongeveer 50% geven.
 - t-waarden met weken als groep, omdat bezoeken binnen één week samenhangen. 2023–2026 is eerder drie keer als controle gebruikt voor andere regels.
+
+**Controles vooraf**
+
+- Tijd: de minuutkoers ligt het dichtst bij de officiële Europese koers op precies 14.15 uur (0,004–0,006% verschil). Datum en tijd kloppen dus.
+- Kunstmatige koersen (2 reeksen, 10 paren, 1,2 miljoen bezoeken): overal 49–50%. Een halve punt onder 50 komt doordat een balk die beide grenzen raakt als gebroken telt.
+- Losse narekening (`niveau/steekproef.py`, 1.200 bezoeken en 72 volledige niveaus): 0 afwijkingen, behalve 5 van 1.200 orderblocks op H1 en 1 op H4 bij twee gelijke bodems.
+
+**Uitkomst stap 1: 240.629 bezoeken op 2005–2022, vijf paren** (`niveau/ronde100-stap1-kans.txt`)
+
+| Soort niveau | Kans op draaien (0,5 ATR) | Gewone niveaus | Verschil |
+|---|---|---|---|
+| 10 of meer draaipunten in het geheugen | 50,7% | 48,9% | +1,8 (t 1,3) |
+| Piek in draaipunten ten opzichte van de omgeving | 47,1% | 49,4% | −2,3 (t −1,8) |
+| 3 keer of vaker achter elkaar gehouden | 46,6% | 50,2% (laatst gebroken) | −3,6 |
+| Rond getal (00) | 48,2% | 48,8% | −0,7 (t −2,1) |
+| Orderblock H4 vers en sterk | 50,3% | 49,2% | +1,1 (t 0,4) |
+| Orderblock D1 vers en sterk | 50,1% | 49,3% | +0,8 (t 0,4) |
+| Veel tijd op deze prijs in 60 dagen | 51,0% | 47,7% (weinig tijd) | +3,3 (t 3,4) |
+
+- **Geen enkel soort niveau verdient geld na kosten** als je er tegenin handelt (78 groepen, bij hoge kosten 77 negatief en 1 kleine groep van 562 bezoeken licht positief).
+- Het geheugen werkt eerder andersom: vaak achter elkaar gehouden, een nieuwe top of bodem en ronde getallen worden iets vaker gebroken dan gewone niveaus.
+
+**Stap 2, vastgelegd vóór de uitkomsten: zoals handelaren het gebruiken**
+
+Zelfde paren en jaren om te kiezen, zelfde eisen (t ≥ 3 bij hoog, beide helften, x3 positief) en dezelfde twee controles. Stop eerst als één balk beide raakt. Nachtrente 1% per jaar.
+
+- **2a Orderblock:** limietorder op de voorste rand bij de eerste terugkeer, stop 0,05 ATR achter de achterste rand, doel 1, 2 en 3 keer de inzet. H1, H4 en D1. Alle blokken, alleen sterke (uitbraak ≥ 1 ATR), en sterk met de trend van 20 dagen mee. 27 toetsen.
+- **2b Bevestiging:** sterk niveau (10+ draaipunten, of piek) geraakt, daarna slot van een H1-kaars minstens 0,1 ATR terug. Stop voorbij het uiterste, doel 1 en 2 keer de inzet. 4 toetsen.
+- **2c Doorbraak:** niveau dat minstens 3 keer achter elkaar hield. Meegaan bij aanraken, en na een H1-slot 0,1 ATR erdoorheen. Stop en doel 0,5 en 1 ATR. 4 toetsen.
+- **2d Alles samen:** één rekenmodel (logistisch) dat uit alle kenmerken samen de kans leert op 2005–2022, en alleen handelt als de kans de hoge kosten dekt. 2 toetsen (0,5 en 1 ATR).
+
+**Uitkomst stap 2: geen van de 37 toetsen haalt de eis** (`niveau/ronde100-stap2-trades.txt`, `niveau/ronde100-stap2-model.txt`)
+
+| Regel, 2005–2022 | Trades | Doel 1R geraakt | Bruto per trade | Na hoge kosten |
+|---|---|---|---|---|
+| Orderblock H1, alle | 51.023 | 50,1% | 0,0% van de inzet | −15,7% |
+| Orderblock H4, alle | 12.767 | 49,3% | −1,6% | −10,3% |
+| Orderblock D1, alle | 2.009 | 49,3% | −1,0% | −5,4% |
+| Orderblock D1, sterk en met de trend mee | 427 | 53,9% | +7,5% (t 1,6) | +2,7% (t 0,6) |
+| Sterk niveau + bevestigingskaars H1 | 4.114 | 45,9% | −8,6% (t −5,1) | −19,0% |
+| Doorbraak na 3 keer gehouden (1 ATR) | 3.994 | 52,8% | +5,3% (t 2,9) | +1,0% (t 0,5) |
+| Model met alle kenmerken (0,5 ATR) | 99.204 bezoeken | – | +5,8% (t 4,5) | +0,5% (t 0,4), 2e helft −2,8% |
+
+- Een orderblock is op valuta een muntworp: 240.629 bezoeken en 65.799 orderblocktrades op 2005–2022 geven 49–50%.
+- Wachten op een bevestigingskaars maakt het slechter, niet beter.
+- Het model voelt wel iets (zwakste 5% draait in 44,7%, sterkste 5% in 55,4%), maar te weinig voor de kosten.
+
+**Stap 3, na het zien van stap 2 (alleen 2005–2022):** de draaiquote (draaipunten per bezochte dag) leek bij 1 ATR 55–57% te geven. Dat bleek vooral een onrustige markt te meten. Vergeleken met de eigen omgeving is het 49–50%. Een model met de onrust erbij en een model met beslisbomen halen bij hoge kosten t 0,5 of lager (`niveau/ronde100-stap3-model2.txt`).
+
+**Controle, eenmalig bekeken: welke feiten blijven staan?** (`niveau/ronde100-controle.txt`). Kans op draaien, verschil met gewone niveaus in procentpunten.
+
+| Feit | Barrière | 2005–2022 | 2023–2026 | Andere paren 2005–2022 | Andere paren 2023–2026 |
+|---|---|---|---|---|---|
+| Rond getal (00/50) | 0,25 ATR | −1,5 (t −6,0) | −1,9 (t −3,4) | −1,6 (t −4,6) | −2,2 (t −2,3) |
+| Opvallend veel draaipunten (piek) | 0,25 ATR | −3,9 (t −3,4) | −5,5 (t −2,3) | −2,9 (t −2,2) | −1,2 (t −0,5) |
+| Rustige markt | 0,5 ATR | −4,3 (t −3,2) | −1,1 | −2,6 (t −2,1) | −1,3 |
+| 10+ draaipunten | 0,5 ATR | +1,9 (t 1,4) | −0,7 | +0,7 | +2,5 |
+| Orderblock H4/D1 vers en sterk | 0,5 ATR | +1,9 (t 1,4) | +5,3 (t 2,1) | −2,1 | +0,6 |
+| 3 keer of vaker gehouden | 0,5 ATR | −3,6 (t −4,2) | +2,2 | −2,7 (t −3,4) | −2,5 |
+
+- **Blijft staan:** bij ronde getallen en bij pieken in draaipunten gaat de prijs iets vaker dóór dan bij gewone niveaus. Het derde feit (rustige markt) is pas na het zien van de uitkomsten gezocht en telt daarom minder zwaar.
+- **Blijft niet staan:** orderblocks, "vaker gehouden is sterker" en top of bodem van vorige week.
+- Als doorbraakhandel levert het na kosten niets op: piek 0,5 ATR echte kosten +1,3% (t 0,7) en −0,8% in 2023–2026; hoge kosten −2,2% en −5,6%.
+- Niveaus uit 1971–2004 (zes paren) maken in 2023–2026 geen verschil (t −0,4 en −0,2).
+
+### Conclusie ronde 100
+
+Geen regel op forexniveaus of orderblocks verdient na kosten. Het programma mag sterke niveaus dus **tonen en melden**, maar er niet zelf op handelen, en moet de echte kansen erbij zetten.
