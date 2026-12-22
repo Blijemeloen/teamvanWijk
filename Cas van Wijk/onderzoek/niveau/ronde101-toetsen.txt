@@ -1,0 +1,91 @@
+beweging 0.5 ATR, 38.2%, stop begin, filter geen               n  36594 doel 25.4% nodig 27.2% | voor kosten   +2.1% t +2.1 | echt   -3.0% | hoog   -6.7% t  -6.7 helften   -5.0/  -8.3 | x3  -10.4%
+beweging 0.5 ATR, 38.2%, stop begin, filter trend              n  18075 doel 24.5% nodig 27.2% | voor kosten   -1.8% t -0.8 | echt   -6.8% | hoog  -10.5% t  -5.1 helften   -6.6/ -14.2 | x3  -14.2%
+beweging 0.5 ATR, 38.2%, stop begin, filter sterk              n   1567 doel 27.0% nodig 27.1% | voor kosten   +8.8% t +1.9 | echt   +4.0% | hoog   +0.5% t  +0.1 helften   +6.0/  -4.9 | x3   -2.9%
+beweging 0.5 ATR, 38.2%, stop begin, filter blok               n    214 doel 32.7% nodig 27.3% | voor kosten  +30.2% t +2.0 | echt  +25.3% | hoog  +21.1% t  +1.4 helften  +29.0/ +15.4 | x3  +16.9%
+beweging 0.5 ATR, 38.2%, stop krap, filter geen                n  35933 doel 25.5% nodig 31.7% | voor kosten   +1.6% t +1.6 | echt  -12.1% | hoog  -25.4% t -23.3 helften  -22.6/ -28.0 | x3  -38.6%
+beweging 0.5 ATR, 38.2%, stop krap, filter trend               n  17787 doel 24.7% nodig 31.7% | voor kosten   -1.6% t -1.1 | echt  -15.2% | hoog  -28.4% t -18.0 helften  -24.7/ -31.9 | x3  -41.6%
+beweging 0.5 ATR, 38.2%, stop krap, filter sterk               n   1542 doel 26.2% nodig 31.2% | voor kosten   +4.7% t +1.1 | echt   -7.9% | hoog  -20.1% t  -4.4 helften  -12.3/ -27.8 | x3  -32.2%
+beweging 0.5 ATR, 38.2%, stop krap, filter blok                n    201 doel 29.4% nodig 32.2% | voor kosten  +17.4% t +1.4 | echt   +2.8% | hoog  -11.5% t  -1.0 helften  -16.8/  -7.7 | x3  -25.8%
+beweging 0.5 ATR, 50.0%, stop begin, filter geen               n  34139 doel 25.4% nodig 27.5% | voor kosten   +1.5% t +1.5 | echt   -4.0% | hoog   -8.4% t  -8.4 helften   -6.4/ -10.3 | x3  -12.7%
+beweging 0.5 ATR, 50.0%, stop begin, filter trend              n  17026 doel 24.7% nodig 27.5% | voor kosten   -1.4% t -0.7 | echt   -6.8% | hoog  -11.2% t  -5.6 helften   -7.8/ -14.3 | x3  -15.5%
+beweging 0.5 ATR, 50.0%, stop begin, filter sterk              n   1407 doel 27.4% nodig 27.3% | voor kosten   +9.3% t +2.0 | echt   +4.2% | hoog   +0.3% t  +0.1 helften   +1.6/  -1.0 | x3   -3.7%
+beweging 0.5 ATR, 50.0%, stop begin, filter blok               n    212 doel 34.4% nodig 27.6% | voor kosten  +38.7% t +2.3 | echt  +33.2% | hoog  +28.4% t  +1.8 helften  +47.3/ +14.7 | x3  +23.6%
+beweging 0.5 ATR, 50.0%, stop krap, filter geen                n  33794 doel 24.8% nodig 31.6% | voor kosten   -1.3% t -1.5 | echt  -14.7% | hoog  -27.6% t -26.9 helften  -23.6/ -31.4 | x3  -40.6%
+beweging 0.5 ATR, 50.0%, stop krap, filter trend               n  16869 doel 24.2% nodig 31.5% | voor kosten   -3.8% t -2.6 | echt  -17.1% | hoog  -29.9% t -19.3 helften  -24.5/ -35.0 | x3  -42.8%
+beweging 0.5 ATR, 50.0%, stop krap, filter sterk               n   1394 doel 24.1% nodig 31.0% | voor kosten   -4.1% t -0.9 | echt  -16.3% | hoog  -28.1% t  -5.8 helften  -26.5/ -29.7 | x3  -40.0%
+beweging 0.5 ATR, 50.0%, stop krap, filter blok                n    204 doel 27.5% nodig 32.1% | voor kosten   +7.6% t +0.6 | echt   -6.7% | hoog  -20.6% t  -1.6 helften  +11.8/ -43.3 | x3  -34.6%
+beweging 0.5 ATR, 61.8%, stop begin, filter geen               n  30689 doel 25.4% nodig 27.9% | voor kosten   +1.1% t +1.2 | echt   -5.3% | hoog  -10.7% t -11.4 helften   -9.2/ -12.0 | x3  -16.1%
+beweging 0.5 ATR, 61.8%, stop begin, filter trend              n  15357 doel 25.0% nodig 27.9% | voor kosten   -0.4% t -0.2 | echt   -6.7% | hoog  -12.1% t  -6.2 helften   -9.3/ -14.7 | x3  -17.5%
+beweging 0.5 ATR, 61.8%, stop begin, filter sterk              n   1268 doel 26.3% nodig 27.7% | voor kosten   +4.9% t +1.0 | echt   -0.9% | hoog   -5.8% t  -1.1 helften   -6.9/  -4.8 | x3  -10.7%
+beweging 0.5 ATR, 61.8%, stop begin, filter blok               n    204 doel 35.3% nodig 28.1% | voor kosten  +40.8% t +2.4 | echt  +34.2% | hoog  +28.3% t  +1.7 helften  +32.1/ +25.5 | x3  +22.4%
+beweging 0.5 ATR, 61.8%, stop krap, filter geen                n  30568 doel 25.6% nodig 30.2% | voor kosten   +1.6% t +1.7 | echt   -9.1% | hoog  -19.3% t -19.0 helften  -15.3/ -23.1 | x3  -29.5%
+beweging 0.5 ATR, 61.8%, stop krap, filter trend               n  15298 doel 24.9% nodig 30.2% | voor kosten   -1.1% t -0.6 | echt  -11.7% | hoog  -21.9% t -12.3 helften  -15.8/ -27.5 | x3  -32.0%
+beweging 0.5 ATR, 61.8%, stop krap, filter sterk               n   1263 doel 26.4% nodig 29.8% | voor kosten   +4.6% t +0.9 | echt   -5.2% | hoog  -14.5% t  -2.8 helften  -10.9/ -17.9 | x3  -23.8%
+beweging 0.5 ATR, 61.8%, stop krap, filter blok                n    202 doel 34.2% nodig 30.7% | voor kosten  +35.6% t +2.3 | echt  +24.0% | hoog  +12.9% t  +0.9 helften  +11.9/ +13.6 | x3   +1.8%
+beweging 0.5 ATR, 78.6%, stop begin, filter geen               n  25031 doel 24.3% nodig 29.5% | voor kosten   -3.3% t -3.5 | echt  -12.6% | hoog  -21.2% t -21.5 helften  -19.5/ -22.8 | x3  -29.8%
+beweging 0.5 ATR, 78.6%, stop begin, filter trend              n  12541 doel 24.2% nodig 29.4% | voor kosten   -4.1% t -2.3 | echt  -13.3% | hoog  -21.8% t -11.7 helften  -19.3/ -24.1 | x3  -30.4%
+beweging 0.5 ATR, 78.6%, stop begin, filter sterk              n    958 doel 26.0% nodig 29.1% | voor kosten   +3.1% t +0.5 | echt   -5.3% | hoog  -13.2% t  -2.2 helften  -12.7/ -13.6 | x3  -21.0%
+beweging 0.5 ATR, 78.6%, stop begin, filter blok               n    199 doel 31.7% nodig 29.6% | voor kosten  +26.6% t +1.8 | echt  +17.1% | hoog   +8.2% t  +0.6 helften  +16.1/  +3.7 | x3   -0.8%
+beweging 1 ATR, 38.2%, stop begin, filter geen                 n   9486 doel 23.2% nodig 26.6% | voor kosten   +2.4% t +1.3 | echt   -1.9% | hoog   -3.8% t  -2.1 helften   -2.4/  -5.1 | x3   -5.8%
+beweging 1 ATR, 38.2%, stop begin, filter trend                n   4715 doel 21.3% nodig 26.5% | voor kosten   -3.3% t -1.1 | echt   -7.5% | hoog   -9.4% t  -3.1 helften   -5.0/ -13.5 | x3  -11.2%
+beweging 1 ATR, 38.2%, stop begin, filter sterk                n    373 doel 26.5% nodig 26.5% | voor kosten  +18.8% t +2.0 | echt  +14.6% | hoog  +12.9% t  +1.4 helften  +25.0/  +0.8 | x3  +11.2%
+beweging 1 ATR, 38.2%, stop begin, filter blok                 n     35 doel 37.1% nodig 26.4% | voor kosten  +60.6% t +2.0 | echt  +57.0% | hoog  +54.8% t  +1.8 helften   -7.0/ +73.1 | x3  +52.7%
+beweging 1 ATR, 38.2%, stop krap, filter geen                  n   9404 doel 25.9% nodig 29.2% | voor kosten   +2.8% t +1.5 | echt   -6.0% | hoog  -14.2% t  -7.3 helften  -14.7/ -13.8 | x3  -22.4%
+beweging 1 ATR, 38.2%, stop krap, filter trend                 n   4673 doel 25.0% nodig 29.1% | voor kosten   -1.1% t -0.4 | echt   -9.6% | hoog  -17.5% t  -6.1 helften  -15.1/ -19.7 | x3  -25.3%
+beweging 1 ATR, 38.2%, stop krap, filter sterk                 n    370 doel 28.9% nodig 28.7% | voor kosten  +15.1% t +1.7 | echt   +7.4% | hoog   +0.3% t  +0.0 helften   +0.2/  +0.4 | x3   -6.8%
+beweging 1 ATR, 38.2%, stop krap, filter blok                  n     34 doel 38.2% nodig 29.4% | voor kosten  +52.9% t +1.8 | echt  +44.1% | hoog  +35.4% t  +1.2 helften  +29.6/ +37.2 | x3  +26.8%
+beweging 1 ATR, 50.0%, stop begin, filter geen                 n   8856 doel 24.2% nodig 26.7% | voor kosten   +3.1% t +1.7 | echt   -1.2% | hoog   -3.5% t  -2.0 helften   -2.7/  -4.3 | x3   -5.8%
+beweging 1 ATR, 50.0%, stop begin, filter trend                n   4491 doel 22.5% nodig 26.6% | voor kosten   -1.9% t -0.6 | echt   -6.2% | hoog   -8.4% t  -2.7 helften   -7.8/  -8.9 | x3  -10.6%
+beweging 1 ATR, 50.0%, stop begin, filter sterk                n    334 doel 26.3% nodig 26.6% | voor kosten  +13.1% t +1.3 | echt   +8.9% | hoog   +6.7% t  +0.7 helften  +26.9/ -13.9 | x3   +4.6%
+beweging 1 ATR, 50.0%, stop begin, filter blok                 n     36 doel 30.6% nodig 26.7% | voor kosten  +35.7% t +1.0 | echt  +31.3% | hoog  +29.0% t  +0.8 helften  -66.2/ +65.6 | x3  +26.7%
+beweging 1 ATR, 50.0%, stop krap, filter geen                  n   8801 doel 24.0% nodig 29.1% | voor kosten   -4.7% t -2.6 | echt  -13.2% | hoog  -21.1% t -11.6 helften  -21.3/ -21.0 | x3  -29.0%
+beweging 1 ATR, 50.0%, stop krap, filter trend                 n   4464 doel 22.8% nodig 29.0% | voor kosten   -9.3% t -3.4 | echt  -17.7% | hoog  -25.3% t  -9.2 helften  -24.7/ -26.0 | x3  -33.0%
+beweging 1 ATR, 50.0%, stop krap, filter sterk                 n    331 doel 25.7% nodig 28.8% | voor kosten   +1.0% t +0.1 | echt   -6.9% | hoog  -14.3% t  -1.5 helften  -10.7/ -17.8 | x3  -21.6%
+beweging 1 ATR, 50.0%, stop krap, filter blok                  n     36 doel 30.6% nodig 29.2% | voor kosten  +22.2% t +0.8 | echt  +13.5% | hoog   +5.3% t  +0.2 helften  -35.6/ +21.0 | x3   -3.0%
+beweging 1 ATR, 61.8%, stop begin, filter geen                 n   7938 doel 25.0% nodig 26.9% | voor kosten   +1.8% t +1.0 | echt   -2.7% | hoog   -5.6% t  -3.2 helften   -2.8/  -8.3 | x3   -8.5%
+beweging 1 ATR, 61.8%, stop begin, filter trend                n   3995 doel 23.3% nodig 26.8% | voor kosten   -5.0% t -1.6 | echt   -9.4% | hoog  -12.2% t  -3.9 helften  -12.5/ -12.0 | x3  -15.1%
+beweging 1 ATR, 61.8%, stop begin, filter sterk                n    319 doel 25.1% nodig 26.7% | voor kosten   +2.0% t +0.2 | echt   -2.2% | hoog   -4.9% t  -0.5 helften   +5.2/ -13.9 | x3   -7.5%
+beweging 1 ATR, 61.8%, stop begin, filter blok                 n     68 doel 23.5% nodig 26.6% | voor kosten   +1.5% t +0.1 | echt   -2.8% | hoog   -5.1% t  -0.2 helften  -51.6/ +31.7 | x3   -7.4%
+beweging 1 ATR, 61.8%, stop krap, filter geen                  n   7911 doel 24.7% nodig 28.2% | voor kosten   -1.6% t -0.9 | echt   -8.4% | hoog  -14.3% t  -7.8 helften  -14.4/ -14.3 | x3  -20.3%
+beweging 1 ATR, 61.8%, stop krap, filter trend                 n   3984 doel 22.6% nodig 28.1% | voor kosten  -10.1% t -3.4 | echt  -16.7% | hoog  -22.5% t  -7.5 helften  -23.7/ -21.4 | x3  -28.3%
+beweging 1 ATR, 61.8%, stop krap, filter sterk                 n    318 doel 24.8% nodig 27.9% | voor kosten   -2.1% t -0.2 | echt   -8.3% | hoog  -13.7% t  -1.4 helften  -12.8/ -14.5 | x3  -19.1%
+beweging 1 ATR, 61.8%, stop krap, filter blok                  n     68 doel 25.0% nodig 27.7% | voor kosten   -1.1% t -0.1 | echt   -7.3% | hoog  -12.1% t  -0.6 helften  -45.0/ +13.9 | x3  -16.9%
+beweging 1 ATR, 78.6%, stop begin, filter geen                 n   6481 doel 24.7% nodig 27.7% | voor kosten   -1.4% t -0.7 | echt   -7.4% | hoog  -12.3% t  -6.1 helften   -9.0/ -15.4 | x3  -17.2%
+beweging 1 ATR, 78.6%, stop begin, filter trend                n   3182 doel 23.7% nodig 27.7% | voor kosten   -5.3% t -1.5 | echt  -11.1% | hoog  -16.0% t  -4.6 helften  -12.8/ -18.9 | x3  -20.8%
+beweging 1 ATR, 78.6%, stop begin, filter sterk                n    249 doel 28.5% nodig 27.4% | voor kosten  +13.1% t +1.1 | echt   +7.8% | hoog   +3.6% t  +0.3 helften   -1.7/  +8.9 | x3   -0.7%
+beweging 1 ATR, 78.6%, stop begin, filter blok                 n    167 doel 26.9% nodig 27.2% | voor kosten   +9.5% t +0.7 | echt   +4.2% | hoog   +0.5% t  +0.0 helften   +8.5/  -6.6 | x3   -3.1%
+beweging 2 ATR, 38.2%, stop begin, filter geen                 n   2468 doel 13.7% nodig 26.3% | voor kosten   +5.4% t +1.7 | echt   +1.3% | hoog   +0.3% t  +0.1 helften   +0.5/  +0.1 | x3   -0.7%
+beweging 2 ATR, 38.2%, stop begin, filter trend                n   1336 doel 11.3% nodig 26.2% | voor kosten   -2.4% t -0.6 | echt   -6.3% | hoog   -7.2% t  -1.8 helften   -6.0/  -8.4 | x3   -8.2%
+beweging 2 ATR, 38.2%, stop begin, filter sterk                n    117 doel 11.1% nodig 26.2% | voor kosten  +12.9% t +1.0 | echt   +8.9% | hoog   +7.9% t  +0.6 helften   -3.9/ +18.7 | x3   +7.0%
+beweging 2 ATR, 38.2%, stop begin, filter blok                 n 13
+beweging 2 ATR, 38.2%, stop krap, filter geen                  n   2453 doel 24.9% nodig 27.6% | voor kosten   -0.5% t -0.1 | echt   -6.2% | hoog  -10.9% t  -3.1 helften  -16.6/  -5.4 | x3  -15.6%
+beweging 2 ATR, 38.2%, stop krap, filter trend                 n   1330 doel 24.6% nodig 27.5% | voor kosten   -1.8% t -0.4 | echt   -7.3% | hoog  -11.7% t  -2.4 helften   -9.1/ -14.2 | x3  -16.0%
+beweging 2 ATR, 38.2%, stop krap, filter sterk                 n    116 doel 26.7% nodig 27.4% | voor kosten   +7.3% t +0.5 | echt   +2.0% | hoog   -2.2% t  -0.1 helften  -37.1/ +30.5 | x3   -6.4%
+beweging 2 ATR, 38.2%, stop krap, filter blok                  n 13
+beweging 2 ATR, 50.0%, stop begin, filter geen                 n   2289 doel 17.2% nodig 26.3% | voor kosten   +5.5% t +1.7 | echt   +1.4% | hoog   +0.2% t  +0.1 helften   +1.1/  -0.7 | x3   -1.0%
+beweging 2 ATR, 50.0%, stop begin, filter trend                n   1226 doel 13.2% nodig 26.3% | voor kosten   -6.1% t -1.5 | echt  -10.2% | hoog  -11.3% t  -2.7 helften   -7.0/ -15.3 | x3  -12.4%
+beweging 2 ATR, 50.0%, stop begin, filter sterk                n    100 doel 21.0% nodig 26.2% | voor kosten  +44.3% t +2.6 | echt  +40.3% | hoog  +39.3% t  +2.3 helften  +71.1/  +6.3 | x3  +38.3%
+beweging 2 ATR, 50.0%, stop begin, filter blok                 n     32 doel  9.4% nodig 26.1% | voor kosten  -31.0% t -1.4 | echt  -34.7% | hoog  -35.6% t  -1.5 helften  -37.6/ -34.0 | x3  -36.5%
+beweging 2 ATR, 50.0%, stop krap, filter geen                  n   2273 doel 26.0% nodig 27.5% | voor kosten   +3.5% t +0.9 | echt   -2.1% | hoog   -6.7% t  -1.8 helften   -7.4/  -6.0 | x3  -11.2%
+beweging 2 ATR, 50.0%, stop krap, filter trend                 n   1220 doel 24.4% nodig 27.4% | voor kosten   -3.3% t -0.6 | echt   -8.8% | hoog  -13.0% t  -2.4 helften   -8.4/ -17.3 | x3  -17.3%
+beweging 2 ATR, 50.0%, stop krap, filter sterk                 n     99 doel 32.3% nodig 27.2% | voor kosten  +28.7% t +1.6 | echt  +23.8% | hoog  +20.1% t  +1.1 helften  +11.9/ +28.5 | x3  +16.4%
+beweging 2 ATR, 50.0%, stop krap, filter blok                  n     31 doel 29.0% nodig 27.0% | voor kosten  +16.1% t +0.5 | echt  +11.8% | hoog   +8.3% t  +0.2 helften  +16.0/  +2.7 | x3   +4.8%
+beweging 2 ATR, 61.8%, stop begin, filter geen                 n   2045 doel 20.5% nodig 26.5% | voor kosten   +3.3% t +1.0 | echt   -1.0% | hoog   -2.5% t  -0.7 helften   -3.1/  -1.9 | x3   -4.0%
+beweging 2 ATR, 61.8%, stop begin, filter trend                n    994 doel 17.1% nodig 26.4% | voor kosten   -6.3% t -1.2 | echt  -10.6% | hoog  -12.1% t  -2.4 helften  -12.8/ -11.4 | x3  -13.5%
+beweging 2 ATR, 61.8%, stop begin, filter sterk                n     88 doel 19.3% nodig 26.3% | voor kosten  +13.5% t +0.8 | echt   +9.5% | hoog   +8.2% t  +0.5 helften  +18.2/  +0.6 | x3   +6.9%
+beweging 2 ATR, 61.8%, stop begin, filter blok                 n    101 doel 17.8% nodig 26.4% | voor kosten   -9.7% t -0.6 | echt  -13.8% | hoog  -15.2% t  -0.9 helften  -20.5/ -11.1 | x3  -16.5%
+beweging 2 ATR, 61.8%, stop krap, filter geen                  n   2036 doel 25.4% nodig 27.0% | voor kosten   +2.0% t +0.5 | echt   -2.8% | hoog   -6.1% t  -1.6 helften  -11.0/  -1.4 | x3   -9.3%
+beweging 2 ATR, 61.8%, stop krap, filter trend                 n    991 doel 23.5% nodig 27.0% | voor kosten   -4.9% t -0.9 | echt   -9.7% | hoog  -12.8% t  -2.3 helften  -11.1/ -14.3 | x3  -15.9%
+beweging 2 ATR, 61.8%, stop krap, filter sterk                 n     87 doel 28.7% nodig 26.8% | voor kosten  +20.1% t +1.0 | echt  +15.5% | hoog  +12.8% t  +0.7 helften   +5.4/ +18.2 | x3  +10.0%
+beweging 2 ATR, 61.8%, stop krap, filter blok                  n    100 doel 21.0% nodig 26.8% | voor kosten  -16.0% t -1.0 | echt  -20.4% | hoog  -23.2% t  -1.4 helften  -14.0/ -30.1 | x3  -26.0%
+beweging 2 ATR, 78.6%, stop begin, filter geen                 n   1656 doel 24.1% nodig 26.8% | voor kosten   -0.8% t -0.2 | echt   -5.4% | hoog   -8.1% t  -1.8 helften  -13.3/  -3.1 | x3  -10.7%
+beweging 2 ATR, 78.6%, stop begin, filter trend                n    674 doel 22.0% nodig 26.8% | voor kosten   -9.0% t -1.3 | echt  -13.6% | hoog  -16.2% t  -2.4 helften  -19.1/ -13.6 | x3  -18.8%
+beweging 2 ATR, 78.6%, stop begin, filter sterk                n     75 doel 25.3% nodig 26.8% | voor kosten  +11.7% t +0.6 | echt   +7.1% | hoog   +4.5% t  +0.2 helften  +29.8/ -15.3 | x3   +2.0%
+beweging 2 ATR, 78.6%, stop begin, filter blok                 n    159 doel 20.1% nodig 26.9% | voor kosten  -15.1% t -1.1 | echt  -20.1% | hoog  -22.7% t  -1.7 helften  -35.9/  -7.4 | x3  -25.2%
+zonder Fibonacci: sterk niveau, stop 0.25 ATR                  n   1911 doel 25.0% nodig 28.4% | voor kosten   -0.4% t -0.1 | echt   -7.6% | hoog  -14.1% t  -3.6 helften  -15.0/ -13.4 | x3  -20.7%
+zonder Fibonacci: vers orderblock, stop 0.25 ATR               n   1442 doel 25.0% nodig 28.7% | voor kosten   -0.5% t -0.1 | echt   -8.1% | hoog  -15.2% t  -3.1 helften  -18.7/ -12.0 | x3  -22.2%
+zonder Fibonacci: sterk niveau, stop 0.5 ATR                   n   1917 doel 25.0% nodig 26.9% | voor kosten   -0.3% t -0.1 | echt   -4.8% | hoog   -8.1% t  -1.9 helften  -15.9/  -1.1 | x3  -11.4%
+zonder Fibonacci: vers orderblock, stop 0.5 ATR                n   1452 doel 26.1% nodig 27.1% | voor kosten   +4.0% t +0.8 | echt   -0.9% | hoog   -4.4% t  -0.9 helften   -0.4/  -8.1 | x3   -8.0%
+zonder Fibonacci: sterk niveau, stop 1 ATR                     n   1919 doel 25.0% nodig 26.4% | voor kosten   +5.4% t +1.2 | echt   +1.4% | hoog   -0.2% t  -0.1 helften   -1.0/  +0.5 | x3   -1.9%
+zonder Fibonacci: vers orderblock, stop 1 ATR                  n   1456 doel 24.8% nodig 26.5% | voor kosten   +6.6% t +1.3 | echt   +2.3% | hoog   +0.5% t  +0.1 helften   +7.3/  -5.5 | x3   -1.2%
+88 toetsen met minstens 30 trades, 26 positief bij hoge kosten, 0 halen de eis

@@ -157,3 +157,34 @@ Vraag van Cas (22 december 2026): de koers live volgen met het geheugen en dan h
 - **Eis:** gelijk aan ronde 100. Kiezen op EURUSD, USDJPY, EURJPY, GBPUSD, GBPJPY in 2005–2022: t ≥ 3 bij hoge kosten, beide helften positief, x3 positief. Daarna positief in beide controles: dezelfde paren 2023–2026, en de vijf andere paren.
 - **Controle A, is 61,8 bijzonder?** Dezelfde regel als H1 voor elke terugloop van 30% tot en met 90%, in stappen van 1%. Fibonacci is alleen bijzonder als 38,2, 50, 61,8 en 78,6 duidelijk boven hun buren uitsteken.
 - **Controle B, rekenmethode:** kunstmatige koersen moeten ongeveer 25% winnaars geven.
+
+**Controle vooraf** (`niveau/ronde101-uitkomst.txt`): willekeurige koersen geven 23,7–25,9% winnaars. Een los geschreven narekening van 2.400 trades geeft 1 afwijking (de prijs raakt het niveau precies op de punt).
+
+### Uitkomst: geen van de 90 toetsen haalt de eis
+
+Scripts: `niveau/fibo.cjs`, `niveau/fibo.py`, `niveau/fibo_steekproef.py`. Alle toetsen: `niveau/ronde101-toetsen.txt` (2 van de 90 hadden te weinig trades).
+
+**Hoofdregels, tien paren, hoge kosten.** Winnaars = doel van 3 keer de inzet geraakt. Resultaat = gemiddeld per trade, als deel van de inzet.
+
+| Periode | H1 Fibonacci 61,8%: winnaars / nodig | Resultaat | H2 met geheugen: winnaars / nodig | Resultaat |
+|---|---|---|---|---|
+| 2005–2022 | 24,9% / 27,2% | −7,3% | 24,2% / 27,0% | −9,1% |
+| 2023 | 24,6% / 27,3% | −9,3% | 20,0% / 27,4% | −29,7% |
+| 2024 | 23,3% / 27,8% | −16,3% | 14,6% / 27,6% | −38,0% |
+| 2025 | 25,2% / 27,6% | −6,7% | 20,0% / 27,1% | −16,9% |
+| 2026 | 23,5% / 28,2% | −15,2% | 18,9% / 27,8% | −35,4% |
+| 2023–2026 | 24,1% / 27,7% (3.620 trades) | −12,0% | 18,4% / 27,5% (158 trades) | −29,6% |
+
+| Zonder Fibonacci, 1:3 | 2005–2022 | 2023–2026 |
+|---|---|---|
+| H3 sterk niveau | 23,6% / 27,3%, −14,6% | 23,7% / 27,8%, −16,6% |
+| H4 vers orderblock | 25,9% / 27,5%, −6,6% | 25,3% / 28,0%, −10,9% |
+
+- Zwakste jaar H1: 2024. Met echte kosten blijft elke hoofdregel in 2023–2026 negatief (−5,7% tot −25,9%). Bij x3 nog slechter.
+- **Is 61,8 bijzonder? Nee.** Verschil met de percentages ernaast, voor kosten: 38% −0,2, 50% −0,1, 62% +0,2, 79% −1,0 punt (t tussen −1,7 en +0,5).
+- **Toeval van kleine groepen:** 26 van de 88 toetsen waren positief op de vijf hoofdparen in 2005–2022, maar in de controles nog 6 van 73, 3 van 84 en 0 van 73. De beste groep (kleine beweging met vers orderblock, +28% per trade) wordt −0,9%, −11,3% en −55,9%.
+- Meegaan met de trend van 20 dagen maakt het in alle 21 varianten slechter. Een krappe stop maakt de kosten te groot: tot 15% van de inzet per trade, en 29% bij hoge kosten.
+
+### Conclusie ronde 101
+
+1:3 met Fibonacci verdient niet, ook niet samen met sterke niveaus of verse orderblocks. Van elke 100 trades halen er 24 tot 25 het doel, dat is gelijk aan toeval, en er zijn er 27 tot 28 nodig. Of het oog van een handelaar daar 3 tot 4 winnaars per 100 aan toevoegt, is met oude koersen niet te meten. Dat vraagt een oefenperiode zonder geld.

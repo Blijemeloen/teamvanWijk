@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md` en `onderzoek-vanaf-100.md`, t/m ronde 100).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md` en `onderzoek-vanaf-100.md`, t/m ronde 101).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -28,7 +28,7 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 | `data/` | Hulpdata: `fz_XAU_1h_data.csv` (XAU H1 2021–2023, alleen voor opwarmen vóór 2023), `bin/` (Binance BTC/ETH 1h, alleen opwarmen 2022), `av/` (Alpha Vantage dag: XAU, EURUSD, USDCHF, USDJPY), `etf/` (SPY/QQQ/DIA/IWM/EWG dag t/m 2026-08-28) |
 | `o2/` | Alle onderzoeksscripts (motor, strategieën, rondes p1–p46) |
 | `breed/` | Ronde 99: ophalen en toetsen van 50+ markten (OANDA via Hugging Face, 5 minuten en dag, vanaf 2005). Koersen zelf staan niet in de repo |
-| `niveau/` | Ronde 100: forex vanaf 1971, vaak bezochte niveaus en orderblocks. Bouwt ook het geheugen voor `../forex-geheugen/` (`geheugen.cjs`, `kansen.py`, `groei.cjs`) |
+| `niveau/` | Ronde 100: forex vanaf 1971, vaak bezochte niveaus en orderblocks. Bouwt ook het geheugen voor `../forex-geheugen/` (`geheugen.cjs`, `kansen.py`, `groei.cjs`). Ronde 101: 1:3 met Fibonacci (`fibo.cjs`, `fibo.py`) |
 | `../forex-geheugen/` | Programma dat sterke niveaus en orderblocks van tien paren toont en meldt (alleen lezen, geen orders). Test: `node test/test.cjs` in die map |
 | `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en keten-test pagina → brug → nagebootste EA |
 | `../tactieken/1.0 funded/`, `../tactieken/1.1 challenge/` | Oudere opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
@@ -121,6 +121,8 @@ Goud-short, ETH erbij, inhaalregel, BTC-short (+4, weg bij x3-kosten), 6 eenhede
 Ronde 99 (zie de conclusie daar): ruiszone, openingsuitbraak, laatste halfuur, nacht, dip/IBS, dagtrend, maandwissel, pre-Fed en openingsgat op indexen; fixings, betaaldagen, nieuws en trend op valuta; voorraadcijfers en trend op olie; trend op granen en metalen; obligaties en andere markten als signaal voor goud; BTC-verkoop in het pakket; mix zonder Azië. Het openingsgat en de betaaldagen van dollar-yen leken goed op 2007–2022 en vielen af op 2023–2026.
 
 Ronde 100 (forex, 2005–2026, tien paren): handelen op vaak bezochte niveaus, ronde getallen, top of bodem van vorige dag/week/maand/jaar en orderblocks (H1/H4/D1, ook sterk, vers of met de trend mee), wachten op een bevestigingskaars, meegaan met de doorbraak, en een rekenmodel met alle kenmerken samen. Niets verdient na kosten. Niveaus van vóór 2005 voegen niets toe.
+
+Ronde 101 (idee van Cas): 1:3 met Fibonacci (38,2/50/61,8/78,6%, stop voorbij het begin of krap, drie groottes van beweging), met en zonder trend, sterk niveau of vers orderblock, en 1:3 op die niveaus zonder Fibonacci. 90 toetsen, geen enkele haalt de eis. 24–25 winnaars per 100, 27–28 nodig. Fibonacci-percentages doen het niet anders dan de percentages ernaast.
 
 ## 7. Volgende stap (open)
 

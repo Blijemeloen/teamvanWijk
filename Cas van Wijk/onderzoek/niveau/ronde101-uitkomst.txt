@@ -1,0 +1,143 @@
+== controle op willekeurige koersen (niveau/fibo.py ... nul)
+nul1 H1 Fibonacci 61,8%                     n  20211 doel geraakt 24.5% | voor kosten  -0.4% van de inzet (t -0.3) | tijd op 1.0%
+nul1 H2 Fibonacci 61,8% + geheugen          n    985 doel geraakt 25.9% | voor kosten  +6.6% van de inzet (t +1.2) | tijd op 1.7%
+nul1 H3 sterk niveau, 1:3                   n   4812 doel geraakt 25.2% | voor kosten  +0.6% van de inzet (t +0.2) | tijd op 0.0%
+nul1 H4 vers orderblock, 1:3                n   3701 doel geraakt 24.7% | voor kosten  -2.1% van de inzet (t -0.7) | tijd op 0.1%
+nul1 gewoon niveau, 1:3 (stop 0,5 ATR)      n  87224 doel geraakt 25.0% | voor kosten  -0.2% van de inzet (t -0.3) | tijd op 0.0%
+nul2 H1 Fibonacci 61,8%                     n  20155 doel geraakt 24.2% | voor kosten  -1.3% van de inzet (t -1.2) | tijd op 1.1%
+nul2 H2 Fibonacci 61,8% + geheugen          n   1019 doel geraakt 24.0% | voor kosten  -1.3% van de inzet (t -0.2) | tijd op 1.4%
+nul2 H3 sterk niveau, 1:3                   n   5006 doel geraakt 24.3% | voor kosten  -3.4% van de inzet (t -1.2) | tijd op 0.1%
+nul2 H4 vers orderblock, 1:3                n   3727 doel geraakt 23.7% | voor kosten  -6.0% van de inzet (t -2.1) | tijd op 0.1%
+nul2 gewoon niveau, 1:3 (stop 0,5 ATR)      n  75488 doel geraakt 25.2% | voor kosten  +0.5% van de inzet (t +0.7) | tijd op 0.1%
+
+== losse narekening (niveau/fibo_steekproef.py)
+USDJPY 800 trades nagerekend, 0 afwijkingen in instap, stop, doel of afloop, 0 in sterk niveau []
+EURUSD 800 trades nagerekend, 0 afwijkingen in instap, stop, doel of afloop, 0 in sterk niveau []
+GBPJPY 800 trades nagerekend, 1 afwijkingen in instap, stop, doel of afloop, 0 in sterk niveau [(1500, 136568, -1, 0, np.float64(0.0), np.float64(-1.0), np.float64(-1.0))]
+
+== hoofdregels per jaar, tien paren (niveau/fibo.py ... hoofd)
+== H1 Fibonacci 61,8%
+   2005-2013  trades  7693 | doel geraakt 25.1% nodig 27.0% | per trade: voor kosten   +1.5% t +0.9, echt   -3.1%, hoog   -6.3% t -3.4, x3   -9.4% | som hoog  -481.9R
+   2014-2022  trades  8193 | doel geraakt 24.8% nodig 27.4% | per trade: voor kosten   +1.3% t +0.7, echt   -4.4%, hoog   -8.2% t -4.3, x3  -12.0% | som hoog  -670.2R
+   2005-2022  trades 15886 | doel geraakt 24.9% nodig 27.2% | per trade: voor kosten   +1.4% t +1.1, echt   -3.7%, hoog   -7.3% t -5.5, x3  -10.8% | som hoog -1152.2R
+   2023       trades   874 | doel geraakt 24.6% nodig 27.3% | per trade: voor kosten   -0.2% t -0.0, echt   -5.7%, hoog   -9.3% t -1.9, x3  -13.0% | som hoog   -81.4R
+   2024       trades   961 | doel geraakt 23.3% nodig 27.8% | per trade: voor kosten   -4.9% t -0.9, echt  -11.6%, hoog  -16.3% t -2.9, x3  -20.9% | som hoog  -156.3R
+   2025       trades   876 | doel geraakt 25.2% nodig 27.6% | per trade: voor kosten   +3.8% t +0.7, echt   -2.5%, hoog   -6.7% t -1.2, x3  -10.9% | som hoog   -58.8R
+   2026       trades   909 | doel geraakt 23.5% nodig 28.2% | per trade: voor kosten   -2.4% t -0.4, echt  -10.0%, hoog  -15.2% t -2.5, x3  -20.5% | som hoog  -138.5R
+   2023-2026  trades  3620 | doel geraakt 24.1% nodig 27.7% | per trade: voor kosten   -1.1% t -0.4, echt   -7.6%, hoog  -12.0% t -4.3, x3  -16.5% | som hoog  -435.0R
+== H2 Fibonacci 61,8% + geheugen
+   2005-2013  trades   325 | doel geraakt 25.2% nodig 26.7% | per trade: voor kosten   +2.4% t +0.2, echt   -1.8%, hoog   -4.6% t -0.5, x3   -7.4% | som hoog   -14.9R
+   2014-2022  trades   372 | doel geraakt 23.4% nodig 27.2% | per trade: voor kosten   -4.3% t -0.4, echt   -9.6%, hoog  -13.0% t -1.3, x3  -16.5% | som hoog   -48.4R
+   2005-2022  trades   697 | doel geraakt 24.2% nodig 27.0% | per trade: voor kosten   -1.2% t -0.2, echt   -6.0%, hoog   -9.1% t -1.3, x3  -12.2% | som hoog   -63.4R
+   2023       trades    35 | doel geraakt 20.0% nodig 27.4% | per trade: voor kosten  -20.0% t -1.0, echt  -26.0%, hoog  -29.7% t -1.4, x3  -33.4% | som hoog   -10.4R
+   2024       trades    41 | doel geraakt 14.6% nodig 27.6% | per trade: voor kosten  -27.5% t -1.2, echt  -34.1%, hoog  -38.0% t -1.6, x3  -42.0% | som hoog   -15.6R
+   2025       trades    45 | doel geraakt 20.0% nodig 27.1% | per trade: voor kosten   -8.7% t -0.4, echt  -14.0%, hoog  -16.9% t -0.8, x3  -19.8% | som hoog    -7.6R
+   2026       trades    37 | doel geraakt 18.9% nodig 27.8% | per trade: voor kosten  -24.3% t -1.1, echt  -31.2%, hoog  -35.4% t -1.5, x3  -39.7% | som hoog   -13.1R
+   2023-2026  trades   158 | doel geraakt 18.4% nodig 27.5% | per trade: voor kosten  -19.7% t -1.7, echt  -25.9%, hoog  -29.6% t -2.6, x3  -33.2% | som hoog   -46.7R
+== H3 sterk niveau, 1:3
+   2005-2013  trades  1597 | doel geraakt 22.4% nodig 27.1% | per trade: voor kosten  -11.0% t -2.4, echt  -15.7%, hoog  -19.2% t -4.1, x3  -22.8% | som hoog  -307.2R
+   2014-2022  trades  1744 | doel geraakt 24.8% nodig 27.5% | per trade: voor kosten   -0.5% t -0.1, echt   -6.1%, hoog  -10.4% t -2.5, x3  -14.7% | som hoog  -181.0R
+   2005-2022  trades  3341 | doel geraakt 23.6% nodig 27.3% | per trade: voor kosten   -5.5% t -1.8, echt  -10.7%, hoog  -14.6% t -4.7, x3  -18.6% | som hoog  -488.1R
+   2023       trades   189 | doel geraakt 27.0% nodig 27.6% | per trade: voor kosten   +7.9% t +0.5, echt   +2.0%, hoog   -2.6% t -0.2, x3   -7.2% | som hoog    -4.9R
+   2024       trades   212 | doel geraakt 23.1% nodig 27.8% | per trade: voor kosten   -7.8% t -0.7, echt  -14.0%, hoog  -18.9% t -1.6, x3  -23.8% | som hoog   -40.0R
+   2025       trades   235 | doel geraakt 24.3% nodig 27.7% | per trade: voor kosten   -3.4% t -0.3, echt   -9.6%, hoog  -14.3% t -1.1, x3  -18.9% | som hoog   -33.6R
+   2026       trades   184 | doel geraakt 20.1% nodig 28.3% | per trade: voor kosten  -18.1% t -1.3, echt  -25.4%, hoog  -31.2% t -2.1, x3  -37.0% | som hoog   -57.4R
+   2023-2026  trades   820 | doel geraakt 23.7% nodig 27.8% | per trade: voor kosten   -5.2% t -0.8, echt  -11.6%, hoog  -16.6% t -2.4, x3  -21.5% | som hoog  -135.9R
+== H4 vers orderblock, 1:3
+   2005-2013  trades  1349 | doel geraakt 25.4% nodig 27.2% | per trade: voor kosten   +1.3% t +0.3, echt   -3.7%, hoog   -7.4% t -1.5, x3  -11.2% | som hoog  -100.0R
+   2014-2022  trades  1520 | doel geraakt 26.3% nodig 27.7% | per trade: voor kosten   +5.0% t +1.0, echt   -1.1%, hoog   -5.8% t -1.2, x3  -10.5% | som hoog   -88.6R
+   2005-2022  trades  2869 | doel geraakt 25.9% nodig 27.5% | per trade: voor kosten   +3.3% t +0.9, echt   -2.3%, hoog   -6.6% t -1.9, x3  -10.8% | som hoog  -188.6R
+   2023       trades   170 | doel geraakt 23.5% nodig 27.5% | per trade: voor kosten   -5.9% t -0.4, echt  -11.6%, hoog  -15.9% t -1.0, x3  -20.3% | som hoog   -27.1R
+   2024       trades   173 | doel geraakt 23.1% nodig 28.0% | per trade: voor kosten   -7.5% t -0.5, echt  -14.3%, hoog  -19.7% t -1.4, x3  -25.0% | som hoog   -34.0R
+   2025       trades   170 | doel geraakt 25.3% nodig 27.9% | per trade: voor kosten   +1.1% t +0.1, echt   -5.5%, hoog  -10.4% t -0.7, x3  -15.3% | som hoog   -17.7R
+   2026       trades   155 | doel geraakt 29.7% nodig 28.7% | per trade: voor kosten  +18.7% t +1.2, echt  +10.3%, hoog   +3.9% t +0.2, x3   -2.5% | som hoog    +6.0R
+   2023-2026  trades   668 | doel geraakt 25.3% nodig 28.0% | per trade: voor kosten   +1.2% t +0.2, echt   -5.7%, hoog  -10.9% t -1.4, x3  -16.1% | som hoog   -72.8R
+
+== controles (niveau/fibo.py ... controle)
+== zelfde paren 2023-2026
+beweging 2 ATR, 50.0%, stop krap, filter sterk                 n     30 doel 50.0% nodig 28.0% | voor kosten +100.0% t +2.7 | hoog  +88.0% t +2.4 | x3  +82.7%
+H1 Fibonacci 61,8%                                             n   1886 doel 24.0% nodig 27.2% | voor kosten   -1.3% t -0.4 | hoog  -10.2% t -2.7 | x3  -13.7%
+H2 Fibonacci 61,8% + geheugen                                  n     87 doel 14.9% nodig 27.1% | voor kosten  -35.9% t -2.5 | hoog  -44.4% t -3.0 | x3  -47.5%
+H3 sterk niveau, 1:3                                           n    487 doel 23.6% nodig 27.3% | voor kosten   -5.8% t -0.7 | hoog  -15.0% t -1.7 | x3  -19.0%
+H4 vers orderblock, 1:3                                        n    353 doel 26.6% nodig 27.5% | voor kosten   +6.5% t +0.7 | hoog   -3.3% t -0.3 | x3   -7.4%
+   6 van 73 positief bij hoge kosten
+== andere paren 2005-2022
+H1 Fibonacci 61,8%                                             n   7948 doel 24.8% nodig 27.5% | voor kosten   +1.0% t +0.6 | hoog   -8.9% t -5.0 | x3  -13.0%
+H2 Fibonacci 61,8% + geheugen                                  n    314 doel 23.2% nodig 27.3% | voor kosten   -6.2% t -0.6 | hoog  -15.5% t -1.6 | x3  -19.2%
+H3 sterk niveau, 1:3                                           n   1424 doel 21.8% nodig 27.7% | voor kosten  -12.5% t -2.7 | hoog  -23.4% t -5.1 | x3  -28.2%
+H4 vers orderblock, 1:3                                        n   1417 doel 25.7% nodig 27.8% | voor kosten   +2.6% t +0.5 | hoog   -8.8% t -1.8 | x3  -13.7%
+   3 van 84 positief bij hoge kosten
+== andere paren 2023-2026
+H1 Fibonacci 61,8%                                             n   1734 doel 24.3% nodig 28.3% | voor kosten   -0.8% t -0.2 | hoog  -14.0% t -3.3 | x3  -19.6%
+H2 Fibonacci 61,8% + geheugen                                  n     71 doel 22.5% nodig 27.9% | voor kosten   +0.1% t +0.0 | hoog  -11.4% t -0.6 | x3  -15.8%
+H3 sterk niveau, 1:3                                           n    333 doel 23.7% nodig 28.6% | voor kosten   -4.4% t -0.4 | hoog  -18.8% t -1.8 | x3  -25.2%
+H4 vers orderblock, 1:3                                        n    315 doel 23.8% nodig 28.7% | voor kosten   -4.8% t -0.5 | hoog  -19.4% t -1.9 | x3  -25.9%
+   0 van 73 positief bij hoge kosten
+
+== elke terugloop van 30% tot 90% (niveau/fibo.py ... curve)
+30% n  23744 doel geraakt 22.57% voor kosten  +0.9%
+31% n  23705 doel geraakt 22.57% voor kosten  +1.0%
+32% n  23673 doel geraakt 22.57% voor kosten  +0.9%
+33% n  23634 doel geraakt 22.57% voor kosten  +0.9%
+34% n  23588 doel geraakt 22.54% voor kosten  +0.7%
+35% n  23519 doel geraakt 22.51% voor kosten  +0.4%
+36% n  23439 doel geraakt 22.51% voor kosten  +0.2%
+37% n  23347 doel geraakt 22.56% voor kosten  +0.1%
+38% n  23273 doel geraakt 22.69% voor kosten  +0.4%
+39% n  23189 doel geraakt 22.76% voor kosten  +0.5%
+40% n  23111 doel geraakt 22.79% voor kosten  +0.6%
+41% n  23017 doel geraakt 22.84% voor kosten  +0.7%
+42% n  22892 doel geraakt 22.96% voor kosten  +0.7%
+43% n  22764 doel geraakt 22.96% voor kosten  +0.3%
+44% n  22631 doel geraakt 23.07% voor kosten  +0.3%
+45% n  22498 doel geraakt 23.09% voor kosten  +0.1%
+46% n  22354 doel geraakt 23.25% voor kosten  +0.4%
+47% n  22214 doel geraakt 23.31% voor kosten  +0.2%
+48% n  22072 doel geraakt 23.44% voor kosten  +0.3%
+49% n  21906 doel geraakt 23.50% voor kosten  +0.3%
+50% n  21759 doel geraakt 23.62% voor kosten  +0.5%
+51% n  21570 doel geraakt 23.72% voor kosten  +0.6%
+52% n  21404 doel geraakt 23.95% voor kosten  +1.1%
+53% n  21216 doel geraakt 24.13% voor kosten  +1.4%
+54% n  21041 doel geraakt 24.23% voor kosten  +1.3%
+55% n  20852 doel geraakt 24.22% voor kosten  +0.9%
+56% n  20684 doel geraakt 24.27% voor kosten  +0.8%
+57% n  20471 doel geraakt 24.27% voor kosten  +0.5%
+58% n  20282 doel geraakt 24.45% voor kosten  +0.7%
+59% n  20077 doel geraakt 24.61% voor kosten  +1.0%
+60% n  19887 doel geraakt 24.67% voor kosten  +1.0%
+61% n  19673 doel geraakt 24.80% voor kosten  +1.1%
+62% n  19461 doel geraakt 24.75% voor kosten  +0.8%
+63% n  19242 doel geraakt 24.73% voor kosten  +0.6%
+64% n  19041 doel geraakt 24.80% voor kosten  +0.7%
+65% n  18821 doel geraakt 24.83% voor kosten  +0.6%
+66% n  18602 doel geraakt 24.81% voor kosten  +0.3%
+67% n  18377 doel geraakt 24.92% voor kosten  +0.5%
+68% n  18176 doel geraakt 24.81% voor kosten  -0.1%
+69% n  17967 doel geraakt 24.84% voor kosten  -0.1%
+70% n  17742 doel geraakt 24.86% voor kosten  -0.1%
+71% n  17535 doel geraakt 24.88% voor kosten  -0.2%
+72% n  17339 doel geraakt 24.99% voor kosten  +0.2%
+73% n  17111 doel geraakt 25.00% voor kosten  +0.0%
+74% n  16883 doel geraakt 24.86% voor kosten  -0.6%
+75% n  16652 doel geraakt 24.76% voor kosten  -1.0%
+76% n  16440 doel geraakt 24.64% voor kosten  -1.5%
+77% n  16244 doel geraakt 24.52% voor kosten  -2.0%
+78% n  16026 doel geraakt 24.34% voor kosten  -2.8%
+79% n  15820 doel geraakt 24.29% voor kosten  -3.1%
+80% n  15607 doel geraakt 24.32% voor kosten  -3.0%
+81% n  15400 doel geraakt 24.45% voor kosten  -2.4%
+82% n  15199 doel geraakt 24.46% voor kosten  -2.4%
+83% n  14972 doel geraakt 24.27% voor kosten  -3.2%
+84% n  14738 doel geraakt 24.05% voor kosten  -4.1%
+85% n  14519 doel geraakt 24.00% voor kosten  -4.3%
+86% n  14327 doel geraakt 23.94% voor kosten  -4.5%
+87% n  14127 doel geraakt 23.85% voor kosten  -4.9%
+88% n  13914 doel geraakt 23.72% voor kosten  -5.4%
+89% n  13720 doel geraakt 23.46% voor kosten  -6.4%
+90% n  13508 doel geraakt 23.40% voor kosten  -6.7%
+Fibonacci tegenover de buren (3 tot en met 6 punten ernaast), verschil in resultaat voor kosten:
+  38%: +0.4% tegen +0.6% bij de buren, verschil -0.2 (t -0.5)
+  50%: +0.5% tegen +0.7% bij de buren, verschil -0.1 (t -0.3)
+  62%: +0.8% tegen +0.5% bij de buren, verschil +0.2 (t +0.5)
+  79%: -3.1% tegen -2.0% bij de buren, verschil -1.0 (t -1.7)
