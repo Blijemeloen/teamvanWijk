@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md` en `onderzoek-vanaf-100.md`, t/m ronde 101).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md` en `onderzoek-vanaf-100.md`, t/m ronde 106).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -12,9 +12,10 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 - Sinds 22 december 2026 ook aandacht voor **forex** (euro, dollar, yen): alles onthouden wat er aan koersen is en melden als de prijs op een vaak bezocht niveau of orderblock komt. Daarvoor is het programma `../forex-geheugen/`.
 - FTMO 2-Step, 10k-account, hefboom 1:100. Fase 1 +10%, fase 2 +5%. Dagverlies 5%, max verlies 10% (statisch).
   Minstens 4 handelsdagen per fase. FTMO zelf heeft geen tijdslimiet.
-- **Hoofddoel sinds 2026-12-22: beide fases samen binnen 1 jaar** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**. Bouw daarvoor door op **tactiek 1.2**.
-  Binnen 90 dagen mag sneller, maar is geen eis meer (het oude hoofddoel; tactiek 1.3 is daar de beste).
+- **Hoofddoel: beide fases samen binnen 90 dagen** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**. Beste tactiek daarvoor is **1.3**. Dit doel is nog niet gehaald (53% met hoge kosten, zwakste jaar 41%).
   Einddoel 55/61 en elk jaar positief bij hogere kosten. Maximaal 0,90% gepland risico per trade.
+  Binnen 1 jaar is **1.2** de beste (sectie 5); Cas wil dat die bewaard blijft.
+- **Niet inbouwen zonder een duidelijk ja van Cas:** 1.4, 1.4b, "1.5" (het risicoplan van ronde 103), weekgrens, en de proefregels K, L en SD.
 - Funded: 3–4% per maand met een heel kleine kans om de account kwijt te raken.
 - Rapporteer kort, in het Nederlands, als tabel: **Jaar | Voorheen | Nieuw | Percentage**. Noem het zwakste jaar en de beperkingen.
 - Geen liveorders of brokerverbinding vanuit het onderzoek. Een echte demobevestiging blijft apart.
@@ -30,8 +31,8 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 | `breed/` | Ronde 99: ophalen en toetsen van 50+ markten (OANDA via Hugging Face, 5 minuten en dag, vanaf 2005). Koersen zelf staan niet in de repo |
 | `niveau/` | Ronde 100: forex vanaf 1971, vaak bezochte niveaus en orderblocks. Bouwt ook het geheugen voor `../forex-geheugen/` (`geheugen.cjs`, `kansen.py`, `groei.cjs`). Ronde 101: 1:3 met Fibonacci (`fibo.cjs`, `fibo.py`) |
 | `../forex-geheugen/` | Programma dat sterke niveaus en orderblocks van tien paren toont en meldt, met een live koers op pc en telefoon (alleen lezen, geen orders). Test: `node test/test.cjs` in die map |
-| `../kantoor/` | Kantoor V27.44 = `Snel Challenge` V27.43 plus het kopje Koers. `Programma/koers.cjs` start `../forex-geheugen/` als apart proces; in de zip staat dat programma in `Programma/koers/`. Tactieken en EA zijn gelijk |
-| `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en keten-test pagina → brug → nagebootste EA |
+| `../kantoor/` | Kantoor V27.46 met EA 2.23: tactiek 1.3 van `Snel Challenge`, plus Koers (V27.44), Controle (V27.45) en live handelen zoals de test (V27.46, ronde 106). `Programma/koers.cjs` start `../forex-geheugen/` als apart proces; in de zip staat dat programma in `Programma/koers/` |
+| `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en ketentests pagina → brug → nagebootste EA. Nieuw in ronde 106: `sessie-e2e.cjs` met zeven delen (`DEEL=regels`, `sessie`, `vensters`, `weigering`, `herstart`, `storing` of `signaal`) |
 | `../tactieken/1.0 funded/`, `../tactieken/1.1 challenge/` | Oudere opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
 | `../../Beste trade strategie/Snel Challenge/` (tactiek 1.3), `../../Beste trade strategie/Geen haast altijd slagen/` (tactiek 1.2) | De beste tactieken: kantoor + EA + `TACTIEK.md` |
 
@@ -63,6 +64,8 @@ node o2/p37f.cjs 0.7 high 4.5 365                 # bootstrap (EF/EG via omgevin
 node checks/shadow-parity.cjs "../../Beste trade strategie/Geen haast altijd slagen/Programma/Team-van-Wijk.html"   # → 76/76 gelijk
 bash checks/fund-run.sh checks/fund-e2e4.cjs      # keten-test 1.2 (Playwright nodig) → "fouten []"
 ```
+
+Praktijk nabootsen (ronde 106): geef `p38.cjs` een `prak` mee, bijvoorbeeld `{"r":1,"r2":0.8,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"starts":183,"prak":{"lot":10000,"rond":0.5,"min":0.25}}`. Alle opties staan bovenaan `o2/praktijk.cjs`, alle uitkomsten in `info/ronde106-praktijk.txt`.
 
 Opties van `p38.cjs` (JSON, gebruik `0.8` en niet `.8`): `r` risico, `D` dagen, `cost` (`real`/`high`/`x3`), `cap`, `rem`, `aw`/`tw`/`bw` (gewichten Azië/trend/BTC), `tu`/`ts`/`ttf` (trend-eenheden/stap/tijdframe), `ef`/`eg` (filter: venster en factor; de schaduw bestaat alleen als `ef` gezet is), `eu` (risico verhogen in goed regime), `bs`/`eth`/`gs` (BTC-short, ETH, goud-short), `y26` (2026-starts meetellen), `hz` (bv. `[365,730,1095]`: geslaagd per termijn, met `D` als langste).
 
@@ -133,9 +136,11 @@ Ronde 104 (vraag van Cas): opening range breakout met filters op goud, BTC en US
 
 Ronde 105 (vraag van Cas): orderflow sniping op BTC, ETH, goud en de Nasdaq-future (echte trades, orderboek, Shanghai-goud, posities van gewone accounts). Geen enkele instapregel haalt de eis, ook niet op de Nasdaq. In 1.3 komt het zwakste jaar hoogstens van 41% op 44%. Er is niets ingebouwd. Volglijst: geen Azië-instap op Chinese feestdagen en koopdruk vóór een BTC-instap. Zie `info/ronde105-orderflow.txt`, code in `flow/`.
 
+Ronde 106 (vraag van Cas: "Verbeter alles"): (A) het kantoor week live af van de test; nagebootst haalde V27.45 21–24% van de starts in plaats van 53%. Grootste oorzaken: afronden van lots op een kleine rekening, het leerfilter, en gemiste of late instappen. V27.46 herstelt dat tot 48–53%. (B) Twee tot vier challenges naast elkaar: kans op minstens één geslaagde stijgt in het zwakste jaar van 41% naar 52–63%, maar alleen met het risicoplan van ronde 103, en 85% wordt niet gehaald. (C) Indexen, valuta en startmaand als eigen rekening: afgewezen.
+
 ## 7. Volgende stap (open)
 
-**Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? Het oudere plan hieronder is achterhaald door ronde 99.
+**Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. Let op vanaf welke dag V27.46 draait: trades van V27.45 weken af van de test (ronde 106). (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? Het oudere plan hieronder is achterhaald door ronde 99.
 
 Update ronde 24–26. Controleer beschikbaarheid met `node o2/p44.cjs`. De vijf extra markten zijn bij deze controle niet beschikbaar en blijven op verzoek buiten de simulatie. Gebruik voor de toets met vier afzonderlijke instapdagen per fase `node o2/p38.cjs '{"ef":60,"eg":0.5,"D":90,"strictDays":true}'`. Dit laat de simulatie bij vroeg doelbereik doorhandelen tot beide eisen tegelijk gelden. De originele instellingen en de geleverde tactieken zijn ongewijzigd. De BTC-impuls uit ronde 25–26 is afgewezen.
 

@@ -433,3 +433,50 @@ Alle cijfers en de herkomst van de bestanden: `info/ronde105-orderflow.txt`. Cod
 - **Volglijst:** SD (logisch, vooraf bekend, maar te klein) en K op BTC.
 - **Grens van deze ronde:** echte trades van de CME (goud en Nasdaq) zijn alleen betaald te krijgen; ik had er één proefdag van. Limietorders in de wachtrij zijn niet na te bootsen, en bij FTMO handel je een CFD en niet het boek zelf.
 - **Los bevestigd door de andere sessie** (ronde 177, werkbranch, `Team-van-Wijk/onderzoek`): het volledige NQ-boek van 24 augustus 2026 nagebouwd en negen snipingregels getoetst met 10, 100 en 500 ms vertraging. Alle negen verliezen, ook zonder commissie. Eén dag, dus geen bewijs op zichzelf.
+
+## Ronde 106: live handelen zoals de test, en meerdere challenges naast elkaar (Claude)
+
+**Vraag van Cas:** "Verbeter alles." Drie sporen: (A) meten hoe het kantoor live afwijkt van de test en dat herstellen, (B) 2 tot 4 challenges tegelijk met elk een ander deel van 1.3, (C) indexen en valuta als eigen rekening.
+
+**Werkwijze A.** Elke afwijking is apart nagebootst in de motor (`o2/praktijk.cjs`, optie `prak` in `o2/p38.cjs`). Het leerfilter komt rechtstreeks uit de kantoorpagina. Instellingen, omgeving en alle cijfers: `info/ronde106-praktijk.txt`.
+
+**1.3 binnen 90 dagen, 183 starts per jaar, hoge kosten**
+
+| Wat het kantoor anders deed | 2023 | 2024 | 2025 | 2026 | Samen | 2018–2022 |
+|---|---|---|---|---|---|---|
+| **De test zelf** | 75 | 81 | 151 | 78 | **53%** | 18% |
+| Leren van trades grijpt in | 57 | 62 | 112 | 59 | 40% | 12% |
+| Azië-instap van precies 02:00 UTC gemist (1 op de 5 dagen) | 49 | 84 | 133 | 81 | 47% | 19% |
+| Eerste uur goud na dagpauze en weekend gemist | 52 | 80 | 150 | 75 | 49% | 18% |
+| Half risico in de 4 uur voor dollarnieuws | 73 | 77 | 138 | 75 | 50% | 19% |
+| Plafond maal remfactor in de challenge | 57 | 76 | 145 | 77 | 48% | 17% |
+| Lots naar beneden afgerond, rekening 10.000 | 61 | 76 | 96 | 55 | 39% | 16% |
+| Elke nacht uit / elk weekend uit / 1 week per vier uit | 40 / 64 / 26 | 52 / 82 / 70 | 96 / 125 / 108 | 67 / 77 / 20 | 35 / 48 / 31% | |
+| **Kantoor V27.45 compleet, 10.000** | 6 | 52 | 51 | 42 | **21%** | 8% |
+| **Kantoor V27.45 compleet, 100.000** | 8 | 50 | 63 | 53 | **24%** | 9% |
+| **V27.46 compleet, 10.000** | 66–77 | 73–77 | 143–151 | 67–70 | **48–51%** | 17% |
+| **V27.46 compleet, 100.000** | 67–76 | 74–80 | 144–154 | 75–80 | **49–53%** | 16–19% |
+
+- De twee getallen bij V27.46 zijn "kijkt elke 5 minuten" en "kijkt meteen". Het kantoor kijkt nu elke minuut en zit daartussen.
+- Zonder gevolg: geen order rond het nieuwsbericht zelf (53%), dagstop van 3% (53%), risico over vermogen (53%), de spreadgrens van de EA (52%). De lotgrens van de EA (MaxLots 1) knelt vanaf 100.000: 2023 van 76 naar 70, 2021 van 37 naar 7. Advies: 5.
+- **Funded 1.0**, bruto per maand over 1 jaar op 10.000: test 2,99 / 3,05 / 5,90 / 0,24%, V27.45 0,80 / 0,34 / 0,90 / −0,29%, V27.46 1,3–2,6 / 1,8–3,3 / 5,1–5,6 / 0,5%. Het leerfilter helpt 1.0 alleen in 2018. Het kleinste lot al vanaf een kwart nemen gaf meer winst, maar in 2021 ging dan 33% van de rekeningen verloren. Daarom daar vanaf de helft.
+- **Gebouwd in V27.46** (`../kantoor/`, EA 2.23 ongewijzigd): al het bovenstaande, plus een doorlopende sessie met levensteken en een venster tegelijk, een laatste goede nieuwsagenda, meting van stilstand en meer controles. Tests: `checks/sessie-e2e.cjs` (zeven delen), de bestaande ketentests en de pariteit 76/76.
+
+**B. Kans dat minstens één rekening binnen 90 dagen beide fases haalt** (elke rekening 0,90% per trade en het risicoplan van ronde 103)
+
+| Rekeningen | 2023 | 2024 | 2025 | 2026 | MT5 x3 | OANDA hoog | 2018–2022 |
+|---|---|---|---|---|---|---|---|
+| 1: tactiek 1.3 | 41% | 44% | 83% | 43% | 31/42/79/41 | 27/39/72/35 | 4/33/27/20/5 |
+| 2: goud-trend, en Azië + BTC | 59% | 56% | 89% | 52% | 57/55/89/51 | 50/56/78/52 | 32/54/71/43/14 |
+| 2: goud, en goud-trend + BTC | 57% | 53% | 91% | 53% | 44/48/84/53 | 58/51/84/51 | 19/56/68/37/1 |
+| 3: goud, goud-trend + BTC, en Azië + BTC | 66% | 54% | 95% | 56% | 54/49/93/55 | 65/51/86/54 | 38/60/83/45/15 |
+| 4: het beste viertal achteraf | 63% | 64% | 97% | 86% | | | |
+
+- **Geen enkel stel haalt 85% in elk jaar**, ook niet met vier rekeningen en achteraf kiezen. Twee rekeningen brengen het zwakste jaar van 41% naar 52–53%, en alle vier de metingen gaan omhoog.
+- **Maar alleen samen met het risicoplan van ronde 103** (sneller, meer risico; Cas koos daar niet voor). Zonder dat plan blijft het zwakste jaar bij twee rekeningen 39–40% en bij drie 45%. Eén rekening mét plan: 56/43/89/37, zwakste jaar 37%.
+- Het kost ook twee of drie keer inschrijfgeld, en per rekening slaagt het minder vaak (46–55%). Vier keer dezelfde tactiek helpt niet: die slagen en falen samen.
+- FTMO staat meerdere rekeningen toe tot samen 400.000 dollar per handelaar en per strategie. Tegengestelde posities tussen rekeningen mogen niet. Het kantoor stuurt nu één MT5-rekening aan. Niet gebouwd.
+
+**C. Afgewezen.** Indexen (US100 en US500, 96-uurs uitbraak) leken in 2026 goed (70 van 183), maar halen op 2018–2022 maar 20/2/6/11/2. Valuta: 0/25/35/29/47, en met het risicoplan 11% kwijt. Startmaand of seizoen kiezen: geen vast verschil.
+
+**Grenzen.** De nieuwslijst is echt tot april 2025. Het leergeheugen begint in de proef elke fase leeg. Verschillen van een paar starts zijn toeval. De echte toets blijft de demo.

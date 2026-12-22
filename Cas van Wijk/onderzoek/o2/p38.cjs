@@ -97,7 +97,9 @@ const remF=(b,target)=>{const R=(target===5?c.b2:c.b1)||[.7,.4,.25,c.rn??.1];ret
 if(c.leer){const Q=require('./p103.cjs'),X=Q.dagen({P,phase,sh,k0:at(Date.UTC(JR[0],0,2)),tEnd:Math.min(endT,Date.UTC(JR.at(-1)+1,0,1)),opts:{r:1,cost:c.cost,eqCap:c.cap}});if(c.leer.dagen)require('fs').writeFileSync(c.leer.dagen,JSON.stringify(X));for(const L of [].concat(c.leer.L)){const t=Q.leer(X,{L,D:c.D,later:c.leer.later});require('fs').writeFileSync(c.leer.uit+'-L'+L+(c.leer.later?'a'+c.leer.later:'')+'.json',JSON.stringify(t));console.log('dagen',X.length,'uit vorm',X.filter(x=>!x.s).length,'gem. per dag',(X.reduce((q,x)=>q+x.ret,0)/X.length*1e4).toFixed(1)+'bp','L',L,'waarde uit/in vorm',t.waarde.map(v=>v.toFixed(3)).join('/'))}process.exit()}
 // {jaar} in de bestandsnaam = een eigen tabel per startjaar (geleerd zonder dat jaar).
 const stJ={},ST=c.stuur?.includes('{jaar}')?x=>{const y=new Date(startT).getUTCFullYear();return (stJ[y]??=require('./p103.cjs').stuur(c.stuur.replace('{jaar}',y)))(x)}:c.stuur?require('./p103.cjs').stuur(c.stuur):c.regel?require('./p103.cjs').regel(c.regel):null;
-const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true,one:!!c.one,wk:c.wk,wkDicht:c.wkDicht};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t,eqNow})=>{const nw=nwF(t);if(!nw)return 0;if(ST)return nw*ST({eq:eqNow(),target,left,el:(t-startT)/DAY,s:sh.get(Math.floor(t/DAY))===0?0:1});const rm=nw*volF(t)*(c.rem?remF(c.one&&c.trail!==0?100+bal-Math.max(100,o._hb??100):bal,target):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return o};
+// Ronde 106: prak={...} bootst het echte kantoor na (hele loten, leerfilter, nieuws, stilstand, kijkmomenten). Zie praktijk.cjs.
+const PR=c.prak?require('./praktijk.cjs').maak({...c.prak,oud:c.oud},mk):null;
+const mko=()=>{const o={skip,events,netRisk:c.netRisk,lock:c.lock,quarterTarget:c.quarterTarget,quarterCap:c.quarterCap,r:c.r,r2:c.r2,cost:c.cost,strictDays:c.strictDays===true,one:!!c.one,wk:c.wk,wkDicht:c.wkDicht};if(c.cap)o.eqCap=c.cap;if(c.fixedBudget)o.fixedBudget=true;o.sz=({bal,target,left,t,eqNow})=>{const nw=nwF(t);if(!nw)return 0;if(ST)return nw*ST({eq:eqNow(),target,left,el:(t-startT)/DAY,s:sh.get(Math.floor(t/DAY))===0?0:1});const rm=nw*volF(t)*(c.rem?remF(c.one&&c.trail!==0?100+bal-Math.max(100,o._hb??100):bal,target):1)*shF(t)*(c.fixedBudget?Math.min(1,100/bal):1);if(!c.a||rm<1)return rm;const prog=((target===5?10:0)+bal-100)/15,tf=1-left/c.D;return Math.min(c.mx,1+c.a*Math.max(0,tf-prog))};return PR?PR.zet(o):o};
 if(c.ledger){
  require('./p81.cjs').ledger(P,at,mko,endT,c);
  process.exitCode=0;
@@ -117,8 +119,9 @@ if(c.na){for(const y of JR){const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31)
 // Ronde 99: hz=[365,730,1095] telt per termijn hoeveel starts binnen zoveel dagen slagen (D = langste termijn).
 const HZ=c.hz?JR.map(()=>c.hz.map(()=>0)):null;
 const Q=c.starts||61;// starts=N: dichter startrooster per jaar
+const VEC=c.vec?{}:null;// Ronde 106: vec=bestand schrijft per jaar een teken per start: 1 = geslaagd, 0 = tijd op, x = rekening kwijt
 const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of JR){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0,n=0;const why={};if(c.wkStat)WS={wk:0,laag:[],eind:[]};peaks=c.peaks?[0,0,0,0]:undefined;
- for(let q=0;q<Q;q++){const t0=a+Math.round((b-a)/DAY*q/(Q-1))*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);if(HZ&&r.ok)c.hz.forEach((h,i)=>{if(r.d<=h)HZ[JR.indexOf(y)][i]++});
+ for(let q=0;q<Q;q++){const t0=a+Math.round((b-a)/DAY*q/(Q-1))*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);if(VEC)VEC[y]=(VEC[y]||'')+(r.ok?1:/max|dag/.test(r.why)?'x':0);if(HZ&&r.ok)c.hz.forEach((h,i)=>{if(r.d<=h)HZ[JR.indexOf(y)][i]++});
  if(c.trace){console.log(JSON.stringify({t0,ok:r.ok,why:r.why,events}));events=undefined}
  if(!r.ok)why[r.why]=(why[r.why]||0)+1;all++;if(r.ok)ok++;else if(/max|dag/.test(r.why))ver++}okA+=ok;mn=Math.min(mn,ok);out.push(y+' '+ok+(c.startIf?'/'+n+' ('+Math.round(ok/n*100)+'%)':''));if(c.why)console.log(y,JSON.stringify(why));if(WS){WS.laag.sort((p,q)=>p-q);console.log('WS',JSON.stringify({y,ok,weg:Object.entries(why).filter(([k])=>/max|dag/.test(k)).reduce((q,x)=>q+x[1],0),grens:+(WS.wk/Q).toFixed(2),diep10:+WS.laag[Math.round((Q-1)*.1)].toFixed(1),diep50:+WS.laag[(Q-1)>>1].toFixed(1),bijnaKwijt:WS.eind.filter(v=>v<92).length,eindMidden:+(WS.eind.sort((p,q)=>p-q)[WS.eind.length>>1]??0).toFixed(1)}))}
  if(c.audit){
@@ -128,6 +131,7 @@ const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of JR){const a=Date.UTC(y,0
   console.log(y,JSON.stringify({ok,why,peaks,jaar:x.res===0?+(audit.eq-100).toFixed(2):x.why,totExclusief:new Date(until).toISOString().slice(0,10)}));
  }
 }
+if(VEC)require('fs').writeFileSync(c.vec,JSON.stringify(VEC));if(PR&&c.prak.stat)console.log('praktijk',JSON.stringify(PR.T));
 if(HZ)console.log('binnen '+c.hz.join('/')+' dagen:',JR.map((y,i)=>y+' '+HZ[i].join('/')).join(' | '),'| samen',c.hz.map((h,i)=>(HZ.reduce((q,x)=>q+x[i],0)/all*100).toFixed(0)+'%').join('/'),'| verloren',(ver/all*100).toFixed(1)+'%');
 const k=Object.entries(c).filter(([x,v])=>v!==({ef:undefined,r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5})[x]).map(([x,v])=>x+'='+v).join(' ')||'basis';
 console.log(k.padEnd(34),'|',out.join(' | '),`| ${(okA/all*100).toFixed(0)}% · min ${mn} · verlies ${(ver/all*100).toFixed(1)}%`);
