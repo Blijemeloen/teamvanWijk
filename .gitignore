@@ -14,3 +14,7 @@
 .claude-flow/swarm/
 .claude-flow/agents/
 .claude/worktrees/
+
+# Ruflo policy receipts in subfolders (same rule as .claude-flow/.gitignore)
+**/.claude-flow/policy/state.json
+**/.claude-flow/policy/ledger-anchors.json
