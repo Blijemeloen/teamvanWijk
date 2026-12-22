@@ -131,6 +131,8 @@ Ronde 103 (1.3, 90 dagen): risicoplan per moment, berekend uit andere jaren (`o2
 
 Ronde 104 (vraag van Cas): opening range breakout met filters op goud, BTC en US100, 990 varianten. Geen enkele haalt de eis op de oude jaren.
 
+Ronde 105 (vraag van Cas): orderflow sniping op BTC, ETH, goud en de Nasdaq-future (echte trades, orderboek, Shanghai-goud, posities van gewone accounts). Geen enkele instapregel haalt de eis, ook niet op de Nasdaq. In 1.3 komt het zwakste jaar hoogstens van 41% op 44%. Er is niets ingebouwd. Volglijst: geen Azië-instap op Chinese feestdagen en koopdruk vóór een BTC-instap. Zie `info/ronde105-orderflow.txt`, code in `flow/`.
+
 ## 7. Volgende stap (open)
 
 **Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? Het oudere plan hieronder is achterhaald door ronde 99.

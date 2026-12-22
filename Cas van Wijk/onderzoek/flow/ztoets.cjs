@@ -1,0 +1,11 @@
+// Ronde 105 M en O: de handelsregel van L (flow/massa.cjs) op een kant-en-klare z-reeks uit flow/zreeksen.py (csv: t = begin van de balk in UTC, dan één of meer z-waarden).
+// node flow/ztoets.cjs <munt> <z.csv> <1 = mee met z | -1 = tegen z> <eerste jaar> <laatste jaar> [kolom [thr stop max uit]] ; TVW_FLOW = map met <munt>_M5.csv
+const fs=require('fs'),M=require('../scalp/motor.cjs'),{laad}=require('./flow.cjs'),{signalen}=require('./massa.cjs');const [n,f,kant,van,tot,kol,thr1,stop1,max1,uit1]=process.argv.slice(2);
+if(!['1','-1'].includes(kant)||!(+van<=+tot))throw Error('gebruik: munt z.csv 1|-1 van tot [kolom [thr stop max uit]]');
+const R=fs.readFileSync(f,'latin1').trim().split('\n'),kop=R[0].startsWith('t,')?R.shift().split(',').slice(1):null,Z=new Map(R.map(l=>{const x=l.split(',');return [+x[0],x.slice(1).map(v=>v===''?NaN:+v)]})),K=Z.values().next().value.length,naam=k=>kop?.[k]||'kolom '+k;
+const mk=laad(n),a=Date.UTC(+van,0,1),e=Date.UTC(+tot+1,0,1),ys=[];for(let y=+van;y<=+tot;y++)ys.push(y);const U=[];
+for(const k of kol!=null?[+kol]:Array.from({length:K},(_,i)=>i)){const z=Float64Array.from(mk.B,b=>{const v=Z.get(b.u);return v?-kant*v[k]:NaN});
+ for(const thr of thr1?[+thr1]:[1,1.5,2,2.5])for(const stop of stop1?[+stop1]:[1.5,3])for(const [max,uit] of max1?[[+max1,+uit1]]:[[24,1],[8,0],[4,0]]){const o=signalen(mk,z,{thr,stop,max,uit}),r={};for(const c of ['nul','high','x3'])r[c]=M.run(mk,o,c).filter(q=>q.t>=a&&q.t<e);
+  U.push({k,thr,stop,max,uit,nul:M.stat(r.nul),h:M.stat(r.high),x:M.stat(r.x3),bp:r.high.reduce((s,q)=>s+q.bp,0)/(r.high.length||1),j:ys.map(y=>M.stat(r.high,[y]).m)})}}
+U.sort((p,q)=>q.h.t-p.h.t);console.log(n,f.split('/').at(-1),kant==='1'?'mee':'tegen',van+'-'+tot,'varianten',U.length,'| winst zonder kosten',U.filter(u=>u.nul.m>0).length,'hoog',U.filter(u=>u.h.m>0).length,'x3',U.filter(u=>u.x.m>0).length,'| t>=3, x3 en alle jaren positief',U.filter(u=>u.h.t>=3&&u.x.m>0&&u.j.every(v=>v>0)).length);
+for(const u of U.slice(0,10))console.log(' ',naam(u.k).padEnd(12),`z${u.thr} stop${u.stop} ${u.uit?'z=0/'+u.max+'u':'vast '+u.max+'u'}`.padEnd(21),'n',String(u.h.n).padStart(5),'zonder',u.nul.m.toFixed(3),'t',u.nul.t.toFixed(1),'hoog',u.h.m.toFixed(3),'t',u.h.t.toFixed(2),`(${u.bp.toFixed(1)}bp)`,'x3',u.x.m.toFixed(3),'jaar',u.j.map(v=>v.toFixed(3)).join('/'));
