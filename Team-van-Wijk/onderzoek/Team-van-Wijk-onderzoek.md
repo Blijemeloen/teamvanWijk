@@ -614,3 +614,16 @@ Vanuit concept-78 met `node zone166.cjs > zone166.txt`. Nieuwe hypothese op best
 
 ## Ronde 167 — XAU zones en bevestiging (concept)
 In concept-78 met `node beheer167.cjs > beheer167.txt`. Zelfde instappen, stop naar instapprijs vanaf volgende candle na een M5-slot op minstens één stopafstand winst na de instapbalk. Kosten blijven. Controle `node zone166.cjs | cmp zone166.txt -` identiek. High M15 limiet −8,99 naar −4,82R, M30 limiet +2,65 naar +1,74R en H1 markt alle 33 gelijk. Bij zwaardere kosten M30 limiet −0,01 naar −1,85R. Geen algemene verbetering. Geen handelswijziging.
+
+## Ronde 168 — New York EMA 12 op goud (concept)
+In concept-78 met `node ny168.cjs > ny168.jsonl`. XAU MT5 M5 3 januari 2023 t/m 18 december 2026. A gebruikt het slot van 09.30–09.35 New York tegenover EMA12 inclusief dit slot, instap volgende open, servertijd EU +2/+3 volgens mkt.cjs. Eigen invulling van onvolledige videoregels met Wilder ATR14, stop 8 ATR vanaf fill, na elk slot alleen aanscherpen tot 8 actuele ATR van liquidatiekoers. Eén positie, ook over nacht en weekend. B vereist gelijkgerichte laatste afgesloten H1 en H4 (slot versus open). C benadert vraag/aanbod met uitersten van de volledige vorige handelsdag (maandag kijkt naar vrijdag), laatste uur door één grens en terug binnen bij signaal. D vereist stijgende ATR over een uur, slot buiten voorafgaande 12 balken en bevestiging door EURUSD minus USDJPY relatieve uurbeweging op dezelfde servertijd (proxy, geen DXY). Geen vervangende prijzen.
+
+281338 balken, 975/1024 volledige dagen, 11 ontbrekende weekdagen incl. mogelijke feestdagen. Vier dagen zonder bruikbaar openingsmoment, 92 van 1020 zonder dollarvergelijking. FX eindigt 12 augustus 2026, daarna geen D-instap. Alle goudprijzen voeden indicatoren. Kosten uit motor en mkt met barspread, slip, commissie en swapconventie. Theoretische omvang op fill, 0,90% van start inclusief commissie en geplande slippage op de stop (exclusief swaps en gaps). Geen tick-, lotstap- of demobevestiging. Verliescontrole op intraday equity tot stop, dagreset op serversaldo. Fases 10 en 5 procent, elk vier instapdagen en vlak, fase 2 volgende dag, samen 90 kalenderdagen. 61 starts per jaar volgens motor. Doorlopende maand- en jaarproef zonder accountstop, inclusief open resultaat, december 2026 partieel buiten maandstatistiek. 47 maanden inclusief januari 2023 vanaf eerste koers. Alle maandcijfers in JSONL.
+
+High A/B/C/D elk 0/244. A 13 totale verliesgrenzen, 226 keer tijd fase 1 en 5 keer tijd fase 2. B/C/D ieder 244 keer tijd fase 1. Geen daglimiet geraakt. Jaarpercentages 2023–26 en verliesmaanden / maanden vanaf 5%:
+- A 552 instappen, −0,54 / −1,73 / −10,34 / −3,69. 25 / 2.
+- B 335 instappen, −5,70 / −1,29 / −4,30 / −10,54. 29 / 0.
+- C 85 instappen, −2,26 / −2,13 / −3,44 / +0,16. 28 / 0.
+- D 122 instappen, −1,38 / −3,36 / +0,13 / +2,96. 27 / 0. Laatste jaar beperkte dekking.
+
+Geen behoud na slagen meetbaar. Afzonderlijke 39 overlappende 365-dagenvensters elke 28 dagen, uitval zonder/met volledige winstafroming bij maandwisseling indien vlak A 10/14, B 9/16, C 0/0, D 0/0. Stilstand bij ontbrekende koersen kan behoud flatteren. Ook x3, tussenrooster, 7 en 9 ATR en A een uur eerder/later nul geslaagd. Geen onafhankelijke blinde toets. Alle vier afgewezen voor de challenge. Geen EA-wijziging.
