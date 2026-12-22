@@ -127,3 +127,33 @@ Map `../forex-geheugen/`. Start op de pc met `START.cmd`, naast MT5 met de EA Te
 | Eén keer na ruim drie maanden | 56–83% | 70–84% | 194 van 207 |
 
 - **Later te toetsen:** het logboek van het programma (`%LOCALAPPDATA%\ForexGeheugen\logboek.json`) is een echte test vooraf. Vergelijk na circa drie maanden de verse orderblocks met de 55,2% hierboven.
+
+## Ronde 101: 1:3 met Fibonacci, los en samen met het geheugen
+
+Vraag van Cas (22 december 2026): de koers live volgen met het geheugen en dan handelen met ongeveer 1:3 en Fibonacci-regels. Kan dat goed gaan?
+
+### Wat er al bekend was
+
+- Tsinaslanidis, Guijarro en Voukelatos (2022): 160 aandelen, 1968–2019. De prijs draaide op Fibonacci-niveaus even vaak als op willekeurige niveaus, en een handelsregel erop verdiende niet meer.
+- Forexop (2016): 9 dollarparen, 2003–2016, 40.243 terugbewegingen. Fibonacci-niveaus vielen niet op tussen de prijzen ernaast.
+- Geen van beide test 1:3 samen met vaak bezochte niveaus of orderblocks. Dat doen we hier.
+
+### Vastgelegd vóór de uitkomsten
+
+- **Koersen, dag, ATR, kosten, sterk niveau en vers orderblock:** zoals in ronde 100 en in het programma forex-geheugen.
+- **Beweging:** van A naar B. A is de laatste bodem (of top) waarna de prijs minstens 0,5, 1 of 2 ATR draaide. B is de hoogste (laagste) prijs sindsdien, tot en met de vorige balk.
+- **Instap:** limietorder met de beweging mee als de prijs 38,2%, 50%, 61,8% of 78,6% is teruggelopen. Eén trade per A.
+- **Stop:** *begin* = 0,05 ATR voorbij A. *Krap* = 0,05 ATR voorbij het volgende Fibonacci-niveau (38,2 → 50, 50 → 61,8, 61,8 → 78,6).
+- **Doel:** 3 keer de inzet. Raakt één balk stop en doel, dan telt de stop. Na 30 handelsdagen dicht op de koers van dat moment.
+- **Filters:** geen; met de trend van 20 dagen mee; instap op een sterk niveau; instap in een vers, sterk orderblock.
+- **Zonder Fibonacci:** aankomst op een sterk niveau of vers, sterk orderblock, limiet op het niveau, stop 0,25, 0,5 of 1 ATR erachter, doel 3 keer de inzet.
+- **Aantal toetsen:** 3 bewegingen × 7 × 4 filters + 6 = 90.
+- **Hoofdregels, vooraf gekozen voor het verslag:**
+  - H1: beweging van 1 ATR, instap 61,8%, stop voorbij A, doel 1:3.
+  - H2: H1, maar alleen als de instap op een sterk niveau of in een vers orderblock ligt (Fibonacci + geheugen).
+  - H3: sterk niveau zonder Fibonacci, stop 0,5 ATR, doel 1:3.
+  - H4: vers orderblock zonder Fibonacci, stop 0,5 ATR, doel 1:3.
+- **Nodig bij 1:3:** 25% winnaars plus de kosten, dus (1 + kosten als deel van de inzet) / 4.
+- **Eis:** gelijk aan ronde 100. Kiezen op EURUSD, USDJPY, EURJPY, GBPUSD, GBPJPY in 2005–2022: t ≥ 3 bij hoge kosten, beide helften positief, x3 positief. Daarna positief in beide controles: dezelfde paren 2023–2026, en de vijf andere paren.
+- **Controle A, is 61,8 bijzonder?** Dezelfde regel als H1 voor elke terugloop van 30% tot en met 90%, in stappen van 1%. Fibonacci is alleen bijzonder als 38,2, 50, 61,8 en 78,6 duidelijk boven hun buren uitsteken.
+- **Controle B, rekenmethode:** kunstmatige koersen moeten ongeveer 25% winnaars geven.
