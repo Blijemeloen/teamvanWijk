@@ -1,4 +1,4 @@
-// V27.45: kopje Controle met demo-meter, noodstop, nieuwsagenda en controle. Hoort bij Team-van-Wijk.html en hulp.cjs.
+// Kopje Controle met demo-meter, noodstop, nieuwsagenda en controle. Hoort bij Team-van-Wijk.html en hulp.cjs.
 (() => {
   document.head.append(node("style", {}, `
 .noodstop{min-height:40px;padding:0 13px;border-radius:7px;font-size:.86rem;font-weight:720;background:#a3242b;color:#fff;border:1px solid #d5484f;white-space:nowrap}
@@ -194,15 +194,33 @@
       uit = await tvwBridge("controle", undefined, { signal: AbortSignal.timeout(30000) });
       const regel = (naam, stand, t, doe) => uit.regels.push({ naam, stand, tekst: t, doe }), pakket = tvwLive.config?.strategies || [], prof = tvwFundedProfile || {}, regels = tvwFundedRules(prof);
       const met13 = pakket.includes(tvwChalPack13), markten = tvwLive.config?.markets || [];
+      const term = await tvwReadTerminal(), pct = n => nl(n, 2) + "%";
       regel("Tactiek", met13 ? "goed" : "let", met13 ? "1.3 is aangevinkt." : "1.3 is niet aangevinkt.", met13 ? "" : "Kies hem bij Overzicht > Live > Strategieën.");
       if (met13) {
         const mist = ["XAU/USD", "BTC/USD"].filter(x => !markten.includes(x));
         regel("Markten voor 1.3", mist.length ? "let" : "goed", mist.length ? mist.join(" en ") + " staat niet aan." : "Goud en bitcoin staan aan.", mist.length ? "Vink hem aan bij Overzicht > Live > Markten." : "");
+        const s = tvwLive.session, loopt = s?.active || s?.wacht || tvwElders, c = (loopt ? s : tvwLive)?.config || {}, anders = [
+          !c.auto && "automatisch traden staat uit", c.interval > 60 && "kijkt maar elke " + nl(c.interval / 60, 0) + " minuten", c.open < 8 && "hooguit " + c.open + " trades tegelijk",
+          c.total < 20 && "hooguit " + c.total + " trades per dag", c.losses < 10 && "stopt na " + c.losses + " verliezen", c.cooldown > 0 && c.cooldown + " minuten pauze na een trade", !c.doorlopend && term?.demo !== false && "loopt niet vanzelf door"].filter(Boolean);
+        regel("Instellingen van de sessie", anders.length ? "let" : "goed", anders.length ? "Wijkt af van de test: " + anders.join(", ") + "." : "Zoals in de test.", anders.length ? (loopt ? "Stop de sessie bij Overzicht > Live, klik" : "Klik bij Overzicht > Live") + " op ‘Zet alles goed voor 1.3’ en start " + (loopt ? "hem opnieuw." : "de sessie.") : "");
         const goed = [5, 10].includes(+regels.target) && prof.start > 0;
         regel("Fase en startsaldo", goed ? "goed" : "let", goed ? "Doel " + regels.target + "% vanaf " + nl(prof.start, 0) + "." : "Doel of startsaldo ontbreekt.", goed ? "" : "Vul bij Funded FTMO 2-Step, de fase en je startsaldo in. Anders rekent 1.3 voorzichtiger en werkt de stop bij het doel niet.");
-        const f = await tvwUpdateShadow(await tvwLoadGoldLong());
+        const vermogen = term?.equity, scheef = goed && vermogen > 0 && Math.abs(vermogen / prof.start - 1) > .13;
+        if (scheef) regel("Startsaldo en MT5", "let", "Bij Funded staat een startsaldo van " + nl(prof.start, 0) + ", maar MT5 heeft nu " + nl(vermogen, 0) + " " + term.currency + ".", "Vul bij Funded het startsaldo van deze rekening in. De rem en het plafond rekenen daarmee.");
+        const goud = await tvwLoadGoldLong();
+        const f = await tvwUpdateShadow(goud);
         regel("Filter van 1.3", f.ok === null ? "let" : "goed", f.ok === null ? "Kan niet rekenen: " + f.reason + ". 1.3 gebruikt daarom half risico." : f.ok ? "Vol risico." : "Half risico, want de resultaatlijn staat onder haar gemiddelde. Dat hoort zo.", "");
+        // Kleinste lot bij de stop van de trend: 3 keer het gemiddelde uurbereik.
+        const lot = [["Goud", "XAU/USD", goud?.H1], ["bitcoin", "BTC/USD", tvwBtcLong?.H1]].map(([naam, m, h]) => [naam, h?.length ? tvwLotUnit(m, 3 * tvwH1Atr(h), term) : null]).filter(x => x[1]);
+        if (lot.length) {
+          const groot = lot.filter(x => x[1] > tvwLotMax);
+          regel("Kleinste lot", groot.length ? "fout" : "goed", lot.map(([naam, u]) => naam + " " + pct(u)).join(", ") + " risico per 0,01 lot.", groot.length ? "Boven 0,90% plaatst het kantoor geen order. Deze rekening is daar te klein voor." : "");
+        }
+        // Grootste lot: de Azië-trade heeft de kleinste stop. De EA laat standaard hooguit 1 lot goud toe (MaxLots).
+        const een = goud?.H1 ? tvwLotUnit("XAU/USD", tvwFundRows(goud.H1, goud.M15).at(-1)?.s.dist, term) : null, lots = een ? .8 / een * tvwLotMin : 0;
+        if (lots > 1) regel("Grootste lot", "let", "De Azië-trade wil op deze rekening tot " + nl(lots, 1) + " lot goud.", "Zet MaxLots bij de Inputs van TeamVanWijk op 5. Anders wordt die trade kleiner dan in de test. Staat hij al op 5, dan is het goed.");
       }
+      regel("Leren van trades", tvwSettings.leerVast ? "let" : "goed", tvwSettings.leerVast ? "Grijpt in bij 1.0 tot en met 1.3. In de test zakte 1.3 daardoor van 53% naar 40% geslaagde starts." : "Kijkt bij 1.0 tot en met 1.3 alleen mee, zoals in de test.", tvwSettings.leerVast ? "Zet het vinkje uit bij Overzicht > Live > Leren van trades." : "");
     } catch (e) { tekst = "Controleren lukte niet: " + e.message; }
     bezig = false; controleDeel(uit, tekst);
   }

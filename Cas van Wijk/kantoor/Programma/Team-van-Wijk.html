@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.45</title>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.46</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <style>@font-face {
   font-family: Inter;
@@ -9953,6 +9953,7 @@ const tvwFundParts=[tvwFundAsia,tvwFundTrend,tvwFundBtc];
 // V27.36 (onderzoek ronde 14): 0,50%, noodrem ×0,1 vanaf 6% onder de start, goud-eenheden elke 1× ATR48, BTC 3 eenheden.
 const tvwFundRisk=.6, tvwFundSteps=[[.5,.7],[2,.4],[4,.25],[6,.1]];
 // V27.41 (onderzoek ronde 16): plafond op het geld dat nog tot de stops openstaat (incl. open winst): 4,5% van het vermogen × remfactor.
+// V27.46 (ronde 106): de challenge-tactieken 1.1 t/m 1.3 zijn getest met een vast plafond van 4,5%, zonder remfactor. Funded 1.0 houdt de remfactor.
 const tvwFundCap=4.5;
 // Tactiek 1.3: fase uit het FTMO-profiel (doel 10% = fase 1, 5% = fase 2). Onbekend doel: voorzichtig 0,80%.
 const tvwChalRisk=.7, tvwChalPhaseRisk=()=>+tvwFundedRules(tvwFundedProfile||{}).target===10?1:.8;
@@ -10019,7 +10020,7 @@ const tvwFundBrakeFactor=(balance,start)=>{if(!(start>0)||!Number.isFinite(balan
 // Per positie de nieuwe stop als het totaal boven het plafond komt: elke afstand tot de stop × (plafond / totaal). Alleen strakker.
 function tvwFundCapStops(positions,equity,balance,start){
   const own=positions.filter(p=>tvwFundParts.includes(p.strategy)&&p.sl>0&&Number.isFinite(p.slMoney)&&Number.isFinite(p.pnl)&&p.price>0);
-  const risk=p=>Math.max(0,p.pnl-p.slMoney),open=own.reduce((q,p)=>q+risk(p),0),cap=tvwFundCap/100*equity*tvwFundBrakeFactor(balance,start);
+  const risk=p=>Math.max(0,p.pnl-p.slMoney),open=own.reduce((q,p)=>q+risk(p),0),cap=tvwFundCap/100*equity*(tvwFundMode==="challenge"?1:tvwFundBrakeFactor(balance,start));
   const out=new Map();if(!(equity>0)||!(open>cap))return {open,cap,out};
   const f=cap/open;for(const p of own){const d=p.side==="LONG"?1:-1,dist=(p.price-p.sl)*d;if(dist>0&&risk(p)>0)out.set(p.id,p.price-d*dist*f);}
   return {open,cap,out};
@@ -10353,8 +10354,11 @@ function tvwFundTry(M15,k,dir,dist){
 }
 // Alle signaaldagen met proefuitkomst van beide richtingen (mee/tegen). Alleen gegevens die op dat moment bekend waren.
 function tvwFundRows(H,M15){
-  const S=tvwFundStats(H),i15=new Map(M15.map((b,k)=>[b.t,k])),rows=[];
-  for(const x of S.days){if(!tvwFWeekday(x))continue;const s=tvwFundSignal(H,M15,S,x,i15);if(!s||!s.dir||s.tE==null)continue;const k=i15.get(s.tE);if(k==null)continue;
+  const S=tvwFundStats(H),i15=new Map(M15.map((b,k)=>[b.t,k])),rows=[],straks=M15.length?M15.at(-1).t+900000:0;
+  for(const x of S.days){if(!tvwFWeekday(x))continue;const s=tvwFundSignal(H,M15,S,x,i15);if(!s||!s.dir||s.tE==null)continue;const k=i15.get(s.tE);
+    // V27.46: valt het instapmoment precies op 02:00 UTC, dan is die kwartiercandle er nog niet. Tot en met V27.45 viel het signaal dan weg (ongeveer 1 op de 5 dagen).
+    // Het signaal van vandaag telt nu mee. De proefuitkomst volgt zodra de candles er zijn.
+    if(k==null){if(s.tE===straks)rows.push({d:x,t:s.tE,s,a:{R:0,end:Infinity},b:{R:0,end:Infinity}});continue;}
     rows.push({d:x,t:M15[k].t,s,a:tvwFundTry(M15,k,s.dir,s.dist),b:tvwFundTry(M15,k,-s.dir,s.dist)});}
   return rows;
 }
@@ -10369,7 +10373,9 @@ function tvwFundPick(rows,d){
 let tvwGoldLong=null;
 async function tvwLoadGoldLong(force=false){
   if(!tvwLocal)return null;
-  if(!force&&tvwGoldLong&&Date.now()-tvwGoldLong.loaded<300000)return tvwGoldLong;
+  // V27.46: tussen 02:00 en 02:15 UTC telt elke minuut voor het Azië-signaal. Kijk dan elke ronde tot de candle van 02:00 er is.
+  const nu=Date.now(), min=nu%tvwFD/60000, wacht=min>=120&&min<135&&tvwGoldLong?.H1.at(-1)?.t!==Math.floor(nu/tvwFD)*tvwFD+tvwFH;
+  if(!force&&tvwGoldLong&&!wacht&&nu-tvwGoldLong.loaded<300000)return tvwGoldLong;
   try{const r=await tvwRequest("/tvw/gold-history",{signal:AbortSignal.timeout(8000)});
     if(r&&Array.isArray(r.H1)&&Array.isArray(r.M15)){const key=(r.H1.at(-1)?.t||0)+":"+r.H1.length+":"+r.M15.length;
       tvwGoldLong={...r,loaded:Date.now(),key,rows:tvwGoldLong?.key===key?tvwGoldLong.rows:tvwFundRows(r.H1,r.M15)};}}catch{}
@@ -10379,8 +10385,18 @@ async function tvwLoadGoldLong(force=false){
 function tvwFundOwn(market,name){return (tvwPortfolio?.positions||[]).filter(p=>p.market===tvwKey(market)&&p.strategy===name);}
 function tvwFundBlocked(market,name,since){
   if((tvwPortfolio?.positions||[]).some(p=>p.market===tvwKey(market)&&(!p.strategy||!tvwProvenTactics.includes(p.strategy))))return "Er loopt een handmatige of onbekende positie op "+market+".";
-  if((tvwLearning||[]).some(x=>x.market===market&&x.strategy===name&&x.at>=since))return "Voor dit onderdeel is dit uur al een order verstuurd.";
+  // V27.46: een order die MT5 weigert of te laat oppakt mag het in hetzelfde uur nog twee keer proberen.
+  const sent=(tvwLearning||[]).filter(x=>x.market===market&&x.strategy===name&&x.at>=since);
+  if(sent.length>=3||sent.some(x=>!x.final||x.position))return "Voor dit onderdeel is dit uur al een order verstuurd.";
   return "";
+}
+// V27.46 (onderzoek ronde 106): goud ligt elke dag stil van 17:00 tot 18:00 New York en in het weekend. De test stapt ook in het eerste uur daarna in,
+// op het niveau van het laatste uurslot. Het kantoor wachtte dan nog een uur. Dat kostte vooral in 2023 veel (28% van de starts geslaagd in plaats van 41%).
+function tvwFundFresh(market,close,at){
+  if(at-close<tvwFH)return true;
+  if(market!=="XAU/USD")return false;
+  const c=tvwMins(tvwNY,close),n=tvwMins(tvwNY,at);
+  return c.min===1020&&n.min>=1080&&n.min<1140&&(c.day==="Fri"?n.day==="Sun"&&at-close<3*tvwFD:at-close<2*tvwFH);
 }
 // Trend-onderdelen (goud 48 uur, BTC 96 uur): koop zodra de koers het hoogste punt van de laatste N uur raakt.
 // Extra eenheid telkens als de koers stap × ATR48 boven de vorige instap komt. Stop 3× ATR48 onder het instapniveau.
@@ -10390,7 +10406,7 @@ function tvwFundTrendSetup(bars,market,at,price,name){
   const h=bars.H1||[];
   if(h.length<Math.max(p.n,p.x,48)+1)return {state:"GEEN DATA",reason:"Minstens "+(Math.max(p.n,p.x,48)+1)+" afgesloten uurcandles nodig."};
   const last=h.at(-1),close=last.t+tvwFH;
-  if(at-close>=tvwFH)return {state:"KLAARZETTEN",reason:"Wacht op het volgende uurslot."};
+  if(!tvwFundFresh(market,close,at))return {state:"KLAARZETTEN",reason:"Wacht op het volgende uurslot."};
   const atr=tvwH1Atr(h),own=tvwFundOwn(market,name);
   if(own.length>=p.units)return {state:"NIET",reason:"Alle "+p.units+" eenheden lopen al."};
   const level=own.length?Math.max(...own.map(x=>x.entry))+p.step*atr:Math.max(...h.slice(-p.n).map(b=>b.h));
@@ -10467,14 +10483,16 @@ const tvwPreset = ["XAU/USD","EUR/USD","GBP/USD"];
 const tvwSubstitutes = {"XAU/USD":"PAXG_USD","BTC/USD":"BTC_USD","ETH/USD":"ETH_USD"};
 // Grens voor het basisrisico per trade bij live op een eigen rekening. Funded/FTMO-keuzes blijven op 0,90%.
 const tvwMaxRisk=1.25;
-const tvwDefaultLive = { hours:24, interval:300, markets:["XAU/USD","BTC/USD","ETH/USD","US500","NAS100"], strategies:[tvwLivePack], auto:true, total:20, open:8, cooldown:0, repeat:false, losses:20 };
+const tvwDefaultLive = { hours:24, interval:60, markets:["XAU/USD","BTC/USD","ETH/USD","US500","NAS100"], strategies:[tvwLivePack], auto:true, total:20, open:8, cooldown:0, repeat:false, losses:20, doorlopend:true };
+// V27.46: alles goed voor tactiek 1.3 in een klik (kopje Live).
+const tvwGoed13={ hours:24, interval:60, markets:["XAU/USD","BTC/USD"], strategies:[tvwChalPack13], auto:true, total:50, open:10, cooldown:0, repeat:false, losses:20, doorlopend:true };
 const tvwRules = [
   "Handel alleen mee met de marktstructuur.",
   "Gebruik Fibonacci premium/discount: short boven 50%, long onder 50%, en 80% is extra sterk.",
   "Wacht tot de $$$-liquiditeit is gepakt. Stap in bij de supply- of demand-zone op H1/H4. De stop staat net voorbij de zone, het doel is de vorige bodem of top.",
   "Gebruik een vast risico van 1% of 2% en een R:R van minstens 1:2."
 ];
-let tvwSettings = { markets:tvwAll.slice(), risk:.6, risk06:true, top:3, training:true, mode:"auto",studyModel:"",studyAccount:"",teamStudy:false };
+let tvwSettings = { markets:tvwAll.slice(), risk:.6, risk06:true, top:3, training:true, mode:"auto",studyModel:"",studyAccount:"",teamStudy:false,leerVast:false };
 let tvwCompany = tvwRules.map((text,i)=>({id:"smc-"+i,type:"SMC-strategie",text}));
 let tvwLive = { config:{ ...tvwDefaultLive }, session:null };
 let tvwResults = {}, tvwFeed = {}, tvwCalendar = { at:0, events:[] };
@@ -10684,6 +10702,9 @@ function tvwLearnCheck(market,strategy,ctx,state){
     ...hits.map(r=>(r.scope==="*"?"alle strategieën verliezen vaker ":"vaker verlies ")+tvwLearnPhrase[r.feature](r.value))];
   return notes.length?{factor:.5,note:"Leren van trades: half risico · "+notes.join(" · ")}:{factor:1,note:""};
 }
+// V27.46 (onderzoek ronde 106): dit filter zat niet in de test van 1.0 t/m 1.3. Het pauzeert tactieken die vaak klein verliezen en zelden groot winnen.
+// Met dit filter slaagt 1.3 in 40% van de starts binnen 90 dagen in plaats van 53% (2018-2022: 12% in plaats van 18%). Daarom kijkt het daar standaard alleen mee.
+const tvwLearnWatch=name=>tvwFundParts.includes(name)&&!tvwSettings.leerVast;
 function tvwLossAnalysis(x,rows=[],rules=[]){
   const notes=[], ctx=x.ctx||{};
   for(const r of rules.filter(r=>(r.scope==="*"||r.scope===x.market+"|"+x.strategy)&&ctx[r.feature]===r.value))
@@ -10822,7 +10843,8 @@ function tvwLearnPanel(){
     if(!window.confirm("Eerdere trades van "+label+" niet meer meetellen? De trades blijven bewaard."))return;
     tvwLearnReset={...tvwLearnReset,[key]:Date.now()};await tvwDoc("leer-reset",tvwLearnReset);tvwRefresh("live");
   });
-  const rule=r=>node("p",{class:"small"},(r.scope.endsWith("|"+tvwManual)?"Let op ":r.action==="vermijd"?"Geen instap ":"Half risico ")+tvwLearnPhrase[r.feature](r.value)+(r.until?" tot "+tvwLearnDate(r.until):"")+
+  const watch=tvwFundParts.some(tvwLearnWatch);
+  const rule=r=>node("p",{class:"small"},(r.scope.endsWith("|"+tvwManual)||tvwLearnWatch(r.scope.split("|")[1])?"Let op ":r.action==="vermijd"?"Geen instap ":"Half risico ")+tvwLearnPhrase[r.feature](r.value)+(r.until?" tot "+tvwLearnDate(r.until):"")+
     " · "+r.n+" trades, samen "+tvwR(r.sum)+" · andere trades gemiddeld "+tvwR(r.restAvg));
   const general=state.rules.filter(r=>r.scope==="*"), losses=state.rows.filter(x=>x.R<0).slice(-8).reverse();
   return node("details",{class:"tvw-tile"},node("summary",{},"Leren van trades · "+state.rows.length+" gesloten"),
@@ -10831,11 +10853,13 @@ function tvwLearnPanel(){
       "Het team krijgt dit trackrecord mee bij elke beoordeling. "+
       "Je handmatige MT5-trades tellen mee als Handmatig, ook trades van andere EA's. Het kantoor kan die niet tegenhouden, maar waarschuwt bij een nieuwe trade in een situatie waarin je vaker verliest. "+
       "Hun risico is de eerste stop-loss die het kantoor ziet terwijl de trade openstaat. Zonder stop telt je gebruikelijke verlies als 1R (≈). Patronen over alle trades samen geven het kantoor half risico."),
+    node("label",{class:"check"},node("input",{type:"checkbox",checked:!watch,onchange:async e=>{tvwSettings.leerVast=e.target.checked;await tvwDoc("eigen",tvwSettings);tvwRefresh("live");}}),"Ook laten ingrijpen bij de tactieken 1.0 tot en met 1.3"),
+    node("p",{class:"small"},"Standaard uit. Bij 1.0 tot en met 1.3 leert het kantoor wel mee, maar het houdt geen trades tegen. In de test slaagde 1.3 met ingrijpen in 40% van de starts binnen 90 dagen en zonder ingrijpen in 53%."),
     tvwManualWarnings.length?node("h4",{},"Waarschuwingen bij handmatige trades"):null,
     ...tvwManualWarnings.map(w=>node("p",{class:"small"},tvwFormat(w.at)+" · "+w.text)),
     !state.rows.length&&node("p",{class:"small"},"Nog geen gesloten orders van dit kantoor op deze rekening."),
     ...state.groups.map(g=>node("section",{class:"tvw-tile"},
-      node("strong",{},g.market+" · "+g.strategy+" · "+(g.strategy===tvwManual?manualBadge[g.status]:badge[g.status]+(g.until?" tot "+tvwLearnDate(g.until):""))),
+      node("strong",{},g.market+" · "+g.strategy+" · "+(g.strategy===tvwManual?manualBadge[g.status]:tvwLearnWatch(g.strategy)?"Kijkt alleen mee"+(g.status==="pauze"||g.status==="proef"?" · verliespatroon":""):badge[g.status]+(g.until?" tot "+tvwLearnDate(g.until):""))),
       node("p",{class:"small"},g.n+" recente trades · "+g.wins+" winst · "+g.losses+" verlies · gemiddeld "+tvwR(g.avg)+" · samen "+tvwR(g.sum)+
         (g.status==="lerend"?" · nog "+(6-g.n)+" nodig voor een oordeel":"")),
       ...state.rules.filter(r=>r.scope===g.key).map(rule),
@@ -11155,6 +11179,7 @@ function tvwAnalyse(market, quote, at=Date.now(), selected=[]){
   out.strategies=assessments.map((x,i)=>{
     const name=tvwStrategies[i];
     const learn=tvwLearnCheck(market,name,tvwTradeContext({direction:x.sign>0?"LONG":x.sign<0?"SHORT":"",study,newsReduced},at),learnState);
+    if(tvwLearnWatch(name))return {...x,name,learn:{factor:1,note:learn.block||learn.factor<1?"Kijkt alleen mee · "+(learn.reason||learn.note):""}};
     return learn.block?{name,state:"NIET",reason:learn.reason}:{...x,name,learn};
   });
   out.study=study;
@@ -11203,7 +11228,7 @@ function tvwAnalyse(market, quote, at=Date.now(), selected=[]){
     trigger,
     "Spread "+price(spread)+" · "+tvwNumber(spreadRatio*100,1)+"% van de stopafstand, maximaal 15%",
     "Stopafstand "+tvwNumber(stopRatio,2)+"× H1 ATR, maximaal "+stopCap+"× · R:R na spread "+tvwNumber(rr,2)+", drempel "+(chosen.zone||chosen.zonePlan?"2,00":"1,50"),
-    "Kalender gecontroleerd "+tvwFormat(tvwCalendar.at)+" · geen hoog-impactbericht in het blokkeervenster"+(news.reduced?" · risico gehalveerd door aankomend nieuws":"")
+    "Kalender gecontroleerd "+tvwFormat(tvwCalendar.at)+" · geen hoog-impactbericht in het blokkeervenster"+(news.reduced&&!chosen.fund?" · risico gehalveerd door aankomend nieuws":"")
   ];
   const learned=chosen.learn||{factor:1,note:""};
   const startCapital=tvwFundedProfile?.start, balance=tvwLiveBalance();
@@ -11222,7 +11247,7 @@ function tvwAnalyse(market, quote, at=Date.now(), selected=[]){
   if(chosen.trailBrake>0)conditions.push(trailing?"Rem actief: saldo "+tvwNumber(balance,2)+" ligt meer dan "+tvwNumber(startCapital*chosen.trailBrake/100,2)+" ("+chosen.trailBrake+"% van de start) onder het hoogste saldo "+tvwNumber(high,2)+" · half risico":
     noBalance||(startCapital>0?"Rem: half risico zodra het saldo meer dan "+tvwNumber(startCapital*chosen.trailBrake/100,2)+" ("+chosen.trailBrake+"% van de start) onder het hoogste saldo "+tvwNumber(high,2)+" komt":"Rem uit: vul onder Funded je startkapitaal in"));
   if(learned.note)conditions.push(learned.note);
-  Object.assign(out,{direction,strategy:chosen.name,reason:chosen.reason,trigger,entry,stop,target,rr,riskFactor:(news.reduced?.5:1)*learned.factor*(braking?brakeFactor:trailing?.5:1)*(chosen.weight||1),baseRisk:chosen.baseRisk||0,daily:chosen.daily||"",validUntil:Math.min(at+600000,quote.time+900000),
+  Object.assign(out,{direction,strategy:chosen.name,reason:chosen.reason,trigger,entry,stop,target,rr,riskFactor:(news.reduced&&!chosen.fund?.5:1)*learned.factor*(braking?brakeFactor:trailing?.5:1)*(chosen.weight||1),baseRisk:chosen.baseRisk||0,daily:chosen.daily||"",validUntil:Math.min(at+600000,quote.time+900000),
     newsReduced:!!news.reduced,learnNote:learned.note,learnCtx:tvwTradeContext({direction,study,newsReduced:!!news.reduced},at),
     audit:{mode:"rules",decidedAt:at,quoteAt:quote.time,quoteSource:quote.source,direction,market,conditions,
       drawing:tvwDecisionDrawing(bars,chosen,{entry,stop,target})}});
@@ -11336,17 +11361,47 @@ if(tvwLocal){
  const bt=node("a",{href:"/backtest",target:"_blank",rel:"noopener",class:"secondary",style:"color:var(--green);font-weight:700;padding:8px;white-space:nowrap"},"Backtesten")
  actions?.prepend(bt)
 }
+// V27.46 (onderzoek ronde 106): MT5 rondt lots altijd af naar beneden. Op 10.000 dollar viel daardoor een groot deel van de trades van 1.0 t/m 1.3 weg:
+// 39% van de starts slaagde in plaats van 53%. Nu rondt het kantoor zelf af op het dichtstbijzijnde lot, nooit boven 0,90% risico.
+// Challenge (1.1 t/m 1.3): het kleinste lot vanaf een kwart ervan. Funded 1.0 pas vanaf de helft: met een kwart ging in 2021 een derde van de rekeningen verloren.
+const tvwLotMin=.01, tvwLotMax=.9;
+// Waarde van 1 dollar in de valuta van de rekening. Onbekend: null, dan verandert er niets.
+function tvwUsdIn(currency,quotes){
+  if(currency==="USD")return 1;
+  const mid=m=>quotes?.[m]?.bid>0?(quotes[m].bid+quotes[m].ask)/2:null;
+  const under={EUR:"EURUSD",GBP:"GBPUSD",AUD:"AUDUSD",NZD:"NZDUSD"}[currency], over={JPY:"USDJPY",CAD:"USDCAD",CHF:"USDCHF"}[currency];
+  return under?(mid(under)?1/mid(under):null):over?mid(over):null;
+}
+// Risico van het kleinste lot in % van het vermogen.
+function tvwLotUnit(market,dist,terminal){
+  const contract=terminal?.quotes?.[tvwKey(market)]?.contract, fx=tvwUsdIn(terminal?.currency,terminal?.quotes);
+  return contract>0&&fx>0&&terminal?.equity>0&&dist>0?tvwLotMin*contract*dist*fx/terminal.equity*100:null;
+}
+function tvwLotRisk(result,terminal,wanted){
+  const unit=tvwFundParts.includes(result.strategy)?tvwLotUnit(result.market,Math.abs(result.entry-result.stop),terminal):null;
+  if(!unit)return {risk:wanted};
+  const top=Math.min(tvwLotMax,terminal.maxRisk||tvwLotMax), pct=x=>tvwNumber(x,2).replace(".",",")+"%";
+  let n=Math.min(Math.floor(wanted/unit+.5),Math.floor(top/unit+1e-9));
+  if(n<1&&unit<=top&&wanted>=(tvwFundMode==="challenge"?.25:.5)*unit)n=1;
+  if(n<1)return {skip:"Te klein voor deze rekening: het kleinste lot is "+pct(unit)+" risico en de tactiek wil "+pct(wanted)+". Geen order."};
+  // MT5 rekent het aantal lots uit en rondt naar beneden. De extra ruimte (hooguit 5%) vangt een koers op die net iets verschuift.
+  const ask=(n+Math.min(.5,.05*n))*unit;
+  return {risk:Math.min(top,Math.ceil(ask*1000)/1000),real:n*unit,note:"Lotgrootte "+tvwNumber(n*tvwLotMin,2)+" · risico "+pct(n*unit)+", de tactiek wilde "+pct(wanted)};
+}
 async function tvwPlace(result, mode, source, risk, account, jobId, sessionId, mobile) {
   if(!result.quote?.broker || result.direction==="WACHTEN" || result.validUntil<=Date.now()) throw Error("Een geldig plan op basis van een actuele brokerkoers is nodig.");
   if(!account?.ready) throw Error("De EA of broker is offline.");
   if(tvwMarketNews(result.market).block || !tvwMarketNews(result.market).current || !tvwMarketOpen(result.market)) throw Error("Nora: markt of kalender blokkeert de order.");
   if(!result.audit)throw Error("Geen controleerbare openingsanalyse beschikbaar.");
   if(tvwSettings.mode==="claude"&&result.audit.mode!=="claude")throw Error("Deze modus vereist een afgeronde teambeoordeling door Claude. Scan de markt opnieuw.");
-  const payload={id:crypto.randomUUID().replaceAll("-",""),at:Date.now(),expires:result.validUntil,jobId:jobId||"",market:result.market,side:result.direction,entry:result.entry,sl:result.stop,tp:result.target,risk:Math.round(Math.min(2,Math.min(tvwMaxRisk,risk)*(result.riskFactor||1))*1000)/1000,mode,source,account:account.account,binding:account.binding,sessionId:sessionId||"",reference:result.quote.time,reason:result.reason,strategy:result.strategy,trigger:result.trigger,audit:result.audit};
+  const wanted=Math.round(Math.min(2,Math.min(tvwMaxRisk,risk)*(result.riskFactor||1))*1000)/1000, lot=source==="live"?tvwLotRisk(result,account,wanted):{risk:wanted};
+  if(lot.skip)throw Error(lot.skip);
+  if(lot.note)result.audit.conditions.push(lot.note);
+  const payload={id:crypto.randomUUID().replaceAll("-",""),at:Date.now(),expires:result.validUntil,jobId:jobId||"",market:result.market,side:result.direction,entry:result.entry,sl:result.stop,tp:result.target,risk:lot.risk,mode,source,account:account.account,binding:account.binding,sessionId:sessionId||"",reference:result.quote.time,reason:result.reason,strategy:result.strategy,trigger:result.trigger,audit:result.audit};
   const queued=mobile?await tvwBridge("mobile-confirm",{...payload,...mobile}):await tvwBridge("order",payload);
   const equity=+account.equity;
   tvwLearning=[{id:queued.id,market:result.market,strategy:result.strategy,account:account.account,at:Date.now(),side:result.direction,risk:payload.risk,
-    riskMoney:equity>0?Math.round(equity*payload.risk)/100:null,entry:result.entry,stop:result.stop,target:result.target,rr:result.rr,source,
+    riskMoney:equity>0?Math.round(equity*(lot.real||payload.risk))/100:null,entry:result.entry,stop:result.stop,target:result.target,rr:result.rr,source,
     ctx:result.learnCtx||tvwTradeContext(result)},...tvwLearning].slice(0,400);
   await tvwDoc("brug-orders",tvwLearning);
   return queued;
@@ -11482,7 +11537,8 @@ async function tvwReview(result,j) {
 }
 function tvwModelAvailable(){return ["artifact","api"].includes(engine())&&Date.now()>tvwQuota;}
 async function tvwReviewLiveOrder(result){
-  if(tvwSettings.mode==="own")return;
+  // V27.46: 1.0 tot en met 1.3 zijn getest zonder oordeel van Claude. Alleen met Altijd Claude kijkt het team vooraf mee.
+  if(tvwSettings.mode==="own"||tvwSettings.mode!=="claude"&&tvwFundParts.includes(result.strategy))return;
   if(!tvwModelAvailable()){
     if(tvwSettings.mode==="claude")throw Error("Claude is niet beschikbaar voor de vereiste beoordeling.");
     return;
@@ -11495,20 +11551,115 @@ async function tvwReviewLiveOrder(result){
 }
 function tvwRefresh(tab) { if(office&&view.page==="home"&&view.tab===tab)renderPanel(); }
 function tvwLog(session, line) {
-  session.log.unshift({at:Date.now(),line});
+  const i=session.log.findIndex((x,k)=>k<10&&x.line===line), n=i<0?1:(session.log.splice(i,1)[0].n||1)+1;
+  session.log.unshift({at:Date.now(),line,...(n>1?{n}:{})});
   session.log.length=Math.min(150,session.log.length);
+}
+// ---- V27.46: doorlopende sessie ----
+// In de test staat het kantoor nooit stil. Elke nacht uit: 35% van de starts geslaagd in plaats van 53%. Een dag per week uit: 47%. Een week per maand uit: 31%.
+// Daarom loopt een sessie door tot jij op Stop drukt. Elke ronde gaat er een levensteken naar de brug. Die schuift de eindtijd op en houdt stilstand bij voor Controle.
+const tvwRolling=session=>!!session?.config?.doorlopend&&!!session.config.auto;
+const tvwSameAccount=(session,t)=>!!t&&!!session.server&&String(t.account)===String(session.account)&&t.accountServer===session.server&&t.broker===session.broker;
+// Eén venster tegelijk handelt. Een browser zet een tabblad met zo'n slot ook niet zomaar in de slaapstand.
+let tvwSlot=null, tvwElders=false;
+function tvwTakeSlot(){
+  if(tvwSlot||!navigator.locks)return Promise.resolve(true);
+  return new Promise(done=>{navigator.locks.request("tvw-live-sessie",{ifAvailable:true},lock=>lock?new Promise(free=>{tvwSlot=free;done(true);}):done(false)).catch(()=>done(true));});
+}
+function tvwFreeSlot(){tvwSlot?.();tvwSlot=null;}
+const tvwSlotElsewhere=async()=>!tvwSlot&&!!(await navigator.locks?.query().catch(()=>null))?.held?.some(x=>x.name==="tvw-live-sessie");
+function tvwNext(session,seconds=session.config.interval){
+  clearTimeout(tvwLiveTimer);
+  const wait=tvwRolling(session)?seconds*1000:Math.min(seconds*1000,Math.max(1,session.end-Date.now()));
+  tvwLiveTimer=setTimeout(()=>tvwRunLive(session).catch(e=>tvwLiveFailed(e,session)),wait);
+}
+async function tvwRegister(session,t){
+  const end=Date.now()+(tvwRolling(session)?86400000:session.config.hours*3600000);
+  await tvwBridge("session-start",{...session.config,id:session.id,account:t.account,end,binding:t.binding});
+  Object.assign(session,{binding:t.binding,end,beat:Date.now()});
+}
+const tvwStoodStill="Het kantoor stond langer dan 3 dagen stil. Kijk eerst je open trades na en begin dan zelf een nieuwe sessie.";
+// Levensteken. false: deze ronde is klaar, want de sessie is gestopt.
+async function tvwBeat(session,t){
+  if(!session.config.auto||!tvwLocal)return true;
+  const stop=async reason=>{await tvwStopLive(reason);return false;};
+  const beat=await tvwBridge("session-verleng",{id:session.id,klaar:!!t?.ready}), gone=beat.stand==="weg";
+  if(!session.active)return false;
+  if(beat.stand==="gestopt")return stop("De sessie is in een ander venster gestopt.");
+  if(beat.stand==="ander")return stop("Een ander venster van het kantoor heeft de sessie overgenomen.");
+  if(tvwRolling(session)&&Date.now()-(session.beat||Date.now())>3*tvwDay)return stop(tvwStoodStill);
+  if(!gone){session.beat=Date.now();if(tvwRolling(session))session.end=beat.end;}
+  if(!t?.ready||!gone&&t.binding===session.binding)return true;
+  // MT5 of de EA is opnieuw gestart, of het kantoor op de pc kent deze sessie niet meer.
+  if(!tvwRolling(session)||!t.demo||!tvwSameAccount(session,t))
+    return stop(gone?"De sessie is weg bij het kantoor op je pc. Begin zelf een nieuwe sessie.":"De MT5-koppeling is gewijzigd. Controleer de rekening en begin zelf een nieuwe sessie.");
+  if(!gone)await tvwBridge("session-stop",{id:session.id,opnieuw:true});
+  await tvwRegister(session,t);
+  tvwLog(session,"MT5 of het kantoor is opnieuw gestart. De sessie loopt door op dezelfde rekening.");
+  return true;
+}
+// Na het herladen van de pagina: verdergaan zodra MT5 klaar is. Alleen op dezelfde rekening, en nooit vanzelf met echt geld.
+async function tvwResume(){
+  const session=tvwLive.session;
+  if(!session?.wacht||session.active)return;
+  const later=reason=>{
+    if(tvwLive.session!==session||!session.wacht)return;
+    tvwLog(session,"Wacht om verder te gaan: "+reason);tvwRefresh("live");
+    clearTimeout(tvwLiveTimer);tvwLiveTimer=setTimeout(tvwResume,20000);
+  };
+  try{
+    if(Date.now()-(session.beat||0)>3*tvwDay){await tvwStopLive(tvwStoodStill);return;}
+    const t=await tvwReadTerminal();
+    if(!session.wacht)return;
+    if(!t?.ready){later(t?.reason||"geen contact met MT5.");return;}
+    if(!t.demo||!tvwSameAccount(session,t)){await tvwStopLive(t.demo?"MT5 staat op een andere rekening. Begin zelf een nieuwe sessie.":"Dit is een rekening met echt geld. Begin zelf een nieuwe sessie.");return;}
+    if(!await tvwTakeSlot()){later("de sessie loopt in een ander venster.");return;}
+    await tvwBridge("session-stop",{id:session.id,opnieuw:true});
+    if(!session.wacht)return;
+    await tvwRegister(session,t);
+    if(!session.wacht)return;
+    Object.assign(session,{active:true,wacht:false});
+    tvwLog(session,"De sessie loopt weer.");
+    await tvwDoc("live",tvwLive);tvwRefresh("live");
+    tvwNext(session,1);
+  }catch(e){
+    if(/sessie is gestopt/.test(e.message))await tvwStopLive("De sessie is in een ander venster gestopt.");
+    else later(e.message);
+  }
+}
+// Bij het openen van de pagina. Een tweede venster kijkt alleen mee. Sluit je het eerste, dan gaat de sessie binnen een halve minuut hier verder.
+async function tvwLiveOpen(){
+  const session=tvwLive.session, was=!!session?.active||!!session?.wacht;
+  if(was)Object.assign(session,{active:false,wacht:false});
+  tvwElders=was&&tvwLocal&&await tvwSlotElsewhere();
+  // Bij herladen is het slot van de oude pagina soms nog heel even bezet.
+  if(tvwElders){await pause(1500);tvwElders=await tvwSlotElsewhere();}
+  if(tvwElders){
+    setTimeout(async()=>{
+      const live=await storeIO.read("live").catch(()=>null);
+      if(live?.session)tvwLive.session=live.session;
+      await tvwLiveOpen();tvwRefresh("live");
+    },20000);
+    return;
+  }
+  if(!was)return;
+  if(tvwLocal&&tvwRolling(session)&&session.server){
+    session.wacht=true;
+    tvwLog(session,"Kantoor geopend. De sessie gaat vanzelf verder.");
+    tvwResume();
+    return;
+  }
+  tvwLog(session,"Kantoor herladen. Start een nieuwe sessie om verder te gaan.");
+  if(tvwLocal&&session.config?.auto)await tvwBridge("session-stop",{id:session.id}).catch(()=>{});
 }
 async function tvwRunLive(session) {
   if(tvwLive.session!==session||!session.active)return;
   const cfg=session.config;
   const [terminal]=await Promise.all([tvwReadTerminal(),tvwNews()]);
   if(tvwLive.session!==session||!session.active)return;
-  if(Date.now()>=session.end){await tvwStopLive("Sessie verstreken.");return;}
+  if(!tvwRolling(session)&&Date.now()>=session.end){await tvwStopLive("Sessie verstreken.");return;}
   session.rounds++;
-  if(cfg.auto&&terminal?.binding&&terminal.binding!==session.binding){
-    await tvwStopLive("De MT5-koppeling is gewijzigd. Controleer de rekening en begin zelf een nieuwe sessie.");
-    return;
-  }
+  if(!await tvwBeat(session,terminal))return;
   if(cfg.auto&&(!terminal?.ready||String(terminal.account)!==String(session.account))){
     tvwLog(session,"MT5-verbinding of account gewijzigd. Geen order geplaatst.");
   }
@@ -11516,19 +11667,27 @@ async function tvwRunLive(session) {
   await Promise.all(pending.map(async order=>{
     try { Object.assign(order,await tvwBridge("result/"+order.id)); } catch {}
   }));
-  const entered=session.orders.filter(x=>["accepted","queued","unknown"].includes(x.state));
+  // Een doorlopende sessie telt orders en verliezen over de laatste 24 uur.
+  if(session.orders.length>200)session.orders.length=200;
+  const entered=session.orders.filter(x=>["accepted","queued","unknown"].includes(x.state)&&(!tvwRolling(session)||x.at>Date.now()-86400000));
   const tickets=new Set(entered.map(x=>String(x.position||"")).filter(Boolean));
   const closed=(terminal?.closed||[]).filter(x=>tickets.has(String(x.position)));
-  if(closed.filter(x=>x.pnl<0).length>=cfg.losses){await tvwStopLive("Verlieslimiet bereikt.");return;}
+  let geenNieuwe=closed.filter(x=>x.pnl<0).length>=cfg.losses;
+  if(geenNieuwe){
+    if(!tvwRolling(session)){await tvwStopLive("Verlieslimiet bereikt.");return;}
+    tvwLog(session,cfg.losses+" verliezen in 24 uur: even geen nieuwe orders. De stops worden wel beheerd.");
+  }
+  // V27.46: zonder vers overzicht van de open trades en het saldo geen nieuwe order. Anders kan een trade dubbel komen en werkt de rem niet.
+  let known=true;
   if(cfg.auto&&terminal?.ready&&terminal.binding===session.binding&&String(terminal.account)===String(session.account)&&
-     tvwLiveTactics(cfg).some(x=>tvwDailyTactics.includes(x)))await tvwManageDaily(session,terminal);
+     tvwLiveTactics(cfg).some(x=>tvwDailyTactics.includes(x)))known=await tvwManageDaily(session,terminal);
   const goalStop=tvwFundMode==="challenge"&&tvwFundGoalHit;
   if(goalStop)tvwLog(session,"Challenge-stand: fasedoel gehaald, deze ronde geen nieuwe orders.");
   const goldLong=tvwLiveTactics(cfg).includes(tvwFundAsia)&&cfg.markets.includes("XAU/USD")||tvwFundFilter?await tvwLoadGoldLong():null;
   if(tvwFundFilter){const was=tvwShadowInfo.ok;await tvwUpdateShadow(goldLong);if(session.shadowLogged!==tvwShadowInfo.ok||was!==tvwShadowInfo.ok){session.shadowLogged=tvwShadowInfo.ok;tvwLog(session,tvwShadowText());}}
   for(const market of cfg.markets){
     if(!session.active||Date.now()>=session.end)break;
-    if(goalStop)break;
+    if(goalStop||geenNieuwe)break;
     if(cfg.pick?.program==="ftmo-2"&&market==="XAU/USD"){
       const {day,min}=tvwMins(tvwNY,Date.now());
       if((day==="Fri"&&min>=870)||day==="Sat"||(day==="Sun"&&min<1080)){tvwLog(session,"Goud · weekendpauze voor nieuwe instappen.");continue;}
@@ -11554,15 +11713,19 @@ async function tvwRunLive(session) {
     tvwLog(session,market+" · "+r.direction+" · "+r.strategy);
     if(!cfg.auto||!terminal?.ready||terminal.binding!==session.binding||String(terminal.account)!==String(session.account))continue;
     if(!cfg.pick&&!tvwProvenTactics.includes(r.strategy)){tvwLog(session,market+" · alleen signaal, geen order: "+r.strategy+" verloor na kosten in de backtest 2013–2022.");continue;}
+    if(!known){tvwLog(session,market+" · open trades nog niet bekend, daarom nog geen order.");continue;}
     if(cfg.pick&&Math.floor(Date.now()/900000)===Math.floor(session.lastOrder/900000))continue;
-    if(entered.length>=cfg.total||(terminal.open||0)+(terminal.pending||0)+pending.length>=cfg.open||Date.now()-session.lastOrder<cfg.cooldown*60000)continue;
+    const full=entered.length>=cfg.total?"het maximum van "+cfg.total+" trades is bereikt":(terminal.open||0)+(terminal.pending||0)+pending.length>=cfg.open?"er staan al "+cfg.open+" trades open":
+      Date.now()-session.lastOrder<cfg.cooldown*60000?"de pauze na de vorige trade loopt nog":"";
+    if(full){tvwLog(session,market+" · signaal overgeslagen: "+full+".");continue;}
     // Dag- en uursignalen (crypto, index) controleren zelf per tactiek; goud binnen de portefeuille houdt één order per markt per sessie.
     if(!cfg.repeat&&!r.daily&&((terminal.positions||[]).some(x=>x===tvwKey(market))||entered.some(x=>x.market===market)))continue;
     const dailyLimit=terminal.dayLossLimitPct??3;
     if(dailyLimit>0&&(terminal.dayPnl||0)<-(terminal.dayStart||terminal.equity)*dailyLimit/100){
-      await tvwStopLive("Amira: dagverlieslimiet bereikt ("+new Intl.NumberFormat("nl-NL",{maximumFractionDigits:4}).format(dailyLimit)+
-        "%). Je wijzigt deze grens in MT5 bij TeamVanWijk → Inputs → DayLossLimitPct.");
-      return;
+      // V27.46: de sessie stopte hier. Dan schoof er ook geen stop meer op. Nu alleen geen nieuwe orders.
+      tvwLog(session,"Amira: dagverlieslimiet bereikt ("+new Intl.NumberFormat("nl-NL",{maximumFractionDigits:4}).format(dailyLimit)+
+        "%). Vandaag geen nieuwe orders, de stops worden wel beheerd. Je wijzigt deze grens in MT5 bij TeamVanWijk → Inputs → DayLossLimitPct.");
+      break;
     }
     try {
       await tvwReviewLiveOrder(r);
@@ -11578,7 +11741,7 @@ async function tvwRunLive(session) {
   if(!session.active)return;
   await tvwDoc("live",tvwLive);
   tvwRefresh("live");
-  tvwLiveTimer=setTimeout(()=>tvwRunLive(session).catch(tvwLiveFailed),Math.min(cfg.interval*1000,Math.max(1,session.end-Date.now())));
+  tvwNext(session);
 }
 // Dagelijks beheer van posities uit de dagstrategieën: crypto-trend schuift de stop op naar het laagste punt
 // van de laatste 10 afgesloten dagen (alleen strakker); index-dip sluit bij een dagslot boven het 5-daags gemiddelde
@@ -11627,8 +11790,9 @@ function tvwChalGoal(equity){
 }
 async function tvwManageDaily(session,terminal){
   let p;
-  try{p=await tvwRequest("/tvw/portfolio",{signal:AbortSignal.timeout(2500)});}catch{return;}
-  if(!p?.live||String(p.account)!==String(session.account)||p.binding!==session.binding)return;
+  try{p=await tvwRequest("/tvw/portfolio",{signal:AbortSignal.timeout(2500)});}catch{return false;}
+  if(!p?.live||String(p.account)!==String(session.account)||p.binding!==session.binding)return false;
+  tvwPortfolio=p;
   for(const [k,v] of tvwManaged)if(Date.now()-v.at>3*tvwDay)tvwManaged.delete(k);
   // Eerst de antwoorden van MT5 op eerdere verzoeken ophalen.
   for(const prev of tvwManaged.values()){
@@ -11671,20 +11835,34 @@ async function tvwManageDaily(session,terminal){
       }
     }catch(e){tvwLog(session,label+" · beheer mislukt: "+e.message);}
   }
+  return true;
 }
-async function tvwLiveFailed(error){ await tvwStopLive("Sessie gestopt: "+error.message); }
+// V27.46: een fout stopte de sessie. Nu volgt gewoon de volgende ronde.
+async function tvwLiveFailed(error,session=tvwLive.session){
+  if(tvwLive.session!==session||!session?.active)return;
+  // De brug is opnieuw gestart en kent deze pagina niet meer. Herladen haalt een nieuwe sleutel; de sessie gaat daarna vanzelf verder.
+  if(tvwLocal&&/^Open het kantoor op/.test(error.message)&&Date.now()-(+sessionStorage.getItem("tvw-herladen")||0)>120000){
+    sessionStorage.setItem("tvw-herladen",String(Date.now()));
+    tvwLog(session,"Het kantoor op je pc is opnieuw gestart. De pagina laadt opnieuw.");
+    await tvwDoc("live",tvwLive);location.reload();return;
+  }
+  tvwLog(session,"Ronde mislukt, de volgende ronde volgt vanzelf: "+error.message);
+  tvwRefresh("live");tvwNext(session);
+}
 async function tvwStopLive(reason) {
   clearTimeout(tvwLiveTimer);
   const session=tvwLive.session;
   if(!session)return;
-  session.active=false;
+  Object.assign(session,{active:false,wacht:false});
   tvwLog(session,reason);
+  tvwFreeSlot();
   if(session.config.auto&&tvwLocal)await tvwBridge("session-stop",{id:session.id}).catch(()=>{});
   await tvwDoc("live",tvwLive);
   tvwRefresh("live");
 }
 async function tvwStartLive(signalsOnly=false, liveConfirmed=false, reviewedBinding=null) {
-  if(tvwLive.session?.active)return;
+  if(tvwLive.session?.active||tvwLive.session?.wacht)return;
+  if(await tvwSlotElsewhere())throw Error("De sessie loopt al in een ander venster van het kantoor. Stop hem daar eerst.");
   const cfg=structuredClone(tvwLive.config); if(signalsOnly)cfg.auto=false;
   if(cfg.pick){
     if(cfg.pick.example&&cfg.auto)throw Error("Het goudvoorbeeld geeft alleen signalen.");
@@ -11698,11 +11876,14 @@ async function tvwStartLive(signalsOnly=false, liveConfirmed=false, reviewedBind
     if(t.binding!==reviewedBinding){tvwRefresh("live");throw Error("De koppeling is veranderd. Controleer de rekening en bevestig opnieuw.");}
     if(!t.demo&&!liveConfirmed)throw Error("Vink de bevestiging voor een live-account aan.");
   }
-  const session={id:crypto.randomUUID().replaceAll("-",""),config:cfg,active:true,account:t?.account||null,binding:t?.binding||null,end:Date.now()+cfg.hours*3600000,rounds:0,signals:0,log:[],orders:[],lastOrder:0};
-  if(cfg.auto)await tvwBridge("session-start",{...cfg,id:session.id,account:t.account,end:session.end,binding:t.binding});
+  // Doorlopen kan alleen op een demo- of challenge-rekening. Met echt geld bevestig je elke 24 uur zelf.
+  cfg.doorlopend=!!cfg.doorlopend&&cfg.auto&&!cfg.pick&&t.demo;
+  const session={id:crypto.randomUUID().replaceAll("-",""),config:cfg,active:true,account:t?.account||null,server:t?.accountServer||"",broker:t?.broker||"",binding:t?.binding||null,end:Date.now()+cfg.hours*3600000,rounds:0,signals:0,log:[],orders:[],lastOrder:0};
+  if(cfg.auto)await tvwRegister(session,t);
+  await tvwTakeSlot();
   tvwLog(session,"Tactiek: "+(cfg.strategies.length?cfg.strategies:[tvwLivePack]).join(", ")+(cfg.strategies.length?"":" (lege selectie)")+". Er komt alleen een order als een getest signaal er is; vaak is er urenlang niets.");
   tvwLive.session=session;await tvwDoc("live",tvwLive);tvwRefresh("live");
-  tvwRunLive(session).catch(tvwLiveFailed);
+  tvwRunLive(session).catch(e=>tvwLiveFailed(e,session));
 }
 function tvwPickPanel(cfg,active){
   if(!tvwLocal)return null;
@@ -11740,17 +11921,24 @@ function tvwPickPanel(cfg,active){
 }
 function tvwLivePanel() {
   const reviewedBinding=tvwTerminal?.ready?tvwTerminal.binding:null;
-  const cfg=tvwLive.config, session=tvwLive.session, active=!!session?.active;
+  const cfg=tvwLive.config, session=tvwLive.session, active=!!session?.active||!!session?.wacht||tvwElders;
   const saveConfig=(key,value)=>{cfg[key]=value;tvwDoc("live",tvwLive);};
-  const num=(key,label,min,max,step=1)=>field(label,node("input",{type:"number",min,max,step,value:cfg[key],disabled:active||!!cfg.pick&&key==="open",onchange:e=>{
+  const num=(key,label,min,max,step=1)=>field(label,node("input",{type:"number",min,max,step,value:cfg[key],disabled:active||!!cfg.pick&&key==="open"||key==="hours"&&cfg.doorlopend&&cfg.auto&&!cfg.pick&&tvwTerminal?.demo!==false,onchange:e=>{
     const parsed=Math.min(max,Math.max(min,+e.target.value||min));e.target.value=parsed;saveConfig(key,parsed);
   }}));
-  const choose=(key,label)=>node("label",{class:"check"},node("input",{type:"checkbox",checked:cfg[key],disabled:active||!!cfg.pick?.example&&key==="auto",onchange:e=>saveConfig(key,e.target.checked)}),label);
+  const choose=(key,label)=>node("label",{class:"check"},node("input",{type:"checkbox",checked:cfg[key],disabled:active||!!cfg.pick?.example&&key==="auto"||!!cfg.pick&&key==="doorlopend",onchange:e=>{saveConfig(key,e.target.checked);if(key!=="repeat")tvwRefresh("live");}}),label);
   const picks=(key,values,label=m=>m)=>node("div",{class:"tvw-grid"},...values.map(m=>node("label",{class:"check"},
     node("input",{type:"checkbox",checked:cfg[key].includes(m),disabled:active||!!cfg.pick,onchange:e=>saveConfig(key,e.target.checked?[...cfg[key],m]:cfg[key].filter(x=>x!==m))}),label(m))));
   const confirm=node("input",{type:"checkbox"});
   const cadence=select([[30,"30 s"],[60,"1 min"],[120,"2 min"],[300,"5 min"],[900,"15 min"]],cfg.interval,{disabled:active,onchange:e=>saveConfig("interval",+e.target.value)});
-  return node("div",{class:"tvw-board"},node("h3",{},"Live sessie"),node("p",{class:"small"},tvwTerminalLabel()),tvwServerHelp(),tvwPickPanel(cfg,active),
+  return node("div",{class:"tvw-board"},node("h3",{},"Live sessie"),node("p",{class:"small"},tvwTerminalLabel()),tvwServerHelp(),
+    tvwLocal&&!active&&node("div",{class:"tvw-toolbar"},tvwButton("Zet alles goed voor 1.3",async()=>{
+      for(const key of Object.keys(cfg))delete cfg[key];
+      Object.assign(cfg,structuredClone(tvwGoed13));
+      await tvwDoc("live",tvwLive);tvwRefresh("live");
+      toast("Klaar. Kijk bij Funded of de fase en het startsaldo kloppen en klik daarna op Start sessie.");
+    }),node("span",{class:"small"},"Kiest tactiek 1.3 met goud en bitcoin, elke minuut kijken en doorlopend.")),
+    tvwPickPanel(cfg,active),
     node("div",{class:"tvw-grid"},num("hours","Hoe lang (uren)",.25,24,.25),field("Elke",cadence),num("total","Max. trades totaal",1,50),num("open","Max. tegelijk open",1,10),num("cooldown","Pauze na trade (min)",0,120),num("losses","Stop na verliezende trades",1,20)),
     node("details",{class:"tvw-tile"},node("summary",{},"Markten · "+cfg.markets.length),...Object.entries(tvwMarkets).map(([label,ms])=>node("div",{},node("h4",{},label),picks("markets",ms)))),
     node("details",{class:"tvw-tile"},node("summary",{},"Strategieën"),
@@ -11762,14 +11950,15 @@ function tvwLivePanel() {
       picks("strategies",[tvwChalPack13,tvwChalPack12,tvwChalPack,tvwFundPack,tvwLivePack,...tvwStrategies],m=>tvwProvenTactics.includes(m)?"✓ "+m:m)),
     tvwLearnPanel(),
     tvwNewsPanel(),
-    node("div",{class:"tvw-toolbar"},choose("auto","Automatisch traden"),choose("repeat","Meerdere trades per markt")),
+    node("div",{class:"tvw-toolbar"},choose("auto","Automatisch traden"),choose("doorlopend","Doorlopend, tot ik stop"),choose("repeat","Meerdere trades per markt")),
+    cfg.doorlopend&&cfg.auto&&!cfg.pick&&node("p",{class:"small"},"Doorlopend: de sessie stopt niet na 24 uur en gaat na herladen of een herstart van MT5 vanzelf verder op dezelfde demo- of challenge-rekening. ‘Max. trades totaal’ en ‘Stop na verliezende trades’ gelden dan per 24 uur. Laat je pc en MT5 dag en nacht aan en zet de slaapstand uit. Op een rekening met echt geld loopt een sessie hooguit 24 uur en start je hem daarna zelf opnieuw."),
     !active&&node("label",{class:"check"},confirm,"Toestemming voor automatische orders op een live-account"),
     node("div",{class:"tvw-toolbar"},active?tvwButton("Stop sessie",()=>tvwStopLive("Sessie handmatig gestopt."),"primary"):
       [tvwButton("Start sessie",()=>tvwStartLive(false,confirm.checked,reviewedBinding),"primary"),tvwButton("Start alleen met signalen",()=>tvwStartLive(true)),tvwButton("Opnieuw controleren",async()=>{await tvwReadTerminal();tvwRefresh("live");})]),
-    session&&node("section",{class:"tvw-tile"},node("strong",{},(active?"Actief tot "+tvwFormat(session.end):"Gestopt")+" · max "+session.config.open+" tegelijk, "+session.config.total+" totaal"),
+    session&&node("section",{class:"tvw-tile"},node("strong",{},(tvwElders?"Loopt in een ander venster":session.wacht?"Wacht op MT5 om verder te gaan":!active?"Gestopt":tvwRolling(session)?"Actief, loopt door tot jij stopt":"Actief tot "+tvwFormat(session.end))+" · max "+session.config.open+" tegelijk, "+session.config.total+(tvwRolling(session)?" per 24 uur":" totaal")),
       node("p",{},session.rounds+" rondes · "+session.signals+" signalen · "+session.orders.length+" orders"),
-      node("h4",{},"Trades deze sessie"),...session.orders.map(o=>node("p",{class:"small"},o.market+" · "+o.state+" · "+(o.detail||o.id))),
-      node("h4",{},"Logboek"),node("div",{class:"tvw-log"},...session.log.map(x=>node("p",{class:"small"},tvwFormat(x.at)+" · "+x.line)))));
+      node("h4",{},"Trades deze sessie"),...session.orders.slice(0,25).map(o=>node("p",{class:"small"},o.market+" · "+o.state+" · "+(o.detail||o.id))),
+      node("h4",{},"Logboek"),node("div",{class:"tvw-log"},...session.log.map(x=>node("p",{class:"small"},tvwFormat(x.at)+" · "+x.line+(x.n>1?" ("+x.n+"×)":""))))));
 }
 async function tvwBackup() {
   await brainLoad().catch(()=>{});
@@ -11780,7 +11969,7 @@ async function tvwBackup() {
 }
 async function tvwRestore(file) {
   if(!file || file.size>35*1024*1024)throw Error("Kies een back-up van maximaal 35 MB.");
-  if(running.size||trainingId||tvwTrainingBusy||tvwLive.session?.active)throw Error("Stop actieve opdrachten, opleiding en Live voordat je terugzet.");
+  if(running.size||trainingId||tvwTrainingBusy||tvwLive.session?.active||tvwLive.session?.wacht||tvwElders)throw Error("Stop actieve opdrachten, opleiding en Live voordat je terugzet.");
   const input=JSON.parse(await file.text());
   const source=input.documents||input.docs||input.data||input;
   const docs={};
@@ -12107,12 +12296,8 @@ afterBoot=async()=>{
     config.markets=Array.isArray(config.markets)?config.markets.filter(m=>tvwAll.includes(m)):["XAU/USD"];
     config.strategies=Array.isArray(config.strategies)?config.strategies.map(s=>tvwFundPackOld.includes(s)?tvwFundPack:tvwChalPackOld.includes(s)?tvwChalPack:s).filter(s=>s===tvwLivePack||s===tvwFundPack||s===tvwChalPack||s===tvwChalPack12||s===tvwChalPack13||tvwStrategies.includes(s)):[];
     if(config.pick)config.auto=false;
+    config.doorlopend=config.doorlopend!==false;
     tvwLive={config,session:live.session||null};
-    if(tvwLive.session?.active){
-      tvwLive.session.active=false;
-      tvwLog(tvwLive.session,"Kantoor herladen. Start een nieuwe sessie om verder te gaan.");
-      if(tvwLocal&&tvwLive.session.config?.auto)await tvwBridge("session-stop",{id:tvwLive.session.id}).catch(()=>{});
-    }
   }
   for(const p of state.team){
     const raw=await storeIO.read("kennis-"+p.id),k=getK(p);
@@ -12126,6 +12311,7 @@ afterBoot=async()=>{
     }
   }
   await tvwReadTerminal();
+  tvwLiveOpen().then(()=>tvwRefresh("live"));
   setInterval(tvwTrainingTick,20000);
   setTimeout(()=>tvwScan().catch(e=>{tvwScanError=e.message;tvwRefresh("market");}),1200);
   setInterval(()=>tvwScan().catch(e=>{tvwScanError=e.message;tvwRefresh("market");}),900000);
@@ -12173,7 +12359,7 @@ renderPanel=()=>{
   const signals=Object.values(tvwResults).filter(x=>x.direction!=="WACHTEN"&&x.validUntil>Date.now());
   body.replaceChildren(node("div",{class:"tvw-toolbar"},
     btn("Markt · "+signals.length+" signalen"+(signals.length?" · "+signals.map(x=>x.market).join(", "):""),"tab","chart","secondary",{"data-key":"market"}),
-    btn(tvwLive.session?.active?"Live · actief":"Live · gestopt","tab","focus","secondary",{"data-key":"live"}),
+    btn(tvwLive.session?.active?"Live · actief":tvwLive.session?.wacht?"Live · wacht op MT5":tvwElders?"Live · in ander venster":"Live · gestopt","tab","focus","secondary",{"data-key":"live"}),
     btn("WijkBrein","brain","book","secondary"),
     tvwLocal?btn("Automatische teamopleiding","opleiding","book","secondary"):
       btn("Leren met ChatGPT of Claude","aistudy","book","secondary")),composer());

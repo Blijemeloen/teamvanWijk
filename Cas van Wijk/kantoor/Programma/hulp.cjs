@@ -1,5 +1,5 @@
 'use strict';
-// V27.45: noodstop, demo-meter en controle. Leest de MT5-gegevens van de brug en plaatst zelf nooit een order.
+// Noodstop, demo-meter en controle (V27.45), stilstand (V27.46). Leest de MT5-gegevens van de brug en plaatst zelf nooit een order.
 // Alles staat in de TvW-map van MT5 (kantoor-hulp), dus het blijft bewaard bij een nieuwe versie van het kantoor.
 const fs=require('node:fs'), {createHash}=require('node:crypto');
 const LIJN=require('./meterlijn.json'); // onderzoek/o2/p38.cjs, optie lijn: 244 starts van 1.3 in 2023-2026, hoge kosten
@@ -7,7 +7,7 @@ const DAG=864e5, UUR=36e5, map='kantoor-hulp';
 const amsterdam=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'});
 const dag=t=>amsterdam.format(t);
 
-module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,longGold,longBtc,koers,eva,sessie,annuleer}){
+module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agendaStand,longGold,longBtc,koers,eva,sessie,annuleer}){
   // Een onleesbaar bestand telt als aan: bij twijfel geen nieuwe orders.
   let stop={aan:false};
   try{
@@ -33,6 +33,26 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,long
       catch(e){return {...stop,...uit,fout:'De noodstop werkt nu, maar is niet bewaard: na opnieuw starten staat hij uit. '+e.message};}
       return {...stop,...uit};
     });
+  }
+
+  // Stilstand van een doorlopende sessie: gaten van meer dan 5 minuten tussen twee levenstekens. Zelf stoppen telt niet mee.
+  let hart={laatst:0,stil:[]},hartOp=0;
+  try{
+    const h=JSON.parse(fs.readFileSync(root+'/'+map+'/hartslag.json','utf8'));
+    if(h.laatst>0&&h.laatst<=Date.now())hart.laatst=h.laatst;
+    if(Array.isArray(h.stil))hart.stil=h.stil.filter(x=>Array.isArray(x)&&x[0]>0&&x[1]>x[0]);
+  }catch{}
+  function hartslag(gestopt=false){
+    const nu=Date.now();
+    if(hart.laatst&&nu-hart.laatst>3e5)hart.stil.push([hart.laatst,nu]);
+    hart={laatst:gestopt?0:nu,stil:hart.stil.filter(x=>x[1]>nu-30*DAG).slice(-300)};
+    if(!gestopt&&nu-hartOp<6e4)return;
+    hartOp=nu;
+    writeAtomic(map,'hartslag.json',JSON.stringify(hart)).catch(()=>{});
+  }
+  function stilstand(nu=Date.now(),dagen=7){
+    const van=nu-dagen*DAG,rij=[...hart.stil,...(hart.laatst&&nu-hart.laatst>3e5?[[hart.laatst,nu]]:[])].filter(x=>x[1]>van).map(x=>[Math.max(x[0],van),x[1]]);
+    return {gemeten:hart.laatst>0||hart.stil.length>0,uren:rij.reduce((a,x)=>a+x[1]-x[0],0)/UUR,langst:rij.reduce((a,x)=>!a||x[1]-x[0]>a[1]-a[0]?x:a,null)};
   }
 
   // Demo-meter
@@ -94,6 +114,7 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,long
     const nu=Date.now(),t=await status(false);
     const geld=n=>new Intl.NumberFormat('nl-NL',{maximumFractionDigits:2}).format(n)+' '+t.currency;
     const wd=new Date(nu).getUTCDay(),uur=new Date(nu).getUTCHours();
+    const moment=t=>new Date(t).toLocaleString('nl-NL',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit'});
     const goudDicht=wd===6||(wd===5&&uur>=21)||(wd===0&&uur<23)||(uur>=21&&uur<23);
     zet('Kantoor','goed',versie+' draait op deze pc.');
     zet('Noodstop',stop.aan?'let':'goed',stop.aan?'Staat aan. Er gaan geen nieuwe orders uit.':'Staat uit.',stop.aan?'Zet hem bovenaan uit als je weer wilt handelen.':'');
@@ -120,12 +141,24 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,long
       if(naam==='Historie goud'&&parseFloat(L.version)<2.23)zet('Versie van de EA','fout','De EA is '+L.version+'.','Vervang hem door TeamVanWijk 2.23.');
     });
     await probeer('Nieuwsagenda',async()=>{
-      try{const x=await agenda();if(!Array.isArray(x)||!x.length)throw Error('lege agenda');zet('Nieuwsagenda','goed','Opgehaald, '+x.length+(x.length===1?' bericht':' berichten')+' deze week.');}
+      try{
+        const x=await agenda(),{at,fout}=agendaStand(),aantal=x.length+(x.length===1?' bericht':' berichten')+' deze week.';
+        if(fout)zet('Nieuwsagenda','let','Vernieuwen lukt nu niet ('+fout+'). Het kantoor gebruikt de lijst van '+moment(at)+', '+aantal,'Je hoeft niets te doen. Het kantoor probeert het vanzelf opnieuw.');
+        else zet('Nieuwsagenda','goed','Opgehaald, '+aantal);
+      }
       catch(e){zet('Nieuwsagenda','fout','Niet opgehaald ('+e.message+'). Zonder agenda plaatst het kantoor geen nieuwe orders.','Wacht een paar minuten en controleer opnieuw. Blijft het zo, kijk dan naar je internet.');}
     });
     await probeer('Live sessie',async()=>{
       const s=sessie(),aan=s&&s.end>nu;
-      zet('Live sessie',aan?'goed':'let',aan?'Loopt tot '+new Date(s.end).toLocaleString('nl-NL',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit'})+'.':'Er loopt geen automatische sessie. Er komen geen nieuwe trades en het kantoor schuift geen stops op.',aan?'':'Start hem bij Overzicht > Live.');
+      if(aan&&nu-s.beat>6e5)zet('Live sessie','fout','De sessie geeft sinds '+moment(s.beat)+' geen teken meer.','Laat het kantoor open staan in je browser en zet de slaapstand van je pc uit.');
+      else zet('Live sessie',aan?'goed':'let',aan?s.rolling?'Loopt door tot jij stopt.':'Loopt tot '+moment(s.end)+'.':'Er loopt geen automatische sessie. Er komen geen nieuwe trades en het kantoor schuift geen stops op.',aan?'':'Start hem bij Overzicht > Live.');
+    });
+    await probeer('Stilstand',async()=>{
+      const {gemeten,uren,langst}=stilstand(nu);
+      if(!gemeten)return zet('Stilstand','goed','Nog niet gemeten. Dat begint zodra je een doorlopende sessie start.');
+      const duur=u=>u<1?Math.round(u*60)+' minuten':new Intl.NumberFormat('nl-NL',{maximumFractionDigits:1}).format(u)+' uur';
+      zet('Stilstand',uren<2?'goed':'let',uren?'De sessie stond de laatste 7 dagen '+duur(uren)+' stil. Het langst: '+duur((langst[1]-langst[0])/UUR)+' vanaf '+moment(langst[0])+'.':'De sessie stond de laatste 7 dagen niet stil.',
+        uren<2?'':'1.3 is getest zonder stilstand. Elke nacht uit scheelt een derde van de kans. Zet de slaapstand van je pc uit en laat MT5 en het kantoor open. Zet 127.0.0.1 in je browser bij de sites die altijd actief blijven.');
     });
     await probeer('Funded-bewaking',async()=>{
       const g=await eva.current();
@@ -137,5 +170,5 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,long
   }
   const klok=setInterval(()=>meet().catch(()=>{}),6e5);klok.unref();
   setTimeout(()=>meet().catch(()=>{}),8000).unref();
-  return {bewaken,noodstop,stand:()=>({noodstop:stop}),meter,instellen,meet,controle,norm};
+  return {bewaken,hartslag,stilstand,noodstop,stand:()=>({noodstop:stop}),meter,instellen,meet,controle,norm};
 };

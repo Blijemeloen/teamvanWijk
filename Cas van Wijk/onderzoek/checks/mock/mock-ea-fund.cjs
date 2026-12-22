@@ -27,16 +27,22 @@ W('candles/XAUUSD-lang.txt',['L;2.23;7200;ny7',...xh.slice(-7000).map(b=>[ 'H1',
 const BHU=MK.BTC5.H().filter(b=>b.t>Date.UTC(2023,0,1)).map(b=>({...b,t:U(b.t)})).filter(b=>b.t+HR<=NOWH),BMU=MK.BTC5.M().map(b=>({...b,t:U(b.t)})).filter(b=>b.t+9e5<=Math.floor(AT/9e5)*9e5);
 W('candles/BTCUSD-lang.txt',['L;2.23;7200;ny7',...BHU.slice(-3000).map(b=>['H1',b.t/1000,b.o,b.h,b.l,b.c,b.sp].join(';')),...BMU.slice(-12000).map(b=>['M15',b.t/1000,b.o,b.h,b.l,b.c,b.sp].join(';'))].join('\r\n')+'\r\n');
 const mk={XAUUSD:{last:xPrice,sp:.25,dg:2},BTCUSD:{last:bPrice,sp:25,dg:2}};
+// Storingen naspelen: een test schrijft stuur.json in de TvW-map, bijvoorbeeld {"bind":"218-9-9-9-9","equity":10000,"uit":true}.
+const stuur=()=>{try{return JSON.parse(fs.readFileSync(path.join(root,'stuur.json'),'utf8'))}catch{return {}}};
+// Lots zoals MakeOrder in de EA: risico van het kleinste lot vanaf de koers + 10 punten, daarna naar beneden afronden.
+function lots(o,eq,fx){const m=o[4],k=mk[m],pt=.01,px=o[5]==='LONG'?k.last+k.sp+10*pt:k.last-10*pt,een=.01*(m==='XAUUSD'?100:1)*Math.abs(px-+o[8])*fx;return Math.floor(eq*+o[10]/100/een+1e-9)/100}
 function tick(){
-  const now=Math.floor(Date.now()/1000);
+  const now=Math.floor(Date.now()/1000),s=stuur(),bind=s.bind||BIND,acc=s.acc||ACC,eq=s.equity||100000,cur=s.currency||'USD',soort=s.mode||'demo';
+  if(s.uit)return;
   const lines=Object.entries(mk).map(([m,x])=>['Q',m,x.last,+(x.last+x.sp).toFixed(x.dg),x.dg,m==='XAUUSD'?100:1,now].join(';'));
   for(const p of positions)lines.push(['P',p.market,p.id].join(';'));
-  W('status.txt',['2.0',now,ACC,'demo',100000,'USD',1,1,0,positions.length,0,0,'FTMO',2,5,'FTMO-Demo',BIND,100000].join(';')+'\r\n'+lines.join('\r\n')+'\r\n');
+  for(const [m,v] of Object.entries(s.quotes||{}))lines.push(['Q',m,v,v,5,100000,now].join(';'));
+  W('status.txt',['2.0',now,acc,soort,eq,cur,1,1,soort==='live'?1:0,positions.length,0,s.dagPnl||0,'FTMO',s.maxRisk||2,5,'FTMO-Demo',bind,eq].join(';')+'\r\n'+lines.join('\r\n')+'\r\n');
   const rows=positions.map(p=>{const price=mk[p.market].last;return ['P',p.id,p.ticket,p.market,p.side,p.volume,p.opened,p.entry,price,p.sl,p.tp,((price-p.entry)*p.volume*100).toFixed(2),0,'TvW '+p.pref,((p.sl-p.entry)*p.volume*100).toFixed(2),''].join(';')});
-  W('portfolio.txt',['1',now,ACC,'USD',100000,100000,1,'close1','demo',BIND].join(';')+'\r\n'+rows.join('\r\n')+'\r\n');
+  if(!s.geenPortfolio)W('portfolio.txt',['1',now,acc,cur,eq,eq,1,'close1',soort,bind].join(';')+'\r\n'+rows.join('\r\n')+'\r\n');
   for(const dir of ['orders','modify-orders','close-orders']){const d=path.join(root,dir);if(!fs.existsSync(d))continue;
    for(const f of fs.readdirSync(d)){if(f.includes('.tmp'))continue;const text=fs.readFileSync(path.join(d,f),'utf8').trim();fs.unlinkSync(path.join(d,f));const x=text.split(';');
-    if(dir==='orders'){log('ORDER',text);W(path.join('results',x[0]+'.res'),'accepted;Nagebootst geplaatst;92000')}
+    if(dir==='orders'){const v=lots(x,eq,s.fx||1);log('ORDER',text,'lots='+v);W(path.join('results',x[0]+'.res'),s.weiger||v<.01?'rejected;'+(s.weiger||'Kleinste lot is te groot'):'accepted;Nagebootst geplaatst '+v+' lot;92000')}
     if(dir==='modify-orders'){log('MODIFY',text);const p=positions.find(p=>p.id===x[4]);const sl=+x[8];const ok=p&&sl>p.sl&&sl<mk[p.market].last;if(ok)p.sl=sl;
      W(path.join('modify-results',x[0]+'.res'),(ok?'done;Stop verplaatst naar '+sl:'rejected;Nagebootste weigering')+';'+x[4])}
     if(dir==='close-orders'){log('CLOSE',text);W(path.join('close-results',x[0]+'.res'),'closed;Nagebootst gesloten;'+x[4])}}}
