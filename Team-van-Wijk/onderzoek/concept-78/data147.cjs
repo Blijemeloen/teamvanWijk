@@ -5,7 +5,7 @@ function apply(list,features,kind,counter,t){
  return list.map(x=>{
   if(x.tag!=='A')return x;
   counter.seen++;
-  const f=features?.[kind];
+  const f=kind==='flat'&&features?.buy?true:features?.buy?features[x.dir>0?'buy':'sell'][kind]:features?.[kind];
   if(f==null){counter.missing++;return x}
   if(!(typeof f==='boolean'?f:f*x.dir<0))return x;
   counter.edits++;

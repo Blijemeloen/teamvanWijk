@@ -49,12 +49,14 @@ const crypto154=process.argv[7]==='crypto154';
 const context151=crypto154||process.argv[7]==='context151';
 const net159=process.argv[7]==="netto159";
 const insight=net159||process.argv[7]==="inzicht156";
-const source147=insight||crypto154||['context151','data147','lag147','london149'].includes(process.argv[7]);
+const flat164=process.argv[7]==='flat164';
+const learn=flat164||process.argv[7]==='learn162';
+const source147=learn||insight||crypto154||['context151','data147','lag147','london149'].includes(process.argv[7]);
 const lag147=process.argv[7]==='lag147'?3:0;
-const table147=insight?require('./inzicht156.cjs').build(net159?require('./netto159.cjs'):null).out:context151?require('./context151.cjs').build(crypto154):source147?require('./bronnen146.cjs').build(lag147).table:null;
+const table147=learn?{get:t=>require('./signalen161.json').signals[new Date(t).toISOString().slice(0,10)]}:insight?require('./inzicht156.cjs').build(net159?require('./netto159.cjs'):null).out:context151?require('./context151.cjs').build(crypto154):source147?require('./bronnen146.cjs').build(lag147).table:null;
 const addon=source147?require(london?'./londen149.cjs':'./data147.cjs'):null;
 const inputs=london?addon.build(gold.H,table147):table147;
-const modes147=net159?['centered','edge','aligned']:insight?['sweep','vote','confirm']:crypto154?['lag','persistent','eth']:context151?['fed','jobs','inflation','btc','pair']:london?['range','active','flow']:source147?(lag147?['dollar','real','calm']:['plain','ticks','dollar','real','calm']):[null];
+const modes147=flat164?['flat']:learn?['negative','stopRisk','both']:net159?['centered','edge','aligned']:insight?['sweep','vote','confirm']:crypto154?['lag','persistent','eth']:context151?['fed','jobs','inflation','btc','pair']:london?['range','active','flow']:source147?(lag147?['dollar','real','calm']:['plain','ticks','dollar','real','calm']):[null];
 const combined=!!P.feed?.resolution||source147||!!wait144||!!earlyRule||process.argv[7]==='both';
 if(combined)assert(process.argv[6]==='fine');
 const restart=process.argv[7]==='restart';
@@ -103,6 +105,11 @@ for(const kind of modes147)for(const variant of (clock?['stil']:divergence?['doo
 if(process.argv[7]==='omit'){
  assert(process.argv[6]==='fine'&&mode==='stil');
  require('./weg143.cjs').run({P,phase,options,at,end,DAY,cost,shift,auditStats,gold,m15from,reset(){shadow=null;blocked=0}});
+ continue;
+}
+if(process.argv[7]==='train161'){
+ assert(cost==='high'&&process.argv[6]==='fine'&&!shift);
+ require('./leer161.cjs').train({P,phase,options,at,end,auditStats,reset(){shadow=null;blocked=0}});
  continue;
 }
 if(process.argv[7]==='impact'){

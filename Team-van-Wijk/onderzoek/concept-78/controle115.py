@@ -5,21 +5,26 @@ from pathlib import Path
 from statistics import median,mean
 import json
 import sys
-pair=sys.argv[1:]==['context151']
+stopRisk=sys.argv[1:]==['learn162','stopRisk']
+learn=stopRisk or sys.argv[1:]==['learn162']
+pair=learn or sys.argv[1:]==['context151']
 candidate=pair or sys.argv[1:]==['keten135']
 source,results=('keten135','behoud136') if candidate else ('fijn111','behoud115')
 
-if pair:source,results='context151','behoud155'
+if stopRisk:source,results='learn162','behoud165'
+elif learn:source,results='learn162','behoud163'
+elif pair:source,results='context151','behoud155'
 
 def read(name,profile):
     return [json.loads(s) for s in Path(name+'-'+profile+'.jsonl').read_text().splitlines()]
 
 for profile in ('high','x3'):
     starts=[date.fromisoformat(r['date'])+timedelta(days=r['both'])
-            for y in read(source,profile) if not pair or y['kind']=='pair' for r in y['rows'] if r['status']=='ok']
+            for y in read(source,profile) if not pair or y['kind']==('stopRisk' if stopRisk else 'both' if learn else 'pair') for r in y['rows'] if r['status']=='ok']
     runs=read(results,profile)
     assert [(x['horizon'],x['buffer']) for x in runs]==[(n,b) for n in (90,365) for b in (0,2,None)]
     for x in runs:
+        if stopRisk:assert x['filter162']=='stopRisk'
         assert x['source']==source and x['passed']==len(starts) and x['cost']==profile
         n=x['horizon']
         span=timedelta(days=n)
