@@ -49,3 +49,14 @@ Drie pogingen met het gekozen plan halen op MT5 77/89/100/60% van de starts (202
   - **Overnemen als** alle drie metingen van 2023–2026 minstens gelijk zijn en het zwakste jaar op MT5 minstens 9 van 183 starts beter is.
 - **F. Vier of vijf pogingen**, zelfde plan. Oude jaren eerst, dan 2023–2026.
 - **G. Eenvoudig plan:** op de oude jaren was vast risico 1,25 keer zonder rem even goed als het berekende plan (533 en 498 tegen 528 en 489). Zelfde controle op 2023–2026, met de nadelen erbij.
+
+**Vervolg H en I (vastgelegd vóór de uitkomst)**
+
+Stand: E en D zijn afgewezen, de eenvoudige versie (vast risico 1,25 keer 1.3, geen rem, na verlies de volgende dag opnieuw) haalt met hoogstens vijf pogingen 90/89/100/70% op MT5. In de zwakke periode van 2026 verdient niets in 1.3, dus daar helpt alleen iets dat los staat van goud en BTC.
+
+- **H. Tweede rekening met andere markten, ook met herstart.** Alleen meten: Cas heeft geen ja gezegd op rekeningen naast elkaar. Er staat nooit een tegengestelde positie open, omdat de markten verschillen. Regel zonder afstelling gelijk aan het BTC-deel van 1.3 (96 uur in, 24 uur uit, stop 3 ATR, 3 eenheden), risico 0,90% per trade, open risico hoogstens 4,5%, hoogstens drie pogingen, geen rem.
+  - *H1:* US100 en US500, alleen koop. *H2:* zelfde, beide kanten. *H3:* EURUSD, USDJPY en GBPJPY, beide kanten. *H4:* alle vijf plus olie, beide kanten.
+  - Geslaagd = minstens één van de twee rekeningen haalt beide fases binnen 90 dagen na dezelfde start. Rekening 1 is de eenvoudige versie met drie pogingen.
+  - **Kiezen:** meeste geslaagde starts samen met rekening 1 op 2018–2022, hoog en x3 samen. Alleen de beste gaat één keer naar 2023–2026.
+  - **Doel gehaald als** elk jaar op MT5 hoog minstens 85% haalt. Erbij: x3, OANDA, aantal rekeningen en kosten, en dezelfde uitgave aan extra pogingen op rekening 1.
+- **I. Grens per idee en echte wachttijd** op de eenvoudige versie: hoogstens 2% per idee, en 2 dagen controle tussen de fases. FTMO kijkt daar na het slagen naar.
