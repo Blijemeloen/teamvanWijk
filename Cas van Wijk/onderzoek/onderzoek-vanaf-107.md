@@ -72,3 +72,71 @@ Uitgangspunt is de eenvoudige versie met hoogstens vijf pogingen (oude jaren 590
 **Vervolg K (vastgelegd vóór de uitkomst): wat kost 85% in elk jaar?**
 
 Twee rekeningen (rekening 1 met hoogstens vijf pogingen, indexen met hoogstens drie, 2% per idee, 2 dagen controle) halen op MT5 88/88/100/87%, maar bij kleine verschuivingen zakt het zwakste jaar tot 74%, en op x3 en OANDA blijft 2026 onder 85%. *K:* een derde rekening op valuta (H3, de enige kandidaat zonder overlap met de andere twee), zelfde regels. Vraag: haalt elk jaar dan op alle drie metingen 85%, en hoeveel challenges koop je daarvoor? Alleen meten.
+
+### Uitkomsten ronde 107
+
+Alle cijfers, commando's en afgevallen versies staan in `info/ronde107-herstart.txt`. Tabellen: geslaagde starts binnen 90 dagen van 183 per jaar, MT5, hoge kosten.
+
+**Kern: na een verloren rekening meteen een nieuwe challenge kopen**
+
+| Jaar | Voorheen (1.3, één challenge) | Nieuw (herstart, hoogstens 5) | Nieuw, met FTMO-regels van nu | Percentage (met FTMO-regels) |
+|---|---|---|---|---|
+| 2023 | 75 (41%) | 164 (90%) | 153 | 84% |
+| 2024 | 81 (44%) | 163 (89%) | 155 | 85% |
+| 2025 | 151 (83%) | 183 (100%) | 183 | 100% |
+| 2026 | 78 (43%) | 129 (70%) | 128 | 70% |
+
+- *Regel:* signalen en markten van 1.3, vast risico 1,25 keer 1.3 (goudtrend 0,875%, Azië 0,90%, BTC 0,625% per trade), plafond open risico 4,5%, geen rem en geen filter. Rekening kwijt: de volgende dag een nieuwe, nooit twee tegelijk. "FTMO-regels van nu" = hoogstens 2% verlies per idee en 2 dagen controle tussen fase 1 en 2.
+- **Het doel is niet gehaald:** 2026 blijft op 70%. Streng geteld (vierde handelsdag ook binnen dag 90) is het 83/84/100/70%.
+- **Prijs:** 46% van de eerste rekeningen gaat verloren, gemiddeld 1,8 challenges per start (ongeveer €160 bij €89 per stuk, hoogstens €445). Kans naar het maximum aantal challenges (met FTMO-regels): 1 → 53%, 2 → 76%, 3 → 81%, 4 → 83%, 5 → 85%. Bij één challenge is dit dus niet beter dan 1.3, dat bijna nooit een rekening verliest en binnen een jaar op 81% komt.
+- **Andere metingen (met FTMO-regels, tegen 1.3 op dezelfde voorwaarden):** x3 77% tegen 40%, OANDA 77% tegen 38%, oude jaren 2018–2022 55% tegen 13% (40/80/76/59/19%). Zwakste oude jaar is 2022.
+- **Praktijk (V27.46 nagebootst, 10.000 dollar):** 73% als het kantoor elke 5 minuten kijkt (79/57/96/59%), 83% als het meteen kijkt (89/82/100/60%). 1.3 zelf: 50% en 49%.
+- **FTMO:** herhaald kopen met te groot risico keurt FTMO af ("account rolling", "one-sided bets") en het beoordeelt elke rekening apart. Zonder grens per idee zakt een idee bij deze versie in 61–81% van de starts onder −2%. Met 2% per idee kost dat bijna niets, met 1% per idee zakt de uitkomst naar 73%.
+
+**A. FTMO-regels van nu op 1.3**
+
+| Meting | 2023 | 2024 | 2025 | 2026 | Samen |
+|---|---|---|---|---|---|
+| 1.3 zoals hij is | 75 | 81 | 151 | 78 | 53% |
+| 2 dagen controle tussen de fases | 62 | 73 | 148 | 66 | 48% |
+| Hoogstens 2% per idee | 76 | 81 | 147 | 80 | 52% |
+| Hoogstens 1% per idee | 78 | 77 | 112 | 67 | 46% |
+| Swing van na 17 december (6% en 3%) | 50 | 57 | 90 | 77 | 37%, 30% kwijt |
+| Marge van Swing (1:15, BTC 1:1) | 60 | 80 | 152 | 80 | 51% |
+| Alles dicht voor het weekend | 68 | 83 | 140 | 68 | 49% |
+
+- *Risico per idee bij 1.3:* het slechtste idee per start is meestal −1,3 tot −1,8%, op zijn diepst −3,4%. Een grens van 2% kost niets.
+- **Rekeningtype: Standard, niet Swing.** De marge van Standard past (hoogste gebruik 78%); op Swing komt 1.3 in 38–81% van de starts boven 100%. De nieuwe Swing-voorwaarden (sinds 17 december 2026, in sommige landen) kosten 15 procentpunt. Eenmaal funded moet op Standard alles dicht voor het weekend: 1.0 gaat dan van gemiddeld 2,97% naar 2,79% per maand, 0% kwijt.
+
+**B, D, E, J: afgewezen**
+
+- *B, BTC in een dalende fase:* op de oude jaren verslaat alleen "niets doen in de halveringsfase" (H0) 1.3, 304 tegen 295 starts. Op 2023–2026 slechter: 378/346/317 tegen 385/352/317, en 2026 gaat van 78 naar 68. Short in die fase, on-chain, sentiment en stablecoins zijn op de oude jaren al slechter.
+- *D, indexen met cijfers uit de optiemarkt:* beste Sharpe 0,36 (DIX), nodig was 1.
+- *E, de andere kant op als 1.3 uit vorm is:* beste op de oude jaren is BTC-short erbij (1.099 tegen 1.017). Op 2023–2026 596/575/545 tegen 595/559/550: OANDA lager en het zwakste jaar maar 5 starts beter. Goud-short verliest ook als 1.3 uit vorm is. E4 is gedraaid zonder zilver, want daarvan zijn er geen 5-minutenkoersen vóór 2023.
+- *J, meer markten in dezelfde rekening:* valuta erbij (gewicht 0,3) was op de oude jaren veel beter (1.381 tegen 1.147) en op 2023–2026 slechter op alle drie metingen (581/526/588 tegen 639/608/592). Lager risico in fase 2 is op de oude jaren al slechter.
+
+**C, F, G: berekend plan tegen vast risico**
+
+- Gekozen op de oude jaren: λ 0,05 en laatste poging 0,05. Drie pogingen met dat plan: 140/162/183/110 (77/89/100/60%), x3 559, OANDA 550. Zinvol volgens de eis vooraf: het zwakste jaar is 15 procentpunt beter dan de beste versie met één poging (60% tegen 45%), en alle vijf metingen zijn beter. Vier en vijf pogingen: 609 en 621.
+- Vast risico zonder rem is even goed en veel eenvoudiger: drie, vier en vijf pogingen 609, 629 en 639. Daarom is dat de gekozen versie. Meer dan vijf is niet gemeten.
+- Andersom geleerd (plan uit 2023–2026 op 2018–2022): 508 en 483 van 915 tegen 163 en 132 voor 1.3.
+
+**H, K. Wat kost 85% in elk jaar?** (alleen gemeten; Cas heeft geen ja gezegd op rekeningen naast elkaar)
+
+| Rekeningen (met FTMO-regels) | 2023 | 2024 | 2025 | 2026 | Samen | Challenges per start |
+|---|---|---|---|---|---|---|
+| 1: herstart, hoogstens 5 | 84% | 85% | 100% | 70% | 85% | 1,8 |
+| 1 en 2: indexen erbij, hoogstens 3 | 88% | 88% | 100% | 87% | 91% | 4,2 |
+| 1, 2 en 3: valuta erbij, hoogstens 3 | 89% | 90% | 100% | 90% | 92% | 6,7 |
+
+- Minstens één rekening geslaagd. Op MT5 met hoge kosten haalt dit als eerste elk jaar 85%, maar op x3 blijft 2026 op 78 en 84%, en op OANDA op 63 en 73%. Bij kleine verschuivingen (grens per idee, wachttijd, risico) ligt het zwakste jaar van twee rekeningen op 74–87%.
+- Rekening 2 en 3 slagen los maar in 39% en 33% van de starts en gaan in 32% en 60% helemaal verloren. Dat is vooral vaker loten kopen (samen ongeveer €370 en €595 per start), geen betere tactiek. **Niet aanbevolen.**
+
+**Controle**
+
+- Zonder nieuwe opties geeft de motor exact de oude uitkomsten: 25/27/51/26 en x3 18/25/49/25, funded 1.0 gelijk, en acht verschillende instellingen gelijk aan commit `31a42c6`.
+- Het plan met één poging is cel voor cel gelijk aan ronde 103. De herstart is los nagerekend (`info/ronde107-keten.cjs`): 639, 614, 398 en 608, precies gelijk.
+- Dagresultaten in blokken door elkaar geven 73% bij vijf pogingen (2023–2026) en 52% (2018–2022). Die benadering is te streng (op dezelfde startdagen 70% waar de motor 87% geeft), maar laat zien dat 85% ook geluk met de volgorde bevat.
+- Kantoor en EA zijn niet gewijzigd; alle 16 ketentests en 76/76 pariteit zijn goed.
+
+**Besluit:** niets ingebouwd en 1.3 op de demo blijft zoals hij is. De herstart is alleen zinnig voor wie vooraf geld opzijzet voor meerdere challenges; bouwen kan alleen na een duidelijk ja van Cas, als aparte tactiek met een grens van 2% per idee.

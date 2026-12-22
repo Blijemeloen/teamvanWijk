@@ -56,6 +56,11 @@ if(c.omit){
 if(c.snT)gold.splice(0,1,...require('./p103.cjs').snelheden(c.snT,'T').map(s=>wrap(s,c.tw)));if(c.snB)btc.splice(0,1,...require('./p103.cjs').snelheden(c.snB,'B').map(s=>wrap(s,1)));
 // Ronde 105 L: tegen de massa (flow/massa.cjs, TVW_FLOW). massa=[{n:'BTC',w:.5},{n:'ETH',w:.5}]: BTC loopt mee in de BTC-markt, elke andere munt krijgt een eigen markt.
 const LM=c.massa&&require('../flow/massa.cjs');if(LM)for(const e of c.massa)if(e.n==='BTC')btc.push(wrap(LM.deel(e),e.w/c.bw));
+// Ronde 107 E: anders={gs,bs,ext,wissel} = onderdelen die alleen mogen instappen als de resultaatlijn van 1.3 zelf uit vorm is (gs/bs = goud/BTC-trend short met dat gewicht, ext = andere markten,
+// wissel = dan geen nieuwe longtrend op goud en BTC). De resultaatlijn blijft die van 1.3 zonder deze onderdelen.
+const AN=c.anders,slecht=t=>!!sh&&sh.get(Math.floor(t/DAY))===0,alsN=(s,n)=>({...s,orders(B,i,cc,a){return slecht(B[i].t+36e5)===n?s.orders.call(this,B,i,cc,a)||[]:[]}});let kaal=null;
+if(AN){kaal=[combo(gold.slice()),combo(btc.slice())];if(AN.wissel){gold[0]=alsN(gold[0],false);btc[0]=alsN(btc[0],false)}
+ if(AN.gs)gold.push(alsN(wrap(shortOnly(donH({N:48,X:24,sk:3,U:4,step:1,tf:0,tag:'S'})),AN.gs),true));if(AN.bs)btc.push(alsN(wrap(shortOnly(donH({N:96,X:24,sk:3,U:3,step:1,tf:0,tag:'BS'})),AN.bs/c.bw),true))}
 const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo(gold),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:combo(btc),w:c.bw}];
 if(LM)for(const e of c.massa)if(e.n!=='BTC'){const g=e.n==='ETH'&&!c.oud?MK.ETH5:LM.markt(e.n);mk.push({name:e.n,H:g.H(),M:g.M(),cfg:g,S:LM.deel(e),w:e.w})}
 if(c.failed)mk[0].groupExit=true;
@@ -66,6 +71,7 @@ if(c.reentry){
 if(c.eth)mk.push({name:'ETH5',H:MK.ETH5.H(),M:MK.ETH5.M(),cfg:MK.ETH5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:c.eth});
 // Ronde 75: externe markten erbij. ext=[{m:'US500',N:96,X:24,U:3,both:false,tf:0,w:.5}]; extOnly: zonder goud/BTC.
 if(c.ext){const {MKX}=require('./mktX.cjs');if(c.extOnly)mk.splice(0);for(const e of c.ext){const g=MKX[e.m];if(!g)throw Error('onbekende markt '+e.m);mk.push({name:e.m,H:g.H(),M:g.M(),cfg:g,S:e.kind==='dip'?require('./p95.cjs').dip({...e,tag:'D'+e.m}):donH({N:e.N||96,X:e.X||24,sk:e.sk||3,U:e.U||3,step:1,tf:e.tf||0,both:!!e.both,tag:'E'+e.m}),w:e.w??.5})}}
+if(AN?.ext){const {MKX}=require('./mktX.cjs');for(const e of AN.ext){const g=MKX[e.m];if(!g)throw Error('onbekende markt '+e.m);mk.push({name:e.m,H:g.H(),M:g.M(),cfg:g,S:alsN(donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:true,tag:'E'+e.m}),true),w:e.w})}}
 if(c.coverage)for(const m of mk)m.ready=require("./p48.cjs").coverage(m,c.coverage);
 if(c.goldOnly){
  mk.splice(1);
@@ -73,11 +79,11 @@ if(c.goldOnly){
  else if(c.goldOnly!=="M15")throw Error("goldOnly");
 }
 if((c.quarterTarget||c.quarterCap)&&c.goldOnly!=="M5")throw Error("Alleen M5 goud");
-let events,startT=0;
+let events,startT=0,sh=null,shV=null;
 const skip=c.cross?require("./p72.cjs").skip.bind(null,c.cross):undefined;
 const A=api(mk),P=A.P,T=P.T;const at=t0=>{let lo=0,hi=T.length;while(lo<hi){const m=(lo+hi)>>1;if(T[m]<t0)lo=m+1;else hi=m}return lo};
-let sh=null,shV=null;if(c.ef){const o0={skip,netRisk:c.netRisk,quarterCap:c.quarterCap&&!c.shadow15,r:1,cost:c.cost,noLimit:true,rec:[]};if(c.cap)o0.eqCap=c.shCap??c.cap/c.r;if(c.shadow15&&c.goldOnly!=="M5")throw Error("shadow15 vereist M5");
- const PS=c.shadow15?require('./engP.cjs').prep([{...mk[0],M:XM}]):c.sg?require('./engP.cjs').prep([{...mk[0],S:combo([wrap(donH({N:48,X:24,sk:3,U:c.tu||4,step:c.ts||1,tf:0,both:false,tag:'T'}),c.tw),wrap(gptA({M:XM,N:120,thr:2}),c.aw)])}]):P;phase(PS,0,endT,1e9,o0);sh=new Map();shV=new Map();const v=o0.rec.map(x=>x[1]);const days=o0.rec.map(x=>x[0]);
+if(c.ef){const o0={skip,netRisk:c.netRisk,quarterCap:c.quarterCap&&!c.shadow15,r:1,cost:c.cost,noLimit:true,rec:[]};if(c.cap)o0.eqCap=c.shCap??c.cap/c.r;if(c.shadow15&&c.goldOnly!=="M5")throw Error("shadow15 vereist M5");
+ const PS=kaal?require('./engP.cjs').prep([{...mk[0],S:kaal[0]},{...mk[1],S:kaal[1]}]):c.shadow15?require('./engP.cjs').prep([{...mk[0],M:XM}]):c.sg?require('./engP.cjs').prep([{...mk[0],S:combo([wrap(donH({N:48,X:24,sk:3,U:c.tu||4,step:c.ts||1,tf:0,both:false,tag:'T'}),c.tw),wrap(gptA({M:XM,N:120,thr:2}),c.aw)])}]):P;phase(PS,0,endT,1e9,o0);sh=new Map();shV=new Map();const v=o0.rec.map(x=>x[1]);const days=o0.rec.map(x=>x[0]);
  for(let i=0;i<v.length;i++){let ok=1;if(i>=c.ef){let m=0;for(let j=i-c.ef;j<i;j++)m+=v[j];m/=c.ef;ok=v[i-1]>=m?1:0}if(c.dd&&i>0){let hi=0;for(let j=Math.max(0,i-(c.ddl||60));j<i;j++)hi=Math.max(hi,v[j]);if(v[i-1]<hi*(1-c.dd/100))ok=0}sh.set(days[i],ok);shV.set(days[i],v[i])}}
 // Ronde 81: startmoment. Alleen starten als de schaduwlijn (bekend op de startdag) 'in vorm' is.
 // startIf 'sh': schaduw boven 60-daags gemiddelde; 'up': schaduw hoger dan k dagen terug (c.sk).

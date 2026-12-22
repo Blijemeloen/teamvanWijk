@@ -1,0 +1,247 @@
+RONDE 107: FTMO-REGELS VAN NU, NIEUWE INFORMATIE EN HERSTART NA VERLIES (22 december 2026)
+
+HERHALEN (vanuit deze map). Getallen: starts die beide fases binnen 90 dagen halen, van 183 per jaar.
+Metingen: mt_high = MT5 2023/24/25/26, hoge kosten | mt_x3 = zelfde, "cost":"x3" | oa_high = OANDA/Binance, "oud":true,"years":[2023,2024,2025,2026]
+          oud_high en oud_x3 = OANDA/Binance, "oud":true,"years":[2018,2019,2020,2021,2022]. Omgeving: TVW_OUD (ronde 97), TVW_FASE, TVW_EXT (andere markten).
+1.3        node o2/p38.cjs '{"r":1,"r2":0.8,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"starts":183}'                    -> 75/81/151/78
+Streng     erbij: "wacht":2,"idee":{"max":2}   = 2 dagen controle door FTMO tussen de fases, hoogstens 2% verlies per idee
+Herstart   node o2/p38.cjs '{"r":1,"r2":1,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"starts":183,"wacht":2,"idee":{"max":2},"poging":{"K":5,"b":1.25}}'   -> 153/155/183/128
+           vast risico 1,25 keer 1.3 (goudtrend 0,875%, Azië 0,90%, BTC 0,625% per trade), geen rem, geen filter, plafond 4,5%; na een verloren rekening de volgende dag een nieuwe
+Plan       "poging":{"K":3,"plan":"plan.json"}; plan.json: node o2/p107.cjs plan.json '{"K":3,"lam":0.05,"L":0.05}' dagen.json ; dagen.json: p38 met "leer":{"uit":"x","L":[1],"dagen":"dagen.json"}
+           Controle: met K 1 en L 2 cel voor cel gelijk aan o2/p103.cjs (12.960 cellen) en op alle vijf metingen dezelfde uitkomst als L2 in ronde 103.
+Praktijk   "prak":{"nieuws":"nieuws.json","half":false,"poll":5,"dstop":3,"eqb":true,"lot":10000,"rond":0.5,"min":0.25} (V27.46, zie ronde106-praktijk.txt)
+Fasen BTC  python3 -I crypto/fase107.py <coinmetrics/data/csv> <fng.json> <map>, daarna TVW_FASE=<map> en "btcfase":"H" (H, M, F, S; met een 0 erachter = niets in plaats van short)
+Losse toetsen (optiemarkt, door elkaar schudden, rekeningen samen): info/ronde107-toets.py
+De starts overlappen sterk: per jaar zijn er maar vier losse perioden van 90 dagen. Verschillen van een paar starts zeggen niets.
+Alle tabellen tellen (zoals in elke eerdere ronde) een start ook als de vierde handelsdag van fase 2 net na dag 90 valt. Echt binnen dag 90: 1.3 73/80/150/77 = 380 (52%), herstart 163/163/183/127 = 636 (87%), herstart streng 151/153/183/128 = 615 (84%).
+Nagerekend met info/ronde107-keten.cjs, de motor van commit 31a42c6 en een los geschreven ketting: herstart 639, met 2 dagen controle 614, een poging 398, x3 608. Precies gelijk aan p38.
+
+1. HERSTART TEGEN 1.3
+                                              mt_high                                             mt_x3                                               oa_high                                             
+1.3                                           75/81/151/78 = 385 kwijt 0.1%                       56/77/144/75 = 352 kwijt 0.1%                       50/71/132/64 = 317 kwijt 0.1%                       
+risicoplan ronde 103, een rekening            98/83/165/84 = 430 kwijt 0.0% gekocht 1.00          96/79/156/85 = 416 kwijt 0.1% gekocht 1.00          76/79/158/55 = 368 kwijt 0.0% gekocht 1.00          
+berekend plan, hoogstens 1                    103/65/120/76 = 364 kwijt 6.0% gekocht 1.00         98/57/102/85 = 342 kwijt 8.3% gekocht 1.00          83/67/102/82 = 334 kwijt 7.8% gekocht 1.00          
+berekend plan, hoogstens 2                    129/126/170/107 = 532 kwijt 1.5% gekocht 1.46       125/101/163/109 = 498 kwijt 3.0% gekocht 1.52       112/117/157/91 = 477 kwijt 4.2% gekocht 1.53        
+berekend plan, hoogstens 3                    140/162/183/110 = 595 kwijt 0.0% gekocht 1.71       138/132/180/109 = 559 kwijt 0.5% gekocht 1.81       126/146/178/100 = 550 kwijt 1.5% gekocht 1.87       
+berekend plan, hoogstens 4                    159/158/183/109 = 609 kwijt 0.0% gekocht 1.84       158/149/183/106 = 596 kwijt 0.0% gekocht 1.97       131/162/183/106 = 582 kwijt 0.0% gekocht 1.97       
+berekend plan, hoogstens 5                    161/165/183/112 = 621 kwijt 0.1% gekocht 1.94       158/158/183/108 = 607 kwijt 0.3% gekocht 2.08       133/166/183/112 = 594 kwijt 0.0% gekocht 2.06       
+vast 1,25 zonder rem, hoogstens 2             123/141/174/106 = 544 kwijt 23.0% gekocht 1.45      115/123/168/103 = 509 kwijt 27.7% gekocht 1.52      99/124/164/63 = 450 kwijt 34.0% gekocht 1.57        
+vast 1,25 zonder rem, hoogstens 3             153/163/183/110 = 609 kwijt 11.3% gekocht 1.68      152/150/183/106 = 591 kwijt 12.6% gekocht 1.79      147/144/179/85 = 555 kwijt 9.4% gekocht 1.91        
+vast 1,25 zonder rem, hoogstens 4             162/163/183/121 = 629 kwijt 5.3% gekocht 1.80       162/151/183/110 = 606 kwijt 5.5% gekocht 1.92       161/146/183/99 = 589 kwijt 1.5% gekocht 2.00        
+vast 1,25 zonder rem, hoogstens 5             164/163/183/129 = 639 kwijt 1.5% gekocht 1.85       162/151/183/112 = 608 kwijt 1.5% gekocht 1.97       164/146/183/99 = 592 kwijt 0.3% gekocht 2.02        
+
+   Zelfde op de oude jaren (hierop gekozen; plan steeds zonder het testjaar en het jaar erna). laatste lam = verloren laatste rekening kost lambda, 2 = kost 2 geslaagde starts
+                                              oud_high                                            oud_x3                                              
+1.3                                           8/60/49/37/9 = 163 kwijt 1.0%                       0/60/34/29/9 = 132 kwijt 0.0%                       
+risicoplan, een rekening                      80/72/99/48/18 = 317 kwijt 3.8% gekocht 1.00        53/73/83/45/14 = 268 kwijt 3.7% gekocht 1.00        
+plan, hoogstens 2, lambda 0.05, laatste 2     92/88/154/73/38 = 445 kwijt 2.2% gekocht 1.59       75/78/143/64/30 = 390 kwijt 2.7% gekocht 1.64       
+plan, hoogstens 3, lambda 0.05, laatste 2     101/106/158/94/62 = 521 kwijt 1.3% gekocht 2.04     84/92/155/93/47 = 471 kwijt 1.9% gekocht 2.11       
+plan, hoogstens 2, lambda 0.05, laatste lam   94/89/154/86/36 = 459 kwijt 4.0% gekocht 1.63       83/88/143/73/33 = 420 kwijt 4.8% gekocht 1.66       
+plan, hoogstens 3, lambda 0.05, laatste lam   106/107/163/98/54 = 528 kwijt 2.3% gekocht 2.11     96/98/161/91/43 = 489 kwijt 3.3% gekocht 2.17       
+plan, hoogstens 2, lambda 0.15, laatste 2     91/91/119/73/32 = 406 kwijt 2.0% gekocht 1.37       66/91/108/65/28 = 358 kwijt 2.7% gekocht 1.40       
+plan, hoogstens 3, lambda 0.15, laatste 2     83/96/141/93/54 = 467 kwijt 0.8% gekocht 1.61       64/93/136/89/42 = 424 kwijt 1.2% gekocht 1.67       
+plan, hoogstens 2, lambda 0.15, laatste lam   86/94/134/80/43 = 437 kwijt 2.6% gekocht 1.42       66/92/141/73/35 = 407 kwijt 2.8% gekocht 1.46       
+plan, hoogstens 3, lambda 0.15, laatste lam   81/97/142/98/57 = 475 kwijt 1.3% gekocht 1.67       63/94/126/92/47 = 422 kwijt 1.4% gekocht 1.71       
+plan, hoogstens 2, lambda 0.3, laatste 2      92/71/130/65/15 = 373 kwijt 0.0% gekocht 1.06       58/72/111/59/15 = 315 kwijt 0.0% gekocht 1.06       
+plan, hoogstens 3, lambda 0.3, laatste 2      92/71/118/67/15 = 363 kwijt 0.0% gekocht 1.08       60/73/109/53/14 = 309 kwijt 0.0% gekocht 1.08       
+plan, hoogstens 2, lambda 0.3, laatste lam    92/71/116/69/15 = 363 kwijt 0.0% gekocht 1.07       59/72/105/56/15 = 307 kwijt 0.1% gekocht 1.08       
+plan, hoogstens 3, lambda 0.3, laatste lam    92/71/118/67/16 = 364 kwijt 0.0% gekocht 1.09       60/73/108/54/12 = 307 kwijt 0.0% gekocht 1.08       
+plan, hoogstens 4, lambda 0.05, laatste lam   105/110/166/101/65 = 547 kwijt 0.7% gekocht 2.36    106/107/162/99/45 = 519 kwijt 2.3% gekocht 2.52     
+plan, hoogstens 5, lambda 0.05, laatste lam   103/118/167/106/67 = 561 kwijt 0.0% gekocht 2.55    102/110/163/104/44 = 523 kwijt 0.2% gekocht 2.70    
+vast 0.75, hoogstens 2                        46/82/119/83/46 = 376 kwijt 21.0% gekocht 1.62      38/74/110/77/58 = 357 kwijt 25.7% gekocht 1.65      
+vast 1, hoogstens 2                           74/71/137/76/24 = 382 kwijt 43.1% gekocht 1.69      69/69/132/75/28 = 373 kwijt 49.8% gekocht 1.72      
+vast 1.25, hoogstens 2                        79/90/142/64/40 = 415 kwijt 49.1% gekocht 1.68      75/86/140/64/38 = 403 kwijt 54.4% gekocht 1.70      
+vast 0.75, hoogstens 3                        53/96/123/86/46 = 404 kwijt 1.2% gekocht 1.83       45/91/111/84/58 = 389 kwijt 2.4% gekocht 1.90       
+vast 1, hoogstens 3                           85/96/147/89/44 = 461 kwijt 12.9% gekocht 2.11      83/88/144/98/48 = 461 kwijt 19.0% gekocht 2.21      
+vast 1.25, hoogstens 3                        94/109/164/104/62 = 533 kwijt 28.0% gekocht 2.17    93/103/157/98/47 = 498 kwijt 34.6% gekocht 2.24     
+vast 1.25, hoogstens 4                        103/126/168/104/77 = 578 kwijt 7.7% gekocht 2.44    104/124/165/103/50 = 546 kwijt 12.9% gekocht 2.58   
+vast 1.25, hoogstens 5                        103/136/168/104/79 = 590 kwijt 1.2% gekocht 2.51    104/135/165/103/50 = 557 kwijt 2.5% gekocht 2.69    
+
+   Andersom geleerd: plan uit 2023-2026 op de oude jaren
+                                              oud_high                                            oud_x3                                              
+plan, hoogstens 1                             44/69/114/56/1 = 284 kwijt 8.9% gekocht 1.00        44/69/99/52/0 = 264 kwijt 8.9% gekocht 1.00         
+plan, hoogstens 2                             57/101/148/83/19 = 408 kwijt 5.8% gekocht 1.71      60/84/138/74/15 = 371 kwijt 7.2% gekocht 1.72       
+plan, hoogstens 3                             81/127/165/95/40 = 508 kwijt 3.4% gekocht 2.18      82/117/151/90/43 = 483 kwijt 4.8% gekocht 2.25      
+
+2. HERSTART MET DE REGELS VAN FTMO (streng = 2 dagen controle tussen de fases en hoogstens 2% verlies per idee)
+                                              mt_high                                             mt_x3                                               oa_high                                             
+1.3 streng                                    64/73/141/65 = 343 kwijt 0.0%                       37/73/122/64 = 296 kwijt 0.0%                       31/57/127/65 = 280 kwijt 0.0%                       
+herstart streng, hoogstens 5                  153/155/183/128 = 619 kwijt 1.8% gekocht 1.82       143/140/182/100 = 565 kwijt 3.1% gekocht 1.97       157/131/182/94 = 564 kwijt 0.3% gekocht 1.85        
+
+
+                                              oud_high                                            oud_x3                                              
+1.3 streng                                    17/44/39/15/0 = 115 kwijt 1.0%                      2/49/34/7/0 = 92 kwijt 0.0%                         
+herstart streng, hoogstens 5                  74/146/139/108/35 = 502 kwijt 1.3% gekocht 2.33     70/146/138/104/41 = 499 kwijt 1.4% gekocht 2.47     
+
+
+                                              mt_high                                             
+herstart streng, hoogstens 1                  96/100/123/71 = 390 kwijt 46.4% gekocht 1.00        
+herstart streng, hoogstens 2                  133/145/178/100 = 556 kwijt 21.3% gekocht 1.46      
+herstart streng, hoogstens 3                  152/155/183/105 = 595 kwijt 10.0% gekocht 1.68      
+herstart streng, hoogstens 4                  153/155/183/118 = 609 kwijt 4.9% gekocht 1.77       
+herstart, 1% per idee                         135/99/156/146 = 536 kwijt 1.0% gekocht 1.77        
+herstart, 2% per idee                         154/148/183/129 = 614 kwijt 2.2% gekocht 1.83       
+herstart, 3% per idee                         160/129/183/125 = 597 kwijt 1.9% gekocht 1.84       
+herstart, 2 dagen controle                    159/144/183/128 = 614 kwijt 0.8% gekocht 1.91       
+herstart streng, marge van Standard           153/155/183/128 = 619 kwijt 1.8% gekocht 1.82       
+herstart op Swing van na 17 dec (6% en 3%)    148/147/128/95 = 518 kwijt 23.2% gekocht 3.36       
+Tempo, herstart streng: binnen 30/45/60/75/90 dagen: 2023 52/90/111/135/151 | 2024 65/93/119/138/153 | 2025 69/112/143/170/183 | 2026 50/62/78/100/128 | samen 32%/49%/62%/74%/84%
+Tempo, 1.3:             binnen 30/45/60/75/90 dagen: 2023 19/35/53/63/73 | 2024 29/42/55/69/80 | 2025 46/85/113/134/150 | 2026 37/46/57/65/77 | samen 18%/28%/38%/45%/52%
+Tempo, praktijk herstart streng, elke 5 minuten: binnen 30/45/60/75/90 dagen: 2023 41/82/104/124/141 | 2024 41/62/82/92/105 | 2025 64/110/137/160/175 | 2026 45/69/82/95/108 | samen 26%/44%/55%/64%/72%
+Tempo, praktijk 1.3 met 2 dagen controle, elke 5 minuten: binnen 30/45/60/75/90 dagen: 2023 7/21/30/48/62 | 2024 19/32/44/58/72 | 2025 49/85/109/132/146 | 2026 31/50/61/73/83 | samen 14%/26%/33%/42%/50%
+Waaraan een rekening verloren gaat (een poging op 1,25): 2023 {"f2-max":17,"f1-max":70,"f1-dag":2,"f2-dag":3} 2024 {"f2-max":25,"f1-max":62,"f1-dag":1} 2025 {"f2-max":8,"f1-max":30,"f1-dag":16,"f2-dag":1} 2026 {"f1-max":76,"f2-max":15,"f1-dag":2,"f1-tijd":1,"f2-dag":5} 
+
+   Praktijk van V27.46 op 10.000 dollar, streng
+                                              mt_high                                             mt_x3                                               oud_high                                            
+kijkt elke 5 minuten                          144/105/176/108 = 533 kwijt 0.3% gekocht 1.76       148/110/178/107 = 543 kwijt 0.1% gekocht 1.80       60/128/112/101/61 = 462 kwijt 1.1% gekocht 2.29     
+kijkt meteen                                  162/150/183/109 = 604 kwijt 0.7% gekocht 1.76       147/132/181/109 = 569 kwijt 0.8% gekocht 1.93       77/122/162/107/43 = 511 kwijt 1.4% gekocht 2.29     
+kijkt elke 5 minuten, hoogstens 1             103/80/137/76 = 396 kwijt 44.5% gekocht 1.00        
+kijkt elke 5 minuten, hoogstens 2             131/96/176/97 = 500 kwijt 21.7% gekocht 1.45        
+kijkt elke 5 minuten, hoogstens 3             140/105/176/100 = 521 kwijt 8.2% gekocht 1.66       
+kijkt elke 5 minuten, hoogstens 4             144/105/176/105 = 530 kwijt 2.3% gekocht 1.74       
+1.3, kijkt elke 5 minuten                     62/72/146/83 = 363 kwijt 0.3%                       34/72/141/78 = 325 kwijt 0.3%                       
+1.3, kijkt meteen                             68/74/150/69 = 361 kwijt 0.1%                       26/73/147/55 = 301 kwijt 0.1%                       
+
+   Blokken van 30 dagen door elkaar (dagresultaten, 6.000 paden). Deze benadering is te streng: op dezelfde startdagen geeft hij 46% waar de motor 54% geeft (een poging) en 70% waar de motor 87% geeft (vijf).
+   2023-2026: hoogstens 1/2/3/4/5 rekeningen 40/59/68/72/73% | 2018-2022: 27/41/48/51/52% | alle jaren samen: 33/49/58/61/62%
+
+3. A. FTMO-REGELS VAN NU OP 1.3 (mt_high)
+                                              mt_high
+1.3                                           75/81/151/78 = 385 kwijt 0.1%                       
+2 dagen tussen de fases                       62/73/148/66 = 349 kwijt 0.1%                       
+4 dagen tussen de fases                       63/73/150/73 = 359 kwijt 0.1%                       
+Swing van na 17 dec: fase 2 6%, dagverlies 3% 50/57/90/77 = 274 kwijt 29.9%                       
+marge van Swing (goud 1:15, BTC 1:1)          60/80/152/80 = 372 kwijt 0.1%                       
+marge van Standard (1:50 en 1:3,33)           75/81/151/78 = 385 kwijt 0.1%                       
+dagverlies vanaf saldo om middernacht         75/81/151/78 = 385 kwijt 0.0%                       
+dicht voor elk weekend                        68/83/140/68 = 359 kwijt 0.1%                       
+hoogstens 1% per idee                         78/77/112/67 = 334 kwijt 0.0%                       
+hoogstens 1,5% per idee                       84/80/142/71 = 377 kwijt 0.0%                       
+hoogstens 2% per idee                         76/81/147/80 = 384 kwijt 0.0%                       
+hoogstens 3% per idee                         75/81/152/78 = 386 kwijt 0.1%                       
+   1.3 zoals hij is:
+   idee 2023 slechtste idee per start: midden -1.79 diepste -3.09 | starts met een idee onder -1/-1,5/-2/-3%: 74% / 63% / 39% / 1% | marge midden 32% hoogste 78% boven 100%: 0%
+   idee 2024 slechtste idee per start: midden -1.42 diepste -2.75 | starts met een idee onder -1/-1,5/-2/-3%: 74% / 47% / 14% / 0% | marge midden 28% hoogste 73% boven 100%: 0%
+   idee 2025 slechtste idee per start: midden -1.56 diepste -3.35 | starts met een idee onder -1/-1,5/-2/-3%: 80% / 58% / 39% / 1% | marge midden 41% hoogste 65% boven 100%: 0%
+   idee 2026 slechtste idee per start: midden -1.28 diepste -3.11 | starts met een idee onder -1/-1,5/-2/-3%: 61% / 33% / 19% / 1% | marge midden 27% hoogste 72% boven 100%: 0%
+   Marge op Swing:
+   2023 marge midden 107% hoogste 259% boven 100%: 55%
+   2024 marge midden 92% hoogste 243% boven 100%: 38%
+   2025 marge midden 137% hoogste 216% boven 100%: 81%
+   2026 marge midden 91% hoogste 239% boven 100%: 47%
+   Herstart zonder grens per idee:
+   idee 2023 slechtste idee per start: midden -2.57 diepste -3.87 | starts met een idee onder -1/-1,5/-2/-3%: 92% / 84% / 63% / 31% | marge midden 63% hoogste 121% boven 100%: 1%
+   idee 2024 slechtste idee per start: midden -2.86 diepste -4.05 | starts met een idee onder -1/-1,5/-2/-3%: 93% / 86% / 81% / 31% | marge midden 54% hoogste 92% boven 100%: 0%
+   idee 2025 slechtste idee per start: midden -2.40 diepste -5.29 | starts met een idee onder -1/-1,5/-2/-3%: 91% / 74% / 61% / 11% | marge midden 52% hoogste 73% boven 100%: 0%
+   idee 2026 slechtste idee per start: midden -3.18 diepste -4.29 | starts met een idee onder -1/-1,5/-2/-3%: 95% / 89% / 63% / 51% | marge midden 57% hoogste 98% boven 100%: 0%
+   Funded 1.0 (gemiddeld bruto % per maand, 61 starts per jaar): gewoon 2.48 3.14 5.89 0.38 | dicht voor elk weekend 2.44 3.86 4.54 0.32 | kwijt steeds 0%
+
+4. B. BTC IN EEN DALENDE FASE (in de fase alleen short; 0 = niets). Gekozen op de oude jaren: H0
+                                              oud_high                                            oud_x3                                              
+1.3                                           8/60/49/37/9 = 163 kwijt 1.0%                       0/60/34/29/9 = 132 kwijt 0.0%                       
+halveringscyclus, short                       0/60/49/37/9 = 155 kwijt 1.0%                       0/60/34/29/9 = 132 kwijt 0.0%                       
+halveringscyclus, niets                       6/60/49/37/10 = 162 kwijt 1.0%                      9/60/34/29/10 = 142 kwijt 0.0%                      
+MVRV, short                                   0/56/50/31/0 = 137 kwijt 1.0%                       0/54/29/28/0 = 111 kwijt 0.0%                       
+MVRV, niets                                   6/58/51/50/1 = 166 kwijt 1.0%                       9/57/33/22/1 = 122 kwijt 0.0%                       
+Fear & Greed, short                           0/60/39/31/0 = 130 kwijt 0.0%                       0/54/25/22/0 = 101 kwijt 0.0%                       
+Fear & Greed, niets                           6/59/34/31/1 = 131 kwijt 0.0%                       9/59/18/22/1 = 109 kwijt 0.0%                       
+stablecoins, short                            7/56/44/37/9 = 153 kwijt 0.0%                       2/51/28/29/9 = 119 kwijt 0.0%                       
+stablecoins, niets                            8/59/49/37/9 = 162 kwijt 0.0%                       0/57/33/29/9 = 128 kwijt 0.0%                       
+
+
+                                              mt_high                                             mt_x3                                               oa_high                                             
+1.3                                           75/81/151/78 = 385 kwijt 0.1%                       56/77/144/75 = 352 kwijt 0.1%                       50/71/132/64 = 317 kwijt 0.1%                       
+halveringscyclus, niets                       75/81/154/68 = 378 kwijt 0.1%                       56/77/147/66 = 346 kwijt 0.1%                       50/71/143/53 = 317 kwijt 0.1%                       
+   Los BTC-deel op dagkoersen, Sharpe 2012-2017 / 2018-2022: long 2,09/0,76 | H 2,23/1,40 | H0 2,29/1,17 | M 1,97/0,87 | M0 2,33/1,16 | F 2,09/0,74 | F0 2,09/0,88 | S 2,09/0,97 | S0 2,09/0,92 (F en S bestaan pas vanaf 2018)
+
+5. D. INDEXEN MET CIJFERS UIT DE OPTIEMARKT, US500 op dagkoersen na kosten (eis: Sharpe 1 over 2011-2022 en 0,7 in elke helft)
+   altijd long       Sharpe 2011-2022 +0.18 | 2011-2016 +0.19 | 2017-2022 +0.17
+   D1 DIX            Sharpe 2011-2022 +0.36 | 2011-2016 +0.46 | 2017-2022 +0.31
+   D2 VIX<VIX3M      Sharpe 2011-2022 -0.08 | 2011-2016 -0.13 | 2017-2022 -0.04
+   D3 GEX laag       Sharpe 2011-2022 +0.23 | 2011-2016 +0.63 | 2017-2022 +0.05
+   D4 twee van drie  Sharpe 2011-2022 +0.17 | 2011-2016 +0.18 | 2017-2022 +0.17
+
+6. E. DE ANDERE KANT OP ALS 1.3 UIT VORM IS (herstart, berekend plan, hoogstens 3). Gekozen: BTC-short erbij
+                                              oud_high                                            oud_x3                                              
+zonder                                        106/107/163/98/54 = 528 kwijt 2.3% gekocht 2.11     96/98/161/91/43 = 489 kwijt 3.3% gekocht 2.17       
+goud short erbij                              94/115/164/93/32 = 498 kwijt 5.4% gekocht 2.22      90/100/154/85/31 = 460 kwijt 5.6% gekocht 2.28      
+goud short, wissel                            80/94/151/106/16 = 447 kwijt 1.9% gekocht 2.03      56/79/143/104/14 = 396 kwijt 2.6% gekocht 2.16      
+BTC short erbij                               124/128/158/103/67 = 580 kwijt 5.6% gekocht 2.10    112/109/147/92/59 = 519 kwijt 7.3% gekocht 2.17     
+BTC short, wissel                             103/96/146/107/28 = 480 kwijt 2.2% gekocht 1.93     74/89/145/107/23 = 438 kwijt 3.1% gekocht 2.03      
+allebei erbij                                 118/108/144/100/62 = 532 kwijt 9.0% gekocht 2.18    99/94/140/87/66 = 486 kwijt 8.2% gekocht 2.26       
+allebei, wissel                               106/96/143/108/29 = 482 kwijt 3.5% gekocht 2.04     94/82/134/107/25 = 442 kwijt 3.5% gekocht 2.17      
+zes andere markten erbij (geen zilver)        99/106/145/121/65 = 536 kwijt 10.1% gekocht 2.25    91/93/131/101/42 = 458 kwijt 13.3% gekocht 2.37     
+zes andere markten, wissel                    95/85/154/110/48 = 492 kwijt 5.7% gekocht 2.13      74/76/144/105/38 = 437 kwijt 5.5% gekocht 2.25      
+
+
+                                              mt_high                                             mt_x3                                               oa_high                                             
+zonder                                        140/162/183/110 = 595 kwijt 0.0% gekocht 1.71       138/132/180/109 = 559 kwijt 0.5% gekocht 1.81       126/146/178/100 = 550 kwijt 1.5% gekocht 1.87       
+BTC short erbij                               139/159/183/115 = 596 kwijt 2.0% gekocht 1.76       136/150/177/112 = 575 kwijt 3.1% gekocht 1.85       120/152/175/98 = 545 kwijt 2.9% gekocht 1.91        
+
+7. J. BETER BINNEN EEN REKENING (vast 1,25, hoogstens 5). Gekozen: valuta op gewicht 0,3
+                                              oud_high                                            oud_x3                                              
+zonder                                        103/136/168/104/79 = 590 kwijt 1.2% gekocht 2.51    104/135/165/103/50 = 557 kwijt 2.5% gekocht 2.69    
+US100 en US500, gewicht 0.3                   101/125/172/91/76 = 565 kwijt 5.5% gekocht 2.94     100/109/160/75/56 = 500 kwijt 14.2% gekocht 3.25    
+EURUSD, USDJPY, GBPJPY, gewicht 0.3           102/125/168/127/165 = 687 kwijt 7.4% gekocht 2.82   106/135/171/121/161 = 694 kwijt 13.7% gekocht 2.97  
+alle vijf plus olie, gewicht 0.3              134/124/165/104/150 = 677 kwijt 13.1% gekocht 3.03  108/116/154/98/138 = 614 kwijt 26.2% gekocht 3.29   
+US100 en US500, gewicht 0.6                   122/98/114/71/64 = 469 kwijt 35.3% gekocht 3.67     123/91/111/72/25 = 422 kwijt 41.0% gekocht 3.80     
+EURUSD, USDJPY, GBPJPY, gewicht 0.6           65/126/156/155/139 = 641 kwijt 25.1% gekocht 3.31   67/113/132/125/107 = 544 kwijt 39.8% gekocht 3.59   
+alle vijf plus olie, gewicht 0.6              126/57/110/114/112 = 519 kwijt 43.3% gekocht 3.65   90/50/118/89/85 = 432 kwijt 52.8% gekocht 3.86      
+fase 2 op 0.4 keer het risico van fase 1      54/115/149/86/21 = 425 kwijt 1.2% gekocht 2.30      56/105/141/92/36 = 430 kwijt 1.5% gekocht 2.45      
+fase 2 op 0.6 keer het risico van fase 1      103/121/162/97/44 = 527 kwijt 1.1% gekocht 2.39     103/119/158/98/51 = 529 kwijt 1.6% gekocht 2.56     
+fase 2 op 0.8 keer het risico van fase 1      103/124/153/98/41 = 519 kwijt 1.4% gekocht 2.54     104/125/156/104/46 = 535 kwijt 2.4% gekocht 2.68    
+
+
+                                              mt_high                                             mt_x3                                               oa_high                                             
+zonder                                        164/163/183/129 = 639 kwijt 1.5% gekocht 1.85       162/151/183/112 = 608 kwijt 1.5% gekocht 1.97       164/146/183/99 = 592 kwijt 0.3% gekocht 2.02        
+valuta op gewicht 0,3                         143/133/183/122 = 581 kwijt 6.0% gekocht 2.34       135/125/164/102 = 526 kwijt 11.1% gekocht 2.69      162/136/179/111 = 588 kwijt 5.1% gekocht 2.55       
+
+8. H EN K. REKENINGEN NAAST ELKAAR MET EIGEN MARKTEN (rekening 2 en 3: trend 96/24 uur, 0,90%, hoogstens 3 pogingen)
+                                              oud_high                                            oud_x3                                              
+rekening 1: herstart, hoogstens 3             94/109/164/104/62 = 533 kwijt 28.0% gekocht 2.17    93/103/157/98/47 = 498 kwijt 34.6% gekocht 2.24     
+US100 en US500, alleen koop                   95/42/8/52/31 = 228 kwijt 5.0% gekocht 1.85         98/58/9/54/31 = 250 kwijt 7.3% gekocht 1.89         
+US100 en US500, beide kanten                  90/51/41/96/103 = 381 kwijt 38.9% gekocht 2.47      92/53/44/79/101 = 369 kwijt 43.8% gekocht 2.49      
+EURUSD, USDJPY, GBPJPY                        8/92/68/94/141 = 403 kwijt 48.7% gekocht 2.41       8/73/49/82/141 = 353 kwijt 55.3% gekocht 2.52       
+alle vijf plus olie                           97/67/81/77/102 = 424 kwijt 53.7% gekocht 2.48      77/56/71/61/99 = 364 kwijt 60.2% gekocht 2.56       
+   Minstens een geslaagd:
+   1 + H1 oud_high 2018 139 (76%) 2019 109 (60%) 2020 165 (90%) 2021 107 (58%) 2022 93 (51%) | samen 67%
+   1 + H1 oud_x3 2018 137 (75%) 2019 112 (61%) 2020 160 (87%) 2021 103 (56%) 2022 78 (43%) | samen 64%
+   1 + H2 oud_high 2018 153 (84%) 2019 110 (60%) 2020 165 (90%) 2021 138 (75%) 2022 134 (73%) | samen 77%
+   1 + H2 oud_x3 2018 153 (84%) 2019 112 (61%) 2020 159 (87%) 2021 121 (66%) 2022 131 (72%) | samen 74%
+   1 + H3 oud_high 2018 100 (55%) 2019 147 (80%) 2020 164 (90%) 2021 132 (72%) 2022 168 (92%) | samen 78%
+   1 + H3 oud_x3 2018 99 (54%) 2019 136 (74%) 2020 157 (86%) 2021 119 (65%) 2022 152 (83%) | samen 72%
+   1 + H4 oud_high 2018 168 (92%) 2019 129 (70%) 2020 173 (95%) 2021 116 (63%) 2022 123 (67%) | samen 77%
+   1 + H4 oud_x3 2018 161 (88%) 2019 120 (66%) 2020 169 (92%) 2021 107 (58%) 2022 108 (59%) | samen 73%
+
+   Streng (2 dagen controle, 2% per idee)
+                                              mt_high                                             mt_x3                                               oa_high                                             oud_high                                            
+rekening 1: herstart, hoogstens 5             153/155/183/128 = 619 kwijt 1.8% gekocht 1.82       143/140/182/100 = 565 kwijt 3.1% gekocht 1.97       157/131/182/94 = 564 kwijt 0.3% gekocht 1.85        74/146/139/108/35 = 502 kwijt 1.3% gekocht 2.33     
+rekening 2: US100 en US500, beide kanten      96/113/18/56 = 283 kwijt 32.1% gekocht 2.35         95/107/16/47 = 265 kwijt 34.2% gekocht 2.40         106/106/25/23 = 260 kwijt 35.5% gekocht 2.41        92/52/88/100/87 = 419 kwijt 24.4% gekocht 2.30      
+rekening 3: EURUSD, USDJPY, GBPJPY            61/53/61/68 = 243 kwijt 59.6% gekocht 2.50          53/44/52/63 = 212 kwijt 62.7% gekocht 2.56          61/58/61/68 = 248 kwijt 60.0% gekocht 2.56          12/80/82/117/121 = 412 kwijt 36.8% gekocht 2.32     
+   Minstens een geslaagd:
+   1 + 2     mt_high 2023 161 (88%) 2024 161 (88%) 2025 183 (100%) 2026 159 (87%) | samen 91%
+   1 + 2 + 3 mt_high 2023 162 (89%) 2024 164 (90%) 2025 183 (100%) 2026 165 (90%) | samen 92%
+   1 + 2     mt_x3 2023 158 (86%) 2024 161 (88%) 2025 182 (99%) 2026 142 (78%) | samen 88%
+   1 + 2 + 3 mt_x3 2023 160 (87%) 2024 161 (88%) 2025 182 (99%) 2026 154 (84%) | samen 90%
+   1 + 2     oa_high 2023 171 (93%) 2024 150 (82%) 2025 182 (99%) 2026 116 (63%) | samen 85%
+   1 + 2 + 3 oa_high 2023 172 (94%) 2024 151 (83%) 2025 182 (99%) 2026 134 (73%) | samen 87%
+   1 + 2     oud_high 2018 149 (81%) 2019 147 (80%) 2020 151 (83%) 2021 142 (78%) 2022 105 (57%) | samen 76%
+   1 + 2 + 3 oud_high 2018 149 (81%) 2019 161 (88%) 2020 169 (92%) 2021 147 (80%) 2022 157 (86%) | samen 86%
+   Een beetje verschoven, rekening 1 + 2 (mt_high):
+   1,5% per idee                   2023 168 (92%) 2024 164 (90%) 2025 183 (100%) 2026 160 (87%) | samen 92%
+   2,5% per idee                   2023 176 (96%) 2024 157 (86%) 2025 183 (100%) 2026 135 (74%) | samen 89%
+   3% per idee                     2023 175 (96%) 2024 154 (84%) 2025 183 (100%) 2026 144 (79%) | samen 90%
+   1 dag controle                  2023 168 (92%) 2024 160 (87%) 2025 183 (100%) 2026 164 (90%) | samen 92%
+   3 dagen controle                2023 152 (83%) 2024 157 (86%) 2025 183 (100%) 2026 155 (85%) | samen 88%
+   4 dagen controle                2023 149 (81%) 2024 158 (86%) 2025 182 (99%) 2026 155 (85%) | samen 88%
+   risico 1,1 in plaats van 1,25   2023 164 (90%) 2024 151 (83%) 2025 183 (100%) 2026 155 (85%) | samen 89%
+   hoogstens 3 en 2 pogingen       2023 158 (86%) 2024 160 (87%) 2025 183 (100%) 2026 144 (79%) | samen 88%
+
+BRONNEN (gelezen op 22 december 2026)
+FTMO-doelen, dagverlies en de nieuwe Swing-voorwaarden: https://ftmo.com/en/trading-objectives
+Risico per idee, one-sided bets, account rolling: https://ftmo.com/en/forbidden-trading-practices/ en https://ftmo.com/en/blog/how-much-should-you-risk-on-one-trade
+Herhaald kopen: https://ftmo.com/en/blog/gambling-is-not-the-right-way-to-make-money/
+Controle tussen de fases: https://ftmo.com/en/faq/i-have-successfully-passed-my-ftmo-challenge-now-what
+Weekend en nieuws op Standard en Swing: https://ftmo.com/en/faq/do-i-have-to-close-my-positions-overnight-or-before-the-weekend en https://ftmo.com/en/faq/what-is-the-swing-account-type-and-how-does-it-work/
+Hefboom: https://ftmo.com/en/blog/trading-updates/trading-update-2-feb-2026 en https://propfirmcorner.com/guides/ftmo-swing-account
+Koersen van BTC on-chain en stablecoins: CoinMetrics community data (CC BY-NC 4.0). Fear & Greed: alternative.me. DIX en GEX: squeezemetrics.com. VIX en VIX3M: cboe.com. Geen ruwe gegevens in deze repo.
