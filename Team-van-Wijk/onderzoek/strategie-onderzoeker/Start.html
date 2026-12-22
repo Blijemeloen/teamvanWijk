@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src blob:; base-uri 'none'; form-action 'none'">
+<title>Strategie Onderzoeker • Team van Wijk</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:24px;background:#0b1522;color:#edf5ff;font:16px/1.5 system-ui}
+small{color:#74e9c5;letter-spacing:2px}h1{margin:6px 0;font-size:30px}
+nav{position:sticky;top:0;z-index:2;background:#142639;padding:12px;border-radius:12px}
+button{border:0;border-radius:7px;background:#304961;color:white;padding:10px 15px;margin:3px;font:inherit;cursor:pointer}
+#share,#start{background:#75ebc8;color:#081d27}#stop{background:#ffb5a7;color:#201313}
+button:disabled{opacity:.42;cursor:default}#status{display:block;margin:8px;color:#ffda90}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}canvas[hidden]{display:none}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+figure{margin:14px 0;background:#142639;padding:10px;border-radius:10px}img{width:100%;cursor:zoom-in}
+figure.big{grid-column:1/-1}figure.big img{cursor:zoom-out}
+@media print{body,main,figure{display:block;margin:0;padding:0;background:white;color:black}
+header,nav,button,canvas{display:none!important}figure{break-inside:avoid}figure+figure{break-before:page}
+img{display:block;max-height:91vh;object-fit:contain}}
+</style>
+<header><small>TEAM VAN WIJK / LOKAAL</small><h1>Strategie Onderzoeker</h1>
+<p>Open Discord in een eigen venster. Kies hieronder <b>Venster → Discord</b>. Sleep op het voorbeeld een kader om de berichten. Klik op Start en scrol rustig in Discord. Wacht per stap twee seconden met een stukje overlap. Klik kleine grafieken open als ze binnen het kader passen.</p>
+<p>De browser deelt het hele gekozen venster met deze pagina. Alleen uitsneden blijven tijdelijk in het geheugen. Blijf in het juiste kanaal en stop vóór je wisselt. Geen geluid of upload. Respecteer de groepsregels. Namen worden niet automatisch verborgen.</p>
+</header>
+<nav><button id="share">1 · Kies venster</button><button id="start" disabled>2 · Start</button><button id="stop" disabled>Stop delen</button><button id="save" disabled>3 · Bewaar als PDF</button>
+<output id="status" aria-live="polite">Kies een venster in Edge of Chrome. Maximaal 60 beelden per reeks.</output></nav>
+<canvas hidden></canvas><video hidden muted playsinline></video>
+<header><p>Klik op een beeld om te vergroten. Verwijder privébeelden en dubbele beelden. Kies bij afdrukken ‘Opslaan als PDF’ en zet kop- en voetteksten uit. Sluiten wist deze reeks.</p></header>
+<main></main>
+<script>
+'use strict'
+function region(a,b){
+ return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1])]
+}
+function different(a,b){
+ if(!b)return true
+ let n=0
+ for(let i=0;i<a.length;i+=4){
+  if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>72)n++
+ }
+ return n>a.length/4*.007
+}
+function ready(frame,previous,last){
+ return !different(frame,previous)&&different(frame,last)
+}
+const $=s=>document.querySelector(s)
+const video=$('video'),view=$('canvas'),ctx=view.getContext('2d'),gallery=$('main')
+const share=$('#share'),start=$('#start'),stop=$('#stop'),save=$('#save')
+const buffer=document.createElement('canvas'),small=document.createElement('canvas')
+small.width=144;small.height=108
+const sample=small.getContext('2d',{willReadFrequently:true})
+let stream,origin,box,timer,previous,last,busy=false,count=0,bytes=0
+function message(t){$('#status').textContent=gallery.childElementCount+' beelden · '+t}
+function finish(t){
+ clearInterval(timer);timer=null
+ stream?.getTracks().forEach(track=>track.stop())
+ stream=null;video.srcObject=null;view.hidden=true;view.width=0;buffer.width=0
+ sample.clearRect(0,0,144,108);previous=last=origin=box=null
+ stop.disabled=start.disabled=true;share.disabled=busy
+ save.disabled=busy||!gallery.childElementCount
+ message(t)
+}
+share.onclick=async()=>{
+ share.disabled=save.disabled=true
+ try{
+  stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'window'},audio:false})
+  const track=stream.getVideoTracks()[0]
+  if(track.getSettings().displaySurface!=='window')return finish('Kies alleen een afzonderlijk venster. Gebruik Edge of Chrome.')
+  track.onended=()=>{if(stream?.getVideoTracks()[0]===track)finish('Delen gestopt. Controleer je beelden.')}
+  video.srcObject=stream
+  await video.play()
+  if(!stream)return
+  stop.disabled=false
+  view.width=video.videoWidth;view.height=video.videoHeight
+  view.hidden=false;paint();message('Sleep een kader om de berichten. Pas daarna start het verzamelen.')
+ }catch{finish('Geen venster gedeeld. Open het uitgepakte bestand in Edge of Chrome en kies Venster.')}
+}
+function paint(){
+ ctx.drawImage(video,0,0)
+ if(!box)return
+ ctx.fillStyle='#061320aa';ctx.fillRect(0,0,view.width,view.height)
+ ctx.drawImage(video,...box,...box);ctx.strokeStyle='#5dffcb';ctx.lineWidth=4;ctx.strokeRect(...box)
+}
+function point(e){
+ const r=view.getBoundingClientRect()
+ return [Math.round(view.width*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))),
+ Math.round(view.height*Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))]
+}
+view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);origin=point(e);box=null;start.disabled=true;paint()}
+view.onpointermove=e=>{if(origin){box=region(origin,point(e));paint()}}
+view.onpointerup=e=>{
+ if(!origin)return
+ box=region(origin,point(e));origin=null;paint()
+ start.disabled=box[2]<100||box[3]<100
+ message(start.disabled?'Maak het kader groter.':'Controleer het kader en klik op Start.')
+}
+function add(blob){
+ const fig=document.createElement('figure'),img=new Image(),del=document.createElement('button')
+ img.src=URL.createObjectURL(blob);img.alt='Beeld '+(++count)
+ img.onclick=()=>fig.classList.toggle('big')
+ del.textContent='Verwijder'
+ del.onclick=()=>{
+  URL.revokeObjectURL(img.src);fig.remove();bytes-=blob.size
+  save.disabled=!!stream||busy||!gallery.childElementCount
+  message(stream?'Delen actief.':'Beeld verwijderd.')
+ }
+ fig.append(img,img.alt+' ',del);gallery.append(fig);bytes+=blob.size
+}
+function tick(){
+ if(!stream||busy||video.readyState<2)return
+ if(video.videoWidth!==view.width||video.videoHeight!==view.height)return finish('Vensterformaat gewijzigd. Kies het kader opnieuw.')
+ sample.drawImage(video,...box,0,0,144,108)
+ const frame=sample.getImageData(0,0,144,108).data
+ const keep=ready(frame,previous,last);previous=frame
+ if(!keep)return
+ buffer.getContext('2d').drawImage(video,...box,0,0,box[2],box[3])
+ busy=true
+ buffer.toBlob(blob=>{
+  busy=false
+  if(!stream){share.disabled=false;save.disabled=!gallery.childElementCount;return}
+  if(!blob)return finish('Beeld kon niet worden verwerkt.')
+  if(bytes+blob.size>50*1024*1024)return finish('50 MB bereikt. Bewaar als PDF en heropen voor een nieuwe reeks.')
+  last=frame;add(blob);message('Actief · scrol rustig en wacht telkens twee seconden.')
+  if(gallery.childElementCount>=60)finish('60 beelden bereikt. Bewaar als PDF en heropen voor een nieuwe reeks.')
+ },'image/jpeg',.94)
+}
+start.onclick=()=>{
+ if(gallery.childElementCount>=60)return finish('Bewaar eerst en open een nieuwe reeks.')
+ buffer.width=box[2];buffer.height=box[3];view.hidden=true;start.disabled=true
+ message('Actief · ga naar Discord. Laat het venster even groot.');tick();timer=setInterval(tick,400)
+}
+stop.onclick=()=>finish('Gestopt. Controleer je beelden en bewaar als PDF.')
+save.onclick=async()=>{
+ try{await Promise.all([...gallery.querySelectorAll('img')].map(img=>img.decode()));window.print()}
+ catch{message('Niet alle beelden laden. Verwijder onleesbare beelden.')}
+}
+window.onbeforeunload=e=>{if(gallery.childElementCount){e.preventDefault();e.returnValue=true}}
+window.onpagehide=()=>finish('Gestopt.')
+</script></html>

@@ -592,3 +592,6 @@ In concept-78 met `for cost in high x3; do node behoud107.cjs "$cost" 3.5 gaps l
 
 ## Hulpmiddel — Grafiekmap (concept)
 Offline HTML voor handmatig geselecteerde grafieken en reacties. Scheid vooraf bekende analyse van latere kritiek en uitkomst. Bewaar via afdrukken als PDF. Geen automatische anonimisering, koppeling of handelsbeslissing. Alleen de lege tool is openbaar. Controle met `sed -n '/^<script>$/,/^<\/script>/p' Grafiekmap.html | sed '1d;$d' | node --check` en `unzip -p Grafiekmap.zip | cmp Grafiekmap.html -` geslaagd. Windows-afdrukdialoog nog niet getest. Geen nieuwe backtest.
+
+## Hulpmiddel — Strategie Onderzoeker (concept)
+Lokale HTML met expliciete vensterkeuze en uitsnede. Handmatig scrollen, automatische selectie na twee vergelijkbare metingen. Maximaal 60 beelden of 50 MiB JPEG per reeks. Stop bij formaatwijziging. Controleer zelf op gemiste beelden, overlap, persoonsgegevens en toestemming. Geen OCR, automatische beoordeling of upload. Alleen lege tool gepubliceerd. Vanuit strategie-onderzoeker slaagden `node test.cjs` (gesimuleerde selectie, beweging, duplicaten, formaatstop) en `unzip -p Strategie-Onderzoeker.zip | cmp Start.html -`. Schermdeling, achtergrondtimers en PDF op Windows nog te toetsen. Geen backtest.
