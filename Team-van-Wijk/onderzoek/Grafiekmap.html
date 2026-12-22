@@ -1,0 +1,72 @@
+<!doctype html><html lang="nl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Grafiekmap · Team van Wijk</title>
+<style>
+*{box-sizing:border-box}body{background:#091523;color:#eef6ff;font:16px/1.5 system-ui;max-width:900px;margin:auto;padding:24px}
+small{letter-spacing:2px;color:#67e7c1}h1,h2{margin:8px 0}section{border:1px solid #35516d;background:#112539;padding:20px;border-radius:14px;margin:18px 0}
+button,input,textarea{font:inherit;border:1px solid #48627d;background:#091523;color:inherit;padding:10px;border-radius:8px;margin:5px 0}
+button{cursor:pointer;background:#20405b}button.primary{background:#67e7c1;color:#071829;font-weight:bold}
+textarea,input{width:100%}textarea{min-height:84px}img{display:block;max-width:100%;margin:auto}figure{margin:12px 0}p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{body,section{background:white;color:black;padding:0;border:none;margin:0}header,footer,button,label{display:none}section+section{break-before:page}figure{break-inside:avoid}img{max-height:225mm}p:empty{display:none}}
+</style>
+<header><small>TEAM VAN WIJK • OFFLINE</small><h1>Grafiekmap</h1>
+Maak per handelsidee één blad. Knip met <b>Win + Shift + S</b> alleen de grafiek uit en plak met <b>Ctrl + V</b>. Plak daarna de reacties op hetzelfde blad. Je kunt ook bestanden kiezen.
+<p>Laat namen, avatars en rekeninggegevens weg. Controleer zelf wat je mag delen. Alles blijft tijdelijk in dit venster. Bewaar vóór afsluiten als PDF.</p></header>
+<main></main>
+<footer><button id="add">+ Nieuw handelsidee</button> <button class="primary" id="pdf">Bewaar als PDF</button>
+<p>Kies in het afdrukvenster ‘Opslaan als PDF’. Zet kop- en voetteksten uit om je lokale bestandspad weg te laten.</p></footer>
+<template><section><h2></h2>
+<label>Markt, tijdschaal en datum<input placeholder="Bijvoorbeeld EUR/USD · H1 · datum en tijdzone"></label><p hidden></p>
+<label>Wat was vooraf bekend?<textarea placeholder="Plak hier eventueel de analyse. Laat onbekende informatie leeg."></textarea></label><p hidden></p>
+<label>Reacties, bezwaren en latere uitkomst<textarea placeholder="Ook kritiek en verliestrades zijn belangrijk."></textarea></label><p hidden></p>
+<label>Grafieken en reacties<input type="file" multiple accept="image/png,image/jpeg,image/webp"></label>
+<div></div><button>Verwijder dit blad</button></section></template>
+<script>
+const main=document.querySelector('main'),template=document.querySelector('template')
+let current,dirty=false
+function images(s,files){
+ for(const f of files){
+  if(!['image/png','image/jpeg','image/webp'].includes(f.type)){alert('Kies PNG, JPG of WebP.');continue}
+  const fig=document.createElement('figure'),img=new Image(),del=document.createElement('button')
+  del.textContent='Verwijder afbeelding'
+  del.onclick=()=>{URL.revokeObjectURL(img.src);fig.remove();dirty=true}
+  img.onerror=()=>{del.click();alert('Deze afbeelding kan niet worden geopend.')}
+  img.src=URL.createObjectURL(f);fig.append(img,del);s.querySelector('div').append(fig);dirty=true
+ }
+}
+function create(){
+ const s=template.content.firstElementChild.cloneNode(true)
+ main.append(s);current=s
+ s.onfocusin=s.onpointerdown=()=>current=s
+ s.oninput=()=>dirty=true
+ const file=s.querySelector('[type=file]')
+ file.onchange=()=>{images(s,file.files);file.value=''}
+ s.querySelector('button').onclick=()=>{
+  if(!confirm('Dit hele blad verwijderen?'))return
+  s.querySelectorAll('img').forEach(im=>URL.revokeObjectURL(im.src))
+  s.remove();current=main.lastElementChild;if(!current)create();number()
+ }
+ number();s.querySelector('input').focus({preventScroll:true})
+}
+function number(){Array.from(main.children).forEach((s,i)=>s.querySelector('h2').textContent='Handelsidee '+(i+1))}
+document.onpaste=e=>{
+ if(e.clipboardData.files.length){e.preventDefault();images(current,e.clipboardData.files)}
+}
+document.querySelector('#add').onclick=()=>{create();current.scrollIntoView()}
+window.onbeforeprint=()=>{
+ for(const s of main.children){
+  const values=s.querySelectorAll('input:not([type=file]),textarea')
+  s.querySelectorAll('p').forEach((p,i)=>{
+   p.hidden=false;p.textContent=values[i].value.trim()?['Markt en tijd — ','Vooraf — ','Reacties en uitkomst — '][i]+values[i].value:''
+  })
+ }
+}
+window.onafterprint=()=>main.querySelectorAll('p').forEach(p=>p.hidden=true)
+document.querySelector('#pdf').onclick=()=>{
+ if([...main.querySelectorAll('img')].some(im=>!im.complete||!im.naturalWidth))return alert('Wacht tot de afbeeldingen geladen zijn.')
+ window.print()
+}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+create()
+</script></html>
