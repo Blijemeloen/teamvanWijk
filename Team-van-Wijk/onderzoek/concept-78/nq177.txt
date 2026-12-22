@@ -1,0 +1,10 @@
+rows=21743505 prints=266862 empty=0 completed=12240648 invalid=0 absentReductions=459960 checked=37459 best=37302 sessionBest=266238 quoteDifferences=0 auditUnknown=0
+filter=0 delayMs=10 trades=133 skipped=0 wins=52 tp=24 sl=66 timeout=43 points=-130.5 R=-23.4531 maxClosedDD_R=27.5301 meanEntrySpreadTicks=2.44361
+filter=1 delayMs=10 trades=74 skipped=0 wins=27 tp=13 sl=38 timeout=23 points=-107.75 R=-17.1176 maxClosedDD_R=18.9337 meanEntrySpreadTicks=2.47297
+filter=2 delayMs=10 trades=10 skipped=0 wins=2 tp=2 sl=7 timeout=1 points=-42.5 R=-4.81488 maxClosedDD_R=4.81488 meanEntrySpreadTicks=2.3
+filter=0 delayMs=100 trades=133 skipped=0 wins=51 tp=23 sl=68 timeout=42 points=-133.5 R=-27.7568 maxClosedDD_R=31.9507 meanEntrySpreadTicks=2.42105
+filter=1 delayMs=100 trades=74 skipped=0 wins=26 tp=12 sl=39 timeout=23 points=-97 R=-19.5707 maxClosedDD_R=21.4639 meanEntrySpreadTicks=2.45946
+filter=2 delayMs=100 trades=10 skipped=0 wins=2 tp=2 sl=7 timeout=1 points=-41.25 R=-4.843 maxClosedDD_R=4.843 meanEntrySpreadTicks=2.4
+filter=0 delayMs=500 trades=133 skipped=0 wins=50 tp=23 sl=67 timeout=43 points=-133.25 R=-25.6156 maxClosedDD_R=29.6552 meanEntrySpreadTicks=2.49624
+filter=1 delayMs=500 trades=74 skipped=0 wins=26 tp=11 sl=38 timeout=25 points=-110.25 R=-18.9002 maxClosedDD_R=20.6349 meanEntrySpreadTicks=2.55405
+filter=2 delayMs=500 trades=10 skipped=0 wins=2 tp=2 sl=7 timeout=1 points=-45.75 R=-4.94768 maxClosedDD_R=4.94768 meanEntrySpreadTicks=2.3
