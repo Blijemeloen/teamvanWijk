@@ -1,0 +1,35 @@
+# Onderzoek vanaf ronde 107
+
+Vervolg op `onderzoek-vanaf-100.md` (ronde 100–106). Doel blijft: beide fases van de FTMO 2-Step samen binnen 90 dagen, in elk startjaar 2023–2026 minstens 85% van de starts, hoogstens 0,90% gepland risico per trade. Uitgangspunt is tactiek 1.3. De demo van Cas blijft zoals hij is.
+
+## Ronde 107: FTMO-regels van nu, nieuwe informatie en een tweede poging (Claude)
+
+**Vraag van Cas:** "Ga door met verbeteren tot elk jaar 85% in 90 dagen."
+
+**Opzet, vastgelegd vóór de uitkomst (22 december 2026)**
+
+Vooraf bekend, want al gemeten in ronde 106: 1.3 zonder BTC-longs deed het in 2026 beter (50% tegen 37% met het risicoplan). Regel H hieronder is dus niet blind voor 2026. Hij wordt daarom eerst op de oude jaren gekozen.
+
+- **A. Wat FTMO nu vraagt (meten, niets kiezen).** De regels zijn in oktober, november en december 2026 aangepast. Vijf metingen op 1.3, MT5 hoog, 183 starts per jaar:
+  1. *Risico per idee.* FTMO telt alle posities in één markt en één richting als één idee, ook bij opnieuw instappen binnen een uur, en kijkt naar het echte verlies, open of gesloten. Hoe groot wordt dat bij 1.3, en wat blijft er over met een grens van 1, 1,5, 2 of 3% per idee?
+  2. *Controle tussen fase 1 en 2* (1 tot 2 werkdagen): fase 2 begint 2 of 4 dagen later dan nu in de test.
+  3. *Swing-rekening gekocht vanaf 17 december 2026* (in sommige landen): doel fase 2 is 6% en dagverlies 3%.
+  4. *Marge:* hoogste gebruik bij Standard (goud 1:50, BTC 1:3,33) en Swing (1:15 en 1:1).
+  5. *Dagverlies precies volgens de tekst:* saldo om middernacht min 5%. De motor rekent nu strenger (het hoogste van saldo en vermogen).
+- **B. Wanneer is BTC in een dalende fase?** In die fase alleen BTC-short (zelfde regel gespiegeld: uitbraak 96 uur, uitstap 24 uur, 3 eenheden, zelfde gewicht), anders alleen long zoals nu. Vier bronnen, elk ook met "niets doen" in plaats van short (…0), dus acht regels:
+  - *H, halveringscyclus:* maand 18 tot en met 30 na een halvering (28-11-2012, 9-7-2016, 11-5-2020, 20-4-2024).
+  - *M, on-chain:* MVRV van gisteren onder het gemiddelde van 180 dagen.
+  - *F, sentiment:* Fear & Greed, gemiddelde van 30 dagen, onder 50.
+  - *S, stablecoins:* voorraad USDT plus USDC lager dan 30 dagen geleden.
+  - **Kiezen op de oude jaren:** meeste geslaagde starts samen op 2018–2022 (hoog en x3), en de regel moet de Sharpe van het losse BTC-deel ook op dagkoersen 2012–2017 verbeteren. Alleen de beste gaat één keer naar 2023–2026.
+  - **Overnemen in het pakket als** het totaal op alle vijf metingen minstens gelijk is, geen jaar op MT5 meer dan 9 van 183 starts verliest, en 2026 minstens 9 van 183 starts beter is. Alleen daar kan H iets doen; 2023 verandert er niet door.
+- **C. Tweede poging binnen dezelfde 90 dagen.** Zonder rem beweegt 1.3 ongeveer 2,3% per dag. Eén poging duurt dan gemiddeld 3 tot 4 weken, dus er past een nieuwe in. Zelfde tactiek en zelfde signalen, nooit twee rekeningen tegelijk, dus geen tegengestelde posities.
+  - *Plan met herstart:* het dynamisch programmeren van ronde 103, uitgebreid met het aantal pogingen (1, 2 of 3). Na een verloren rekening start de volgende dag een nieuwe. Het plan mag een rekening ook zelf opgeven. Elke extra rekening kost λ in de berekening.
+  - *Leren en toetsen nooit op dezelfde jaren:* tabel uit 2018–2022 voor 2023–2026 en andersom. λ (0,05 / 0,15 / 0,3) wordt gekozen binnen 2018–2022, steeds met het testjaar en het jaar erna weggelaten.
+  - *Eenvoudige versie:* vast risico b (0,75 / 1 / 1,25 keer), geen rem, na verlies opnieuw. b gekozen op 2018–2022.
+  - **Doel gehaald als** elk jaar 2023–2026 op MT5 hoog minstens 85% haalt. **Zinvol als** het zwakste jaar minstens 10 procentpunt beter is dan één poging met hetzelfde plan en alle vijf metingen beter zijn. Altijd erbij: gemiddeld aantal rekeningen, inschrijfgeld, en hoeveel starts met niets eindigen.
+  - Ook met een grens per idee van 2 en 3%, omdat FTMO daarop controleert na het slagen.
+- **D. Indexen met cijfers uit de optiemarkt**, als mogelijk derde onderdeel. Eerst een goedkope toets op dagkoersen US500 2011–2022, kosten 1,5 basispunt per kant en 2 basispunt per nacht:
+  - *D1:* DIX (aandeel aankopen in dark pools) minstens 45%, dan 20 handelsdagen long. *D2:* VIX onder VIX3M, dan de volgende dag long. *D3:* GEX in de laagste 20% van een jaar, dan 5 dagen long. *D4:* minstens twee van de drie.
+  - **Door naar de motor als** de Sharpe na kosten over 2011–2022 minstens 1 is en in beide helften minstens 0,7. Anders afgewezen.
+- **Metingen B en C:** de vijf vaste metingen (MT5 2023–2026 hoog en x3, OANDA/Binance 2023–2026 hoog, OANDA/Binance 2018–2022 hoog en x3), 183 starts per jaar.
