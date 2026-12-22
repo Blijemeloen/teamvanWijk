@@ -1,0 +1,4 @@
+10 8b gotobi 2023-2026 Sharpe bruto 0.66 echt 0.32 hoog -0.02 x3 -0.36 | hoog per jaar 2023: -1.18 2024: 1.21 2025: 1.66 2026: -3.08
+10 gotobi heen en terug 2023-2026 Sharpe bruto 0.69 echt 0.12 hoog -0.45 x3 -1.02 | hoog per jaar 2023: -0.97 2024: 1.05 2025: 0.33 2026: -2.98
+10 8b andere dagen 2023-2026 Sharpe bruto -0.54 echt -1.13 hoog -1.71 x3 -2.30 | hoog per jaar 2023: -2.18 2024: -1.92 2025: -1.54 2026: -1.04
+10 8a gotobi 2023-2026 Sharpe bruto 0.24 echt -0.28 hoog -0.79 x3 -1.30 | hoog per jaar 2023: -0.33 2024: -0.39 2025: -1.73 2026: -0.79

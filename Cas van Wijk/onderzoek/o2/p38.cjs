@@ -99,8 +99,10 @@ if(c.maand){for(const y of JR){const a=Date.UTC(y,0,1),b=y===2026?Date.UTC(2026,
 // Ronde 96: na=N → stand van fase 1 na N dagen (100 = start), over dezelfde 61 starts per jaar.
 if(c.na){for(const y of JR){const a=Date.UTC(y,0,1),b=Math.min(Date.UTC(y,11,31),endT-c.D*DAY),V=[];let tr=0;for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;events=[];const o=mko();o.audit={};const x=phase(P,at(t0),t0+c.na*DAY,10,o);V.push(x.res===1?110:x.res<0?90:o.audit.eq);tr+=events.filter(e=>e[2]==='in').length}
  events=undefined;V.sort((p,q)=>p-q);const k=f=>V[Math.round(60*f)].toFixed(1);console.log(y,'na',c.na,'dagen | 10% slechtste',k(.1),'| midden',k(.5),'| 10% beste',k(.9),'| onder start',Math.round(V.filter(v=>v<100).length/.61)+'%','| instappen per start',(tr/61).toFixed(0))}process.exit()}
+// Ronde 99: hz=[365,730,1095] telt per termijn hoeveel starts binnen zoveel dagen slagen (D = langste termijn).
+const HZ=c.hz?JR.map(()=>c.hz.map(()=>0)):null;
 const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of JR){const a=Date.UTC(y,0,1),b=y===2026&&c.y26?Date.UTC(2026,2,1):Math.min(Date.UTC(y,11,31),endT-c.D*DAY);if(b<a)continue;let ok=0,n=0;const why={};peaks=c.peaks?[0,0,0,0]:undefined;
- for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);
+ for(let q=0;q<61;q++){const t0=a+Math.round((b-a)/DAY*q/60)*DAY;if(c.startIf&&!startOk(t0))continue;n++;if(c.trace)events=[];const r=run(t0);if(HZ&&r.ok)c.hz.forEach((h,i)=>{if(r.d<=h)HZ[JR.indexOf(y)][i]++});
  if(c.trace){console.log(JSON.stringify({t0,ok:r.ok,why:r.why,events}));events=undefined}
  if(!r.ok)why[r.why]=(why[r.why]||0)+1;all++;if(r.ok)ok++;else if(/max|dag/.test(r.why))ver++}okA+=ok;mn=Math.min(mn,ok);out.push(y+' '+ok+(c.startIf?'/'+n+' ('+Math.round(ok/n*100)+'%)':''));if(c.why)console.log(y,JSON.stringify(why));
  if(c.audit){
@@ -110,5 +112,6 @@ const out=[];let all=0,okA=0,ver=0,mn=99;for(const y of JR){const a=Date.UTC(y,0
   console.log(y,JSON.stringify({ok,why,peaks,jaar:x.res===0?+(audit.eq-100).toFixed(2):x.why,totExclusief:new Date(until).toISOString().slice(0,10)}));
  }
 }
+if(HZ)console.log('binnen '+c.hz.join('/')+' dagen:',JR.map((y,i)=>y+' '+HZ[i].join('/')).join(' | '),'| samen',c.hz.map((h,i)=>(HZ.reduce((q,x)=>q+x[i],0)/all*100).toFixed(0)+'%').join('/'),'| verloren',(ver/all*100).toFixed(1)+'%');
 const k=Object.entries(c).filter(([x,v])=>v!==({ef:undefined,r:.7,a:0,mx:1.3,rem:1,cap:4.5,D:90,cost:'high',gs:0,gsN:48,gsTf:50,bs:0,eth:0,aw:.8,tw:.7,bw:.5})[x]).map(([x,v])=>x+'='+v).join(' ')||'basis';
 console.log(k.padEnd(34),'|',out.join(' | '),`| ${(okA/all*100).toFixed(0)}% · min ${mn} · verlies ${(ver/all*100).toFixed(1)}%`);

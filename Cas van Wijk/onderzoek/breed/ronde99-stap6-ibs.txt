@@ -1,0 +1,16 @@
+grens 0.1      t bruto  2.3 echt  2.0 hoog  1.7 x3  1.4 | Sharpe hoog 0.98 -0.01 | 18/21/22 -0.7/-0.8/0.4 | trades per markt per jaar 21, +0.098 dagbeweging
+grens 0.15     t bruto  2.9 echt  2.5 hoog  2.1 x3  1.7 | Sharpe hoog 0.96 0.15 | 18/21/22 -0.7/-0.4/0.0 | trades per markt per jaar 30, +0.102 dagbeweging
+grens 0.2      t bruto  3.5 echt  3.1 hoog  2.7 x3  2.3 | Sharpe hoog 1.03 0.34 | 18/21/22 -0.4/-0.2/0.1 | trades per markt per jaar 37, +0.119 dagbeweging
+grens 0.25     t bruto  3.3 echt  2.9 hoog  2.4 x3  2.0 | Sharpe hoog 0.96 0.27 | 18/21/22 -0.9/-0.0/0.1 | trades per markt per jaar 44, +0.100 dagbeweging
+grens 0.3      t bruto  3.5 echt  3.0 hoog  2.5 x3  2.0 | Sharpe hoog 0.99 0.29 | 18/21/22 -0.6/0.1/-0.0 | trades per markt per jaar 49, +0.098 dagbeweging
+stop 1         t bruto  1.4 echt  0.8 hoog  0.3 x3 -0.3 | Sharpe hoog 0.26 -0.13 | 18/21/22 -0.9/-0.9/-0.5 | trades per markt per jaar 41, -0.014 dagbeweging
+stop 1.5       t bruto  2.4 echt  1.9 hoog  1.4 x3  0.9 | Sharpe hoog 0.58 0.10 | 18/21/22 -0.8/-0.7/-0.3 | trades per markt per jaar 40, +0.037 dagbeweging
+stop 2         t bruto  2.6 echt  2.1 hoog  1.6 x3  1.2 | Sharpe hoog 0.77 0.04 | 18/21/22 -0.9/-0.9/-0.2 | trades per markt per jaar 39, +0.056 dagbeweging
+stop 3         t bruto  3.3 echt  2.8 hoog  2.4 x3  1.9 | Sharpe hoog 0.93 0.25 | 18/21/22 -0.6/-0.7/-0.2 | trades per markt per jaar 38, +0.091 dagbeweging
+hele dag       t bruto  3.6 echt  3.1 hoog  2.7 x3  2.3 | Sharpe hoog 1.09 0.31 | 18/21/22 -0.6/0.5/-0.5 | trades per markt per jaar 38, +0.118 dagbeweging
+uit boven .5   t bruto  4.1 echt  3.7 hoog  3.3 x3  3.0 | Sharpe hoog 1.16 0.52 | 18/21/22 -0.3/0.2/0.2 | trades per markt per jaar 35, +0.163 dagbeweging
+uit boven .8   t bruto  4.2 echt  4.0 hoog  3.7 x3  3.4 | Sharpe hoog 1.09 0.73 | 18/21/22 -1.0/1.1/0.2 | trades per markt per jaar 29, +0.233 dagbeweging
+  US500          t bruto  2.7 echt  2.4 hoog  2.2 x3  1.9 | Sharpe hoog 0.90 0.23 | 18/21/22 -0.8/-0.6/0.0
+  US100          t bruto  4.0 echt  3.8 hoog  3.6 x3  3.4 | Sharpe hoog 1.11 0.70 | 18/21/22 1.6/0.5/-1.0
+  US30           t bruto  2.4 echt  2.2 hoog  2.0 x3  1.8 | Sharpe hoog 0.88 0.15 | 18/21/22 -1.4/-0.0/0.3
+  US2000         t bruto  2.5 echt  1.7 hoog  1.0 x3  0.2 | Sharpe hoog 0.48 0.01 | 18/21/22 -0.2/-0.5/1.2

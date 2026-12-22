@@ -1,0 +1,66 @@
+== kiezen op 2018-2022 (1 jaar)
+oud1j r0.7 k0.25 high 2018 33 | 2019 61 | 2020 32 | 2021 0 | 2022 4 | 43% · min 0 · verlies 0.0%
+oud1j r0.7 k0.25 x3 2018 33 | 2019 60 | 2020 28 | 2021 0 | 2022 0 | 40% · min 0 · verlies 0.0%
+oud1j r0.7 k0.5 high 2018 35 | 2019 61 | 2020 30 | 2021 0 | 2022 0 | 41% · min 0 · verlies 0.0%
+oud1j r0.7 k0.5 x3 2018 33 | 2019 53 | 2020 15 | 2021 0 | 2022 0 | 33% · min 0 · verlies 0.0%
+oud1j r0.7 k0 high 2018 33 | 2019 61 | 2020 32 | 2021 0 | 2022 5 | 43% · min 0 · verlies 0.0%
+oud1j r0.7 k0 x3 2018 32 | 2019 61 | 2020 28 | 2021 0 | 2022 3 | 41% · min 0 · verlies 0.0%
+oud1j r0.9 k0.25 high 2018 33 | 2019 60 | 2020 35 | 2021 0 | 2022 6 | 44% · min 0 · verlies 0.0%
+oud1j r0.9 k0.25 x3 2018 32 | 2019 61 | 2020 26 | 2021 0 | 2022 1 | 39% · min 0 · verlies 0.0%
+oud1j r0.9 k0.5 high 2018 35 | 2019 59 | 2020 32 | 2021 0 | 2022 2 | 42% · min 0 · verlies 0.0%
+oud1j r0.9 k0.5 x3 2018 35 | 2019 54 | 2020 27 | 2021 0 | 2022 1 | 38% · min 0 · verlies 0.0%
+oud1j r0.9 k0 high 2018 33 | 2019 61 | 2020 30 | 2021 0 | 2022 9 | 44% · min 0 · verlies 0.0%
+oud1j r0.9 k0 x3 2018 32 | 2019 61 | 2020 27 | 2021 0 | 2022 7 | 42% · min 0 · verlies 0.0%
+oud1j r1.1 k0.25 high 2018 32 | 2019 56 | 2020 30 | 2021 3 | 2022 9 | 43% · min 3 · verlies 0.0%
+oud1j r1.1 k0.25 x3 2018 32 | 2019 50 | 2020 28 | 2021 1 | 2022 3 | 37% · min 1 · verlies 0.0%
+oud1j r1.1 k0.5 high 2018 33 | 2019 57 | 2020 28 | 2021 3 | 2022 5 | 41% · min 3 · verlies 0.0%
+oud1j r1.1 k0.5 x3 2018 32 | 2019 57 | 2020 30 | 2021 1 | 2022 3 | 40% · min 1 · verlies 0.0%
+oud1j r1.1 k0 high 2018 33 | 2019 59 | 2020 30 | 2021 3 | 2022 5 | 43% · min 3 · verlies 0.0%
+oud1j r1.1 k0 x3 2018 32 | 2019 54 | 2020 34 | 2021 1 | 2022 9 | 43% · min 1 · verlies 0.0%
+== beoordelen op 2023-2026 (1 jaar), mix r0.7 zonder BTC-verkoop
+nieuw1j mt5 high 2023 52 | 2024 61 | 2025 56 | 2026 57 | 93% · min 52 · verlies 0.0%
+nieuw1j mt5 x3 2023 51 | 2024 59 | 2025 38 | 2026 11 | 65% · min 11 · verlies 0.0%
+nieuw1j oanda high 2023 57 | 2024 60 | 2025 47 | 2026 0 | 67% · min 0 · verlies 0.0%
+nieuw1j oanda x3 2023 53 | 2024 55 | 2025 40 | 2026 0 | 61% · min 0 · verlies 0.0%
+== 2018-2022 met 2 en 3 jaar geduld
+lang1095 1.2 high 2018 23 | 2019 58 | 2020 39 | 2021 6 | 2022 26 | 50% · min 6 · verlies 0.0%
+lang1095 1.2 x3 2018 10 | 2019 43 | 2020 15 | 2021 1 | 2022 7 | 25% · min 1 · verlies 23.9%
+lang1095 mix high 2018 61 | 2019 61 | 2020 32 | 2021 39 | 2022 61 | 83% · min 32 · verlies 0.0%
+lang1095 mix x3 2018 61 | 2019 61 | 2020 28 | 2021 12 | 2022 53 | 70% · min 12 · verlies 0.0%
+lang730 1.2 high 2018 11 | 2019 58 | 2020 39 | 2021 6 | 2022 0 | 37% · min 0 · verlies 0.0%
+lang730 1.2 x3 2018 10 | 2019 43 | 2020 15 | 2021 1 | 2022 0 | 23% · min 0 · verlies 9.8%
+lang730 mix high 2018 61 | 2019 61 | 2020 32 | 2021 0 | 2022 43 | 65% · min 0 · verlies 0.0%
+lang730 mix x3 2018 55 | 2019 61 | 2020 28 | 2021 0 | 2022 40 | 60% · min 0 · verlies 0.0%
+== funded, winst per maand, mix
+maand_mt5_high
+2023 gemiddeld 3.17 midden 3.32 slechtste 10% 1.33 in de min 0% kwijt 0% 
+2024 gemiddeld 2.41 midden 2.40 slechtste 10% 1.54 in de min 0% kwijt 0% 
+2025 gemiddeld 1.89 midden 1.89 slechtste 10% 0.72 in de min 0% kwijt 0% 
+2026 gemiddeld 1.60 midden 1.67 slechtste 10% 1.35 in de min 0% kwijt 0% 
+maand_mt5_x3
+2023 gemiddeld 2.59 midden 2.96 slechtste 10% 0.52 in de min 2% kwijt 0% 
+2024 gemiddeld 2.01 midden 1.99 slechtste 10% 1.25 in de min 0% kwijt 0% 
+2025 gemiddeld 1.18 midden 1.23 slechtste 10% 0.30 in de min 0% kwijt 0% 
+2026 gemiddeld 0.48 midden 0.30 slechtste 10% 0.27 in de min 0% kwijt 0% 
+maand_oanda_high
+2023 gemiddeld 2.58 midden 2.83 slechtste 10% 1.07 in de min 0% kwijt 0% 
+2024 gemiddeld 2.11 midden 2.05 slechtste 10% 1.37 in de min 0% kwijt 0% 
+2025 gemiddeld 1.18 midden 1.38 slechtste 10% -0.08 in de min 11% kwijt 0% 
+2026 gemiddeld -0.01 midden -0.18 slechtste 10% -0.21 in de min 69% kwijt 0% 
+maand_oanda_x3
+2023 gemiddeld 2.09 midden 2.19 slechtste 10% 0.77 in de min 2% kwijt 0% 
+2024 gemiddeld 1.89 midden 1.89 slechtste 10% 1.22 in de min 2% kwijt 0% 
+2025 gemiddeld 1.04 midden 1.09 slechtste 10% -0.16 in de min 11% kwijt 0% 
+2026 gemiddeld -0.25 midden -0.29 slechtste 10% -0.31 in de min 97% kwijt 0% 
+maand_oud_high
+2018 gemiddeld 1.54 midden 2.63 slechtste 10% -0.37 in de min 36% kwijt 0% 
+2019 gemiddeld 3.13 midden 2.64 slechtste 10% 1.78 in de min 0% kwijt 0% 
+2020 gemiddeld 0.84 midden 0.82 slechtste 10% -0.01 in de min 11% kwijt 0% 
+2021 gemiddeld -0.45 midden -0.48 slechtste 10% -0.53 in de min 98% kwijt 0% 
+2022 gemiddeld 0.13 midden -0.16 slechtste 10% -0.41 in de min 69% kwijt 0% 
+maand_oud_x3
+2018 gemiddeld 1.15 midden 1.91 slechtste 10% -0.40 in de min 41% kwijt 0% 
+2019 gemiddeld 2.87 midden 2.45 slechtste 10% 1.59 in de min 0% kwijt 0% 
+2020 gemiddeld 0.70 midden 0.70 slechtste 10% -0.11 in de min 18% kwijt 0% 
+2021 gemiddeld -0.49 midden -0.52 slechtste 10% -0.54 in de min 100% kwijt 0% 
+2022 gemiddeld -0.00 midden -0.29 slechtste 10% -0.48 in de min 75% kwijt 0% 

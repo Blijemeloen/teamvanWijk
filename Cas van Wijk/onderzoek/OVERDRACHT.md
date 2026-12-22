@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md` en `onderzoek-vanaf-96.md`, t/m ronde 98).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md` en `onderzoek-vanaf-96.md`, t/m ronde 99).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -26,6 +26,7 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 | `../marktdata-mt5/` | Echte MT5-exports van de gebruiker: XAUUSD H1/M30/M15/M5 en BTCUSD/ETHUSD H1/M30/M15 (2023 t/m 18–19 dec 2026, servertijd, spread per balk) |
 | `data/` | Hulpdata: `fz_XAU_1h_data.csv` (XAU H1 2021–2023, alleen voor opwarmen vóór 2023), `bin/` (Binance BTC/ETH 1h, alleen opwarmen 2022), `av/` (Alpha Vantage dag: XAU, EURUSD, USDCHF, USDJPY), `etf/` (SPY/QQQ/DIA/IWM/EWG dag t/m 2026-08-28) |
 | `o2/` | Alle onderzoeksscripts (motor, strategieën, rondes p1–p46) |
+| `breed/` | Ronde 99: ophalen en toetsen van 50+ markten (OANDA via Hugging Face, 5 minuten en dag, vanaf 2005). Koersen zelf staan niet in de repo |
 | `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en keten-test pagina → brug → nagebootste EA |
 | `../tactieken/1.0 funded/`, `../tactieken/1.1 challenge/` | Oudere opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
 | `../../Beste trade strategie/Snel Challenge/` (tactiek 1.3), `../../Beste trade strategie/Geen haast altijd slagen/` (tactiek 1.2) | De beste tactieken: kantoor + EA + `TACTIEK.md` |
@@ -59,13 +60,13 @@ node checks/shadow-parity.cjs "../../Beste trade strategie/Geen haast altijd sla
 bash checks/fund-run.sh checks/fund-e2e4.cjs      # keten-test 1.2 (Playwright nodig) → "fouten []"
 ```
 
-Opties van `p38.cjs` (JSON, gebruik `0.8` en niet `.8`): `r` risico, `D` dagen, `cost` (`real`/`high`/`x3`), `cap`, `rem`, `aw`/`tw`/`bw` (gewichten Azië/trend/BTC), `tu`/`ts`/`ttf` (trend-eenheden/stap/tijdframe), `ef`/`eg` (filter: venster en factor; de schaduw bestaat alleen als `ef` gezet is), `eu` (risico verhogen in goed regime), `bs`/`eth`/`gs` (BTC-short, ETH, goud-short), `y26` (2026-starts meetellen).
+Opties van `p38.cjs` (JSON, gebruik `0.8` en niet `.8`): `r` risico, `D` dagen, `cost` (`real`/`high`/`x3`), `cap`, `rem`, `aw`/`tw`/`bw` (gewichten Azië/trend/BTC), `tu`/`ts`/`ttf` (trend-eenheden/stap/tijdframe), `ef`/`eg` (filter: venster en factor; de schaduw bestaat alleen als `ef` gezet is), `eu` (risico verhogen in goed regime), `bs`/`eth`/`gs` (BTC-short, ETH, goud-short), `y26` (2026-starts meetellen), `hz` (bv. `[365,730,1095]`: geslaagd per termijn, met `D` als langste).
 
 Uitkomst per jaar = aantal van de 61 verspreide starts dat beide fases haalt. "verlies" = deel van de starts dat de account kwijtraakt.
 
 ## 5. Huidige stand (hoge kosten, 61 starts per jaar)
 
-**Let op (ronde 97):** ongewijzigd op 2018–2022 haalt 1.2 binnen 1 jaar maar 26% en 1.3 binnen 90 dagen 18%. Het Azië-onderdeel heeft daar geen voordeel. De cijfers hieronder gelden voor een sterk stijgende goudmarkt. Een verbetering telt alleen als hij op oude én nieuwe jaren en op beide koersbronnen beter is. Kandidaat 1.4b: 1.2 + Londen-uitbraak 0,8 met BTC-gewicht 0,5 (`londen` in p38): challenge binnen 1 jaar oud 35% (1.2: 26%), nieuw 56/54/61/61. Als funded gelijkwaardig aan 1.2. Niet ingebouwd (ronde 98). BTC 0,9 is afgewezen: accountverlies in 2022 en 2023. Volgende stap: een onderdeel dat in 2018, 2021 en 2022 verdient.
+**Let op (ronde 97):** ongewijzigd op 2018–2022 haalt 1.2 binnen 1 jaar maar 26% en 1.3 binnen 90 dagen 18%. Het Azië-onderdeel heeft daar geen voordeel. De cijfers hieronder gelden voor een sterk stijgende goudmarkt. Een verbetering telt alleen als hij op oude én nieuwe jaren en op beide koersbronnen beter is. Kandidaat 1.4b: 1.2 + Londen-uitbraak 0,8 met BTC-gewicht 0,5 (`londen` in p38): challenge binnen 1 jaar oud 35% (1.2: 26%), nieuw 56/54/61/61. Als funded gelijkwaardig aan 1.2. Niet ingebouwd (ronde 98). BTC 0,9 is afgewezen: accountverlies in 2022 en 2023. Ronde 99 zocht gericht naar een onderdeel dat in 2018, 2021 en 2022 verdient (circa 160 toetsen op valuta, indexen, olie, grondstoffen en obligaties als signaal): niets doorstaat zowel 2007–2022 als 2023–2026 na kosten. Geduld is ook geen garantie: starts in 2018–2022 halen met 1.2 binnen 1/2/3 jaar 26/37/50%.
 
 **Basis voor het 1-jaarsdoel: tactiek 1.2**
 
@@ -114,7 +115,11 @@ Strenge telling (`strictDays`: vier echte instapdagen per fase), 61 starts per j
 
 Goud-short, ETH erbij, inhaalregel, BTC-short (+4, weg bij x3-kosten), 6 eenheden (bootstrap 5% verlies), D1-EMA-filters, mildere noodrem, dag-index/FX-trends en index-dip op dagbalken, risico verhogen in een goed regime (50–53%), andere gewichten (48–56%), goud-alleen schaduw (2026 13–21), SMC-varianten (ronde 2–9 in het log). Filtervenster ef25–80 is een plateau. ef20 is een uitschieter, dus kies niet op één beste waarde.
 
+Ronde 99 (zie de conclusie daar): ruiszone, openingsuitbraak, laatste halfuur, nacht, dip/IBS, dagtrend, maandwissel, pre-Fed en openingsgat op indexen; fixings, betaaldagen, nieuws en trend op valuta; voorraadcijfers en trend op olie; trend op granen en metalen; obligaties en andere markten als signaal voor goud; BTC-verkoop in het pakket; mix zonder Azië. Het openingsgat en de betaaldagen van dollar-yen leken goed op 2007–2022 en vielen af op 2023–2026.
+
 ## 7. Volgende stap (open)
+
+**Nu (22 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. Het oudere plan hieronder is achterhaald door ronde 99.
 
 Update ronde 24–26. Controleer beschikbaarheid met `node o2/p44.cjs`. De vijf extra markten zijn bij deze controle niet beschikbaar en blijven op verzoek buiten de simulatie. Gebruik voor de toets met vier afzonderlijke instapdagen per fase `node o2/p38.cjs '{"ef":60,"eg":0.5,"D":90,"strictDays":true}'`. Dit laat de simulatie bij vroeg doelbereik doorhandelen tot beide eisen tegelijk gelden. De originele instellingen en de geleverde tactieken zijn ongewijzigd. De BTC-impuls uit ronde 25–26 is afgewezen.
 

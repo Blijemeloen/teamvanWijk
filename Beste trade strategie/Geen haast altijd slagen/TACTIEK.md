@@ -30,5 +30,6 @@ Dezelfde regels, zonder aanpassing, op 2018–2022. Aantal geslaagde starts van 
 | 1.2 binnen 1 jaar | 0 (0%) | 34 (56%) | 39 (64%) | 6 (10%) | 0 (0%) | 26% |
 
 - De resultaten vanaf 2023 komen dus voor een groot deel door de sterke goudmarkt. Reken er niet op dat ze zo blijven.
-- Accounts gingen er bijna niet verloren (0%). De missers haalden het doel niet op tijd.
+- Accounts gingen er binnen dat jaar niet verloren (0%). De missers haalden het doel niet op tijd.
+- Meer geduld helpt maar deels: binnen 2 jaar slaagt 37%, binnen 3 jaar 50%. Bij 3× kosten gaat dan 10% (2 jaar) tot 24% (3 jaar) van de accounts verloren (ronde 99).
 - Gebruik deze tactiek eerst op een demo. Details: `../../Cas van Wijk/onderzoek/onderzoek-vanaf-96.md`, ronde 97.

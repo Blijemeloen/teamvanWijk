@@ -1,4 +1,5 @@
 # Ronde 99: OANDA-koersen (Hugging Face, gebruiker bunqi) ophalen. python3 -I breed/haal.py <map> <D|5>. Dag voor alle markten, 5 minuten voor MARKT5.
+# Derde argument (naar keuze): alleen deze markten, met komma's, bv. CORNUSD_Corn,WHEATUSD_Wheat.
 # Houdt zich aan de limiet van de site: bij 429 wachten zoals gevraagd. Bestaande bestanden worden overgeslagen.
 import sys,os,json,time,urllib.request,urllib.error,concurrent.futures as C,threading
 U,Q=sys.argv[1:3];BASE='https://huggingface.co/'
@@ -24,7 +25,7 @@ def haal(u,naar=None):
         except Exception:time.sleep(2**k)
     raise RuntimeError('mislukt '+u)
 taken=[]
-for m in (ALLE if Q=='D' else MARKT5):
+for m in (sys.argv[3].split(',') if len(sys.argv)>3 else ALLE if Q=='D' else MARKT5):
     os.makedirs(f'{U}/{Q}/{m.split("_")[0]}',exist_ok=True)
     for x in json.loads(haal(f'api/datasets/bunqi/OANDA_{m}/tree/main/{Q}?limit=1000')):
         p=x['path']

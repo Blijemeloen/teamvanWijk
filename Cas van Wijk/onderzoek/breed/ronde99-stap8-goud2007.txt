@@ -1,0 +1,12 @@
+goud 1.2 high 0 binnen 365/730/1095 dagen: 2007 16/16/16 | 2008 8/8/8 | 2009 31/31/31 | samen 30%/30%/30% | verloren 0.0%
+goud 1.2 high 1 binnen 365/730/1095 dagen: 2010 0/1/1 | 2011 38/38/38 | 2012 0/0/0 | 2013 0/0/0 | samen 16%/16%/16% | verloren 10.7%
+goud 1.2 high 2 binnen 365/730/1095 dagen: 2014 0/0/0 | 2015 25/25/25 | 2016 14/14/14 | samen 21%/21%/21% | verloren 0.0%
+goud 1.2 x3 0 binnen 365/730/1095 dagen: 2007 11/11/11 | 2008 1/1/1 | 2009 26/26/26 | samen 21%/21%/21% | verloren 0.0%
+goud 1.2 x3 1 binnen 365/730/1095 dagen: 2010 0/0/0 | 2011 37/37/37 | 2012 0/0/0 | 2013 0/0/0 | samen 15%/15%/15% | verloren 31.1%
+goud 1.2 x3 2 binnen 365/730/1095 dagen: 2014 0/0/0 | 2015 4/4/4 | 2016 8/8/8 | samen 7%/7%/7% | verloren 12.0%
+goud mix high 0 binnen 365/730/1095 dagen: 2007 60/61/61 | 2008 7/7/7 | 2009 3/3/3 | samen 38%/39%/39% | verloren 0.0%
+goud mix high 1 binnen 365/730/1095 dagen: 2010 4/4/4 | 2011 1/1/1 | 2012 0/0/0 | 2013 10/10/10 | samen 6%/6%/6% | verloren 0.0%
+goud mix high 2 binnen 365/730/1095 dagen: 2014 0/0/0 | 2015 1/1/1 | 2016 0/0/0 | samen 1%/1%/1% | verloren 0.0%
+goud mix x3 0 binnen 365/730/1095 dagen: 2007 60/61/61 | 2008 3/3/3 | 2009 0/0/0 | samen 34%/35%/35% | verloren 0.0%
+goud mix x3 1 binnen 365/730/1095 dagen: 2010 2/2/2 | 2011 1/1/1 | 2012 0/0/0 | 2013 11/11/11 | samen 6%/6%/6% | verloren 0.0%
+goud mix x3 2 binnen 365/730/1095 dagen: 2014 0/0/0 | 2015 0/0/0 | 2016 0/0/0 | samen 0%/0%/0% | verloren 0.0%

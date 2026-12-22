@@ -269,3 +269,140 @@ Elke regel komt uit een publicatie en krijgt de instelling van de bron. Dezelfde
 - Goud volgt andere markten niet bruikbaar: 36 toetsen, hoogste t bij hoge kosten 0,9. Maandwissel en Londen-uitbraak buiten goud: niets.
 
 **Keuze voor de ene controle (vastgelegd vóór 2023–2026 bekeken is): "gotobi, verkopen na de fix".** Op een betaaldag (5, 10, 15, 20, 25, 30 of de laatste dag van februari; in het weekend de vrijdag ervoor) USDJPY verkopen om 09:55 Tokio en sluiten om 02:00 New York. De versie heen en terug loopt alleen ter vergelijking mee.
+
+**Controle van gotobi op 2023–2026: mislukt, regel afgewezen** (`breed/ronde99-controle-gotobi.txt`)
+
+| Sharpe | bruto | echt | hoog | x3 | hoog per jaar 2023/24/25/26 |
+|---|---|---|---|---|---|
+| Verkopen na de fix (de gekozen regel) | 0,66 | 0,32 | −0,02 | −0,36 | −1,18 / 1,21 / 1,66 / −3,08 |
+| Heen en terug (ter vergelijking) | 0,69 | 0,12 | −0,45 | −1,02 | −0,97 / 1,05 / 0,33 / −2,98 |
+
+Het effect bestaat waarschijnlijk nog (bruto 0,66, andere dagen −0,54), maar is de helft kleiner dan vroeger en past niet meer binnen de kosten. 2026 is slecht.
+
+**Stap 4, vastgelegd vóór de uitkomsten: alleen dagen met vaste grote cijfers**
+
+- **Waarom:** het effect bestaat vóór kosten, maar is per trade te klein. Op dagen met een groot cijfer is de beweging groter en weegt de spread minder. De data staan vooraf vast, dus dit kijkt niet vooruit. Aanleiding is ook de net-niet van olie op woensdag (voorraadcijfers).
+- **Kalender:** Forex Factory (Hugging Face `Ehsanrs2/Forex_Factory_Calendar`, 2007 t/m april 2025, 68 MB, niet in de repo). Bijna alle data kloppen, maar veel tijden ontbreken. Daarom alleen de datum uit de kalender en de vaste publicatietijd erbij (New York: banen en inflatie 08:30, Fed 14:00 of 14:15, olievoorraad 10:30).
+- **Dagen:** VS = banencijfer, inflatie, Fed. Valuta = rentebesluit, inflatie en banen van een van beide munten. Olie = voorraadcijfer.
+
+| Nr | Regel | Markten | Toetsen |
+|---|---|---|---|
+| 16a | Ruiszone (90 dagen × 1,5) alleen op cijferdagen | 4 indexen, 10 valutaparen, olie | 3 |
+| 16b | Regel G (openingsgat) alleen op cijferdagen | 4 indexen, olie | 2 |
+| 17a | 30 minuten na het cijfer mee met de beweging als die minstens 0,25 dagbeweging is; stop 0,5 dagbeweging; uit 16:00 New York (olie 14:30) | 4 indexen, 7 dollarparen, olie, goud | 4 |
+| 17b | Hetzelfde, maar ertegenin | idem | 4 |
+| 18 | Kopen 24 uur vóór het cijfer, uit 5 minuten ervoor | 4 indexen en goud, elk met Fed, banen, inflatie | 6 |
+
+Eisen gelijk aan stap 3 (t ≥ 3 bij hoge kosten op 2007–2022, beide helften, x3 en 2018+2021+2022 positief). Daarna één controle op 2023 en later.
+
+**Uitkomst stap 4: 19 toetsen, geen enkele haalt de eis** (`breed/nieuws.py`, `breed/ronde99-stap4-keuze.txt`)
+
+- Beste: indexen kopen 24 uur vóór het Fed-besluit, t 2,7 bij hoog en 2,6 bij x3 (Sharpe 0,86 en 0,45 per helft). Bekend effect, maar acht keer per jaar en het grootste deel van vóór 2011. Te klein voor de challenge.
+- Olie op de exacte cijferdagen: t 1,2 tot 1,6. De net-niet van olie op woensdag komt dus niet door het voorraadcijfer: woensdagen zonder cijfer doen het even goed, en cijferdagen die niet op woensdag vallen verliezen (t −5,8 en −2,9). Dat wijst op toeval. Niet verder volgen.
+- Valuta na het nieuws: mee en tegen allebei negatief na kosten. Goud na het cijfer: t 2,0, maar 2018, 2021 en 2022 negatief.
+
+**Stap 5, vastgelegd vóór de uitkomsten: de verkoopkant van BTC (ter vergelijking)**
+
+- BTC-verkoop is in ronde 19 afgewezen, maar toen alleen op 2023–2026 bekeken, waarin BTC vooral steeg (+4 starts, weg bij x3). In 2018 en 2022 daalde BTC 73% en 64%.
+- De regel ligt al vast in `p38` (`bs`: N96 X24, 3 ATR, 2 eenheden, alleen onder de EMA50 op dagbasis). Niets afstellen. Gewicht 0,25 en 0,5 (koopkant is 0,5).
+- **Eis los:** 2018, 2021 en 2022 samen positief bij high en x3. **Eis in het pakket:** oude jaren samen minstens 15 starts van de 305 beter bij 1.2 (1 jaar) én 1.3 (90 dagen), en geen nieuw jaar verliest meer dan 3 starts, bij high en x3, op MT5 én OANDA.
+
+**Uitkomst stap 5: BTC-verkoop is een kleine plus, geen oplossing** (`breed/ronde99-stap5-btc-verkoop.txt`)
+
+| Los, gewicht 0,5 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | Sharpe oud / nieuw |
+|---|---|---|---|---|---|---|---|---|---|---|
+| high | +14% | −1% | +3% | 0% | +2% | +1% | −4% | +2% | +13% | 0,40 / 0,31 |
+| x3 | +14% | −1% | +3% | 0% | −1% | +1% | −4% | +1% | +13% | 0,33 / 0,27 |
+
+- Losse eis gehaald. Pakketeis niet: 1.2 binnen 1 jaar op de oude jaren 79 → 81 (gewicht 0,25) en 87 (0,5) van 305, 1.3 binnen 90 dagen 54 → 58 en 57. Nodig was +15.
+- Nieuwe jaren bij 1.3: MT5 high 25/27/51/26 → 25/27/51/25 en 24/26/50/28; OANDA high 17/25/44/22 → 17/25/46/27 en 17/24/47/27. Binnen de ruis, niet schadelijk.
+- Bij 1.2 springt 2026 van 61 naar 11 of 20: die starts lopen allemaal door dezelfde maanden en tellen als één waarneming (zie ronde 92).
+- **Oordeel:** niet inbouwen. Op zichzelf wel het eerste deel dat in beide perioden licht positief is én in 2018 en 2026 verdient.
+
+**Stap 6, vastgelegd vóór de uitkomsten: IBS-koop op VS-indexen**
+
+- In stap 3 haalde IBS-koop VS alle statistische eisen (t 3,2 bij hoog, 2,8 bij x3, Sharpe 1,02 en 0,57 per helft), alleen niet de eis dat 2018, 2021 en 2022 samen winst geven. Voor het doel van deze ronde valt hij dus af. De bredere vraag blijft of hij het pakket in álle jaren steunt. Die vraag krijgt een eigen toets.
+- **Uitvoerbare vorm:** om 15:55 New York de plek van de koers in de dagrange van de beurssessie. In de onderste 20%: kopen op US500, US100, US30 en US2000. De volgende beursdag om 15:55 opnieuw kijken: blijft hij onderin, dan aanhouden, anders sluiten.
+- **Eerst op 2007–2022:** grens 0,1/0,2/0,3, stop geen/1/1,5/2/3 dagbewegingen, beurssessie tegenover hele dag. Alleen door als t ≥ 3 bij hoog en alle buren positief zijn in beide helften.
+- **Daarna één controle op 2023–2026:** positief bij hoog en x3 en minstens 3 van 4 jaren positief bij hoog.
+
+**Uitkomst stap 6: afgewezen vóór de controle** (`breed/ibs.py`, `breed/ronde99-stap6-ibs.txt`)
+
+- In uitvoerbare vorm zakt t van 3,2 naar 2,7 bij hoog, met Sharpe 1,03 en 0,34 per helft. Met een stop, die FTMO en de 0,90% nodig maken, blijft weinig over: stop 1 dagbeweging t 0,3, 2 dagbewegingen t 1,6. Later uitstappen lijkt beter (t 3,3 tot 3,7), maar dat is achteraf gekozen. 2023–2026 niet bekeken.
+
+**Stap 7, vastgelegd vóór de uitkomsten: een mix van alleen bewezen delen**
+
+- **Waarom:** er is geen nieuw deel uit andere markten, maar wel een nieuw feit: BTC-verkoop is in beide perioden positief. Azië is dat niet (Sharpe −0,22 en −0,33 vóór 2023). Ronde 97 G liet zien dat de mix zonder Azië de oude jaren veel beter doorstaat.
+- **Mix:** goudtrend 0,35, Londen-uitbraak 0,8, BTC-koop 0,5, BTC-verkoop 0/0,25/0,5, Azië 0. Risico r 0,7/0,9/1,1 (Londen blijft daarmee op of onder 0,90% per trade). Rem, filter en plafond van 1.2 ongewijzigd.
+- **Kiezen:** alleen op 2018–2022, 1 jaar, high + x3 samen, met 0% verloren accounts. Bij verschil onder 10 starts de laagste r en het laagste gewicht.
+- **Beoordelen op 2023–2026:** (1) elk jaar ≥ 52/61 bij high op MT5; (2) oude jaren minstens 15 van de 305 starts beter dan 1.2; (3) totaal bij x3 en op OANDA niet lager dan 1.2. Daarna 90 dagen en winst per maand als funded ter informatie.
+- **Vooraf bekend:** zonder BTC-verkoop en met r 0,7 gaf ronde 97 oud 33/61/32/0/5 en nieuw 52/61/56/57. De nieuwe jaren zijn dus niet meer helemaal ongezien.
+
+**Uitkomst stap 7** (`breed/ronde99-stap7-mix.txt`)
+
+- **Keuze op 2018–2022:** BTC-verkoop en een hoger risico voegen niets toe (alle negen varianten 227 tot 260 van 610). Gekozen volgens de regel: goudtrend 0,35, Londen 0,8, BTC 0,5, zonder Azië en zonder BTC-verkoop, r 0,7. Hierna "de mix".
+
+| Binnen 1 jaar | 1.2 | De mix |
+|---|---|---|
+| Oud high (2018–2022) | 0/34/39/6/0 = 26% | 33/61/32/0/5 = 43% |
+| Oud x3 | 18% | 41% |
+| Nieuw MT5 high (2023–2026) | 56/61/61/61 = 98% | 52/61/56/57 = 93% |
+| Nieuw MT5 x3 | 46/57/61/20 = 75% | 51/59/38/11 = 65% |
+| Nieuw OANDA high | 27/55/61/15 = 65% | 57/60/47/0 = 67% |
+| Nieuw OANDA x3 | 15/41/60/1 = 48% | 53/55/40/0 = 61% |
+
+- Eis 1 (elk nieuw jaar ≥ 52) en eis 2 (oude jaren beter) gehaald. Eis 3 op twee van de drie: bij x3 op MT5 is 1.2 beter. Volgens de afspraak dus **niet geslaagd** als vervanger op één jaar.
+- **Onverwacht groot verschil met meer geduld** (oude jaren, starts 2018–2022): binnen 2 jaar 1.2 37% en de mix 65%, binnen 3 jaar 50% en 83%. Bij x3 verliest 1.2 dan 10% (2 jaar) en 24% (3 jaar) van de accounts, de mix 0%.
+
+**Stap 8, vastgelegd vóór de uitkomsten: de mix grondig controleren**
+
+- De mix ligt vast zoals gekozen. Niets meer afstellen. Vergelijken met 1.2.
+- **(a) Nog nooit gebruikte jaren:** 2007–2016, alleen goud (BTC bestond nog niet bruikbaar), 1/2/3 jaar, high en x3. Eis: in totaal minstens evenveel geslaagde starts als 1.2 bij beide kosten en niet meer verloren accounts.
+- **(b) Blok-bootstrap over alle negen jaren** 2018–2026 (blokken van 20 dagen, zelfde paden voor beide tactieken), 1/2/3 jaar, high en x3, met MT5 en met OANDA voor 2023–2026. Eis: minstens zo goed als 1.2 op elke termijn en hoogstens 1% verloren.
+- **(c) Buren:** goudtrend 0,25/0,5, Londen 0,6/1,0, BTC 0,35/0,65, steeds één tegelijk. Eis: geen buur onder 1.2.
+- Alleen als (a), (b) en (c) kloppen, is de mix een kandidaat voor "Geen haast altijd slagen". Bouwen alleen na een ja van de gebruiker.
+
+**Uitkomst stap 8: (a) niet gehaald, dus gestopt** (`breed/ronde99-stap8-goud2007.txt`)
+
+| 2007–2016, alleen goud, 610 starts | 1.2 | De mix |
+|---|---|---|
+| Geslaagd, high | 133 (22%) | 87 (14%) |
+| Geslaagd, x3 | 87 (14%) | 78 (13%) |
+| Account verloren, high / x3 | 4% / 16% | 0% / 0% |
+
+- De mix slaagt niet vaker dan 1.2 op jaren waarop hij niet gekozen is. De winst op 2018–2022 kwam vooral van BTC. Niet overnemen; (b) en (c) niet meer gerekend.
+- **Geduld helpt daar niet:** binnen 1, 2 en 3 jaar slagen evenveel starts. Een account dat onder de 94–96% zakt, handelt door de rem nog maar met 10–25% van het risico en komt niet meer terug.
+- In 2010, 2012, 2013 en 2014 haalt 1.2 zonder BTC 0 of 1 van de 61 starts.
+
+**Stap 9, vastgelegd vóór de uitkomsten: trend op granen, metalen en energie**
+
+- **Waarom:** dit zijn de klassieke trendmarkten van 2021 en 2022 en FTMO biedt ze aan. Zelfde koersbron, dagkoersen.
+- **Markten:** maïs, tarwe, soja, suiker; zilver, koper, platina, palladium; WTI, Brent, gas.
+- **Drie openbare regels:** gemiddeld teken van 21/63/252 dagen (regel 6), Donchian 55/20 en Donchian 20/10 (Turtle), beide kanten, gelijke dagbeweging per markt.
+- **Groepen:** alles, granen, metalen, energie. Samen 12 toetsen. Eisen als in stap 3 (t ≥ 3 bij hoog, beide helften, x3, 2018+2021+2022).
+- **Kosten geschat:** spread 20 bp voor granen, koper en platina, 5 bp zilver, 60 bp palladium; nachtrente 7% per jaar per kant, ter controle ook 3%.
+
+**Uitkomst stap 9: 12 toetsen, geen enkele haalt de eis** (`breed/grond.py`, `breed/ronde99-stap9-grondstoffen.txt`)
+
+- Hoogste t bij hoge kosten 1,2 (energie, Donchian 55/20). Granen en metalen zijn na 2015 negatief, ook met 3% in plaats van 7% nachtrente.
+- Energie 20/10 is in 2018, 2021 en 2022 licht positief (0,9/0,3/0,4), maar de Sharpe over 2015–2022 is 0,07.
+
+### Conclusie ronde 99
+
+| Stap | Wat | Toetsen | Door op 2007–2022 | Door op 2023–2026 |
+|---|---|---|---|---|
+| 1 | Negen openbare regels op valuta, indexen, olie en gas, met obligaties als signaal | 50 | 0 | – |
+| 2 | Openingsgat (regel G) op GER40, US100, US30, US500 | raster met buren | 1 | 0 |
+| 3 | Betaaldagen dollar-yen, IBS, maandwissel, signalen voor goud, Londen-uitbraak elders, olie zuiniger | 65 | 2 (zelfde effect) | 0 |
+| 4 | Dagen met grote cijfers | 19 | 0 | – |
+| 5 | BTC-verkoop | 2 | los wel, pakket niet | licht positief |
+| 6 | IBS-koop uitvoerbaar | 12 varianten | 0 | – |
+| 7–8 | Mix zonder Azië | 9 mixen | 1 | wisselend, en niet bevestigd op 2007–2016 |
+| 9 | Trend op granen, metalen, energie | 12 | 0 | – |
+
+- **Geen onderdeel gevonden** dat na kosten betrouwbaar verdient als goud en bitcoin niet stijgen. Tactiek 1.2 en 1.3 blijven ongewijzigd.
+- **Waarom:** de effecten binnen de dag bestaan, maar zijn per trade ongeveer zo groot als de kosten, en na 2022 zijn ze op indexen vrijwel weg. Trage trend over weken heeft een Sharpe van hoogstens 0,3.
+- **Hoeveel een klein deel zou helpen:** BTC-verkoop (Sharpe 0,3 tot 0,4) verandert de challenge met +2 tot +8 van de 305 starts. Er is dus een deel nodig met een Sharpe rond 1 of hoger in juist die jaren.
+- **Correctie op ronde 82 en 91:** "met geduld slaagt 1.2 bijna altijd" geldt alleen voor starts vanaf 2023. Voor starts in 2018–2022 is het binnen 1/2/3 jaar 26/37/50% (high), en bij x3 gaat dan tot 24% van de accounts verloren. Op 2007–2016 (alleen goud) 22%, ook na drie jaar.
+- **2023–2026 is nu drie keer als controle gebruikt** (G, gotobi, de mix). Verder zoeken op dezelfde koersen geeft vooral toevalstreffers. Nieuwe informatie komt van de demo en van koersen na 19 december 2026.
+- **Beperkingen:** kosten zijn geschat uit openbare FTMO-spreads, niet uit een MT5-export. Koersen zijn van OANDA. Obligaties biedt FTMO niet aan. De kalender loopt tot april 2025.
