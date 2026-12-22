@@ -27,7 +27,7 @@ for(const [d,a] of days){
  setups.push({a,i,dir:b.l<L?1:-1,y:new Date(b.t).getUTCFullYear()})
 }
 console.log('M5',B.length,'days',days.size,'full',[...days.values()].filter(full).length,'pairs',pairs,'setups',setups.length)
-function trade({a,i,dir:d},tf,retest,C){
+function trade({a,i,dir:d},tf,retest,C,be=false){
  const long=d>0,sp=b=>cfg.sp(b)*C.k
  let k=i+1,level=null
  if(tf){
@@ -62,17 +62,22 @@ function trade({a,i,dir:d},tf,retest,C){
  // R normalised by planned cost-inclusive risk. No position sizing or compounding.
  const net=x=>(d*(x-entry)-fee)/risk
  assert(k<264)
+ let active=stop
  for(let j=k;j<=264;j++){
   const b=a[j],s=sp(b),o=b.o+(long?0:s)
   if(j===264)return net(o*(1-d*C.slip)) // 23:00
-  if(long?b.l<=stop:b.h+s>=stop)return net((long?Math.min(o,stop):Math.max(o,stop))*(1-d*C.slip))
+  if(long?b.l<=active:b.h+s>=active)return net((long?Math.min(o,active):Math.max(o,active))*(1-d*C.slip))
   if(j>k&&(long?b.h>target:b.l+s<target))return net(target)
+  // Only after a completed M5 bar, never on a limit fill bar.
+  if(be&&j>k&&d*((long?b.c:b.c+s)-entry)>=Math.abs(entry-stop))active=entry
  }
 }
 function stats(v){
  const r=v.filter(Number.isFinite),sum=r.reduce((x,y)=>x+y,0)
  return [r.length,r.filter(x=>x>0).length,+sum.toFixed(2),r.length?+(sum/r.length).toFixed(3):null]
 }
+module.exports={setups,trade,stats}
+if(require.main===module){
 console.log('cost tf entry | total [trades,positive,netR,meanR] | 2023..26 | unfilled')
 for(const cost of ['high','x3'])for(const tf of [0,15,30,60])for(const limit of tf?[false,true]:[false]){
  const v=setups.map(s=>trade(s,tf,limit,CM[cost]))
@@ -80,4 +85,5 @@ for(const cost of ['high','x3'])for(const tf of [0,15,30,60])for(const limit of 
  for(const x of v)if(typeof x==='string')miss[x]=(miss[x]||0)+1
  assert.equal(stats(v)[0]+Object.values(miss).reduce((a,b)=>a+b,0),v.length)
  console.log(cost,tf,limit?'limit':'market',JSON.stringify(stats(v)),...[2023,2024,2025,2026].map(y=>JSON.stringify(stats(v.filter((_,i)=>setups[i].y===y)))),JSON.stringify(miss))
+}
 }
