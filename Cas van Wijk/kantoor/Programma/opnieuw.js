@@ -77,7 +77,7 @@
         keus("funded", "Alleen Funded", "Weer bij de eerste fase, met een nieuw startsaldo. Ook de ronde en de demo-meter beginnen opnieuw. Je trades en resultaten blijven staan."),
         keus("alles", "Funded en geschiedenis", "Ook je trades, je resultaten en wat het kantoor daarvan leerde beginnen vanaf nu, voor alle rekeningen. Je kunt ze later terughalen.")),
       field("Startsaldo (" + p.currency + ")", saldo),
-      node("p", { class: "small" }, "Het wordt " + naamVan(straks) + ". Een ander programma kies je daarna bij Challengeprofiel." + (eva.enabled ? " De Funded-bewaking gaat uit, want die rekent nog met de oude grenzen." : "")),
+      node("p", { class: "small" }, "Het wordt " + naamVan(straks) + ". Een ander programma kies je daarna op het Funded-scherm." + (eva.enabled ? " De Funded-bewaking gaat uit, want die rekent nog met de oude grenzen." : "")),
       node("div", { class: "tvw-toolbar" }, ja, tvwButton("Annuleren", closeModal)), melding, ...eerder());
     openModal("Opnieuw beginnen", vak);
   }

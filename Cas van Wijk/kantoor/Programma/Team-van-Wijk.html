@@ -1440,7 +1440,7 @@ fieldset legend{margin-bottom:4px}
 .light .tvw-review .tvw-review-caution{color:#865400}
 .light .tvw-review .tvw-buy{color:#087242}
 .light .tvw-review .tvw-sell{color:#a62339}
-@media(max-width:480px){.tvw-review-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tvw-review-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tvw-review-metrics .tvw-review-metric strong{font-size:.95rem}}
 /* V27.50: rustiger scherm. Een smalle kop, de rest onder Meer, en bij Live eerst kiezen en starten. */
 .topinner{min-height:62px}
 .brandmark{width:34px;height:34px}.brandmark svg{width:27px;height:27px}
@@ -12034,7 +12034,7 @@ function tvwPickPanel(cfg,active){
     pick&&!active&&node("p",{class:"small"},"Zelf kiezen maakt de instellingen weer vrij en zet automatisch traden uit."));
 }
 // V27.50: wat openstaat blijft open als het paneel zich ververst.
-const tvwOpen={meer:false,log:false};
+const tvwOpen={meer:false,log:false,bewaking:false};
 const tvwKeuzes=[
   {id:"1.3",naam:"1.3",uitleg:"Test: 45% haalt beide fases in 90 dagen met één challenge",goed:tvwGoed13},
   {id:"plus",naam:"1.3 Plus",uitleg:"Test: 47% in 90 dagen en 88% binnen een jaar (1.3: 80%) · alleen demo",goed:tvwGoedPlus,ronde:true,tip:"Klik op Start sessie. Dan begint fase 1 met het saldo van deze demo. Bij Funded hoef je niets in te vullen."},
@@ -12981,7 +12981,7 @@ const tvwDemoGuardAccounts=[
 ];
 const tvwDemoGuard=new Map();
 let tvwGuardDemoAccount=tvwDemoGuardAccounts[0];
-function tvwFundedBinding(read,display){
+function tvwFundedBinding(read,display,stand){
   let linked=null, lastKey=null, pending=false, refreshing=false;
   const account=node("strong",{},"MT5-account ophalen…");
   const amounts=node("p",{class:"small"});
@@ -13008,6 +13008,7 @@ function tvwFundedBinding(read,display){
     requirements.textContent=state?.connected?
       (state.enabled?"Aan voor deze rekening"+(state.expiresAt?" · geldig tot "+tvwMoment(state.expiresAt):""):"Uit voor deze rekening")+
         (state.message?" · "+state.message:""):"Kijk of MT5 en de lokale Windows-brug draaien.";
+    stand(!state?.connected?"MT5 niet verbonden":!state.enabled?"staat uit":state.message?"aan, houdt nieuwe orders nu tegen":"aan"+(state.expiresAt?" tot "+tvwMoment(state.expiresAt):""));
     display(tvwLocal&&state?.connected?state:null);
   };
   const measure=async()=>{
@@ -13056,8 +13057,7 @@ function tvwFundedBinding(read,display){
     outcome.textContent="";
     measure();
   });
-  const card=node("section",{class:"tvw-tile stack","aria-label":"Funded-bewaking per account"},
-    node("h4",{},"Funded-bewaking per account"),
+  const card=node("section",{class:"stack","aria-label":"Funded-bewaking per account"},
     !tvwLocal&&node("p",{class:"small"},"Websitevoorbeeld met twee fictieve rekeningen. De koppeling gebruikt je lokale EA in de Windows-versie."),
     !tvwLocal&&field("Voorbeeldrekening",demoSelect),
     account,amounts,
@@ -13085,6 +13085,9 @@ function tvwFundedPanel(){
   const p={...tvwFundedProfile};
   let liveAccount=null, linkedProfileKey=p.boundAccountKey||null;
   let programKey=Object.hasOwn(tvwFundedPrograms,p.program)?p.program:"custom";
+  // Nog nooit iets ingevuld: begin met FTMO 2-Step, het programma van 1.1 t/m 1.3. Het telt pas na Opslaan.
+  if(programKey==="custom"&&!(p.start>0)&&!p.firm&&!p.phase)programKey="ftmo-2";
+  const doel=node("p",{}), melding=node("strong",{class:"tvw-sell",role:"status"},""), kop=node("span",{},"");
   const numbers=new Map();
   const number=(key,min,max)=>{
     const input=node("input",{type:"number",min,max,step:"0.01",value:p[key]??""});
@@ -13106,6 +13109,7 @@ function tvwFundedPanel(){
     if(options.some(([value])=>value===p.stage))stage.value=p.stage;
   };
   chooseStage();
+  const currencyField=field("Rekeningvaluta",currencies), eigen=node("div",{class:"tvw-review-grid"});
   const firmField=field("Firmanaam",firm), phaseField=field("Eigen fase",phase), stageField=field("Fase",stage);
   const dailyField=field("Dagverlieslimiet (%)",number("daily",0,100));
   const totalField=field("Totaalverlieslimiet (%)",number("total",.01,100));
@@ -13133,6 +13137,13 @@ function tvwFundedPanel(){
     const c=tvwFundedCheck(p), rules=tvwFundedRules(p), money=n=>tvwMoney(n,p.currency);
     const color=n=>Number.isFinite(n)&&n<=0?"tvw-sell":"";
     const share=Number.isFinite(c.consistency)?pct.format(c.consistency)+"% / "+c.consistencyLimit+"%":"—";
+    const grens=p.start>0&&c.target>0?p.start+c.target:null, over=grens&&Number.isFinite(p.equity)?grens-p.equity:null;
+    // Een bereikte grens staat altijd bovenaan, ook met de uitklapper dicht.
+    melding.textContent=c.breached?tvwFundedAssessment(p):"";
+    melding.hidden=!c.breached;
+    doel.textContent=!(p.start>0)?"Vul het startkapitaal van je rekening in en klik op Opslaan.":
+      [grens?"Doel: "+money(grens)+" (+"+pct.format(rules.target)+"%)"+(over===null?"":over>0?", nog "+money(over)+" te gaan":", gehaald")+".":rules.program?"Geen winstdoel in deze fase.":"",
+        Number.isFinite(c.totalFloor)?"Verliesgrens: "+money(c.totalFloor)+".":""].filter(Boolean).join(" ");
     review.replaceChildren(
       node("strong",{class:c.breached?"tvw-sell":c.complete?"":"tvw-review-caution"},tvwFundedAssessment(p)),
       node("div",{class:"tvw-review-grid tvw-review-metrics"},
@@ -13147,7 +13158,8 @@ function tvwFundedPanel(){
   };
   const update=()=>{
     const current=read(), rules=tvwFundedRules(current), preset=rules.program;
-    for(const f of [firmField,phaseField,dailyField,totalField,targetField])f.hidden=!!preset;
+    eigen.hidden=!!preset;
+    currencyField.hidden=!!liveAccount;
     stageField.hidden=!preset;
     dayField.hidden=rules.daily===0;
     highField.hidden=!["eod","intraday"].includes(rules.mode);
@@ -13192,27 +13204,6 @@ function tvwFundedPanel(){
   stage.addEventListener("change",()=>{resetMeasurement();update();});
   currencies.addEventListener("change",()=>{resetMeasurement();update();});
   legacy.addEventListener("change",()=>{numbers.get("consistencyProfit").value="";update();});
-  const form=node("form",{class:"tvw-tile tvw-review-config"},
-    node("h4",{},"Challengeprofiel"),
-    node("div",{class:"tvw-review-grid"},field("Programma",program),stageField,firmField,phaseField,field("Rekeningvaluta",currencies),startField),
-    node("div",{class:"tvw-review-grid"},dailyField,totalField,targetField),
-    setup,node("h4",{},tvwLocal?"Referenties uit het firmadashboard":"Handmatige rekeningmeting"),
-    node("div",{class:"tvw-review-grid"},balanceField,equityField,dayField,highField,dashboardField),
-    consistencyFields,
-    node("div",{class:"tvw-toolbar"},node("button",{type:"submit",class:"primary"},"Profiel en meting opslaan")),status);
-  form.addEventListener("submit",async e=>{
-    e.preventDefault();
-    const next={...read(),measuredAt:Date.now(),boundAccountKey:liveAccount?.key||null};
-    tvwFundedProfile=next;
-    Object.assign(p,next);
-    update();
-    status.textContent=await tvwDoc("funded-profiel",next)?"Profiel en meting opgeslagen.":"Meting bijgewerkt. Opslaan is niet gelukt.";
-  });
-  form.addEventListener("input",e=>{
-    if(e.target.matches('input[type="number"]'))p.measuredAt=null;
-    if(e.target!==program&&e.target!==stage&&e.target!==legacy)update();
-  });
-  update();
   const binding=tvwFundedBinding(read,account=>{
     if(!tvwLocal)return;
     if(account&&account.key!==linkedProfileKey){
@@ -13221,15 +13212,46 @@ function tvwFundedPanel(){
       linkedProfileKey=account.key;
     }
     liveAccount=account;
+    currencyField.hidden=!!liveAccount;
     show(read());
+  },tekst=>{kop.textContent=tekst;});
+  eigen.append(firmField,phaseField,dailyField,totalField,targetField);
+  const eigenRonde=tvwKeuzes.find(k=>k.ronde&&tvwLive.config.strategies?.length===1&&k.goed.strategies[0]===tvwLive.config.strategies[0]);
+  const form=node("form",{class:"tvw-review-config"},
+    node("div",{class:"tvw-tile tvw-review-config"},
+      eigenRonde&&tvwLocal&&node("p",{class:"small"},"Je hebt "+eigenRonde.naam+" gekozen. Die houdt fase en startsaldo zelf bij, dus hier hoef je niets in te vullen."),
+      node("div",{class:"tvw-review-grid"},field("Programma",program),stageField,startField),eigen,melding,doel,
+      node("div",{class:"tvw-toolbar"},node("button",{type:"submit",class:"primary"},"Opslaan")),status),
+    node("details",{class:"tvw-tile",open:tvwOpen.bewaking,ontoggle:e=>{if(e.target===e.currentTarget)tvwOpen.bewaking=e.target.open}},
+      node("summary",{},tvwLocal?"Funded-bewaking · ":"Funded-bewaking en meting · ",kop),
+      node("div",{class:"stack"},
+        tvwLocal&&node("p",{class:"small"},"Extra slot op nieuwe orders. Voor 1.0 t/m 1.3, 1.3 Plus, de snelle versie en de rustige trend laat je hem uit: die hebben hun eigen regels, en met bewaking aan kan er maar één positie tegelijk open staan."),
+        node("p",{class:"small"},tvwLocal?"Eva gebruikt het actuele saldo en vermogen uit MT5. Neem de dag- en verliesreferenties over van je firmadashboard.":
+          "Vergelijk een handmatige meting met de regels van je programma. Bij een andere fase vul je een nieuwe meting in."),
+        node("h4",{},tvwLocal?"Cijfers uit het firmadashboard":"Handmatige rekeningmeting"),
+        node("div",{class:"tvw-review-grid"},currencyField,balanceField,equityField,dayField,highField,dashboardField),consistencyFields,
+        binding,review,node("h4",{},"Regels van je programma"),setup,
+        tvwLocal&&node("p",{class:"small"},"FTMO 2-Step: kies bij Backtesten de optie Funded vergelijken. Controleer je daggrens na middernacht in Praag. Nieuws en afwijkende handelsuren controleer je zelf in de FTMO-agenda."),
+        node("div",{class:"tvw-toolbar"},node("button",{type:"submit",class:"secondary"},"Meting opslaan")))));
+  // Een ongeldig veld in de dichte uitklapper moet zichtbaar worden, anders lijkt Opslaan niets te doen.
+  form.addEventListener("invalid",e=>{const d=e.target.closest("details");if(d)d.open=true;},true);
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const next={...read(),measuredAt:Date.now(),boundAccountKey:liveAccount?.key||null};
+    tvwFundedProfile=next;
+    Object.assign(p,next);
+    update();
+    status.textContent=await tvwDoc("funded-profiel",next)?"Opgeslagen.":"Bijgewerkt, maar opslaan is niet gelukt.";
   });
+  form.addEventListener("input",e=>{
+    if(e.target.matches('input[type="number"]'))p.measuredAt=null;
+    if(e.target!==program&&e.target!==stage&&e.target!==legacy)update();
+  });
+  update();
   return node("section",{class:"tvw-review"},
     node("div",{class:"tvw-review-head"},node("div",{},node("h3",{},"Funded account"),
-      node("p",{class:"small"},specialist+" · Funded-specialist")),window.tvwHerstart?.knop()),
-    node("p",{},tvwLocal?"Eva gebruikt het actuele saldo en vermogen uit MT5. Neem de dag- en verliesreferenties over van je firmadashboard.":
-      "Kies een programma en vergelijk een handmatige meting met de regels. Bij een andere fase vul je een nieuwe meting in."),
-    tvwLocal&&node("p",{class:"small"},"FTMO 2-Step · kies bij Backtesten de optie Funded vergelijken. Controleer je daggrens na middernacht in Praag. Nieuws en afwijkende handelsuren controleer je zelf in de FTMO-agenda."),
-    binding,review,form);
+      node("p",{class:"small"},tvwLocal?"Kies je programma en fase en vul je startkapitaal in.":specialist+" · Funded-specialist")),window.tvwHerstart?.knop()),
+    form);
 }
 function tvwResultExample(now=Date.now()){
   const items=[-38,58,-16,-42,81,-25,-63,98,-35,31,-22,-71,62,-8];
