@@ -218,3 +218,72 @@ Cas: "Ja, bouw de versie met filter in". Df heet in het kantoor **1.3 Plus** en 
 Oude jaren op dezelfde manier (2018/2019/2020/2021/2022): 1.3 11/52/82/23/1 (18%), 1.3 Plus 38/66/66/23/1 (21%). Zwakste jaar is 2022: 1 van de 183.
 
 **Demo-meter:** lijnen `p10` en `p5` in `meterlijn.json` (244 starts, plain `p38` met hoge kosten). Op dag 90 hebben 164 fase 1 gehaald en 191 fase 2, geen enkele verloren.
+
+## Ronde 118: drie wegen die nog nooit getest zijn (Claude)
+
+**Vraag van Cas (23 december 2026):** "... en ga dan weer door." Doel blijft: elk jaar 85% van de starts binnen 90 dagen, hoogstens 0,90% per trade. Uitgangspunt is nu 1.3 Plus. 1.3 op de demo blijft zoals hij is.
+
+**Plan, vastgelegd vóór de uitkomst**
+
+- **A. De 2% ruimte per idee beter gebruiken.** Nieuw bij 1.3 Plus: een goudtrend van vier eenheden vraagt 3,5% als elke stop blijft staan, dus de derde en vierde eenheid passen vaak niet. Schuiven de stops van de eerdere eenheden mee omhoog, dan komt er ruimte vrij zonder dat het idee meer kan verliezen. Dit is bijkopen in de winst, geen verliesverdubbeling. Versies:
+  - *A1:* bij elke bijkoop gaan de eerdere stops naar de stop van de nieuwe eenheid. *A2:* bij elke bijkoop gaan ze naar hun eigen instapprijs.
+  - *A3 en A4:* A1 en A2 met hoogstens 6 eenheden goud en 5 BTC (nu 4 en 3).
+  - *A5:* het Azië-deel mag hoogstens de helft van de ruimte (1%) gebruiken. *A6:* geen Azië-trade zolang de goudtrend open staat. *A7:* zonder Azië-deel.
+  - De filterlijn blijft die van 1.3. **Eis op 2018–2022** (FTMO + eigen broker, 1.3 Plus = 372 van 1.830): minstens 402, en hoogstens 2% meer rekeningen kwijt binnen 90 dagen. Halen meer versies het, dan gaat alleen de beste door; stops (A1–A4) en Azië (A5–A7) mogen samen als beide groepen het halen.
+  - **Controle, één keer, op 2023–2026** (vier metingen, 1.3 Plus = 1.383 van 2.928): som minstens 40 hoger, geen meting per jaar meer dan 9 lager, zwakste jaar bij FTMO niet lager.
+- **B. Twee verwante markten tegen elkaar.** Koop de achterblijver en verkoop de koploper. Dat hangt niet af van een stijgende goudprijs en is nog nooit gemeten (alleen koersniveaus en trends per markt). Dagkoersen, 14 vaste paren: US500–US100, US500–US30, US500–US2000, GER40–FRA40, GER40–EU50, EU50–UK100, goud–zilver, platina–palladium, WTI–Brent, maïs–tarwe, maïs–soja, en de kruisparen EURGBP, AUDNZD en EURCHF.
+  - Maat: hoeveel keer de spreiding staat de verhouding van haar gemiddelde over N dagen (20, 60, 120). Instap bij 1,5, 2 of 2,5; uit bij het gemiddelde, na N/2 dagen, of bij 2 keer de spreiding verder tegen. 9 versies. Tegenproef: juist met de koploper mee (3 versies).
+  - Alle paren samen met gelijk risico, na spread, commissie en rente van FTMO op allebei de kanten. **Eis:** Sharpe minstens 0,5 in 2007–2014 én in 2015–2022, en minstens de helft van de buurversies ook positief in beide helften. Dan pas 2023–2026 en naast 1.3 Plus op de rekening.
+- **C. Vaste kalenderdagen voor goud en BTC**, met de richting vooraf uit de literatuur: rond de maandwissel (laatste dag tot en met de derde), vrijdag, september en november, de dag voor het rentebesluit van de Fed, de week na het aflopen van de goudopties, de tien handelsdagen voor Chinees Nieuwjaar en voor Diwali, en de dag na de veiling van tien- en dertigjarige Amerikaanse leningen. Voor BTC alleen maandwissel, maandag en weekend.
+  - **Eis:** na FTMO-kosten t minstens 2 in beide oude helften (goud 2007–2014 en 2015–2022, BTC 2018–2020 en 2021–2022) in de vooraf gekozen richting. Haalt er één de eis, dan als eigen onderdeel naast 1.3 Plus op 2018–2022, met dezelfde eis als bij A.
+- Bij ongeveer 30 versies is er een kleine kans dat er één door toeval de eerste eis haalt. Daarom twee helften, buren en de ene controle.
+
+**Uitkomst A op 2018–2022** (nu 372 van 1.830, nodig 402, kwijt nu 0,3%): **A1 421 (0,3% kwijt)**, A2 315, A3 416 (0,8%), A4 326, A5 372 (de grens van 1% raakt nooit), A6 224, A7 355 (0% in 2021 en 2022). A1 en A3 halen de eis; A1 is de beste en gaat door. Azië-versies vallen af.
+
+**Extra toets vóór de controle, vastgelegd vóór de uitkomst.** Houdt A1 stand bij kleine veranderingen? Alleen 2018–2022, steeds met en zonder meeschuiven: risico 1,1 en 1,4 keer; grens per idee 1,5 en 2,5%; zonder filter; en de stops maar half zo ver mee omhoog. A1 gaat alleen naar de controle als meeschuiven in minstens vier van deze zes beter is.
+
+**Uitkomst extra toets** (2018–2022, zonder → met meeschuiven): risico 1,1 keer 368 → 405; 1,4 keer 415 → 405; grens 1,5% 390 → 427; grens 2,5% 401 → 402; zonder filter 407 → 414; half zo ver mee 372 → 390. Vijf van de zes beter, dus A1 gaat naar de controle. Gemiddeld is de winst wel klein (ongeveer 20 van 1.830).
+
+**Controle A op 2023–2026 (één keer, van 183 per jaar): A1 afgewezen**
+
+| Meting | 1.3 Plus: 2023/2024/2025/2026 | A1: 2023/2024/2025/2026 | Som |
+|---|---|---|---|
+| MT5, FTMO-kosten | 65/84/120/72 | 48/69/136/70 | 341 → 323 |
+| MT5, eigen broker | 72/86/145/74 | 47/78/148/66 | 377 → 339 |
+| OANDA, FTMO-kosten | 44/71/131/73 | 48/71/141/66 | 319 → 326 |
+| MT5, extra glijden | 62/79/133/72 | 48/71/123/66 | 346 → 308 |
+| Samen (van 2.928) | **1.383**, kwijt 0,4% | 1.296, kwijt 0,6% | −87 |
+
+87 lager in plaats van 40 hoger, en het zwakste jaar bij FTMO gaat van 65 naar 48. Een strakkere stop op de eerste eenheden kost in 2023 en 2024 meer dan de vrije ruimte oplevert.
+
+**Uitkomst B: afgewezen, geen voordeel.** Alle paren samen, Sharpe na kosten (zonder kosten):
+
+| Regel | 2007–2014 | 2015–2022 |
+|---|---|---|
+| Terug naar het gemiddelde, beste van 9 | −0,91 (+0,41) | −1,51 (−0,04) |
+| Terug naar het gemiddelde, slechtste van 9 | −2,50 (−0,47) | −2,91 (−0,24) |
+| Met de koploper mee, 3 versies | −3,10 tot −3,43 (rond 0) | −1,27 tot −1,59 (+0,3) |
+
+Ook zonder kosten is er niets te halen; spread en rente op twee kanten maken het fors negatief. Van de 14 paren verdient er geen enkel in beide helften bij de middelste versie.
+
+**Uitkomst C: 0 van 11 halen de eis** (basispunten per keer na FTMO-kosten, t tussen haakjes; eis t ≥ 2 in beide helften)
+
+| Venster, altijd kopen | Eerste helft | Tweede helft |
+|---|---|---|
+| Goud, vrijdag | +15,1 (2,4) | +4,8 (1,1) |
+| Goud, maandwissel | +2,8 (0,1) | +24,9 (1,5) |
+| Goud, september en november | +137 (0,8) | −261 (−2,8) |
+| Goud, 24 uur voor het rentebesluit | −2,4 (−0,2) | +5,6 (0,7) |
+| Goud, week na aflopen van de opties | −14,3 (−0,6) | +6,9 (0,4) |
+| Goud, 10 dagen voor Chinees Nieuwjaar | +125 (1,5) | +12 (0,1) |
+| Goud, 10 dagen voor Diwali | +119 (0,6) | −97 (−1,0) |
+| Goud, dag na de veiling | −0,1 (0,0) | +4,4 (0,8) |
+| BTC, maandwissel | +193 (1,5) | +71 (0,6) |
+| BTC, maandag | +9,9 (0,3) | −17,7 (−0,4) |
+| BTC, weekend | +28,4 (0,9) | −18,5 (−0,6) |
+
+De jaren 2023–2026 zijn bij B en C niet bekeken.
+
+- **Conclusie ronde 118:** niets overgenomen. 1.3 Plus blijft de beste versie met één challenge (47%, zwakste jaar 36%). Goud op vrijdag komt het dichtst bij, maar haalt de eis niet.
+- **Les:** A1 leek op vijf oude jaren en in vijf van de zes buurversies goed, en viel toch weg op nieuwe jaren. Een verschil van ongeveer 50 op 1.830 zegt dus nog weinig.
+- **Narekenen:** velden `vol` in `o2/p38.cjs` en `schuif`, `azMax`, `azVrij` in `o2/engP.cjs` (standaard uit; met `"vol":{}` precies dezelfde uitkomst als zonder). A1: `node mini/firma.cjs '{"r":1.25,"r2":1.25,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"D":90,"starts":183,"wacht":2,"idee":{"max":2},"vol":{"schuif":"stop"}}' 1.45 .14 .5 6.5 hoog 1.7 8.3`. B: `python3 mini/paren.py <map npz ronde 99>`. C: `python3 mini/kalender.py <map oud> <nieuws.csv> <veilingen.json>`; veilingdata van het Amerikaanse ministerie van Financiën (openbaar, fiscaldata.treasury.gov).
