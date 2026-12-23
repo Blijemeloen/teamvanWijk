@@ -34,12 +34,12 @@
 .hulp .uitleg i.l{height:2px;background:var(--green);opacity:1;vertical-align:middle}
 .hulp .tip{position:absolute;top:0;pointer-events:none;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:6px 9px;font-size:.82rem;white-space:nowrap}
 @media(max-width:900px){.hulp{grid-template-columns:minmax(0,1fr)}.hulp .breed{grid-column:auto}}
-/* negen knoppen: op een laptop krijgt het menu een eigen regel */
+/* tien knoppen: op een laptop krijgt het menu een eigen regel */
 @media(min-width:1121px) and (max-width:1640px){
 .topinner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand utilities" "nav nav";padding-top:9px;padding-bottom:8px;gap:6px 12px}
 .mainnav{border-top:1px solid var(--faint);padding-top:6px;gap:3px}
 .mainnav button{padding:0 .7rem;font-size:.86rem}}
-@media(max-width:660px){.noodstop{padding:0 9px}.brand>span:last-child,.avataruser{display:none}.mainnav{grid-template-columns:repeat(3,minmax(0,1fr))}}`));
+@media(max-width:660px){.noodstop{padding:0 9px}.brand>span:last-child,.avataruser{display:none}}`));
   const oudeFull = renderFull, ams = "Europe/Amsterdam";
   const nl = (n, d = 1) => new Intl.NumberFormat("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
   const tijd = (t, o) => new Date(t).toLocaleString("nl-NL", { timeZone: ams, ...o });

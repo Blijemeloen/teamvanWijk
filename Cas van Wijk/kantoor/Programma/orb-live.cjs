@@ -59,6 +59,7 @@ function live({nu,K,geschreven=nu,q,quotes={},ea,rekening,instelling}){
   if(mee){
    const zelf={status:s.status,hoog:s.hoog,laag:s.laag,richting:r.richting,signaal:r.signaal}
    Object.assign(r,{bron:'ea',status:e.status,reden:e.reden||s.reden,...(e.hoog>e.laag?{hoog:e.hoog,laag:e.laag}:{}),richting:e.richting,signaal:e.signaal})
+   r.trade=null // de EA is leidend; na een herstart vult orb.cjs de instap aan uit zijn logboek
    if(e.instap>0)r.trade={richting:e.richting,instap:e.instap,stop:e.stop,doel:e.doel,lots:e.lots,risico:e.risico,reden:'',echt:e.positie>0||[STATUS.open,STATUS.dicht].includes(e.status)}
    if(K.length&&zelf.hoog!=null&&e.hoog>e.laag&&Math.max(Math.abs(e.hoog-zelf.hoog),Math.abs(e.laag-zelf.laag))>.05)verschil.push(r.naam+': de EA heeft een andere range dan het kantoor ('+e.laag+' tot '+e.hoog+' tegenover '+zelf.laag+' tot '+zelf.hoog+').')
    else if(K.length&&zelf.hoog!=null&&e.signaal!==zelf.signaal&&nu-Math.max(e.signaal,zelf.signaal)>90000&&!E.tweede)verschil.push(r.naam+': de EA en het kantoor zien een andere uitbraak.')
@@ -68,6 +69,6 @@ function live({nu,K,geschreven=nu,q,quotes={},ea,rekening,instelling}){
   for(const p of [r.trade,r.plan?.buy,r.plan?.sell])if(p)p.euro=wissel&&p.risico>0?p.risico*wissel:null
   return r
  })
- return {nu,koers,slot:Math.ceil(nu/M15)*M15,doel,doelNaam:O.doelNaam(doel),risicoPct,geld,contract:c,sessies:uit,verschil,ea}
+ return {nu,koers,slot:Math.ceil(nu/M15)*M15,doel,doelNaam:O.doelNaam(doel),risicoPct,geld,wissel,contract:c,sessies:uit,verschil,ea}
 }
 module.exports={CODE,sessiedag,volgendeOpening,gesloten,leesEa,sessie,contract,euro,live}

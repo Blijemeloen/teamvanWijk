@@ -24,6 +24,10 @@ for(let g=van;g<tot;g+=MIN){
    A.ok(u.trade&&Math.sign(u.trade.instap-u.trade.stop)===u.richting,'stop aan de goede kant '+m);if(u.trade.lots)A.ok(u.trade.risico<=25+1e-6,'risico '+m)}
   else if(r.hoog!=null&&nu>=r.open+2*M15&&nu<r.eind&&(l.h>r.hoog||l.l<r.laag))lont++;
   A.ok(!u.actief||u.volgende>nu,'volgende opening '+m)}}
-// 3. Elke uitbraak uit de losse versie moet ook gezien zijn.
+// 3. Risico in euro's: rekening in euro's, in dollars met de koers van EURUSD, en in een munt zonder wisselkoers.
+{const g=[...REF.values()].find(r=>r.signaal>van&&r.eind-r.signaal>36e5).signaal+6e5,K=M.filter(k=>k.t<g).slice(-150),l=K.at(-1),kijk=(valuta,quotes)=>{const x=L.live({nu:g,K,geschreven:g,q:{bid:l.c,ask:l.c+.25,time:g,digits:2,contract:100},quotes,rekening:{vermogen:2e4,valuta},instelling:{doel:{soort:'rr',waarde:1},risicoPct:.5}});return [x,x.sessies.find(s=>s.trade?.lots)?.trade]};
+ const [e,et]=kijk('EUR',{EURUSD:{bid:1.25}}),[u,ut]=kijk('USD',{EURUSD:{bid:1.25}}),[z,zt]=kijk('USD',{}),[p,pt]=kijk('GBP',{});
+ A.equal(e.wissel,1);A.equal(et.euro,et.risico);A.equal(u.wissel,.8);A.ok(Math.abs(ut.euro-ut.risico*.8)<1e-9);for(const t of [et,ut]){const per=t.risico/t.lots;A.ok(t.risico<=100+1e-9&&(t.lots>=1||(t.lots+.01)*per>100),'grootste lot binnen het risico')}A.ok(Math.abs(ut.risico/ut.lots*.8-et.risico/et.lots)<1e-6&&et.lots>=ut.lots,'zelfde afstand, andere munt');A.equal(z.wissel,null);A.equal(zt.euro,null);A.ok(zt.risico>0);A.equal(p.contract,null);A.equal(pt,undefined)}
+// 4. Elke uitbraak uit de losse versie moet ook gezien zijn.
 let mist=0;for(const [k,r] of REF)if(r.signaal&&r.signaal>=van&&r.signaal<tot-MIN*3&&r.eind-r.signaal>12e4&&!gezien.has(k)){mist++;console.log('gemist',k,new Date(r.signaal).toISOString())}
 A.equal(mist,0);A.ok(uitbraken>10);console.log(process.argv.slice(2).join(' tot '),'·',n,'minuten,',uitbraken,'uitbraken gelijk, later dan 97 s gezien:',laat,'(langst',Math.round(erg/1000)+' s), minuten met alleen een lont buiten de range:',lont,'·',(tijd/n).toFixed(2)+' ms per keer',JSON.stringify(telt));

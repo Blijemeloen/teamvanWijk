@@ -416,7 +416,7 @@ void Volgen(Sessie &s,const long nu){
   const bool was=s.vast;
   // Een tweede uitbraak telt alleen na een stop, in dezelfde sessie.
   const bool opnieuw=TweedeInstap&&aantal==1&&loopt==0&&gestopt&&dicht<s.sluit;
-  Volg(s,Balken,nBalken,opnieuw?dicht:aantal>1?eerste:0); // na de tweede trade blijft de tweede uitbraak in beeld
+  Volg(s,Balken,nBalken,opnieuw?dicht:aantal>1?eerste:0);if(s.richting==0&&loopt==0){s.instap=0;s.stop=0;s.doel=0;s.lots=0;s.risico=0;} // na de tweede trade blijft de tweede uitbraak in beeld
   if(!was&&s.vast)Noteer("R;"+IntegerToString(nu)+";"+s.code+";"+IntegerToString(s.dag)+";"+IntegerToString(s.open)+";"+Getal(s.hoog,(int)SymbolInfoInteger(sym,SYMBOL_DIGITS))+";"+Getal(s.laag,(int)SymbolInfoInteger(sym,SYMBOL_DIGITS)));
   if(s.vast){Lijn(Opmerking(s)+" hoog",s.open,s.sluit,s.hoog);Lijn(Opmerking(s)+" laag",s.open,s.sluit,s.laag);}
   if(s.richting!=0&&Besloten(Sleutel(s,s.signaal))<0&&(aantal==0||opnieuw))Beslis(s,loopt,aantal);

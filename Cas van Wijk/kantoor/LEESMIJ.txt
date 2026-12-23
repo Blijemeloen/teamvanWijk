@@ -1,7 +1,41 @@
-﻿TEAM VAN WIJK V27.46   |   01 Computer   |   EA 2.23
+﻿TEAM VAN WIJK V27.47   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+
+NIEUW · V27.47: KOPJE ORB (EA 2.23 BLIJFT, EXTRA EA TVW-ORB 1.00)
+(geldt boven alle oudere secties hieronder)
+TVW-ORB is een aparte strategie: opening range breakout op goud, M15, naar
+Tom Hougaard. De eerste twee candles van een sessie geven de range. Sluit
+een latere candle erbuiten, dan is dat de uitbraak. De stop ligt op de
+andere kant van de range.
+EERLIJK VOORAF: na kosten verdient hij op goud niets. Getest op 2007-2026
+met 380 instellingen, 20 filters en 48.640 combinaties. Per trade:
+  2007-2018 -0,027R  ·  2019-2022 -0,051R  ·  2023-2026 -0,039R
+Gebruik hem om mee te kijken en te leren, niet met echt geld.
+* KOPJE ORB: live sessie, aftellen, range, uitbraak, entry, stop, doel,
+  risico, lots en de reden. Daaronder alle testuitkomsten, de vergelijking
+  met 1.0, 1.2 en 1.3, en wat het brein weet.
+* BREIN: legt elke uitbraak vast, beantwoordt tien vragen en toetst elk uur
+  40 eigen regels. Een regel geldt pas als hij in 2007-2018, 2019-2022 en
+  2023 tot nu goed is en daarna ook op nieuwe uitbraken.
+* EA TVW-ORB: los van TeamVanWijk. Hij kan alleen op een demo handelen en
+  kijkt standaard alleen mee. Risico 0,25% per trade, daglimiet 3%, stopt
+  na 5% terugval. De noodstop van het kantoor geldt ook voor deze EA.
+* LEREN VAN TRADES houdt ORB-trades apart. 1.0 t/m 1.3 handelen precies
+  zoals in V27.46.
+De EA erbij zetten (mag je overslaan):
+1. MT5: Bestand > Datamap openen > MQL5 > Experts. Zet TVW-ORB.mq5 daar.
+2. Open hem in MetaEditor en druk op F7. Er horen 0 fouten te staan.
+3. Open een nieuwe M15-grafiek van goud en sleep TVW-ORB erop. Laat
+   TeamVanWijk op zijn eigen grafiek staan.
+4. Klaar. Hij kijkt mee en plaatst niets, dus dit kan naast 1.3.
+Wil je hem laten handelen? Installeer MT5 nog een keer in een andere map,
+log daar in op een tweede demo en zet er alleen TVW-ORB op. Zet Algo
+Trading aan, AlleenMeekijken op false en vul bij DemoRekening het nummer
+van die demo in. Doe dit niet op de demo van 1.3: daar tellen zijn trades
+mee in de daglimiet. Doe het ook niet op een FTMO-challenge, want MT5
+noemt die ook een demo.
+
 
 NIEUW · V27.46: LIVE HANDELT NU ZOALS DE TEST (EA 2.23, GEEN EA-WIJZIGING)
-(geldt boven alle oudere secties hieronder)
 Ik heb nagerekend hoe het kantoor live afweek van de test. In V27.45 bleef
 van 1.3 daardoor minder dan de helft over. Aandeel starts dat beide fases
 binnen 90 dagen haalt, 2023-2026, hoge kosten:

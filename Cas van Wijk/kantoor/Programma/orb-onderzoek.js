@@ -3,7 +3,7 @@
 (() => {
   const { nl, usd, moment, zet, svg, tabel } = window.orbHulp;
   document.head.append(node("style", {}, `
-.orb .warmte td{text-align:center;padding:6px;border:2px solid var(--card)}.orb .warmte td:first-child,.orb .warmte th:first-child{text-align:left;padding-left:0;white-space:nowrap}.orb .warmte th{text-align:center}
+.orb .warmte{table-layout:fixed;min-width:560px}.orb .warmte td{text-align:center;padding:6px;border:2px solid var(--card)}.orb .warmte td:first-child,.orb .warmte th:first-child{text-align:left;padding-left:0;white-space:nowrap}.orb .warmte th{text-align:center}
 .orb .warmte .gekozen{outline:2px solid var(--ink);outline-offset:-2px;border-radius:4px}
 .orb .oordeel{border-left:3px solid var(--lijn);padding:4px 0 4px 12px;margin:10px 0}
 .orb .voortgang{display:grid;grid-template-columns:minmax(60px,1fr) auto;gap:8px;align-items:center}
@@ -31,7 +31,7 @@
   }
   function jarenGrafiek(breed) {
     const R = D.jaren.find(j => j[0] === keuze.opzet && j[1] === keuze.doel), titel = "Resultaat per jaar · " + D.opzet[keuze.opzet] + ", doel " + D.doel[keuze.doel];
-    if (!R) return null; const v = R.slice(2), B = Math.max(280, Math.min(1100, breed)), H = 230, L = 44, T = 14, O = 24, max = Math.max(5, ...v), min = Math.min(-5, ...v), y = w => T + (max - w) / (max - min) * (H - T - O), stap = (B - L) / v.length, br = Math.min(24, stap - 2);
+    if (!R) return null; const v = R.slice(2), B = Math.max(280, Math.min(1500, breed)), H = 230, L = 44, T = 14, O = 24, top = Math.max(5, ...v), dal = Math.min(-5, ...v), max = top + (top - dal) * .07, min = dal - (top - dal) * .08, y = w => T + (max - w) / (max - min) * (H - T - O), stap = (B - L) / v.length, br = Math.min(24, stap - 2);
     const G = svg("svg", { viewBox: `0 0 ${B} ${H}`, width: B, height: H, role: "img", "aria-label": titel + ". Som " + proc(v.reduce((a, x) => a + x, 0)) }), schaal = [5, 10, 20, 25, 50, 100, 200].find(s => (max - min) / s <= 6) || 500;
     for (let w = Math.ceil(min / schaal) * schaal; w <= max; w += schaal) G.append(svg("line", { x1: L, x2: B, y1: y(w), y2: y(w), class: w ? "raster" : "nul" }), svg("text", { x: L - 6, y: y(w) + 4, "text-anchor": "end" }, w + "%"));
     const tip = node("div", { class: "tip", hidden: true }), hoogst = v.indexOf(Math.max(...v)), laagst = v.indexOf(Math.min(...v));
@@ -64,7 +64,7 @@
       node("h3", {}, "Meer uit het onderzoek"),
       uitklap("doelen", "Haalt hij jullie doelen?", tabel(["Doel", "Uitkomst"], [
         ["5% per maand", "Nee. De beste van 95 instellingen haalde in 2023–2026 gemiddeld " + proc(best[9], 2) + " per maand bij 0,50% risico (" + D.opzet[best[1]] + ", " + D.doel[best[2]] + ")."],
-        ["Terugval onder 5%", "Nee. Bij 0,50% risico bleven " + test.filter(v => v[10] < 5).length + " van de 95 instellingen in 2023–2026 onder 5%."],
+        ["Terugval onder 5%", "Nee. Bij 0,50% risico bleef " + (test.filter(v => v[10] < 5).length || "geen") + " van de 95 instellingen in 2023–2026 onder 5%."],
         ["Terugval onder 20%", test.filter(v => v[10] < 20).length + " van de 95 instellingen bij 0,50% risico in 2023–2026."],
         ["Geschikt voor een propfirm", "Nee. Hij haalt beide fases binnen 90 dagen in hooguit " + Math.max(...D.vergelijking.filter(x => /ORB/.test(x.naam)).map(x => x.alle)) + "% van de starts."],
         ["15% consistency rule", "Zit in de EA als instelling ConsistentiePct. Bij 15 opent hij geen nieuwe trade op een dag die al 15% van je totale winst is."]], "")),
@@ -122,7 +122,7 @@
       node("div", { class: "rij" }, knop),
       node("h3", {}, "Wat weet het brein?"), ...t.vragen.map(v => uitklap("v-" + v.id, v.vraag + " " + v.zin, tabel(v.kop, v.rijen))),
       node("h3", {}, "Regels in proef"), t.proef.length ? tabel(["Regel", "2007–2018", "2019–2022", "2023 tot nu", "Nieuwe uitbraken", "Resultaat nieuw"], t.proef.map(p => [p.tekst, maat(p.training), maat(p.validatie), maat(p.test), node("div", { class: "voortgang" }, node("div", { class: "balk", role: "img", "aria-label": (p.nieuw?.n || 0) + " van " + (p.volgende || t.eis.keuring.at(-1)) }, node("i", { style: "width:" + Math.min(100, (p.nieuw?.n || 0) / (p.volgende || t.eis.keuring.at(-1)) * 100) + "%" })), node("small", {}, (p.nieuw?.n || 0) + " van " + (p.volgende || t.eis.keuring.at(-1)))), p.nieuw?.n ? plus(p.nieuw.m) + "R" : "–"]), "") : node("p", {}, "Er loopt nu geen proef."),
-      node("h3", {}, "Gevalideerde regels"), t.gevalideerd.length ? tabel(["Regel", "Sinds", "Nieuwe uitbraken", "Resultaat nieuw"], t.gevalideerd.map(p => [p.tekst, datum(p.gevalideerd), p.nieuw?.n || 0, p.nieuw?.n ? plus(p.nieuw.m) + "R" : "–"]), "") : node("p", {}, "Nog geen. Dat is eerlijk: niets heeft zich op nieuwe uitbraken bewezen."),
+      node("h3", {}, "Gevalideerde regels"), t.gevalideerd.length ? tabel(["Regel", "Sinds", "Nieuwe uitbraken", "Resultaat nieuw"], t.gevalideerd.map(p => [p.tekst, datum(p.gevalideerd), p.nieuw?.n || 0, p.nieuw?.n ? plus(p.nieuw.m) + "R" : "–"]), "") : node("p", {}, "Nog geen. Er is nog niets dat zich op nieuwe uitbraken heeft bewezen."),
       t.beste ? uitklap("beste", "Sterkste regel op de training, en waarom die niet telt", node("p", {}, t.beste.tekst + ". Training " + maat(t.beste.training) + ", validatie " + maat(t.beste.validatie) + ", test " + maat(t.beste.test) + ". Kans dat dit toeval is na " + nl(t.getest, 0) + " regels: " + nl(t.beste.toeval * 100, 0) + "%.")) : null,
       uitklap("klaar", "Afgesloten proeven (" + t.klaar.length + ")", t.klaar.length ? tabel(["Regel", "Uitslag", "Nieuwe uitbraken"], t.klaar.map(k => [k.tekst, k.uitslag, maat(k.nieuw)]), "") : node("p", { class: "small" }, "Nog geen.")),
       uitklap("recent", "Laatst geteste regels", tabel(["Regel", "2007–2018", "2019–2022", "2023 tot nu", "Uitslag"], t.recent.map(r => [r.tekst, maat(r.training), maat(r.validatie), maat(r.test), r.uitslag]), "")),
