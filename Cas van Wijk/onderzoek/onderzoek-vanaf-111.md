@@ -316,3 +316,122 @@ Stop en doel allebei $10 (de gunstigste gewone afstand), FTMO-kosten, 0,90% risi
 - **Stap 3, andere verhouding (2:1, 1:2, 1:3):** 105 versies, 18 positief, geen met t van minstens 2 (hoogste 1,4). Afgewezen.
 - **Dus:** met een vaste stop is de robot niet meer gevaarlijk per trade, maar er blijft ook geen winst over. De 98% winst kwam van bijkopen zonder stop.
 - **Narekenen:** `robot/toets.py` met de stappen `een`, `later` en `verhouding`.
+
+## Ronde 115: op tijd opnieuw beginnen, en markten die nog nooit getest zijn (Claude)
+
+**Vraag van Cas (23 december 2026):** "Ga door met verbeteren van 1.3 voor de 90 dagen."
+
+**Waarom dit.** Bijna alle missers van 1.3 zijn "tijd op": de rekening zakt een paar procent, de rem zet het risico laag en de rest van de 90 dagen gaat op aan terugkruipen. Ronde 107 wachtte met opnieuw beginnen tot een rekening kwijt was (met 1,25 keer het risico en zonder rem). Nog nooit gemeten: 1.3 precies zoals hij is, en een challenge die achterloopt **op tijd stoppen**. Een nieuwe rekening op 0% staat bij dezelfde trades altijd beter dan een rekening in de min, en de rem staat weer uit. Dit kan Cas met de hand doen, er hoeft niets voor gebouwd te worden.
+
+**Plan A en B, vastgelegd vóór de uitkomst (23 december 2026)**
+
+- **Rekenwijze:** voor elke kalenderdag als startdag het pad van fase 1 en van fase 2 uit de motor (stand aan het begin van elke dag). Daarna de challenges aan elkaar rijgen. Dezelfde 183 starts per jaar als altijd. Controle: zonder stopregel moet er precies 1.3 uitkomen (68/76/137/80 bij FTMO), en met wachten tot verlies precies de herstart van ronde 107.
+- **A1. Stoppen op verlies** (alleen in fase 1): staat de rekening aan het begin van een dag X procent of meer onder de start, dan stoppen en dezelfde dag een nieuwe. X = 1, 2, 3, 4, 5, 6, 8.
+- **A2. Stoppen op tijd:** na N dagen in fase 1 nog geen G procent winst: opnieuw beginnen. N = 15, 20, 30, 40; G = 0, 2, 4.
+- **A3. Samen:** X uit A1 en (N, G) uit A2 tegelijk, alleen de beste twee van elk.
+- **Basis:** 1.3 zoals hij is, en 1.3 met vast risico zonder rem (1 en 1,25 keer). Hoogstens 2, 3 of 5 challenges per start van 90 dagen. De laatste challenge wordt nooit vrijwillig gestopt.
+- **Kiezen:** oude jaren 2018–2022, FTMO en eigen broker samen (van 1.830), per aantal challenges de beste. Een regel telt alleen als zijn buren (X of N ernaast) ook beter zijn dan wachten tot verlies.
+- **Controle, één keer op 2023–2026:** MT5 FTMO, eigen broker, OANDA FTMO, extra glijden. **Beter dan de herstart van ronde 107** als bij evenveel challenges de som minstens 40 van 2.928 hoger is, geen meting meer dan 9 lager en het zwakste jaar niet lager; of als hij even goed is met duidelijk minder verloren rekeningen.
+- **B. Plafond:** achteraf per start de allerbeste dag kiezen om opnieuw te beginnen. Haalt zelfs dat geen 85% in elk jaar, dan kan geen enkele herstartregel op 1.3 dat.
+- **Meten zoals FTMO werkt:** overal 2 dagen controle tussen fase 1 en 2 (ook bij de vergelijking), en bij vast risico hoogstens 2% verlies per idee, zoals in ronde 107.
+- **Altijd erbij:** hoeveel challenges gemiddeld, hoeveel rekeningen echt kwijt, en dat Cas hier nog geen ja op heeft gezegd.
+
+**Uitkomst op de oude jaren** (FTMO + eigen broker, van 1.830; ijking klopt: zonder stopregel 7/67/63/36/9 en 18/61/54/32/9, opnieuw na verlies samen 996 zoals in ronde 110)
+
+| Basis | Hoogstens | Wachten tot verlies | Beste regel | Som |
+|---|---|---|---|---|
+| 1.3 zoals hij is | 2 | 322 (gelijk aan één challenge) | na 40 dagen nog onder de start | **421** |
+| 1.3 zoals hij is | 3 | 322 | na 30 dagen nog onder de start | **451** |
+| 1.3 zoals hij is | 5 | 322 | −3%, of na 15 dagen onder de start | **481** |
+| Vast risico 1,25 keer, zonder rem | 2 | 768 | na 40 dagen nog onder de start | 775 |
+| Vast risico 1,25 keer, zonder rem | 3 | 972 | na 40 dagen nog onder de start | 979 |
+| Vast risico 1,25 keer, zonder rem | 5 | 996 | −4%, of na 15 dagen onder de start | **1.058** |
+
+Vast risico 1 keer is bij elk aantal slechter dan 1,25 keer. De buren van alle zes regels zijn ook beter dan of gelijk aan wachten. **Naar de controle, vastgelegd vóór het kijken:** deze zes regels, precies zo.
+
+**B. Plafond** (achteraf altijd op de beste dag opnieuw begonnen, 2 dagen controle): 1.3 zoals hij is 129/103/178/86 (FTMO, 68%, zwakste jaar 47%), oude jaren 44%. Vast risico zonder rem 179/157/183/157 (FTMO, 92%, zwakste 86%), OANDA 90% (zwakste 80%), oude jaren 74% (zwakste 54%). Met 1.3 zoals hij is kan dus geen enkele herstartregel 85% halen, met vast risico alleen als hij bijna perfect timet.
+
+**Controle A, één keer op 2023–2026** (geslaagd per meting van 732: FTMO, eigen broker, OANDA, extra glijden; overal 2 dagen controle)
+
+| Basis en regel | Som van 2.928 | FTMO 2023/24/25/26 | Challenges per start | Echt kwijt per start |
+|---|---|---|---|---|
+| 1.3, één challenge | 1.270 (43%) | 49/72/139/66 | 1,0 | 0,00 |
+| 1.3, hoogstens 2, na 40 dagen onder de start | **1.401 (48%)** | 62/73/151/69 | 1,5 | 0,00 |
+| 1.3, hoogstens 3, na 30 dagen onder de start | 1.461 (50%) | 67/74/157/72 | 1,9 | 0,00 |
+| 1.3, hoogstens 5, −3% of 15 dagen | 1.512 (52%) | 57/76/168/74 | 2,9 | 0,00 |
+| Vast risico, één challenge | 1.433 (49%) | 91/85/120/71 | 1,0 | 0,5 |
+| Vast risico, hoogstens 2, wachten tot verlies | **2.095 (72%)** | 143/119/180/91 | 1,5 | 0,7 |
+| … hoogstens 2, na 40 dagen onder de start | 2.028 (69%) | 135/115/174/91 | 1,55 | 0,7 |
+| Vast risico, hoogstens 3, wachten tot verlies | 2.308 (79%) | 157/134/182/103 | 1,7 | 0,8 |
+| … hoogstens 3, na 40 dagen onder de start | 2.256 (77%) | 148/129/181/103 | 1,85 | 0,8 |
+| Vast risico, hoogstens 5, wachten tot verlies | 2.353 (80%) | 159/134/182/108 | 1,9 | 0,9 |
+| … hoogstens 5, −4% of 15 dagen | 2.407 (82%) | 168/151/182/99 | 2,9 | 0,3 |
+
+- **1.3 zoals hij is wordt een beetje beter van op tijd opnieuw beginnen** (+131, elke meting hoger, ook op de oude jaren +99), zonder verloren rekeningen en zonder iets te bouwen. Maar voor hetzelfde geld (1,5 challenge) haalt de versie zonder rem 72%.
+- **Bij vast risico helpt op tijd stoppen niet:** bij 2 en 3 challenges is het slechter, bij 5 is de som +54 maar het zwakste jaar zakt van 108 naar 99 en het kost een challenge meer. Eis niet gehaald.
+- 85% in elk jaar wordt met geen enkele regel gehaald. 2026 blijft het probleem.
+
+**Vervolg A4, vastgelegd vóór de uitkomst: kan de snelle versie zelf nog sneller of zuiniger?** Zelfde signalen, geen rem, na verlies een nieuwe, hoogstens 2, 3 of 5 challenges. Nog niet gemeten: risico 1,5 en 1,8 keer (goud en Azië staan dan op het maximum van 0,90%, BTC op 0,75 en 0,90%), plafond open risico 6 en 7,5% bij 2 en 3 challenges, en 3% in plaats van 2% per idee. 3 × 3 × 2 = 18 versies. Kiezen op de oude jaren (FTMO + eigen broker) bij hoogstens 2 challenges, want daar telt elke rekening het meest; de buren moeten ook beter zijn dan nu (768). Controle één keer op de vier metingen: som minstens 40 hoger, geen meting meer dan 9 lager, zwakste jaar niet lager.
+
+**Uitkomst A4: afgewezen.** Op de oude jaren was 3% per idee de beste bij hoogstens 2 challenges (880 tegen 768, buren 844 en 851). Bij de controle zakt de som van 2.095 naar 1.973 (OANDA 474 naar 416). Hoger risico (1,5 en 1,8 keer) en een ruimer plafond (6 en 7,5%) geven bij 2 challenges niets (762–834). De snelle versie blijft dus zoals in ronde 107.
+
+**A5, vastgelegd vóór de uitkomst: rustiger in fase 2 bij de snelle versie.** In fase 2 is het doel maar 5% en de verliesgrens gelijk. 1.3 handelt daar daarom op 0,8 keer, maar de snelle versie heeft dat nooit gehad. Risico in fase 2 keer 0,5 / 0,65 / 0,8 (nu 1,0), de rest gelijk. Kiezen op de oude jaren bij hoogstens 2 challenges (nu 768), de buren ook beter; dan één controle met dezelfde eis als bij A4.
+
+**C. Nieuwe markten en nieuwe informatie**
+
+- **Markten die nooit getest zijn (cacao, koffie, katoen, stookolie):** geen bruikbare koersen gevonden. Hugging Face heeft ze niet, Nasdaq Data Link en de EIA weigeren (403), Alpha Vantage geeft alleen maandkoersen, en de cacaobond ICCO zet zijn cijfers achter een abonnement. **Wat ontbreekt:** een MT5-export van COCOA.c, COFFEE.c, COTTON.c en HEATOIL.c (H1, vanaf 2018 of zo ver mogelijk).
+- **Wel nieuw: posities van grote handelaren (COT).** De CFTC weigerde ons in ronde 33 en 96, maar dezelfde openbare weekcijfers (1986 tot en met 27 oktober 2026) staan nu op Hugging Face (`dragonlimited/Dragon-Finance-Commodities`, Amerikaans overheidswerk). Goudfutures vanaf 2006, bitcoinfutures vanaf april 2018. Nooit getest op 1.3.
+
+**Plan C, vastgelegd vóór de uitkomst**
+
+- **Wanneer bekend:** cijfer van dinsdag, pas gebruikt vanaf de dinsdag erna (officieel vrijdagavond, met feestdag maandag). Tijdens een stilstand van de CFTC alles pas op één late datum: oktober 2013 (1 november 2013), dec 2018 – maart 2019 (12 maart 2019), feb – maart 2023 (21 maart 2023), oktober 2025 – januari 2026 (27 januari 2026).
+- **Zes standen:** netto positie van speculanten als deel van alle open contracten: (1) hoger of lager dan het midden van de laatste 52 weken, (2) niet bij de hoogste 20% van 52 weken, (3) stijgend of dalend over 4 weken, (4) over 13 weken; (5) kleine handelaren stijgend of dalend over 4 weken; (6) open contracten stijgend of dalend over 4 weken. Samen 11 voorwaarden, op de goudtrend en op de BTC-trend: 22 versies. Voorwaarde niet waar = geen nieuwe instap, open trades lopen gewoon door.
+- **Kiezen, elk onderdeel los bij FTMO-kosten:** Sharpe minstens 0,15 hoger dan nu in beide oude helften (goud 2007–2014 en 2015–2022; BTC 2018–2020 en 2021–2022), en bij (1), (3) en (4) moet het tegendeel in beide helften slechter zijn dan nu. **Daarna als rekening** in 1.3 op 2018–2022: minstens 386 van 1.830 (nu 356). **Daarna één controle** op 2023–2026: som van vier metingen minstens 40 hoger, geen meting meer dan 9 lager, zwakste jaar niet lager.
+- **Alleen ter informatie:** zegt een stand iets over de koers van de week erna (goud, zilver, dollarindex, BTC)?
+
+**Uitkomst A5: afgewezen.** Oude jaren, hoogstens 2 challenges: 0,8 keer 732, 0,65 keer 745, 0,5 keer 708, tegen 768 nu. Ook bij 3 en 5 challenges slechter. Rustiger in fase 2 kost bij de snelle versie te veel tijd. Geen controle nodig.
+
+**Uitkomst C, stap 1 (los onderdeel, FTMO-kosten, alleen oude jaren): 2 van de 22 halen de eis.**
+
+| Voorwaarde | Goud 2007–2014 | Goud 2015–2022 | Tegendeel |
+|---|---|---|---|
+| Nu, altijd instappen | 0,43 | 0,16 | |
+| **Speculanten kopen bij (4 weken)** | **0,61** (+10,3% per jaar) | **0,55** (+10,6%) | 0,02 / −0,22 |
+| Positie boven het midden van 52 weken | 0,53 | 0,58 | 0,05 / −0,19 |
+
+| Voorwaarde | BTC 2018–2020 | BTC 2021–2022 | Tegendeel |
+|---|---|---|---|
+| Nu | 1,52 | −0,43 | |
+| **Positie onder het midden van 52 weken** | **1,74** | **−0,03** | 0,20 / −0,56 |
+
+Bij toeval verwacht je er ongeveer één. Daarom eerst een extra toets op dezelfde oude jaren.
+
+**Stap 1b, vastgelegd vóór de uitkomst: is het stevig?** Goud: bijkopen over 2, 3, 5, 6 en 8 weken in plaats van 4, het cijfer een week later weten, en het midden van 26, 104 en 156 weken. BTC: midden van 26, 39 en 78 weken en een week later. Stevig = minstens 3 van de buren 3, 5, 6 weken en "een week later" geven in beide helften minstens +0,10. Bij BTC minstens 3 van de 4 buren. Wat niet stevig is, gaat niet verder.
+
+**Stap 2, vastgelegd vóór de uitkomst: als rekening in 1.3.** (a) goudtrend alleen instappen als speculanten bijkopen, gewicht 0,70% zoals nu; (b) zelfde met 0,90%; (c) 0,90% als ze bijkopen en anders 0,35%; (d) BTC-trend alleen onder het midden, 0,50% zoals nu; (e) zelfde met 0,75%; (f) de beste van a–c samen met de beste van d–e. Kiezen op 2018–2022, FTMO + eigen broker: minstens 386 van 1.830 (nu 356). Ook in de snelle versie met hoogstens 2 challenges (nu 768, minstens 800) en 5 (nu 996). Daarna één controle op 2023–2026 met de eis uit plan C.
+
+**Uitkomst stap 1b: niet stevig, C stopt hier.** Verschil met nu, 2007–2014 / 2015–2022: goud bijkopen over 3 weken −0,07 / +0,12, 5 weken −0,02 / +0,44, 6 weken −0,02 / +0,13, een week later weten 0,00 / +0,65. Geen van de vier haalt +0,10 in beide helften; over 2 weken is het zelfs omgekeerd (−0,41 / −0,14). BTC: 26 weken −0,01 / +0,15, 39 weken 0,00 / +0,54, 78 weken −0,54 / +0,66, een week later +0,15 / −0,26: ook 0 van 4. **Volglijst, niet inbouwen:** goudtrades in weken waarin speculanten juist afbouwen (3 tot 6 weken) waren in beide oude helften slechter dan gemiddeld (−0,19 tot −0,41 en −0,01 tot −0,41). 2023–2026 is hiervoor niet bekeken.
+
+**A6, vastgelegd vóór de uitkomst: beginnen met 1.3, daarna pas de snelle versie.** De eerste challenge is 1.3 zoals hij nu draait (rem aan, bijna nooit een rekening kwijt). Loopt hij achter volgens een regel uit A1 of A2, dan is de tweede (en derde) challenge de snelle versie, want dan is er minder tijd. Kiezen op de oude jaren bij hoogstens 2 challenges (vergelijken met snel + snel: 768) en hoogstens 3 (972); de buren mogen hoogstens 30 lager zijn dan de beste. Naar de controle als hij minstens even goed is, of hoogstens 40 lager met minstens de helft minder verloren rekeningen. Eis bij de controle: som hoogstens 40 van 2.928 lager dan snel + snel, zwakste jaar niet meer dan 9 lager, en minstens de helft minder verloren rekeningen.
+
+**Uitkomst A6: afgewezen.** Oude jaren, hoogstens 2 challenges: eerst 1.3 en daarna snel haalt 591 (beste regel: na 30 dagen onder +2%), snel + snel 768. Bij hoogstens 3: 770 tegen 972. Er gaan wel half zoveel rekeningen verloren, maar het verschil is veel groter dan de toegestane 40.
+
+**Posities en de week erna (alleen informatie, t/m 2022):** goud 821 weken, geen enkele stand haalt t 0,7. BTC 198 weken, hoogste t 2,1 van twaalf toetsen (lage positie: +2,4% per week, hoge −0,7%). Dat past bij toeval.
+
+**Wat er overblijft: de ladder bij FTMO-kosten** (183 starts per jaar, 2 dagen controle tussen de fases)
+
+| Versie | 2023 | 2024 | 2025 | 2026 | Samen | 2018–2022 | Gekocht | Echt kwijt per start |
+|---|---|---|---|---|---|---|---|---|
+| 1.3, één challenge | 27% | 39% | 76% | 36% | 45% | 18% | 1,0 | 0,00 |
+| 1.3, na 40 dagen in de min een nieuwe | 34% | 40% | 83% | 38% | 48% | 23% | 1,5 | 0,00 |
+| Snelle versie, hoogstens 2 | 78% | 65% | 98% | 50% | **73%** | 41% | 1,5 | 0,73 |
+| Snelle versie, hoogstens 3 | 86% | 73% | 99% | 56% | 79% | 50% | 1,7 | 0,84 |
+| Snelle versie, hoogstens 5 | 87% | 73% | 99% | 59% | 80% | 51% | 1,9 | 0,89 |
+
+- **Conclusie ronde 115:** ruim 60 regels om eerder te stoppen of te wisselen, 20 snellere of rustiger versies en 22 voorwaarden met een nieuwe bron leveren niets beters op dan "vast risico, geen rem, na verlies een nieuwe" uit ronde 107. Bij evenveel aankopen (1,5) scheelt dat 25 procentpunt met 1.3. De winst van ronde 107 zit voor het grootste deel in de tweede challenge (50% → 73%), de derde geeft nog 6 punten en de vierde en vijfde samen 1.
+- **Prijs van de snelle versie met hoogstens 2:** in 23% van de starts zijn beide rekeningen kwijt (oude jaren 49%), 4% loopt nog als de 90 dagen om zijn. De helft van de geslaagde starts is binnen 34 dagen klaar.
+- **Het echte kantoor nagebootst bij FTMO-kosten** (V27.46, 10.000 dollar, "elke 5 minuten" en "meteen"): MT5 70% en 71% (zwakste jaar 54%), OANDA 65% en 63% (zwakste jaar 49% en 41%). 1.3: 45–48% en 39–44%.
+- **Kruiscontrole:** de losse ketting (`mini/optijd.py`) geeft bij 1, 2, 3 en 5 challenges per jaar precies dezelfde aantallen als de motor (`p38.cjs` met `poging`). Een dag later stoppen of opnieuw kopen verandert niets (1.3 met 40 dagen: 1.401 / 1.409 / 1.400 / 1.402 bij 0 tot 3 dagen uitstel).
+- **Niet ingebouwd.** De snelle versie wacht op een duidelijk ja van Cas. FTMO keurt steeds opnieuw kopen met te groot risico af; met hoogstens 2 challenges en 2% per idee is dat risico kleiner, niet weg.
+
+**Herhalen:** `mini/optijd.py` (invoer en stappen staan bovenaan), `mini/cot.py lees`, `standen` en `buren`, daarna `TVW_PREMIE=<map>/standen-goud.json TVW_OUD=<map> node o2/p110k.cjs T oud 0/1 <map>/standen-goud-lijst.json` (BTC: `B`). Weekcijfers en koersen staan niet in de repo.

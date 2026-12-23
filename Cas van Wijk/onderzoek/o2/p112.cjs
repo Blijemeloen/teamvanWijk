@@ -1,6 +1,7 @@
 // Ronde 112: voorwaarde bij elke instap van een trendonderdeel. Alleen gegevens van afgesloten uren.
 // {volume:1|4|24,doe:'hoger'|'lager'}  volume van de laatste N uur tegen het gemiddelde van dezelfde uren in de laatste 20 handelsdagen
 // {premie:24|72|168,doe:'hoger'|'lager'} dollarpremie van BTC (mini/premie.py, bestand in TVW_PREMIE): gemiddelde van N uur boven of onder dat van 30 dagen; zonder koers geen instap
+//   Zelfde vorm voor andere bronnen, zoals de weekposities uit mini/cot.py (ronde 115): 'premie' is dan het nummer van de voorwaarde in dat bestand.
 const HR=36e5;let PR=null;
 function stand(B,z){const n=B.length,ok=new Uint8Array(n),hoog=z.doe==='hoger';if(!hoog&&z.doe!=='lager')throw Error('doe moet hoger of lager zijn');
  if(z.volume){const N=z.volume,oud=Array.from({length:24},()=>[]);let s=0;for(let i=0;i<n;i++){s+=B[i].v||0;if(i>=N)s-=B[i-N].v||0;const L=oud[Math.floor(B[i].t/HR)%24];if(L.length>=20){const g=L.reduce((p,q)=>p+q,0)/L.length;ok[i]=g>0&&(hoog?s>g:s<g)?1:0}L.push(s);if(L.length>20)L.shift()}return ok}
