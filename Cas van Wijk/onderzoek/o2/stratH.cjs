@@ -30,7 +30,7 @@ function donH(p){return {tag:p.tag||'D',init(B){const a=atrH(B,p.an||48),D=daily
  orders(B,i,c,acct){const a=c.a[i];if(!(a>0)||i<p.N+5)return [];const tag=this.tag;const mine=acct.pos.filter(x=>x.tag===tag);let dir=0;
   if(p.tf){const di=c.D.idx[i]-1;if(di<1)return [];dir=c.D.d[di].c>c.e[di]?1:-1}
   if(!mine.length){const o=[];if(dir>=0)o.push({dir:1,type:'stop',px:c.hi[i],sl:c.hi[i]-p.sk*a,tag});if(dir<=0&&p.both!==false)o.push({dir:-1,type:'stop',px:c.lo[i],sl:c.lo[i]+p.sk*a,tag});return o}
-  if(mine.length<p.U){const d=mine[0].d,last=d>0?Math.max(...mine.map(x=>x.ent)):Math.min(...mine.map(x=>x.ent));const px=last+d*p.step*a;return [{dir:d,type:'stop',px,sl:px-d*p.sk*a,tag}]}return []},
+  if(mine.length<p.U){const d=mine[0].d,last=d>0?Math.max(...mine.map(x=>x.ent)):Math.min(...mine.map(x=>x.ent));const px=last+d*p.step*a;return [{dir:d,type:'stop',px,sl:px-d*p.sk*a,tag,bij:true}]}return []},
  manage(B,i,pos,c){return pos.d>0?c.xl[i]:c.xh[i]}}}
 // F3: terugval-instap in trend: D1 trend (EMA tf), H1 RSI(2) < lo (long) koop bij slot, stop sk*ATR, doel rr*ATR of uitstap als RSI > hi
 function rsiArr(B,n){const r=new Float64Array(B.length);let up=0,dn=0;for(let i=1;i<B.length;i++){const d=B[i].c-B[i-1].c;up=(up*(n-1)+Math.max(d,0))/n;dn=(dn*(n-1)+Math.max(-d,0))/n;r[i]=dn===0?100:100-100/(1+up/dn)}return r}

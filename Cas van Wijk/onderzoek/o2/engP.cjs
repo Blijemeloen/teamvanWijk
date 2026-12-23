@@ -16,6 +16,8 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
  // Ronde 106, praktijk (o2/praktijk.cjs): o.uit(t) = kantoor staat stil (geen instap, stop opschuiven, plafond of doel), o.poll = instap pas als het kantoor kijkt,
  // o.spMax = de EA weigert als de spread meer dan dit deel van de stopafstand is, o.lot = hele loten, o.dstop = geen instap onder dit dagverlies, o.capF = plafond x remfactor, o.eqb = risico over vermogen in plaats van saldo.
  // Ronde 111: o.bd = uitbetalen mag alleen als de beste dag hoogstens dit deel van de winst is (FTMO Instant: 0,3; samen met o.one voor de meeschuivende verliesgrens). o.over = na uitbetalen blijft er minstens zoveel procent ruimte tot die grens.
+ // Ronde 116: o.strak = na het afronden op hele loten nooit boven de ruimte van het idee, zoals het kantoor (V27.49).
+ // Ronde 116: o.kijk = zoals het kantoor kijkt, zonder orders die een uur blijven staan: een order voor een extra eenheid vervalt als de eerdere eenheden intussen dicht zijn, en een instap die nu niet past (ruimte per idee, dagverlies, te klein lot) mag een kwartier later opnieuw.
  // Ronde 107 (o2/p107.cjs): o.mt = meter voor risico per idee en marge, o.dl = dagverlies in %, o.dagbal = dagverlies vanaf het saldo om middernacht (letterlijke tekst van FTMO), o.op = plan geeft de rekening zelf op (res -2),
  // o.wknd = alles dicht vóór een marktpauze van meer dan 2 uur (weekend, feestdag), zoals verplicht op een funded Standard-rekening.
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY),uit=!!o.uit&&o.uit(t);
@@ -43,17 +45,17 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    });
    if(locks[mi]&&m.reentry==='dag'&&dy>locks[mi].day)locks[mi]=null;
    if(m.ready&&!m.ready[j])orders[mi]=[];
-   for(const od of orders[mi]){if(od._done||(locks[mi]&&od.tag==='T'))continue;if(uit){if(od.type==='mkt')od._done=true;continue}let px=null;const L=od.dir>0;
+   for(const od of orders[mi]){if(od._done||(locks[mi]&&od.tag==='T')||(o.kijk&&od.bij&&!pos.some(p=>p.m===mi&&p.tag===od.tag)))continue;const later=()=>{if(o.kijk&&od.type==='stop')od._done=false};if(uit){if(od.type==='mkt')od._done=true;continue}let px=null;const L=od.dir>0;
     if(od.type==="confirmed")px=(L?b.o+s:b.o)*(1+od.dir*(C.entry??C.slip));else if(od.type==='mkt')px=L?b.o+s:b.o;else if(od.type==='stop'&&o.poll)px=o.poll(m,b,od,s);else if(od.type==='stop'){if(L&&b.h+s>=od.px)px=Math.max(od.px,b.o+s)*(1+(C.entry??C.slip));if(!L&&b.l<=od.px)px=Math.min(od.px,b.o)*(1-(C.entry??C.slip))}
     else if(od.type==='limit'){if(L&&b.l+s<od.px)px=Math.min(od.px,b.o+s);if(!L&&b.h>od.px)px=Math.max(od.px,b.o)}
     if(px==null)continue;if(o.spMax&&s/(C.sp??C.k)>o.spMax*Math.abs(px-od.sl)){o.breed&&o.breed(od);if(od.type==='mkt')od._done=true;continue}od._done=true;if(o._stopDay===dy||o._wstop)continue;const dist=Math.max(Math.abs(px-od.sl),od.d0||0);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
     if(o.skip&&m.name==="XAU"&&o.skip(od,pos,mi))continue;
-    let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t,tag:od.tag,dir:od.dir});const rr=(target===5&&o.r2)?o.r2:o.r;let rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*(o.eqb?bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0):bal)/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(o.mt)rk=o.mt.ruimte(mi,od.dir,t,rk);if(rk<=.02)continue;
-    if(o.dstop&&bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0)-o._b0-rk<-o.dstop*o._b0/100){o._dstop=(o._dstop||0)+1;continue}
+    let f=1;if(o.brake&&bal<100-o.brake)f=o.bf??.5;if(o.sz)f*=o.sz({bal,ref,eqNow:()=>bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0),target,el:(t-T[k0])/DAY,left:(tEnd-t)/DAY,n:pos.length,t,tag:od.tag,dir:od.dir});const rr=(target===5&&o.r2)?o.r2:o.r;let rk=Math.min(.9,(od.risk??1)*m.w*rr*f)*(o.eqb?bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0):bal)/100;if(o.floor!=null)rk=Math.min(rk,bal-o.floor);if(o.mt)rk=o.mt.ruimte(mi,od.dir,t,rk);if(rk<=.02){later();continue}
+    if(o.dstop&&bal+pos.reduce((q,p)=>q+p.u*((lastC[p.m]??p.e)-p.e)*p.d,0)-o._b0-rk<-o.dstop*o._b0/100){o._dstop=(o._dstop||0)+1;later();continue}
     if(o.riskCap){const open=pos.reduce((q,p)=>q+p.u*Math.max(0,((lastC[p.m]??p.e)-p.sl)*p.d),0);if(open+rk>o.riskCap*bal/100){o._capped=(o._capped||0)+1;continue}}
     // Vooraf begrote stopafwijking en instapcommissie. Geen garantie bij koerssprongen.
     const extra=o.netRisk?Math.abs(od.sl)*C.slip+px*m.cfg.com*(C.fee??C.k):0;
-    let u=rk/(dist+extra);if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);if(o.lot&&o.lot[m.name]){const e=o.lot[m.name]*100/o.lot.acc,top=.9*bal/100/(dist+extra)/e;let n=Math.floor(u/e+(o.lot.rond||0)+1e-9);if(o.lot.rond)n=Math.min(n,Math.floor(top+1e-9));if(n<1&&o.lot.min&&u/e>=o.lot.min&&top>=1)n=1;o._lotN=(o._lotN||0)+1;if(n<1){o._klein=(o._klein||0)+1;continue}u=n*e}if(o.mt&&!o.mt.past(u*px,m.name,pos,bal,markets,p=>lastC[p.m]??p.e))continue;bal-=u*px*m.cfg.com*(C.fee??C.k);pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:od.ent??px,x:{},fresh:b.t,sp0:0,plan:rk,ctx:o._ctx,rw:od.risk,d0:dist});
+    let u=rk/(dist+extra);if(o.maxU&&m.name==='XAU')u=Math.min(u,o.maxU);if(o.lot&&o.lot[m.name]){const e=o.lot[m.name]*100/o.lot.acc,top=Math.min(.9*bal/100,o.strak?o.mt.T.over:1e9)/(dist+extra)/e;let n=Math.floor(u/e+(o.lot.rond||0)+1e-9);if(o.lot.rond)n=Math.min(n,Math.floor(top+1e-9));if(n<1&&o.lot.min&&u/e>=o.lot.min&&top>=1)n=1;o._lotN=(o._lotN||0)+1;if(n<1){o._klein=(o._klein||0)+1;later();continue}u=n*e}if(o.mt&&!o.mt.past(u*px,m.name,pos,bal,markets,p=>lastC[p.m]??p.e))continue;bal-=u*px*m.cfg.com*(C.fee??C.k);pos.push({m:mi,d:od.dir,e:px,sl:od.sl,tp:od.tp,u,t:b.t,tag:od.tag,ent:od.ent??px,x:{},fresh:b.t,sp0:0,plan:rk,ctx:o._ctx,rw:od.risk,d0:dist});
     if(od.group){
      const p=pos.at(-1);
      p.group=od.group.start==null?{...od.group,start:b.t}:od.group;
