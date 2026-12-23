@@ -86,3 +86,27 @@ Cas zei op 23 december 2026: "Ja, bouw de snelle versie in en ga dan weer door."
 - **Keuze A:** A4 met 0,05 is duidelijk de beste en gaat naar de controle. Geen eenvoudige rem komt in de buurt. Omdat A4 lastig uit te leggen is en na 90 dagen stopt, gaat ook de beste eenvoudige versie mee: de rem 1/1/0,5/0,25. Dat zijn dus twee controles in plaats van één; een afwijking van het plan, hier opgeschreven vóór de uitkomst.
 - **Plan voor 2023–2026:** één tabel, geleerd op alleen 2018–2022 bij FTMO-kosten, dezelfde voor alle vier de metingen. De grens per idee zit niet in de dagresultaten waarop het plan leert, wel in de uitvoering.
 - **C afgewezen:** 1.3 zonder filter 310, met filter 0,75 340, nu 322; nodig was 352.
+
+**Uitkomst B op de oude jaren** (eerste meting ongeldig: zonder de oude koersen van de andere markten; overgedaan). Nu 768. H1 742, **H2 825**, H3 775, H4 806, Sv 756, Si 678; nodig 808. H2 gaat naar de controle. Allebei kwijt blijft bij H2 47%. Eén van zes boven de eis kan toeval zijn.
+
+**Uitkomst D op de oude jaren: afgewezen.** 18 voorwaarden, eis +0,15 Sharpe in beide helften. Het dichtst bij: goud alleen als weinig mensen de Wikipedia-pagina over goud lezen (7 tegen 90 dagen), +0,147 en +0,656. Net onder de eis, dus niet verder getest; op zijn best iets voor de volglijst met koersen van na 19 december 2026.
+
+**Controle op 2023–2026 (één keer, van 2.928)**
+
+| Challenge 2 | MT5, FTMO | MT5, eigen kosten | OANDA, FTMO | MT5, extra glijden | Samen | Allebei kwijt binnen 90 dagen |
+|---|---|---|---|---|---|---|
+| Nu | 143/119/180/91 | 133/147/178/100 | 119/111/170/74 | 142/121/177/90 | 2.095 | 25% |
+| A4: berekend plan | 139/106/179/95 | 135/125/181/93 | 118/102/167/80 | 132/103/176/96 | 2.027 | circa 1% |
+| A3: rem 1/1/0,5/0,25 | 133/116/179/91 | 118/132/182/100 | 105/106/180/82 | 122/119/168/90 | 2.023 | 11% |
+| B: H2, indexen beide kanten op | 91/119/125/115 | 96/127/127/121 | 71/105/123/82 | 88/117/124/112 | 1.743 | 34% |
+
+- **A4 afgewezen:** 68 lager (hoogstens 40 mocht) en 2024 op MT5 FTMO 13 lager (hoogstens 9). Het plan verkleint wel de kans dat beide challenges binnen 90 dagen kwijt zijn; wie dan niet geslaagd is, zit nog in een lopende challenge. Na een jaar is niet gemeten.
+- **A3 afgewezen:** 72 lager en 2023 op MT5 FTMO 10 lager. Na een jaar 85% geslaagd en 15% allebei kwijt, nu 80% en 20%.
+- **B afgewezen:** 352 lager. De indexkoersen van de MT5-metingen eindigen op 21 oktober 2026; de OANDA-meting loopt door en is ook lager.
+- **Les:** een voorzichtige tweede challenge is veiliger maar niet sneller. Voor meer starts binnen 90 dagen helpt geen van de geteste wegen.
+
+**Vraag van Cas: één challenge met de snelle versie, en daarna funded** (FTMO-kosten)
+
+- Eén challenge, 183 starts per jaar: MT5 91/85/120/71 = 50% binnen 90 dagen, 49% kwijt; OANDA 69/71/119/54 = 43%; 2018–2022 51/69/81/51/3 = 28%.
+- Funded een jaar door met de snelle versie (61 starts per jaar, elke 14 dagen uitbetalen boven 3%): 100% kwijt op beide koersbronnen. Gemiddeld per maand 1,84/1,66/1,86/0,69% (MT5) en 0,60/1,43/1,88/0,70% (OANDA).
+- Funded met 1.0: 8/0/0/0% kwijt en 1,93/2,30/5,83/−0,10% per maand (MT5); 10/0/2/0% kwijt en 0,22/2,13/4,54/−0,15% (OANDA). In 2026 is de meetperiode korter dan een jaar.
