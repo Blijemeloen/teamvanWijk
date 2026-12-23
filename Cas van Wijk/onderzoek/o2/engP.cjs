@@ -23,6 +23,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
  // o.wknd = alles dicht vóór een marktpauze van meer dan 2 uur (weekend, feestdag), zoals verplicht op een funded Standard-rekening.
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY),uit=!!o.uit&&o.uit(t);
   if(dy!==cur){if(cur>=0){const nd=dy-cur,tri=new Date(t).getUTCDay()===4?2:0;for(const p of pos){const m=markets[p.m];const n=o.sw7&&!/^(BTC|ETH)/.test(m.name)?nachten(cur,dy,o.woe):m.name==='XAU'?nd+tri:nd;const swap=p.u*(lastC[p.m]??p.e)*(p.d>0?m.cfg.swL:m.cfg.swS)*n*(o.swK||1);bal-=swap;if(o.book)p.net-=swap}
+    if(o.bij){const b0=bal;for(let d=cur+1;d<=dy;d++)bal+=b0*o.bij(d,b0,target)}   // Ronde 120: dagwinst van een los onderdeel, geboekt om middernacht
     if(o.payout){o._last=o._last??dy;const pb=100+(o.pbuf||0);if(dy-o._last>=14&&bal>pb&&!(o.bd&&(o._best??0)>o.bd*(bal-100))){const w=Math.min(bal-pb,o.over?bal-Math.max(100,o._hb??100,bal)+10-o.over:1e9);if(w>0){o._paid=(o._paid||0)+w;if(o._wref!=null)o._wref-=w;bal=o.over?bal-w:pb;o._last=dy;if(o.bd)o._best=0}}}}
    // 1-Step (o.one): dagwinst gesloten saldo bijhouden, hoogste middernachtsaldo voor de meeschuivende verliesgrens, daggrens vanaf middernachtsaldo.
    if(o.one){if(o._ds!=null)o._best=Math.max(o._best??0,bal-o._ds);o._ds=bal;o._hb=Math.max(o._hb??100,bal)}
