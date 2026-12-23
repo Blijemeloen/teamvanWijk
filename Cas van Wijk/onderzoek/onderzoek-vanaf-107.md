@@ -311,10 +311,85 @@ Voorwaarden van `syncster-data`: vrij voor onderzoek, geen garantie op juistheid
 - **C, uitwerking.** 24 markten en goud op een vast rooster, elk heel uur een beslissing als de markt open is. Kenmerken: eigen beweging van 5 minuten tot 91 dagen, plaats in de bandbreedte, drukte, zelfde uur in de laatste 20 en 60 dagen, de beweging van negen leidende markten, de eigen groep en het verschil daarmee. Doel: beweging over 1 uur, 4 uur en tot 17:00 New York, gedeeld door de eigen schommeling.
   - Drie modellen: lineair met sterke rem per groep, beslisbomen over alle markten samen, en hun gemiddelde. Telkens geleerd op alle eerdere jaren (blokken 2010–11, 2012–13, … 2022).
   - Instappen als de verwachting groter is dan 1 of 2 keer de hoge kosten; vasthouden tot de termijn na het laatste signaal voorbij is of het signaal omdraait; gelijk risico per markt. 3 termijnen × 3 modellen × 2 drempels = 18 varianten. Kosten per markt uit `breed/markt.py`. Eisen zoals bovenaan ronde 109.
-- **H2 en H3, uitwerking: 1.3 op FTMO Futures.** Nieuw nagezocht: Nederland mag meedoen, er is geen minimum aantal handelsdagen, en een verloren rekening mag je zonder maximum herstarten ("Account Reset", $129 bij Pro 50K; "There is no limit on the number of resets"). Bij de 2-Step keurt FTMO herhaald opnieuw kopen juist af (ronde 107).
+- **H2 en H3, uitwerking: 1.3 op FTMO Futures.** Nieuw nagezocht: Nederland mag meedoen, er is geen minimum aantal handelsdagen, en een verloren rekening mag je zonder maximum herstarten ("Account Reset", $129 bij Pro 50K; "There is no limit on the number of resets"). Bij de 2-Step keurt FTMO herhaald opnieuw kopen juist af (ronde 107). *(Klopt niet helemaal, zie de correctie bij de uitkomst.)*
   - Zelfde signalen, stops en plafond als 1.3. Alles dicht om 16:00 New York en, als de trade van 1.3 dan nog loopt, weer open om 18:00. Geen posities in het weekend. Hele contracten MGC (10 ounce) en MBT (0,1 BTC).
   - Kosten heen en terug: MGC 1,1 / 2,2 / 3,3 bp, MBT 8 / 12 / 20 bp (echt / hoog / x3), dus ook bij elke dagsluiting.
   - Regels: doel 6%, verlies hooguit 6% (Pro 50K), 4,5% (Pro 100K), 4% (Pro 150K, Growth 50K) onder de hoogste dagstand tot de beginstand, dagverlies 2 / 1,5 / 1,33% bij Pro, beste dag hooguit 50% (Pro) of 40% (Growth) van de winst.
   - *H2:* één rekening. *H3:* na een verloren rekening de volgende handelsdag een herstart, hoogstens 2, 3, 5 of 8 rekeningen in dezelfde 90 dagen.
   - **Kiezen op 2018–2022, hoge kosten:** rekeningsoort, risico (0,2 tot 1 keer 1.3) en wel of geen halvering als 1.3 uit vorm is. Meeste geslaagde starts. Daarna één keer naar 2023–2026 op MT5 hoog, MT5 x3 en OANDA hoog. **Doel gehaald** als elk jaar op MT5 hoog 85% haalt.
   - Eerlijk erbij: een grove schatting met dagresultaten van 2023–2026 is al gezien voor H2 (één rekening, zonder dagsluiting en contracten): zwakste jaar 40–44%, dus niet beter dan de 2-Step. H3 is nog niet bekeken.
+
+### Uitkomst ronde 109: doel niet gehaald, niets ingebouwd
+
+**Wat er nog bij kwam op de kiesjaren**
+
+| Onderdeel | Getoetst | Beste op de kiesjaren | Haalt de eis |
+|---|---|---|---|
+| C. Eén leermodel, 24 markten en goud (2,86 miljoen uurmomenten, 66 kenmerken, 2010–2022) | 18 varianten | tot het slot, beide modellen samen, drempel 2: Sharpe bruto 0,83, echt 0,47, hoog 0,12 (t 0,4), x3 −0,23. Hoogste bruto 1,34, hoogste na echte kosten 0,60 | nee |
+| C2b. Nasdaq-model van C2, alleen instappen als de verwachting groter is dan 1 of 2 keer de kosten | 72 varianten | CFD t 0,7 (Sharpe hoog 0,30); futures t 2,2 (Sharpe hoog 0,97) | nee |
+| E. Opties van 30 losse aandelen op het aandeel zelf, marktneutraal | 492 metingen | hoogste t 2,6 (+14 bp per been, een nacht en een dag); geen enkele boven 3, bij toeval 1,3 verwacht | nee |
+| H. 1.3 op FTMO Futures | 84 instellingen × 5 maxima | zie hieronder | nee |
+
+Niets haalt eis 1. Er is dus geen kandidaat voor de toets naast 1.3.
+
+**De vraag van Cas: elke dag 0,5% met mini-scalps**
+
+- Geen van de 703 regels en geen leermodel verdient na echte kosten. Per trade blijft bruto 0,2 bp (regels) tot 0,7 bp (leermodel) over; de kosten zijn 1,1 tot 1,5 bp.
+- Met een dagdoel van +0,5% en een dagstop is het doel hooguit op 39% van de dagen gehaald. De andere dagen kosten meer: −1,9 tot −12% per maand. Geen enkele start haalt beide fases.
+
+**H. 1.3 op FTMO Futures** (gekozen op 2018–2022, daarna één keer 2023–2026; 183 starts per jaar, MT5 hoog)
+
+| Hoogstens zoveel rekeningen | Gekozen instelling | 2023 | 2024 | 2025 | 2026 | Samen | Rekeningen per start |
+|---|---|---|---|---|---|---|---|
+| 1 | Pro 50K, 0,4 × 1.3, halveren uit vorm | 100 | 72 | 112 | 77 | 49% | 1,0 |
+| 2 | Growth 50K, 0,5 ×, halveren uit vorm | 101 | 126 | 166 | 84 | 65% | 1,5 |
+| 3 | Growth 50K, 1 × | 93 | 117 | 134 | 99 | 61% | 2,2 |
+| 5 | Growth 50K, 1 × | 116 | 145 | 160 | 117 | 73% | 3,0 |
+| 8 | Pro 50K, 1 × | 84 | 150 | 170 | 148 | 75% | 4,4 |
+| *1.3 op de 2-Step, 1 rekening* | | 75 | 81 | 151 | 78 | 53% | 1,0 |
+
+- Zwakste jaar bij x3: 64/77/85/102/49, bij OANDA hoog: 56/68/51/76/91. Geen instelling komt in elk jaar in de buurt van 156 (85%).
+- De dagsluiting om 16:00 kost ongeveer een kwart van de winst van 1.3 (2018–2022, vast saldo: 208 wordt 155 punten), nog vóór de kosten. Alleen hele contracten mogen kopen kost op 2023–2026 niets (361 tegen 336 met gedeelde contracten) en op 2018–2022 wel iets (263 tegen 348 van de 915).
+- Losse narekening in Python van één rekening: 100/72/112/77, precies gelijk (`mini/h_na.py`).
+- **Correctie op het plan hierboven:** losse herstarts mogen bij FTMO Futures, maar de pagina met verboden handel noemt ook "account rolling", "overleveraging" en een ander risico in de evaluatie dan daarna. Een plan dat op steeds nieuwe rekeningen leunt, mag dus ook daar niet.
+
+**Kosten van FTMO van nu: hoger dan ons "hoog" (belangrijk, nieuw)**
+
+De goudspread van FTMO was op 21–23 december 2026 47 tot 55 cent (1,3–1,5 bp, propspread.com), tegen 7 tot 10 cent in de MT5-export van Cas. BTC kost 0,065% commissie heen en terug bij bijna geen spread. "Hoog" dekt dat niet. Nagerekend met `mini/firma.cjs` (goud 1,45 + 0,14 bp, BTC 0,5 + 6,5 bp, zelfde kosten in alle jaren):
+
+| | 2023 | 2024 | 2025 | 2026 | Samen |
+|---|---|---|---|---|---|
+| 1.3 in 90 dagen, hoog (onze maatstaf, van 183) | 75 | 81 | 151 | 78 | 53% |
+| 1.3, FTMO nu, weinig glijden | 78 | 77 | 137 | 78 | 51% |
+| 1.3, FTMO nu, veel glijden | 63 | 76 | 136 | 78 | 48% |
+| 1.3 met half Azië / zonder Azië, FTMO nu | 57 / 47 | 73 / 80 | 127 / 125 | 72 / 76 | 45% / 45% |
+| Herstart van ronde 107, hoog | 153 | 155 | 183 | 128 | 85% |
+| Herstart van ronde 107, FTMO nu | 160 | 133 | 182 | 113 | 80% |
+| 1.2 binnen 1 jaar, hoog (van 61) | 56 | 61 | 61 | – | 97% |
+| 1.2 binnen 1 jaar, FTMO nu | 56 | 44 | 61 | – | 88% |
+| 1.0 funded, % per maand, hoog | 2,48 | 3,14 | 5,89 | 0,38 | 2,97 |
+| 1.0 funded, % per maand, FTMO nu | 1,67 | 1,89 | 5,19 | 0,10 | 2,21 |
+
+- Het zit in goud, niet in BTC. 1.2 binnen 1 jaar in 2024 (van 122 starts) per goudspread: 0,4 bp 122, 0,7 bp 120, 1,0 bp 98, 1,25 bp 89. **Onder ongeveer 26 cent (0,7 bp) werken 1.2 en 1.3 zoals getest.**
+- Na anderhalf jaar haalt 1.2 in 2024 bij FTMO-kosten 53 van de 61. Verloren rekeningen: 0%.
+- Beperking: een meting van drie dagen eind 2026, toegepast op alle jaren. Op een andere koersbron is de goudspread van 2023 tot 2025 in bp wel vrijwel gelijk gebleven (chartlabs.io).
+- **Vanaf nu:** naast "hoog" ook altijd deze FTMO-kosten rekenen.
+
+**Een andere firma met een lager doel?** Gemeten op de regels van FundingPips 2 Step Standard (8% + 5%, dagverlies 5%, verlies 10% vast, goud 1:30, crypto 1:2, goudspread 28–34 cent, crypto 0,04%, gerekend per kant), 1.3 ongewijzigd en geen instap als de marge op is:
+
+| | 2023 | 2024 | 2025 | 2026 | Samen |
+|---|---|---|---|---|---|
+| Weinig glijden / veel glijden / x3 | 95 / 84 / 61 | 83 / 78 / 77 | 157 / 155 / 141 | 85 / 87 / 82 | 57% / 55% / 49% |
+| Met de herstart van ronde 107 | 165 | 153 | 182 | 106 | 83% |
+
+- Ongeveer 6 procentpunt beter dan FTMO nu, zwakste jaar 43–45%. Niet de oplossing, en na het slagen past 1.3 er slecht: geen posities 's nachts zonder de Swing-optie (goud dan 1:5), waarschuwing vanaf 1% verlies per idee, geen VPS.
+
+**Waarom 85% in elk jaar niet lukt met wat er is**
+
+- Nodig is een Sharpe van ongeveer 3,5 per jaar, ook met het best mogelijke risicoplan. 1.3 heeft er 1,3 / 2,1 / 3,1 / 1,3.
+- Alle nieuwe bronnen samen leveren bij echte CFD-kosten hooguit 0,6 (24 markten) of 0,65 (Nasdaq) op. Los van 1.3 gerekend brengt dat het zwakste jaar van 1,3 naar ongeveer 1,6 (eigen schatting). Bij hoge kosten voegen ze niets toe.
+- Er zit wel informatie in koopvolume, optiestromen en korte bewegingen van de Nasdaq, maar per trade 1 tot 7 bp. Met kosten van futures (0,3 bp) blijft er iets over (Sharpe 1,0 bij hoge kosten, t 2,3), met CFD-kosten niet. Voor FTMO Futures alleen is dat te weinig.
+
+**Besluit:** niets ingebouwd, 1.3 op de demo blijft zoals hij is. Niet herhalen: mini-scalps en dagdoelen op goud of US100, nieuws in de eerste seconden, marktbreedte, optiestromen en GEX als losse regel, aandelen bij FTMO (volume-uitbraak, ruiszone, gat, sterk tegen zwak), één leermodel over alle markten, 1.3 op FTMO Futures, een firma met doel 8% + 5%.
+
+**Reproduceren:** code in `mini/`. Zet `WERKMAP` op een map met `r109/ruw` (gehaald met `haal.sh`), `r109/k`, `r109/uit`, `r99/npz` (ronde 99), `r108/k` (ronde 108) en `hf/fut_NQ.parquet`; draai Python met `-I`. Volgorde: `lijst.py`, `haal.sh`, `knip.py`, `dagen.py`, `breedte.py`, dan per onderdeel A `mini.cpp`, `a1.py`–`a3.py`; B `b1.py`; C `c_rooster.py`, `c_ken.py`, `c_leer.py`, `c_uit.py 2010 2022`; C2 `c2_ken.py`, `c2_leer.py`, `c2_uit.py`, `c2b.py`; D `d1.py`; E `klok.py`, `e1.py`, `e2.py`, `e3.py 20211004 20221231`; F `aandeel.cpp`, `fkies.py`, `f4.py`, `f4b.py`; G `g1.py`; H `boek13.cjs`, `h_klaar.py`, `fut.cpp`, `h_toets.py`, `h_na.py`; kosten per firma `firma.cjs`. Bronvermelding: goudtikken van CarlosSilva1 (Hugging Face, CC BY 4.0). Koersen staan niet in de repo.

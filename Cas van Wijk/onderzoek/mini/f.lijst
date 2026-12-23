@@ -1,0 +1,20 @@
+orb_5_10 orb 5 .10
+orb_5_5 orb 5 .05
+orb_5_20 orb 5 .20
+orb_5_50 orb 5 .50
+orb_15_10 orb 15 .10
+orb_15_20 orb 15 .20
+orb_30_10 orb 30 .10
+orb_30_20 orb 30 .20
+ruis_14_1 ruis 14 1
+ruis_90_1.5 ruis 90 1.5
+ruis_14_1.5 ruis 14 1.5
+ruis_90_1 ruis 90 1
+gat_.25_mee gat .25 1 .5
+gat_.5_mee gat .5 1 .5
+gat_1_mee gat 1 1 .5
+gat_2_mee gat 2 1 .5
+gat_.25_tegen gat .25 -1 .5
+gat_.5_tegen gat .5 -1 .5
+gat_1_tegen gat 1 -1 .5
+gat_2_tegen gat 2 -1 .5
