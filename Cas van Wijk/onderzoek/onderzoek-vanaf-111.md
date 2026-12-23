@@ -197,3 +197,79 @@ Kans dat 1.3 beide fases in 90 dagen haalt bij FTMO-kosten, elke kalenderdag als
 - **Dus:** wachten op een "goed moment" heeft geen zin, ook niet op een sterke goudtrend. Beginnen kan elke dag.
 - **Maken en narekenen:** `breed/jacht.cjs` (slotkoersen en trendlijnen per markt), p38 met `duur`, daarna `mini/licht.py kies` en `controle`. `duur` schrijft nu ook de hele resultaatlijn (`lijn`).
 
+
+## Ronde 114: de goudrobot van iemand anders ontleed (Claude)
+
+**Waarom.** Cas kreeg een orderlijst van een robot van iemand anders (goud bij Vantage, september 2024 tot augustus 2026) en vraagt of daar een tactiek in zit, want de resultaten zien er erg goed uit. De lijst, de naam en de bedragen staan **niet** in GitHub: het is andermans rekening en deze map is openbaar.
+
+**Wat de lijst laat zien (gemeten vóór het plan)**
+
+- 731 orders in 299 mandjes, waarvan 267 op goud. 97% van de mandjes sluit met winst. De groei los van stortingen is ongeveer 6,7% per maand, geen enkele maand in de min.
+- Er staat op geen enkele goudorder een stop. Op echte tikken stond een mandje op 16 april 2026 ongeveer 68% van het saldo onder water (16 orders tegelijk) en op 7 mei 2026 ongeveer 57% (10 orders). Van de 267 mandjes stonden er 12 dieper dan 5%.
+
+**De teruggevonden regel**
+
+1. *Instap:* verkopen als het slot van de minuut het hoogste is van ongeveer de laatste 130 minuten, kopen als het het laagste is (98% van de robotinstappen). Er is nog een extra voorwaarde: maar een klein deel van die minuten wordt genomen. Sterk doorgeschoten koersen (M3 RSI14 boven 70 of onder 30) lijken er het meest op, maar één vaste grens verklaart hooguit 14% van de instappen. Maandag tot en met donderdag, vooral 02:00 tot 13:00 servertijd.
+2. *Bijkopen:* elke nieuwe minuut dezelfde inzet erbij als de koers minstens ongeveer $0,20 slechter staat dan de vorige order. Tot 16 orders.
+3. *Sluiten:* zodra het gemiddelde ongeveer $1,10 per ounce winst staat, schuift er een grens $0,60 achter de koers aan (dus minstens ongeveer $0,50 winst). Alles gaat tegelijk dicht. Nooit met een stop.
+
+**Plan, vastgelegd vóór de uitkomst (23 december 2026)**
+
+- **Koersen:** echte bied- en laatkoersen van juni 2021 tot en met 22 mei 2026. De regel is afgekeken van september 2024 tot nu; **juni 2021 tot en met augustus 2024 heeft hij nooit gezien** en is dus de eerlijke proef.
+- **Signalen**, instap op de eerste tik van de volgende minuut, één mandje tegelijk, maandag tot en met donderdag 02:00–13:00: *R* de echte instapminuten van de robot; *S1* elk nieuw hoogste of laagste slot van 130 minuten; *S2*, *S3*, *S4* dat plus M3 RSI14 minstens 70, 75 of 80 (of hooguit 30, 25, 20).
+- **A. Zoals de robot, zonder stop:** eerste order 1,2, 12 of 21 keer het saldo (zijn inzet in 2024, 2025 en 2026), hooguit 16 orders. Aanname: hefboom 1:1000 en gedwongen sluiting bij 50% marge, want dat staat niet in de lijst. Elke maand een nieuwe rekening als start. Gemeten: hoe lang leeft de rekening?
+- **B. Eén order met een echte stop, zonder bijkopen:** 5 signalen × 4 manieren van sluiten (zoals de robot in dollars, hetzelfde geschaald naar de balkgrootte, na 15 minuten, na 60 minuten) × 4 stops (2, 4, 8 of 16 keer de gemiddelde minuutbalk van 100 minuten) = 80 versies, FTMO-kosten.
+- **C. Bijkopen met een harde stop op het hele mandje:** alleen ter informatie, want Cas wil geen grid of martingale.
+- **Eis voor B om naast 1.3 te mogen:** na FTMO-kosten positief in beide periodes, minstens 5 van de 6 jaren positief en een t-waarde van minstens 2 op dagresultaten over de hele tijd.
+- **Eerlijk vooraf:** van juni 2024 tot mei 2026 zag ik al dat goud na zo'n nieuw uiterste gemiddeld maar 0,1 tot 0,2 basispunt terugkomt in vijf minuten, en na de echte instappen van de robot ongeveer 1,3 basispunt in twintig minuten (t = 1,6). De kosten bij FTMO zijn ongeveer 1,6 basispunt. Mijn verwachting is dus dat er zonder bijkopen niets overblijft.
+- **IJken (vóór A, B en C, op gelijkenis en niet op winst):** nagebootst op de 230 echte instapminuten komt deze regel uit op 2,50 orders per mandje (echt 2,53), 80% van de mandjes precies evenveel orders, midden van de winst $0,94 (echt $0,95), duur 3,2 minuten (echt 3,2), 99% winst en het diepste moment −$157 per ounce (echt −$151). De som is 11% hoger dan echt, dus de nabootsing is iets te gunstig.
+- **Toegevoegd vóór de uitkomst:** *D3* en *D4*, alleen het eerste S3- of S4-signaal van de dag. Dat is ongeveer even vaak als de robot (130 keer per jaar). B wordt daarmee 7 × 4 × 4 = 112 versies.
+
+### Uitkomst ronde 114: de winst komt van bijkopen zonder stop, niet van een goede instap
+
+**De echte robot, wat je op de lijst niet ziet** (open stand op echte tikken, vanaf 22 mei 2026 geschat op 5 minuten):
+
+| Jaar | Groei saldo, los van stortingen | Diepste open stand | Hoogste hefboom |
+|---|---|---|---|
+| 2024 (sep–dec) | 14% | −4% | 23x |
+| 2025 | 187% | −13% | 122x |
+| 2026 (t/m 5 aug) | 44% | −68% | 348x |
+
+- 16 april 2026: 16 verkooporders tegelijk, 68% van het saldo onder water. Met nog ongeveer $4,50 stijging van goud (0,1%) was de rekening leeg. 7 mei: −57%. 22 juni: ongeveer −25 tot −31% (geschat).
+- De groei komt vooral van grotere inzet: de eerste order was in 2024 ongeveer 1,2 keer het saldo, in 2025 11 tot 15 keer en in 2026 ongeveer 20 keer. De winst per order bleef ongeveer $1 per ounce.
+
+**A. Zoals de robot, zonder stop:** % rekeningen dat binnen 12 maanden leeg is, 48 startmaanden (2021–2025). Even vaak handelen als de robot, eerste order als veelvoud van het saldo:
+
+| Startjaar | 1,2x (inzet 2024), D3 / D4 | 12x (2025), D3 / D4 | 21x (2026), D3 / D4 |
+|---|---|---|---|
+| 2021 | 71 / 0 | 100 / 100 | 100 / 100 |
+| 2022 | 83 / 0 | 100 / 100 | 100 / 100 |
+| 2023 | 92 / 42 | 100 / 100 | 100 / 100 |
+| 2024 | 0 / 50 | 100 / 100 | 100 / 100 |
+| 2025 | 80 / 0 | 100 / 100 | 100 / 100 |
+| Samen | 62 / 23 | 100 / 100 | 100 / 100 |
+
+- Bij 12x is de rekening in het midden na 2 tot 3 maanden leeg, bij 21x na 1 tot 2 maanden. S1 tot en met S4 zijn gelijk of slechter. Een andere hefboom of geen gedwongen sluiting verandert dit niet (D3 bij 12x dan 92%).
+- **De winstkans zegt niets:** elk signaal wint 97 tot 99% van de mandjes, ook op 2021–2024. De ene die niet terugkomt kost alles.
+
+**B. Eén order met een stop, FTMO-kosten:** 112 versies, 1 positief (+0,5 basispunt, t = 0,0), **0 halen de eis**. Zonder kosten levert S1 tot S3 en D3 niets op (−0,4 tot +0,1 basispunt per trade); D4, S4 en de echte instappen 0,6 tot 0,8. De kosten zijn 1,6.
+
+- De echte instappen met de eigen lage kosten van de robot ($0,12 spread en $5 per lot): beste van 16 versies +0,2% per maand bij 0,90% risico per trade (t = 0,8), gemiddeld −0,2%.
+
+**C. Bijkopen met een harde stop op het mandje:** geen van de 28 versies verdient iets na FTMO-kosten, gemeten per eenheid risico.
+
+**Beide fases binnen 90 dagen bij FTMO-kosten**, met de echte trades van de robot en achteraf de beste inzet (8x) tegen 1.3:
+
+| Jaar | 1.3 gehaald | Robot gehaald | Robot rekening kwijt |
+|---|---|---|---|
+| 2023 | 37% | – | – |
+| 2024 | 42% | 50% (alleen starts sep–dec) | 50% |
+| 2025 | 75% | 11% | 69% |
+| 2026 | 44% | 0% | 87% |
+| Samen | 49% | 17% | 69% |
+
+- Kleinere inzet redt het niet: bij 1x gaat er niets kapot, maar haalt ook niemand het doel (ongeveer 0,6% per maand). De nabootsing op 2021–2026 haalt met de beste inzet hooguit 5%, en dan gaat ongeveer 95% van de rekeningen verloren.
+- **Eerlijk:** de echte robot heeft minder diepe uitschieters dan de nabootsing (dieper dan $50 per ounce: 1,3% tegen 4,7 tot 6,7% van de mandjes in dezelfde tijd). Zijn onbekende extra voorwaarde helpt dus misschien, of iemand zet hem op tijd uit. Maar het kan ook dat alleen lijsten van rekeningen die nog leven gedeeld worden. Voor het oordeel maakt het niet uit: ook met zijn eigen instappen blijft er met een stop niets over.
+- **Oordeel: niet overnemen.** Het is een grid (steeds dezelfde inzet erbij tegen de beweging in) zonder stop. Dat botst met de regels van Cas (geen grid of verliesverdubbeling, hooguit 0,90% per trade) en met het dagverlies van 5% bij FTMO.
+- **Beperkingen:** tikken tot en met 22 mei 2026; de tweede instapvoorwaarde is niet gevonden; de 29 mandjes op EURUSD (alle met winst, ook zonder stop) en 3 op BTC zijn te weinig om te toetsen.
+- **Maken en narekenen:** `robot/lijst.py` (mandjes en open stand), `robot/motor.cpp` en `robot/toets.py` met de stappen `balken`, `signalen`, `ijk`, `a`, `b`, `kies` en `ftmo`. Nodig: de orderlijst van Cas en de goudtikken van ronde 108 (staan beide niet in de repo).
