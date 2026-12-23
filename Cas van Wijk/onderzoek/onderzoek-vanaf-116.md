@@ -287,3 +287,43 @@ De jaren 2023–2026 zijn bij B en C niet bekeken.
 - **Conclusie ronde 118:** niets overgenomen. 1.3 Plus blijft de beste versie met één challenge (47%, zwakste jaar 36%). Goud op vrijdag komt het dichtst bij, maar haalt de eis niet.
 - **Les:** A1 leek op vijf oude jaren en in vijf van de zes buurversies goed, en viel toch weg op nieuwe jaren. Een verschil van ongeveer 50 op 1.830 zegt dus nog weinig.
 - **Narekenen:** velden `vol` in `o2/p38.cjs` en `schuif`, `azMax`, `azVrij` in `o2/engP.cjs` (standaard uit; met `"vol":{}` precies dezelfde uitkomst als zonder). A1: `node mini/firma.cjs '{"r":1.25,"r2":1.25,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"D":90,"starts":183,"wacht":2,"idee":{"max":2},"vol":{"schuif":"stop"}}' 1.45 .14 .5 6.5 hoog 1.7 8.3`. B: `python3 mini/paren.py <map npz ronde 99>`. C: `python3 mini/kalender.py <map oud> <nieuws.csv> <veilingen.json>`; veilingdata van het Amerikaanse ministerie van Financiën (openbaar, fiscaldata.treasury.gov).
+
+## Ronde 119 — één fase in plaats van twee: FTMO 1-Step met 1.3 Plus en de snelle versie (23 december 2026, vraag van Cas: "ga dan weer door")
+
+**Waarom dit.** Nieuwe signalen op dezelfde koersen leverden in de rondes 109–118 niets op. De regels van de challenge zelf zijn nog een open plek: bij de 1-Step van FTMO hoef je maar één keer 10% te halen, zonder tweede fase en zonder wachtdagen. In ronde 80 is dat alleen met 1.3 gemeten (61 starts, oude kosten, geen grens per idee), en nog nooit als tweede challenge binnen de 90 dagen.
+
+**Regels 1-Step (ftmo.com/en/trading-objectives, gelezen 23 december 2026):** doel 10%, dagverlies 3% vanaf het saldo om middernacht, totaal verlies 10% vanaf het hoogste saldo om middernacht (schuift mee omhoog), beste dag hoogstens 50% van de totale winst (anders doorhandelen), geen minimum aantal dagen, geen tijdslimiet. Dezelfde grenzen gelden daarna op het FTMO-account. Dit zijn precies de regels van optie `one` in de motor.
+
+**Opzet, vastgelegd vóór de uitkomsten.** Signalen, filter en wachtdagen van 1.3 Plus; kosten van FTMO en eigen broker; hoogstens 2% per idee; 183 starts per jaar.
+- **A. Eén challenge, 1-Step.** Risico 0,7 / 1 / 1,25 keer × plafond op open risico 2,5 of 4,5% × rem vanaf het startsaldo of vanaf het hoogste saldo: 12 versies. Vergelijken met 1.3 Plus op de 2-Step (372 van 1.830 op 2018–2022).
+- **B. Hoogstens twee challenges binnen 90 dagen.** Nu: 2-Step en daarna 2-Step (de snelle versie). Nieuw: 2-Step en daarna 1-Step, 1-Step en daarna 2-Step, en twee keer 1-Step; telkens risico 1 en 1,25 en plafond 2,5 en 4,5%: 12 versies.
+- **Eis op 2018–2022** (FTMO + eigen broker): minstens 30 van 1.830 meer dan de huidige versie, en hoogstens 2 procentpunt meer starts waarin alle rekeningen kwijt zijn. Per groep gaat alleen de beste door.
+- **Controle, één keer, op 2023–2026** (vier metingen, 2.928 starts): som minstens 40 hoger, geen meting per jaar meer dan 9 lager, zwakste jaar bij FTMO niet lager.
+- Haalt een versie dat, dan ook uitrekenen hoe lang het account daarna onder de strengere 1-Step-regels blijft leven. Pas daarna een voorstel aan Cas; de opdracht zelf gaat over de 2-Step.
+
+**Uitkomst A op 2018–2022: afgewezen** (geslaagd van 1.830 binnen 90 dagen, tussen haakjes rekeningen kwijt; nu 372, 0,3% kwijt; nodig minstens 402 en hoogstens 2,3% kwijt)
+
+| Risico | Plafond | Rem vanaf startsaldo | Rem vanaf hoogste saldo |
+|---|---|---|---|
+| 0,7 | 2,5% | 409 (4,4%) | 242 (0,0%) |
+| 0,7 | 4,5% | 450 (7,5%) | 351 (0,0%) |
+| 1 | 2,5% | 464 (14,3%) | 307 (0,8%) |
+| 1 | 4,5% | 462 (17,6%) | 365 (0,4%) |
+| 1,25 | 2,5% | 379 (26,7%) | 314 (1,1%) |
+| 1,25 | 4,5% | 368 (28,7%) | 369 (1,1%) |
+
+Wie meer haalt dan de 2-Step, verliest 15 tot 60 keer zo vaak de rekening; wie veilig blijft, haalt minder. Na een heel jaar (beste versie: risico 1, plafond 2,5%) is 35% geslaagd en 40% kwijt, tegen 39% en 9% voor 1.3 Plus op de 2-Step. De meeschuivende grens en de 3% per dag passen slecht bij een trendtactiek die grote schommelingen maakt.
+
+**Uitkomst B op 2018–2022: afgewezen** (nu 803 van 1.830, in 47,3% van de starts beide rekeningen kwijt; nodig minstens 833)
+
+| Volgorde | risico 1, plafond 2,5% | risico 1, 4,5% | risico 1,25, 2,5% | risico 1,25, 4,5% |
+|---|---|---|---|---|
+| 2-Step, daarna 1-Step | 757 (45,8%) | 593 (59,6%) | 742 (50,3%) | 594 (59,3%) |
+| 1-Step, daarna 2-Step | 744 (45,2%) | 674 (53,7%) | 760 (43,7%) | 616 (56,3%) |
+| Twee keer 1-Step | 657 (53,4%) | 483 (66,9%) | 606 (58,2%) | 413 (72,2%) |
+
+Geen van de 12 komt boven de snelle versie zoals hij nu is.
+
+- De controle op 2023–2026 is niet gedaan, want niets haalde de eis. Ronde 80 gaf daar met 1.3 al 26/27/50/14 van 61 (2-Step toen 25/27/51/26). De motor geeft die vier getallen nog precies zo, en `een:[0,0]` geeft dezelfde uitkomst als zonder die optie.
+- **Conclusie ronde 119:** blijf bij de 2-Step. De 1-Step lijkt korter, maar is voor onze tactieken moeilijker.
+- **Narekenen:** `"one":true` (één challenge) en `"poging":{"K":2,"b":1.25,"een":[0,1]}` (welke poging een 1-Step is) in `o2/p38.cjs`; `trail` 0 = rem vanaf het startsaldo.
