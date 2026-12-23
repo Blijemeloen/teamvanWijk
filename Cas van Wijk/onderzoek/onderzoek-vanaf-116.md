@@ -418,3 +418,37 @@ A en C vallen af (A2 komt met 0,45 net tekort). Alleen B4 haalt de eis. Twijfel:
 - **Niet volledig:** het artikel van Harvey was niet leesbaar, dus A is een eigen nabouw. De andere drie metingen (eigen broker, OANDA, extra glijden) zijn niet gedraaid, want niets haalde de eis.
 
 **Opnieuw maken:** `python3 -B mini/stromen.py <npz ronde 99> <rente.csv> [nieuw]`, `python3 -B mini/fixing.py <npz> [nieuw]`, `python3 -B mini/bevestig.py <npz> <map zilver per uur> <uit>`. Rekening: opties `poort` en `stroom` in `o2/p38.cjs`. Zonder die opties geeft 1.3 nog steeds 68/76/137/80 en 1.3 Plus 65/84/120/72. Rentes: BIS, bestand WS_CBPOL. Ruwe koersen en rentes staan niet in GitHub.
+
+## Ronde 121 — De pc staat niet dag en nacht aan (23 december 2026)
+
+**Bericht van Cas:** "Ik doe niet meer via demo. Ik heb geen vps nog en op mijn pc 24/7 runnen geen goede optie." De demo telt dus niet meer mee. Ronde 106 mat al dat elke nacht uit een derde van de kans kost. Nieuw: hoeveel komt terug als de instap en de stop vóór het afsluiten als wachtende order bij de broker staan?
+
+**Opzet, vastgelegd vóór de uitkomsten** (alleen meten, niets kiezen of afstellen)
+- *Pc aan (Nederlandse tijd):* altijd; 7.30–23.00 uur; 17.00–23.00 uur; twee keer per dag een uur (8.00–9.00 en 21.00–22.00 uur). Elke dag, ook in het weekend.
+- *Als de pc uit staat:* (0) niets: geen nieuwe instap, stops blijven staan waar ze staan. (1) de laatst berekende instap van de goudtrend en de BTC-trend staat klaar bij de broker, met zijn eigen stop. (2) ook de bijkopen erboven staan klaar, elk met een eigen stop.
+- De Azië-trade (rond 3 à 4 uur 's nachts) kan niet klaarstaan, want die hangt af van koersen op dat moment. Stops schuiven niet op, en een gehaald doel wordt pas gezien als de pc weer aan staat.
+- 1.3 en 1.3 Plus, FTMO-kosten, 183 starts per jaar, 2023–2026 en 2018–2022.
+- *Te gunstig:* de grootte van een klaargezette order wordt in de test pas bij de instap bepaald.
+
+**Uitkomst** (beide fases binnen 90 dagen, FTMO-kosten, van 183 per jaar; tussen haakjes: rekening kwijt binnen die 90 dagen)
+
+| 1.3 Plus | 2023 | 2024 | 2025 | 2026 | Samen |
+|---|---|---|---|---|---|
+| **altijd aan** | 65 | 84 | 120 | 72 | **47%** (0,6%) |
+| 7.30–23.00 uur | 35 | 49 | 84 | 12 | 25% (0,3%) |
+| 7.30–23.00 uur, instap klaargezet | 43 | 77 | 100 | 14 | 32% (0,1%) |
+| 7.30–23.00 uur, ook bijkopen klaargezet | 44 | 77 | 102 | 13 | 32% (1,1%) |
+| 17.00–23.00 uur | 18 | 25 | 32 | 14 | 12% (4,9%) |
+| 17.00–23.00 uur, instap klaargezet | 38 | 63 | 52 | 6 | 22% (6,2%) |
+| 17.00–23.00 uur, ook bijkopen klaargezet | 38 | 68 | 64 | 0 | 23% (8,9%) |
+| twee keer per dag een uur | 0 | 23 | 17 | 0 | 5% (0%) |
+| twee keer per dag een uur, instap klaargezet | 24 | 54 | 77 | 11 | 23% (2,6%) |
+| twee keer per dag een uur, ook bijkopen klaargezet | 14 | 66 | 73 | 38 | 26% (6,8%) |
+
+1.3: altijd 49/72/139/66 (45%), 7.30–23.00 uur 31/46/62/0 (19%) en met klaargezette orders 34/81/109/14 (33%), 17.00–23.00 uur 1/9/36/15 (8%) en 38/67/71/2 (24%), twee uur per dag 0/17/6/0 (3%) en 14/66/69/39 (26%).
+
+2018–2022 (van 915, 1.3 Plus): altijd 38/54/65/22/3 = 182; 7.30–23.00 uur 2/72/123/0/0 = 197, met klaargezette orders 189 en 178; 17.00–23.00 uur met alles klaargezet 0/70/78/0/0 = 148. In 2019 en 2020 beter dan altijd aan, in de andere drie jaren bijna nul.
+
+- **Altijd aan blijft veel beter en gelijkmatiger.** Klaargezette orders halen ongeveer een derde van het verschil terug (25% naar 32%, tegen 47%). Het zwakste jaar blijft dan 13 of 14 van 183.
+- **Conclusie:** een Windows-VPS is de oplossing, niet een andere tactiek. FTMO staat een VPS toe; niet inloggen vanuit of met een locatie in de Verenigde Staten (FTMO-pagina gelezen op 23 december 2026). Niet getest: het kantoor op een VPS.
+- Opnieuw maken: `prak:{"aan":[[7.5,23]],"klaar":1}` in `o2/p38.cjs`. Controle: hetzelfde venster via de oude optie `uit:"nacht"` geeft in 2023 ook 35.

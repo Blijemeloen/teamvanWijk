@@ -3,6 +3,7 @@
 // leer=true      het filter "Leren van trades": de code komt rechtstreeks uit de kantoorpagina
 // nieuws=bestand geen instap van 30 min voor tot 15 min na groot dollarnieuws, half risico in de 4 uur ervoor (JSON met servertijden in ms); dicht:false of half:false zet een van de twee uit
 // uit='avond'|'nacht'|'weekend'|'dagje'|'week'|'heropening' (eerste uur na de dagpauze van goud) kantoor of sessie staat dan stil; poll=5|15 kijkt maar elke zoveel minuten
+// aan=[[7.5,23]] kantoor staat alleen in deze uren aan (Nederlandse tijd, ronde 121); klaar=1 laat de laatst berekende instap van een trend dan bij de broker staan, klaar=2 ook de bijkopen erboven
 // azie02=true    mist het Azië-signaal op dagen waarop het instapmoment precies 02:00 UTC is (fout in het kantoor tot en met V27.45: het wachtte op een kwartiercandle die dan nog niet gesloten is)
 // maxlot=1       invoer MaxLots van de EA (goud) bij een rekening van lot dollar; spMax=.15 de EA weigert als de spread meer dan 15% van de stopafstand is
 // dstop=3        geen instap als het dagverlies plus het risico daaronder komt; capRem=true plafond x remfactor; eqb=true risico over vermogen
@@ -23,6 +24,8 @@ function trends(B){const f=new Function(knip('tvwSwings')+'\nreturn bars=>{const
 const UIT={avond:l=>uurIn(l)>=19&&uurIn(l)<20,nacht:l=>uurIn(l)>=23||uurIn(l)<7.5,weekend:l=>{const d=new Date(l).getUTCDay(),u=uurIn(l);return d===6||d===0||(d===5&&u>=22)||(d===1&&u<8)},
  heropening:l=>uurIn(l)<1,dagje:l=>{const d=Math.floor(l/DAY),w=Math.floor((d+3)/7);return d%7===(w*2654435761>>>0)%7},week:l=>Math.floor((Math.floor(l/DAY)+3)/7)%4===3};
 function maak(c,mk){const K={};if(c.uit){const L=[].concat(c.uit).map(n=>{if(!UIT[n])throw Error('uit '+n);return UIT[n]});K.uit=t=>{const l=nl(t+15*MIN);return L.some(f=>f(l))}}
+ if(c.aan){if(c.uit||!c.aan.every(([a,b])=>a>=0&&a<b&&b<=24))throw Error('aan: vensters [van,tot] in uren, niet samen met uit');K.uit=t=>{const u=uurIn(nl(t+15*MIN));return !c.aan.some(([a,b])=>u>=a&&u<b)}}
+ if(c.klaar&&!(K.uit&&[1,2].includes(c.klaar)))throw Error('klaar is 1 of 2 en vraagt aan of uit');
  if(c.nieuws){const N=JSON.parse(fs.readFileSync(c.nieuws,'utf8')),laatst=N.at(-1);// na het einde van de agenda: dezelfde weken van een of twee jaar eerder
   const vind=(t,a,b)=>{let s=t;while(s>laatst-DAY)s-=364*DAY;let lo=0,hi=N.length;while(lo<hi){const m=(lo+hi)>>1;if(N[m]<s+a)lo=m+1;else hi=m}return lo<N.length&&N[lo]<=s+b};
   if(c.dicht!==false)K.dicht=t=>vind(t,-15*MIN,30*MIN);if(c.half!==false)K.half=t=>vind(t,-15*MIN,4*HR)}
@@ -34,7 +37,7 @@ function maak(c,mk){const K={};if(c.uit){const L=[].concat(c.uit).map(n=>{if(!UI
  if(c.azie02){H??=fs.readFileSync(PAGINA,'utf8').replace(/\r/g,'');const F=new Function('const tvwFundTrend="",tvwFundBtc="";'+H.slice(H.indexOf('const tvwFundPlan={'),H.indexOf('// ---- Kantoorkant: lange goudhistorie'))+';return tvwFundRows')(),x=mk.find(m=>m.name==='XAU'),u=B=>B.map(b=>({...b,t:utc(b.t)}));
   K.mist=new Set(F(u(x.H),u(x.M)).filter(r=>r.s.tE===r.d*DAY+2*HR).map(r=>r.d))}
  const rem=b=>b<94?.1:b<96?.25:b<98?.4:b<99.5?.7:1,T={weg:0,half:0,n:0,klein:0,lot:0,dag:0};
- return {T,zet(o){Object.assign(o,{uit:K.uit,poll:K.poll,dstop:c.dstop,eqb:c.eqb,capF:c.capRem?rem:undefined});if(c.maxlot)o.maxU=c.maxlot*1e4/c.lot;if(c.spMax){o.spMax=c.spMax;o.breed=od=>{const k='breed'+od.tag;T[k]=(T[k]||0)+1}}if(c.lot)o.lot={acc:c.lot,XAU:1,BTC5:.01,rond:c.rond,min:c.min};if(!c.leer&&!c.nieuws&&!c.azie02)return o;
+ return {T,zet(o){Object.assign(o,{uit:K.uit,klaar:c.klaar,poll:K.poll,dstop:c.dstop,eqb:c.eqb,capF:c.capRem?rem:undefined});if(c.maxlot)o.maxU=c.maxlot*1e4/c.lot;if(c.spMax){o.spMax=c.spMax;o.breed=od=>{const k='breed'+od.tag;T[k]=(T[k]||0)+1}}if(c.lot)o.lot={acc:c.lot,XAU:1,BTC5:.01,rond:c.rond,min:c.min};if(!c.leer&&!c.nieuws&&!c.azie02)return o;
   const sz=o.sz;if(c.leer)o.book=[];o.sz=a=>{let f=sz(a);if(!f)return f;const {t}=a;if(K.mist&&a.tag==='A'&&K.mist.has(Math.floor(utc(t)/DAY)))return 0;let h=1;if(K.dicht?.(t))return 0;if(K.half?.(t))h=.5;
    if(K.leer){T.n++;const mk=a.tag==='B'?'BTC5':'XAU',d=Math.floor(t/DAY),tr=K.trend[mk](d),ctx={session:sessie(t),day:DAGEN[new Date(nl(t)).getUTCDay()],side:a.dir>0?'Koop':'Verkoop',news:h<1?'Nieuws in aantocht':'Geen nieuws in aantocht',trend:!tr?'D1 zonder trend':tr===a.dir?'Met de D1-trend':'Tegen de D1-trend'};
     for(const p of o.book)if(!p.r&&p.tc!=null){p.pnl=p.net+p.u*(p.close-p.e)*p.d;p.r=Math.round(p.pnl/p.plan*100)/100||.001;p.closedAt=p.tc+15*MIN}
