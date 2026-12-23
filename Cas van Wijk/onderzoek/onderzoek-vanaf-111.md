@@ -86,3 +86,30 @@ Cas zei op 23 december 2026 ja op R als aparte tactiek, alleen voor een demo. 1.
 | 50.000 en meer | 0% | 0% | 0% | 0% |
 
 - **Demo-meter.** Lijnen `r10` en `r5` in `../kantoor/Programma/meterlijn.json`, gemaakt zoals die van 1.3 (`"lijn"` en `"doel"` in `p38.cjs`) met pakket R, `"D":180` en 244 starts. Fase 1 was gehaald in 125 starts op dag 90 en in 205 op dag 180, fase 2 in 168 en 226. Geen rekening verloren. 14% van de starts zakt een keer onder de laagste 2%-lijn.
+
+## Ronde 112: markten die nu trenden, en zes andere nieuwe ideeën (Claude)
+
+**Vraag van Cas (23 december 2026):** "bouw de rustige trend in en ga dan weer door." Dus weer 1.3 en de 90 dagen.
+
+**Keuze.** Alle logboeken doorzocht; deze zeven zijn nog nooit getest. "FTMO" = de kosten van ronde 110 (goud 1,45 + 0,14 bp en 1,7 bp per nacht, BTC 0,5 + 6,5 bp en 8,3 bp per nacht, veel glijden, optie `sw7`). bp = 0,01%.
+
+**Plan, vastgelegd vóór de uitkomst (23 december 2026)**
+
+- **A. Trendjacht.** Niet vast goud en BTC, maar elke maand de markten waar trend volgen nu werkt.
+  - *A1:* 34 markten van FTMO: 10 valuta, 11 indexen, olie, gas, goud, zilver, platina, palladium, koper, mais, soja, suiker, tarwe, BTC (vanaf 2018). Koop en verkoop apart, dus 68 lijnen. Twee regels: het BTC-deel van 1.3 (96 uur in, 24 uur uit, stop 3 ATR, 3 eenheden) en dat van R (144 in, 36 uit, stop op de uitstapgrens). Op de eerste dag van de maand de beste 2, 4 of 8 lijnen met een score boven nul, elk even veel risico. Score: eigen resultaat van de lijn, of koersverandering gedeeld door de schommeling, over 3, 6 of 12 maanden. 2 × 3 × 2 × 3 = 36 versies.
+  - *A2:* crypto's die FTMO aanbiedt, Kraken-slotkoersen. Elke week op de winst van 1, 2 of 4 weken: beste 3 kopen, of beste 3 kopen en slechtste 3 verkopen. 6 versies.
+- **B. Regels kiezen op hun eigen vorm.** De bibliotheek van ronde 99 (10 regels op alle markten waar ze gelden, plus het spiegelbeeld). Elke maand de beste 5, 10 of 20 op hun resultaat na hoge kosten over 6, 12 of 24 maanden. 9 versies.
+- **C. Geen drie nachten rente op woensdag.** Goud dicht vóór middernacht en daarna weer open. Eerst de bovengrens: woensdag kost dan 1,59 bp plus twee keer glijden in plaats van 5,1 bp. Zonder de hogere spread rond middernacht mee te rekenen, dus te gunstig.
+- **D. Dollarpremie van BTC.** Kraken in echte dollars tegen Binance, gecorrigeerd voor de koers van USDT. Is het gemiddelde van 24, 72 of 168 uur hoger dan dat van 30 dagen, dan kopen Amerikanen en Europeanen. Als voorwaarde voor het BTC-deel (hoger, of juist lager) en als eigen signaal. 9 versies.
+- **E. Een andere tactiek per fase.** Tot nu toe is alleen het risico per fase getest. Acht tactieken (1.3; 1.3 × 0,8; 1.2; R; 1.3 zonder Azië met goud 0,85 en BTC 0,6; alleen goud, alleen Azië, alleen BTC op 0,90%) voor fase 1 en voor fase 2: 64 paren. En bij elke start de tactiek waarvan de resultaatlijn over 20, 60 of 120 dagen het hoogst staat, uit {1.3, R} of {1.3, R, zonder Azië}: 6 versies.
+- **F. Volume bij de uitbraak.** Alleen instappen als het volume van het laatste uur, 4 of 24 uur hoger (of lager) is dan op dezelfde uren in de laatste 20 handelsdagen. Goud en BTC apart. 12 versies.
+- **G. Bedrijfscijfers.** Nieuw: cijfermomenten op de seconde (ZipLime, uit SEC-stukken) met minuutkoersen van 517 aandelen uit de S&P 500 (2016 – okt 2026). Altijd met US500 ertegenover.
+  - *G1 na de cijfers:* reactie bij de opening van minstens 1, 2 of 4 keer de eigen dagbeweging, meegaan vanaf 10:00 New York of vanaf het slot, tot het slot na 1, 3, 10 of 20 dagen. 24 versies.
+  - *G2 vóór de cijfers:* kopen 1, 3, 5 of 10 dagen ervoor; uit op het laatste slot ervoor, of op het eerste slot erna. 8 versies.
+  - *G3 sterk tegen zwak:* 45 FTMO-aandelen, beste 5 kopen en slechtste 5 verkopen op 1, 3, 6 of 12 maanden, een week of een maand vasthouden. 8 versies.
+- **Eisen voor een nieuwe bron (A, B, D eigen signaal, G):** kiezen alleen op t/m 2022: t ≥ 3 bij hoge kosten, beide helften positief, x3 positief, buren positief. G ook positief op alleen de FTMO-aandelen.
+- **Eisen voor een voorwaarde (D, F):** Sharpe bij FTMO-kosten in beide oude helften minstens 0,15 hoger, buren ook hoger.
+- **Daarna als rekening:** op 2018–2022, FTMO en eigen broker samen, minstens 386 van 1.830 (1.3: 356) en hoogstens 2% rekeningen kwijt. E en C gaan meteen hierheen.
+- **Controle, één keer op 2023–2026:** MT5 FTMO (361 van 732), eigen broker (387), OANDA FTMO (308), extra glijden (350). Overnemen als de som minstens 40 hoger is, geen meting meer dan 9 lager en het zwakste jaar bij FTMO niet onder 68. **Doel gehaald** pas als elk jaar 85% haalt.
+- **Aantal versies:** 170. Door toeval haalt er dan ongeveer 0,2 een t van 3.
+- **Eerlijk vooraf:** dat goud en BTC na 2023 het best trendden weet ik al; A meet juist of een regel dat zelf had gevonden. De 517 aandelen zijn de S&P 500 van nu, dus winnaars van toen; daarom altijd kopen én verkopen of US500 ertegenover. Bij A2 idem: munten die nu nog bestaan.
