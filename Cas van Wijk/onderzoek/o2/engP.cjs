@@ -19,6 +19,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
  // Ronde 116: o.strak = na het afronden op hele loten nooit boven de ruimte van het idee, zoals het kantoor (V27.49).
  // Ronde 116: o.kijk = zoals het kantoor kijkt, zonder orders die een uur blijven staan: een order voor een extra eenheid vervalt als de eerdere eenheden intussen dicht zijn, en een instap die nu niet past (ruimte per idee, dagverlies, te klein lot) mag een kwartier later opnieuw.
  // Ronde 118: o.schuif(pos,mi,od) zet vóór een bijkoop de stops van de eerdere eenheden hoger (geeft een functie terug die dat ongedaan maakt als de bijkoop niet doorgaat), o.azMax = open risico dat het Azië-deel hoogstens mag hebben (%), o.azVrij = geen Azië zolang de goudtrend open staat.
+ // Ronde 121: o.klaar = als het kantoor uit staat blijven de laatst berekende trendorders bij de broker werken (1 = de eerstvolgende, 2 = ook de bijkopen erboven, stop 3 ATR, 4 eenheden goud en 3 BTC).
  // Ronde 107 (o2/p107.cjs): o.mt = meter voor risico per idee en marge, o.dl = dagverlies in %, o.dagbal = dagverlies vanaf het saldo om middernacht (letterlijke tekst van FTMO), o.op = plan geeft de rekening zelf op (res -2),
  // o.wknd = alles dicht vóór een marktpauze van meer dan 2 uur (weekend, feestdag), zoals verplicht op een funded Standard-rekening.
  for(let k=k0;k<T.length&&T[k]<tEnd;k++){const t=T[k],dy=Math.floor(t/DAY),uit=!!o.uit&&o.uit(t);
@@ -47,7 +48,7 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    });
    if(locks[mi]&&m.reentry==='dag'&&dy>locks[mi].day)locks[mi]=null;
    if(m.ready&&!m.ready[j])orders[mi]=[];
-   for(const od of orders[mi]){if(od._done||(locks[mi]&&od.tag==='T')||(o.kijk&&od.bij&&!pos.some(p=>p.m===mi&&p.tag===od.tag)))continue;const later=()=>{if(o.kijk&&od.type==='stop')od._done=false};if(uit){if(od.type==='mkt')od._done=true;continue}let px=null;const L=od.dir>0;
+   for(const od of orders[mi]){if(od._done||(od.ladder&&!uit)||(locks[mi]&&od.tag==='T')||(o.kijk&&od.bij&&!pos.some(p=>p.m===mi&&p.tag===od.tag)))continue;const later=()=>{if(o.kijk&&od.type==='stop')od._done=false};if(uit&&!(o.klaar&&od.type==='stop'&&/^[TB]$/.test(od.tag))){if(od.type==='mkt')od._done=true;continue}let px=null;const L=od.dir>0;
     if(od.type==="confirmed")px=(L?b.o+s:b.o)*(1+od.dir*(C.entry??C.slip));else if(od.type==='mkt')px=L?b.o+s:b.o;else if(od.type==='stop'&&o.poll)px=o.poll(m,b,od,s);else if(od.type==='stop'){if(L&&b.h+s>=od.px)px=Math.max(od.px,b.o+s)*(1+(C.entry??C.slip));if(!L&&b.l<=od.px)px=Math.min(od.px,b.o)*(1-(C.entry??C.slip))}
     else if(od.type==='limit'){if(L&&b.l+s<od.px)px=Math.min(od.px,b.o+s);if(!L&&b.h>od.px)px=Math.max(od.px,b.o)}
     if(px==null)continue;if(o.spMax&&s/(C.sp??C.k)>o.spMax*Math.abs(px-od.sl)){o.breed&&o.breed(od);if(od.type==='mkt')od._done=true;continue}od._done=true;if(o._stopDay===dy||o._wstop)continue;const dist=Math.max(Math.abs(px-od.sl),od.d0||0);if(!(dist>0)||(L?od.sl>=px:od.sl<=px))continue;
@@ -99,7 +100,9 @@ function phase(P,k0,tEnd,target,o){const C=CM[o.cost||'real'];const {T,ptr,marke
    const mine=pos.filter(p=>p.m===mi);
    if(m.S.manage&&!uit)for(const p of mine){const ns=m.S.manage(H,hi,p,m.ctx);if(ns!=null)p.sl=p.d>0?Math.max(p.sl,ns):Math.min(p.sl,ns)}
    if(m.S.exit&&!uit)pos=pos.filter(p=>{if(p.m!==mi)return true;if(m.S.exit(H,hi,p,m.ctx)){if(o.book)p.tc=t,p.close=p.d>0?b.c:b.c+s;bal+=p.u*((p.d>0?b.c:b.c+s)-p.e)*p.d;return false}return true});
-   orders[mi]=(m.S.orders(H,hi,m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)})||[])}
+   if(uit&&o.klaar)continue;   // Ronde 121: kantoor uit, de klaargezette orders blijven bij de broker staan
+   orders[mi]=(m.S.orders(H,hi,m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)})||[]);
+   if(o.klaar===2)for(const od of orders[mi].filter(x=>x.type==='stop'&&/^[TB]$/.test(x.tag))){const a=(od.px-od.sl)/3,n=pos.filter(p=>p.m===mi&&p.tag===od.tag).length;for(let q=n+1;q<(od.tag==='T'?4:3);q++)orders[mi].push({...od,px:od.px+a*(q-n),sl:od.sl+a*(q-n),bij:true,ladder:true})}}
   for(const mi of touched){const m=markets[mi];if(!m.S.sub)continue;const add=m.S.sub(m.M,ptr[mi][k],m.ctx,{bal,eq,target,pos:pos.filter(p=>p.m===mi)});if(add&&add.length)orders[mi]=orders[mi].filter(x=>!x._done).concat(add)}}
  if(o.book)for(const p of pos)p.close=lastC[p.m]+(p.d<0?markets[p.m]._s:0);
  return {res:0}}
