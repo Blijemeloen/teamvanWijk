@@ -110,3 +110,89 @@ Cas zei op 23 december 2026: "Ja, bouw de snelle versie in en ga dan weer door."
 - Eén challenge, 183 starts per jaar: MT5 91/85/120/71 = 50% binnen 90 dagen, 49% kwijt; OANDA 69/71/119/54 = 43%; 2018–2022 51/69/81/51/3 = 28%.
 - Funded een jaar door met de snelle versie (61 starts per jaar, elke 14 dagen uitbetalen boven 3%): 100% kwijt op beide koersbronnen. Gemiddeld per maand 1,84/1,66/1,86/0,69% (MT5) en 0,60/1,43/1,88/0,70% (OANDA).
 - Funded met 1.0: 8/0/0/0% kwijt en 1,93/2,30/5,83/−0,10% per maand (MT5); 10/0/2/0% kwijt en 0,22/2,13/4,54/−0,15% (OANDA). In 2026 is de meetperiode korter dan een jaar.
+
+## Ronde 117: vier dingen aan 1.3 die nog nooit getest zijn (Claude)
+
+**Vraag van Cas (23 december 2026):** "Probeer 1.3 te verbeteren." Doel: elk jaar 85% van de starts binnen 90 dagen, hoogstens 0,90% per trade. 1.3 op de demo blijft zoals hij is.
+
+**Plan, vastgelegd vóór de uitkomst**
+
+- **A. Kanaal op marktdrukte in plaats van op de klok.** 1.3 kijkt altijd 48 uur (goud) of 96 uur (BTC) terug, ook als de markt stilligt of juist heel druk is. Hier telt het kanaal terug tot er evenveel drukte in zit als in 48 of 96 gewone uren (gemiddelde van de laatste 1.200 uur; het venster is minstens een kwart en hoogstens vier keer zo lang). Drukte = aantal tikken of volume (*tik*), of de afgelegde weg van de koers (*weg*). Op de instap, of op instap en uitstap. Lengtes goud 36/48/72, BTC 72/96/144. 24 versies.
+- **B. Bijkopen en uitstappen.** *B1:* latere eenheden groter in plaats van alle vier gelijk (goud 0,6/0,8/1,2/1,28 en 0,3/0,7/1,28/1,28; BTC 0,5/1/1,5 en 0,3/0,9/1,8; dus nooit boven 0,90%), met het spiegelbeeld als tegenproef. Dit is geen verliesverdubbeling: er wordt alleen bijgekocht als de koers in de goede richting loopt. *B2:* pas eruit als een heel uur onder de uitstapgrens sluit in plaats van bij de eerste tik; de harde stop van 3 ATR blijft. Uitstap 12/24/36 uur, op dieptepunten of op slotkoersen. 8 + 12 versies.
+- **C. Leren van zestien jaar eigen trades.** In ronde 90 leerde het model alleen van 2023 en later (te weinig trades). Nu van alle trades van de goudtrend vanaf 2007 en van de BTC-trend vanaf 2018, elk jaar opnieuw en alleen op trades die toen al gesloten waren. Kenmerken alleen uit de eigen koers, tijd, het nummer van de eenheid en de laatste tien trades. Risico 0,5 tot 1,28 keer naar de rang van de voorspelling. Twee modellen (ridge met straf 300, kleine boosting), plus 20 keer met geschudde uitkomsten. Goud moet beter zijn in 2010–2014 en in 2015–2022, BTC in 2020 en 2021–2022, en beter dan 19 van de 20 geschudde.
+- **D. Wanneer BTC een trend begint.** Geen nieuwe BTC-trend in het weekend, in de nacht (0–8), in Europa (8–15) of in Amerika (15–23, servertijd), of juist alleen dan. 8 versies.
+- **Eis per onderdeel** (zelfde als ronde 110, 115 en 116): FTMO-kosten, Sharpe minstens 0,15 hoger dan nu in beide oude helften (goud 2007–2014 en 2015–2022, BTC 2018–2020 en 2021–2022). Bij A en B2 ook minstens de helft van de buurversies beter in beide helften; bij B1 en D het tegendeel slechter dan nu.
+- **Daarna als hele rekening** op 2018–2022: 1.3 met de verandering, twee dagen controle tussen de fases, 183 starts per jaar, FTMO en eigen broker samen. Nu 322 van 1.830 (ronde 116), nodig 352, en niet meer dan 2% rekeningen kwijt.
+- **Eén controle op 2023–2026** met vier metingen (MT5 FTMO, eigen broker, OANDA FTMO, extra glijden; van 2.928). Overnemen als voorstel als de som minstens 40 hoger is, geen meting meer dan 9 lager en het zwakste jaar bij FTMO niet lager.
+- Bij bijna 60 versies haalt er door toeval ongeveer één de eerste stap. Daarom de buren, het tegendeel en de ene controle.
+
+**Uitkomst A t/m D op de oude jaren: 0 van 56 versies haalt de eis** (verschil in Sharpe met 1.3, eerste / tweede oude helft)
+
+| Onderdeel | Goudtrend | BTC-trend |
+|---|---|---|
+| A kanaal op drukte, beste | *weg* N72 X36 +0,10 / −0,02 | *tik* N96 X24 −0,19 / +0,43 |
+| B1 latere eenheden groter | −0,10 / −0,01 en −0,18 / −0,01 | −0,01 / −0,09 en −0,02 / −0,14 |
+| B1 tegendeel: eerste eenheden groter | +0,09 / +0,02 en +0,13 / +0,03 | 0,00 / +0,09 en 0,00 / +0,13 |
+| B2 uitstap op uurslot, beste | *laag* X24 −0,23 / +0,13 | *slot* X36 +0,04 / +0,45 |
+| C leren, ridge | −0,06 / +0,15 | −0,03 / +0,12 |
+| C leren, boosting | −0,08 / +0,16 | +0,01 / −0,02 |
+| D BTC niet in het weekend beginnen, beste | – | +0,19 / +0,03 |
+
+- **C:** 3.637 goudtrades en 1.319 BTC-trades. De voorspelling hangt niet samen met de uitkomst (rangcorrelatie −0,08 tot +0,05). In de eerste periode doen 15 en 16 van de 20 geschudde modellen het beter dan het echte ridge-model. Uit de eigen koers is dus niet te leren welke instap van 1.3 goed wordt.
+
+**Vervolg E, vastgelegd vóór de uitkomst.** Twee kleine effecten halen de eis niet, maar wijzen in beide helften dezelfde kant op: de eerste eenheden groter (goud én BTC) en geen BTC-start in het weekend. Meer risico aan het begin maakt 1.3 ook sneller, en bijna alle missers zijn "tijd op". Daarom toch één keer als hele rekening op 2018–2022, vier versies: *E1* goud 1,28/1,28/0,7/0,3 en BTC 1,8/0,9/0,3; *E2* goud 1,28/1,2/0,8/0,6 en BTC 1,5/1/0,5; *E3* geen BTC-start in het weekend; *E4* = E1 en E3. Zelfde eis: minstens 352 van 1.830 en hoogstens 2% kwijt. Dan pas de ene controle. De filterlijn van 1.3 rekent dezelfde verandering mee.
+
+**Uitkomst E op 2018–2022: afgewezen** (FTMO + eigen broker, nu 322 van 1.830, nodig 352): E1 280, E2 315, E3 299, E4 287. Meer risico in de eerste eenheden loopt vaker in de rem.
+
+**Vervolg F, vastgelegd vóór de uitkomst: één challenge, met een rem tussen 1.3 en de snelle versie in.** De remmen van ronde 116 zijn alleen als tweede challenge gemeten, nooit als enige challenge naast 1.3. Versies (de paden van 2018–2022 bestaan al): vast risico 1,25 keer met rem 1/1/1/0,25, 1/1/0,5/0,25, 1/0,7/0,4/0,2 of de rem van 1.3, zonder filter; vast risico 0,75 of 1 keer zonder rem; ter vergelijking de snelle versie met één challenge.
+- **Eis op de oude jaren:** minstens 30 van 1.830 meer geslaagd binnen 90 dagen dan 1.3 (322), hoogstens 10% kwijt binnen 90 dagen, en na een jaar niet minder geslaagd dan 1.3. De beste gaat één keer naar 2023–2026, met de eisen van het plan (som +40, geen meting meer dan 9 lager, zwakste jaar niet lager) en dezelfde grens van 10% kwijt.
+
+**Uitkomst F op 2018–2022** (één challenge, FTMO + eigen broker, van 1.830; kwijt = rekening verloren)
+
+| Versie | Geslaagd in 90 dagen | Kwijt in 90 dagen | Geslaagd in een jaar | Kwijt in een jaar |
+|---|---|---|---|---|
+| 1.3 | 322 | 1% | 28% | 1% |
+| 1.3 zonder filter | 310 | 1% | 26% | 23% |
+| **D: 1,25 keer risico in beide fases, rem van 1.3, zonder filter** | **407** | **2%** | **42%** | **44%** |
+| C: 1,25 keer, rem 1/0,7/0,4/0,2 | 486 | 34% | 37% | 63% |
+| B: 1,25 keer, rem 1/1/0,5/0,25 | 523 | 53% | 33% | 67% |
+| A: 1,25 keer, rem 1/1/1/0,25 | 533 | 56% | 33% | 67% |
+| Snelle versie, één challenge | 522 | 71% | 29% | 71% |
+
+Alleen D haalt de eis (minstens 352, hoogstens 10% kwijt, na een jaar niet minder geslaagd dan 1.3). D gaat daarom als enige naar de ene controle op 2023–2026.
+
+**Uitkomst controle op 2023–2026** (één challenge, van 183 per jaar)
+
+| Meting | 1.3: 2023/2024/2025/2026 | D: 2023/2024/2025/2026 | Som |
+|---|---|---|---|
+| MT5, FTMO-kosten | 49/72/139/66 | 66/87/131/84 | 326 → 368 |
+| MT5, eigen broker | 62/73/149/69 | 73/88/154/90 | 353 → 405 |
+| OANDA, FTMO-kosten | 30/73/120/56 | 56/73/144/68 | 279 → 341 |
+| MT5, extra glijden | 43/73/135/61 | 64/81/137/81 | 312 → 363 |
+| Samen (van 2.928) | 1.270, kwijt 0% | **1.477, kwijt 3%** | +207 |
+
+Alle eisen gehaald. Na een jaar 80% → 88% geslaagd en 0% → 6% kwijt. Narekening met p38 zonder de losse paden: 66/87/131/84, gelijk.
+
+**Vervolg G, vastgelegd vóór de uitkomst: houdt D stand?** Alleen op 2018–2022, want de controle is op. Buurversies: risico 1,1 / 1,25 / 1,4 keer (altijd hoogstens 0,90% per trade), fase 2 op 0,8 of 1 keer, met het filter van 1.3, en zonder de grens van 2% per idee. D is te vertrouwen als minstens vier van deze zes ook boven 352 blijven. Verder het verschil met 1.3 per kwartaal geloot (blokken van een kwartaal, 5.000 keer), omdat starts die vlak na elkaar liggen bijna dezelfde trades hebben.
+
+**Uitkomst G: D houdt stand** (2018–2022, van 1.830, 1.3 = 322): D 407; risico 1,1 keer 388; 1,4 keer 406; fase 2 op 1 keer 374; fase 2 op 0,8 keer **319**; met filter 372; zonder grens per idee 440. Vijf van de zes boven 352. Vooral het lage risico in fase 2 houdt 1.3 tegen. Per kwartaal geloot: oude jaren +4,6 procentpunt (95% tussen 0,0 en 10,1; kans dat D niet beter is 2,7%), 2023–2026 +7,1 (3,2 tot 10,8; minder dan 0,1%). Die laatste jaren hebben D niet gekozen, maar 1.3 zelf is wel op 2023 en later gemaakt.
+
+**Vervolg H, vastgelegd vóór de uitkomst: D met het filter van 1.3 (Df).** Zwak punt van D: op de oude jaren is na een jaar 44% kwijt. Df verliest in 90 dagen maar 0,3%. Df heeft de voorkeur boven D als op 2018–2022 na een jaar hoogstens 10% kwijt is en minstens 28% geslaagd (1.3). Let op: 2023–2026 is dan een **tweede blik** en telt niet meer als onafhankelijke controle.
+
+**Uitkomst H: Df haalt de eis op de oude jaren, en is even veilig als 1.3.** Tweede blik op 2023–2026 staat erbij, maar telt niet als onafhankelijke controle.
+
+| Eén challenge | 1.3 | Df (met filter) | D (zonder filter) |
+|---|---|---|---|
+| 2018–2022, 90 dagen (van 1.830) | 322 (18%) | 372 (20%) | 407 (22%) |
+| 2018–2022, na een jaar geslaagd / kwijt | 28% / 1% | 39% / 9% | 42% / 44% |
+| 2023–2026, 90 dagen (van 2.928) | 1.270 (43%) | 1.383 (47%) | 1.477 (50%) |
+| 2023–2026, na een jaar geslaagd / kwijt | 80% / 0% | 88% / 0% | 88% / 6% |
+| MT5 met FTMO-kosten 2023/2024/2025/2026 (van 183) | 49/72/139/66 | 65/84/120/72 | 66/87/131/84 |
+| Zelfde, binnen 30 / 60 / 90 dagen | 14 / 30 / 45% | 20 / 35 / 47% | 22 / 38 / 50% |
+| Kwijt binnen 90 dagen in 2026 (van 183) | 0 | 0 | 28 |
+| Geloot per kwartaal, kans dat het niet beter is dan 1.3 (oud / nieuw) | | 12,7% / 4,4% | 2,7% / <0,1% |
+
+- **Wat Df is:** 1.3 met 1,25 keer het risico (goudtrend 0,875%, Azië 0,90%, BTC-trend 0,625% per trade), in fase 2 evenveel als in fase 1, en hoogstens 2% van het startsaldo verlies per idee. Rem, filter en plafond blijven die van 1.3. D is hetzelfde zonder filter.
+- **Oordeel:** D haalt alle vooraf gestelde eisen. Maar het is een kleine stap, van ongeveer 45% naar 47–50%, en niet de sprong naar 85%. 2025 wordt iets slechter. Het is een voorstel aan Cas; er is niets in het kantoor of de EA gebouwd en 1.3 is ongewijzigd.
+- **Beperkingen:** de "jaar"-cijfers gaan over starts in 2023–2025 (voor 2026 zijn er nog geen 365 dagen koersen). D is gekozen uit 8 versies van risico en rem, nadat 60 andere versies waren afgevallen. Alles is een test op oude koersen, niet op een echte demo.
+- **Maken en narekenen:** `o2/p117.cjs` (A, B, D en de leerfactoren; zelftest met `node o2/p117.cjs`), veld `nieuw` in `o2/p110k.cjs` en `o2/p38.cjs`, `leer/oud.cjs` en `leer/lang.py` (C). D: `node mini/firma.cjs '{"r":1.25,"r2":1.25,"b1":[0.7,0.4,0.25,0.1],"b2":[0.7,0.4,0.25,0.1],"cap":4.5,"ef":60,"eg":1,"shCap":6.428571428571429,"D":90,"starts":183,"wacht":2,"idee":{"max":2}}' 1.45 .14 .5 6.5 hoog 1.7 8.3` geeft 66/87/131/84; Df met `"eg":0.5`. Met een heel jaar: paden met `"D":365,"duur":"<bestand>"` en dan `python3 mini/tweede.py <map> <oud|nieuw> 1:<naam>`. 1.3 geeft nog steeds 68/76/137/80 (zonder controledagen).

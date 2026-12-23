@@ -1,5 +1,5 @@
 # Ronde 116: twee challenges na elkaar, elk met een eigen tactiek. Leest de paden van o2/p38.cjs ("duur", zie mini/optijd.py) met "D":365, zodat ook na 90 dagen nog te meten is.
-# python3 tweede.py <map> <oud|nieuw> [versie voor challenge 2 ...]      versie = bestandsnaam zonder .json; challenge 1 is altijd b125 (de snelle versie). Met a+b: challenge 1 = a, challenge 2 = b.
+# python3 tweede.py <map> <oud|nieuw> [versie voor challenge 2 ...]      versie = bestandsnaam zonder .json; challenge 1 is altijd b125 (de snelle versie). Met a+b: challenge 1 = a, challenge 2 = b. Met 1:a = maar één challenge met tactiek a (ronde 117).
 # Uitkomst: geslaagd binnen 90 dagen per jaar (van 183), allebei kwijt binnen 90 dagen, en voor starts met een heel jaar koersen: geslaagd en allebei kwijt binnen 365 dagen.
 import sys, datetime as dt
 from pathlib import Path
@@ -47,11 +47,11 @@ def main():
     lees = lambda m, b: mem.setdefault((m, b), Basis(M / m / f'{b}.json'))
     print('metingen:', ' | '.join(METING[w]), '· per meting: geslaagd per jaar binnen 90 dagen, allebei kwijt, challenges per start; daarna binnen 365 dagen')
     for v in V:
-        een, twee = v.split('+') if '+' in v else ('b125', v); r9, r365 = [], []
+        solo = v.startswith('1:'); een, twee = v.split('+') if '+' in v else ('1' if solo else 'b125', v[2 * solo:]); r9, r365 = [], []
         for m in METING[w]:
-            L = [lees(m, een), lees(m, twee)]; r9.append(meet(L, 90)); r365.append(meet(L, 365))
+            L = [lees(m, twee)] if solo else [lees(m, een), lees(m, twee)]; r9.append(meet(L, 90)); r365.append(meet(L, 365))
         N = sum(len(p) for p, _, _ in r9) * Q; N3 = sum(len(p) for p, _, _ in r365) * Q
-        print(f'{een}+{twee:<7}{sum(sum(p) for p, _, _ in r9):>5} van {N} ({sum(sum(p) for p, _, _ in r9) / N:.0%}), kwijt {sum(sum(o) for _, o, _ in r9) / N:4.0%} | na een jaar {sum(sum(p) for p, _, _ in r365) / N3:.0%}, kwijt {sum(sum(o) for _, o, _ in r365) / N3:.0%} | '
+        print(f'{een}{":" if solo else "+"}{twee:<7}{sum(sum(p) for p, _, _ in r9):>5} van {N} ({sum(sum(p) for p, _, _ in r9) / N:.0%}), kwijt {sum(sum(o) for _, o, _ in r9) / N:4.0%} | na een jaar {sum(sum(p) for p, _, _ in r365) / N3:.0%}, kwijt {sum(sum(o) for _, o, _ in r365) / N3:.0%} | '
               + ' | '.join('/'.join(map(str, p)) + f' ({sum(o) / len(p) / Q:.0%}, {n:.2f})' for p, o, n in r9))
 
 

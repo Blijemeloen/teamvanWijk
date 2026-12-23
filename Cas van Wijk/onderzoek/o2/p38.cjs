@@ -60,6 +60,8 @@ if(c.snT)gold.splice(0,1,...require('./p103.cjs').snelheden(c.snT,'T').map(s=>wr
 if(c.ruim){const {ruim}=require('./p110.cjs'),mak=(L,t)=>L.map((e,i)=>wrap(ruim({smin:2,step:1,U:2,...e,tag:t+(i||'')}),t==='B'?e.w/c.bw:e.w));if(c.ruim.T)gold.splice(0,1,...mak(c.ruim.T,'T'));if(c.ruim.B)btc.splice(0,1,...mak(c.ruim.B,'B'))}
 // Ronde 111 E: kort={T:[{N,X,U,step,smin,w}],B:[...]} = verkoopkant met de stop op de uitstapgrens erbij (w = risico in % per trade bij r=1).
 if(c.kort){const {ruim}=require('./p110.cjs');for(const [lijst,t] of [[gold,'T'],[btc,'B']])lijst.push(...(c.kort[t]||[]).map((e,i)=>wrap(ruim({smin:2,step:1,U:3,...e,kort:true,tag:t+'K'+i}),t==='B'?e.w/c.bw:e.w)))}
+// Ronde 117: nieuw={T:{...},B:{...}} = veranderde goudtrend en BTC-trend (velden in o2/p117.cjs), ook in de resultaatlijn.
+if(c.nieuw){const {verander}=require('./p117.cjs');if(c.nieuw.T)gold[0]=verander(gold[0],c.nieuw.T);if(c.nieuw.B)btc[0]=verander(btc[0],c.nieuw.B)}
 // Ronde 111 D: later={dag:90,T:[{...}],B:[{...}]} = na zoveel dagen vanaf de start openen alleen nog deze trends met ruimte (zelfde velden als ruim). Open posities lopen gewoon uit; de resultaatlijn blijft die van het gewone pakket.
 if(c.later){const {ruim}=require('./p110.cjs'),na=t=>startT>0&&(t-startT)/DAY>=c.later.dag,poort=(S,w)=>({...S,orders(B,i,cc,a){return na(B[i].t)===w?S.orders.call(this,B,i,cc,a):[]}}),mak=(L,t)=>(L||[]).map((e,i)=>poort(wrap(ruim({smin:2,step:1,U:2,...e,tag:t+'R'+i}),t==='B'?e.w/c.bw:e.w),true));
  for(const [lijst,t] of [[gold,'T'],[btc,'B']]){lijst.forEach((S,i)=>lijst[i]=poort(S,false));lijst.push(...mak(c.later[t],t))}}
