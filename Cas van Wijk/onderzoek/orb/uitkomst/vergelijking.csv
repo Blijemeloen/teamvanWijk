@@ -1,0 +1,8 @@
+strategie;risico per trade;90 dagen 2023 (van 183);90 dagen 2024;90 dagen 2025;90 dagen 2026;90 dagen alle %;funded 2023 % per maand;funded 2024;funded 2025;funded 2026;rekening kwijt 2023 %;rekening kwijt 2024 %;rekening kwijt 2025 %;rekening kwijt 2026 %;opdracht
+1.0 funded;0,60%;56;74;142;63;46;2.48;3.14;5.89;0.38;0;0;0;0;{"r":0.6,"cap":4.5}
+1.2 geen haast;0,70%;66;74;136;76;48;2.35;2.52;5.92;1.16;0;0;0;0;{"ef":60,"eg":0.5,"cap":4.5}
+1.3 snel challenge;0,80%;75;81;151;78;53;2.19;1.47;4.13;0.70;18;66;41;0;{"r":1,"r2":0.8,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429}
+TVW-ORB 1:1 (D), vier sessies;0,25%;0;0;0;0;0;-0.54;-0.35;-0.32;-0.61;0;0;0;0;{"r":1,"cap":4.5,"orb":{"sessies":[["azie",0],["londen",0],["newyork",0],["beurs",0]],"doel":{"soort":"rr","waarde":1},"w":0.25,"alleen":1}}
+TVW-ORB 1:1 (D), vier sessies;0,50%;0;8;1;0;1;-0.69;-0.45;-0.45;-0.78;0;0;0;0;{"r":1,"cap":4.5,"orb":{"sessies":[["azie",0],["londen",0],["newyork",0],["beurs",0]],"doel":{"soort":"rr","waarde":1},"w":0.5,"alleen":1}}
+TVW-ORB $10 (A), vier sessies;0,50%;1;13;0;0;2;-0.04;-0.36;-0.58;-0.84;90;8;0;0;{"r":1,"cap":4.5,"orb":{"sessies":[["azie",0],["londen",0],["newyork",0],["beurs",0]],"doel":{"soort":"dollar","waarde":10},"w":0.5,"alleen":1}}
+TVW-ORB $20 (C), Azië een uur later;0,50%;5;12;0;0;2;-0.02;0.57;0.52;1.15;0;0;0;0;{"r":1,"cap":4.5,"orb":{"sessies":[["azie",60]],"doel":{"soort":"dollar","waarde":20},"w":0.5,"alleen":1}}

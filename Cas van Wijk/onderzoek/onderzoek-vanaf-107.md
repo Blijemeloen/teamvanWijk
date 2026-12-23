@@ -200,3 +200,22 @@ Stand: twee los geschreven motoren geven op 1,2 miljoen trades dezelfde uitkomst
 - **Stap 3b, combinaties zoals het brein ze ook zoekt:** elke deelverzameling van {EMA50/200, H1-trend, H4-trend} samen met elke deelverzameling van {minstens 25% buiten, volume minstens 1,5 keer, ATR hoog}, dus 64 combinaties, met en zonder sluiten op het sessie-einde, op alle 380 basisvarianten. Samen 48.640 varianten.
 - **Kiezen** alleen op training bij hoge kosten: t ≥ 3 en minstens 300 trades. Daarna validatie bij hoge kosten positief met winstfactor ≥ 1,10. Wat overblijft gaat één keer naar 2023–2026.
 - **Toeval:** dezelfde toets als stap 4, nu over alle 48.640 varianten samen. Omdat dit een vervolg is op wat de filters lieten zien, telt een goede uitkomst alleen als hij ook deze toets haalt.
+
+### Uitkomst ronde 108: gebouwd zoals gevraagd, afgewezen voor eigen geld en challenge
+
+Volledig rapport met alle tabellen: [`orb/RAPPORT.md`](orb/RAPPORT.md). Cijfers per instelling: `orb/uitkomst/*.csv`.
+
+| Stap | Uitkomst | Haalt de eis |
+|---|---|---|
+| Basis, 380 varianten | echte kosten −0,027 / −0,051 / −0,039R (training / validatie / test); hoogste t op training 2,5; toeval geeft in 52% zo'n beste | nee |
+| Tweede instap | −0,006 / −0,005 / −0,003R erbij | nee |
+| 20 filters | geen enkele haalt de eis; EMA50/200, H1 en H4 schelen +0,002 tot +0,033R | nee |
+| 48.640 combinaties | 22 met t ≥ 3, geen daarvan haalt de validatie; beste t 3,82, toeval 18% | nee |
+| Walk-forward 2010–2026 | alle sessies −0,065R (hoog −0,106R), 7 van 17 jaren in de plus | nee |
+| Echte ticks, vijf jaar | −0,044R tegen −0,041R op M5 | ja |
+| Naast 1.3, 90 dagen | 47–49% in plaats van 53%; 2023 zakt van 75 naar 49–60 van de 183 | nee |
+
+- **Beste instelling:** Azië een uur later, doel $20. De enige van 380 die bij echte kosten in alle drie de perioden boven nul blijft, maar bij hoge kosten verlies in de validatie, verlies in 2023 en op ticks −4% in vijf jaar bij 0,50% risico.
+- **Gebouwd (V27.47):** losse EA `../kantoor/TVW-ORB.mq5` (alleen demo, standaard meekijken), kopje ORB, register van 25.286 uitbraken en een brein dat eigen regels toetst. Tien regels lopen in proef op nieuwe uitbraken, nul gevalideerd.
+- **Controle:** twee motoren gelijk op 1,2 miljoen trades; de echte EA-code gelijk aan het onderzoek op vijf jaar ticks; EA en kantoor gelijk op 17.916 momenten; het brein vindt een ingebouwd nep-voordeel en keurt op puur toeval niets goed (24 regels, vier proeven van vijf jaar).
+- **Niet herhalen:** ORB op goud met M15-slot, stop op de andere kant en vaste, RR-, ATR- of rangedoelen, met of zonder deze filters. Nieuwe uitbraken beoordeelt het brein zelf.
