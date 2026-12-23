@@ -7,7 +7,7 @@ const DAG=864e5, UUR=36e5, map='kantoor-hulp';
 const amsterdam=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'});
 const dag=t=>amsterdam.format(t);
 
-module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agendaStand,longGold,longBtc,koers,eva,sessie,annuleer}){
+module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agendaStand,longGold,longBtc,koers,eva,orb,sessie,annuleer}){
   // Een onleesbaar bestand telt als aan: bij twijfel geen nieuwe orders.
   let stop={aan:false};
   try{
@@ -165,6 +165,7 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
       if(g.connected&&g.enabled)zet('Funded-bewaking','let',g.message||'Staat aan. Dan kan er maar één positie tegelijk open staan, terwijl 1.3 er meer nodig heeft.','Zet hem uit bij Funded als je 1.3 draait.');
       else zet('Funded-bewaking','goed','Staat uit. 1.3 gebruikt zijn eigen rem.');
     });
+    await probeer('TVW-ORB',async()=>{const x=await orb.controle();zet(x.naam,x.stand,x.tekst,x.doe);});
     await probeer('Koers',async()=>{const k=await koers.stand();zet('Koers',k.aan?'goed':'let',k.aan?'Het geheugen draait.':k.fout||'Het geheugen start nog op.','');});
     return {at:nu,regels:R};
   }

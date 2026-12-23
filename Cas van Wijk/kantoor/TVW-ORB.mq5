@@ -211,9 +211,9 @@ bool Tijden(const string tekst,int &start,int &eind){
 // ---- eigen posities. Een trade hoort bij een sessie door zijn opmerking: TVW-ORB LON 261223
 string Opmerking(const Sessie &s){MqlDateTime d;TimeToStruct((datetime)s.dag,d);return "TVW-ORB "+s.code+" "+IntegerToString(d.year%100*10000+d.mon*100+d.day);}
 bool VanSessie(const Sessie &s,const string opmerking){return StringFind(opmerking,"TVW-ORB "+s.code)==0;}
-int Trades(const Sessie &s,long &open,bool &vandaag,long &dicht,bool &gestopt){
-  // open = trade van deze sessie die nog loopt (vandaag=false: van een eerdere dag); dicht = laatste sluiting van een trade van vandaag
-  open=0;vandaag=false;dicht=0;gestopt=false;int n=0;const string naam=Opmerking(s);const long offset=Offset();
+int Trades(const Sessie &s,long &open,bool &vandaag,long &dicht,bool &gestopt,long &eerste){
+  // open = trade van deze sessie die nog loopt (vandaag=false: van een eerdere dag); dicht en eerste = laatste en eerste sluiting van een trade van vandaag
+  open=0;vandaag=false;dicht=0;eerste=0;gestopt=false;int n=0;const string naam=Opmerking(s);const long offset=Offset();
   for(int i=0;i<PositionsTotal();i++)if(PositionGetTicket(i)>0&&(ulong)PositionGetInteger(POSITION_MAGIC)==Magic&&PositionGetString(POSITION_SYMBOL)==sym&&VanSessie(s,PositionGetString(POSITION_COMMENT))){open=PositionGetInteger(POSITION_IDENTIFIER);if(PositionGetString(POSITION_COMMENT)==naam)vandaag=true;}
   if(!HistorySelect((datetime)(s.open+offset-3600),TimeTradeServer()+3600))return 0;
   long ids[];
@@ -225,7 +225,7 @@ int Trades(const Sessie &s,long &open,bool &vandaag,long &dicht,bool &gestopt){
   for(int i=0;i<HistoryDealsTotal();i++){
     const ulong t=HistoryDealGetTicket(i);if(t==0||HistoryDealGetInteger(t,DEAL_ENTRY)==DEAL_ENTRY_IN)continue;
     for(int j=0;j<n;j++)if(ids[j]==HistoryDealGetInteger(t,DEAL_POSITION_ID)){
-      dicht=HistoryDealGetInteger(t,DEAL_TIME)-offset;gestopt=HistoryDealGetInteger(t,DEAL_REASON)==DEAL_REASON_SL;
+      dicht=HistoryDealGetInteger(t,DEAL_TIME)-offset;if(j==0)eerste=dicht;gestopt=HistoryDealGetInteger(t,DEAL_REASON)==DEAL_REASON_SL;
     }
   }
   return n;
@@ -411,12 +411,12 @@ void Ronde(){
   const double e=AccountInfoDouble(ACCOUNT_EQUITY);if(e>top){top=e;GlobalVariableSet(wereld,top);}
 }
 void Volgen(Sessie &s,const long nu){
-  long loopt=0,dicht=0;bool vandaag=false,gestopt=false;const int aantal=Trades(s,loopt,vandaag,dicht,gestopt);
+  long loopt=0,dicht=0,eerste=0;bool vandaag=false,gestopt=false;const int aantal=Trades(s,loopt,vandaag,dicht,gestopt,eerste);
   const bool einde=SluitEindeSessie&&nu>=s.sluit-300;if(loopt>0&&(einde||Weekend(true)))Sluit(s,einde?"einde sessie":"weekend");
   const bool was=s.vast;
   // Een tweede uitbraak telt alleen na een stop, in dezelfde sessie.
   const bool opnieuw=TweedeInstap&&aantal==1&&loopt==0&&gestopt&&dicht<s.sluit;
-  Volg(s,Balken,nBalken,opnieuw?dicht:0);
+  Volg(s,Balken,nBalken,opnieuw?dicht:aantal>1?eerste:0); // na de tweede trade blijft de tweede uitbraak in beeld
   if(!was&&s.vast)Noteer("R;"+IntegerToString(nu)+";"+s.code+";"+IntegerToString(s.dag)+";"+IntegerToString(s.open)+";"+Getal(s.hoog,(int)SymbolInfoInteger(sym,SYMBOL_DIGITS))+";"+Getal(s.laag,(int)SymbolInfoInteger(sym,SYMBOL_DIGITS)));
   if(s.vast){Lijn(Opmerking(s)+" hoog",s.open,s.sluit,s.hoog);Lijn(Opmerking(s)+" laag",s.open,s.sluit,s.laag);}
   if(s.richting!=0&&Besloten(Sleutel(s,s.signaal))<0&&(aantal==0||opnieuw))Beslis(s,loopt,aantal);
@@ -429,8 +429,8 @@ void Volgen(Sessie &s,const long nu){
   else if(nu<s.open)s.status=0;
   else if(s.mislukt){s.status=7;s.reden="De eerste twee M15-candles zijn niet volledig.";}
   else if(nu>=s.sluit)s.status=7;
-  else if(!s.vast)s.status=1;
-  else s.status=b>=0?3:2;
+  else if(!s.vast){s.status=nu>s.open+2100?7:1;s.reden=s.status==7?"Geen koersen in de eerste twee M15-candles.":"";}
+  else{s.status=b>=0?3:2;if(b<0)s.reden="";}
 }
 void Gesloten(){
   if(!HistorySelect(TimeTradeServer()-14*86400,TimeTradeServer()+3600))return;const long offset=Offset();

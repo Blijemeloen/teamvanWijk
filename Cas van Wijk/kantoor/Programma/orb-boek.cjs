@@ -10,6 +10,7 @@ const OPZET=[
 ]
 const VAST=['dag','opzet','richting','minutenNa','range','rangeBp','rangeX','rangeAtr','atrX','volX','deel','ema','h1','h4','nieuws','vals','gedraaid','mfe','mae','extra']
 const KOP=[...VAST,...DOELEN.map(O.doelNaam),'hoog','laag','instap','signaal']
+const WACHT=28*DAG
 const rond=(x,n)=>x==null||!Number.isFinite(x)?null:Math.round(x*n)/n
 const datum=t=>+new Date(t).toISOString().slice(0,10).replace(/-/g,'')
 // Kaarsen B (M5 of M15, bied, met spread s in dollars) → regels. nieuws: gesorteerde tijden in ms; nieuwsGaten: [van,tot] zonder agenda.
@@ -28,7 +29,7 @@ function maak(B,{lengte=M15,van,tot,nieuws=null,nieuwsGaten=[],opzetten=OPZET.ma
    for(;i<K.length&&K[i].t<s.eind;i++){e=O.voerKaars(s,K[i]);if(e||s.status===O.STATUS.af)break}
    if(s.hoog==null)continue
    const range=s.hoog-s.laag,med=ranges.length>=20?O.mediaan(ranges.slice(-20)):null;ranges.push(range)
-   // Pas vastleggen als de sessie helemaal voorbij is en alle doelen zijn uitgespeeld of een week oud zijn.
+   // Pas vastleggen als de sessie helemaal voorbij is en alle doelen zijn uitgespeeld. Loopt een ver doel na vier weken nog, dan telt de koers van dat moment.
    if(!e||s.eind>einde||van!=null&&dag<van||tot!=null&&dag>=tot)continue
    const j=fijn(e.t);if(j>=B.length||B[j].t>=e.t+M15)continue
    const d=e.richting,k=K[i],f=F[i],kost=KOSTEN.echt,prijs=d>0?(B[j].o+B[j].s)*(1+kost.slip):B[j].o*(1-kost.slip),risico=d*(prijs-e.stop);if(!(risico>0))continue
@@ -41,7 +42,7 @@ function maak(B,{lengte=M15,van,tot,nieuws=null,nieuwsGaten=[],opzetten=OPZET.ma
    const R=[];let extra=0,af=true
    for(const doel of DOELEN){const u={}
     for(const [naam,c] of [['echt',KOSTEN.echt],['hoog',KOSTEN.hoog]]){const p=d>0?(B[j].o+B[j].s*c.k)*(1+c.slip):B[j].o*(1-c.slip),r=d*(p-e.stop),t=O.speelTrade(B,j,{d,in:p,stop:e.stop,doel:p+d*O.doelAfstand(doel,{risico:r,atr:f.atr,range}),eind:s.eind,atr:f.atr},c,lengte),com=p*.00003*c.k
-     if(t.reden==='einde koersen'&&einde-e.t<7*DAG)af=false
+     if(t.reden==='einde koersen'&&einde-e.t<WACHT)af=false
      u[naam]=(t.winst-com-O.nachten(B[j].t,t.t)*p*(d>0?.0002:.00005))/(r+com)}
     R.push(rond(u.echt,100));extra+=(u.echt-u.hoog)/DOELEN.length}
    if(!af)continue
