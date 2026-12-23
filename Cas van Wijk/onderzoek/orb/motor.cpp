@@ -1,5 +1,5 @@
 // Ronde 108: backtestmotor TVW-ORB (opening range breakout M15 op goud). Bouwen: g++ -O2 -std=c++17 -o motor orb/motor.cpp
-// motor <koersen.bar | tickmap> <nul|echt|hoog|x3|bron> <uit.bin> <sessies a-b van 0-19> <van jaar> <tot en met jaar> <nieuws.csv|-> [alles|basis|combi:<filters,met,komma>[:<beheer>]] [toon:<sessie>:<soort>:<doel>] [wacht=<ms>]
+// motor <koersen.bar | tickmap> <nul|echt|hoog|x3|bron> <uit.bin> <sessies a-b van 0-19> <van jaar> <tot en met jaar> <nieuws.csv|-> [alles|basis|combi:<filters,met,komma>[:<beheer>]] [toon:<sessie>:<soort>:<doel>] [wacht=<ms>] [slip=<deel van de prijs>]
 // Uitvoer per trade 32 bytes: variant, tijd in en uit (s UTC), reden, richting, netto per ounce, risico per ounce, grootste tegenloop, grootste terugval. variant = sessie*NS*ND + soort*ND + doel.
 #include <algorithm>
 #include <cmath>
@@ -89,7 +89,7 @@ static vector<Ken>kenmerken(const vector<Kaars>&k){vector<Ken>r(k.size());double
  return r;}
 static double med(vector<double>x){sort(x.begin(),x.end());return x[x.size()/2];}
 template<class B>int draai(B&bron,int c,char**v){string kos=v[2];int a=0,z=19;sscanf(v[4],"%d-%d",&a,&z);int y0=atoi(v[5]),y1=atoi(v[6]);vector<I>nieuws;if(strcmp(v[7],"-")){FILE*f=fopen(v[7],"r");char r[4000];while(f&&fgets(r,4000,f))nieuws.push_back(atoll(r));if(f)fclose(f);}
- string wat=c>8?v[8]:"alles";int ts=-1,tk=-1,td=-1;for(int i=9;i<c;i++){sscanf(v[i],"toon:%d:%d:%d",&ts,&tk,&td);long w;if(sscanf(v[i],"wacht=%ld",&w)==1)WACHT=w;}
+ string wat=c>8?v[8]:"alles";int ts=-1,tk=-1,td=-1;for(int i=9;i<c;i++){sscanf(v[i],"toon:%d:%d:%d",&ts,&tk,&td);long w;double x;if(sscanf(v[i],"wacht=%ld",&w)==1)WACHT=w;if(sscanf(v[i],"slip=%lf",&x)==1)SLIP=x;}
  unsigned combi=0;int cbh=0;if(wat.rfind("combi:",0)==0){string s=wat.substr(6);size_t p=s.find(':');if(p!=string::npos){cbh=atoi(s.c_str()+p+1);s=s.substr(0,p);}char*q=&s[0];for(char*t=strtok(q,",");t;t=strtok(0,","))if(atoi(t)>0)combi|=1u<<atoi(t);}
  vector<Kaars>k=bron.m15();vector<Ken>f=kenmerken(k);map<I,size_t>ix;for(size_t i=0;i<k.size();i++)ix[k[i].t]=i;map<I,vector<double>>sd;for(auto&x:k)sd[x.t/DAG].push_back(x.s);vector<pair<I,double>>sm;for(auto&x:sd)sm.push_back({x.first,med(x.second)});
  FILE*uit=fopen(v[3],"wb");if(!uit)return 2;const bool alles=wat=="alles",cb=wat.rfind("combi:",0)==0;

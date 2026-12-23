@@ -1,8 +1,8 @@
-// Vergelijkt trades van de echte EA-code (sim.cpp) met de onderzoeksmotor op dezelfde ticks. node vergelijk.cjs <doelindex> <map met mot_<cfg>.bin> <csv...>
-const fs=require('fs');const [dj,M,...F]=process.argv.slice(2),CODE={AZI:2,LON:7,NYK:12,BRS:17},REDEN={4:0,5:1};
+// Vergelijkt trades van de echte EA-code (sim.cpp) met de onderzoeksmotor op dezelfde ticks. node vergelijk.cjs <doelindex>[:<soort>] <map met mot_<cfg>.bin> <csv...>
+const fs=require('fs');const [ds,M,...F]=process.argv.slice(2),[dj,so=0]=ds.split(':').map(Number),CODE={AZI:2,LON:7,NYK:12,BRS:17},REDEN={4:0,5:1};
 const E=F.flatMap(f=>fs.readFileSync(f,'utf8').trim().split('\n').filter(l=>l.includes(';')).map(l=>{const [id,c,d,i,u,p,q,r,lots]=l.split(';');return {cfg:CODE[c.slice(8,11)],d:+d,in:+i,uit:+u,p:+p,q:+q,r:REDEN[r]??+r+10,f}}));
 const van=Math.min(...E.map(e=>e.in)),tot=Math.max(...E.map(e=>e.in));let n=0,gelijk=0,mis=[],meer=[],verschil=[],som=[0,0],tijd=0;
-for(const cfg of Object.values(CODE)){const b=fs.readFileSync(`${M}/mot_${cfg}.bin`),A=new Map();for(let o=0;o<b.length;o+=32){const v=b.readInt32LE(o);if(v!==cfg*418+ +dj)continue;const t=b.readInt32LE(o+4);if(t<van-5||t>tot+5)continue;A.set(Math.round(t/900),{in:t,uit:b.readInt32LE(o+8),r:b.readInt16LE(o+12),d:b.readInt16LE(o+14),net:b.readFloatLE(o+16),ris:b.readFloatLE(o+20)})}
+for(const cfg of Object.values(CODE)){const b=fs.readFileSync(`${M}/mot_${cfg}.bin`),A=new Map();for(let o=0;o<b.length;o+=32){const v=b.readInt32LE(o);if(v!==cfg*418+so*19+dj)continue;const t=b.readInt32LE(o+4);if(t<van-5||t>tot+5)continue;A.set(Math.round(t/900),{in:t,uit:b.readInt32LE(o+8),r:b.readInt16LE(o+12),d:b.readInt16LE(o+14),net:b.readFloatLE(o+16),ris:b.readFloatLE(o+20)})}
  for(const e of E.filter(e=>e.cfg===cfg)){const k=Math.round(e.in/900),a=A.get(k);if(!a){meer.push(e);continue}A.delete(k);n++;const w=e.d*(e.q-e.p);const goed=a.d===e.d&&a.r===e.r&&Math.abs(a.in-e.in)<=2;if(goed&&Math.abs(a.uit-e.uit)<=2)gelijk++;else verschil.push({cfg,a,e});const com=e.p*.00003;som[0]+=(a.net)/a.ris;som[1]+=(w-com)/a.ris}
  for(const a of A.values())mis.push({cfg,...a})}
 console.log('vergeleken',n,'gelijk',gelijk,'anders',verschil.length,'alleen EA',meer.length,'alleen onderzoek',mis.length,'| gemiddelde R onderzoek (met swap)',(som[0]/n).toFixed(4),'EA (zonder swap)',(som[1]/n).toFixed(4));

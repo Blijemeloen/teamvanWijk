@@ -14,8 +14,10 @@ def decl(m): # losse arrays zonder maat in een declaratie apart zetten
         else:cur+=c
     delen.append(cur);dyn=[x.strip()[:-2] for x in delen if x.strip().endswith('[]')];rest=[x for x in delen if not x.strip().endswith('[]')]
     return m[1]+((m[2]+' '+','.join(rest)+';') if rest else '')+'Arr<'+m[2]+'> '+','.join(dyn)+';'
-s=re.sub(r'(^|[;{(]\s*|\n\s*)(%s) ([^;()=]*\w\[\][^;()]*|[^;()]*,\w+\[\][^;()]*);'%TYPES,decl,s)
+s=re.sub(r'((?:^|(?<=[;{(\n]))\s*)(%s) ([^;()=]*\w\[\][^;()]*|[^;()]*,\w+\[\][^;()]*);'%TYPES,decl,s)
 s=s.replace('const string STATUS[]=','const string STATUS[8]=')
 voor,na=s.split('//--- EINDE ZUIVER')
-proto=[m[1]+';' for m in re.finditer(r'^((?:%s|void) \w+\([^\n]*?\))\{'%TYPES,na,flags=re.M)]
+KOPREGEL=r'^((?:%s|void) \w+\([^\n]*?\))\{'%TYPES
+proto=[m[1]+';' for m in re.finditer(KOPREGEL,na,flags=re.M)]
+na=re.sub(KOPREGEL,lambda m:re.sub(r'(\w)=[^,()]+',r'\1',m[1])+'{',na,flags=re.M) # standaardwaarden alleen in de aankondiging
 open(sys.argv[2],'w',encoding='utf-8').write(voor+'\n'.join(proto)+'\n'+na)
