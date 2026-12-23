@@ -1,6 +1,6 @@
 // Motor voor ronde 114 (goudrobot nagebootst): gebruik motor <werkmap> <taken> <uitvoer>, aangeroepen door toets.py. Leest balk.bin (minuten, midden), tikbestanden en signalen; voert een lijst opdrachten uit.
 // Omgeving MARGE = deel van de positie waaronder de broker sluit (standaard 0,5/1000 = hefboom 1:1000 en 50% marge).
-// opdracht per regel: naam set stap start terug maxN stop(ATR, 0=geen) tijd(min, 0=geen) hs$ hsbp schaal(0/1) van tot hef(0=geen) comm$
+// opdracht per regel: naam set stap start terug maxN stop(ATR, 0=geen) tijd(min, 0=geen) hs$ hsbp schaal(0=$, 1=ATR, 2=$ en ook de stop in $) van tot hef(0=geen) comm$
 #include <cstdio>
 #include <cstdint>
 #include <cstring>
@@ -28,8 +28,8 @@ int main(int c,char**v){const char*e=getenv("MARGE");const double MG=e?atof(e):.
  vector<string>R(J.size());int64_t NB=B.size();
  #pragma omp parallel for schedule(dynamic)
  for(size_t q=0;q<J.size();q++){Job&j=J[q];auto&g=G[j.set];vector<Uit>U;int64_t i=j.van,tot=j.tot>0?min(j.tot,NB):NB;size_t k=0;while(k<g.size()&&g[k].i<i)k++;double saldo=1;bool dood=false;int64_t td=0;double maxdd=0;
-  while(!dood){while(k<g.size()&&g[k].i<i)k++;if(k>=g.size()||g[k].i>=tot)break;i=g[k].i;double r=g[k].r,A=g[k].a,sc=j.sch?A:1.;double hs=j.hs+j.hsbp*1e-4*B[i].o;
-   double px=B[i].o+r*hs,som=px,last=px;int n=1;double pk=-1e9;Uit u{};u.in=B[i].t;u.r=r;u.p0=px;u.atr=A;double unit=j.hef>0?saldo*j.hef/px:0;double stopd=j.stop>0?j.stop*A:1e18;bool klaar=false;int64_t i0=i;double st=j.start*sc,tr=j.terug*sc,sp=j.stap*sc;
+  while(!dood){while(k<g.size()&&g[k].i<i)k++;if(k>=g.size()||g[k].i>=tot)break;i=g[k].i;double r=g[k].r,A=g[k].a,sc=j.sch==1?A:1.;double hs=j.hs+j.hsbp*1e-4*B[i].o;
+   double px=B[i].o+r*hs,som=px,last=px;int n=1;double pk=-1e9;Uit u{};u.in=B[i].t;u.r=r;u.p0=px;u.atr=A;double unit=j.hef>0?saldo*j.hef/px:0;double stopd=j.stop>0?(j.sch==2?j.stop:j.stop*A):1e18;bool klaar=false;int64_t i0=i;double st=j.start*sc,tr=j.terug*sc,sp=j.stap*sc;
    auto fl=[&](double mid){return r*(n*(mid-r*hs)-som);};    // open resultaat in $ per ounce, alle orders samen
    auto sluit=[&](double mid,int64_t t){u.uit=t;u.px=mid-r*hs;u.pnl=fl(mid);klaar=true;};
    for(;!klaar&&i<tot;i++){auto&b=B[i];if(i>i0){if(j.tijd>0&&b.t-u.in>=j.tijd*60000-1){sluit(b.o,b.t);break;}
