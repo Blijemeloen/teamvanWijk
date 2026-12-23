@@ -1,6 +1,6 @@
 # Overdracht onderzoek Team van Wijk (voor ChatGPT / Codex of een andere assistent)
 
-Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md`, `onderzoek-vanaf-100.md` en `onderzoek-vanaf-107.md`, t/m ronde 108).
+Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md`, `onderzoek-vanaf-100.md` en `onderzoek-vanaf-107.md`, t/m ronde 109).
 
 Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
@@ -13,10 +13,11 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 - FTMO 2-Step, 10k-account, hefboom 1:100. Fase 1 +10%, fase 2 +5%. Dagverlies 5%, max verlies 10% (statisch).
   Minstens 4 handelsdagen per fase. FTMO zelf heeft geen tijdslimiet.
 - **Hoofddoel: beide fases samen binnen 90 dagen** halen in ≥ 52 van 61 verspreide starts (85%), **in elk jaar**. Beste tactiek daarvoor is **1.3**. Dit doel is nog niet gehaald (53% met hoge kosten, zwakste jaar 41%). Met een nieuwe challenge na elk verlies (hoogstens vijf, ronde 107) is het 85% samen, zwakste jaar 70%.
+  **Met de kosten die FTMO eind 2026 echt rekent** (goudspread 47–55 cent tegen 7–10 cent in de MT5-export) is 1.3 48–51% in plaats van 53% en de herstart 80% in plaats van 85% (ronde 109). Reken nieuwe voorstellen altijd ook daarmee, zie sectie 4.
   Einddoel 55/61 en elk jaar positief bij hogere kosten. Maximaal 0,90% gepland risico per trade.
   Binnen 1 jaar is **1.2** de beste (sectie 5); Cas wil dat die bewaard blijft.
 - **Geen echte handel met TVW-ORB** zonder uitdrukkelijke toestemming van Cas (23 december 2026). De EA kan alleen op een demo handelen; laat die grens staan.
-- **Niet inbouwen zonder een duidelijk ja van Cas:** 1.4, 1.4b, "1.5" (het risicoplan van ronde 103), de herstart van ronde 107, meerdere rekeningen naast elkaar, een grens per idee, weekgrens, en de proefregels K, L en SD.
+- **Niet inbouwen zonder een duidelijk ja van Cas:** 1.4, 1.4b, "1.5" (het risicoplan van ronde 103), de herstart van ronde 107, meerdere rekeningen naast elkaar, een grens per idee, weekgrens, FTMO Futures of een andere firma (ronde 109), en de proefregels K, L en SD.
 - **Rekeningtype bij FTMO: Standard, niet Swing** (ronde 107). Swing heeft te weinig hefboom voor 1.3 en sinds 17 december 2026 in sommige landen zwaardere eisen (fase 2 6%, dagverlies 3%). Oudere teksten die Swing aanraden gaan over een andere tactiek.
 - Funded: 3–4% per maand met een heel kleine kans om de account kwijt te raken.
 - Rapporteer kort, in het Nederlands, als tabel: **Jaar | Voorheen | Nieuw | Percentage**. Noem het zwakste jaar en de beperkingen.
@@ -34,6 +35,7 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 | `niveau/` | Ronde 100: forex vanaf 1971, vaak bezochte niveaus en orderblocks. Bouwt ook het geheugen voor `../forex-geheugen/` (`geheugen.cjs`, `kansen.py`, `groei.cjs`). Ronde 101: 1:3 met Fibonacci (`fibo.cjs`, `fibo.py`) |
 | `../forex-geheugen/` | Programma dat sterke niveaus en orderblocks van tien paren toont en meldt, met een live koers op pc en telefoon (alleen lezen, geen orders). Test: `node test/test.cjs` in die map |
 | `orb/` | Ronde 108: TVW-ORB, opening range breakout M15. Begin met `orb/RAPPORT.md`. Backtestmotor (`motor.cpp`), tabellen (`uitkomst/`) en een proefstand die de echte EA-code op ticks draait (`ea/`). Koersen staan niet in de repo |
+| `mini/` | Ronde 109: mini-scalps op tikken, nieuws in seconden, marktbreedte, optiestromen, losse aandelen, één leermodel over 24 markten en 1.3 op FTMO Futures. `firma.cjs` rekent 1.2 of 1.3 met de kosten van een firma. Koersen staan niet in de repo |
 | `../kantoor/` | Kantoor V27.47 met EA 2.23: tactiek 1.3 van `Snel Challenge`, plus Koers (V27.44), Controle (V27.45), live handelen zoals de test (V27.46, ronde 106) en ORB (V27.47, ronde 108: `Programma/orb*` en de losse EA `TVW-ORB.mq5`, alleen demo, standaard meekijken). `Programma/koers.cjs` start `../forex-geheugen/` als apart proces; in de zip staat dat programma in `Programma/koers/` |
 | `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en ketentests pagina → brug → nagebootste EA. Nieuw in ronde 106: `sessie-e2e.cjs` met zeven delen (`DEEL=regels`, `sessie`, `vensters`, `weigering`, `herstart`, `storing` of `signaal`). Ronde 108: `orb-e2e.cjs` (`DEEL=kantoor`, `ea` of `overgang`) en `orb-live.cjs <van> <tot>` |
 | `../tactieken/1.0 funded/`, `../tactieken/1.1 challenge/` | Oudere opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
@@ -67,6 +69,8 @@ node o2/p37f.cjs 0.7 high 4.5 365                 # bootstrap (EF/EG via omgevin
 node checks/shadow-parity.cjs "../../Beste trade strategie/Geen haast altijd slagen/Programma/Team-van-Wijk.html"   # → 76/76 gelijk
 bash checks/fund-run.sh checks/fund-e2e4.cjs      # keten-test 1.2 (Playwright nodig) → "fouten []"
 ```
+
+Kosten van een firma (ronde 109): `node mini/firma.cjs '{"r":1,"r2":0.8,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"starts":183,"D":90}' 1.45 .14 .5 6.5 hoog` geeft 63/76/136/78 (FTMO, december 2026). Volgorde: goudspread, goudcommissie, BTC-spread, BTC-commissie (bp, heen en terug), glijden `laag`, `hoog` of `x3`; een `-` als spread laat die markt op ons eigen model.
 
 Praktijk nabootsen (ronde 106): geef `p38.cjs` een `prak` mee, bijvoorbeeld `{"r":1,"r2":0.8,"cap":4.5,"ef":60,"eg":0.5,"shCap":6.428571428571429,"starts":183,"prak":{"lot":10000,"rond":0.5,"min":0.25}}`. Alle opties staan bovenaan `o2/praktijk.cjs`, alle uitkomsten in `info/ronde106-praktijk.txt`.
 
@@ -147,9 +151,11 @@ Ronde 107 (1.3, 90 dagen): na een verloren rekening meteen een nieuwe challenge,
 
 Ronde 108 (vraag van Cas): TVW-ORB, opening range breakout M15 op goud naar Tom Hougaard. 380 instellingen, 20 filters, tweede instap en 48.640 combinaties op 2007–2026. Niets haalt de eis: gemiddeld −0,027R (2007–2018), −0,051R (2019–2022) en −0,039R (2023–2026) na echte kosten. Naast 1.3 zakt de kans binnen 90 dagen van 53% naar 47–49%. Wel gebouwd zoals gevraagd (EA, kopje ORB, brein), alleen om mee te kijken. Zie `orb/RAPPORT.md`.
 
+Ronde 109 (vraag van Cas: "elk jaar 85% in 90 dagen, al zijn het mini scalps, 0,5% per dag, kijk echt overal naar"): 703 mini-scalps en een leermodel op goudtikken en de Nasdaq per minuut, dagdoel +0,5%, nieuws in de eerste seconden, marktbreedte, optiestromen (indexen, GLD, 30 aandelen), dagregels met GEX, aandelen bij FTMO en één leermodel over 24 markten. Niets haalt de eis: de voordelen zijn 0,2 tot 7 bp per trade en de spread eet ze op. 1.3 op FTMO Futures: 100/72/112/77 van 183 met één rekening, 116/145/160/117 met hoogstens vijf, dus niet beter dan de 2-Step; FTMO verbiedt daar bovendien "account rolling". Een firma met doel 8% + 5% (FundingPips): 55–57%, en na het slagen passen de regels daar slecht bij 1.3.
+
 ## 7. Volgende stap (open)
 
-**Nu (23 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. Let op vanaf welke dag V27.46 draait: trades van V27.45 weken af van de test (ronde 106). (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? (4) Voor elke aankoop bij FTMO het bestelformulier nalezen: doel fase 2 en dagverlies kunnen per land verschillen (ronde 107). (5) TVW-ORB: het brein volgt tien regels op nieuwe uitbraken; eerste oordeel per regel na 9 maanden tot ruim 2 jaar. Kijk in het kopje ORB of er iets gevalideerd is en zet de EA nooit op echt geld zonder een duidelijk ja van Cas. Het oudere plan hieronder is achterhaald door ronde 99.
+**Nu (23 december 2026):** wachten op nieuwe informatie in plaats van verder zoeken op dezelfde koersen. (1) Demo van 1.3 na 30 en 90 dagen vergelijken met ronde 96. Let op vanaf welke dag V27.46 draait: trades van V27.45 weken af van de test (ronde 106). (2) Nieuwe MT5-export na circa drie maanden: volglijst (driehoek, M15-goudtrend) beoordelen op koersen na 19 december 2026. (3) Na circa drie maanden het logboek van `../forex-geheugen/` bekijken: draaien verse orderblocks op nieuwe koersen vaker dan gewone niveaus? (4) Voor elke aankoop bij FTMO het bestelformulier nalezen: doel fase 2 en dagverlies kunnen per land verschillen (ronde 107). (5) TVW-ORB: het brein volgt tien regels op nieuwe uitbraken; eerste oordeel per regel na 9 maanden tot ruim 2 jaar. Kijk in het kopje ORB of er iets gevalideerd is en zet de EA nooit op echt geld zonder een duidelijk ja van Cas. (6) Voor een aankoop de goudspread in MT5 van die firma aflezen: onder ongeveer 26 cent werken 1.2 en 1.3 zoals getest, bij 47–55 cent (FTMO, december 2026) zakt 1.2 binnen 1 jaar in 2024 van 61 naar 44 van de 61 (ronde 109). Het oudere plan hieronder is achterhaald door ronde 99.
 
 Update ronde 24–26. Controleer beschikbaarheid met `node o2/p44.cjs`. De vijf extra markten zijn bij deze controle niet beschikbaar en blijven op verzoek buiten de simulatie. Gebruik voor de toets met vier afzonderlijke instapdagen per fase `node o2/p38.cjs '{"ef":60,"eg":0.5,"D":90,"strictDays":true}'`. Dit laat de simulatie bij vroeg doelbereik doorhandelen tot beide eisen tegelijk gelden. De originele instellingen en de geleverde tactieken zijn ongewijzigd. De BTC-impuls uit ronde 25–26 is afgewezen.
 
