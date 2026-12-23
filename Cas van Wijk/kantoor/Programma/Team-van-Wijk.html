@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.46</title>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10161d"><meta name="description" content="Het interactieve AI-tradingkantoor van Team van Wijk voor forex en goud."><title>Team van Wijk · V27.47</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <style>@font-face {
   font-family: Inter;
@@ -1454,6 +1454,7 @@ fieldset legend{margin-bottom:4px}
 <header class="topbar"><div class="topinner"><button class="brand" data-act="home" aria-label="Team van Wijk, overzicht"><span class="brandmark"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m5 11 7 16 6-12 5 9 8-17h-6l-3 8-5-9-5 12-3-7z" fill="currentColor"/></svg></span><span><strong>Team van Wijk</strong><small>TRADING OPERATIONS</small></span></button><nav class="mainnav" aria-label="Hoofdnavigatie">
   <button type="button" data-act="home" data-key="overview" data-nav="overview">Overzicht</button>
   <button type="button" data-act="koers" data-key="koers" data-nav="koers">Koers</button>
+  <button type="button" data-act="orb" data-key="orb" data-nav="orb">ORB</button>
   <button type="button" data-act="section" data-key="market" data-nav="market">Markt</button>
   <button type="button" data-act="section" data-key="results" data-nav="results">Resultaten</button>
   <button type="button" data-act="section" data-key="funded" data-nav="funded">Funded</button>
@@ -3624,6 +3625,7 @@ function nav(page) {
     ],
     team: ["Je team", "Beheer de specialisten op de kantoorvloer."],
     koers: ["Koers", "De live koers met het geheugen erin."],
+    orb: ["Opening Range Breakout", "TVW-ORB op goud: live, onderzoek en brein. Alleen voor demo."],
     hulp: ["Controle", "Demo-meter, noodstop, nieuwsagenda en controle van je verbinding."],
   };
   id("pagetitle").textContent = heads[page][0];
@@ -10643,9 +10645,9 @@ function tvwTradeR(x){
 function tvwLearnRows(account){
   const rows=tvwLearning.filter(x=>Number.isFinite(x.pnl)&&x.market&&x.strategy&&(!account||x.account===account));
   // Without a known risk amount the usual loss of such trades counts as 1R. Fewer than three losses: only +1R or -1R.
-  const losses=rows.filter(x=>!Number.isFinite(x.r)&&x.pnl<0).map(x=>-x.pnl).sort((a,b)=>a-b);
+  const losses=rows.filter(x=>!x.orb&&!Number.isFinite(x.r)&&x.pnl<0).map(x=>-x.pnl).sort((a,b)=>a-b);
   const usual=losses.length>=3?losses[Math.floor(losses.length/2)]:0;
-  const guess=x=>usual>0?Math.max(-3,Math.min(5,Math.round(x.pnl/usual*100)/100)):Math.sign(x.pnl);
+  const guess=x=>usual>0&&!x.orb?Math.max(-3,Math.min(5,Math.round(x.pnl/usual*100)/100)):Math.sign(x.pnl);
   return rows.map(x=>({...x,R:Number.isFinite(x.r)?x.r:guess(x),estimated:!Number.isFinite(x.r),end:Number.isFinite(x.closedAt)?x.closedAt:x.at}))
     .sort((a,b)=>a.end-b.end);
 }
@@ -10688,7 +10690,7 @@ function tvwLearnState(account=tvwTerminal?.account,at=Date.now()){
     groups.push({key,market:all[0].market,strategy:all[0].strategy,...s,status,until,rows:all});
     rules.push(...tvwLearnPatterns(all.slice(-30).filter(x=>x.ctx),key,4,3,3,at,"vermijd","proef"));
   }
-  const pool=rows.filter(x=>x.end>(tvwLearnReset["*"]||0)&&x.ctx).slice(-60);
+  const pool=rows.filter(x=>!x.orb&&x.end>(tvwLearnReset["*"]||0)&&x.ctx).slice(-60);
   rules.push(...tvwLearnPatterns(pool,"*",6,6,4,at,"voorzichtig",null));
   return {groups,rules,rows};
 }
@@ -10707,7 +10709,7 @@ function tvwLearnCheck(market,strategy,ctx,state){
 const tvwLearnWatch=name=>tvwFundParts.includes(name)&&!tvwSettings.leerVast;
 function tvwLossAnalysis(x,rows=[],rules=[]){
   const notes=[], ctx=x.ctx||{};
-  for(const r of rules.filter(r=>(r.scope==="*"||r.scope===x.market+"|"+x.strategy)&&ctx[r.feature]===r.value))
+  for(const r of rules.filter(r=>(r.scope==="*"&&!x.orb||r.scope===x.market+"|"+x.strategy)&&ctx[r.feature]===r.value))
     notes.push("Hoort bij een terugkerend verliespatroon"+(r.scope==="*"?" over al je trades":"")+": "+tvwLearnPhrase[r.feature](r.value)+".");
   if(ctx.trend==="Tegen de D1-trend")notes.push("Tegen de D1-trend in.");
   if(ctx.news==="Nieuws in aantocht")notes.push("Nieuws in aantocht.");
@@ -10717,7 +10719,7 @@ function tvwLossAnalysis(x,rows=[],rules=[]){
   if(Number.isFinite(x.r)&&x.r<-1.25)notes.push("Verlies groter dan gepland ("+tvwR(x.r)+"): slippage, koersgat of kosten.");
   if(x.exitReason&&!["Stop-loss","Take-profit"].includes(x.exitReason))notes.push("Gesloten via: "+x.exitReason+".");
   const end=Number.isFinite(x.end)?x.end:x.closedAt||x.at, day=tvwDayKey(end);
-  const before=rows.filter(y=>y.id!==x.id&&y.end<end&&y.R<0&&tvwDayKey(y.end)===day).length;
+  const before=rows.filter(y=>y.id!==x.id&&!y.orb===!x.orb&&y.end<end&&y.R<0&&tvwDayKey(y.end)===day).length;
   if(before>=2)notes.push("Al "+before+" verliezen eerder die dag: kans op doorhandelen na verlies.");
   if(!notes.length)notes.push(x.exitReason==="Stop-loss"?"Stop geraakt zonder duidelijk patroon: past bij normaal verlies.":"Geen duidelijk patroon gevonden.");
   return notes;
@@ -10770,6 +10772,9 @@ async function tvwLearnClosed(terminal){
 // Manual MT5 trades: the office cannot stop them, but it learns from them and warns.
 let tvwManualOpen={},tvwManualSig="",tvwManualWarnings=[];
 const tvwManual="Handmatig";
+// V27.47: trades van de aparte EA TVW-ORB heten naar hun sessie. Ze tellen apart, zodat ze niets veranderen aan het oordeel over de andere tactieken.
+const tvwOrbTrade=x=>{const m=String(x.brokerComment||"").match(/^TVW-ORB (AZI|LON|NYK|BRS)\b/);return m?"TVW-ORB "+{AZI:"Azië",LON:"Londen",NYK:"New York",BRS:"aandelenopening"}[m[1]]:"";};
+const tvwLearnCap=rows=>{let orb=0,rest=0;return rows.filter(x=>x.orb?++orb<=100:++rest<=400);};
 function tvwHex32(text){
   let out="";
   for(let seed=1;seed<=4;seed++){
@@ -10812,8 +10817,9 @@ async function tvwLearnManual(portfolio){
     const key=account+":"+p.id;
     let rec=tvwManualOpen[key];
     if(!rec){
-      rec=tvwManualOpen[key]={market:String(p.market).slice(0,50),side:p.side,opened:p.opened,ctx:tvwManualContext(p)};changed=true;
-      if(now-p.opened<900000)tvwManualWarn(account,rec.market,rec.ctx);
+      const orb=tvwOrbTrade(p);
+      rec=tvwManualOpen[key]={market:String(p.market).slice(0,50),side:p.side,opened:p.opened,ctx:tvwManualContext(p),...(orb?{orb}:{})};changed=true;
+      if(!orb&&now-p.opened<900000)tvwManualWarn(account,rec.market,rec.ctx);
     }
     // The first stop that MT5 shows is the planned risk. A later, moved stop does not change it.
     if(!(rec.riskMoney>0)&&p.sl>0&&p.slMoney<0){rec.riskMoney=Math.round(-p.slMoney*100)/100;rec.sl=p.sl;changed=true;}
@@ -10822,13 +10828,13 @@ async function tvwLearnManual(portfolio){
     const id=String(c.id),key=account+":"+id;
     if(!/^\d+$/.test(id)||tvwIsOffice(c,account)||!(c.closed>0)||!Number.isFinite(c.pnl))continue;
     if(tvwLearning.some(x=>x.manual&&x.account===account&&x.position===id))continue;
-    const rec=tvwManualOpen[key];
-    const x={id:tvwHex32(key),market:String(c.market).slice(0,50),strategy:tvwManual,account,at:c.opened>0?c.opened:c.closed,closedAt:c.closed,
+    const rec=tvwManualOpen[key], orb=rec?.orb||tvwOrbTrade(c);
+    const x={id:tvwHex32(key),market:String(c.market).slice(0,50),strategy:orb||tvwManual,...(orb?{orb:true}:{}),account,at:c.opened>0?c.opened:c.closed,closedAt:c.closed,
       opened:c.opened>0?c.opened:null,position:id,side:c.side,pnl:c.pnl,riskMoney:rec?.riskMoney>0?rec.riskMoney:null,entry:c.entry,stop:rec?.sl||null,
       fill:c.entry,exit:c.exit,exitReason:c.exitReason?String(c.exitReason).slice(0,40):"",ctx:rec?.ctx||tvwManualContext(c),manual:true,checked:true};
     const r=tvwTradeR(x);
     if(Number.isFinite(r))x.r=r;
-    tvwLearning=[x,...tvwLearning].slice(0,400);
+    tvwLearning=tvwLearnCap([x,...tvwLearning]);
     delete tvwManualOpen[key];changed=true;
   }
   const open=new Set(portfolio.positions.map(p=>account+":"+p.id));
@@ -10844,14 +10850,14 @@ function tvwLearnPanel(){
     tvwLearnReset={...tvwLearnReset,[key]:Date.now()};await tvwDoc("leer-reset",tvwLearnReset);tvwRefresh("live");
   });
   const watch=tvwFundParts.some(tvwLearnWatch);
-  const rule=r=>node("p",{class:"small"},(r.scope.endsWith("|"+tvwManual)||tvwLearnWatch(r.scope.split("|")[1])?"Let op ":r.action==="vermijd"?"Geen instap ":"Half risico ")+tvwLearnPhrase[r.feature](r.value)+(r.until?" tot "+tvwLearnDate(r.until):"")+
+  const rule=r=>node("p",{class:"small"},(r.scope.endsWith("|"+tvwManual)||r.scope.includes("|TVW-ORB ")||tvwLearnWatch(r.scope.split("|")[1])?"Let op ":r.action==="vermijd"?"Geen instap ":"Half risico ")+tvwLearnPhrase[r.feature](r.value)+(r.until?" tot "+tvwLearnDate(r.until):"")+
     " · "+r.n+" trades, samen "+tvwR(r.sum)+" · andere trades gemiddeld "+tvwR(r.restAvg));
   const general=state.rules.filter(r=>r.scope==="*"), losses=state.rows.filter(x=>x.R<0).slice(-8).reverse();
   return node("details",{class:"tvw-tile"},node("summary",{},"Leren van trades · "+state.rows.length+" gesloten"),
     node("p",{class:"small"},"Elke gesloten order van dit kantoor wordt gemeten in R: het resultaat gedeeld door het geplande risico. Na zes trades volgt een oordeel per markt en strategie over de laatste twintig. "+
       "Bij een duidelijk verliespatroon pauzeert het kantoor 14 dagen na het laatste verlies en gaat daarna verder met half risico. Verliest een strategie steeds in dezelfde sessie, trendrichting, dag of richting, dan slaat het kantoor die situatie 30 dagen over. "+
       "Het team krijgt dit trackrecord mee bij elke beoordeling. "+
-      "Je handmatige MT5-trades tellen mee als Handmatig, ook trades van andere EA's. Het kantoor kan die niet tegenhouden, maar waarschuwt bij een nieuwe trade in een situatie waarin je vaker verliest. "+
+      "Trades van de EA TVW-ORB staan apart per sessie en veranderen niets aan de andere tactieken. Je handmatige MT5-trades tellen mee als Handmatig, ook trades van andere EA's. Het kantoor kan die niet tegenhouden, maar waarschuwt bij een nieuwe trade in een situatie waarin je vaker verliest. "+
       "Hun risico is de eerste stop-loss die het kantoor ziet terwijl de trade openstaat. Zonder stop telt je gebruikelijke verlies als 1R (≈). Patronen over alle trades samen geven het kantoor half risico."),
     node("label",{class:"check"},node("input",{type:"checkbox",checked:!watch,onchange:async e=>{tvwSettings.leerVast=e.target.checked;await tvwDoc("eigen",tvwSettings);tvwRefresh("live");}}),"Ook laten ingrijpen bij de tactieken 1.0 tot en met 1.3"),
     node("p",{class:"small"},"Standaard uit. Bij 1.0 tot en met 1.3 leert het kantoor wel mee, maar het houdt geen trades tegen. In de test slaagde 1.3 met ingrijpen in 40% van de starts binnen 90 dagen en zonder ingrijpen in 53%."),
@@ -10859,7 +10865,7 @@ function tvwLearnPanel(){
     ...tvwManualWarnings.map(w=>node("p",{class:"small"},tvwFormat(w.at)+" · "+w.text)),
     !state.rows.length&&node("p",{class:"small"},"Nog geen gesloten orders van dit kantoor op deze rekening."),
     ...state.groups.map(g=>node("section",{class:"tvw-tile"},
-      node("strong",{},g.market+" · "+g.strategy+" · "+(g.strategy===tvwManual?manualBadge[g.status]:tvwLearnWatch(g.strategy)?"Kijkt alleen mee"+(g.status==="pauze"||g.status==="proef"?" · verliespatroon":""):badge[g.status]+(g.until?" tot "+tvwLearnDate(g.until):""))),
+      node("strong",{},g.market+" · "+g.strategy+" · "+(g.strategy===tvwManual?manualBadge[g.status]:g.strategy.startsWith("TVW-ORB ")||tvwLearnWatch(g.strategy)?"Kijkt alleen mee"+(g.status==="pauze"||g.status==="proef"?" · verliespatroon":""):badge[g.status]+(g.until?" tot "+tvwLearnDate(g.until):""))),
       node("p",{class:"small"},g.n+" recente trades · "+g.wins+" winst · "+g.losses+" verlies · gemiddeld "+tvwR(g.avg)+" · samen "+tvwR(g.sum)+
         (g.status==="lerend"?" · nog "+(6-g.n)+" nodig voor een oordeel":"")),
       ...state.rules.filter(r=>r.scope===g.key).map(rule),
@@ -11402,7 +11408,7 @@ async function tvwPlace(result, mode, source, risk, account, jobId, sessionId, m
   const equity=+account.equity;
   tvwLearning=[{id:queued.id,market:result.market,strategy:result.strategy,account:account.account,at:Date.now(),side:result.direction,risk:payload.risk,
     riskMoney:equity>0?Math.round(equity*(lot.real||payload.risk))/100:null,entry:result.entry,stop:result.stop,target:result.target,rr:result.rr,source,
-    ctx:result.learnCtx||tvwTradeContext(result)},...tvwLearning].slice(0,400);
+    ctx:result.learnCtx||tvwTradeContext(result)},...tvwLearning];tvwLearning=tvwLearnCap(tvwLearning);
   await tvwDoc("brug-orders",tvwLearning);
   return queued;
 }
@@ -12281,7 +12287,7 @@ afterBoot=async()=>{
     tvwResultSets=results.filter(set=>set&&Array.isArray(set.rows)).slice(0,8);
     if(!tvwLocal&&tvwResultSets.length)tvwResultSource=tvwResultSets[0].account+":"+tvwResultSets[0].currency;
   }
-  if(Array.isArray(learning))tvwLearning=learning.filter(x=>x&&/^[a-f0-9]{32}$/.test(x.id)).slice(0,400);
+  if(Array.isArray(learning))tvwLearning=tvwLearnCap(learning.filter(x=>x&&/^[a-f0-9]{32}$/.test(x.id)));
   if(settings&&Array.isArray(settings.markets)){
     tvwSettings={...tvwSettings,...settings,markets:settings.markets.filter(m=>tvwAll.includes(m))};
     tvwSettings.risk=Math.max(.1,Math.min(tvwMaxRisk,+tvwSettings.risk||.6));
@@ -13733,6 +13739,8 @@ if(tvwLocal&&tvwRequestedTab==="verbinding"){
 }
 boot();</script>
 <script src="./hulp.js"></script>
+<script src="./orb.js"></script>
+<script src="./orb-onderzoek.js"></script>
 
 <script type="text/plain" id="third-party-licenses">
 Three.js r128
