@@ -327,3 +327,94 @@ Geen van de 12 komt boven de snelle versie zoals hij nu is.
 - De controle op 2023–2026 is niet gedaan, want niets haalde de eis. Ronde 80 gaf daar met 1.3 al 26/27/50/14 van 61 (2-Step toen 25/27/51/26). De motor geeft die vier getallen nog precies zo, en `een:[0,0]` geeft dezelfde uitkomst als zonder die optie.
 - **Conclusie ronde 119:** blijf bij de 2-Step. De 1-Step lijkt korter, maar is voor onze tactieken moeilijker.
 - **Narekenen:** `"one":true` (één challenge) en `"poging":{"K":2,"b":1.25,"een":[0,1]}` (welke poging een 1-Step is) in `o2/p38.cjs`; `trail` 0 = rem vanaf het startsaldo.
+
+## Ronde 120 — "Verbeter 1.3 strategie": geldstromen die moeten handelen (23 december 2026)
+
+**Waarom dit.** Filters op de eigen trades van 1.3 voegen niets toe (ronde 117). Wat 1.3 echt beter kan maken, is een tweede bron van winst die niet van een stijgende goudprijs of bitcoin afhangt. Deze ronde kijkt naar partijen die op vaste momenten moeten handelen, plus het renteverschil tussen landen. Alle vier zijn nieuw in dit onderzoek.
+
+**Opzet, vastgelegd vóór de uitkomsten.** Koersen: OANDA (ronde 99), kosten en nachtrente van FTMO uit `breed/markt.py`. Kiezen op 2007–2014 en 2015–2022; 2023–2026 blijft dicht tot een versie de eis haalt.
+- **A. Pensioenfondsen zetten hun mix van 60% aandelen en 40% obligaties terug** (Harvey, Mazzoleni en Melone, 2025: na een aandelenrally verkopen ze, en de volgende dag daalt de beurs gemiddeld 0,17%). Het artikel zelf was niet leesbaar; dit is een eigen nabouw uit de openbare samenvatting. Mix uit US500 en de tienjarige Amerikaanse lening. Positie tegengesteld aan de afwijking van 60%, in keren de spreiding van het laatste jaar, hoogstens 2, een dag vasthouden, gelijk over US500, US100, US30 en US2000.
+  - *A1:* afwijking sinds de laatste terugzet, gemiddeld over grenzen van 0,5, 1, 1,5, 2 en 2,5 procentpunt. *A2:* afwijking sinds de vorige maandwissel, alleen in de laatste 5 handelsdagen. *A3:* de tegenbeweging in de eerste 5 dagen van de nieuwe maand. *A4:* A1 en A2 samen.
+  - Buren: grenzen half zo groot en twee keer zo groot; 3 en 7 dagen.
+- **B. Valuta-afdekking op de laatste handelsdag van de maand** (Melvin en Prins, 2015): is de beurs van een land die maand meer gestegen dan die van Amerika, dan verkopen beleggers die munt vóór de fixing van 16.00 uur in Londen. EURUSD, GBPUSD, USDJPY en AUDUSD. *B1:* van het slot op de voorlaatste dag tot 16.00 uur Londen, alleen de richting. *B2:* idem, met de grootte van het verschil. *B3 en B4:* de tegenbeweging in de 24 uur daarna. Buren: vanaf 8.00 uur Londen, en een dag eerder.
+- **C. Renteverschil** (kopen wat veel rente geeft, verkopen wat weinig geeft), met de officiële rentes van centrale banken (BIS) en 1% per jaar opslag per kant bij FTMO. Acht munten. *C1:* de drie hoogste tegen de drie laagste, elke maand opnieuw. *C2:* de vijf paren met het meeste renteverschil per beweeglijkheid. *C3:* C1, maar alleen munten die de laatste 3 maanden dezelfde kant op gaan. Buren: twee tegen twee, en elke week.
+- **D. Een andere markt als bevestiging van de eigen trades van 1.3.** *D1:* BTC-trend alleen als de US100 boven zijn gemiddelde van 20 dagen staat. *D2:* alleen als de US100 over 5 dagen steeg. *D3:* goudtrend alleen als zilver in de laatste 24 uur ook op zijn hoogste punt van 48 uur stond. Buren: 10 en 50 dagen, 3 en 10 dagen, 12 en 48 uur.
+- **Eis A–C:** Sharpe na kosten minstens 0,5 in béide oude helften, en minstens de helft van de buren positief in beide helften. **Eis D:** het onderdeel per trade minstens 0,15 Sharpe beter in beide helften (BTC: 2018–2020 en 2021–2022), en de buren ook beter.
+- **Daarna** naast 1.3 en 1.3 Plus op de rekening van 2018–2022: minstens 30 van 1.830 meer geslaagd en hoogstens 2 procentpunt meer rekeningen kwijt. Dan één controle op 2023–2026: som van de vier metingen minstens 40 hoger, geen meting per jaar meer dan 9 lager, zwakste jaar bij FTMO niet lager.
+- Elf hoofdversies in A–C: de kans dat er één door toeval in beide helften 0,5 haalt is ongeveer 1 op 15. Daarom de buren en de controle erbij.
+
+**Uitkomst A–C op de oude jaren** (Sharpe na kosten, 2007–2014 / 2015–2022, eis 0,5 / 0,5)
+
+| Regel | Hoofdversie | Buren |
+|---|---|---|
+| A1 pensioenfondsen, grens | +0,56 / +0,24 | half +0,44 / −0,03; dubbel −0,03 / −0,02 |
+| A2 laatste 5 dagen van de maand | +0,59 / +0,45 | 3 dagen +0,55 / +0,45; 7 dagen +0,55 / +0,18 |
+| A3 eerste 5 dagen, tegenbeweging | +0,56 / −0,51 | +0,85 / −0,68; +0,56 / −0,57 |
+| A4 A1 en A2 samen | +0,70 / +0,37 | |
+| B1, B2 vóór de fixing | −0,46 / −0,35; −0,22 / −0,36 | rond 0 of negatief |
+| B3 24 uur erna, richting | +0,71 / +0,27 | |
+| **B4 24 uur erna, grootte** | **+0,81 / +0,70** | |
+| C1, C2, C3 renteverschil | −0,20 / −0,40; −0,04 / −0,51; +0,16 / −0,42 | geen enkele positief in beide helften |
+
+A en C vallen af (A2 komt met 0,45 net tekort). Alleen B4 haalt de eis. Twijfel: het deel vóór de fixing doet het omgekeerde van wat het artikel zegt, dus B4 is misschien geen tegenbeweging maar toeval. Voor B4 waren nog geen eigen buren vastgelegd.
+
+**Extra toets voor B4, vastgelegd vóór de uitkomst, alleen op de oude jaren.** B4 gaat door als minstens vier van deze vijf kloppen: (1) vasthouden 12, 48 en 72 uur: minstens twee van de drie met Sharpe 0,3 of meer in beide helften; (2) een uur later instappen: 0,5 of meer in beide helften; (3) andere paren (EURJPY, GBPJPY, EURGBP met het verschil tussen hun eigen beurzen): positief in beide helften; (4) met telkens één van de vier paren weg: altijd positief in beide helften; (5) dezelfde regel op vier gewone momenten in de maand (na handelsdag 5, 10, 15 en 20 om 16.00 uur Londen): gemiddeld hoogstens half zo goed.
+
+**Uitkomst extra toets B4** (2007–2014 / 2015–2022): (1) 12, 48 en 72 uur +0,78 / +0,57, +0,58 / +0,78, +0,88 / +1,00: goed. (2) een uur later +0,29 / +0,66: **niet goed**. (3) andere paren −0,11 / +0,53: **niet goed**. (4) zonder één paar altijd positief: goed. (5) gewone momenten gemiddeld +0,09 / −0,34: goed. Drie van de vijf, vier waren nodig: **B4 afgewezen.**
+
+**Uitkomst D** (verschil in Sharpe met nu; goud nu 0,43 / 0,16, BTC nu 1,52 / −0,43; eis +0,15 / +0,15)
+
+| Voorwaarde | Verschil | Buren |
+|---|---|---|
+| D1 BTC als US100 boven 20 dagen staat | +0,09 / +0,05 | 10 dagen +0,04 / +0,49; 50 dagen −0,01 / −0,12 |
+| D2 BTC als US100 over 5 dagen steeg | −0,14 / +0,13 | 3 dagen −0,22 / +0,06; 10 dagen +0,10 / +0,48 |
+| D3 goud als zilver in 24 uur meedeed | −0,39 / −0,15 | 12 uur −0,37 / −0,04; 48 uur −0,18 / −0,07 |
+| tegendeel van D3: zilver deed juist niet mee | +0,08 / +0,09 | |
+
+**D afgewezen.** Opvallend: een gouduitbraak waar zilver ook meedoet is juist slechter.
+
+**Stap E: twee bijna-treffers toch op de rekening** (afwijking van het plan, vastgelegd vóór de uitkomst). Los haalden ze de eis niet, dus de kans op toeval is groter. Daarom blijven de eisen voor rekening en controle precies gelijk, en telt alleen 2023–2026 als bewijs: dat heeft voor deze onderdelen nog niemand gezien.
+- *E1:* BTC-trend alleen als de US100 hoger staat dan 10 handelsdagen terug (buur: boven zijn gemiddelde van 10 dagen).
+- *E2:* geldstromen rond de maandwissel naast 1.3 Plus: A2 (indexen, laatste 5 dagen, 0,5% beweging per dag bij een gewone afwijking) plus B4 (valuta, 24 uur na de fixing, vier paren van 0,25%). Buren: half en anderhalf keer zo groot, alleen A2, alleen B4. Met de rem van 1.3. De dagwinst wordt om middernacht bijgeboekt; verlies binnen de dag telt dus nog niet mee en dat is te gunstig. Haalt E2 de eis, dan eerst echte trades met stop namaken.
+- *E3:* E1 en E2 samen.
+- **Eis:** 2018–2022 minstens 402 van 1.830 (1.3 Plus: 372) en hoogstens 2 procentpunt meer kwijt, en de buren ook boven 372. Dan één controle op 2023–2026 met de eisen van hierboven.
+
+**Uitkomst E op 2018–2022** (van 1.830; FTMO + eigen broker)
+
+| Versie | Geslaagd | Kwijt | Buren |
+|---|---|---|---|
+| 1.3 Plus | 372 | 0,3% | |
+| E1 BTC alleen als US100 over 10 dagen steeg | 413 | 0,8% | boven gemiddelde van 10 dagen: **356** |
+| E2 geldstromen maandwissel erbij | 421 | 0,1% | half 405, anderhalf 416, alleen B4 426, alleen A2 **367** |
+| E3 E1 en E2 samen | 460 | 0,7% | |
+
+**Volgens het plan afgewezen:** bij E1 en bij E2 ligt één buur onder 372. De winst van E2 komt van B4, en die viel hierboven al af.
+
+**Kijkje op 2023–2026, vastgelegd vóór het bekijken.** E kan niet meer slagen. Toch één keer meten, puur om te weten of deze weg dicht kan: de losse reeksen A2 en B4, en de rekening met E1, E2, E3 en alleen B4. Zijn ze slecht, dan is de weg dicht. Zijn ze goed, dan gaan ze hoogstens op de volglijst voor koersen van na 19 december 2026, want de keuze is dan niet zuiver meer.
+
+### Uitkomst ronde 120: niets beter dan 1.3 en 1.3 Plus
+
+**Losse reeksen** (Sharpe na kosten)
+
+| Regel | 2007–2014 | 2015–2022 | 2023–2026 |
+|---|---|---|---|
+| B4 valuta, 24 uur na de fixing | +0,81 | +0,70 | **−0,95** |
+| A2 indexen, laatste 5 dagen van de maand | +0,59 | +0,45 | +0,24 |
+
+**Rekening op 2023–2026** (van 183 starts per jaar, FTMO-kosten)
+
+| Versie | 2023 | 2024 | 2025 | 2026 | Samen |
+|---|---|---|---|---|---|
+| 1.3 Plus | 65 | 84 | 120 | 72 | 341 |
+| E1 BTC alleen als US100 over 10 dagen steeg | 69 | **62** | 148 | 82 | 361 |
+| E2 geldstromen erbij | 59 | 84 | 131 | 67 | 341 |
+| alleen B4 erbij | 68 | 85 | 123 | 68 | 344 |
+| E3 E1 en E2 samen | 60 | 60 | 148 | 70 | 338 |
+
+- **Geldstromen: weg dicht.** B4 zakt van +0,81 / +0,70 naar −0,95. De extra toets met vijf punten hield hem vooraf al tegen.
+- **E1:** 20 hoger samen, maar 22 lager in 2024 en een buur die op de oude jaren zakt. Afgewezen; hoogstens op de volglijst voor koersen van na 19 december 2026.
+- **Renteverschil:** in 2023–2026 +0,28 tot +0,57 (drie hoofdversies: +0,28, +0,57, +0,07), maar in de oude jaren negatief. Eén goede periode is geen bewijs. Bij dit kijkje zijn per ongeluk alle regels A–C afgedrukt en niet alleen A2 en B4. Voor A, B en C is 2023–2026 daarna dus niet meer ongezien.
+- **Goud zonder zilver:** een gouduitbraak waar zilver ook meedoet is slechter in beide oude helften. Het verschil (+0,08 / +0,09) is te klein om iets mee te doen.
+- **Niet volledig:** het artikel van Harvey was niet leesbaar, dus A is een eigen nabouw. De andere drie metingen (eigen broker, OANDA, extra glijden) zijn niet gedraaid, want niets haalde de eis.
+
+**Opnieuw maken:** `python3 -B mini/stromen.py <npz ronde 99> <rente.csv> [nieuw]`, `python3 -B mini/fixing.py <npz> [nieuw]`, `python3 -B mini/bevestig.py <npz> <map zilver per uur> <uit>`. Rekening: opties `poort` en `stroom` in `o2/p38.cjs`. Zonder die opties geeft 1.3 nog steeds 68/76/137/80 en 1.3 Plus 65/84/120/72. Rentes: BIS, bestand WS_CBPOL. Ruwe koersen en rentes staan niet in GitHub.
