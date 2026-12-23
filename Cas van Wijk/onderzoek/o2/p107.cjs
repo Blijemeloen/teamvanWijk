@@ -8,7 +8,7 @@ const fs=require('fs'),{donH}=require('./stratH.cjs'),DAY=864e5,HR=36e5;
 function meter({max,hef,weiger}={}){const I=new Map(),T={diep:[],marge:0,nee:0},sl=(mi,d)=>mi*2+(d>0?1:0),leeft=(q,t)=>q&&(q.open>0||q.laatst+HR>t);
  const som=(q,prijs)=>q.ps.reduce((s,p)=>s+p.net+p.u*((p.tc!=null?p.close:prijs(p))-p.e)*p.d,0);
  return {T,past(waarde,naam,pos,bal,markets,koers){if(!weiger)return true;const eq=bal+pos.reduce((s,p)=>s+p.u*(koers(p)-p.e)*p.d,0),m=waarde/hef[naam]+pos.reduce((s,p)=>s+p.u*koers(p)/hef[markets[p.m].name],0);if(m<=eq)return true;T.nee++;return false},
-  ruimte(mi,d,t,rk){if(!max)return rk;const q=I.get(sl(mi,d)),r=max+(leeft(q,t)?som(q,p=>p.sl):0);return r<rk*.25?0:Math.min(rk,r)},
+  ruimte(mi,d,t,rk){if(!max)return rk;const q=I.get(sl(mi,d)),r=max+(leeft(q,t)?som(q,p=>p.sl):0);T.over=r;return r<rk*.25?0:Math.min(rk,r)},
   open(p,mi,t){const k=sl(mi,p.d);let q=I.get(k);if(!leeft(q,t)){q={ps:[],laag:0,open:0,laatst:0};I.set(k,q);T.diep.push(q)}q.ps.push(p);q.open++},
   bar(t,pos,slechtst,vermogen,markets,koers){for(const q of I.values()){if(!leeft(q,t))continue;let n=0;for(const p of q.ps)if(p.tc!=null)q.laatst=Math.max(q.laatst,p.tc);else n++;q.open=n;q.laag=Math.min(q.laag,som(q,slechtst))}
    if(hef&&pos.length)T.marge=Math.max(T.marge,pos.reduce((s,p)=>s+p.u*koers(p)/hef[markets[p.m].name],0)/vermogen)},

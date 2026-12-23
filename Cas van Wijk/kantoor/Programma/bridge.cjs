@@ -20,6 +20,7 @@ const files={
   '/goudtest':['goudtest.html','text/html; charset=utf-8'],
   '/Team-van-Wijk.html':['Team-van-Wijk.html','text/html; charset=utf-8'],
   '/hulp.js':['hulp.js','text/javascript; charset=utf-8'],
+  '/snel.js':['snel.js','text/javascript; charset=utf-8'],
   '/orb.js':['orb.js','text/javascript; charset=utf-8'],
   '/orb-onderzoek.js':['orb-onderzoek.js','text/javascript; charset=utf-8'],
   '/orb-dossier.json':['orb-dossier.json','text/plain; charset=utf-8'],
@@ -38,13 +39,13 @@ const chatgpt=chatgptStudy({origin,home:process.env.LOCALAPPDATA||appdata});
 const claude=claudeStudy({home:process.env.LOCALAPPDATA||appdata});
 const koers=koersdeel(origin);
 const orb=orbdeel({root,status,optionalRead,writeAtomic});
-const hulp=hulpdeel({root,versie:'V27.48',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
+const hulp=hulpdeel({root,versie:'V27.49',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
   agenda,agendaStand:()=>({at:agendaMemo?.at||0,fout:agendaFout}),sessie:()=>active,
   // Noodstop: haal orders terug die MT5 nog niet heeft opgepakt.
   annuleer:async()=>{let geannuleerd=0,opgepakt=0;for(const id of [...queued.keys()])await cancel(id).then(()=>geannuleerd++,()=>opgepakt++);return {geannuleerd,opgepakt};}});
 const tickerId=/^[a-f0-9]{32}$/;
-// V27.48: de rustige trend is alleen voor een demorekening. De brug weigert hem op een rekening met echt geld, ook als de pagina dat niet doet.
-const alleenDemo=(namen,t)=>{if(!t.demo&&namen.some(x=>String(x).startsWith('Rustige trend')))throw Error('De rustige trend werkt alleen op een demorekening. Deze rekening is met echt geld.');};
+// V27.48 en V27.49: de rustige trend en de snelle versie zijn alleen voor een demorekening. De brug weigert ze op een rekening met echt geld, ook als de pagina dat niet doet.
+const alleenDemo=(namen,t)=>{if(!t.demo)for(const naam of ['Rustige trend','Snelle versie'])if(namen.some(x=>String(x).startsWith(naam)))throw Error('De '+naam.toLowerCase()+' werkt alleen op een demorekening. Deze rekening is met echt geld.');};
 const kPath=(...a)=>path.join(root,...a);
 async function optionalRead(...parts){
   try{return await fs.readFile(kPath(...parts),'utf8');}
@@ -393,7 +394,7 @@ async function submit(o){
     // Geteste dag- en uurtactieken controleren in het kantoor zelf per tactiek (een uur-trade mag naast de dag-trend lopen). Goud niet: dat blijft één order per markt per sessie.
     const ownCheck=['Portefeuille: goud + crypto-trend + index-dip','Crypto-uur-uitbraak: 96-uurs hoog BTC/ETH','Crypto-trend: 20-daagse uitbraak BTC/ETH','Index-dip: RSI2 boven 200-daags US500/NAS100'].includes(strategy)&&['BTCUSD','ETHUSD','US500','NAS100'].includes(market);
     // Funded-portefeuille (V27.41): goud-trend bouwt tot 4 posities op en het Azië-signaal loopt ernaast; het kantoor telt per tactiek.
-    const fundCheck=['Funded goud-trend: 48-uurs uitbraak (long)','Funded goud-Azië: signaal 02:00 UTC (adaptief)','Funded BTC-trend: 96-uurs uitbraak (long)','Rustige trend goud: 48-uurs uitbraak met ruime stop (long)','Rustige trend BTC: 144-uurs uitbraak met ruime stop (long)'].includes(strategy)&&['XAUUSD','BTCUSD'].includes(market);
+    const fundCheck=['Funded goud-trend: 48-uurs uitbraak (long)','Funded goud-Azië: signaal 02:00 UTC (adaptief)','Funded BTC-trend: 96-uurs uitbraak (long)','Rustige trend goud: 48-uurs uitbraak met ruime stop (long)','Rustige trend BTC: 144-uurs uitbraak met ruime stop (long)','Snelle versie goud-trend: 48-uurs uitbraak (long)','Snelle versie goud-Azië: signaal 02:00 UTC (adaptief)','Snelle versie BTC-trend: 96-uurs uitbraak (long)'].includes(strategy)&&['XAUUSD','BTCUSD'].includes(market);
     if(!active.repeat&&!ownCheck&&!fundCheck&&(t.positions.includes(market)||sessionOrders.some((x,i)=>x.market===market&&['accepted','queued','unknown'].includes(states[i].state))))throw Error('Een order voor deze markt bestaat al in de sessie.');
     const positions=new Set(taken.map(x=>x.position).filter(Boolean).map(String));
     if(t.closed.filter(x=>positions.has(String(x.position))&&x.pnl<0).length>=active.losses)throw Error('Verlieslimiet van de sessie bereikt.');
@@ -689,11 +690,11 @@ const server=http.createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)send(res,400,{error:e.message});}
 });
 server.on('error',e=>{
-  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.48 start.':e.message)
+  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.49 start.':e.message)
   process.exit(1)
 })
 server.listen(port,'127.0.0.1',()=>{
-  console.log('Team van Wijk V27.48 | '+origin+' | Houd dit venster open.')
+  console.log('Team van Wijk V27.49 | '+origin+' | Houd dit venster open.')
   koers.start()
   orb.start()
   if(vanzelf)openKantoor()

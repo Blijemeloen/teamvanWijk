@@ -1,4 +1,57 @@
-﻿TEAM VAN WIJK V27.48   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+﻿TEAM VAN WIJK V27.49   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+
+NIEUW · V27.49: DE SNELLE VERSIE, ALLEEN VOOR DEMO (EA 2.23 BLIJFT)
+(geldt boven alle oudere secties hieronder)
+Een extra tactiek voor de 90 dagen. Hij handelt op dezelfde drie signalen
+als 1.3, maar op vast risico. Gaat een challenge verloren, dan begint de
+volgende dag een tweede. 1.0 t/m 1.3 en de rustige trend handelen precies
+zoals in V27.48.
+WAT HIJ DOET:
+* Risico per trade: goud-trend 0,88%, Azië 0,90%, bitcoin-trend 0,63%. In
+  beide fases gelijk, zonder rem en zonder filter.
+* Alles in één markt en één richting samen mag hoogstens 2% van het
+  startsaldo verliezen. Is die ruimte op, dan komt er geen trade bij.
+* Doel van fase 1 gehaald: alles gaat dicht. Fase 2 begint vanzelf na 2
+  hele dagen, want FTMO kijkt fase 1 eerst 1 tot 2 werkdagen na.
+* 10% verlies, of 5% op één dag: alles gaat dicht. De volgende dag begint
+  challenge 2, weer bij fase 1. Na twee challenges is het klaar.
+TEST: starts die beide fases binnen 90 dagen halen, met de kosten van
+FTMO en 2 dagen nakijken.
+                   2023  2024  2025  2026  samen  2018-2022
+  1.3               27%   39%   76%   36%    45%        18%
+  snelle versie     78%   65%   98%   50%    73%        41%
+EERLIJK ERBIJ:
+* In 23% van de starts gaan beide challenges verloren. In 2018-2022 was
+  dat 49%. Eén verloren challenge hoort er gewoon bij: in fase 1 gaat 1
+  op de 3 verloren.
+* Gemiddeld koop je er 1,5. Bij een rekening van 10.000 dollar is dat
+  ongeveer 135 euro per keer dat je begint.
+* Nagespeeld zoals het kantoor echt werkt, met hele lots op 10.000 dollar:
+  67 tot 74% met de koersen van MT5 en 63 tot 64% met die van OANDA.
+* FTMO kan klanten weigeren die steeds opnieuw kopen en te veel risico
+  nemen. Twee challenges en 2% per idee maken dat kleiner, niet nul.
+VOOR JE BEGINT:
+* Alleen op een demo waar verder niets op draait. Op een rekening met echt
+  geld weigert het kantoor hem. MT5 noemt een FTMO-challenge ook een demo:
+  begin daar nog niet mee.
+* Laat je demo van 1.3 lopen. Het kantoor doet één tactiek tegelijk. Naast
+  1.3 kan alleen met een tweede pc met een eigen kantoor en MT5.
+* Bij Funded hoef je niets in te vullen. Laat in de EA ChallengeStartSaldo
+  en ChallengeDoelPct op 0 staan.
+* Het kantoor kijkt elke minuut. Laat pc, MT5 en kantoor dag en nacht aan.
+ZO ZET JE HEM AAN:
+1. Log in MT5 in op een lege demo van het bedrag dat je wilt oefenen.
+2. Klik bij Overzicht > Live op Zet alles goed voor de snelle versie
+   (demo).
+3. Klik op Start sessie. Challenge 1 begint met het saldo van dat moment.
+4. De tegel Snelle versie toont de challenge, de fase, de dag, het doel en
+   de ruimte die over is. De demo-meter bij Controle gaat vanzelf mee.
+Klaar met een ronde? Stop de sessie en klik op Nieuwe ronde beginnen. De
+volgende ronde start met het saldo dat er dan op de demo staat.
+Bijwerken vanaf V27.44 of nieuwer: zie BIJWERKEN hieronder. Instellingen en
+trades blijven bewaard en de EA hoef je niet opnieuw te installeren. Kijk
+daarna of je sessie van 1.3 weer loopt.
+
 
 NIEUW · V27.48: DE RUSTIGE TREND, ALLEEN VOOR DEMO (EA 2.23 BLIJFT)
 (geldt boven alle oudere secties hieronder)
