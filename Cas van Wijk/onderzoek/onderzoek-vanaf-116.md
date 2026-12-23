@@ -68,3 +68,21 @@ Cas zei op 23 december 2026: "Ja, bouw de snelle versie in en ga dan weer door."
   - *D3, rekenkracht van het bitcoinnetwerk:* gemiddelde van 30 dagen boven of onder dat van 60 dagen. Telt pas na één dag mee.
   - **Eis per voorwaarde** (zelfde als ronde 115): Sharpe bij FTMO-kosten minstens 0,15 hoger dan nu in beide oude helften, en het tegendeel in beide helften slechter dan nu. Helften: goud 2007–2014 en 2015–2022 (D2: 2016–2019 en 2020–2022), BTC 2018–2020 en 2021–2022. Daarna dezelfde stevigheidstoets (minstens 3 van 4 buren +0,10 in beide helften), dan als rekening op 2018–2022, dan pas één controle op 2023–2026.
   - Bij ongeveer 20 voorwaarden is er ongeveer één te verwachten die stap 1 door toeval haalt.
+
+**Tussenstand op de oude jaren, en de keuze vóór de controle**
+
+| Challenge 2 | Geslaagd binnen 90 dagen (van 1.830) | Allebei kwijt | Geslaagd na een jaar | Allebei kwijt na een jaar |
+|---|---|---|---|---|
+| Nu: snelle versie | 768 | 46% | 44% | 56% |
+| A1: 1.3 | 623 | 0% | 47% | 0% |
+| A2: vast 1 / 0,75 keer | 744 / 736 | 41% / 30% | 45% / 51% | 55% / 49% |
+| A3: rem 1/1/1/0,25 | 771 | 25% | 50% | 50% |
+| **A3: rem 1/1/0,5/0,25** | **745** | **21%** | 50% | 50% |
+| A3: rem 1/0,7/0,4/0,2 | 707 | 11% | 55% | 45% |
+| A3: rem van 1.3 | 679 | 1% | 57% | 27% |
+| A4: plan voor beide challenges, laatste verlies kost 2 | circa 811 | 2% | – | – |
+| **A4: idem, laatste verlies kost 0,05** | **circa 863** | **4%** | – | – |
+
+- **Keuze A:** A4 met 0,05 is duidelijk de beste en gaat naar de controle. Geen eenvoudige rem komt in de buurt. Omdat A4 lastig uit te leggen is en na 90 dagen stopt, gaat ook de beste eenvoudige versie mee: de rem 1/1/0,5/0,25. Dat zijn dus twee controles in plaats van één; een afwijking van het plan, hier opgeschreven vóór de uitkomst.
+- **Plan voor 2023–2026:** één tabel, geleerd op alleen 2018–2022 bij FTMO-kosten, dezelfde voor alle vier de metingen. De grens per idee zit niet in de dagresultaten waarop het plan leert, wel in de uitvoering.
+- **C afgewezen:** 1.3 zonder filter 310, met filter 0,75 340, nu 322; nodig was 352.
