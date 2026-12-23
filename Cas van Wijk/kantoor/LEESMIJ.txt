@@ -1,4 +1,28 @@
-﻿TEAM VAN WIJK V27.51   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+
+NIEUW · V27.52: FUNDED-SCHERM EENVOUDIGER (EA 2.23 BLIJFT)
+(geldt boven alle oudere secties hieronder)
+Alleen het scherm bij Meer > Funded is anders. Alle tactieken handelen
+precies zoals in V27.51.
+* IN BEELD staan Programma, Fase en Startkapitaal, met daaronder je doel en
+  je verliesgrens in geld. Kies, vul in en klik op Opslaan.
+* Heb je nog nooit iets ingevuld, dan staat FTMO 2-Step al klaar. Het telt
+  pas als je op Opslaan klikt.
+* DE FUNDED-BEWAKING zit in een uitklapper. Op de regel staat of hij aan
+  staat en tot wanneer. Hij werkt precies zoals eerst. Alles van het oude
+  scherm staat er nog in: de cijfers uit je firmadashboard, de meting en de
+  regels van je programma.
+* Voor 1.0 t/m 1.3, 1.3 Plus, de snelle versie en de rustige trend laat je
+  de bewaking uit. Die hebben hun eigen regels, en met bewaking aan kan er
+  maar één positie tegelijk open staan.
+* Bij 1.3 Plus en de snelle versie hoef je hier niets in te vullen.
+* Ben je door een verliesgrens heen, dan staat dat rood bovenaan, ook als
+  de uitklapper dicht is.
+* EIGEN REGELS laat nog steeds je eigen limieten invullen.
+Bijwerken vanaf V27.44 of nieuwer: zie BIJWERKEN hieronder. Instellingen en
+trades blijven bewaard en de EA hoef je niet opnieuw te installeren. Kijk
+daarna of je sessie van 1.3 weer loopt.
+
 
 NIEUW · V27.51: 1.3 PLUS EN OPNIEUW BEGINNEN (EA 2.23 BLIJFT)
 (geldt boven alle oudere secties hieronder)
