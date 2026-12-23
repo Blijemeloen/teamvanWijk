@@ -303,3 +303,18 @@ Voorwaarden van `syncster-data`: vrij voor onderzoek, geen garantie op juistheid
 - H1: het model van C2 op MNQ en MES, met hele contracten.
 - H2: goud en BTC van 1.3, elke dag dicht om 16:00 en weer open om 18:00 New York, met kosten van MGC en MBT.
 - Meten: 183 starts per jaar, regels van Pro 50K en Growth 50K. Risico gekozen op de jaren t/m 2022 (H2: op 2007–2022), daarna één controle op 2023–2026.
+
+### Tweede tussenstand ronde 109, en uitwerking van C en H (vastgelegd vóór de uitkomst)
+
+- **C2 afgewezen.** Beste van 18 varianten: Nasdaq, 30 minuten, lineair en bomen samen. Sharpe bruto 1,60, met futures-kosten 1,31 (echt) en 1,03 (hoog, t 2,3), met CFD-kosten 0,65 (echt) en −0,28 (hoog). S&P 500 niets. Nodig was t 3, dus geen controle op 2023–2026 en H1 vervalt.
+- **E, rest: GLD-opties op goud** (80 metingen, okt 2021 – 2022). Zelfde richting als bij de Nasdaq: gekochte calls min puts laatste halfuur → goud een uur +1,2 bp (t 2,5), onder de kosten van 1,5 bp. Afgewezen.
+- **C, uitwerking.** 24 markten en goud op een vast rooster, elk heel uur een beslissing als de markt open is. Kenmerken: eigen beweging van 5 minuten tot 91 dagen, plaats in de bandbreedte, drukte, zelfde uur in de laatste 20 en 60 dagen, de beweging van negen leidende markten, de eigen groep en het verschil daarmee. Doel: beweging over 1 uur, 4 uur en tot 17:00 New York, gedeeld door de eigen schommeling.
+  - Drie modellen: lineair met sterke rem per groep, beslisbomen over alle markten samen, en hun gemiddelde. Telkens geleerd op alle eerdere jaren (blokken 2010–11, 2012–13, … 2022).
+  - Instappen als de verwachting groter is dan 1 of 2 keer de hoge kosten; vasthouden tot de termijn na het laatste signaal voorbij is of het signaal omdraait; gelijk risico per markt. 3 termijnen × 3 modellen × 2 drempels = 18 varianten. Kosten per markt uit `breed/markt.py`. Eisen zoals bovenaan ronde 109.
+- **H2 en H3, uitwerking: 1.3 op FTMO Futures.** Nieuw nagezocht: Nederland mag meedoen, er is geen minimum aantal handelsdagen, en een verloren rekening mag je zonder maximum herstarten ("Account Reset", $129 bij Pro 50K; "There is no limit on the number of resets"). Bij de 2-Step keurt FTMO herhaald opnieuw kopen juist af (ronde 107).
+  - Zelfde signalen, stops en plafond als 1.3. Alles dicht om 16:00 New York en, als de trade van 1.3 dan nog loopt, weer open om 18:00. Geen posities in het weekend. Hele contracten MGC (10 ounce) en MBT (0,1 BTC).
+  - Kosten heen en terug: MGC 1,1 / 2,2 / 3,3 bp, MBT 8 / 12 / 20 bp (echt / hoog / x3), dus ook bij elke dagsluiting.
+  - Regels: doel 6%, verlies hooguit 6% (Pro 50K), 4,5% (Pro 100K), 4% (Pro 150K, Growth 50K) onder de hoogste dagstand tot de beginstand, dagverlies 2 / 1,5 / 1,33% bij Pro, beste dag hooguit 50% (Pro) of 40% (Growth) van de winst.
+  - *H2:* één rekening. *H3:* na een verloren rekening de volgende handelsdag een herstart, hoogstens 2, 3, 5 of 8 rekeningen in dezelfde 90 dagen.
+  - **Kiezen op 2018–2022, hoge kosten:** rekeningsoort, risico (0,2 tot 1 keer 1.3) en wel of geen halvering als 1.3 uit vorm is. Meeste geslaagde starts. Daarna één keer naar 2023–2026 op MT5 hoog, MT5 x3 en OANDA hoog. **Doel gehaald** als elk jaar op MT5 hoog 85% haalt.
+  - Eerlijk erbij: een grove schatting met dagresultaten van 2023–2026 is al gezien voor H2 (één rekening, zonder dagsluiting en contracten): zwakste jaar 40–44%, dus niet beter dan de 2-Step. H3 is nog niet bekeken.
