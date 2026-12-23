@@ -16,7 +16,7 @@ function candles(t){let a=0,z=B.length;while(a<z){const m=(a+z)>>1;B[m].t<=t?a=m
  const veld=async w=>pg.evaluate(w=>[...document.querySelectorAll('[data-deel=detail] dt')].find(x=>x.textContent===w)?.nextSibling.textContent,w),kies=i=>pg.click('[data-deel=nu] .sessie:nth-child('+i+')');
  const uit=async d=>{const l=pg.locator('[data-deel='+d+'] details:not([open]) > summary');for(let i=0;i<40&&await l.count();i++)await l.first().click();A.equal(await l.count(),0)};
  const schoon=async()=>A.doesNotMatch(await pg.innerText('.orb'),/null|undefined|NaN|\[object/);
- await pg.click('[data-nav=orb]');await pg.waitForSelector('[data-deel=nu] .sessie');await W(700);
+ await pg.click('#meer summary');await pg.click('[data-nav=orb]');await pg.waitForSelector('[data-deel=nu] .sessie');await W(700);
 
  if(DEEL==='kantoor'){
   const x=await live();A.equal(x.ea,null);A.equal(x.sessies.length,4);A.match(await deel('nu'),/De ORB-EA draait niet/);
@@ -41,7 +41,7 @@ function candles(t){let a=0,z=B.length;while(a<z){const m=(a+z)>>1;B[m].t<=t?a=m
   // team: gratis modus opent de kopieerroute met de cijfers, met een sleutel gaat er een echte teamopdracht uit
   A.equal(await pg.evaluate(()=>engine()),'free');await pg.click('#orb-vergelijking button');await W(700);const tekst=await pg.inputValue('textarea[placeholder^="Wat wil je weten"]');A.ok(tekst.length<=4000&&/1\.2 geen haast/.test(tekst)&&/Verzin geen cijfers/.test(tekst),tekst.length);await pg.evaluate(()=>closeModal());
   const op=await pg.evaluate(async()=>{const oud=startJob,m=state.mode;let k;startJob=(...a)=>{k=a};state.mode='api';document.querySelector('#orb-vergelijking button').click();await new Promise(r=>setTimeout(r,300));state.mode=m;startJob=oud;return [...k,view.page]});A.equal(op[0],'auto');A.ok(op[1].length<8000);A.equal(op.at(-1),'jobs');ok('teamknop: '+tekst.length+' tekens naar je eigen AI, of een echte teamopdracht');
-  await pg.click('[data-nav=orb]');
+  await pg.click('#meer summary');await pg.click('[data-nav=orb]');
   // brein: start vanzelf, daarna extra ronde
   let br;for(let i=0;i<60;i++){br=await pg.evaluate(()=>tvwBridge('orb-brein'));if(br.toon&&!br.bezig)break;await W(500)}A.ok(br.toon,'brein start niet: '+br.fout);A.equal(br.fout,'');A.equal(br.toon.vragen.length,10);const g0=br.toon.getest;A.equal(g0,br.toon.begin+40);
   await pg.waitForFunction(()=>/Laatste ronde/.test(document.querySelector('[data-deel=brein]').innerText),null,{timeout:25000});await pg.click('[data-deel=brein] .rij button');for(let i=0;i<60;i++){br=await pg.evaluate(()=>tvwBridge('orb-brein'));if(!br.bezig&&br.toon.getest>g0)break;await W(500)}
@@ -52,7 +52,7 @@ function candles(t){let a=0,z=B.length;while(a<z){const m=(a+z)>>1;B[m].t<=t?a=m
   const k=await pg.evaluate(async()=>{for(let i=0;i<40&&(await officeMemory()).docs.filter(d=>d.topic==='orb').length<6;i++)await new Promise(r=>setTimeout(r,500));const m=await officeMemory(),d=m.docs.filter(d=>d.topic==='orb');return {n:d.length,uniek:new Set(d.map(x=>x.url)).size,vraag:WijkKennis.ask(m,'Welke sessie is het beste bij de opening range breakout op goud?').map(x=>x.title),lessen:(await orbOnderzoek.lessen()).map(x=>x.passage.length)}});
   A.equal(k.n,6);A.equal(k.uniek,6);A.ok(k.vraag.some(t=>/TVW-ORB/.test(t)));A.ok(k.lessen.every(l=>l>=90&&l<=1600),k.lessen.join());ok('zes lessen in het bestaande brein, vindbaar bij een vraag');
   await pg.click('[data-nav=hulp]');await W(1000);await pg.click('[data-deel=controle] button');await pg.waitForSelector('[data-deel=controle] table',{timeout:40000});const c=(await pg.$$eval('[data-deel=controle] tr',r=>r.map(x=>x.innerText.replace(/\s+/g,' ')))).find(x=>/TVW-ORB/.test(x));A.match(c||'',/Goed TVW-ORB De ORB-EA draait niet/);ok('Controle noemt de ORB-EA');
-  await pg.click('[data-nav=orb]');await W(600);
+  await pg.click('#meer summary');await pg.click('[data-nav=orb]');await W(600);
   for(const [naam,w,h] of [['4-breed',1920,1080],['5-laptop',1130,800],['6-telefoon',390,844]]){await pg.setViewportSize({width:w,height:h});await W(900);A.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),naam+' schuift opzij');await foto(naam)}
   await pg.setViewportSize({width:1440,height:1000});await pg.click('[data-act=theme]');await W(700);await foto('7-licht');ok('past op breed scherm, laptop en telefoon');
  }

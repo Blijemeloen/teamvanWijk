@@ -1,4 +1,23 @@
-﻿TEAM VAN WIJK V27.49   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+﻿TEAM VAN WIJK V27.50   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+
+NIEUW · V27.50: ALLES OVERZICHTELIJKER (EA 2.23 BLIJFT)
+(geldt boven alle oudere secties hieronder)
+Alleen het scherm is anders. Alle tactieken handelen precies zoals in
+V27.49 en er is niets weggehaald.
+* BOVENIN staan nog zes knoppen: Overzicht, Trades, Koers, Resultaten,
+  Controle en Meer. De noodstop staat er altijd naast.
+* MEER bevat de rest: Funded, Markt, ORB, Backtesten, Medewerkers,
+  Opdrachten, Kennisbank, WijkBrein, Instellingen en Mobiel.
+* LIVE gaat meteen open op het overzicht. 1. Klik op je tactiek: 1.3,
+  Snelle versie of Rustige trend. 2. Klik op Start sessie. Dat vervangt de
+  knoppen Zet alles goed voor ... uit de oudere secties hieronder.
+* MEER INSTELLINGEN onder de startknop bevat alles wat eerst los op het
+  scherm stond: markten, strategieën, leren van trades, nieuws en limieten.
+* TRADES, FUNDED, MARKT EN INSTELLINGEN krijgen het hele scherm.
+Bijwerken vanaf V27.44 of nieuwer: zie BIJWERKEN hieronder. Instellingen en
+trades blijven bewaard en de EA hoef je niet opnieuw te installeren. Kijk
+daarna of je sessie van 1.3 weer loopt.
+
 
 NIEUW · V27.49: DE SNELLE VERSIE, ALLEEN VOOR DEMO (EA 2.23 BLIJFT)
 (geldt boven alle oudere secties hieronder)

@@ -34,12 +34,7 @@
 .hulp .uitleg i.l{height:2px;background:var(--green);opacity:1;vertical-align:middle}
 .hulp .tip{position:absolute;top:0;pointer-events:none;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:6px 9px;font-size:.82rem;white-space:nowrap}
 @media(max-width:900px){.hulp{grid-template-columns:minmax(0,1fr)}.hulp .breed{grid-column:auto}}
-/* tien knoppen: op een laptop krijgt het menu een eigen regel */
-@media(min-width:1121px) and (max-width:1640px){
-.topinner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand utilities" "nav nav";padding-top:9px;padding-bottom:8px;gap:6px 12px}
-.mainnav{border-top:1px solid var(--faint);padding-top:6px;gap:3px}
-.mainnav button{padding:0 .7rem;font-size:.86rem}}
-@media(max-width:660px){.noodstop{padding:0 9px}.brand>span:last-child,.avataruser{display:none}}`));
+@media(max-width:660px){.noodstop{padding:0 11px}}`));
   const oudeFull = renderFull, ams = "Europe/Amsterdam";
   const nl = (n, d = 1) => new Intl.NumberFormat("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
   const tijd = (t, o) => new Date(t).toLocaleString("nl-NL", { timeZone: ams, ...o });
@@ -79,7 +74,7 @@
     zet(delen.stop, node("h2", {}, "Noodstop"),
       node("p", {}, node("span", { class: "merk " + (stop.aan ? "fout" : "goed") }, stop.aan ? "● AAN" : "● UIT"), stop.aan ? "Er gaan geen nieuwe orders uit." : "Het kantoor mag orders plaatsen."),
       stop.fout ? node("p", { class: "fout" }, stop.fout) : null,
-      node("p", { class: "small" }, "De noodstop blokkeert alle nieuwe orders van het kantoor, ook na opnieuw starten. Open trades blijven staan met hun stop en doel. Loopt je live sessie, dan blijft het kantoor die stops ook opschuiven. Een trade sluiten doe je bij Overzicht > Trades."),
+      node("p", { class: "small" }, "De noodstop blokkeert alle nieuwe orders van het kantoor, ook na opnieuw starten. Open trades blijven staan met hun stop en doel. Loopt je live sessie, dan blijft het kantoor die stops ook opschuiven. Een trade sluiten doe je bij Trades."),
       node("div", { class: "rij" }, stop.aan ? btn("Noodstop uitzetten", "noodstopuit", null, "secondary") : btn("Noodstop aanzetten", "noodstop", null, "noodstop")));
   }
 
@@ -212,14 +207,14 @@
       const apart = pakket.some(tvwIsRust) ? "De rustige trend" : pakket.some(tvwIsSnel) ? "De snelle versie" : "", samen = apart && pakket.length > 1, live = (metRust || metSnel) && term?.demo === false;
       regel("Tactiek", live ? "fout" : mee && !samen ? "goed" : "let",
         live ? Naam + " is aangevinkt, maar dit is een rekening met echt geld. Daar start hij niet." : samen ? apart + " staat aan samen met een andere tactiek. Dat is niet getest en start niet." : mee ? Naam + " is aangevinkt." : "1.3, de rustige trend of de snelle versie is niet aangevinkt.",
-        live ? "Kies een andere tactiek of open een demorekening in MT5." : samen ? "Vink bij Overzicht > Live > Strategieën maar één tactiek aan." : mee ? "" : "Kies er een bij Overzicht > Live > Strategieën.");
+        live ? "Kies een andere tactiek of open een demorekening in MT5." : samen ? "Vink bij Overzicht > Live > Meer instellingen > Strategieën maar één tactiek aan." : mee ? "" : "Kies er een bij Overzicht > Live.");
       if (mee) {
         const mist = ["XAU/USD", "BTC/USD"].filter(x => !markten.includes(x));
-        regel("Markten voor " + naam, mist.length ? "let" : "goed", mist.length ? mist.join(" en ") + " staat niet aan." : "Goud en bitcoin staan aan.", mist.length ? "Vink hem aan bij Overzicht > Live > Markten." : "");
+        regel("Markten voor " + naam, mist.length ? "let" : "goed", mist.length ? mist.join(" en ") + " staat niet aan." : "Goud en bitcoin staan aan.", mist.length ? "Vink hem aan bij Overzicht > Live > Meer instellingen > Markten." : "");
         const s = tvwLive.session, loopt = s?.active || s?.wacht || tvwElders, c = (loopt ? s : tvwLive)?.config || {}, anders = [
           !c.auto && "automatisch traden staat uit", c.interval > 60 && "kijkt maar elke " + nl(c.interval / 60, 0) + " minuten", c.open < 8 && "hooguit " + c.open + " trades tegelijk",
           c.total < 20 && "hooguit " + c.total + " trades per dag", c.losses < 10 && "stopt na " + c.losses + " verliezen", c.cooldown > 0 && c.cooldown + " minuten pauze na een trade", !c.doorlopend && term?.demo !== false && "loopt niet vanzelf door"].filter(Boolean);
-        regel("Instellingen van de sessie", anders.length ? "let" : "goed", anders.length ? "Wijkt af van de test: " + anders.join(", ") + "." : "Zoals in de test.", anders.length ? (loopt ? "Stop de sessie bij Overzicht > Live, klik" : "Klik bij Overzicht > Live") + " op ‘Zet alles goed voor " + naam + (met13 ? "" : " (demo)") + "’ en start " + (loopt ? "hem opnieuw." : "de sessie.") : "");
+        regel("Instellingen van de sessie", anders.length ? "let" : "goed", anders.length ? "Wijkt af van de test: " + anders.join(", ") + "." : "Zoals in de test.", anders.length ? (loopt ? "Stop de sessie bij Overzicht > Live, klik" : "Klik bij Overzicht > Live") + " op " + naam + " en start " + (loopt ? "hem opnieuw." : "de sessie.") : "");
         // De snelle versie heeft geen Funded-profiel, rem of filter. Fase en startsaldo staan in haar eigen ronde.
         const ronde = metSnel ? window.tvwSnel ? tvwSnel.kort(term?.account) : { goed: false, tekst: "Het bestand snel.js ontbreekt.", doe: "Pak de hele kantoormap opnieuw uit." } : null;
         if (ronde) regel("Ronde", ronde.goed ? "goed" : "let", ronde.tekst, ronde.doe || "");
@@ -241,7 +236,7 @@
         const een = goud?.H1 ? tvwLotUnit("XAU/USD", tvwFundRows(goud.H1, goud.M15).at(-1)?.s.dist, term) : null, lots = een ? tvwAzieGewicht[metSnel ? tvwSnelAzie : tvwFundAsia] / een * tvwLotMin : 0;
         if (!metRust && lots > 1) regel("Grootste lot", "let", "De Azië-trade wil op deze rekening tot " + nl(lots, 1) + " lot goud.", "Zet MaxLots bij de Inputs van TeamVanWijk op 5. Anders wordt die trade kleiner dan in de test. Staat hij al op 5, dan is het goed.");
       }
-      regel("Leren van trades", tvwSettings.leerVast ? "let" : "goed", tvwSettings.leerVast ? "Grijpt in bij 1.0 tot en met 1.3, de rustige trend en de snelle versie. In de test zakte 1.3 daardoor van 53% naar 40% geslaagde starts." : "Kijkt bij 1.0 tot en met 1.3, de rustige trend en de snelle versie alleen mee, zoals in de test.", tvwSettings.leerVast ? "Zet het vinkje uit bij Overzicht > Live > Leren van trades." : "");
+      regel("Leren van trades", tvwSettings.leerVast ? "let" : "goed", tvwSettings.leerVast ? "Grijpt in bij 1.0 tot en met 1.3, de rustige trend en de snelle versie. In de test zakte 1.3 daardoor van 53% naar 40% geslaagde starts." : "Kijkt bij 1.0 tot en met 1.3, de rustige trend en de snelle versie alleen mee, zoals in de test.", tvwSettings.leerVast ? "Zet het vinkje uit bij Overzicht > Live > Meer instellingen > Leren van trades." : "");
     } catch (e) { tekst = "Controleren lukte niet: " + e.message; }
     bezig = false; controleDeel(uit, tekst);
   }
