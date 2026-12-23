@@ -36,7 +36,7 @@ class Set:
         a=json.load(open(map+'/v13.json'));b=json.load(open(map+'/h13.json'));s.D=a['D'];s.jaren=a['jaren'];F=a['dagen'];H=b['dagen'];einde=a['endT']/864e5;s.dag=[];s.ok=[]
         s.stand={int(k):v for k,v in a['lijn']} # hele resultaatlijn, ook van vóór het eerste jaar
         for k in sorted(map_int(F)):
-            y=(np.datetime64('1970-01-01')+k).astype('datetime64[Y]').astype(int)+1970
+            y=pd.Timestamp(k,unit='D').year
             if y not in s.jaren or k+s.D>einde:continue
             e=(k+s.D)*864e5;f=F[str(k)][0];ok=0
             if f[0]==1 and f[1]<e:
