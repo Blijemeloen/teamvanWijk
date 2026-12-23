@@ -268,3 +268,38 @@ Voorwaarden van `syncster-data`: vrij voor onderzoek, geen garantie op juistheid
 2. *Controle, één keer:* 2023–2026 positief bij hoog en x3, t minstens 1,65, en minstens drie van de vier jaren positief.
 3. *Naast 1.3* (183 starts per jaar, 90 dagen, beide fases): het zwakste jaar minstens 9 starts beter, geen jaar meer dan 9 starts slechter, en x3 in totaal niet lager. **Doel gehaald** als elk jaar 85% haalt.
 4. Wat de kiesjaren niet haalt, wordt niet alsnog op de controlejaren uitgekozen. Bij elk onderdeel staat hoeveel er getoetst is.
+
+### Tussenstand ronde 109 op de kiesjaren, en vervolg vastgelegd vóór de uitkomst
+
+| Onderdeel | Getoetst | Beste op de kiesjaren | Haalt de eis |
+|---|---|---|---|
+| A. Mini-scalps goud, 82,5 miljoen tikken | 367 varianten | bruto +0,2 bp (t 3,0) tegen 1,5 bp kosten; 0 van 367 positief na echte kosten | nee |
+| A. Mini-scalps US100, per minuut | 336 varianten | bruto +0,2 bp (t 4,8) tegen 1,1 bp; 0 van 336 positief na echte kosten | nee |
+| A. Leermodel scalps | 3 horizonnen per markt | goud niets; US100 15 minuten bruto +0,74 bp (t 4,7), na kosten −0,36 | nee |
+| A. Dagdoel +0,5% | 6 regels, 3 dagstops | haalt het dagdoel op hooguit 39% van de dagen en verliest gemiddeld elke dag; het dagdoel zelf voegt niets toe | nee |
+| B. Nieuws in de eerste seconden | 144 varianten | t bruto 1,7 | nee |
+| D. Marktbreedte | 120 metingen | koopvolume laatste uur → US100 tot slot +7,4 bp (t 3,5), na hoge kosten t 2,5 | nee, wel bruikbaar als kenmerk |
+| E. Optiestromen SPY/QQQ/IWM/DIA | 320 metingen | gekochte calls min puts laatste halfuur → US100 een uur: +2,9 bp (t 4,8), na echte kosten +1,8, na hoge +0,7 | nee, wel bruikbaar als kenmerk |
+| F1–F3. Aandelen: volume-uitbraak, ruiszone, gat | 21 regels | bruto hooguit 5 bp tegen 3,8 tot 7,6 bp kosten | nee |
+| F4. Sterkste tegen zwakste aandelen | 337 combinaties | sterkste blijft 's nachts sterk: +10 bp per been (t 6,4); zonder GME, MSTR, TSLA, AMD en NVDA +5,5 bp | nee |
+| G. Dagregels bij lage/hoge GEX | 132 metingen | hoogste t 2,8, niet volgens de theorie | nee |
+
+**Rode draad:** op de Nasdaq zit wel informatie (koopvolume, optiestromen, korte beweging), maar per trade 1 tot 7 bp. De spread van FTMO op CFD's eet dat op.
+
+**Nieuw gevonden: FTMO Futures** (sinds augustus 2026, nagezocht op 23 december 2026). Eén fase, geen tijdslimiet, bots toegestaan. Pro 50K: doel $3.000 (6%), verlies hooguit $3.000 onder de hoogste dagstand (schuift mee tot de beginstand), dagverlies $1.000 (2%), beste dag hooguit 50% van de winst, $139 per maand. Growth 50K: doel 6%, verlies 4%, geen dagverlies, beste dag 40%. Alles dicht vóór 16:10 New York. Commissie per kant $0,50 (mini) of $0,20 (micro) plus beurskosten. Niet via MT5.
+
+| Heen en terug, in bp | echt | hoog | x3 |
+|---|---|---|---|
+| MNQ (micro Nasdaq, $50.000 per contract) | 0,33 | 0,66 | 1,0 |
+| MES (micro S&P, $34.000 per contract) | 0,7 | 1,2 | 2,0 |
+
+**C2. Alles samen in één model voor Nasdaq en S&P 500**
+- Beslissen elk kwartier van 09:45 tot 15:45 New York, alles dicht om 16:00. Kenmerken: koers van beide indexen, tien andere markten, marktbreedte, optiestromen van SPY, QQQ en IWM, GEX, VIX en tijd.
+- Voorspelt de beweging over 30 minuten, 60 minuten en tot het slot. Twee leermethodes (lineair met rem, beslisbomen) en hun gemiddelde. Positie naar verhouding van de voorspelling, hoogstens 1 keer; kosten alleen over de verandering.
+- Elk jaar geleerd op alleen eerdere jaren. Kiezen op 2018–2022, controle op 2023–2026 met dezelfde instellingen. Drie horizonnen × drie modellen × twee markten = 18 varianten, en hun gemiddelde.
+- Eis voor de 2-Step gelijk aan hierboven, met CFD-kosten. Eis voor futures: dezelfde, met futures-kosten.
+
+**H. De andere weg: haalt een vaste regel FTMO Futures in elk jaar in 85% van de starts binnen 90 dagen?**
+- H1: het model van C2 op MNQ en MES, met hele contracten.
+- H2: goud en BTC van 1.3, elke dag dicht om 16:00 en weer open om 18:00 New York, met kosten van MGC en MBT.
+- Meten: 183 starts per jaar, regels van Pro 50K en Growth 50K. Risico gekozen op de jaren t/m 2022 (H2: op 2007–2022), daarna één controle op 2023–2026.
