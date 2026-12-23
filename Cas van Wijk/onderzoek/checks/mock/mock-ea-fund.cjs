@@ -15,8 +15,11 @@ const bh=MK.BTC5.H().filter(b=>b.t>Date.UTC(2023,0,1)&&b.t+HR<=NOWH);
 const hi48=Math.max(...xh.slice(-48).map(b=>b.h)),xPrice=XM.find(b=>b.t>=NOWH).o,bPrice=+(bh.at(-1).c).toFixed(2);
 const low24=Math.min(...xh.slice(-24).map(b=>b.l));
 // Open trend-eenheid goud met een stop ruim onder het 24-uurs laagste punt -> stopverzoek verwacht.
-const positions=[{id:'91001',ticket:'91001',market:'XAUUSD',side:'LONG',volume:1,opened:Math.floor((NOWH-30*HR)/1000),entry:+(xPrice-30).toFixed(2),sl:+(low24-40).toFixed(2),tp:+(hi48+500).toFixed(2),pref:'c1d2e3f4a5b6',strategy:TREND}];
-fs.writeFileSync(path.join(__dirname,'mock-ea-fund.json'),JSON.stringify({hi48,xPrice,low24,bPrice,xLast:new Date(xh.at(-1).t).toISOString(),xm:new Date(xm.at(-1).t).toISOString(),positions},null,1));
+const RUST=process.env.TACTIEK==='rustig',b36=Math.min(...bh.slice(-36).map(b=>b.l)),atrB=bh.slice(-48).reduce((s,b)=>s+b.h-b.l,0)/48;
+const positions=RUST?[{id:'91001',ticket:'91001',market:'XAUUSD',side:'LONG',volume:.1,opened:Math.floor((NOWH-30*HR)/1000),entry:+(xPrice-30).toFixed(2),sl:+(low24-40).toFixed(2),tp:+(hi48+500).toFixed(2),pref:'c1d2e3f4a5b6',strategy:'Rustige trend goud: 48-uurs uitbraak met ruime stop (long)'},
+ {id:'91002',ticket:'91002',market:'BTCUSD',side:'LONG',volume:.1,opened:Math.floor((NOWH-40*HR)/1000),entry:+(bPrice-1.5*atrB).toFixed(2),sl:+(b36-900).toFixed(2),tp:+(bPrice+60*atrB).toFixed(2),pref:'d1e2f3a4b5c6',strategy:'Rustige trend BTC: 144-uurs uitbraak met ruime stop (long)'}]:
+ [{id:'91001',ticket:'91001',market:'XAUUSD',side:'LONG',volume:1,opened:Math.floor((NOWH-30*HR)/1000),entry:+(xPrice-30).toFixed(2),sl:+(low24-40).toFixed(2),tp:+(hi48+500).toFixed(2),pref:'c1d2e3f4a5b6',strategy:TREND}];
+fs.writeFileSync(path.join(__dirname,'mock-ea-fund.json'),JSON.stringify({hi48,xPrice,low24,bPrice,b36,atrB,xLast:new Date(xh.at(-1).t).toISOString(),xm:new Date(xm.at(-1).t).toISOString(),positions},null,1));
 const W=(rel,text)=>{const f=path.join(root,rel);fs.mkdirSync(path.dirname(f),{recursive:true});const tmp=f+'.tmp'+process.pid;fs.writeFileSync(tmp,text);fs.renameSync(tmp,f)};
 for(const p of positions)W(path.join('trade-reasons',ACC+'-'+p.pref+'.json'),JSON.stringify({reason:'test',strategy:p.strategy,trigger:'test',plan:null,audit:null,origin:'live',at:p.opened*1000}));
 const row=(f,b)=>[f,b.t/1000,b.o,b.h,b.l,b.c,100].join(';');
@@ -38,7 +41,7 @@ function tick(){
   for(const p of positions)lines.push(['P',p.market,p.id].join(';'));
   for(const [m,v] of Object.entries(s.quotes||{}))lines.push(['Q',m,v,v,5,100000,now].join(';'));
   W('status.txt',['2.0',now,acc,soort,eq,cur,1,1,soort==='live'?1:0,positions.length,0,s.dagPnl||0,'FTMO',s.maxRisk||2,5,'FTMO-Demo',bind,eq].join(';')+'\r\n'+lines.join('\r\n')+'\r\n');
-  const rows=positions.map(p=>{const price=mk[p.market].last;return ['P',p.id,p.ticket,p.market,p.side,p.volume,p.opened,p.entry,price,p.sl,p.tp,((price-p.entry)*p.volume*100).toFixed(2),0,'TvW '+p.pref,((p.sl-p.entry)*p.volume*100).toFixed(2),''].join(';')});
+  const rows=positions.map(p=>{const price=mk[p.market].last,ct=p.market==='XAUUSD'?100:1;return ['P',p.id,p.ticket,p.market,p.side,p.volume,p.opened,p.entry,price,p.sl,p.tp,((price-p.entry)*p.volume*ct).toFixed(2),0,'TvW '+p.pref,((p.sl-p.entry)*p.volume*ct).toFixed(2),''].join(';')});
   if(!s.geenPortfolio)W('portfolio.txt',['1',now,acc,cur,eq,eq,1,'close1',soort,bind].join(';')+'\r\n'+rows.join('\r\n')+'\r\n');
   for(const dir of ['orders','modify-orders','close-orders']){const d=path.join(root,dir);if(!fs.existsSync(d))continue;
    for(const f of fs.readdirSync(d)){if(f.includes('.tmp'))continue;const text=fs.readFileSync(path.join(d,f),'utf8').trim();fs.unlinkSync(path.join(d,f));const x=text.split(';');

@@ -5,7 +5,7 @@ Werkmap van Cas van Wijk.
 | Map | Wat staat erin |
 |---|---|
 | [`marktdata-mt5`](marktdata-mt5/) | MT5-exports (XAUUSD, BTCUSD, ETHUSD; H1/M30/M15/M5 vanaf 2023). Nieuwe exports komen hier. |
-| [`kantoor`](kantoor/) | Het Team van Wijk-kantoor V27.47 met EA 2.23: tactiek 1.3 van `Snel Challenge`, plus Koers (forex-geheugen), Controle (demo-meter, noodstop, nieuwsagenda en controle) en ORB (opening range breakout, met de losse EA `TVW-ORB.mq5`). Sinds V27.46 handelt het live zoals in de test. Start met `START.cmd`; lees eerst `LEESMIJ.txt`. |
+| [`kantoor`](kantoor/) | Het Team van Wijk-kantoor V27.48 met EA 2.23: tactiek 1.3 van `Snel Challenge`, plus Koers (forex-geheugen), Controle (demo-meter, noodstop, nieuwsagenda en controle) en ORB (opening range breakout, met de losse EA `TVW-ORB.mq5`). Nieuw in V27.48: de rustige trend, een extra tactiek voor wie geen haast heeft, alleen op een demo. Sinds V27.46 handelt het live zoals in de test. Start met `START.cmd`; lees eerst `LEESMIJ.txt`. |
 | [`tradingbedrijf`](tradingbedrijf/) | AI-tradingbedrijf 0.1.0: 24 medewerkers, eigen onderzoek, risicosysteem en dashboard. Alleen papier en MT5-demo, live zit er niet in. Staat los van tactiek 1.3. Start met `START.bat`; lees eerst `README_NL.md`. |
 | [`forex-geheugen`](forex-geheugen/) | Programma dat van tien valutaparen onthoudt waar de prijs vaak draaide en een melding geeft bij een sterk niveau of vers orderblock. Onder het kopje Koers volg je de koers live, ook op je telefoon. Start met `START.cmd` naast MT5. Plaatst geen orders. |
 | [`onderzoek`](onderzoek/) | Onderzoeksscripts (`o2/`), tests (`checks/`) en het onderzoekslog. Begin met `OVERDRACHT.md`. Rapport van de ORB-strategie: [`onderzoek/orb/RAPPORT.md`](onderzoek/orb/RAPPORT.md). |
