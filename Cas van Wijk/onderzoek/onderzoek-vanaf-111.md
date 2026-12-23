@@ -273,3 +273,46 @@ Kans dat 1.3 beide fases in 90 dagen haalt bij FTMO-kosten, elke kalenderdag als
 - **Oordeel: niet overnemen.** Het is een grid (steeds dezelfde inzet erbij tegen de beweging in) zonder stop. Dat botst met de regels van Cas (geen grid of verliesverdubbeling, hooguit 0,90% per trade) en met het dagverlies van 5% bij FTMO.
 - **Beperkingen:** tikken tot en met 22 mei 2026; de tweede instapvoorwaarde is niet gevonden; de 29 mandjes op EURUSD (alle met winst, ook zonder stop) en 3 op BTC zijn te weinig om te toetsen.
 - **Maken en narekenen:** `robot/lijst.py` (mandjes en open stand), `robot/motor.cpp` en `robot/toets.py` met de stappen `balken`, `signalen`, `ijk`, `a`, `b`, `kies` en `ftmo`. Nodig: de orderlijst van Cas en de goudtikken van ronde 108 (staan beide niet in de repo).
+
+### Ronde 114, vervolg: dezelfde instappen met 1:1 (vraag van Cas)
+
+**Plan, vastgelegd vóór de uitkomst (23 december 2026)**
+
+- **Regel:** doel even ver weg als de stop, gerekend vanaf de instapprijs, geen bijkopen in een mandje. Het doel krijgt precies zijn prijs, de stop de eerste tik erna.
+- **Afstanden (10):** $1, $2, $3, $5, $10 en $15 (de robot zet zelf een doel van $15), en 2, 4, 8 en 16 keer de gemiddelde minuutbalk van 100 minuten.
+- **Instappen:** (1) *elke* echte goudorder van de robot apart, ook de bijgekochte, op zijn echte prijs en seconde; (2) alleen de eerste order van elk mandje; (3) de nagebootste signalen S1 tot en met S4, D3 en D4 van juni 2021 tot en met 22 mei 2026, één trade tegelijk.
+- **Kosten:** de lage kosten van de robot ($0,12 spread en $5 per lot) en FTMO (1,45 bp spread, 0,14 bp commissie, 1,7 bp rente per nacht voor een koop).
+- **Eis (zelfde als B):** na FTMO-kosten positief vóór en na september 2024, minstens 5 van de 6 jaren positief en een t-waarde van minstens 2. Voor de echte orders (alleen 2024–2026) alle drie de jaren positief en t minstens 2.
+- **Ook gemeten:** beide FTMO-fases binnen 90 dagen bij 0,90% risico per trade.
+
+**Uitkomst stap 1 (1:1 op de echte orders en op de signalen).** 80 versies met FTMO-kosten, 14 positief, 1 haalt de eis: *elke* echte order apart op 16 minuutbalken (60% winst, t = 2,4, 621 orders). Bij 80 versies is één zo'n uitschieter te verwachten. De eerste order alleen is kop of munt (49 tot 52% bij $5 en verder). Op de echte lijst wint een latere order vaker: 1e 51%, 2e en 3e 60%, 4e tot 6e 64%, 7e en verder 62% (bij $10). Maar gelijk gewogen per mandje is t maar 1,0 tot 1,7, en de lijst bestaat alleen omdat alle mandjes terugkwamen.
+
+**Plan stap 2, vastgelegd vóór de uitkomst:** klopt *"wacht tot de robot al een paar keer had bijgekocht en neem dan één trade op 1:1"* ook op jaren die niemand gezien heeft?
+
+- Nagebootste mandjes van S3, S4, D3 en D4 vanaf juni 2021 (bijkopen en sluiten zoals de robot, hooguit een dag). Neem alleen de order met nummer 1, 2, 3, 5 of 8: één trade per mandje, één tegelijk, geen grid. Afstand $5, $10, 8 en 16 minuutbalken, FTMO-kosten: 4 × 5 × 4 = 80 versies.
+- **Eis:** juni 2021 tot en met augustus 2024 positief met t minstens 2 en minstens 3 van de 4 jaren positief, daarna 2024 (vanaf september), 2025 en 2026 elk positief. Ook de buren (nummer of afstand ernaast) positief op de oude jaren.
+- Haalt iets de eis: 90 dagen bij 0,90% per trade, naast 1.3, en OANDA 2006–2021 als extra controle.
+
+**Plan stap 3, vastgelegd vóór de uitkomst:** dezelfde instappen (S1 tot en met S4, D3, D4 en de echte eerste orders) met doel 0,5, 2 of 3 keer de stop, stop $2, $5, $10, 8 of 16 minuutbalken, FTMO-kosten: 7 × 3 × 5 = 105 versies, zelfde eis.
+
+### Uitkomst vervolg: met 1:1 is het kop of munt
+
+Stop en doel allebei $10 (de gunstigste gewone afstand), FTMO-kosten, 0,90% risico per trade. Nodig om de kosten te betalen: 51% winst.
+
+| Jaar | Nagebootst (S4): winst, resultaat | Echte eerste orders: winst, resultaat |
+|---|---|---|
+| 2021 (vanaf juni) | 53%, +2% | – |
+| 2022 | 54%, +8% | – |
+| 2023 | 53%, +5% | – |
+| 2024 | 57%, +17% | 57%, +8% (vanaf september) |
+| 2025 | 48%, −14% | 48%, −8% |
+| 2026 (t/m 22 mei) | 45%, −13% | 52%, +1% |
+| Samen | 51%, +5% in 5 jaar | 51%, +1% in 21 maanden |
+
+- Dichterbij is slechter, want dan wegen de kosten zwaarder: bij $1 wint 32 tot 38% en is 54% nodig, bij $5 44 tot 49% tegen 51%.
+- **Beide FTMO-fases binnen 90 dagen:** 0% bij S4 en D4 vanaf $5, hooguit 0,8% over alle versies (ook met de echte eerste orders).
+- **Elke echte order apart op 1:1** won 57% bij $10, maar elk jaar minder: 68% in 2024, 55% in 2025, 35% in 2026.
+- **Stap 2, wachten tot er al is bijgekocht:** 80 versies, geen enkele met t van minstens 2 op juni 2021 tot en met augustus 2024 (hoogste 1,2). Afgewezen: het patroon op de echte lijst komt niet terug op jaren die niemand gezien had.
+- **Stap 3, andere verhouding (2:1, 1:2, 1:3):** 105 versies, 18 positief, geen met t van minstens 2 (hoogste 1,4). Afgewezen.
+- **Dus:** met een vaste stop is de robot niet meer gevaarlijk per trade, maar er blijft ook geen winst over. De 98% winst kwam van bijkopen zonder stop.
+- **Narekenen:** `robot/toets.py` met de stappen `een`, `later` en `verhouding`.
