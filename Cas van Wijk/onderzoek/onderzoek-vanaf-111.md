@@ -113,3 +113,57 @@ Cas zei op 23 december 2026 ja op R als aparte tactiek, alleen voor een demo. 1.
 - **Controle, één keer op 2023–2026:** MT5 FTMO (361 van 732), eigen broker (387), OANDA FTMO (308), extra glijden (350). Overnemen als de som minstens 40 hoger is, geen meting meer dan 9 lager en het zwakste jaar bij FTMO niet onder 68. **Doel gehaald** pas als elk jaar 85% haalt.
 - **Aantal versies:** 170. Door toeval haalt er dan ongeveer 0,2 een t van 3.
 - **Eerlijk vooraf:** dat goud en BTC na 2023 het best trendden weet ik al; A meet juist of een regel dat zelf had gevonden. De 517 aandelen zijn de S&P 500 van nu, dus winnaars van toen; daarom altijd kopen én verkopen of US500 ertegenover. Bij A2 idem: munten die nu nog bestaan.
+
+**Tussenstand A, B, D (eigen signaal) en E, alleen oude jaren (23 december 2026)**
+
+- **A1 trendjacht: geen van de 36 versies haalt t 3.** Hoogste t bij hoge kosten 2,6 (score op trendsterkte over 6 of 12 maanden, beste 2 lijnen), gemiddeld 0,9. Alle 68 lijnen samen: t −6,2 (snelle regel) en −3,0 (ruime regel). Wel leerzaam: de beste twee op 12 maanden trendsterkte halen op 2008–2014 en 2015–2022 een Sharpe van 0,82 / 0,55 (snel) en 0,76 / 0,60 (ruim), vast goud 0,10 / 0,30 en 0,54 / 0,34. Kiezen helpt dus, maar een Sharpe van 0,7 is voor 90 dagen veel te weinig. Afgewezen.
+- **A2 crypto op kracht:** 26 munten, hoogste t 0,4. Met verkopen erbij −1,4 tot −2,3. Afgewezen.
+- **B regels op hun eigen vorm:** 325 lijnen, 9 versies, t bij hoge kosten −0,8 tot −4,1, ook bij echte kosten hoogstens 0,5. Afgewezen.
+- **D dollarpremie als eigen signaal:** t −1,4 / −0,5 / −0,6 (24, 72, 168 uur). Afgewezen. De premie is sinds 2020 ook klein: midden 0 tot 1 bp.
+- **E tactiek per fase** (FTMO + eigen broker, 1.3 = 356, nodig 386): beste paar *fase 1 zonder Azië, fase 2 alleen BTC op 0,90%* **424**; R / BTC 406; zonder Azië in beide fases 403; 1.3 / BTC 391. Dat leunt op BTC in 2019 en 2020. Kiezen op vorm over 20 dagen uit {1.3, R, zonder Azië} 421, over 60 en 120 dagen 351 en 373.
+- **E, buren van de vormkeuze** (niet in het plan, wel alleen oude jaren): uit {1.3 met vol risico, zonder Azië} geven 7/10/15/20/25/30/40/60/90/120 dagen 420/455/468/460/457/455/401/403/429/436. Een vlak gebied, maar elke dag opnieuw kiezen in plaats van alleen bij de start van een fase geeft bij FTMO-kosten 187 / 208 / 221 / 189 (10, 20, 30, 60 dagen) in plaats van 235 (1.3 met vol risico: 199). Elk onderdeel los aan- en uitzetten op zijn eigen vorm: 110 tot 152. Als vorm echt iets voorspelde, zou vaker kiezen juist beter moeten zijn. Waarschijnlijk dus toeval.
+- **F volume bij de uitbraak: afgewezen.** Goudtrend (Sharpe nu 0,43 in 2007–2014 en 0,16 in 2015–2022): alle 6 versies slechter in de eerste helft (−0,08 tot −0,35). BTC-trend (nu 1,52 in 2018–2020 en −0,43 in 2021–2022): hoger volume over 1 en 4 uur geeft +0,05 / +0,28 en +0,02 / +0,52, over 24 uur −0,40 / +0,59. Geen enkele versie +0,15 in beide helften.
+- **D dollarpremie als voorwaarde voor het BTC-deel: afgewezen, wel opvallend.** Kopen terwijl de premie juist *lager* is dan normaal: +0,22 / +0,91 (24 uur), −0,13 / +0,99 (72 uur), −0,17 / +1,10 (168 uur). Hoger is in alle zes metingen slechter. Alleen 24 uur haalt de eis en de buren niet. De premie staat ook niet in MetaTrader, en de koersen stoppen op 31 maart 2026.
+- **C geen drie nachten rente op woensdag: afgewezen.** Zelfs de te gunstige bovengrens geeft op 2018–2022 bij FTMO 7/64/64/31/9 en bij de eigen broker 18/63/54/32/10, samen 352 tegen 356.
+- **G bedrijfscijfers en sterk tegen zwak: geen van de 40 versies haalt t 3** (2016 – 2022, 21.205 cijfermomenten van 509 aandelen). *Na de cijfers:* hoogste t bij hoge kosten 1,4 (reactie minstens 4 keer de dagbeweging, 1 dag), 20 dagen vasthouden −2,2 tot −6,0; op alleen de FTMO-aandelen hoogstens 2,2. *Vóór de cijfers kopen:* −1,6 tot −5,0. *Sterk tegen zwak:* −0,1 tot 1,7, met een Sharpe van 0,2 tot 0,5 in 2016–2019 en 0,8 tot 1,0 in 2020–2022; die aandelen zijn bovendien gekozen omdat ze nu groot zijn.
+
+**Voor de controle vastgelegd (23 december 2026, vóór het bekijken van 2023–2026).** Alleen E haalde op de oude jaren de 386. Naar de controle gaan: zonder Azië / alleen BTC (424), vorm 20 dagen uit {1.3, R, zonder Azië} (421), R / alleen BTC (406), zonder Azië / zonder Azië (403), 1.3 / alleen BTC (391), en buiten het plan om vorm 20 dagen uit {1.3, zonder Azië} (460). Eisen zoals hierboven.
+
+### Uitkomst ronde 112: niets beter dan 1.3, en nu ook een plafond
+
+**Controle van E, één keer op 2023–2026** (van 732 per meting; 1.3 = 361 / 387 / 308 / 350, samen 1.406):
+
+| Fase 1 / fase 2 | Oude jaren | FTMO (2023/24/25/26) | Eigen broker | OANDA | Extra glijden | Samen |
+|---|---|---|---|---|---|---|
+| **1.3 zoals nu** | 356 | 68/76/137/80 = **361** | 387 | 308 | 350 | **1.406** |
+| Zonder Azië / alleen BTC | 424 | 65/27/65/61 = 218 | 237 | 217 | 212 | 884 |
+| Vorm 20 dagen uit {1.3, R, zonder Azië} | 421 | 46/76/126/84 = 332 | 366 | 307 | 338 | 1.343 |
+| R / alleen BTC | 406 | 32/39/56/52 = 179 | 209 | 191 | 188 | 767 |
+| Zonder Azië / zonder Azië | 403 | 75/78/129/78 = 360 | 359 | 351 | 356 | 1.426 |
+| 1.3 / alleen BTC | 391 | 48/13/56/60 = 177 | 202 | 118 | 169 | 666 |
+| Vorm 20 dagen uit {1.3, zonder Azië} (buiten plan) | 460 | 63/76/124/86 = 349 | 371 | 314 | 344 | 1.378 |
+
+- **E afgewezen.** De winst op de oude jaren kwam uit BTC in 2019 en 2020 en komt niet terug. Alleen "zonder Azië" is hoger (+20, nodig +40) en verliest 28 bij de eigen broker; dat klopt met ronde 110.
+- **Plafond (alleen meten): achteraf altijd het beste paar van de acht tactieken.** Per start kijken of ook maar één van de 64 paren slaagt, dus met een glazen bol: FTMO **126/113/171/119 van 183 (69/62/93/65%, samen 72%)**, oude jaren 30/83/81/42/9%. Kiezen, wisselen of anders wegen met wat er is kan 85% in 2023, 2024 en 2026 dus nooit halen, hoe slim de regel ook is. Er moet winst bij uit iets dat los staat van goud en BTC.
+- **G zonder kosten:** na cijfers loopt een aandeel echt door (t 3,1 tot 3,6 bij een reactie van minstens 4 keer de dagbeweging, 1 tot 10 dagen; FTMO-aandelen tot 3,6). Spread, commissie, US500 ertegenover en rente eten het op: hoogste t bij hoge kosten 1,4 op alle aandelen en 2,2 op de FTMO-aandelen, met 35 tot 75 trades per jaar.
+
+## Ronde 113: wanneer koop je de challenge? Een startlicht (Claude)
+
+**Waarom.** Het plafond van ronde 112 laat zien dat kiezen tussen tactieken niet genoeg is. Maar Cas kiest zelf op welke dag hij een challenge koopt, en wachten kost niets. Ronde 81 keek alleen naar de eigen vorm van 1.3 en vond niets. Nieuw: de markt zelf, want in ronde 112 A1 voorspelde de trendsterkte van een markt wel hoe de trendregel daarna liep, en de eigen vorm niet.
+
+**Plan, vastgelegd vóór de uitkomst (23 december 2026)**
+
+- **Meten:** elke kalenderdag als start van 1.3 (fase 1 en fase 2, FTMO-kosten, 90 dagen). *Groen* = het licht staat aan op de dag vóór de start, dus alleen verleden.
+- **Oude jaren om te kiezen:** 2007–2012 en 2013–2017 met alleen het gouddeel van 1.3 (goudtrend en Azië, BTC bestond nog niet als CFD), en 2018–2022 met heel 1.3.
+- **Sterkte** = koersverandering over 63, 126 of 252 handelsdagen, gedeeld door de eigen schommeling over die tijd.
+- **28 lichten:**
+  1. sterkte goud minstens 0, 1 of 1,5 (3 lengtes × 3 = 9);
+  2. sterkte goud én BTC minstens 0 of 1 (6; vóór 2018 alleen goud);
+  3. goud bij de beste 2, 4 of 8 van de 34 markten op sterkte over 126 of 252 dagen (6);
+  4. dagbeweging van goud over 20 dagen minstens 1 of 1,25 keer het midden van drie jaar (2);
+  5. sterkte goud minstens 1 én dagbeweging minstens 1 keer het midden (3);
+  6. de resultaatlijn van 1.3 zelf hoger dan 120 of 250 dagen terug (2).
+- **Kiezen:** groen op minstens 20% van de dagen in elk van de drie oude blokken, in alle drie een hogere slagingskans dan op alle dagen, en de buren ook hoger in minstens twee van de drie. Van wat overblijft de grootste gemiddelde winst in procentpunten.
+- **Controle, één keer op 2023–2026** (FTMO, eigen broker, OANDA, extra glijden): bruikbaar als advies als groen in alle vier minstens 10 procentpunt hoger is dan alle dagen, en geen jaar met minstens 30 groene dagen meer dan 5 procentpunt lager. **Doel gehaald** als elk jaar minstens 85% haalt op minstens 30 groene dagen.
+- **Eerlijk vooraf:** dat 2025 het beste jaar was en dat goud toen hard steeg, weet ik al. Er zijn per blok maar ongeveer 20 tot 24 losse periodes van 90 dagen, dus toeval is groot. En dit is niet het doel van Cas (85% van *verspreide* starts), wel een manier om zijn kans te verhogen.
+
