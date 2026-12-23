@@ -219,3 +219,52 @@ Volledig rapport met alle tabellen: [`orb/RAPPORT.md`](orb/RAPPORT.md). Cijfers 
 - **Gebouwd (V27.47):** losse EA `../kantoor/TVW-ORB.mq5` (alleen demo, standaard meekijken), kopje ORB, register van 25.286 uitbraken en een brein dat eigen regels toetst. Tien regels lopen in proef op nieuwe uitbraken, nul gevalideerd.
 - **Controle:** twee motoren gelijk op 1,2 miljoen trades; de echte EA-code gelijk aan het onderzoek op vijf jaar ticks, ook in de stand van de Strategietester van MT5; EA en kantoor gelijk op 17.916 momenten; het brein vindt een ingebouwd nep-voordeel en keurt op puur toeval niets goed (24 regels, vier proeven van vijf jaar).
 - **Niet herhalen:** ORB op goud met M15-slot, stop op de andere kant en vaste, RR-, ATR- of rangedoelen, met of zonder deze filters. Nieuwe uitbraken beoordeelt het brein zelf.
+
+## Ronde 109: mini-scalps met een dagdoel en vier nieuwe informatiebronnen (Claude)
+
+**Vraag van Cas:** "Ga door met verbeteren tot elk jaar 85% in 90 dagen. Al zijn het mini scalps trades bijvoorbeeld 0.5% per dag. Of wat anders kijk echt overal naar."
+
+**Wat er nodig is:** 1.3 heeft per jaar een Sharpe (winst gedeeld door schommeling) van 1,3 tot 3,1. Voor 85% binnen 90 dagen is ongeveer 3,5 nodig met het best mogelijke risicoplan, en 5 met vast risico. Dat vraagt een nieuwe winstbron die los staat van goud en BTC.
+
+**Nieuw, nooit eerder getoetst**
+
+| Bron | Wat | Kiezen | Controle |
+|---|---|---|---|
+| Echte goudtikken (`CarlosSilva1/xauusd-ticks`), 287 miljoen | mini-scalps van minuten, nieuws in de eerste seconden | mei 2021 – 2022 | 2023 – mei 2026 |
+| Nasdaq- en S&P-future per minuut (`syncster-data`) | mini-scalps op US100 | mei 2016 – 2022 | 2023 – okt 2026 |
+| Minuutkoersen van losse Amerikaanse aandelen (`syncster-data`) | marktbreedte voor de indexen; 45 aandelen die FTMO aanbiedt | 2016 – 2022 | 2023 – okt 2026 |
+| Optiestromen per 5 minuten, koop- en verkoopkant (`syncster-data`) | SPY, QQQ, IWM vanaf 2014, GLD en aandelen vanaf okt 2021 | t/m 2022 | 2023 – okt 2026 |
+| Stand van de optiehandelaren (GEX, SqueezeMetrics) samen met dagregels | alleen handelen op dagen dat zij beweging versterken of dempen | 2011 – 2022 | 2023 – 2026 |
+
+Voorwaarden van `syncster-data`: vrij voor onderzoek, geen garantie op juistheid. Ruwe koersen komen niet in de repo.
+
+**Kosten bij FTMO, nagezocht op 23 december 2026:** goud spread 47–54 cent plus 0,0014% commissie, US100 1,8–1,95 punt zonder commissie, valuta $5 per lot, crypto 0,065%, aandelen 0,004% met hefboom 1:3,33 en handel van 09:35 tot 16:00 New York. De spread op aandelen is niet openbaar; andere CFD-aanbieders rekenen 4 tot 6 basispunt (bp = 0,01%) op grote namen.
+
+| Heen en terug, in bp | echt | hoog | x3 |
+|---|---|---|---|
+| Goud | 1,5 | 2,5 | 4,0 |
+| US100 | 1,1 | 2,2 | 3,3 |
+| US500 | 1,3 | 2,6 | 3,9 |
+| Aandelen (spread geschat op 3 bp) | 3,8 | 7,6 | 11,4 |
+
+**Onderdelen, vastgelegd vóór de uitkomst**
+
+- **A. Mini-scalps met een klein dagdoel**, goud op tikken en US100 per minuut. Elke minuut een beslissing, instap op de eerstvolgende tik (goud 250 ms later) of de volgende minuut. Maat = gemiddelde kwartierbeweging van de laatste 24 uur. Acht soorten: meegaan met een stoot, ertegenin, terugval in de trend, uitbraak uit het laatste uur, mislukte uitbraak, terug naar het daggemiddelde (VWAP), tikdruk mee en tikdruk tegen. Per soort: hele dag, Azië, Londen en New York; doel en stop 0,5/0,5, 0,5/1, 0,5/2, 1/0,5, 1/1, 2/1 keer de maat; hoogstens een uur vasthouden.
+  - *Leermodel:* beslisbomen die uit alle kenmerken samen de opbrengst na kosten voorspellen en alleen handelen als die boven nul ligt. Geleerd op eerdere jaren.
+  - *Dagdoel:* stoppen bij +0,5% op de dag of bij −0,5%. Altijd ook zonder dagdoel, zodat te zien is wat het dagdoel zelf doet.
+- **B. Nieuws in de eerste seconden:** op 08:30, 10:00 en 14:00 New York kijken of goud in 5, 15 of 60 seconden meer dan 0,5 of 1 keer de maat beweegt; dan mee of tegen, stop op de koers van vóór het nieuws, 5, 15 of 60 minuten vasthouden. Extra kosten 2 bp, want het tickbestand laat geen bredere spread bij nieuws zien.
+- **C. Eén leermodel over 24 markten** (5 minuten, vanaf 2005): elke markt krijgt ook de koersen van de andere markten als kenmerk. Voorspelt het komende uur, vier uur en de rest van de dag; handelt alleen als de verwachting groter is dan de kosten. Elk jaar geleerd op eerdere jaren, toetsjaren 2010–2022 om te kiezen.
+- **D. Marktbreedte:** hoeveel van de aandelen in S&P 500 en Nasdaq-100 stijgen, gewone tegenover gewogen gemiddelde, nieuwe dagtoppen en -bodems, volume omhoog tegenover omlaag. Voorspelt US100 en US500 het komende halfuur, uur en tot het slot.
+- **E. Optiestromen:** netto agressief gekochte calls min puts, gemeten over 30 minuten, de dag en vijf dagen, en het deel dat niet door de koers zelf verklaard wordt. SPY/QQQ voor de indexen, GLD voor goud, eigen opties voor losse aandelen. Horizon: een uur, tot het slot, een en vijf dagen.
+- **F. Losse aandelen bij FTMO.**
+  - *F1:* uitbraak uit de eerste 5 minuten op dagen met uitzonderlijk volume (Zarattini, Barbon en Aziz, 2024): richting van de eerste kaars, stop 10% van de gemiddelde dagbeweging, dicht op het slot, alleen de aandelen met het hoogste volume van die ochtend ten opzichte van 14 dagen. Buren: 15 en 30 minuten, stop 5 en 20%, volume 1, 2 en 3 keer.
+  - *F2:* ruiszone (ronde 99) per aandeel. *F3:* opening ver van het slot van gisteren, mee en tegen. *F4:* tegen de sterkste en zwakste aandelen van de dag in (terugkeer), marktneutraal, binnen de dag en één nacht.
+  - De lijst is van nu en bevat dus winnaars van de laatste jaren. Daarom telt een regel alleen als koop én verkoop apart verdienen.
+- **G. Dagregels met de stand van de optiehandelaren:** ruiszone, openingsgat en laatste halfuur op US500, US100, US30 en US2000, apart voor dagen met lage en hoge GEX van gisteren (laagste en hoogste derde van het afgelopen jaar). Theorie: bij lage GEX lopen bewegingen door, bij hoge GEX veren ze terug (Baltussen e.a., 2021). Dus mee bij laag, tegen bij hoog.
+
+**Eisen (gelijk voor alle onderdelen)**
+
+1. *Kiezen:* t minstens 3 bij hoge kosten op de kiesjaren, beide helften positief, positief bij x3, en de buren ook positief. Het beste vakje telt alleen als het gebied eromheen goed is.
+2. *Controle, één keer:* 2023–2026 positief bij hoog en x3, t minstens 1,65, en minstens drie van de vier jaren positief.
+3. *Naast 1.3* (183 starts per jaar, 90 dagen, beide fases): het zwakste jaar minstens 9 starts beter, geen jaar meer dan 9 starts slechter, en x3 in totaal niet lager. **Doel gehaald** als elk jaar 85% haalt.
+4. Wat de kiesjaren niet haalt, wordt niet alsnog op de controlejaren uitgekozen. Bij elk onderdeel staat hoeveel er getoetst is.
