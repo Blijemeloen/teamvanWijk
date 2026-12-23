@@ -140,3 +140,55 @@ Alle cijfers, commando's en afgevallen versies staan in `info/ronde107-herstart.
 - Kantoor en EA zijn niet gewijzigd; alle 16 ketentests en 76/76 pariteit zijn goed.
 
 **Besluit:** niets ingebouwd en 1.3 op de demo blijft zoals hij is. De herstart is alleen zinnig voor wie vooraf geld opzijzet voor meerdere challenges; bouwen kan alleen na een duidelijk ja van Cas, als aparte tactiek met een grens van 2% per idee.
+
+## Ronde 108: TVW-ORB, opening range breakout op M15 (Claude)
+
+**Vraag van Cas:** bouw, test en integreer "Team van Wijk – Opening Range Breakout M15" (TVW-ORB, naar Tom Hougaard) op XAUUSD: eerste twee M15-kaarsen van een sessie vormen de range, instap na een M15-slot buiten de range, stop aan de andere kant.
+
+**Opzet, vastgelegd vóór de uitkomst (23 december 2026)**
+
+*Vooraf bekend, dus niet blind:* ronde 104 vond voor ORB op goud 0 van 480 varianten die de eisen haalden (reeksen van 5–60 minuten, winstdoel 1,5R, 3R of dagslot). De beste (Londen, 30 minuten, veel volume, vasthouden tot dagslot) gaf op 2023–2026 +0,058R, met verlies in 2023 en 2024. Kleine vaste winstdoelen, ATR- en rangedoelen, tweede instap, retest, break-even, trailing en deelwinst zijn nog nooit gemeten.
+
+*Koersen (gecontroleerd vóór deze opzet)*
+
+| Bron | Periode | Gebruik |
+|---|---|---|
+| OANDA M5 (middenkoers, 1.476.729 balken) | 2006 – 11 dec 2026 | training en validatie 2007–2022, controle 2023–2026 |
+| Echte ticks bied en laat (286,8 miljoen; Hugging Face `CarlosSilva1/xauusd-ticks`, CC-BY 4.0) | 24 mei 2021 – 22 mei 2026 | vijf jaar tickproef, uitvoering, sluitvolgorde |
+| MT5-export van Cas, M5 met spread (281.338 balken) | 3 jan 2023 – 18 dec 2026 | testperiode, echte brokerspread |
+| Nieuws: Forex Factory (MIT) en de officiële Amerikaanse publicatietijden (XOOMAR, publiek domein) | 2007 – 7 apr 2025, en 2026 | nieuwsfilter |
+
+- Klok: tickkaarsen en MT5-kaarsen vallen in alle seizoenen samen (correlatie 0,99, verschuiving 0). Per sessie heeft 98–99% van de werkdagen beide openingskaarsen; de rest zijn feestdagen.
+- **Ontbreekt:** echte spread vóór mei 2021 (dan 0,004% van de prijs, zoals de broker nu rekent), nieuws van 8 april tot en met december 2025 (alleen de Fed-besluiten zijn er), echte ordervertraging van de broker, en ticks na 22 mei 2026.
+
+*Regels*
+
+- **Sessies** in plaatselijke tijd met eigen zomertijd: Azië 09:00–17:00 Tokio, Londen 08:00–16:30, New York 08:00–17:00, beurs 09:30–16:00 New York. Start ook 60 en 30 minuten eerder en later. Samen 20 sessies.
+- **Range:** hoogste en laagste bied van de kaarsen op opening en opening + 15 minuten. Ontbreekt er één, dan geen sessie. Daarna ligt hij vast.
+- **Instap:** eerste latere M15-kaars die vóór het sessie-einde buiten de range sluit. Uitvoering op de eerste tick daarna (tickproef: minstens 200 ms na die tick; stresstest 1 seconde). BUY op laat, SELL op bied. Stop op de andere kant van de range. Eén trade per sessie en één positie tegelijk per sessie; een open positie loopt anders gewoon door, ook 's nachts en in het weekend, met nachtrente.
+- **Winstdoel, 19 versies:** $1, 2, 3, 5, 7,50, 10 (A), 15 (B), 20 (C); 0,5, 1 (D), 1,5, 2 en 3 keer het risico; 1, 2 en 3 keer ATR(14, M15); 0,5, 1 en 2 keer de range. Prijsafstand in dollars per ounce, los van brokerpunten en ticks.
+- **Kosten:** echt = spread van de broker, commissie 0,003%, slip 0,002% bij instap en stop, nachtrente 0,02% (BUY) en 0,005% (SELL), woensdag drie keer. Hoog = 1,6 keer en slip 0,006%. x3 = 2,5 keer en slip 0,01%. Bij de tickproef ook met de volledige spread uit het tickbestand ($0,31–1,12).
+- **Raken stop en doel dezelfde balk, dan telt de stop.**
+- **Inzet:** 0,10, 0,25, 0,50, 0,75 en 1,00% van het vermogen van dat moment, op 10.000 dollar, commissie meegeteld in het risico, hele stappen van 0,01 lot naar beneden. Past 0,01 lot niet, dan geen trade. Boven 0,90% is alleen onderzoek.
+
+*Perioden:* training 2007–2018, validatie 2019–2022, test 2023–2026. Kiezen mag alleen op training, en validatie beslist over doorgaan. Alle jaren worden getoond, maar 2023–2026 mag geen keuze veranderen.
+
+*Stappen*
+
+1. **Basis:** 20 sessies × 19 winstdoelen = 380 varianten, zonder filter. Daarna dezelfde 380 met een tweede instap: alleen na een trade die op de stop eindigde, in dezelfde sessie, na een nieuw M15-slot buiten de range.
+2. **Filters, elk apart** op de vier sessies met de gewone starttijd en alle 19 doelen (76 combinaties per filter): EMA50/EMA200 op M15; ATR boven of onder zijn gemiddelde van 20 dagen; volume minstens 1 of 1,5 keer het gemiddelde van 20 kaarsen; range minstens 0,75 keer of hoogstens 1,5 keer de mediaan van 20 sessies; spread hoogstens 1,5 keer de mediaan; geen instap van 30 minuten voor tot 30 minuten na belangrijk Amerikaans nieuws; minstens 25% of 50% van de uitbraakkaars buiten de range; retest (limiet op de rand); H1- of H4-slot aan de goede kant van EMA50; break-even op 0,5R of 1R; trailing 1R (vanaf 1R) of 2 keer ATR; helft dicht op 1R; alles dicht op het sessie-einde.
+   - **Een filter helpt als** het gemiddelde resultaat per trade (R, hoge kosten) over de 76 combinaties beter wordt in training én validatie, in minstens 3 van de 4 sessies in beide perioden, en de ondergrens van 99% (blokken van maanden) in training boven nul ligt. Alleen die filters komen in de verbeterde variant.
+   - Spread kan pas vanaf 2021 gemeten worden. Dat filter kan dus niet slagen en blijft hoogstens een veiligheid.
+3. **Verbeterde variant:** per sessie de hoogste t-waarde op training (hoge kosten, minstens 300 trades) over starttijden en doelen, met en zonder de geslaagde filters.
+4. **Toeval:** de beste van alle varianten moet de beste van evenveel varianten zonder voorspellende waarde verslaan (maanden opnieuw getrokken, 95%).
+5. **Walk-forward** 2010–2026: elk jaar de beste variant van de drie jaar ervoor, daarna een jaar handelen.
+6. **Monte Carlo:** 10.000 jaren uit blokken trades, kans op 5, 10 en 20% terugval per risico.
+7. **Ticks:** alle basisvarianten op vijf jaar ticks, naast dezelfde jaren op M5.
+8. **Doelen:** 5% per maand, terugval onder 5 en 20%, regel van 15% per dag, FTMO 2-Step binnen 90 dagen, alleen en naast 1.3.
+
+*Eisen*
+
+- **Goed genoeg voor eigen geld of een challenge** alleen als: training t ≥ 3 bij hoge kosten, beter dan toeval, validatie positief bij hoge kosten met winstfactor ≥ 1,10, test in elk jaar positief bij echte kosten en samen positief bij hoge kosten, en op ticks hoogstens 0,03R per trade slechter dan op M5.
+- **Naast 1.3** alleen als alle vier de jaren minstens evenveel geslaagde starts houden en het totaal beter wordt.
+- Haalt niets de eisen, dan wordt de strategie toch gebouwd zoals gevraagd (EA, dashboard, brein), standaard uit en alleen voor een demorekening, en staat de uitkomst er eerlijk bij.
+- **Onafhankelijke controle:** een tweede, los geschreven motor moet dezelfde trades geven.
