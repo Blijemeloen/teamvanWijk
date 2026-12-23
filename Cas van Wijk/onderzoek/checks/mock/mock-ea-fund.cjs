@@ -16,9 +16,9 @@ const hi48=Math.max(...xh.slice(-48).map(b=>b.h)),xPrice=XM.find(b=>b.t>=NOWH).o
 const low24=Math.min(...xh.slice(-24).map(b=>b.l));
 // Open trend-eenheid goud met een stop ruim onder het 24-uurs laagste punt -> stopverzoek verwacht.
 const RUST=process.env.TACTIEK==='rustig',b36=Math.min(...bh.slice(-36).map(b=>b.l)),atrB=bh.slice(-48).reduce((s,b)=>s+b.h-b.l,0)/48;
-// TACTIEK=snel: een rekening die echt meedoet. Een order wordt een positie, een stop gaat af op de koers, het saldo telt mee en gesloten trades komen in trade-history.txt.
+// TACTIEK=snel of plus: een rekening die echt meedoet. Een order wordt een positie, een stop gaat af op de koers, het saldo telt mee en gesloten trades komen in trade-history.txt.
 // De koers volgt de M15-koers van de testklok, of prijs in stuur.json. Springt de klok (TVW_SPRONG), dan komen de candles van dat moment.
-const SNEL=process.env.TACTIEK==='snel',rek={bal:100000,id:93000,dicht:[],kwart:0};
+const SNEL=['snel','plus'].includes(process.env.TACTIEK),rek={bal:100000,id:93000,dicht:[],kwart:0};
 const positions=SNEL?[]:RUST?[{id:'91001',ticket:'91001',market:'XAUUSD',side:'LONG',volume:.1,opened:Math.floor((NOWH-30*HR)/1000),entry:+(xPrice-30).toFixed(2),sl:+(low24-40).toFixed(2),tp:+(hi48+500).toFixed(2),pref:'c1d2e3f4a5b6',strategy:'Rustige trend goud: 48-uurs uitbraak met ruime stop (long)'},
  {id:'91002',ticket:'91002',market:'BTCUSD',side:'LONG',volume:.1,opened:Math.floor((NOWH-40*HR)/1000),entry:+(bPrice-1.5*atrB).toFixed(2),sl:+(b36-900).toFixed(2),tp:+(bPrice+60*atrB).toFixed(2),pref:'d1e2f3a4b5c6',strategy:'Rustige trend BTC: 144-uurs uitbraak met ruime stop (long)'}]:
  [{id:'91001',ticket:'91001',market:'XAUUSD',side:'LONG',volume:1,opened:Math.floor((NOWH-30*HR)/1000),entry:+(xPrice-30).toFixed(2),sl:+(low24-40).toFixed(2),tp:+(hi48+500).toFixed(2),pref:'c1d2e3f4a5b6',strategy:TREND}];
@@ -65,13 +65,14 @@ function tick(){
   if(s.uit)return;
   const lines=Object.entries(mk).map(([m,x])=>['Q',m,x.last,+(x.last+x.sp).toFixed(x.dg),x.dg,m==='XAUUSD'?100:1,now].join(';'));
   for(const p of positions)lines.push(['P',p.market,p.id].join(';'));
+  if(SNEL)for(const x of rek.dicht)lines.push(['C',x.id,x.pnl].join(';')); // gesloten trades, zoals de EA: hiervan leert het kantoor
   for(const [m,v] of Object.entries(s.quotes||{}))lines.push(['Q',m,v,v,5,100000,now].join(';'));
   W('status.txt',['2.0',now,acc,soort,eq,cur,1,1,soort==='live'?1:0,positions.length,0,mijn?mijn.dag:s.dagPnl||0,'FTMO',s.maxRisk||2,5,'FTMO-Demo',bind,mijn?+(eq-mijn.dag).toFixed(2):eq].join(';')+'\r\n'+lines.join('\r\n')+'\r\n');
   const rows=positions.map(p=>{const price=prijsUit(p);return ['P',p.id,p.ticket,p.market,p.side,p.volume,p.opened,p.entry,price,p.sl,p.tp,winst(p,price).toFixed(2),0,'TvW '+p.pref,winst(p,p.sl).toFixed(2),''].join(';')});
   if(!s.geenPortfolio)W('portfolio.txt',['1',now,acc,cur,bal,eq,1,'close1',soort,bind].join(';')+'\r\n'+rows.join('\r\n')+'\r\n');
   for(const dir of ['orders','modify-orders','close-orders']){const d=path.join(root,dir);if(!fs.existsSync(d))continue;
    for(const f of fs.readdirSync(d)){if(f.includes('.tmp'))continue;const text=fs.readFileSync(path.join(d,f),'utf8').trim();fs.unlinkSync(path.join(d,f));const x=text.split(';');
-    if(dir==='orders'){const v=lots(x,eq,s.fx||1);log('ORDER',text,'lots='+v);if(SNEL&&v>=.01&&!s.weiger){const id=String(++rek.id),k=mk[x[4]];positions.push({id,ticket:id,market:x[4],side:x[5],volume:v,opened:now,entry:+(x[5]==='LONG'?k.last+k.sp:k.last).toFixed(2),sl:+x[8],tp:+x[9],pref:x[0].slice(0,12)})}W(path.join('results',x[0]+'.res'),s.weiger||v<.01?'rejected;'+(s.weiger||'Kleinste lot is te groot'):'accepted;Nagebootst geplaatst '+v+' lot;92000')}
+    if(dir==='orders'){const v=lots(x,eq,s.fx||1);log('ORDER',text,'lots='+v);if(SNEL&&v>=.01&&!s.weiger){const id=String(++rek.id),k=mk[x[4]];positions.push({id,ticket:id,market:x[4],side:x[5],volume:v,opened:now,entry:+(x[5]==='LONG'?k.last+k.sp:k.last).toFixed(2),sl:+x[8],tp:+x[9],pref:x[0].slice(0,12)})}W(path.join('results',x[0]+'.res'),s.weiger||v<.01?'rejected;'+(s.weiger||'Kleinste lot is te groot'):'accepted;Nagebootst geplaatst '+v+' lot;'+(SNEL?rek.id:92000))}
     if(dir==='modify-orders'){log('MODIFY',text);const p=positions.find(p=>p.id===x[4]);const sl=+x[8],d=p?.side==='SHORT'?-1:1;const ok=p&&d*(sl-p.sl)>0&&d*(prijsUit(p)-sl)>0;if(ok)p.sl=sl;
      W(path.join('modify-results',x[0]+'.res'),(ok?'done;Stop verplaatst naar '+sl:'rejected;Nagebootste weigering')+';'+x[4])}
     if(dir==='close-orders'){log('CLOSE',text);const p=SNEL&&positions.find(p=>p.id===x[4]);if(p&&!s.weigerSluit)sluit(p,prijsUit(p),'Via kantoor');W(path.join('close-results',x[0]+'.res'),(SNEL&&s.weigerSluit?'rejected;Nagebootste weigering;':'closed;Nagebootst gesloten;')+x[4])}}}
