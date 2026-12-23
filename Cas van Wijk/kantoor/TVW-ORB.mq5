@@ -53,6 +53,7 @@ input double ChallengeDoelPct=0; // Geen nieuwe trades als het fasedoel is gehaa
 input group "Overig"
 input bool KennisVanBrein=false; // true = regels die het brein heeft gevalideerd mogen trades tegenhouden, nooit het risico verhogen
 input ulong Magic=26112908;
+input int TesterUren=99; // Alleen voor de Strategietester: uren dat de servertijd voorloopt op UTC. 99 = New York + 7 (de meeste brokers).
 input string Symbool=""; // Leeg = het symbool van deze grafiek
 
 //+++ ZUIVER: rekenwerk zonder MT5, zelfde regels als orb-motor.cjs in het kantoor
@@ -156,17 +157,18 @@ const string STATUS[]={"WACHTEN OP SESSIE","RANGE OPBOUWEN","WACHTEN OP BREAKOUT
 Sessie S[4];
 Kaars Balken[];int nBalken=0;
 string sym="",logBestand="",sleutels[],besluiten[];long gemeld[];
-datetime laatsteBalk=0,laatsteStand=0,laatsteSlot=0;
-double top=0,comLot=0;
+datetime laatsteBalk=0,laatsteStand=0,laatsteSlot=0;double top=0,comLot=0;
 string wereld=""; // naam van de terminalvariabele met de hoogste stand
 CTrade trade;
 
 string Map(const string naam){return "TvW\\orb\\"+naam;}
+bool Proef(){return MQLInfoInteger(MQL_TESTER)!=0;} // Strategietester: niets is echt. Hij handelt daar altijd, blijft van de bestanden van het kantoor af en gebruikt geen kennis van het brein (die komt uit dezelfde geschiedenis).
+long Utc(){const long s=(long)TimeTradeServer();return Proef()?s-(TesterUren==99?UurNewYork(s-7200)+7:TesterUren)*3600:(long)TimeGMT();} // de tester kent geen UTC
 bool Demo(){return AccountInfoInteger(ACCOUNT_TRADE_MODE)==ACCOUNT_TRADE_MODE_DEMO;}
 string Getal(const double x,const int n){return MathIsValidNumber(x)?DoubleToString(x,n):"0";}
 string Schoon(string x){StringReplace(x,"\\"," ");StringReplace(x,"\"","'");StringReplace(x,";",",");StringReplace(x,"\r"," ");StringReplace(x,"\n"," ");return x;}
 long Offset(){
-  const datetime server=TimeTradeServer();return server<=0?0:(long)MathRound((double)(server-TimeGMT())/900.0)*900;
+  const datetime server=TimeTradeServer();return server<=0?0:(long)MathRound((double)((long)server-Utc())/900.0)*900;
 }
 // Volgt de broker New York + 7 uur, dan telt de zomertijd van de candle zelf.
 long BalkUtc(const datetime server,const long offset,const bool ny7){return (long)server-(ny7?(UurNewYork((long)server-offset)+7)*3600:offset);}
@@ -178,14 +180,14 @@ string Lees(const string bestand){
   FileClose(h);return t;
 }
 bool Schrijf(const string bestand,const string tekst){
-  const string tmp=bestand+".tmp";const int h=FileOpen(tmp,FILE_WRITE|FILE_ANSI|FILE_TXT|FILE_COMMON,0,CP_UTF8);
+  if(Proef())return false;const string tmp=bestand+".tmp";const int h=FileOpen(tmp,FILE_WRITE|FILE_ANSI|FILE_TXT|FILE_COMMON,0,CP_UTF8);
   if(h==INVALID_HANDLE)return false;
   const bool goed=FileWriteString(h,tekst)>0;FileFlush(h);FileClose(h);
   return goed&&FileMove(tmp,FILE_COMMON,bestand,FILE_COMMON|FILE_REWRITE);
 }
 // Logboek per rekening: R = range vastgezet, B = besluit over een uitbraak, D = trade dicht. Er wordt alleen bijgeschreven.
 void Noteer(const string regel){
-  const int h=FileOpen(logBestand,FILE_READ|FILE_WRITE|FILE_ANSI|FILE_TXT|FILE_COMMON|FILE_SHARE_READ,0,CP_UTF8);
+  if(Proef())return;const int h=FileOpen(logBestand,FILE_READ|FILE_WRITE|FILE_ANSI|FILE_TXT|FILE_COMMON|FILE_SHARE_READ,0,CP_UTF8);
   if(h==INVALID_HANDLE)Print("TVW-ORB: het logboek kan niet worden bijgewerkt (",GetLastError(),")");else{FileSeek(h,0,SEEK_END);FileWriteString(h,regel+"\r\n");FileClose(h);}
 }
 string Sleutel(const Sessie &s,const long signaal){return s.code+IntegerToString(s.dag)+"-"+IntegerToString(signaal);}
@@ -233,7 +235,7 @@ int Trades(const Sessie &s,long &open,bool &vandaag,long &dicht,bool &gestopt,lo
 // ---- bescherming, zelfde grenzen als TeamVanWijk.mq5, over de hele rekening
 datetime DagStart(){
   const datetime server=TimeTradeServer();if(!DagVanafPraag)return server-(server%86400);
-  const long utc=(long)TimeGMT();const int y=Jaar(utc);
+  const long utc=Utc();const int y=Jaar(utc);
   const long uur=utc>=LaatsteZondag(y,3)+3600&&utc<LaatsteZondag(y,10)+3600?7200:3600,nu=utc+uur;
   return (datetime)(nu-nu%86400-uur+Offset());
 }
@@ -268,7 +270,7 @@ void MeetCommissie(){
 }
 bool Weekend(const bool sluiten){
   if(SluitVoorWeekendMin<=0)return false;
-  const long utc=(long)TimeGMT(),ny=utc+UurNewYork(utc)*3600,minuut=ny%86400/60;const int d=Weekdag(ny);
+  const long utc=Utc(),ny=utc+UurNewYork(utc)*3600,minuut=ny%86400/60;const int d=Weekdag(ny);
   if(d==5)return minuut>=1020-SluitVoorWeekendMin&&(!sluiten||minuut<1020);
   return !sluiten&&(d==6||(d==0&&minuut<1020));
 }
@@ -291,7 +293,7 @@ double Verlies(const int d,const double prijs,const double stop){
   return MathMax(MathAbs(prijs-stop)/tick*waarde,-mt);
 }
 string Waarom(const bool metNoodstop=true){
-  if(AlleenMeekijken)return "Alleen meekijken: de EA plaatst geen orders.";
+  if(Proef()||AlleenMeekijken)return Proef()?"":"Alleen meekijken: de EA plaatst geen orders.";
   if(!Demo())return "Dit is geen demorekening. De ORB handelt nooit met echt geld.";
   if(DemoRekening!=AccountInfoInteger(ACCOUNT_LOGIN))return "Vul bij DemoRekening het nummer van deze demo in.";
   if(!TerminalInfoInteger(TERMINAL_CONNECTED))return "MT5 heeft geen verbinding met de broker.";
@@ -301,7 +303,7 @@ string Waarom(const bool metNoodstop=true){
 string Kennis(const Sessie &s,const Kenmerk &f){
   // Regel: code;start;doel;waarde;voorwaarden (kenmerk=waarde, kenmerk<waarde of kenmerk>waarde, met komma's ertussen)
   string regels[],x[],v[];const int n=StringSplit(Lees(Map("kennis.txt")),'\n',regels);int voor=0;
-  if(n<1||StringSplit(regels[0],';',x)<2||x[0]!="1"||(long)TimeGMT()-StringToInteger(x[1])>14*86400)return "";
+  if(n<1||StringSplit(regels[0],';',x)<2||x[0]!="1"||Utc()-StringToInteger(x[1])>14*86400)return "";
   for(int i=1;i<n;i++){
     StringReplace(regels[i],"\r","");
     if(StringSplit(regels[i],';',x)!=5||x[0]!=s.code||StringToInteger(x[1])!=s.start||x[2]!=DoelSoort()||MathAbs(StringToDouble(x[3])-DoelGetal())>1e-9)continue;
@@ -325,7 +327,7 @@ double DoelGetal(){return Doel==DOEL_A?10:Doel==DOEL_B?15:Doel==DOEL_C?20:Doel==
 // ---- één uitbraak beoordelen en zo nodig handelen. Elk besluit krijgt een reden en gaat in het logboek.
 void Beslis(Sessie &s,const long loopt,const int aantal){
   Kenmerk f;Meet(Balken,s.index,s,f);
-  const int d=s.richting,digits=(int)SymbolInfoInteger(sym,SYMBOL_DIGITS);const long offset=Offset(),nu=(long)TimeGMT();const double tick=SymbolInfoDouble(sym,SYMBOL_TRADE_TICK_SIZE);
+  const int d=s.richting,digits=(int)SymbolInfoInteger(sym,SYMBOL_DIGITS);const long offset=Offset(),nu=Utc();const double tick=SymbolInfoDouble(sym,SYMBOL_TRADE_TICK_SIZE);
   MqlTick q;const bool koers=SymbolInfoTick(sym,q)&&q.bid>0&&q.ask>=q.bid&&tick>0;
   const double prijs=koers?(d>0?q.ask:q.bid):Balken[s.index].c,spread=koers?q.ask-q.bid:0,stop=d>0?s.laag:s.hoog,afstand=d*(prijs-stop);
   const double doel=prijs+d*DoelAfstand((int)Doel,DoelWaarde,afstand,f.atr,s.hoog-s.laag),vermogen=AccountInfoDouble(ACCOUNT_EQUITY),pct=MathMax(0.01,MathMin(1.0,RisicoPct));
@@ -334,7 +336,7 @@ void Beslis(Sessie &s,const long loopt,const int aantal){
   const double lots=LotsVoor(vermogen,pct,verlies,comLot,SymbolInfoDouble(sym,SYMBOL_VOLUME_MIN),maxLot,SymbolInfoDouble(sym,SYMBOL_VOLUME_STEP));
   s.instap=tick>0?NormalizeDouble(MathRound(prijs/tick)*tick,digits):prijs;s.stop=tick>0?NormalizeDouble(MathRound(stop/tick)*tick,digits):stop;s.doel=tick>0?NormalizeDouble(MathRound(doel/tick)*tick,digits):doel;
   s.lots=lots;s.risico=lots*(verlies+comLot);
-  string reden=Waarom();const bool kijkt=AlleenMeekijken;
+  string reden=Waarom();const bool kijkt=AlleenMeekijken&&!Proef();
   const double vrij=SymbolInfoInteger(sym,SYMBOL_TRADE_STOPS_LEVEL)*SymbolInfoDouble(sym,SYMBOL_POINT);
   const datetime dag=DagStart();const double vandaag=Resultaat(dag)+vermogen-AccountInfoDouble(ACCOUNT_BALANCE),begin=vermogen-vandaag;
   if(reden==""||kijkt){
@@ -354,7 +356,7 @@ void Beslis(Sessie &s,const long loopt,const int aantal){
     else if(top>0&&(top-vermogen)/top*100>=MathMin(20,MaxTerugvalPct))nee="Terugvalgrens bereikt: "+Getal((top-vermogen)/top*100,1)+"% onder de top.";
     else if(ChallengeStartSaldo>0&&ChallengeDoelPct>0&&vermogen>=ChallengeStartSaldo*(1+ChallengeDoelPct/100))nee="Het fasedoel is gehaald.";
     else if(ConsistentiePct>0&&vandaag>0&&vandaag>=ConsistentiePct/100*MathMax(vandaag,Resultaat(0)))nee="Regel van "+Getal(ConsistentiePct,0)+"%: vandaag is al een te groot deel van je totale winst.";
-    else if(KennisVanBrein)nee=Kennis(s,f);
+    else if(KennisVanBrein&&!Proef())nee=Kennis(s,f);
     if(nee!="")reden=nee;
   }
   string besluit=reden==""?"geopend":kijkt&&StringFind(reden,"Alleen meekijken")==0?"gezien":"afgewezen";
@@ -391,11 +393,11 @@ void Lijn(const string naam,const long van,const long tot,const double prijs){
 }
 void Ronde(){
   if(!SymbolInfoInteger(sym,SYMBOL_SELECT))return;
-  const datetime balk=iTime(sym,PERIOD_M15,0);const long nu=(long)TimeGMT(),offset=Offset();
+  const datetime balk=iTime(sym,PERIOD_M15,0);const long nu=Utc(),offset=Offset();
   if(balk>0&&balk!=laatsteBalk){
     MqlRates r[];const int n=CopyRates(sym,PERIOD_M15,1,4500,r);
     if(n>0){
-      const bool ny7=offset==(UurNewYork(nu)+7)*3600;
+      const bool ny7=(!Proef()||TesterUren==99)&&offset==(UurNewYork(nu)+7)*3600;
       ArrayResize(Balken,n);nBalken=n;laatsteBalk=balk;
       for(int i=0;i<n;i++){Balken[i].t=BalkUtc(r[i].time,offset,ny7);Balken[i].o=r[i].open;Balken[i].h=r[i].high;Balken[i].l=r[i].low;Balken[i].c=r[i].close;Balken[i].v=(double)r[i].tick_volume;}
     }
@@ -407,7 +409,7 @@ void Ronde(){
     if(dag!=S[j].dag)ZetDag(S[j],dag);
     Volgen(S[j],nu);
   }
-  if((long)TimeGMT()-(long)laatsteSlot>=5){laatsteSlot=TimeGMT();Gesloten();}
+  if(nu-(long)laatsteSlot>=5){laatsteSlot=(datetime)nu;Gesloten();}
   const double e=AccountInfoDouble(ACCOUNT_EQUITY);if(e>top){top=e;GlobalVariableSet(wereld,top);}
 }
 void Volgen(Sessie &s,const long nu){
@@ -453,7 +455,7 @@ void Gesloten(){
 string Tekst(const string naam,const string waarde){return "\""+naam+"\":\""+Schoon(waarde)+"\"";}
 string Cijfer(const string naam,const double waarde,const int n){return "\""+naam+"\":"+Getal(waarde,n);}
 void Stand(){
-  const long nu=(long)TimeGMT();const int g=(int)SymbolInfoInteger(sym,SYMBOL_DIGITS);const datetime dag=DagStart();
+  const long nu=Utc();const int g=(int)SymbolInfoInteger(sym,SYMBOL_DIGITS);const datetime dag=DagStart();
   const double vermogen=AccountInfoDouble(ACCOUNT_EQUITY),vandaag=Resultaat(dag)+vermogen-AccountInfoDouble(ACCOUNT_BALANCE);
   MqlTick q;const bool koers=SymbolInfoTick(sym,q);string wie=Waarom(),t="{"+Tekst("versie","1.00")+","+Cijfer("tijd",(double)nu,0)+","+Tekst("rekening",IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)))+",\"demo\":"+(Demo()?"true":"false")+",\"handelt\":"+(wie==""?"true":"false")+","+Tekst("waarom",wie)+","+
     Tekst("symbool",sym)+","+Tekst("valuta",AccountInfoString(ACCOUNT_CURRENCY))+","+Cijfer("vermogen",vermogen,2)+","+Cijfer("vandaag",vandaag,2)+","+Cijfer("terugval",top>0?(top-vermogen)/top*100:0,2)+","+Cijfer("bid",koers?q.bid:0,g)+","+Cijfer("ask",koers?q.ask:0,g)+","+Cijfer("koersTijd",koers?(double)((long)q.time-Offset()):0,0)+
@@ -482,16 +484,16 @@ int OnInit(){
   for(int j=0;j<4;j++){
     S[j].code=codes[j];S[j].naam=namen[j];S[j].zone=zones[j];S[j].aan=aan[j];
     if(!Tijden(tijden[j],S[j].start,S[j].eind)){Print("TVW-ORB: tijd van ",namen[j]," klopt niet. Gebruik bijvoorbeeld 09:00-17:00, op hele kwartieren.");return INIT_PARAMETERS_INCORRECT;}
-    long dag=PlaatselijkeDag(S[j].zone,(long)TimeGMT());while(Weekdag(dag)%6==0)dag+=86400;
+    long dag=PlaatselijkeDag(S[j].zone,Utc());while(Weekdag(dag)%6==0)dag+=86400;
     ZetDag(S[j],dag);
   }
   ArrayResize(sleutels,0);ArrayResize(besluiten,0);ArrayResize(gemeld,0);laatsteBalk=0;
-  Teruglezen();MeetCommissie();
+  if(!Proef())Teruglezen();MeetCommissie();
   wereld="TVW-ORB top "+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN));
-  top=!TerugvalOpnieuw&&GlobalVariableCheck(wereld)?GlobalVariableGet(wereld):AccountInfoDouble(ACCOUNT_EQUITY);
+  top=!TerugvalOpnieuw&&!Proef()&&GlobalVariableCheck(wereld)?GlobalVariableGet(wereld):AccountInfoDouble(ACCOUNT_EQUITY);
   GlobalVariableSet(wereld,top);
-  EventSetTimer(1);return INIT_SUCCEEDED;
+  EventSetTimer(Proef()?60:1);return INIT_SUCCEEDED;
 }
 void OnDeinit(const int reden){EventKillTimer();Comment("");if(reden==REASON_REMOVE)ObjectsDeleteAll(0,"TVW-ORB ");}
 void OnTick(){if(iTime(sym,PERIOD_M15,0)!=laatsteBalk)Ronde();}
-void OnTimer(){Ronde();if(TimeGMT()!=laatsteStand){laatsteStand=TimeGMT();Stand();}}
+void OnTimer(){Ronde();if((!Proef()||MQLInfoInteger(MQL_VISUAL_MODE))&&TimeGMT()!=laatsteStand){laatsteStand=TimeGMT();Stand();}}

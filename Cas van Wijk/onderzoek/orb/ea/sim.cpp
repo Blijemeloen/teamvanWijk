@@ -1,5 +1,5 @@
 // Draait de echte code van TVW-ORB.mq5 (omgezet met naar_cpp.py) op echte ticks. sim <M5.bar> <tickmap> <werkmap> <van jjjj-mm> <tot en met jjjj-mm> [naam=waarde ...]
-// naam = een input van de EA, of: herstart=<uren tussen twee herstarts>, seconde=1 (klok elke seconde in plaats van elke minuut), modus=2 (geen demo), marge=0 (netting), algo=0, nieuws=1, saldo=, slip=<deel van de prijs>, digits=3 (prijzen in duizendsten, zoals de ticks), balken=<uit.bar met de M15-candles>
+// naam = een input van de EA, of: herstart=<uren tussen twee herstarts>, seconde=1 (klok elke seconde in plaats van elke minuut), modus=2 (geen demo), marge=0 (netting), algo=0, nieuws=1, tester=1 (Strategietester: TimeGMT is de servertijd), top=<bewaarde hoogste stand>, saldo=, slip=<deel van de prijs>, digits=3 (prijzen in duizendsten, zoals de ticks), balken=<uit.bar met de M15-candles>
 #include "mt5.hpp"
 #include "ea.inc"
 #include <iostream>
@@ -10,8 +10,8 @@ int main(int c,char**v){
  string van=v[4],tot=v[5];sim.map=v[3];double herstart=0;long stap=60000;string balken;
  for(int i=6;i<c;i++){string s=v[i];size_t p=s.find('=');string n=s.substr(0,p),w=s.substr(p+1);double x=atof(w.c_str());
   #define IN(N) if(n==#N)N=(decltype(N))x;else
-  IN(AlleenMeekijken)IN(DemoRekening)IN(Azie)IN(Londen)IN(NewYork)IN(Beurs)IN(Doel)IN(DoelWaarde)IN(TweedeInstap)IN(SluitEindeSessie)IN(MaxVertragingSec)IN(RisicoPct)IN(CommissiePerLot)IN(MaxLots)IN(DagverliesPct)IN(MaxTerugvalPct)IN(MaxOpenPositions)IN(MaxSpreadPctVanStop)IN(NieuwsVoorMin)IN(NieuwsNaMin)IN(SluitVoorWeekendMin)IN(ConsistentiePct)IN(ChallengeStartSaldo)IN(ChallengeDoelPct)IN(KennisVanBrein)
-  if(n=="AzieTijd")AzieTijd=w;else if(n=="herstart")herstart=x;else if(n=="seconde")stap=1000;else if(n=="modus")sim.modus=(int)x;else if(n=="marge")sim.marge=(int)x;else if(n=="algo")sim.algo=(int)x;else if(n=="nieuws")sim.nieuws=(int)x;else if(n=="saldo")sim.balans=x;else if(n=="slip")sim.slip=x;else if(n=="digits")sim.digits=(int)x;else if(n=="balken")balken=w;else{fprintf(stderr,"onbekend %s\n",n.c_str());return 1;}}
+  IN(AlleenMeekijken)IN(DemoRekening)IN(Azie)IN(Londen)IN(NewYork)IN(Beurs)IN(Doel)IN(DoelWaarde)IN(TweedeInstap)IN(SluitEindeSessie)IN(MaxVertragingSec)IN(RisicoPct)IN(CommissiePerLot)IN(MaxLots)IN(DagverliesPct)IN(MaxTerugvalPct)IN(MaxOpenPositions)IN(MaxSpreadPctVanStop)IN(NieuwsVoorMin)IN(NieuwsNaMin)IN(SluitVoorWeekendMin)IN(ConsistentiePct)IN(ChallengeStartSaldo)IN(ChallengeDoelPct)IN(KennisVanBrein)IN(TesterUren)
+  if(n=="AzieTijd")AzieTijd=w;else if(n=="herstart")herstart=x;else if(n=="seconde")stap=1000;else if(n=="modus")sim.modus=(int)x;else if(n=="marge")sim.marge=(int)x;else if(n=="algo")sim.algo=(int)x;else if(n=="nieuws")sim.nieuws=(int)x;else if(n=="tester")sim.tester=(int)x;else if(n=="top")sim.G["TVW-ORB top 5001"]=x;else if(n=="saldo")sim.balans=x;else if(n=="slip")sim.slip=x;else if(n=="digits")sim.digits=(int)x;else if(n=="balken")balken=w;else{fprintf(stderr,"onbekend %s\n",n.c_str());return 1;}}
  // geschiedenis: M15 uit M5 tot de eerste tick
  auto maand=[](int j,int m){char b[16];snprintf(b,16,"%d-%02d",j,m);return string(b);};int j=atoi(van.c_str()),m=atoi(van.c_str()+5);long begin=0;MqlRates k{};bool heeft=false;
  auto dicht=[&](){if(heeft)sim.M.push_back(k);heeft=false;};auto kaars=[&](long utc,double o,double h,double l,double cl,long vol){long t=utc-utc%900+serverVerschil(utc);if(!heeft||k.time!=t){dicht();k={t,o,h,l,cl,vol,0,0};heeft=true;}else{k.high=std::max(k.high,h);k.low=std::min(k.low,l);k.close=cl;k.tick_volume+=vol;}};
