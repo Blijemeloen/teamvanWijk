@@ -196,3 +196,25 @@ Alle eisen gehaald. Na een jaar 80% → 88% geslaagd en 0% → 6% kwijt. Nareken
 - **Oordeel:** D haalt alle vooraf gestelde eisen. Maar het is een kleine stap, van ongeveer 45% naar 47–50%, en niet de sprong naar 85%. 2025 wordt iets slechter. Het is een voorstel aan Cas; er is niets in het kantoor of de EA gebouwd en 1.3 is ongewijzigd.
 - **Beperkingen:** de "jaar"-cijfers gaan over starts in 2023–2025 (voor 2026 zijn er nog geen 365 dagen koersen). D is gekozen uit 8 versies van risico en rem, nadat 60 andere versies waren afgevallen. Alles is een test op oude koersen, niet op een echte demo.
 - **Maken en narekenen:** `o2/p117.cjs` (A, B, D en de leerfactoren; zelftest met `node o2/p117.cjs`), veld `nieuw` in `o2/p110k.cjs` en `o2/p38.cjs`, `leer/oud.cjs` en `leer/lang.py` (C). D: `node mini/firma.cjs '{"r":1.25,"r2":1.25,"b1":[0.7,0.4,0.25,0.1],"b2":[0.7,0.4,0.25,0.1],"cap":4.5,"ef":60,"eg":1,"shCap":6.428571428571429,"D":90,"starts":183,"wacht":2,"idee":{"max":2}}' 1.45 .14 .5 6.5 hoog 1.7 8.3` geeft 66/87/131/84; Df met `"eg":0.5`. Met een heel jaar: paden met `"D":365,"duur":"<bestand>"` en dan `python3 mini/tweede.py <map> <oud|nieuw> 1:<naam>`. 1.3 geeft nog steeds 68/76/137/80 (zonder controledagen).
+
+## 1.3 Plus in kantoor V27.51 (23 december 2026)
+
+Cas: "Ja, bouw de versie met filter in". Df heet in het kantoor **1.3 Plus** en werkt alleen op een demo. Hij heeft een eigen ronde in `../kantoor/Programma/snel.js` (soort `plus`): één challenge, geen tijdslimiet, 2 hele dagen tussen de fases. Ook nieuw: **Opnieuw beginnen** (`../kantoor/Programma/opnieuw.js`), zie LEESMIJ.
+
+- **Regels gelijk aan de test.** `checks/snel-ronde.cjs plus` legt doel, grens, wachtdagen en ruimte per idee naast de motor: 0 verschillen op 1.281 starts en 138.300 instappen (2018–2020 en 2023–2026).
+- **Signalen gelijk aan 1.3.** `checks/plus-e2e.cjs` (`DEEL=gelijk`): 6.596 momenten zelfde signaal, stop en doel; 3.358 keer het risico 1,25 × gewicht × rem × filter, hoogstens 0,90%.
+- **Naspelen door de hele pagina** (`checks/naspelen.cjs plus`): 13 starts in 2024–2026, 13 keer dezelfde uitkomst (6 gehaald, 7 tijd op), 953 van de 985 trades gelijk (97%). De grootte wijkt vaker af, op dezelfde dagen als bij 1.3, door het verschil in filterstand dat hierboven staat.
+- **Andere tactieken ongewijzigd.** 1.3 (2 starts), rustige trend en snelle versie geven in V27.50 en V27.51 precies dezelfde trades. Alle 25 bestaande ketentests goed.
+
+**Nabootsing op 10.000 dollar** (`prak`, `kijk`, FTMO-kosten, nieuwsvenster), starts van 183 die beide fases binnen 90 dagen halen:
+
+| Koersen | Tactiek | 2023 | 2024 | 2025 | 2026 | Samen |
+|---|---|---|---|---|---|---|
+| MT5 | 1.3 | 63 | 73 | 146 | 65 | 47% |
+| MT5 | 1.3 Plus | 74 | 74 | 142 | 70 | **49%** |
+| OANDA | 1.3 | 34 | 69 | 146 | 51 | 41% |
+| OANDA | 1.3 Plus | 49 | 72 | 132 | 66 | **44%** |
+
+Oude jaren op dezelfde manier (2018/2019/2020/2021/2022): 1.3 11/52/82/23/1 (18%), 1.3 Plus 38/66/66/23/1 (21%). Zwakste jaar is 2022: 1 van de 183.
+
+**Demo-meter:** lijnen `p10` en `p5` in `meterlijn.json` (244 starts, plain `p38` met hoge kosten). Op dag 90 hebben 164 fase 1 gehaald en 191 fase 2, geen enkele verloren.

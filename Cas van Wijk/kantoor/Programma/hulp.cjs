@@ -2,8 +2,8 @@
 // Noodstop, demo-meter en controle (V27.45), stilstand (V27.46). Leest de MT5-gegevens van de brug en plaatst zelf nooit een order.
 // Alles staat in de TvW-map van MT5 (kantoor-hulp), dus het blijft bewaard bij een nieuwe versie van het kantoor.
 const fs=require('node:fs'), {createHash}=require('node:crypto');
-const LIJN=require('./meterlijn.json'); // onderzoek/o2/p38.cjs, optie lijn: 244 starts in 2023-2026, hoge kosten. "5" en "10" zijn 1.3 (90 dagen), "r5" en "r10" de rustige trend (180 dagen), "s5" en "s10" de snelle versie (90 dagen)
-const lijnVan=(fase,tactiek)=>LIJN[({rustig:'r',snel:'s'}[tactiek]||'')+(fase===2?5:10)];
+const LIJN=require('./meterlijn.json'); // onderzoek/o2/p38.cjs, optie lijn: 244 starts in 2023-2026, hoge kosten. "5" en "10" zijn 1.3 (90 dagen), "r5" en "r10" de rustige trend (180 dagen), "s5" en "s10" de snelle versie en "p5" en "p10" 1.3 Plus (90 dagen)
+const lijnVan=(fase,tactiek)=>LIJN[({rustig:'r',snel:'s',plus:'p'}[tactiek]||'')+(fase===2?5:10)];
 const DAG=864e5, UUR=36e5, map='kantoor-hulp';
 const amsterdam=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'});
 const dag=t=>amsterdam.format(t);
@@ -84,7 +84,7 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
     if(!datum.test(o.start)||!Number.isFinite(Date.parse(o.start))||o.start>dag(Date.now())||o.start<'2020-01-01')throw Error('Kies een startdatum tot en met vandaag.');
     if(typeof o.saldo!=='number'||!(o.saldo>=1)||o.saldo>1e9)throw Error('Vul het startsaldo in.');
     if(![1,2].includes(o.fase))throw Error('Kies fase 1 of fase 2.');
-    if(![undefined,'1.3','rustig','snel'].includes(o.tactiek))throw Error('Kies de tactiek: 1.3, de rustige trend of de snelle versie.');
+    if(![undefined,'1.3','rustig','snel','plus'].includes(o.tactiek))throw Error('Kies de tactiek: 1.3, 1.3 Plus, de rustige trend of de snelle versie.');
     const d=await lees(k);
     d.instelling={start:o.start,saldo:o.saldo,fase:o.fase,tactiek:o.tactiek||'1.3'};
     await writeAtomic(map,'meter-'+k+'.json',JSON.stringify(d));
@@ -124,8 +124,8 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
     else{
       zet('MetaTrader 5',t.connected?'goed':'fout',t.connected?(t.demo?'Demo':'LIVE')+' bij '+t.broker+', vermogen '+geld(t.equity)+'.':'MT5 is niet verbonden met de broker.',t.connected?'':'Log opnieuw in via Bestand > Inloggen op handelsrekening.');
       zet('Orders plaatsen',t.ready?'goed':'fout',t.ready?'Algo Trading staat aan en de EA mag handelen.':t.reason,t.ready?'':'Zet in MetaTrader de knop Algo Trading aan.');
-      if(!t.demo)zet('Rekeningsoort','let','Dit is een live-rekening met echt geld.','1.3 is nog niet bevestigd op een demo. De rustige trend en de snelle versie werken alleen op een demo.');
-      zet('Risicogrens in de EA',t.maxRisk>=.8&&t.maxRisk<=.9?'goed':'let','MaxRiskPct staat op '+t.maxRisk+'.',t.maxRisk<.8?'1.3 vraagt tot 0,80% per trade en de rustige trend en de snelle versie tot 0,90%. Een lagere grens weigert orders. Zet hem op 0.9.':t.maxRisk>.9?'Zet hem op 0.9 bij de Inputs van TeamVanWijk.':'');
+      if(!t.demo)zet('Rekeningsoort','let','Dit is een live-rekening met echt geld.','1.3 is nog niet bevestigd op een demo. De rustige trend, de snelle versie en 1.3 Plus werken alleen op een demo.');
+      zet('Risicogrens in de EA',t.maxRisk>=.8&&t.maxRisk<=.9?'goed':'let','MaxRiskPct staat op '+t.maxRisk+'.',t.maxRisk<.8?'1.3 vraagt tot 0,80% per trade en de rustige trend, de snelle versie en 1.3 Plus tot 0,90%. Een lagere grens weigert orders. Zet hem op 0.9.':t.maxRisk>.9?'Zet hem op 0.9 bij de Inputs van TeamVanWijk.':'');
       for(const [m,naam] of [['XAUUSD','Koers goud'],['BTCUSD','Koers bitcoin']]){
         const q=t.quotes[m],oud=q?(nu-q.time)/1000:0;
         if(!q)zet(naam,'fout','MT5 geeft geen koers voor '+m+'.','Zet de markt in Marktoverzicht. Heet hij anders, vul dan SymbolMap in bij de EA.');
@@ -135,11 +135,11 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
     }
     for(const [naam,f,H,M] of [['Historie goud',longGold,5000,20000],['Historie bitcoin',longBtc,2500,9000]])await probeer(naam,async()=>{
       const L=await f();
-      if(!L.H1.length)return zet(naam,'fout','Ontbreekt. Daardoor kunnen 1.3, de rustige trend en de snelle versie niet goed rekenen.','Zet TeamVanWijk 2.23 op de grafiek en open de markt een keer op H1 en M15.');
+      if(!L.H1.length)return zet(naam,'fout','Ontbreekt. Daardoor kunnen 1.3, 1.3 Plus, de rustige trend en de snelle versie niet goed rekenen.','Zet TeamVanWijk 2.23 op de grafiek en open de markt een keer op H1 en M15.');
       const eind=L.H1.at(-1).t+UUR,oud=(nu-eind)/UUR,dicht=naam==='Historie goud'&&(goudDicht||wd===1&&uur<2);
       const kort=L.H1.length<H||L.M15.length<M,laat=oud>3&&!dicht;
       zet(naam,kort||laat?'let':'goed',L.H1.length+' uur- en '+L.M15.length+' kwartiercandles, tot '+new Date(eind).toLocaleString('nl-NL',{timeZone:'Europe/Amsterdam',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.',
-        kort?'Voor het filter zijn '+H+' uur- en '+M+' kwartiercandles nodig. Zolang dat er niet is, handelen 1.3 en de rustige trend met half risico. De snelle versie heeft dit filter niet. Laat MT5 meer geschiedenis downloaden.':laat?'Loopt achter. Bij een feestdag is dat normaal, anders MT5 opnieuw starten.':'');
+        kort?'Voor het filter zijn '+H+' uur- en '+M+' kwartiercandles nodig. Zolang dat er niet is, handelen 1.3, 1.3 Plus en de rustige trend met half risico. De snelle versie heeft dit filter niet. Laat MT5 meer geschiedenis downloaden.':laat?'Loopt achter. Bij een feestdag is dat normaal, anders MT5 opnieuw starten.':'');
       if(naam==='Historie goud'&&parseFloat(L.version)<2.23)zet('Versie van de EA','fout','De EA is '+L.version+'.','Vervang hem door TeamVanWijk 2.23.');
     });
     await probeer('Nieuwsagenda',async()=>{
@@ -164,8 +164,8 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
     });
     await probeer('Funded-bewaking',async()=>{
       const g=await eva.current();
-      if(g.connected&&g.enabled)zet('Funded-bewaking','let',g.message||'Staat aan. Dan kan er maar één positie tegelijk open staan, terwijl 1.3, de rustige trend en de snelle versie er meer nodig hebben.','Zet hem uit bij Funded als je een van die drie draait.');
-      else zet('Funded-bewaking','goed','Staat uit. 1.3 en de rustige trend gebruiken hun eigen rem, de snelle versie haar eigen ronde.');
+      if(g.connected&&g.enabled)zet('Funded-bewaking','let',g.message||'Staat aan. Dan kan er maar één positie tegelijk open staan, terwijl 1.3, 1.3 Plus, de rustige trend en de snelle versie er meer nodig hebben.','Zet hem uit bij Funded als je een van die tactieken draait.');
+      else zet('Funded-bewaking','goed','Staat uit. 1.3 en de rustige trend gebruiken hun eigen rem, de snelle versie en 1.3 Plus hun eigen ronde.');
     });
     await probeer('TVW-ORB',async()=>{const x=await orb.controle();zet(x.naam,x.stand,x.tekst,x.doe);});
     await probeer('Koers',async()=>{const k=await koers.stand();zet('Koers',k.aan?'goed':'let',k.aan?'Het geheugen draait.':k.fout||'Het geheugen start nog op.','');});

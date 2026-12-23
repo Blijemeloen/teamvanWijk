@@ -1,4 +1,69 @@
-﻿TEAM VAN WIJK V27.50   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+﻿TEAM VAN WIJK V27.51   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+
+NIEUW · V27.51: 1.3 PLUS EN OPNIEUW BEGINNEN (EA 2.23 BLIJFT)
+(geldt boven alle oudere secties hieronder)
+Twee dingen erbij. 1.0 t/m 1.3, de rustige trend en de snelle versie
+handelen precies zoals in V27.50.
+
+1. TACTIEK 1.3 PLUS, ALLEEN VOOR DEMO
+Dezelfde drie signalen, rem en filter als 1.3, maar met 1,25 keer het
+risico. In fase 2 even veel als in fase 1.
+* Risico per trade hoogstens: goud-trend 0,88%, Azië 0,90%, bitcoin-trend
+  0,63%. De rem en het filter maken dat lager als het tegenzit.
+* Alles in één markt en één richting samen mag hoogstens 2% van het
+  startsaldo verliezen.
+* Eén challenge, zonder tijdslimiet. Is het doel van fase 1 gehaald, dan
+  gaat alles dicht. Fase 2 begint vanzelf na 2 hele dagen.
+TEST: starts die beide fases binnen 90 dagen halen, met de kosten van
+FTMO en 2 dagen nakijken.
+                   2023  2024  2025  2026  samen  2018-2022
+  1.3               27%   39%   76%   36%    45%        18%
+  1.3 Plus          36%   46%   66%   39%    47%        20%
+Na een jaar (vier metingen samen), starts in 2023-2025:
+                                   1.3 80% gehaald, 0% kwijt
+                              1.3 Plus 88% gehaald, 0% kwijt
+Na een jaar (twee metingen samen), starts in 2018-2022:
+                                   1.3 28% gehaald, 1% kwijt
+                              1.3 Plus 39% gehaald, 9% kwijt
+Nagespeeld zoals het kantoor echt werkt, met hele lots op 10.000 dollar:
+49% met de koersen van MT5 en 44% met die van OANDA (1.3: 47% en 41%).
+EERLIJK ERBIJ: het is een kleine stap vooruit, geen 85%. 2025 wordt minder
+goed. In een jaar zoals 2022 haalt hij het bijna nooit binnen 90 dagen, net
+als 1.3. In slechte jaren raak je de challenge vaker kwijt dan met 1.3.
+ZO ZET JE HEM AAN:
+1. Log in MT5 in op een demo waar verder niets op draait. Laat je demo van
+   1.3 lopen: het kantoor doet één tactiek tegelijk. Naast 1.3 kan alleen
+   met een tweede pc met een eigen kantoor en MT5.
+2. Klik bij Overzicht > Live op 1.3 Plus en daarna op Start sessie. Fase 1
+   begint met het saldo van dat moment. Bij Funded hoef je niets in te
+   vullen. Laat in de EA ChallengeStartSaldo en ChallengeDoelPct op 0 staan.
+3. De tegel 1.3 Plus toont de fase, het doel, de rem en de ruimte die over
+   is. De demo-meter bij Controle gaat vanzelf mee.
+Op een rekening met echt geld weigert het kantoor hem. MT5 noemt een
+FTMO-challenge ook een demo: begin daar nog niet mee.
+
+2. OPNIEUW BEGINNEN
+Voor als je uit de challenge bent gezet, of als je op een demo opnieuw
+begint. De knop staat bij Meer > Funded en bij Resultaten.
+1. Stop de sessie en sluit je open trades.
+2. Log in MT5 in op de rekening waarmee je verdergaat. Wil je met een rond
+   bedrag beginnen, dan is dat een nieuwe demo of een nieuwe challenge.
+3. Klik op Opnieuw beginnen, kies wat er opnieuw begint en kijk of het
+   startsaldo klopt:
+   - ALLEEN FUNDED: weer de eerste fase met een nieuw startsaldo. De ronde
+     en de demo-meter beginnen ook opnieuw. Je trades en resultaten blijven.
+   - FUNDED EN GESCHIEDENIS: ook Trades, Resultaten en wat het kantoor van
+     je trades leerde beginnen vanaf nu, voor alle rekeningen.
+4. Kies bij Overzicht > Live je tactiek en klik op Start sessie.
+* Er wordt niets gewist. Bij Resultaten staat Oude geschiedenis terughalen.
+* In MetaTrader verandert niets: daar blijft je historie gewoon staan.
+* Het team, het WijkBrein, je instellingen en de trades bij ORB blijven.
+* Staat de Funded-bewaking aan, dan gaat die uit. Zet hem daarna weer aan
+  met de nieuwe grenzen.
+Bijwerken vanaf V27.44 of nieuwer: zie BIJWERKEN hieronder. Instellingen en
+trades blijven bewaard en de EA hoef je niet opnieuw te installeren. Kijk
+daarna of je sessie van 1.3 weer loopt.
+
 
 NIEUW · V27.50: ALLES OVERZICHTELIJKER (EA 2.23 BLIJFT)
 (geldt boven alle oudere secties hieronder)
