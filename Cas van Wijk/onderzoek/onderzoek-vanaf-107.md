@@ -192,3 +192,11 @@ Alle cijfers, commando's en afgevallen versies staan in `info/ronde107-herstart.
 - **Naast 1.3** alleen als alle vier de jaren minstens evenveel geslaagde starts houden en het totaal beter wordt.
 - Haalt niets de eisen, dan wordt de strategie toch gebouwd zoals gevraagd (EA, dashboard, brein), standaard uit en alleen voor een demorekening, en staat de uitkomst er eerlijk bij.
 - **Onafhankelijke controle:** een tweede, los geschreven motor moet dezelfde trades geven.
+
+**Tussenstand en vervolg (vastgelegd vóór de uitkomst van de combinaties)**
+
+Stand: twee los geschreven motoren geven op 1,2 miljoen trades dezelfde uitkomst (5 afrondingen op precies de stop). Zonder kosten staat de basis gemiddeld op +0,017R (training), −0,004R (validatie) en −0,001R (test); met echte kosten op −0,027, −0,051 en −0,039R. Geen enkel filter haalt de eis van stap 2. H4-trend haalt training wel, maar in de validatie maar 2 van de 4 sessies. EMA50/200 en H1-trend zijn in alle perioden iets beter (+0,02 tot +0,03R), maar de ondergrens van 99% ligt onder nul.
+
+- **Stap 3b, combinaties zoals het brein ze ook zoekt:** elke deelverzameling van {EMA50/200, H1-trend, H4-trend} samen met elke deelverzameling van {minstens 25% buiten, volume minstens 1,5 keer, ATR hoog}, dus 64 combinaties, met en zonder sluiten op het sessie-einde, op alle 380 basisvarianten. Samen 48.640 varianten.
+- **Kiezen** alleen op training bij hoge kosten: t ≥ 3 en minstens 300 trades. Daarna validatie bij hoge kosten positief met winstfactor ≥ 1,10. Wat overblijft gaat één keer naar 2023–2026.
+- **Toeval:** dezelfde toets als stap 4, nu over alle 48.640 varianten samen. Omdat dit een vervolg is op wat de filters lieten zien, telt een goede uitkomst alleen als hij ook deze toets haalt.
