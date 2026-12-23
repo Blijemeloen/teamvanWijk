@@ -217,5 +217,5 @@ Volledig rapport met alle tabellen: [`orb/RAPPORT.md`](orb/RAPPORT.md). Cijfers 
 
 - **Beste instelling:** Azië een uur later, doel $20. De enige van 380 die bij echte kosten in alle drie de perioden boven nul blijft, maar bij hoge kosten verlies in de validatie, verlies in 2023 en op ticks −4% in vijf jaar bij 0,50% risico.
 - **Gebouwd (V27.47):** losse EA `../kantoor/TVW-ORB.mq5` (alleen demo, standaard meekijken), kopje ORB, register van 25.286 uitbraken en een brein dat eigen regels toetst. Tien regels lopen in proef op nieuwe uitbraken, nul gevalideerd.
-- **Controle:** twee motoren gelijk op 1,2 miljoen trades; de echte EA-code gelijk aan het onderzoek op vijf jaar ticks; EA en kantoor gelijk op 17.916 momenten; het brein vindt een ingebouwd nep-voordeel en keurt op puur toeval niets goed (24 regels, vier proeven van vijf jaar).
+- **Controle:** twee motoren gelijk op 1,2 miljoen trades; de echte EA-code gelijk aan het onderzoek op vijf jaar ticks, ook in de stand van de Strategietester van MT5; EA en kantoor gelijk op 17.916 momenten; het brein vindt een ingebouwd nep-voordeel en keurt op puur toeval niets goed (24 regels, vier proeven van vijf jaar).
 - **Niet herhalen:** ORB op goud met M15-slot, stop op de andere kant en vaste, RR-, ATR- of rangedoelen, met of zonder deze filters. Nieuwe uitbraken beoordeelt het brein zelf.

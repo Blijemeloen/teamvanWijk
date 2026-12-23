@@ -1,5 +1,3 @@
-vragen: 411.023ms
-
 Welke sessie presteert het best?
   Geen enkele sessie is in alle drie de perioden positief na kosten. Het minst slecht is Londen.
    | uitbraken | 2007-2018 | 2019-2022 | 2023 tot nu | nieuw

@@ -33,6 +33,11 @@ Trading aan, AlleenMeekijken op false en vul bij DemoRekening het nummer
 van die demo in. Doe dit niet op de demo van 1.3: daar tellen zijn trades
 mee in de daglimiet. Doe het ook niet op een FTMO-challenge, want MT5
 noemt die ook een demo.
+Zelf backtesten op de ticks van je broker (zonder echt geld): in MT5 Beeld
+> Strategietester. Kies TVW-ORB, XAUUSD, M15 en elke tick op basis van
+echte ticks. Hij handelt daar altijd. Zet MaxTerugvalPct op 20, anders
+stopt hij al bij 5% onder de top. De nieuwsrem werkt daar niet, want MT5
+heeft in de tester geen agenda.
 
 
 NIEUW · V27.46: LIVE HANDELT NU ZOALS DE TEST (EA 2.23, GEEN EA-WIJZIGING)

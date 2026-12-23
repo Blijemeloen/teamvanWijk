@@ -17,6 +17,9 @@ const P=[['gewoon',{balken:werk+'/m15.bar'}],['herstart',{herstart:3.37}],['meek
 const candles=new Set();
 (async()=>{const U={},rij=[...P];await Promise.all([0,1,2,3].map(async()=>{while(rij.length){const [n,...x]=rij.shift();U[n]=await draai(n,...x)}}));
  {const b=fs.readFileSync(werk+'/m15.bar'),F=new Float64Array(b.buffer,b.byteOffset,b.length/8);for(let i=0;i<F.length;i+=7)candles.add(F[i])}
+ // Strategietester: TimeGMT is daar de servertijd, de rekening mag echt zijn, en noodstop, logboek, kennis en bewaarde top van het kantoor tellen niet
+ const eigen=U.gewoon.log.map(x=>x.join(';')).join('\r\n')+'\r\n',weet='1;9999999999;1\r\nLON;480;rr;1;h1=1,rangeX<1.2\r\n',proefmap=m=>{stop(m);fs.writeFileSync(m+'/TvW/orb/logboek-5001.txt',eigen);fs.writeFileSync(m+'/TvW/orb/kennis.txt',weet)},tester={tester:1,AlleenMeekijken:1,DemoRekening:0,modus:2,KennisVanBrein:1,top:2e8};
+ [U.tester,U.tester3]=await Promise.all([draai('tester',tester,proefmap),draai('tester3',{...tester,TesterUren:3},proefmap)]);
  const g=U.gewoon,geopend=u=>u.B.filter(x=>x[6]==='geopend'),telt=(u,t)=>u.B.filter(x=>x[7].includes(t)).length;
  zeg(g.T.length>150&&geopend(g).length>=g.T.length,'handelt op de demo',g.T.length+' trades, '+g.B.length+' uitbraken');
  zeg(new Set(g.R.map(x=>x[2]+x[3])).size===g.R.length,'elke range is precies een keer vastgezet',g.R.length+' ranges');
@@ -41,4 +44,7 @@ const candles=new Set();
   for(const x of g.B){const i=ix.get(+x[4]*1000-O.M15),f=M[i],d=+x[5],mee=y=>y?y===d?1:-1:0,k=K[i],w=ema=>ema==null?0:d*(k.c-f.ema200)>0&&d*(f.ema50-f.ema200)>0?1:d*(k.c-f.ema200)<0&&d*(f.ema50-f.ema200)<0?-1:0,r=g.R.find(y=>y[2]===x[2]&&y[3]===x[3]),hoog=+r[5],laag=+r[6];
    for(const [naam,a,b] of [['rangeAtr',+x[16],(hoog-laag)/f.atr],['atrX',+x[17],f.atr/f.atrGem],['volX',+x[18],k.v/f.volGem],['deel',+x[19],(d>0?k.c-hoog:laag-k.c)/(k.h-k.l)],['ema',+x[20],w(f.ema200)],['h1',+x[21],mee(f.h1)],['h4',+x[22],mee(f.h4)]])max[naam]=Math.max(max[naam]||0,Math.abs(a-b));n++}
   zeg(Object.entries(max).every(([n,x])=>x<=(n==='rangeAtr'?.02:.011)),'kenmerken gelijk aan het kantoor op '+n+' uitbraken',Object.entries(max).map(x=>x[0]+' '+x[1].toFixed(3)).join(', '))}
+ zeg(U.tester.uit===g.uit,'Strategietester: precies dezelfde trades, ook met een echte rekening, de noodstop aan, kennis en een oude top',U.tester.T.length);
+ zeg(['tester','tester3'].every(n=>fs.readFileSync(werk+'/'+n+'/TvW/orb/logboek-5001.txt','utf8')===eigen&&!U[n].stand&&fs.readFileSync(werk+'/'+n+'/TvW/orb/kennis.txt','utf8')===weet&&fs.readdirSync(werk+'/'+n+'/TvW/orb').length===2),'Strategietester blijft van de bestanden van het kantoor af');
+ {const na=u=>u.T.filter(t=>t.in>=Date.UTC(2023,2,13)/1000).map(t=>t.regel.split(';').slice(1,8).join(';'));/* zonder nummer en lots: het saldo verschilt door de weken ervoor */zeg(van==='2023-03'&&na(g).length>100&&na(U.tester3).join()===na(g).join()&&U.tester3.uit!==g.uit,'Strategietester met vaste TesterUren=3: gelijk zodra New York zomertijd heeft',na(U.tester3).length)}
  console.log(goed+' goed, '+mis+' fout');process.exit(mis?1:0)})().catch(e=>{console.error(e);process.exit(1)});

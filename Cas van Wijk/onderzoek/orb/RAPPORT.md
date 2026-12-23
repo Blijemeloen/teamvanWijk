@@ -400,7 +400,8 @@ De EA kan alleen op een demo handelen. Dat zit vast in de code. Standaard kijkt 
 | Twee los geschreven backtestmotoren | 1.219.339 trades vergeleken, 5 verschillen (afronding precies op de stop) |
 | Echte EA-code tegen de backtest, vijf jaar ticks, 1:1 | 4.795 trades met dezelfde instap, richting en afloop. 4.784 sluiten binnen 2 seconden van elkaar, 11 schelen meer door afronding van de prijs. 5 ontbreken: 3 stonden nog open op de knip van de test, 2 weigerde de EA omdat de koers te laat kwam |
 | Idem met tweede instap en doel $10 | 6.798 trades, 6.778 binnen 2 seconden, 8 ontbreken om dezelfde redenen |
-| 25 situaties met de EA: herstart, noodstop, verkeerde rekening, daglimiet, nieuws, weekend, netting en meer | 25 goed |
+| 28 situaties met de EA: herstart, noodstop, verkeerde rekening, daglimiet, nieuws, weekend, netting en meer | 28 goed |
+| De EA in de stand van de Strategietester, vijf jaar ticks, beide instellingen | 4.795 en 6.798 trades, precies dezelfde als gewoon |
 | MetaEditor van MetaQuotes | 0 fouten, 0 waarschuwingen |
 | Stand van de EA tegen het kantoor | 17.916 momenten, alle ranges en statussen gelijk |
 | Kantoor minuut voor minuut nagespeeld, met beide zomertijdwissels en kerst | 158.400 minuten, 320 uitbraken gelijk aan los geschreven regels, hooguit 37 seconden later gezien |
@@ -422,6 +423,7 @@ Een alleen-prikkende lont gaf nooit een uitbraak, en een range is na het vastzet
 | Een lopende candle kon als gesloten tellen als het koersbestand oud was | Telt pas mee als het bestand na het einde van de candle is geschreven |
 | Register knipte trades af na 7 dagen: 3 van 602 regels anders dan de backtest | Wacht nu 28 dagen |
 | ORB-trades konden de lessen van 1.3 uit het geheugen duwen | Eigen plek voor ORB in Leren van trades |
+| In de Strategietester geeft MT5 servertijd in plaats van UTC. Elke sessie zou daar 2 of 3 uur verkeerd beginnen | De EA rekent daar zelf terug naar UTC, ook bij zomertijd. Hij blijft er ook van de bestanden van het kantoor af |
 
 ## Onderbouwde verbeteringen
 
@@ -435,7 +437,7 @@ Een alleen-prikkende lont gaf nooit een uitbraak, en een range is na het vastzet
 - Echte spread van vóór mei 2021. Daar is 0,004% van de prijs gebruikt, zoals jouw broker nu rekent.
 - Nieuwstijden van 8 april tot en met december 2025, behalve de Fed-besluiten.
 - De echte ordervertraging en nachtrente van jouw broker, en ticks na 22 mei 2026. Voor nachtrente is 0,02% per nacht (BUY) en 0,005% (SELL) gebruikt, op woensdag drie keer.
-- De Strategy Tester van MT5 zelf. Die vraagt een ingelogde rekening en die heb ik hier niet. Je kunt hem zelf draaien: Beeld > Strategietester, TVW-ORB, XAUUSD, M15, elke tick op basis van echte ticks.
+- Een test in de Strategietester van MT5 zelf. Die vraagt een ingelogde rekening en die heb ik hier niet. De EA is er klaar voor: Beeld > Strategietester, TVW-ORB, XAUUSD, M15, elke tick op basis van echte ticks. Hij handelt daar altijd. Zet `MaxTerugvalPct` op 20, anders stopt hij al bij 5% onder de top. De nieuwsrem werkt daar niet, want MT5 heeft in de tester geen agenda. Volgt je broker niet New York + 7 uur, vul dan `TesterUren` in.
 - Een echte demoperiode. Die begint pas als jij de EA aanzet.
 
 ## Zelf narekenen
