@@ -84,10 +84,15 @@
   }
 
   // ---- Demo-meter ----
+  // V27.48: de meter kent twee tactieken. Oude instellingen zonder tactiek horen bij 1.3.
+  const tactieken = {
+    "1.3": { naam: "1.3", kop: "Demo-meter voor 1.3", pak: tvwChalPack13, delen: tvwFundParts, tekst: "In 2018 tot en met 2022 deed 1.3 het veel slechter dan in deze jaren." },
+    rustig: { naam: "de rustige trend", kop: "Demo-meter voor de rustige trend", pak: tvwRustPack, delen: tvwRustParts, tekst: "In 2018 tot en met 2022 haalde de rustige trend maar 42% van de starts binnen een jaar, in 2023 tot en met 2026 82%." },
+  };
   const uitslag = {
     normaal: ["goed", "Normaal", "Je demo loopt zoals de test. Laat hem lopen."],
     laag: ["let", "Laag, maar komt voor", "In de test stond 1 op de 10 starts op deze dag zo laag of lager. Nog geen reden om te stoppen."],
-    ongewoon: ["fout", "Ongewoon laag", "Maar 1 op de 50 starts stond op deze dag zo laag. Controleer de spread, gemiste trades en of er alleen 1.3 op deze rekening draait."],
+    ongewoon: ["fout", "Ongewoon laag", "Maar 1 op de 50 starts stond op deze dag zo laag. Controleer de spread, gemiste trades en of er geen andere tactiek op deze rekening draait."],
     kort: ["goed", "Te vroeg om te oordelen", "Kijk na ongeveer een week nog eens."],
     doel: ["goed", "Doel gehaald", "Voor de volgende fase: open een nieuwe demo of vul hieronder een nieuw startsaldo en fase 2 in."],
     kwijt: ["fout", "Onder de verliesgrens", "Bij FTMO zou deze rekening nu gesloten zijn (min 10%)."],
@@ -95,7 +100,7 @@
   const NS = "http://www.w3.org/2000/svg";
   const svg = (tag, at, ...k) => { const n = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(at)) n.setAttribute(a, v); n.append(...k); return n; };
   function grafiek(m) {
-    const B = Math.max(280, Math.min(1100, delen.meter.clientWidth - 38)), H = B < 600 ? 210 : 250, L = 36, R = 6, T = 16, O = 30, hoog = m.doel, nMax = Math.max(90, m.n);
+    const B = Math.max(280, Math.min(1100, delen.meter.clientWidth - 38)), H = B < 600 ? 210 : 250, L = 36, R = 6, T = 16, O = 30, hoog = m.doel, nMax = Math.max(m.laatste, m.n);
     const laag = Math.floor(Math.min(90, ...m.punten.map(p => p[1])) - .5), top = Math.ceil(Math.max(hoog, ...m.punten.map(p => p[1])) + .5);
     const x = n => L + n / nMax * (B - L - R), y = v => T + (top - v) / (top - laag) * (H - T - O);
     const rij = [[0, 100, 100, 100, 100], ...m.lijn], pad = p => p.map((q, i) => (i ? "L" : "M") + x(q[0]).toFixed(1) + " " + y(q[1]).toFixed(1)).join("");
@@ -103,7 +108,8 @@
     const s = svg("svg", { viewBox: `0 0 ${B} ${H}`, width: B, height: H, role: "img", "aria-label": "Stand van je demo tegenover de test, dag 0 tot " + nMax });
     for (const [v, naam] of [[hoog, "doel"], [100, "start"], [90, "grens"]]) s.append(svg("line", { x1: L, x2: B - R, y1: y(v), y2: y(v), class: v === 100 ? "as" : "grens" }), svg("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, String(v)), svg("text", { x: B - R, y: y(v) - 5, "text-anchor": "end" }, naam));
     s.append(svg("path", { class: "band", d: pad(rij.map(r => [r[0], r[4]])) + pad([...rij].reverse().map(r => [r[0], r[2]])).replace("M", "L") + "Z" }));
-    for (const d of B < 600 ? [0, 30, 60, 90] : [0, 15, 30, 45, 60, 75, 90]) s.append(svg("text", { x: x(d), y: H - 8, "text-anchor": d === nMax ? "end" : "middle" }, d ? "dag " + d : "0"));
+    const stap = (B < 600 ? 30 : 15) * (m.laatste > 90 ? 2 : 1);
+    for (let d = 0; d <= m.laatste; d += stap) s.append(svg("text", { x: x(d), y: H - 8, "text-anchor": d === nMax ? "end" : "middle" }, d ? "dag " + d : "0"));
     const cursor = svg("line", { y1: T, y2: H - O, class: "as", visibility: "hidden" }), [ln, lv] = eigen.at(-1);
     s.append(cursor, svg("path", { class: "eigen", d: pad(eigen) }), svg("circle", { class: "stip", cx: x(ln), cy: y(lv), r: 5 }));
     const tip = node("div", { class: "tip", hidden: true }), vak = node("div", { class: "meter" }, s, tip);
@@ -124,9 +130,11 @@
     const saldo = node("input", { type: "number", min: 1, step: "any", value: oud?.saldo || (p.start > 0 ? p.start : "") });
     const fase = node("select", {}, option("1", "Fase 1 (doel 10%)"), option("2", "Fase 2 (doel 5%)"));
     fase.value = String(oud?.fase || (p.stage === "phase2" ? 2 : 1));
-    return node("div", {}, node("div", { class: "rij" }, field("Gestart met 1.3 op", start), field("Startsaldo (" + m.valuta + ")", saldo), field("Fase", fase),
+    const tactiek = node("select", {}, option("1.3", "1.3"), option("rustig", "Rustige trend"));
+    tactiek.value = oud ? m.tactiek : (tvwLive.config?.strategies || []).some(tvwIsRust) ? "rustig" : "1.3";
+    return node("div", {}, node("div", { class: "rij" }, field("Tactiek", tactiek), field("Gestart op", start), field("Startsaldo (" + m.valuta + ")", saldo), field("Fase", fase),
       node("button", { type: "button", class: "primary", onclick: async () => {
-        try { await tvwBridge("meter-instellen", { account: m.account, start: start.value, saldo: +saldo.value, fase: +fase.value }); toast("Demo-meter ingesteld."); await meterDeel(true); }
+        try { await tvwBridge("meter-instellen", { account: m.account, start: start.value, saldo: +saldo.value, fase: +fase.value, tactiek: tactiek.value }); toast("Demo-meter ingesteld."); await meterDeel(true); }
         catch (e) { toast(e.message); }
       } }, "Opslaan")));
   }
@@ -136,27 +144,27 @@
     if (!verplicht && (vak.querySelector("details[open]") || vak.contains(document.activeElement))) return;
     let m;
     try { m = tvwLocal ? await tvwBridge("meter") : { reden: alleen }; } catch (e) { m = { reden: "Geen contact met het kantoor: " + e.message }; }
-    const kop = node("h2", {}, "Demo-meter voor 1.3");
+    const T = tactieken[m.tactiek] || tactieken["1.3"], kop = node("h2", {}, m.instelling ? T.kop : "Demo-meter");
     if (!m.verbonden) return zet(vak, kop, node("p", {}, m.reden));
-    if (!m.instelling) return zet(vak, kop, node("p", {}, "Vul een keer in wanneer je met 1.3 bent begonnen en met welk saldo. Daarna zie je hier elke dag of je demo loopt zoals de test."), instelForm(m));
+    if (!m.instelling) return zet(vak, kop, node("p", {}, "Vul een keer in met welke tactiek je bent begonnen, wanneer en met welk saldo. Daarna zie je hier elke dag of je demo loopt zoals de test."), instelForm(m));
     const [kleur, titel, uitleg] = uitslag[m.oordeel], w = m.instelling, winst = m.vermogen - w.saldo;
-    const begin = Date.parse(w.start) - 36e5 * 2, trades = tvwLearning.filter(t => String(t.account) === m.account && tvwFundParts.includes(t.strategy) && t.position && t.at >= begin).length;
+    const begin = Date.parse(w.start) - 36e5 * 2, trades = tvwLearning.filter(t => String(t.account) === m.account && T.delen.includes(t.strategy) && t.position && t.at >= begin).length;
     const stil = m.n >= 7 && trades < m.norm.weinig / 2 && !["doel", "kwijt"].includes(m.oordeel);
     const pakket = tvwLive.config?.strategies || [];
     zet(vak, kop,
       node("h3", { class: kleur }, titel), node("p", {}, uitleg),
       node("p", {}, "Dag " + m.n + " · " + (m.demo ? "demo" : "LIVE") + " · vermogen " + nl(m.vermogen, 2) + " " + m.valuta + " (" + (winst >= 0 ? "+" : "") + nl(m.stand - 100, 2) + "%) · doel " + nl(w.saldo * m.doel / 100, 0) + " " + m.valuta),
-      m.n > 0 ? node("p", { class: "small" }, "In de test stonden op die dag " + Math.round(m.norm.onder) + " van de 100 starts onder het startsaldo." + (m.buiten ? " De test loopt tot dag 90; daarna vergelijkt de meter met dag 90." : "")) : null,
-      m.n >= 3 && m.n <= 90 && !["doel", "kwijt"].includes(m.oordeel) ? node("p", { class: stil ? "let" : "small" }, "Trades van 1.3 in dit kantoor: " + trades + ". In de test meestal " + Math.round(m.norm.midden) + ", zelden minder dan " + Math.round(m.norm.weinig) + "." + (stil ? " Dat is erg weinig. Klik hieronder op Controleer nu en kijk of er iets niet werkt, of dat de sessie heeft stilgestaan." : "")) : null,
-      pakket.length && !pakket.includes(tvwChalPack13) ? node("p", { class: "let" }, "Bij je live sessie staat tactiek 1.3 niet aangevinkt. De meter klopt alleen voor 1.3.") : null,
+      m.n > 0 ? node("p", { class: "small" }, "In de test stonden op die dag " + Math.round(m.norm.onder) + " van de 100 starts onder het startsaldo." + (m.buiten ? " De test loopt tot dag " + m.laatste + "; daarna vergelijkt de meter met dag " + m.laatste + "." : "")) : null,
+      m.n >= 3 && !m.buiten && !["doel", "kwijt"].includes(m.oordeel) ? node("p", { class: stil ? "let" : "small" }, "Trades van " + T.naam + " in dit kantoor: " + trades + ". In de test meestal " + Math.round(m.norm.midden) + ", zelden minder dan " + Math.round(m.norm.weinig) + "." + (stil ? " Dat is erg weinig. Klik hieronder op Controleer nu en kijk of er iets niet werkt, of dat de sessie heeft stilgestaan." : "")) : null,
+      pakket.length && !pakket.includes(T.pak) ? node("p", { class: "let" }, "Bij je live sessie staat " + (T.naam === "1.3" ? "tactiek 1.3" : T.naam) + " niet aangevinkt. De meter klopt alleen voor " + T.naam + ". Wissel je van tactiek, vul hieronder dan een nieuwe start in.") : null,
       grafiek(m),
       node("div", { class: "uitleg" }, node("span", {}, node("i", { class: "l" }), "jouw rekening (start = 100)"), node("span", {}, node("i", {}), "hier zat 8 van de 10 keer de test")),
       node("details", {}, node("summary", {}, "Cijfers en uitleg"),
         node("table", {}, node("thead", {}, node("tr", {}, ...["Dag", "Ongewoon laag onder", "Laag onder", "Midden", "Onder start"].map(t => node("th", {}, t)))),
-          node("tbody", {}, ...m.lijn.filter(r => r[0] % 15 === 0).map(r => node("tr", {}, ...[r[0], nl(r[1]), nl(r[2]), nl(r[3]), r[5] + "%"].map(t => node("td", {}, t)))))),
-        node("p", { class: "small" }, "Vergeleken met 244 starts van 1.3 in 2023 tot en met 2026, met hoge kosten. Ook een normale start zakte in de test wel eens weg: ongeveer 1 op de 7 kwam ergens in de 90 dagen in het rode gebied."),
-        node("p", { class: "small" }, "Dit zegt of je demo op de test lijkt, niet of 1.3 blijft verdienen. In 2018 tot en met 2022 deed 1.3 het veel slechter dan in deze jaren. Stort je geld bij of handel je zelf op deze rekening, dan klopt de meter niet meer.")),
-      node("details", {}, node("summary", {}, "Startdatum, saldo of fase wijzigen"), instelForm(m)));
+          node("tbody", {}, ...m.lijn.filter(r => r[0] % (m.laatste > 90 ? 30 : 15) === 0).map(r => node("tr", {}, ...[r[0], nl(r[1]), nl(r[2]), nl(r[3]), r[5] + "%"].map(t => node("td", {}, t)))))),
+        node("p", { class: "small" }, "Vergeleken met 244 starts van " + T.naam + " in 2023 tot en met 2026, met hoge kosten. Ook een normale start zakte in de test wel eens weg: ongeveer 1 op de 7 kwam ergens in de " + m.laatste + " dagen in het rode gebied."),
+        node("p", { class: "small" }, "Dit zegt of je demo op de test lijkt, niet of " + T.naam + " blijft verdienen. " + T.tekst + " Stort je geld bij of handel je zelf op deze rekening, dan klopt de meter niet meer.")),
+      node("details", {}, node("summary", {}, "Tactiek, startdatum, saldo of fase wijzigen"), instelForm(m)));
   }
 
   // ---- Nieuwsagenda ----
@@ -193,34 +201,38 @@
     try {
       uit = await tvwBridge("controle", undefined, { signal: AbortSignal.timeout(30000) });
       const regel = (naam, stand, t, doe) => uit.regels.push({ naam, stand, tekst: t, doe }), pakket = tvwLive.config?.strategies || [], prof = tvwFundedProfile || {}, regels = tvwFundedRules(prof);
-      const met13 = pakket.includes(tvwChalPack13), markten = tvwLive.config?.markets || [];
+      const met13 = pakket.includes(tvwChalPack13), metRust = !met13 && pakket.some(tvwIsRust), naam = metRust ? "de rustige trend" : "1.3", Naam = metRust ? "De rustige trend" : "1.3", markten = tvwLive.config?.markets || [];
       const term = await tvwReadTerminal(), pct = n => nl(n, 2) + "%";
-      regel("Tactiek", met13 ? "goed" : "let", met13 ? "1.3 is aangevinkt." : "1.3 is niet aangevinkt.", met13 ? "" : "Kies hem bij Overzicht > Live > Strategieën.");
-      if (met13) {
+      const samen = pakket.some(tvwIsRust) && pakket.length > 1, live = metRust && term?.demo === false;
+      regel("Tactiek", live ? "fout" : (met13 || metRust) && !samen ? "goed" : "let",
+        live ? "De rustige trend is aangevinkt, maar dit is een rekening met echt geld. Daar start hij niet." : samen ? "De rustige trend staat aan samen met een andere tactiek. Dat is niet getest en start niet." : met13 || metRust ? Naam + " is aangevinkt." : "1.3 of de rustige trend is niet aangevinkt.",
+        live ? "Kies een andere tactiek of open een demorekening in MT5." : samen ? "Vink bij Overzicht > Live > Strategieën maar één van de twee aan." : met13 || metRust ? "" : "Kies er een bij Overzicht > Live > Strategieën.");
+      if (met13 || metRust) {
         const mist = ["XAU/USD", "BTC/USD"].filter(x => !markten.includes(x));
-        regel("Markten voor 1.3", mist.length ? "let" : "goed", mist.length ? mist.join(" en ") + " staat niet aan." : "Goud en bitcoin staan aan.", mist.length ? "Vink hem aan bij Overzicht > Live > Markten." : "");
+        regel("Markten voor " + naam, mist.length ? "let" : "goed", mist.length ? mist.join(" en ") + " staat niet aan." : "Goud en bitcoin staan aan.", mist.length ? "Vink hem aan bij Overzicht > Live > Markten." : "");
         const s = tvwLive.session, loopt = s?.active || s?.wacht || tvwElders, c = (loopt ? s : tvwLive)?.config || {}, anders = [
           !c.auto && "automatisch traden staat uit", c.interval > 60 && "kijkt maar elke " + nl(c.interval / 60, 0) + " minuten", c.open < 8 && "hooguit " + c.open + " trades tegelijk",
           c.total < 20 && "hooguit " + c.total + " trades per dag", c.losses < 10 && "stopt na " + c.losses + " verliezen", c.cooldown > 0 && c.cooldown + " minuten pauze na een trade", !c.doorlopend && term?.demo !== false && "loopt niet vanzelf door"].filter(Boolean);
-        regel("Instellingen van de sessie", anders.length ? "let" : "goed", anders.length ? "Wijkt af van de test: " + anders.join(", ") + "." : "Zoals in de test.", anders.length ? (loopt ? "Stop de sessie bij Overzicht > Live, klik" : "Klik bij Overzicht > Live") + " op ‘Zet alles goed voor 1.3’ en start " + (loopt ? "hem opnieuw." : "de sessie.") : "");
+        regel("Instellingen van de sessie", anders.length ? "let" : "goed", anders.length ? "Wijkt af van de test: " + anders.join(", ") + "." : "Zoals in de test.", anders.length ? (loopt ? "Stop de sessie bij Overzicht > Live, klik" : "Klik bij Overzicht > Live") + " op ‘Zet alles goed voor " + (metRust ? "de rustige trend (demo)" : "1.3") + "’ en start " + (loopt ? "hem opnieuw." : "de sessie.") : "");
         const goed = [5, 10].includes(+regels.target) && prof.start > 0;
-        regel("Fase en startsaldo", goed ? "goed" : "let", goed ? "Doel " + regels.target + "% vanaf " + nl(prof.start, 0) + "." : "Doel of startsaldo ontbreekt.", goed ? "" : "Vul bij Funded FTMO 2-Step, de fase en je startsaldo in. Anders rekent 1.3 voorzichtiger en werkt de stop bij het doel niet.");
+        regel("Fase en startsaldo", goed ? "goed" : "let", goed ? "Doel " + regels.target + "% vanaf " + nl(prof.start, 0) + "." : "Doel of startsaldo ontbreekt.", goed ? "" : "Vul bij Funded FTMO 2-Step, de fase en je startsaldo in. Anders " + (metRust ? "werken de rem en de stop bij het doel niet." : "rekent 1.3 voorzichtiger en werkt de stop bij het doel niet."));
         const vermogen = term?.equity, scheef = goed && vermogen > 0 && Math.abs(vermogen / prof.start - 1) > .13;
         if (scheef) regel("Startsaldo en MT5", "let", "Bij Funded staat een startsaldo van " + nl(prof.start, 0) + ", maar MT5 heeft nu " + nl(vermogen, 0) + " " + term.currency + ".", "Vul bij Funded het startsaldo van deze rekening in. De rem en het plafond rekenen daarmee.");
         const goud = await tvwLoadGoldLong();
-        const f = await tvwUpdateShadow(goud);
-        regel("Filter van 1.3", f.ok === null ? "let" : "goed", f.ok === null ? "Kan niet rekenen: " + f.reason + ". 1.3 gebruikt daarom half risico." : f.ok ? "Vol risico." : "Half risico, want de resultaatlijn staat onder haar gemiddelde. Dat hoort zo.", "");
-        // Kleinste lot bij de stop van de trend: 3 keer het gemiddelde uurbereik.
-        const lot = [["Goud", "XAU/USD", goud?.H1], ["bitcoin", "BTC/USD", tvwBtcLong?.H1]].map(([naam, m, h]) => [naam, h?.length ? tvwLotUnit(m, 3 * tvwH1Atr(h), term) : null]).filter(x => x[1]);
+        const f = await tvwUpdateShadow(goud, metRust);
+        regel("Filter van " + naam, f.ok === null ? "let" : "goed", f.ok === null ? "Kan niet rekenen: " + f.reason + ". " + Naam + " gebruikt daarom half risico." : f.ok ? "Vol risico." : "Half risico, want de resultaatlijn staat onder haar gemiddelde. Dat hoort zo.", "");
+        // Kleinste lot bij de stop van de trend: 3 keer het gemiddelde uurbereik. Rustige trend: de middelste stop in de test was 5,5 keer (goud) en 7 keer (bitcoin), 1 op de 10 was 1,4 keer zo ruim.
+        const lot = [["Goud", "XAU/USD", goud?.H1, metRust ? 5.5 : 3], ["bitcoin", "BTC/USD", tvwBtcLong?.H1, metRust ? 7 : 3]].map(([wat, m, h, k]) => [wat, h?.length ? tvwLotUnit(m, k * tvwH1Atr(h), term) : null]).filter(x => x[1]);
         if (lot.length) {
-          const groot = lot.filter(x => x[1] > tvwLotMax);
-          regel("Kleinste lot", groot.length ? "fout" : "goed", lot.map(([naam, u]) => naam + " " + pct(u)).join(", ") + " risico per 0,01 lot.", groot.length ? "Boven 0,90% plaatst het kantoor geen order. Deze rekening is daar te klein voor." : "");
+          const groot = lot.filter(x => x[1] * (metRust ? 1.4 : 1) > tvwLotMax);
+          regel("Kleinste lot", !groot.length ? "goed" : metRust ? "let" : "fout", lot.map(([wat, u]) => wat + " " + pct(u)).join(", ") + " risico per 0,01 lot" + (metRust ? " bij een gewone stop." : "."),
+            !groot.length ? "" : metRust ? "Bij een ruimere stop komt dat boven 0,90% en dan plaatst het kantoor geen order. Een deel van de trades valt op deze rekening dus weg. Neem een demo met een hoger saldo, liefst 50.000 of meer." : "Boven 0,90% plaatst het kantoor geen order. Deze rekening is daar te klein voor.");
         }
         // Grootste lot: de Azië-trade heeft de kleinste stop. De EA laat standaard hooguit 1 lot goud toe (MaxLots).
         const een = goud?.H1 ? tvwLotUnit("XAU/USD", tvwFundRows(goud.H1, goud.M15).at(-1)?.s.dist, term) : null, lots = een ? .8 / een * tvwLotMin : 0;
-        if (lots > 1) regel("Grootste lot", "let", "De Azië-trade wil op deze rekening tot " + nl(lots, 1) + " lot goud.", "Zet MaxLots bij de Inputs van TeamVanWijk op 5. Anders wordt die trade kleiner dan in de test. Staat hij al op 5, dan is het goed.");
+        if (!metRust && lots > 1) regel("Grootste lot", "let", "De Azië-trade wil op deze rekening tot " + nl(lots, 1) + " lot goud.", "Zet MaxLots bij de Inputs van TeamVanWijk op 5. Anders wordt die trade kleiner dan in de test. Staat hij al op 5, dan is het goed.");
       }
-      regel("Leren van trades", tvwSettings.leerVast ? "let" : "goed", tvwSettings.leerVast ? "Grijpt in bij 1.0 tot en met 1.3. In de test zakte 1.3 daardoor van 53% naar 40% geslaagde starts." : "Kijkt bij 1.0 tot en met 1.3 alleen mee, zoals in de test.", tvwSettings.leerVast ? "Zet het vinkje uit bij Overzicht > Live > Leren van trades." : "");
+      regel("Leren van trades", tvwSettings.leerVast ? "let" : "goed", tvwSettings.leerVast ? "Grijpt in bij 1.0 tot en met 1.3 en de rustige trend. In de test zakte 1.3 daardoor van 53% naar 40% geslaagde starts." : "Kijkt bij 1.0 tot en met 1.3 en de rustige trend alleen mee, zoals in de test.", tvwSettings.leerVast ? "Zet het vinkje uit bij Overzicht > Live > Leren van trades." : "");
     } catch (e) { tekst = "Controleren lukte niet: " + e.message; }
     bezig = false; controleDeel(uit, tekst);
   }

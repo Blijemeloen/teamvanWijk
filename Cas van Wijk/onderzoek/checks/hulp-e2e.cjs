@@ -22,7 +22,7 @@ let n=0;const ok=t=>{n++;console.log('OK',t)};
  A.match((await post('meter-instellen',{account:'5550001',start:'2026-12-01',saldo:0,fase:1})).fout,/startsaldo/);
  A.match((await post('meter-instellen',{account:'1',start:'2026-12-01',saldo:1,fase:1})).fout,/gewijzigd/);ok('foute invoer van de meter geweigerd');
  const vul=async(start,saldo,fase)=>{const d='[data-deel=meter] ';if(await pg.$(d+'details:last-of-type summary'))await pg.click(d+'details:last-of-type summary');
-  await pg.fill(d+'input[type=date]',start);await pg.fill(d+'input[type=number]',String(saldo));await pg.selectOption(d+'select',String(fase));await pg.click(d+'button.primary');await W(900);return pg.textContent('[data-deel=meter] h3')};
+  await pg.fill(d+'input[type=date]',start);await pg.fill(d+'input[type=number]',String(saldo));await pg.locator(d+'select').last().selectOption(String(fase));await pg.click(d+'button.primary');await W(900);return pg.textContent('[data-deel=meter] h3')};
  // de rekening staat op 100.000; het startsaldo bepaalt dus de stand
  A.equal(await vul('2026-11-18',101000,1),'Normaal');await foto('1-controle');ok('meter normaal: 99,0 op dag 30');
  A.equal(await vul('2026-11-18',105100,1),'Laag, maar komt voor');ok('meter laag: 95,1 op dag 30');

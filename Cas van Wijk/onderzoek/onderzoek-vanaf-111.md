@@ -66,5 +66,23 @@ Vervolg op `onderzoek-vanaf-107.md` (ronde 107–110). Doel blijft: beide fases 
 
 - **1.3 blijft de beste tactiek voor 90 dagen en is niet verbeterd**, na ongeveer 900 versies van het eigen signaal, de stops, de lengtes, de verkoopkant, het risicoplafond en de start. Bij FTMO-kosten 49% (MT5) en 42% (OANDA), zwakste jaar 37% en 26%.
 - 85% in 90 dagen met één rekening vraagt een Sharpe van ongeveer 5; 1.3 heeft er per jaar 1,3 tot 3,1 (eigen broker, hoge kosten). Alleen de herstart-versie komt in de buurt (77–80%, 2026 59%), maar die leunt op nieuwe challenges na een verlies en dat kan FTMO als "account rolling" zien.
-- **Enige bruikbare vondst:** R voor wie geen haast heeft. Niet ingebouwd; dat kan alleen na een ja van Cas.
+- **Enige bruikbare vondst:** R voor wie geen haast heeft. Toen niet ingebouwd; Cas zei daarna ja, zie hieronder.
 - **Grenzen:** 2026 loopt tot 19 december, de FTMO-kosten zijn van december 2026 en gelden ook voor de oude jaren, en R is gekozen op 2018–2022, waar hij 42% haalt.
+
+## De rustige trend in het kantoor (V27.48, alleen demo)
+
+Cas zei op 23 december 2026 ja op R als aparte tactiek, alleen voor een demo. 1.0 t/m 1.3, de EA en de lopende demo van 1.3 zijn niet veranderd.
+
+- **Gelijk aan de test.** De pagina geeft op alle 23.468 uren goud en 33.913 uren BTC hetzelfde instapniveau, dezelfde stop en hetzelfde aantal eenheden als de motor, en 3.956 en 2.558 keer dezelfde opschuifstop. Voor de trends van 1.0 t/m 1.3 klopt dat ook (3.859 en 3.001 opschuifstops). Het filter is op 76 van de 76 dagen gelijk, voor 1.2 en voor R.
+- **1.2 en 1.3 in V27.47 en V27.48:** zelfde signalen, risico, orders en logregels.
+- **Alleen demo.** De pagina en de brug weigeren R op een rekening met echt geld, en naast een andere tactiek. MT5 noemt een FTMO-challenge ook een demo; dat staat erbij als waarschuwing, want het kantoor kan dat verschil niet zien.
+- **BTC kijkt 144 uur terug**, de EA stuurt 125 uurcandles. De oudere komen uit de lange BTC-historie, alleen als die doorloopt tot in de verse candles. Anders komt er geen instap.
+- **Kleine rekening.** De ruime stop maakt 0,01 lot duur. Goudtrades van R die niet passen binnen 0,90%:
+
+| Rekening | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|
+| 10.000 | 0% | 0% | 11% | **64%** |
+| 25.000 | 0% | 0% | 0% | 4% |
+| 50.000 en meer | 0% | 0% | 0% | 0% |
+
+- **Demo-meter.** Lijnen `r10` en `r5` in `../kantoor/Programma/meterlijn.json`, gemaakt zoals die van 1.3 (`"lijn"` en `"doel"` in `p38.cjs`) met pakket R, `"D":180` en 244 starts. Fase 1 was gehaald in 125 starts op dag 90 en in 205 op dag 180, fase 2 in 168 en 226. Geen rekening verloren. 14% van de starts zakt een keer onder de laagste 2%-lijn.
