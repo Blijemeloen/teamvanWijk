@@ -21,7 +21,7 @@
 .orb .sessie{display:block;text-align:left;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:11px 12px;color:var(--ink);min-width:0}
 .orb .sessie[aria-pressed=true]{border-color:var(--lijn);box-shadow:inset 0 0 0 1px var(--lijn)}
 .orb .sessie strong,.orb .sessie span{display:block}.orb .sessie span{font-size:.85rem;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
-.orb .sessie .status{font-weight:700;font-size:.8rem;color:var(--ink);letter-spacing:.02em;margin-top:6px}
+.orb .sessie .status{display:table;font-weight:700;font-size:.8rem;color:var(--ink);letter-spacing:.02em;margin-top:6px}
 .orb .status.goed{color:var(--green)}.orb .status.fout{color:var(--danger)}.orb .status.let{color:#e8c176}.light .orb .status.let{color:#865400}
 .orb dl{display:grid;grid-template-columns:minmax(120px,38%) minmax(0,1fr);margin:10px 0 0;font-size:.93rem;font-variant-numeric:tabular-nums}
 .orb dt,.orb dd{margin:0;padding:7px 8px 7px 0;border-bottom:1px solid var(--faint)}.orb dt{color:var(--muted)}
@@ -48,7 +48,7 @@
   const usd = (n, d = 2) => n == null || !Number.isFinite(n) ? "–" : (n < 0 ? "-" : "") + "$" + nl(Math.abs(n), d);
   const uur = t => new Date(t).toLocaleTimeString("nl-NL", { timeZone: ams, hour: "2-digit", minute: "2-digit" });
   const moment = t => new Date(t).toLocaleString("nl-NL", { timeZone: ams, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  const duur = ms => { const s = Math.max(0, Math.round(ms / 1000)), u = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return u >= 24 ? Math.floor(u / 24) + " d " + u % 24 + " u" : u ? u + " u " + m + " min" : m + ":" + String(s % 60).padStart(2, "0"); };
+  const duur = ms => { const s = Math.max(0, Math.round(ms / 1000)), u = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; const t = String(s % 60).padStart(2, "0"); return u >= 24 ? Math.floor(u / 24) + " d " + u % 24 + " u" : u ? u + ":" + String(m).padStart(2, "0") + ":" + t : m + ":" + t; };
   const zet = (vak, ...k) => vak.replaceChildren(...k.flat().filter(x => x != null && x !== false));
   const NS = "http://www.w3.org/2000/svg", svg = (tag, at, ...k) => { const n = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(at)) n.setAttribute(a, v); n.append(...k); return n; };
   const tabel = (kop, rijen, soort = "cijfers") => node("div", { class: "schuif" }, node("table", { class: soort }, node("thead", {}, node("tr", {}, ...kop.map(x => node("th", { scope: "col" }, x)))), node("tbody", {}, ...rijen.map(r => node("tr", {}, ...r.map(x => node("td", {}, x)))))));
@@ -56,6 +56,7 @@
   const kant = r => r > 0 ? "BUY" : "SELL";
   // Elke status krijgt een teken en een kleur; de tekst is altijd leidend.
   const teken = { "WACHTEN OP SESSIE": ["○", ""], "RANGE OPBOUWEN": ["◔", "let"], "WACHTEN OP BREAKOUT": ["◉", "let"], "BREAKOUT BEVESTIGD": ["◆", "goed"], "TRADE GEOPEND": ["●", "goed"], "TRADE GESLOTEN": ["■", ""], "TRADE AFGEWEZEN": ["✕", "fout"], "SESSIE AFGEROND": ["–", ""] };
+  const UITLEG = { "WACHTEN OP SESSIE": "De sessie is nog niet open.", "RANGE OPBOUWEN": "De eerste twee M15-candles moeten eerst sluiten.", "WACHTEN OP BREAKOUT": "Nog geen candle buiten de range gesloten.", "BREAKOUT BEVESTIGD": "Een candle sloot buiten de range.", "TRADE GEOPEND": "Uitbraak bevestigd, de trade loopt.", "TRADE GESLOTEN": "De trade is gesloten.", "TRADE AFGEWEZEN": "De EA gaf geen reden door.", "SESSIE AFGEROND": "Er was geen uitbraak voor het einde van de sessie." };
   let klok = 0, tik = 0, data = null, scheef = 0, gekozen = null, getekend = "", eaVorig = "", logVorig = "", mislukt = "";
   const nu = () => Date.now() + scheef;
 
@@ -104,7 +105,7 @@
     zetten("Entry", t ? nl(t.instap) + (t.echt ? "" : " (niet gehandeld)") : "–"); zetten("Stop-loss", t ? nl(t.stop) : "–"); zetten("Take-profit", t ? nl(t.doel) + " (" + d.doelNaam + ")" : d.doelNaam);
     zetten("Risico", t ? risicoTekst(t, d) : nl(d.risicoPct) + "%"); zetten("Lotgrootte", t ? (t.lots ? nl(t.lots) + " lot" : t.reden || "–") : s.plan?.buy?.lots ? nl(s.plan.buy.lots) + " lot bij een uitbraak nu" : "–");
     if (s.plan) { if (s.plan.buy) zetten("Bij BUY nu", planTekst(s.plan.buy, d)); if (s.plan.sell) zetten("Bij SELL nu", planTekst(s.plan.sell, d)); }
-    zetten("Reden", s.reden || (s.status === "WACHTEN OP SESSIE" ? "De sessie is nog niet open." : s.status === "RANGE OPBOUWEN" ? "De eerste twee M15-candles moeten eerst sluiten." : s.status === "WACHTEN OP BREAKOUT" ? "Nog geen candle buiten de range gesloten." : "Er was geen uitbraak voor het einde van de sessie."));
+    zetten("Reden", s.reden || (s.status === "SESSIE AFGEROND" && s.richting ? "De sessie is voorbij." : UITLEG[s.status]));
     zet(delen.detail, node("h2", {}, s.naam), node("dl", {}, ...v), node("p", { class: "small" }, "Bron: " + (s.bron === "ea" ? "de ORB-EA in MT5, elke seconde." : "de M15-candles uit MT5. Die komen elke minuut binnen, dus een uitbraak kan hier tot een minuut later staan.") + (d.contract ? " Lotgrootte met " + nl(d.contract.grootte, 0) + " ounce per lot en kleinste lot " + nl(d.contract.minLot) + " (" + d.contract.bron + ")." : "")));
   }
 
@@ -122,9 +123,12 @@
     for (let q = Math.ceil(van / 72e5) * 72e5; q < tot; q += 72e5) if (x(q) < B - R - 18 && x(q) > 14) G.append(svg("text", { x: x(q), y: H - 8, "text-anchor": "middle" }, uur(q)));
     G.append(svg("rect", { x: x(s.open), y: T, width: Math.max(1, x(s.range) - x(s.open)), height: H - T - O, class: "opening" }));
     for (const k of K) { const m = x(k[0] + 45e4), a = y(Math.max(k[1], k[4])), b = y(Math.min(k[1], k[4])); G.append(svg("line", { x1: m, x2: m, y1: y(k[2]), y2: y(k[3]), class: "lont" }), svg("rect", { x: m - br / 2, y: a, width: br, height: Math.max(1, b - a), class: k[4] >= k[1] ? "op" : "neer" })); }
-    const bezet = [], lijn = (p, klas, naam, van2) => { if (!(p > 0)) return; let ty = y(p) - 5; while (bezet.some(b => Math.abs(b - ty) < 13)) ty += ty < H / 2 ? 13 : -13; bezet.push(ty); G.append(svg("line", { x1: x(van2), x2: B - R, y1: y(p), y2: y(p), class: klas }), svg("text", { x: B - R - 4, y: ty, "text-anchor": "end", class: "label" }, naam + " " + nl(p))); };
+    const merken = [], lijn = (p, klas, naam, van2) => { if (!(p > 0)) return; merken.push([y(p), naam + " " + nl(p)]); G.append(svg("line", { x1: x(van2), x2: B - R, y1: y(p), y2: y(p), class: klas })); };
     lijn(s.hoog, "range", "Range High", s.open); lijn(s.laag, "range", "Range Low", s.open);
     if (t) { lijn(t.doel, "doel", "Doel", s.signaal); lijn(t.instap, "instap", "Instap", s.signaal); if (Math.abs(t.stop - (t.richting > 0 ? s.laag : s.hoog)) > .02) lijn(t.stop, "stop", "Stop", s.signaal); }
+    // Labels na de lijnen: boven of onder de eigen lijn, op een plek zonder ander label en liefst zonder andere lijn.
+    const bezet = [], past = (q, streng) => q > T + 8 && q < H - O && !bezet.some(b => Math.abs(b - q) < 13) && !(streng && merken.some(([l]) => l > q - 11 && l < q + 3));
+    for (const [l, tekst] of merken) { const P = [-5, 14, -19, 28, -33, 42, -47, 56].map(z => l + z), q = P.find(z => past(z, true)) ?? P.find(z => past(z)) ?? l - 5; bezet.push(q); G.append(svg("text", { x: B - R - 4, y: q, "text-anchor": "end", class: "label" }, tekst)); }
     const cursor = svg("line", { y1: T, y2: H - O, class: "cursor", visibility: "hidden" }), tip = node("div", { class: "tip", hidden: true }), vak = node("div", { class: "beeld" }, G, tip); G.append(cursor);
     G.addEventListener("pointermove", e => { const r = G.getBoundingClientRect(), q = van + (e.clientX - r.left) / r.width * B / (B - R) * (tot - van), k = K.find(z => q >= z[0] && q < z[0] + 9e5); if (!k) { tip.hidden = true; cursor.setAttribute("visibility", "hidden"); return; }
       const m = x(k[0] + 45e4); cursor.setAttribute("x1", m); cursor.setAttribute("x2", m); cursor.setAttribute("visibility", "visible"); tip.hidden = false; tip.textContent = uur(k[0]) + " · " + candle(k); tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, m / B * r.width - tip.offsetWidth / 2)) + "px"; });
@@ -140,8 +144,8 @@
     doel.value = String(orbOnderzoek.doelen.findIndex(x => x.soort === d.keuze.doel.soort && x.waarde === d.keuze.doel.waarde)); risico.value = String(d.keuze.risicoPct);
     zet(delen.ea, node("h2", {}, "De EA TVW-ORB"),
       node("p", {}, "Een aparte EA naast TeamVanWijk. Hij handelt alleen op een demo en kan niet met echt geld. Standaard kijkt hij alleen mee."),
-      node("ol", {}, node("li", {}, node("a", { href: "/TVW-ORB.mq5", download: "TVW-ORB.mq5" }, "Download TVW-ORB.mq5"), " en zet hem in MT5 bij Bestand > Datamap openen > MQL5 > Experts."), node("li", {}, "Open hem in MetaEditor en druk op F7."), node("li", {}, "Zet hem op een M15-grafiek van goud. Je ziet dan de twee blauwe lijnen en de status."), node("li", {}, "Wil je hem op je demo laten handelen? Zet AlleenMeekijken op false en vul bij DemoRekening het nummer van die demo in.")),
-      node("p", { class: "let" }, "! Gebruik een tweede demo, niet die van 1.3. Op dezelfde rekening tellen de trades mee in de daglimiet en het maximum aantal posities van 1.3. Let op: MT5 noemt een FTMO-challenge ook een demo. Zet hem daar niet op."),
+      node("ol", {}, node("li", {}, node("a", { href: "/TVW-ORB.mq5", download: "TVW-ORB.mq5" }, "Download TVW-ORB.mq5"), " en zet hem in MT5 bij Bestand > Datamap openen > MQL5 > Experts."), node("li", {}, "Open hem in MetaEditor en druk op F7."), node("li", {}, "Open een nieuwe M15-grafiek van goud en zet hem daarop. Je ziet dan de twee blauwe lijnen en de status. Meekijken kan gewoon naast 1.3."), node("li", {}, "Wil je hem laten handelen? Doe dat op een tweede demo in een tweede MT5. Zet AlleenMeekijken op false en vul bij DemoRekening het nummer van die demo in.")),
+      node("p", { class: "let" }, "! Laat hem niet handelen op de demo van 1.3. Zijn trades tellen daar mee in de daglimiet en het maximum aantal posities. Ook niet op een FTMO-challenge: MT5 noemt die ook een demo."),
       node("h3", {}, "Waarmee rekent deze pagina?"),
       node("p", { class: "small" }, d.ea?.vers ? "De EA draait, dus zijn eigen instellingen gelden. Wat je hier kiest telt pas als de EA uit staat." : "Zonder EA rekent de pagina met deze keuze. Er wordt niets geplaatst."),
       node("div", { class: "rij" }, field("Winstdoel", doel), field("Risico per trade", risico), node("button", { type: "button", class: "primary", onclick: async () => {

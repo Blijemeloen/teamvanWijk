@@ -21,6 +21,7 @@ const files={
   '/Team-van-Wijk.html':['Team-van-Wijk.html','text/html; charset=utf-8'],
   '/hulp.js':['hulp.js','text/javascript; charset=utf-8'],
   '/orb.js':['orb.js','text/javascript; charset=utf-8'],
+  '/orb-onderzoek.js':['orb-onderzoek.js','text/javascript; charset=utf-8'],
   '/orb-dossier.json':['orb-dossier.json','text/plain; charset=utf-8'],
   '/TVW-ORB.mq5':['../TVW-ORB.mq5','text/plain; charset=utf-8'],
   '/TeamVanWijk.mq5':['../TeamVanWijk.mq5','text/plain; charset=utf-8'],

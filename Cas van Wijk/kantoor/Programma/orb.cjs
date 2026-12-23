@@ -61,7 +61,7 @@ module.exports=function({root,status,optionalRead,writeAtomic}){
   const q=t.quotes.XAUUSD||null;if(q)digits=q.digits
   const uit=L.live({nu,K:kaarsen(tekst),geschreven:schijf?Math.min(schijf.mtimeMs,nu):0,q,quotes:t.quotes,ea,rekening:t.connected&&t.equity>0?{vermogen:t.equity,valuta:t.currency}:null,instelling:keuze}),lg=await leesLog(ea?.rekening)
   // Na een herstart weet de EA zijn eigen instap niet meer. Die staat in zijn logboek.
-  for(const s of uit.sessies)if(s.bron==='ea'&&!s.trade&&s.richting){const b=lg?.besluiten.findLast(b=>b.code===L.CODE[s.id]&&b.dag===s.dag&&b.signaal===s.signaal);if(b)s.trade={richting:b.richting,instap:b.instap,stop:b.stop,doel:b.doel,lots:b.lots,risico:b.risico,reden:'',echt:b.besluit==='geopend',euro:b.risico>0&&uit.geld?.valuta==='EUR'?b.risico:null}}
+  for(const s of uit.sessies)if(s.bron==='ea'&&!s.trade&&s.richting){const b=lg?.besluiten.findLast(b=>b.code===L.CODE[s.id]&&b.dag===s.dag&&b.signaal===s.signaal);if(b)s.trade={richting:b.richting,instap:b.instap,stop:b.stop,doel:b.doel,lots:b.lots,risico:b.risico,reden:'',echt:b.besluit==='geopend',euro:b.risico>0&&uit.wissel?b.risico*uit.wissel:null}}
   const {sessies,...kort}=ea||{}
   return {...uit,ea:ea?kort:null,aantal,keuze,mt5:{verbonden:!!t.connected,reden:t.reason||'',demo:t.demo,rekening:t.connected?t.account:null},
    log:lg?{totaal:lg.totaal,sessies:lg.sessies,besluiten:lg.besluiten.slice(-12).reverse(),trades:lg.trades.slice(-12).reverse()}:null}
