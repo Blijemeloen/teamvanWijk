@@ -61,6 +61,8 @@ const LM=c.massa&&require('../flow/massa.cjs');if(LM)for(const e of c.massa)if(e
 const AN=c.anders,slecht=t=>!!sh&&sh.get(Math.floor(t/DAY))===0,alsN=(s,n)=>({...s,orders(B,i,cc,a){return slecht(B[i].t+36e5)===n?s.orders.call(this,B,i,cc,a)||[]:[]}});let kaal=null;
 if(AN){kaal=[combo(gold.slice()),combo(btc.slice())];if(AN.wissel){gold[0]=alsN(gold[0],false);btc[0]=alsN(btc[0],false)}
  if(AN.gs)gold.push(alsN(wrap(shortOnly(donH({N:48,X:24,sk:3,U:4,step:1,tf:0,tag:'S'})),AN.gs),true));if(AN.bs)btc.push(alsN(wrap(shortOnly(donH({N:96,X:24,sk:3,U:3,step:1,tf:0,tag:'BS'})),AN.bs/c.bw),true))}
+// Ronde 108: orb={sessies,doel,trend,w,alleen} zet TVW-ORB naast 1.3 (gewicht w), of alleen TVW-ORB op de rekening.
+if(c.orb){const o=wrap(require('../orb/naast.cjs').orb({M:XM,...c.orb}),c.orb.w);if(c.orb.alleen){gold.splice(0);btc.splice(0)}gold.push(o)}
 const mk=[{name:'XAU',H:MK.XAU.H(),M:XM,cfg:MK.XAU,S:combo(gold),w:1},{name:'BTC5',H:MK.BTC5.H(),M:MK.BTC5.M(),cfg:MK.BTC5,S:combo(btc),w:c.bw}];
 if(LM)for(const e of c.massa)if(e.n!=='BTC'){const g=e.n==='ETH'&&!c.oud?MK.ETH5:LM.markt(e.n);mk.push({name:e.n,H:g.H(),M:g.M(),cfg:g,S:LM.deel(e),w:e.w})}
 if(c.failed)mk[0].groupExit=true;
