@@ -393,3 +393,99 @@ De goudspread van FTMO was op 21–23 december 2026 47 tot 55 cent (1,3–1,5 bp
 **Besluit:** niets ingebouwd, 1.3 op de demo blijft zoals hij is. Niet herhalen: mini-scalps en dagdoelen op goud of US100, nieuws in de eerste seconden, marktbreedte, optiestromen en GEX als losse regel, aandelen bij FTMO (volume-uitbraak, ruiszone, gat, sterk tegen zwak), één leermodel over alle markten, 1.3 op FTMO Futures, een firma met doel 8% + 5%.
 
 **Reproduceren:** code in `mini/`. Zet `WERKMAP` op een map met `r109/ruw` (gehaald met `haal.sh`), `r109/k`, `r109/uit`, `r99/npz` (ronde 99), `r108/k` (ronde 108) en `hf/fut_NQ.parquet`; draai Python met `-I`. Volgorde: `lijst.py`, `haal.sh`, `knip.py`, `dagen.py`, `breedte.py`, dan per onderdeel A `mini.cpp`, `a1.py`–`a3.py`; B `b1.py`; C `c_rooster.py`, `c_ken.py`, `c_leer.py`, `c_uit.py 2010 2022`; C2 `c2_ken.py`, `c2_leer.py`, `c2_uit.py`, `c2b.py`; D `d1.py`; E `klok.py`, `e1.py`, `e2.py`, `e3.py 20211004 20221231`; F `aandeel.cpp`, `fkies.py`, `f4.py`, `f4b.py`; G `g1.py`; H `boek13.cjs`, `h_klaar.py`, `fut.cpp`, `h_toets.py`, `h_na.py`; kosten per firma `firma.cjs`. Bronvermelding: goudtikken van CarlosSilva1 (Hugging Face, CC BY 4.0). Koersen staan niet in de repo.
+
+## Ronde 110: 1.3 zelf verbeteren, gemeten met de echte kosten van FTMO (Claude)
+
+**Vraag van Cas:** "doorgaan met verbeteren van de beste strategie." Dus niets nieuws ernaast, maar 1.3 zelf.
+
+**Eerst de maatstaf hersteld (23 december 2026).** De motor rekende goud 9 nachten rente per week in plaats van 7 (weekend dubbel geteld) en BTC 6 bp per nacht in plaats van de 8,3 bp van FTMO. Nieuwe optie `sw7` in `p38.cjs` telt de nachten goed; zonder die optie blijven alle oude uitkomsten gelijk. "FTMO" hieronder = goud 1,45 + 0,14 bp en 1,7 bp per nacht, BTC 0,5 + 6,5 bp en 8,3 bp per nacht, veel glijden.
+
+| 1.3, 90 dagen, van 183 | 2018–2022 | 2023 | 2024 | 2025 | 2026 | 2023–2026 samen |
+|---|---|---|---|---|---|---|
+| Eigen broker hoog, goede nachten | 18/61/54/32/9 | 77 | 81 | 150 | 79 | 53% (OANDA 44%) |
+| FTMO | 7/67/63/36/9 | 68 | 76 | 137 | 80 | 49% (OANDA 42%) |
+
+**Al gezien vóór dit plan, dus niet blind:** (1) kosten per onderdeel bij FTMO. Azië verdient bruto 17/44/83/30% per jaar en houdt −3/3/54/15% over; goudtrend 12/57/85/25%, BTC 56/36/7/−8%. (2) Op 2023–2026: Londen erbij 47%, Londen in plaats van Azië 44%, zonder Azië met goudtrend 0,85 en BTC 0,6 71/84/129/78 (49%). Zonder spread, commissie en rente komt 1.3 op 59%, dus goedkoper handelen alleen is nooit genoeg voor 85%.
+
+**Plan, vastgelegd vóór de uitkomst**
+
+- **A. Tijd en ruimte beter gebruiken** (bijna alle missers zijn "tijd op").
+  - *A1 meeliften:* bij de start van elke fase de trendposities overnemen die de resultaatlijn van 1.3 dan al open heeft, tegen de koers van dat moment en met de stop van dat moment. Risico per positie zoals altijd, gerekend over de grootste van de afstand tot die stop en 3 ATR. Versies: goud en BTC, alleen goud, alleen BTC.
+  - *A2 dagruimte:* het plafond op open risico (4,5% van nu) meet nu vanaf het vermogen van dit moment. FTMO meet vanaf het begin van de dag. Versies: plafond plus de winst van vandaag; plafond plus winst of min verlies van vandaag.
+- **B. Azië:** alleen handelen als de laatste N keer (60, 120, 250) na FTMO-kosten verdiend is; nooit tegen een open goudtrend in, of alleen met een open goudtrend mee; stop 0,25, 0,35 of 0,5 keer de dagbeweging (nu 0,15) met hetzelfde winstdoel in dollars; weglaten met goudtrend 0,85 en BTC 0,6.
+- **C. Goudtrend:** *C1* goud gemeten tegen een mand van dollar, euro, pond, yen, frank en Australische dollar: als voorwaarde (mand ook op zijn hoogste punt van 48 uur, of mand stijgt over 24, 48 of 120 uur) en als eigen signaal. *C2* kaart van kanaallengte, uitstap en stop voor goud (2007–2022) en BTC (2018–2022) bij FTMO-kosten.
+- **D. Combinatie** van wat overblijft, hoogstens drie.
+- **Kiezen** alleen op oude jaren: 2018–2022, FTMO en eigen broker samen (1.3: 182 + 174 = 356 van 1.830). Een versie gaat door als hij minstens 30 beter is en niet meer rekeningen kwijtraakt dan 2%. C1 en C2 kiezen op de Sharpe na FTMO-kosten: minstens 0,15 beter in 2007–2014 én in 2015–2022, en de buren ook beter.
+- **Controle** één keer op 2023–2026: MT5 FTMO (361 van 732), MT5 eigen broker (387), OANDA FTMO (308) en FTMO met extra glijden (350). **Overnemen als** de som van de vier minstens 40 beter is, geen van de vier meer dan 9 slechter, en het zwakste jaar bij FTMO niet onder 68 komt. Verschillen onder ongeveer 9 van 183 per jaar zijn ruis.
+
+**Tussenstand A, B, C1 en eerste kaart van C2** (oude jaren FTMO + eigen broker, 1.3 = 356 van 1.830, nodig 386)
+
+| Versie | Som | Versie | Som |
+|---|---|---|---|
+| A1 meeliften goud+BTC / goud / BTC | 381 / 353 / 383 | B3 niet tegen / alleen met open goudtrend | 260 / 373 |
+| A2 plafond + winst / vanaf begin van de dag | 363 / 362 | B4 stop 0,25 / 0,35 / 0,5 | 355 / 327 / 257 |
+| B2 zelfuitschakelaar 60 / 120 / 250 | 337 / 322 / 321 | **B1 zonder Azië, goud 0,85, BTC 0,6** | **398** |
+
+- Alleen B1 gaat door. Controle op 2023–2026: MT5 FTMO 362 (+1), eigen broker 371 (−16), OANDA 347 (+39), extra glijden 360 (+10), samen +34. **Niet overgenomen**, maar Azië brengt bij FTMO-kosten dus niets op.
+- C1 mand van munten: geen van 18 versies is in beide oude helften 0,15 beter (nu 0,43 en 0,16; beste 0,41 en 0,32). Afgewezen.
+- C2 eerste kaart (288 combinaties, `o2/p110k.cjs`): bij goud is een ruimere stop in alle drie de periodes beter (N48 X24: stop 2/3/4/6 ATR geeft Sharpe 0,17/0,43/0,54/0,61 in 2007–2014, −0,11/0,16/0,19/0,23 in 2015–2022 en 1,34/1,56/1,62/1,67 in 2023–2026), en één of twee eenheden zijn vóór 2023 veel beter dan vier. Bij BTC is een uitstap van 36–48 uur in plaats van 24 bijna overal beter.
+
+**Vervolg E, vastgelegd na deze kaart en vóór de volgende uitkomst:** *trend met ruimte*. De stop komt meteen op de uitstapgrens (laagste van X uur) te staan, minstens 1,5, 2 of 3 ATR ver, en het risico wordt daarover gerekend. Goud N 24–72, X 24–36, 1–4 eenheden, stap 1–2 ATR; BTC N 72–240, X 36–72, 1–4 eenheden. Kiezen op oude jaren uit het midden van een vlak gebied (niet de hoogste losse waarde). Daarna twee of meer lengtes naast elkaar, en Londen, op dagresultaten combineren; ook dat alleen op oude jaren kiezen. Hoogstens drie combinaties gaan als rekening naar 2018–2022, de beste één keer naar 2023–2026 met de eisen van hierboven. Eerlijk erbij: de kolom 2023–2026 van de eerste kaart heb ik al gezien.
+
+**Uitkomst E op onderdelen** (Sharpe na FTMO-kosten; oude helften / 2023–2026)
+
+| | Nu | Stop meteen op de uitstapgrens, zelfde kanaal | Bereik van alle buren |
+|---|---|---|---|
+| Goud N48 X24, 4 eenheden (2007–2014 / 2015–2022 / 2023–2026) | 0,43 / 0,16 / 1,56 | 0,78 / 0,33 / 1,71 | 0,52–1,17 / 0,19–0,46 / 1,0–1,8 (210 versies) |
+| BTC, 3 eenheden (2018–2020 / 2021–2022 / 2023–2026) | 1,52 / −0,43 / 0,94 (N96 X24) | 1,54 / 0,29 / 1,20 (N144 X36) | 1,3–1,8 / −0,5–0,5 / 0,9–1,3 (N96–240, X36–48) |
+
+- Alle 210 goudversies zijn in 2007–2014 én 2015–2022 beter dan de regel van nu. Dat is een vlak gebied en geen losse uitschieter. De minimale afstand (1,5–3 ATR) maakt niets uit. BTC haalt de eis bij N96 X36–48 en is bij N144–240 gelijk in de eerste helft en veel beter in de tweede.
+- Verschillende lengtes naast elkaar (goud 48/24, 96/24 en 240/96; BTC 144/36 en 240/48; elk 2 eenheden) geeft op de oude jaren goud 0,95 / 0,47 en BTC 1,50 / 0,44.
+
+**Drie pakketten als challenge-rekening, vastgelegd vóór de uitkomst.** Zonder Azië (oude jaren negatief), rem, filter en fase-risico zoals 1.3, elke trade hoogstens 0,90%, en ongeveer dezelfde schommeling als 1.3.
+
+- *K1:* goud 48/24 + 96/24 + 240/96, elk 2 eenheden, 0,85% per trade; BTC 144/36 + 240/48, elk 2 eenheden, 0,75%.
+- *K2:* goud 48/24 + 240/96, elk 3 eenheden, 0,90%; BTC als K1.
+- *K3:* goud 48/24, 4 eenheden, 0,90%; BTC 144/36, 3 eenheden, 0,90%.
+- Elk met twee manieren van begrenzen: (i) zoals nu, boven 4,5% open risico alle stops aanhalen; (ii) hetzelfde, maar een nieuwe trade gaat niet door als het open risico daarmee boven 4,5% komt.
+- De beste van de zes op 2018–2022 (FTMO + eigen broker) gaat één keer naar 2023–2026.
+
+**Uitkomst K1–K3: afgewezen.** Op 2018–2022 (FTMO + eigen broker, 1.3 = 356, nodig 386): K1 334 / 334, K2 333 / 329, K3 286 / 265 (zoals nu / nieuwe trade past niet). De beste, K1 (ii), één keer op 2023–2026: MT5 FTMO 46/80/71/25 = 222 (1.3: 361), eigen broker 231 (387), OANDA 236 (308), extra glijden 220 (350), en 6% van de rekeningen kwijt. **Les:** een ruimere stop geeft per eenheid risico een beter resultaat, maar met hoogstens 0,90% per trade wordt de positie zo klein dat 90 dagen te kort is. Voor een funded rekening zonder tijdslimiet kan hij wel nuttig zijn (niet gemeten). D vervalt: geen enkel onderdeel haalde de controle.
+
+**Vervolg F en G, vastgelegd vóór de uitkomst**
+
+- **F. De herstart-versie van ronde 107 bij FTMO-kosten** (vast risico, geen rem, hoogstens vijf rekeningen na elkaar, 2% per idee, 2 dagen controle tussen de fases). F0 = zoals ronde 107 (goud 0,875, Azië 0,90, BTC 0,625). F1 zonder Azië, goud 0,90, BTC 0,625. F2 zonder Azië, goud en BTC 0,90. F3 en F4 = F0 en F2 met plafond 6% in plaats van 4,5%. F5 en F6 = F0 en F2 met meeliften op goud en BTC bij elke nieuwe rekening en fase. Kiezen op 2018–2022, FTMO en eigen broker samen: de beste, als hij minstens 30 van 1.830 beter is dan F0. Dan één keer 2023–2026 met de vier metingen; overnemen als de som minstens 40 beter is, geen meting meer dan 9 slechter en het zwakste jaar bij FTMO niet lager.
+- **G. De snelle goudtrend zelf** (stop 3 ATR en 4 eenheden blijven, dus dezelfde snelheid), elk los, gekozen op 2007–2014 en 2015–2022 bij FTMO-kosten, 2023–2026 pas tonen na de keuze: instap 0,1–0,75 ATR boven de top; stop naar de instapprijs na 1, 2 of 3 keer het risico; eruit als de trade na 12, 24, 48 of 72 uur nog niet op 0 of 0,5 keer het risico staat; meelopende stop op 4, 5, 6 of 8 ATR onder de hoogste koers; alleen na een smal of juist breed kanaal; geen instap in bepaalde uren; na een verlies eerst 12, 24 of 48 uur wachten; de helft van de eenheden met winstdoel 3, 5 of 8 keer het risico. Door als de Sharpe in beide oude helften minstens 0,15 hoger is, de buren ook beter zijn en de schommeling minstens 22% per jaar blijft. Daarna als rekening, zoals A en B.
+
+**Uitkomst F** (oude jaren FTMO + eigen broker, van 1.830): F0 996, F1 652, F2 762, **F3 1.077**, F4 753, F5 972, F6 803. Zonder Azië is de herstart-versie op de oude jaren dus veel slechter, ook al verdient Azië na FTMO-kosten niets: het geeft extra kansen op een grote dag. F3 (plafond 6%) één keer op 2023–2026:
+
+| Herstart-versie, 183 starts per jaar | 2023 | 2024 | 2025 | 2026 | Samen |
+|---|---|---|---|---|---|
+| FTMO, plafond 4,5% (F0) / 6% (F3) | 159 / 159 | 134 / 172 | 182 / 183 | 108 / 107 | 80% / 85% |
+| Eigen broker, F0 / F3 | 153 / 166 | 155 / 174 | 183 / 183 | 128 / 103 | 85% / 86% |
+| OANDA met FTMO-kosten, F0 / F3 | 150 / 150 | 127 / 164 | 182 / 183 | 108 / 94 | 77% / 81% |
+| FTMO, extra glijden, F0 / F3 | 159 / 161 | 137 / 172 | 181 / 183 | 107 / 107 | 80% / 85% |
+
+Som +108 en geen meting slechter, maar het zwakste jaar gaat bij FTMO van 108 naar 107, bij de eigen broker van 128 naar 103 en op OANDA van 108 naar 94. **Eis strikt niet gehaald, niet overgenomen:** de winst zit alleen in 2024, en 2026 is juist het probleem.
+
+**Uitkomst G: 0 van 41.** Nu 0,43 / 0,16 (2007–2014 / 2015–2022). Beste verschil per groep: instap hoger −0,01 / −0,05, stop naar instapprijs +0,01 / +0,01, tijdgrens +0,01 / +0,09 (24 uur onder 0), meelopende stop −0,02 / +0,15 (4 ATR), smal kanaal −0,42 / +0,23, uren +0,02 / −0,02, rust −0,05 / +0,04, winstdoel +0,03 / −0,02. De regel van nu ligt op een vlak plateau; losse details voegen niets toe.
+
+**D alsnog, vastgelegd vóór de uitkomst.** In de kaart van C2 haalt BTC met dezelfde stop en eenheden wél de eis als de uitstap 36 uur is in plaats van 24 (N96: 1,76 / −0,08 tegen 1,52 / −0,43 in 2018–2020 en 2021–2022; buren N72, N144 en X48 ook beter). Dat onderdeel is nog niet als rekening getest. *D1:* 1.3 met alleen die uitstap. *D2:* F0 met die uitstap. Zelfde eisen (D1 tegen 356, D2 tegen 996, minstens 30 beter), daarna één controle.
+
+**Uitkomst D: afgewezen.** D1 321 (nodig 386), D2 987 (nodig 1.026).
+
+**H, vastgelegd vóór de uitkomst: de rustige trend waar geen haast is.** Het enige dat in deze ronde overal beter was, is de stop op de uitstapgrens (210 van 210 goudversies in beide oude helften). Te traag voor 90 dagen, dus nu voor 1.2 (challenge zonder haast) en 1.0 (funded). Pakket R = goud 48/24 met 4 eenheden en BTC 144/36 met 3 eenheden, stop op de uitstapgrens, zonder Azië; pakket RA = zelfde met Azië. Verhouding goud 0,7, Azië 0,8, BTC 0,5 zoals nu; risicofactor 0,7 / 1,0 / 1,28 (dan staat goud op 0,90%), funded ook 0,6. FTMO-kosten. Kiezen op startjaren 2018–2022: *1.2:* geslaagd binnen een jaar minstens 5 procentpunt meer dan 1.2 en niet meer rekeningen kwijt; *1.0:* minstens 0,3% per maand meer dan 1.0 en niet meer rekeningen kwijt. De beste per doel één keer op 2023–2026 (MT5 en OANDA), zelfde eisen.
+
+**Uitkomst H: voor 90 dagen niet, voor "geen haast" wel.** FTMO-kosten, 61 starts per jaar, 0% rekeningen kwijt bij 1.2 en R. Op 2018–2022 koos ik R met factor 1,28 (goud 0,90%, BTC 0,64%): binnen een jaar 42% tegen 25% voor 1.2 (RA hoogstens 29%). Eenmalige controle:
+
+| Binnen 90 / 180 / 365 dagen | 2023 | 2024 | 2025 | 2026 | Samen |
+|---|---|---|---|---|---|
+| MT5, 1.2 nu | 18/32/56 | 25/37/44 | 35/53/61 | 13/13/34 | 37% / 55% / 80% |
+| MT5, R | 9/32/56 | 22/43/57 | 40/61/61 | 26/26/27 | 40% / 66% / 82% |
+| OANDA, 1.2 nu | 14/16/19 | 25/42/44 | 36/57/61 | 12/12/13 | 36% / 52% / 56% |
+| OANDA, R | 10/32/57 | 23/42/57 | 41/61/61 | 26/26/27 | 41% / 66% / 83% |
+
+- Op MT5 is de winst na een jaar maar 2 procentpunt (eis was 5), op OANDA 27. Belangrijkste verschil: R geeft op beide koersbronnen hetzelfde, 1.2 niet. Een krappe stop hangt af van kleine koersverschillen.
+- *Funded 1.0:* R met factor 0,6 geeft op de oude jaren +0,81% per maand tegen +0,31% (1% kwijt), op 2023–2026 1,92% en 1,88% (MT5, OANDA) tegen 2,26% en 1,70%. Eis niet gehaald. Factor 0,7 en hoger verliest op 4 april 2019 rekeningen aan het dagverlies.
+- **Eindstand ronde 110: 1.3 is voor 90 dagen niet verbeterd.** R gaat verder in ronde 111, `onderzoek-vanaf-111.md`.
+
