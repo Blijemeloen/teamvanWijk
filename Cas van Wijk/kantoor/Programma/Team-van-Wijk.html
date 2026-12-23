@@ -190,16 +190,6 @@ main {
   background: var(--card2);
   box-shadow: inset 0 -2px var(--green);
 }
-/* acht knoppen op een regel, ook op een laptop */
-@media (min-width: 1121px) and (max-width: 1480px) {
-  .mainnav {
-    gap: 0;
-  }
-  .mainnav button {
-    padding: 0 .4rem;
-    font-size: .82rem;
-  }
-}
 .mainnav button.nieuw::after {
   content: "";
   width: 8px;
@@ -521,7 +511,7 @@ h1 {
 }
 .paneltabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-bottom: 1px solid var(--border);
   padding: 0 12px;
 }
@@ -1398,8 +1388,6 @@ fieldset legend{margin-bottom:4px}
 .tvw-audit-explanation dd{margin:.16rem 0 0;line-height:1.55}
 .tvw-audit-technical{margin:.7rem 0}
 .tvw-snapshot,.tvw-position{min-width:0}
-.dashboard.tvw-web-trades-layout{grid-template-columns:minmax(0,1fr)}
-.tvw-web-trades-layout .office-card{display:none}
 .tvw-web-trades input[type=file]{min-width:0;max-width:100%}
 .tvw-web-trades code{overflow-wrap:anywhere}
 .tvw-snapshot .tvw-chart-toolbar{margin:.65rem 0}
@@ -1450,28 +1438,94 @@ fieldset legend{margin-bottom:4px}
 .light .tvw-review .tvw-buy{color:#087242}
 .light .tvw-review .tvw-sell{color:#a62339}
 @media(max-width:480px){.tvw-review-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* V27.50: rustiger scherm. Een smalle kop, de rest onder Meer, en bij Live eerst kiezen en starten. */
+.topinner{min-height:62px}
+.brandmark{width:34px;height:34px}.brandmark svg{width:27px;height:27px}
+.mainnav{align-items:center}
+.mainnav button.nieuw::after{flex:none}
+.meer{position:relative}
+.meer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 .58rem;font-size:.86rem;color:var(--muted);border-radius:7px;white-space:nowrap}
+.meer>summary::-webkit-details-marker{display:none}
+.meer>summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.meer>summary:hover,.meer[open]>summary,.meer.on>summary{color:var(--ink);background:var(--card2)}
+.meer.on>summary{box-shadow:inset 0 -2px var(--green)}
+.meervak{position:absolute;z-index:60;right:0;top:calc(100% + 8px);display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:6px 14px;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 18px 44px #0007}
+.meervak>div{display:grid;align-content:start;gap:2px}
+.meervak strong{font-size:.78rem;color:var(--muted);font-weight:600;padding:0 .58rem 4px}
+.meervak button,.meervak a{display:flex;align-items:center;justify-content:flex-start;min-height:42px;padding:0 .58rem;font-size:.92rem;font-weight:500;color:var(--ink);background:none;border:0;border-radius:7px;text-decoration:none;text-align:left}
+.meervak button:hover,.meervak a:hover{background:var(--card2)}
+.meervak .clock{display:flex;padding:10px .58rem 0}
+.herohead{display:block;padding:22px 0 14px}
+.herohead h1{font-size:1.55rem;letter-spacing:-.6px;margin:0}
+.herohead p{font-size:.92rem;margin-top:3px}
+.herohead.stil{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.herohead.stil+*{margin-top:18px}
+.tvw-account{display:flex;flex-wrap:wrap;gap:6px 32px;padding:10px 16px}
+.tvw-account>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.tvw-account strong{font-size:1.15rem}
+.tvw-account small{color:var(--muted);font-size:.86rem}
+.tvw-account .tvw-account-open{margin:0}
+.tvw-account-count{border:0;padding:0}
+.tvw-account-connection{margin-left:auto}
+.live-stand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.live-stand h3{margin:0}
+.live-stand span{font-weight:650;color:var(--muted)}.live-stand span.aan{color:var(--green)}
+.keuzes{display:grid;gap:8px}
+.keuze{display:grid;justify-content:start;justify-items:start;gap:2px;min-height:56px;padding:9px 13px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink);text-align:left}
+.keuze:hover{background:var(--card2)}
+.keuze small{color:var(--muted);font-size:.84rem;font-weight:400}
+.keuze[aria-pressed=true]{border-color:var(--green);box-shadow:inset 3px 0 var(--green)}
+.live-start{min-height:50px;font-size:1rem}
+.dashboard{align-items:start}
+.viewport{height:clamp(430px,calc(100vh - 290px),620px);min-height:0;flex:none}
+.light .tvw-tile{background:var(--card2)}.light .tvw-tile .tvw-buy{color:#087242}.light .tvw-tile .tvw-sell{color:#a62339}
+.smal>*{display:block;columns:2 380px;column-gap:20px}
+.smal>*>*{break-inside:avoid;margin-bottom:14px}
+@media(max-width:1120px){
+ .topinner{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand nav utilities";padding-top:0;padding-bottom:0}
+ .mainnav{border-top:0;padding-top:0}}
+@media(max-width:860px){
+ .topinner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand utilities" "nav nav";padding-top:8px;padding-bottom:4px;gap:4px 12px}
+ .brand{margin:0}
+ .mainnav{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0;position:relative}
+ .mainnav>button,.meer>summary{min-height:44px;padding:0 5px;font-size:.8rem;white-space:nowrap}
+ .viewport{height:clamp(315px,57vw,420px)}
+ .meer{position:static}
+ .meervak{left:0;right:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .dashboard .console{order:-1}
+ .herohead{padding:16px 0 12px}
+ .tvw-account{gap:4px 20px}.tvw-account-connection{margin-left:0}}
 </style></head><body>
-<header class="topbar"><div class="topinner"><button class="brand" data-act="home" aria-label="Team van Wijk, overzicht"><span class="brandmark"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m5 11 7 16 6-12 5 9 8-17h-6l-3 8-5-9-5 12-3-7z" fill="currentColor"/></svg></span><span><strong>Team van Wijk</strong><small>TRADING OPERATIONS</small></span></button><nav class="mainnav" aria-label="Hoofdnavigatie">
+<header class="topbar"><div class="topinner"><button class="brand" data-act="home" aria-label="Team van Wijk, overzicht"><span class="brandmark"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m5 11 7 16 6-12 5 9 8-17h-6l-3 8-5-9-5 12-3-7z" fill="currentColor"/></svg></span><span><strong>Team van Wijk</strong></span></button><nav class="mainnav" aria-label="Hoofdnavigatie">
   <button type="button" data-act="home" data-key="overview" data-nav="overview">Overzicht</button>
+  <button type="button" data-act="portfolio" data-key="portfolio" data-nav="portfolio">Trades</button>
   <button type="button" data-act="koers" data-key="koers" data-nav="koers">Koers</button>
-  <button type="button" data-act="orb" data-key="orb" data-nav="orb">ORB</button>
-  <button type="button" data-act="section" data-key="market" data-nav="market">Markt</button>
   <button type="button" data-act="section" data-key="results" data-nav="results">Resultaten</button>
+  <button type="button" data-act="hulp" data-key="hulp" data-nav="hulp">Controle</button>
+  <details id="meer" class="meer"><summary>Meer</summary><div class="meervak">
+   <div id="meerhandel"><strong>Handelen</strong>
   <button type="button" data-act="section" data-key="funded" data-nav="funded">Funded</button>
+  <button type="button" data-act="section" data-key="market" data-nav="market">Markt</button>
+  <button type="button" data-act="orb" data-key="orb" data-nav="orb">ORB</button>
+   </div><div><strong>Team</strong>
+  <button type="button" data-act="team" data-key="team" data-nav="team">Medewerkers</button>
   <button type="button" data-act="jobs" data-key="jobs" data-nav="jobs">Opdrachten</button>
   <button type="button" data-act="knowledge" data-key="knowledge" data-nav="knowledge">Kennisbank</button>
-  <button type="button" data-act="hulp" data-key="hulp" data-nav="hulp">Controle</button>
+  <button type="button" data-act="brain">WijkBrein</button>
+   </div><div id="meerkantoor"><strong>Kantoor</strong>
   <button type="button" data-act="section" data-key="settings" data-nav="settings">Instellingen</button>
-</nav><div class="headright"><button type="button" id="noodstop" class="noodstop" data-act="noodstop" hidden>Noodstop</button><span class="clock"><i data-i="clock"></i><time id="clock"></time><small>AMS</small></span><button class="icononly" data-act="theme" aria-label="Thema wisselen"><i data-i="sun"></i></button><button class="avataruser" data-act="company" aria-label="Over Team van Wijk">VW</button></div></div></header>
+  <button type="button" data-act="company">Over Team van Wijk</button>
+   <span class="clock"><i data-i="clock"></i><time id="clock"></time><small>Amsterdam</small></span></div>
+  </div></details>
+</nav><div class="headright"><button type="button" id="noodstop" class="noodstop" data-act="noodstop" hidden>Noodstop</button><button class="icononly" data-act="theme" aria-label="Thema wisselen"><i data-i="sun"></i></button></div></div></header>
 <div id="noodbalk" class="noodbalk" role="alert" hidden></div>
-<main><div id="savewarning" class="notes error" role="alert" hidden></div><section class="herohead"><div><div class="eyebrow accent"><span class="line"></span>FOREX &amp; GOUD</div><h1 id="pagetitle">Tradingkantoor</h1><p id="pagedesc">Jouw AI-team op één werkvloer.</p></div><div class="stats" id="stats"></div></section>
-<div id="overview"><div class="dashboard"><section class="panel office-card"><div class="panehead"><div class="titleico"><i data-i="box"></i><h2>Kantoorvloer</h2></div><span class="live"><b></b>LIVE</span></div><div class="viewport" id="viewport"><div class="floorinfo"><span class="flooricon">⌖</span> HQ · TRADING FLOOR</div><div id="scene" aria-label="Interactieve isometrische kantoorvloer"></div><div class="viewtools"><button data-act="labels" title="Naambordjes" aria-label="Naambordjes" aria-pressed="false"><i data-i="tag"></i></button><span></span><button data-act="zoomout" aria-label="Uitzoomen"><i data-i="minus"></i></button><button data-act="zoomin" aria-label="Inzoomen"><i data-i="plus"></i></button><span></span><button data-act="center" title="Centreer" aria-label="Centreer"><i data-i="focus"></i></button></div></div><div class="officefoot"><span><i data-i="mouse"></i>Sleep om te schuiven</span><span><i data-i="zoom"></i>Scroll om te zoomen</span><span class="mobilehint"><i data-i="focus"></i>Sleep of knijp om te navigeren</span></div></section>
+<main><div id="savewarning" class="notes error" role="alert" hidden></div><section class="herohead"><h1 id="pagetitle">Tradingkantoor</h1><p id="pagedesc">Jouw AI-team op één werkvloer.</p></section>
+<div id="overview"><div class="dashboard"><section class="panel office-card"><div class="panehead"><div class="titleico"><i data-i="box"></i><h2>Kantoorvloer</h2></div></div><div class="viewport" id="viewport"><div id="scene" aria-label="Interactieve isometrische kantoorvloer"></div><div class="viewtools"><button data-act="labels" title="Naambordjes" aria-label="Naambordjes" aria-pressed="false"><i data-i="tag"></i></button><span></span><button data-act="zoomout" aria-label="Uitzoomen"><i data-i="minus"></i></button><button data-act="zoomin" aria-label="Inzoomen"><i data-i="plus"></i></button><span></span><button data-act="center" title="Centreer" aria-label="Centreer"><i data-i="focus"></i></button></div></div></section>
 <aside class="panel console"><nav id="paneltabs" class="paneltabs" aria-label="Kantoorpaneel">
   <button type="button" data-act="tab" data-key="live">Live</button>
-  <button type="button" data-act="tab" data-key="portfolio">Trades</button>
-  <button type="button" data-act="tab" data-key="team">Team</button>
+  <button type="button" data-act="tab" data-key="jobs">Opdracht</button>
 </nav><div id="consolebody"></div></aside></div>
-<section class="teamsection"><div class="sectionhead"><div><div class="eyebrow"><span class="line"></span>PERSONEEL</div><h2>Teamoverzicht <span class="count" id="headcount"></span></h2></div><button class="secondary" data-act="team"><i data-i="users"></i>Team beheren</button></div><div id="roster" class="roster"></div></section></div>
+</div>
 <div id="fullview" hidden></div></main>
 <section id="koersview" aria-label="Koers" hidden><p id="koerstekst" role="status"></p></section>
 <dialog id="dialog"><div class="modalhead"><h2 id="dialogtitle"></h2><button data-act="close" class="icononly" aria-label="Sluiten"><i data-i="x"></i></button></div><div id="dialogbody"></div></dialog><div id="toast" role="status" aria-live="polite"></div>
@@ -3443,38 +3497,6 @@ function workingFor(p) {
   return activity.get(p.id) || "";
 }
 function renderTeam() {
-  id("headcount").textContent = fmt2(state.team.length);
-  id("roster").replaceChildren(
-    ...state.team.map((p) => {
-      const a = btn("", "person", null, "personcard", { "data-id": p.id });
-      a.style.setProperty("--agent", safeColor(p.color));
-      a.append(
-        node(
-          "div",
-          { class: "personrow" },
-          portrait(p),
-          node(
-            "div",
-            {},
-            node("strong", {}, p.name),
-            node("small", {}, p.role),
-          ),
-        ),
-        node(
-          "div",
-          { class: "personfoot" },
-          node(
-            "span",
-            {},
-            node("b", { class: "dot" }),
-            workingFor(p) ? "Bezig" : "Beschikbaar",
-          ),
-          node("span", { class: "lvl" }, level(p)),
-        ),
-      );
-      return a;
-    }),
-  );
   office?.setTeam(
     state.team.map((p) => ({
       ...p,
@@ -3484,33 +3506,11 @@ function renderTeam() {
       status: workingFor(p),
     })),
   );
-  const stat = (n, label, signal) =>
-    node(
-      "div",
-      { class: "stat" },
-      node("strong", {}, fmt2(n)),
-      signal &&
-        node(
-          "span",
-          { class: "signal" },
-          [3, 5, 7, 9].map((h) => {
-            const b = node("b");
-            b.style.height = h + "px";
-            return b;
-          }),
-        ),
-      node("small", {}, label),
-    );
-  id("stats").replaceChildren(
-    stat(state.team.length, "Teamleden", true),
-    stat(activity.size, "Actief"),
-    stat(state.jobs.filter((j) => !j.parent).length, "Opdrachten"),
-  );
 }
 function renderTabs() {
   const panel=id("paneltabs");
   const subTabs=[...panel.querySelectorAll("[data-key]")];
-  const inOverview=view.tab==="jobs"||subTabs.some(button=>button.dataset.key===view.tab);
+  const inOverview=view.tab==="team"||subTabs.some(button=>button.dataset.key===view.tab);
   panel.hidden=!inOverview;
   const active=view.page==="home"?(inOverview?"overview":view.tab):view.page;
   document.querySelectorAll(".mainnav [data-nav]").forEach(button=>{
@@ -3519,6 +3519,13 @@ function renderTabs() {
     if(current)button.setAttribute("aria-current","page");
     else button.removeAttribute("aria-current");
   });
+  id("meer").classList.toggle("on",!!$("#meer .on"));
+  if(view.page==="home"){
+    // Het overzicht en de panelen met een eigen kop hebben geen tweede titel nodig. Voor een schermlezer blijft hij staan.
+    const [titel,uitleg]={market:["Markt","Wat het team nu op elke markt ziet."],portfolio:["Trades","Je open trades en de nabespreking."],results:["Resultaten",""],funded:["Funded",""],settings:["Instellingen",""]}[view.tab]||["Tradingkantoor",""];
+    id("pagetitle").textContent=titel;id("pagedesc").textContent=uitleg;
+  }
+  $(".herohead").classList.toggle("stil",view.page==="home"&&!["market","portfolio"].includes(view.tab));
   for(const button of subTabs){
     const current=view.page==="home"&&button.dataset.key===view.tab;
     button.classList.toggle("on",current);
@@ -3672,7 +3679,7 @@ function refresh() {
   else renderFull();
 }
 Object.assign(actions, {
-  home: () => { view.tab="jobs"; nav("home"); },
+  home: () => { view.tab=tvwLocal?"live":"jobs"; nav("home"); },
   section: (button) => { view.tab=button.dataset.key; nav("home"); },
   jobs: () => {
     view.filter = "";
@@ -3732,6 +3739,16 @@ Object.assign(actions, {
 document.addEventListener("click", (e) => {
   const b = e.target.closest?.("[data-act]");
   if (b) actions[b.dataset.act]?.(b);
+});
+// Meer klapt dicht na een keuze, bij een klik ernaast en met Escape.
+document.addEventListener("click", (e) => {
+  const meer = id("meer");
+  if (meer.open && (!meer.contains(e.target) || e.target.closest("button,a"))) meer.open = false;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !id("meer").open) return;
+  id("meer").open = false;
+  $("#meer summary").focus();
 });
 document
   .querySelectorAll("i[data-i]")
@@ -11413,10 +11430,8 @@ async function mobileInbox(){
  openModal(title,node("div",{class:"stack"},header,node("div",{class:"tvw-toolbar"},check,reject),info,body))
 }
 if(tvwLocal){
- const actions=document.querySelector(".headright")
- actions?.prepend(tvwButton("Mobiel",mobileInbox))
- const bt=node("a",{href:"/backtest",target:"_blank",rel:"noopener",class:"secondary",style:"color:var(--green);font-weight:700;padding:8px;white-space:nowrap"},"Backtesten")
- actions?.prepend(bt)
+ id("meerkantoor").querySelector("button").after(tvwButton("Mobiel",mobileInbox,""))
+ id("meerhandel").append(node("a",{href:"/backtest",target:"_blank",rel:"noopener"},"Backtesten"))
 }
 // V27.46 (onderzoek ronde 106): MT5 rondt lots altijd af naar beneden. Op 10.000 dollar viel daardoor een groot deel van de trades van 1.0 t/m 1.3 weg:
 // 39% van de starts slaagde in plaats van 53%. Nu rondt het kantoor zelf af op het dichtstbijzijnde lot, nooit boven 0,90% risico.
@@ -11993,6 +12008,13 @@ function tvwPickPanel(cfg,active){
       pick&&tvwButton("Zelf kiezen",detach)),
     pick&&!active&&node("p",{class:"small"},"Zelf kiezen maakt de instellingen weer vrij en zet automatisch traden uit."));
 }
+// V27.50: wat openstaat blijft open als het paneel zich ververst.
+const tvwOpen={meer:false,log:false};
+const tvwKeuzes=[
+  {id:"1.3",naam:"1.3",uitleg:"Test: 45% haalt beide fases in 90 dagen met één challenge",goed:tvwGoed13},
+  {id:"snel",naam:"Snelle versie",uitleg:"Test: 73% in 90 dagen met hoogstens twee challenges · alleen demo",goed:tvwGoedSnel,tip:"Klik op Start sessie. Dan begint challenge 1 met het saldo van deze demo. Bij Funded hoef je niets in te vullen."},
+  {id:"rustig",naam:"Rustige trend",uitleg:"Test: 82% binnen een jaar · geen haast · alleen demo",goed:tvwGoedRust},
+];
 function tvwLivePanel() {
   const reviewedBinding=tvwTerminal?.ready?tvwTerminal.binding:null;
   const cfg=tvwLive.config, session=tvwLive.session, active=!!session?.active||!!session?.wacht||tvwElders;
@@ -12011,11 +12033,36 @@ function tvwLivePanel() {
     toast("Klaar. "+tekst);
   };
   const cadence=select([[30,"30 s"],[60,"1 min"],[120,"2 min"],[300,"5 min"],[900,"15 min"]],cfg.interval,{disabled:active,onchange:e=>saveConfig("interval",+e.target.value)});
-  return node("div",{class:"tvw-board"},node("h3",{},"Live sessie"),node("p",{class:"small"},tvwTerminalLabel()),tvwServerHelp(),
-    tvwLocal&&!active&&node("div",{class:"tvw-toolbar"},tvwButton("Zet alles goed voor 1.3",()=>allesGoed(tvwGoed13)),tvwButton("Zet alles goed voor de rustige trend (demo)",()=>allesGoed(tvwGoedRust)),
-      tvwButton("Zet alles goed voor de snelle versie (demo)",()=>allesGoed(tvwGoedSnel,"Klik op Start sessie. Dan begint challenge 1 met het saldo van deze demo. Bij Funded hoef je niets in te vullen.")),
-      node("span",{class:"small"},"Kiest die tactiek met goud en bitcoin, elke minuut kijken en doorlopend.")),
-    window.tvwSnel?.tegel(),
+  const demo=tvwTerminal?.ready&&tvwTerminal.demo===true, gekozen=!cfg.pick&&cfg.strategies.length===1?tvwKeuzes.find(k=>k.goed.strategies[0]===cfg.strategies[0]):null;
+  // Zelfde instellingen als de knop zet? Anders staat erbij dat ze zijn aangepast.
+  const zelfde=!!gekozen&&Object.entries(gekozen.goed).every(([k,v])=>JSON.stringify([v].flat().sort())===JSON.stringify([cfg[k]].flat().sort()));
+  const fonds=tvwFundedProfile||{}, regels=tvwFundedRules(fonds), fase={10:"fase 1",5:"fase 2"}[+regels.target];
+  const metFonds=tvwLocal&&!active&&gekozen&&gekozen.id!=="snel";
+  const stand=tvwElders?"Loopt in een ander venster":session?.wacht?"Wacht op MT5":active?"Loopt":"Gestopt", bezig=active&&session?.config?.strategies?.length===1&&tvwKeuzes.find(k=>k.goed.strategies[0]===session.config.strategies[0]);
+  return node("div",{class:"tvw-board"},
+    node("div",{class:"live-stand"},node("h3",{},"Live"),node("span",{class:active?"aan":""},"● "+stand+(bezig?" · "+bezig.naam:""))),
+    node("p",{class:"small"},tvwTerminalLabel()),tvwServerHelp(),
+    active&&tvwButton("Stop sessie",()=>tvwStopLive("Sessie handmatig gestopt."),"secondary live-start"),
+    tvwLocal&&!active&&node("div",{class:"keuzes"},node("strong",{},"1. Kies je tactiek"),...tvwKeuzes.map(k=>{
+      const knop=tvwButton("",()=>allesGoed(k.goed,k.tip),"keuze");
+      knop.dataset.tactiek=k.id;knop.setAttribute("aria-pressed",String(gekozen===k));
+      knop.append(node("strong",{},k.naam),node("small",{},k.uitleg));return knop;
+    })),
+    !active&&(cfg.pick||!gekozen||!zelfde)&&node("p",{class:"small"},cfg.pick?"Je gebruikt nu "+cfg.pick.name+" op "+cfg.pick.market+".":gekozen?"Je hebt instellingen van "+gekozen.naam+" aangepast. Klik nog eens op de tactiek om ze goed te zetten.":"Je gebruikt nu eigen instellingen"+(cfg.strategies.length?": "+cfg.strategies.join(", "):"")+"."),
+    metFonds&&node("div",{class:"tvw-toolbar"},node("span",{class:"small"},fase&&fonds.start>0?"Funded: "+fase+", startsaldo "+tvwPrice(+fonds.start)+".":"Vul eerst je fase en startsaldo in."),btn("Aanpassen","section",null,"secondary",{"data-key":"funded"})),
+    active&&window.tvwSnel?.tegel(),
+    !active&&node("strong",{},tvwLocal?"2. Start":"Start"),
+    !active&&!demo&&node("label",{class:"check"},confirm,"Toestemming voor automatische orders op een live-account"),
+    !active&&tvwButton("Start sessie",()=>tvwStartLive(false,confirm.checked,reviewedBinding),"primary live-start"),
+    !active&&node("p",{class:"small"},cfg.auto?"Plaatst automatisch orders"+(cfg.doorlopend&&!cfg.pick&&tvwTerminal?.demo!==false?" en loopt door tot jij stopt. Laat je pc en MT5 aan.":" en stopt na "+tvwNumber(cfg.hours,cfg.hours%1?2:0)+" uur."):"Automatisch traden staat uit: je krijgt alleen signalen."),
+    !active&&window.tvwSnel?.tegel(),
+    !active&&!tvwTerminal?.ready&&tvwButton("Opnieuw controleren",async()=>{await tvwReadTerminal();tvwRefresh("live");}),
+    session&&node("section",{class:"tvw-tile"},node("strong",{},(tvwElders?"Loopt in een ander venster":session.wacht?"Wacht op MT5 om verder te gaan":!active?"Gestopt":tvwRolling(session)?"Actief, loopt door tot jij stopt":"Actief tot "+tvwFormat(session.end))+" · max "+session.config.open+" tegelijk, "+session.config.total+(tvwRolling(session)?" per 24 uur":" totaal")),
+      node("p",{},session.rounds+" rondes · "+session.signals+" signalen · "+session.orders.length+" orders"),
+      session.orders.length>0&&node("h4",{},"Trades deze sessie"),...session.orders.slice(0,25).map(o=>node("p",{class:"small"},o.market+" · "+(o.state==="queued"?"naar MT5 gestuurd":o.state)+(o.detail?" · "+o.detail:""))),
+      session.log[0]&&node("p",{class:"small"},"Laatste melding: "+tvwFormat(session.log[0].at)+" · "+session.log[0].line),
+      node("details",{open:tvwOpen.log,ontoggle:e=>{tvwOpen.log=e.target.open}},node("summary",{},"Logboek"),node("div",{class:"tvw-log"},...session.log.map(x=>node("p",{class:"small"},tvwFormat(x.at)+" · "+x.line+(x.n>1?" ("+x.n+"×)":"")))))),
+    node("details",{class:"tvw-tile meerlive",open:tvwOpen.meer,ontoggle:e=>{if(e.target===e.currentTarget)tvwOpen.meer=e.target.open}},node("summary",{},"Meer instellingen"),node("div",{class:"stack"},
     tvwPickPanel(cfg,active),
     node("div",{class:"tvw-grid"},num("hours","Hoe lang (uren)",.25,24,.25),field("Elke",cadence),num("total","Max. trades totaal",1,50),num("open","Max. tegelijk open",1,10),num("cooldown","Pauze na trade (min)",0,120),num("losses","Stop na verliezende trades",1,20)),
     node("details",{class:"tvw-tile"},node("summary",{},"Markten · "+cfg.markets.length),...Object.entries(tvwMarkets).map(([label,ms])=>node("div",{},node("h4",{},label),picks("markets",ms)))),
@@ -12032,13 +12079,7 @@ function tvwLivePanel() {
     tvwNewsPanel(),
     node("div",{class:"tvw-toolbar"},choose("auto","Automatisch traden"),choose("doorlopend","Doorlopend, tot ik stop"),choose("repeat","Meerdere trades per markt")),
     cfg.doorlopend&&cfg.auto&&!cfg.pick&&node("p",{class:"small"},"Doorlopend: de sessie stopt niet na 24 uur en gaat na herladen of een herstart van MT5 vanzelf verder op dezelfde demo- of challenge-rekening. ‘Max. trades totaal’ en ‘Stop na verliezende trades’ gelden dan per 24 uur. Laat je pc en MT5 dag en nacht aan en zet de slaapstand uit. Op een rekening met echt geld loopt een sessie hooguit 24 uur en start je hem daarna zelf opnieuw."),
-    !active&&node("label",{class:"check"},confirm,"Toestemming voor automatische orders op een live-account"),
-    node("div",{class:"tvw-toolbar"},active?tvwButton("Stop sessie",()=>tvwStopLive("Sessie handmatig gestopt."),"primary"):
-      [tvwButton("Start sessie",()=>tvwStartLive(false,confirm.checked,reviewedBinding),"primary"),tvwButton("Start alleen met signalen",()=>tvwStartLive(true)),tvwButton("Opnieuw controleren",async()=>{await tvwReadTerminal();tvwRefresh("live");})]),
-    session&&node("section",{class:"tvw-tile"},node("strong",{},(tvwElders?"Loopt in een ander venster":session.wacht?"Wacht op MT5 om verder te gaan":!active?"Gestopt":tvwRolling(session)?"Actief, loopt door tot jij stopt":"Actief tot "+tvwFormat(session.end))+" · max "+session.config.open+" tegelijk, "+session.config.total+(tvwRolling(session)?" per 24 uur":" totaal")),
-      node("p",{},session.rounds+" rondes · "+session.signals+" signalen · "+session.orders.length+" orders"),
-      node("h4",{},"Trades deze sessie"),...session.orders.slice(0,25).map(o=>node("p",{class:"small"},o.market+" · "+o.state+" · "+(o.detail||o.id))),
-      node("h4",{},"Logboek"),node("div",{class:"tvw-log"},...session.log.map(x=>node("p",{class:"small"},tvwFormat(x.at)+" · "+x.line+(x.n>1?" ("+x.n+"×)":""))))));
+    !active&&node("div",{class:"tvw-toolbar"},tvwButton("Start alleen met signalen",()=>tvwStartLive(true)),tvwTerminal?.ready&&tvwButton("Opnieuw controleren",async()=>{await tvwReadTerminal();tvwRefresh("live");})))));
 }
 async function tvwBackup() {
   await brainLoad().catch(()=>{});
@@ -12423,8 +12464,9 @@ renderPanel=()=>{
   renderTabs();
   const body=id("consolebody");
   const dashboard=body.closest(".dashboard");
-  dashboard.classList.toggle("tvw-web-trades-layout",!tvwLocal&&view.tab==="portfolio");
-  dashboard.classList.toggle("tvw-review-layout",["results","funded"].includes(view.tab));
+  // Alleen naast Live en Opdracht staat de kantoorvloer. De rest krijgt het hele scherm.
+  dashboard.classList.toggle("tvw-review-layout",!["live","jobs","team"].includes(view.tab));
+  body.classList.toggle("smal",view.tab==="settings");
   if(!tvwLocal){
     if(view.tab==="portfolio"&&!id("tvw-account"))tvwAccountBar(true);
     const preview=id("tvw-account");
@@ -12438,12 +12480,8 @@ renderPanel=()=>{
   if(view.tab==="settings"){body.replaceChildren(tvwSettingsPanel());return;}
   if(view.tab==="team"){body.replaceChildren(renderTeamPanel());return;}
   const signals=Object.values(tvwResults).filter(x=>x.direction!=="WACHTEN"&&x.validUntil>Date.now());
-  body.replaceChildren(node("div",{class:"tvw-toolbar"},
-    btn("Markt · "+signals.length+" signalen"+(signals.length?" · "+signals.map(x=>x.market).join(", "):""),"tab","chart","secondary",{"data-key":"market"}),
-    btn(tvwLive.session?.active?"Live · actief":tvwLive.session?.wacht?"Live · wacht op MT5":tvwElders?"Live · in ander venster":"Live · gestopt","tab","focus","secondary",{"data-key":"live"}),
-    btn("WijkBrein","brain","book","secondary"),
-    tvwLocal?btn("Automatische teamopleiding","opleiding","book","secondary"):
-      btn("Leren met ChatGPT of Claude","aistudy","book","secondary")),composer());
+  body.replaceChildren(...(signals.length?[node("div",{class:"tvw-toolbar"},
+    btn("Markt · "+signals.length+(signals.length===1?" signaal":" signalen")+" · "+signals.map(x=>x.market).join(", "),"section","chart","secondary",{"data-key":"market"}))]:[]),composer());
 };
 const tvwOriginalSubmit=actions.submit;
 let tvwSubmitting=false;
@@ -12557,8 +12595,7 @@ function tvwAccountBar(preview=false){
     node("span",{"data-tvw-field":"open-pnl"},"—"));
   const bar=node("section",{id:"tvw-account",class:"tvw-account","aria-label":preview?"Voorbeeld rekeningoverzicht":"MT5 rekeningoverzicht"},
     metric("Saldo","balance"),metric("Vermogen","equity",openTrades),
-    node("div",{class:"tvw-account-connection"},node("small",{"data-tvw-field":"freshness"},"MT5-status laden…"),
-      !preview&&btn("Open trades","portfolio","list","secondary")));
+    node("div",{class:"tvw-account-connection"},node("small",{"data-tvw-field":"freshness"},"MT5-status laden…")));
   if(preview){
     id("overview").prepend(bar);
     tvwPortfolioBarUpdate({balance:10000,equity:9908.48,currency:"EUR",reason:"Voorbeeldgegevens · geen MT5-verbinding",
@@ -13805,6 +13842,7 @@ if(tvwLocal){
   window.addEventListener("DOMContentLoaded",()=>{tvwAccountBar();tvwPortfolioTick();},{once:true});
 }
 
+if(tvwLocal)view.tab="live";
 const tvwRequestedTab=new URLSearchParams(location.search).get("tab");
 if(tvwRequestedTab==="trades")view.tab="portfolio";
 if(["funded","results"].includes(tvwRequestedTab))view.tab=tvwRequestedTab;

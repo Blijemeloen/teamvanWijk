@@ -178,7 +178,7 @@
     if (t.pending > 0 || p.positions.some(x => !tvwSnelParts.includes(x.strategy))) throw Error("Op deze demo staat nog een trade of order van een andere tactiek of van jezelf. De snelle versie is alleen getest als hij alleen op de rekening draait. Neem een aparte demo.");
     if (r && !geldig(r)) throw Error("De bewaarde stand van de ronde is onleesbaar. Klik op Nieuwe ronde beginnen.");
     if (r && KLAAR.includes(r.status)) throw Error(waarom(r) + " Klik op Nieuwe ronde beginnen als je nog een keer wilt testen.");
-    if (!r && p.positions.length) throw Error("Er staan nog trades van een eerdere ronde open. Sluit die eerst bij Overzicht > Trades.");
+    if (!r && p.positions.length) throw Error("Er staan nog trades van een eerdere ronde open. Sluit die eerst bij Trades.");
     return async () => {
       storing = "";
       if (r) return;
@@ -206,7 +206,7 @@
     await lees();
     const t = await tvwReadTerminal(), p = await overzicht(t), { ronde: r, eerder = [] } = vak(t.account);
     if (!r) return tvwRefresh("live");
-    if (p.positions.some(x => tvwSnelParts.includes(x.strategy))) throw Error("Sluit eerst de open trades van de snelle versie bij Overzicht > Trades.");
+    if (p.positions.some(x => tvwSnelParts.includes(x.strategy))) throw Error("Sluit eerst de open trades van de snelle versie bij Trades.");
     if (!window.confirm("Deze ronde afsluiten? Bij de volgende start begint challenge 1 opnieuw. De uitslag blijft bewaard.")) return;
     await bewaar(t.account, { ronde: null, eerder: [...(geldig(r) ? [{ begin: r.begin, eind: Date.now(), status: r.status, poging: r.poging, fase: r.fase }] : []), ...eerder].slice(0, 10) });
     tvwRefresh("live");

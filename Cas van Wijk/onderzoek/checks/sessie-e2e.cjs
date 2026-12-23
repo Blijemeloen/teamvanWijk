@@ -14,7 +14,7 @@ const tot=async(f,wat,s=30)=>{for(let i=0;i<s*4;i++){const x=await f();if(x)retu
  const logt=(p,re,s)=>tot(async()=>(await live(p)).log.find(x=>re.test(x)),re,s),foto=async(p,naam)=>{if(FOTO)await p.screenshot({path:FOTO+'/'+naam+'.png',fullPage:true})};
  const snel=(p,s=1)=>p.evaluate(x=>{const l=tvwLive.session;l.config.interval=x;clearTimeout(tvwLiveTimer);tvwNext(l)},s),paneel=p=>p.click('[data-key=live]').then(()=>W(300));
  const fonds=(p,start=100000)=>p.evaluate(async s=>{tvwFundedProfile={...tvwFundedProfile,program:'ftmo-2',stage:'phase1',start:s};await tvwDoc('funded-profiel',tvwFundedProfile)},start);
- const begin=async p=>{await paneel(p);await p.click('button:has-text("Zet alles goed voor 1.3")');await W(300);await p.click('button:has-text("Start sessie")');await tot(async()=>(await live(p)).s?.rondes>0,'eerste ronde')};
+ const begin=async p=>{await paneel(p);await p.click('[data-tactiek="1.3"]');await W(300);await p.click('button:has-text("Start sessie")');await tot(async()=>(await live(p)).s?.rondes>0,'eerste ronde')};
 
  if(DEEL==='regels'){
   const p=await open();
@@ -82,7 +82,7 @@ const tot=async(f,wat,s=30)=>{for(let i=0;i<s*4;i++){const x=await f();if(x)retu
   await snel(p);await tot(async()=>(await live(p)).s.rondes>4,'rondes');const voor=orders().length;
   await p.reload();await logt(p,/De sessie loopt weer/,15);l=await live(p);A.equal(l.s.id,id);A.ok(l.s.active);A.equal(l.s.orders.length,1);await W(2500);A.equal(orders().length,voor);ok('na herladen loopt dezelfde sessie door, zonder dubbele order');
   // zonder doorlopend: zoals vroeger
-  await paneel(p);await p.click('button:has-text("Stop sessie")');await tot(async()=>!(await live(p)).s.active,'gestopt');await p.click('label:has-text("Doorlopend, tot ik stop") input');await W(300);await p.click('button:has-text("Start sessie")');await tot(async()=>(await live(p)).s?.active,'nieuwe sessie');A.equal((await live(p)).s.rol,false);
+  await paneel(p);await p.click('button:has-text("Stop sessie")');await tot(async()=>!(await live(p)).s.active,'gestopt');await p.click('.meerlive>summary');await p.click('label:has-text("Doorlopend, tot ik stop") input');await W(300);await p.click('button:has-text("Start sessie")');await tot(async()=>(await live(p)).s?.active,'nieuwe sessie');A.equal((await live(p)).s.rol,false);
   await p.reload();await W(4500);l=await live(p);A.equal(l.s.active,false);A.ok(l.log.some(x=>/Start een nieuwe sessie/.test(x)));ok('zonder Doorlopend stopt de sessie na herladen, zoals eerst');
  }
 
