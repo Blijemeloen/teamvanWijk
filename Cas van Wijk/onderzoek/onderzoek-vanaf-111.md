@@ -144,7 +144,7 @@ Cas zei op 23 december 2026 ja op R als aparte tactiek, alleen voor een demo. 1.
 | Vorm 20 dagen uit {1.3, zonder Azië} (buiten plan) | 460 | 63/76/124/86 = 349 | 371 | 314 | 344 | 1.378 |
 
 - **E afgewezen.** De winst op de oude jaren kwam uit BTC in 2019 en 2020 en komt niet terug. Alleen "zonder Azië" is hoger (+20, nodig +40) en verliest 28 bij de eigen broker; dat klopt met ronde 110.
-- **Plafond (alleen meten): achteraf altijd het beste paar van de acht tactieken.** Per start kijken of ook maar één van de 64 paren slaagt, dus met een glazen bol: FTMO **126/113/171/119 van 183 (69/62/93/65%, samen 72%)**, oude jaren 30/83/81/42/9%. Kiezen, wisselen of anders wegen met wat er is kan 85% in 2023, 2024 en 2026 dus nooit halen, hoe slim de regel ook is. Er moet winst bij uit iets dat los staat van goud en BTC.
+- **Plafond (alleen meten): achteraf altijd het beste paar van de acht tactieken.** Per start kijken of ook maar één van de 64 paren slaagt, dus met een glazen bol: FTMO **126/113/171/119 van 183 (69/62/93/65%, samen 72%)**, oude jaren 30/83/81/42/9%. Een regel die bij de start van een fase tussen deze acht kiest, kan 85% in 2023, 2024 en 2026 dus nooit halen, hoe slim hij ook is. (Binnen een fase wisselen valt hier niet onder; dat was op de oude jaren slechter dan kiezen bij de start.) Er moet winst bij uit iets dat los staat van goud en BTC.
 - **G zonder kosten:** na cijfers loopt een aandeel echt door (t 3,1 tot 3,6 bij een reactie van minstens 4 keer de dagbeweging, 1 tot 10 dagen; FTMO-aandelen tot 3,6). Spread, commissie, US500 ertegenover en rente eten het op: hoogste t bij hoge kosten 1,4 op alle aandelen en 2,2 op de FTMO-aandelen, met 35 tot 75 trades per jaar.
 
 ## Ronde 113: wanneer koop je de challenge? Een startlicht (Claude)
@@ -166,4 +166,34 @@ Cas zei op 23 december 2026 ja op R als aparte tactiek, alleen voor een demo. 1.
 - **Kiezen:** groen op minstens 20% van de dagen in elk van de drie oude blokken, in alle drie een hogere slagingskans dan op alle dagen, en de buren ook hoger in minstens twee van de drie. Van wat overblijft de grootste gemiddelde winst in procentpunten.
 - **Controle, één keer op 2023–2026** (FTMO, eigen broker, OANDA, extra glijden): bruikbaar als advies als groen in alle vier minstens 10 procentpunt hoger is dan alle dagen, en geen jaar met minstens 30 groene dagen meer dan 5 procentpunt lager. **Doel gehaald** als elk jaar minstens 85% haalt op minstens 30 groene dagen.
 - **Eerlijk vooraf:** dat 2025 het beste jaar was en dat goud toen hard steeg, weet ik al. Er zijn per blok maar ongeveer 20 tot 24 losse periodes van 90 dagen, dus toeval is groot. En dit is niet het doel van Cas (85% van *verspreide* starts), wel een manier om zijn kans te verhogen.
+
+**Uitkomst op de oude jaren** (kans op alle dagen: 15% in 2007–2012 en 10% in 2013–2017 met alleen goud, 20% in 2018–2022 met heel 1.3):
+
+| Licht | 2007–2012: groen, kans | 2013–2017 | 2018–2022 | Gemiddeld |
+|---|---|---|---|---|
+| sterkte goud én BTC over 126 dagen ≥ 0 (gekozen volgens plan) | 82%, 17% | 40%, 12% | 37%, 23% | +2,4 |
+| goud bij beste 2 van 34 over 126 dagen | 12%, 42% | 3%, 21% | 19%, 25% | +13,9 |
+| goud bij beste 4 | 29%, 23% | 9%, 31% | 24%, 29% | +12,4 |
+| goud bij beste 8 | 50%, 20% | 15%, 29% | 34%, 27% | +10,3 |
+| lijn van 1.3 hoger dan 120 / 250 dagen terug | | | | −0,9 / −2,5 |
+| drukke markt (dagbeweging ≥ 1 / 1,25 keer het midden) | | | | +0,5 / −2,6 |
+
+- Drie van de 28 lichten halen de vaste eis, met hoogstens +2,4 punt. De rang van goud over 126 dagen is in alle drie blokken en bij alle drie de aantallen beter, maar haalt de 20% groene dagen niet in 2013–2017 (goud steeg toen niet, dus het licht hoort daar uit te staan).
+- **Naar de controle, vastgelegd vóór het kijken:** het gekozen licht (goud én BTC, 126 dagen, ≥ 0) en, buiten het plan, *goud bij de beste 4 over 126 dagen* (het middelste van de drie).
+
+### Uitkomst ronde 113: een startlicht helpt niet
+
+Kans dat 1.3 beide fases in 90 dagen haalt bij FTMO-kosten, elke kalenderdag als start:
+
+| Jaar | Alle dagen | Groen: goud én BTC 126 dagen ≥ 0 | Groen: goud bij beste 4 van 34 |
+|---|---|---|---|
+| 2023 | 39% | 27% (70% van de dagen groen) | 5% (18%) |
+| 2024 | 42% | 33% (87%) | 45% (45%) |
+| 2025 | 75% | 73% (85%) | 70% (67%) |
+| 2026 | 43% | – (0%) | 13% (31%) |
+| Samen | 50% | 46% | 47% |
+
+- **Afgewezen.** Groen is in alle vier metingen gelijk of slechter dan alle dagen (eigen broker 50 en 53 tegen 54, OANDA 40 en 45 tegen 44, extra glijden 44 en 47 tegen 49). Op de oude jaren leek de rang van goud overal te helpen (+10 tot +14 punt); op 2023 en 2026 stond het licht juist op groen vlak vóór de stilstand.
+- **Dus:** wachten op een "goed moment" heeft geen zin, ook niet op een sterke goudtrend. Beginnen kan elke dag.
+- **Maken en narekenen:** `breed/jacht.cjs` (slotkoersen en trendlijnen per markt), p38 met `duur`, daarna `mini/licht.py kies` en `controle`. `duur` schrijft nu ook de hele resultaatlijn (`lijn`).
 
