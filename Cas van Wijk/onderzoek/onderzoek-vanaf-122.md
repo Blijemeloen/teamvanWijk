@@ -23,3 +23,67 @@ Vervolg op `onderzoek-vanaf-116.md` (ronde 116–121). Doel blijft: beide fases 
 - **Daarna op de rekening** van 2018–2022, naast 1.3 Plus: dagwinst van het onderdeel om middernacht bijgeboekt, met de rem van 1.3, zo groot dat het gemiddeld 0,5% per dag beweegt (buren 0,35% en 0,7%). Minstens 402 van 1.830 geslaagd (1.3 Plus: 372), hoogstens 2 procentpunt meer rekeningen kwijt, buren ook boven 372.
 - **Eén controle op 2023–2026:** som van de vier metingen minstens 40 hoger dan 1.383 van 2.928, geen jaar per meting meer dan 9 lager, zwakste jaar bij FTMO niet lager.
 - **Toeval:** negen hoofdversies. Een regel zonder voordeel haalt met ongeveer 0,6% kans in beide helften 0,5; bij negen samen ongeveer 5%.
+
+**Uitkomst per onderdeel op de oude jaren** (Sharpe na hoge kosten, eerste / tweede oude helft, eis 0,5 / 0,5)
+
+| Onderdeel | Hoofdversie | Buren |
+|---|---|---|
+| A trendjacht zonder goud en BTC | +0,64 / **+0,49** | beste 1 +0,70 / +0,81; beste 3 +0,34 / +0,32; beste 4 +0,10 / +0,22; 6, 9 en 15 maanden +0,30 / +0,73, +0,08 / +0,54, +0,40 / +0,68; snel +0,62 / +0,47; ruim +0,61 / +0,45 |
+| B nieuwe markten | −0,65 / −1,25 | alle vier negatief in beide helften |
+| C1 dollar-rente | −0,65 / −0,13 | geen enkele positief in beide helften |
+| C2 kracht, vijftien munten | −0,36 / −0,64 | alle vijf negatief |
+| C3 rente, vijftien munten | −0,15 / −0,12 | geen enkele positief in beide helften |
+| D seizoenen | −1,00 / −0,55 | alle vier negatief |
+| E Fed-cyclus | +0,29 / −0,16 | week 2, 4 en 6 +0,13 / +0,04; het effect is na 2015 weg |
+| F alles samen zonder te kiezen | −1,11 / −0,73 | alle zeven negatief |
+| **G regels gekozen op lange historie** | **+0,97 / +1,21** | t 1,5 +1,04 / +0,85; t 2,5 +1,06 / +1,15; t 3 +1,09 / +1,11; laatste acht jaar +0,90 / +0,99 |
+
+- **B, C, D en F vallen af.** Zonder spread blijft er ook niets over: posities die weken blijven staan betalen bij FTMO 2 tot 7% nachtrente per jaar over de hele inzet, en dat is meer dan deze effecten opleveren. E is na publicatie verdwenen.
+- **A mist de eis op 0,014** (precies +0,645 / +0,486), maar alle acht buren zijn positief in beide helften. Bij gewone FTMO-kosten (één keer de spread) +0,95 / +0,63.
+- **G haalt de eis ruim.** Bibliotheek van 197 regels, 8 tot 12 gekozen per jaar. Vaste klanten: openingsgat op indexen, betaaldagen van de yen, IBS-koop op Amerikaanse indexen, kopen vóór het rentebesluit, indexen eind van de maand, valuta na de maandfixing, olie op woensdag. Weggelaten uit het plan: B1–B3 en C1–C3 van ronde 120 (B1, B2 en C1–C3 verloren in minstens één helft en komen nooit aan t 2; B3 is dezelfde trade als B4).
+- **Let op bij G:** de bibliotheek is in 2026 gemaakt uit artikelen die de oude jaren kennen. De keuze per januari is eerlijk, de lijst waaruit gekozen wordt niet helemaal.
+
+**Vervolg, vastgelegd vóór de rekening.** G gaat door volgens plan. A gaat als afwijking ook door, met dezelfde eisen. Op 2018–2022 naast 1.3 Plus: A en G elk op 0,35, 0,5 en 0,7% beweging per dag, en samen op 0,35 + 0,35%. **Controle op 2023–2026:** A en G krijgen elk één controle als hun hoofdversie (0,5%) de rekening-eis haalt. Dat zijn er dus hoogstens twee in plaats van één. A is de zuivere: die heeft nog niemand op 2023–2026 gezien. Van G weet ik al dat vier regels tegenvielen.
+
+**Uitkomst rekening op 2018–2022** (van 1.830, FTMO + eigen broker, eis 402)
+
+| Naast 1.3 Plus | 0,35% per dag | 0,5% (hoofdversie) | 0,7% | Kwijt |
+|---|---|---|---|---|
+| niets | | 372 | | 0,3% |
+| A trendjacht | 409 | **413** | 443 | 0,3% |
+| G regels op lange historie | 405 | **435** | 508 | 0,2% |
+| A en G samen, elk 0,35% | | 448 | | 0,2% |
+
+Allebei halen ze de eis en geen buur zakt onder 372. Dus nu voor A en G elk één controle op 2023–2026.
+
+**Uitkomst van de twee controles op 2023–2026** (van 183 per jaar, 2023/2024/2025/2026, eis samen 1.423)
+
+| Meting | 1.3 Plus | met A trendjacht | met G lange historie |
+|---|---|---|---|
+| MT5, FTMO-kosten | 65/84/120/72 | 76/85/125/73 | 80/83/122/68 |
+| MT5, eigen broker | 72/86/145/74 | 83/94/136/73 | 83/90/152/68 |
+| MT5, extra glijden | 62/79/133/72 | 62/79/107/37 | 73/81/113/36 |
+| OANDA, FTMO-kosten | 44/71/131/73 | 41/74/118/72 | 50/75/127/63 |
+| Samen (van 2.928) | **1.383** | **1.335** | **1.364** |
+
+**Allebei afgewezen.** De losse stromen hadden na 2022 geen voordeel meer: A Sharpe −0,10 (per jaar −1,18 / +0,29 / +0,34 / −0,40), G −0,20 (−0,21 / +1,12 / +0,48 / −1,95). Dit is de vijfde keer dat iets buiten goud en BTC op 2007–2022 goed was en daarna wegviel (openingsgat, betaaldagen, valuta na de maandfixing, trendjacht, en nu de verzameling regels zelf).
+
+**Hoeveel is toeval? Acht nepstromen zonder enig voordeel** (de dagen van A met per week een gelot teken, gemiddelde precies 0, 0,5% beweging per dag), naast 1.3 Plus bij FTMO-kosten:
+
+| | 2018–2022 (van 915) | 2023–2026 (van 732) |
+|---|---|---|
+| 1.3 Plus alleen | 182 | 341 |
+| Acht nepstromen: gemiddeld (laagste – hoogste) | 183 (125 – 219) | 343 (314 – 357) |
+| A trendjacht / G lange historie | 194 / 210 | 359 / 353 |
+
+- Een extra stroom zonder voordeel verandert gemiddeld niets, maar schuift de oude jaren al snel 32 op en de nieuwe jaren 15. **De eis van +30 op de oude rekening is voor een extra stroom dus te makkelijk:** drie van de acht nepstromen halen hem ook. Voortaan telt daar de losse Sharpe, en moet de rekening minstens 65 van 915 (twee keer het toeval) beter zijn.
+- De +11 en +15 van A en G in 2023 zijn ook niet meer dan toeval: de nepstromen geven in 2023 tussen 49 en 78.
+
+## Vervolg op ronde 122: het filter alleen als de rekening in de min staat
+
+**Waarom.** Het 60-dagenfilter halveert elke inzet zolang de tactiek uit vorm is, ook als de rekening zelf ruim in de plus staat. Zonder filter (versie D, ronde 117) slagen er meer binnen 90 dagen (oud 407 tegen 372, nieuw 1.477 tegen 1.383), maar op de oude jaren is na een jaar 44% kwijt in plaats van 9%, en in 2026 verliest D 28 van de 183 binnen 90 dagen. Een filter dat pas ingrijpt als er iets te beschermen valt, is nog nooit gemeten.
+
+**Plan, vastgelegd vóór de uitkomst.** Alles blijft 1.3 Plus (1,25 keer risico, rem 0,7/0,4/0,25/0,1, hoogstens 2% per idee, 0,90% per trade), alleen telt het filter pas als het gesloten saldo onder een grens staat. *H1 (hoofdversie):* onder 100% van het startsaldo. *H2:* onder 99,5% (waar de rem begint). *H3:* onder 98%. Nieuw veld `efOnder` in `o2/p38.cjs`; leeg = precies het oude gedrag.
+- **Eis op 2018–2022** (FTMO + eigen broker, 1.3 Plus = 372 van 1.830): H1 minstens 402; hoogstens 2 procentpunt meer kwijt binnen 90 dagen; na een jaar niet minder geslaagd dan 1.3 Plus (39%) en hoogstens 2 procentpunt meer kwijt (9%, dus hoogstens 11%); H2 en H3 ook boven 372.
+- **Daarna één keer 2023–2026**, met de vaste eisen (som van de vier metingen minstens 1.423 van 2.928, geen jaar per meting meer dan 9 lager, zwakste jaar bij FTMO niet onder 65) en na een jaar hoogstens 2 procentpunt meer kwijt. **Dit is een tweede blik**, geen onafhankelijke controle: H1 ligt tussen 1.3 Plus en D in, en die ken ik allebei al op deze jaren.
+- Ook gelden dan de kwartalen: verschil met 1.3 Plus per kwartaal geloot, 5.000 keer.
