@@ -296,3 +296,34 @@ Twee bezwaren tegen het volledige plan: het verhoogt het risico als de tijd opra
 - **C4, strengste splitsing:** het volledige plan en C1 geleerd op alleen 2018–2022 en getoetst op 2023–2026, en andersom. En het plan met andere prijzen (extra challenge 0,02 of 0,10; laatste kwijt 0,5 of 2).
 - **Keuze:** de eenvoudigste (hand vóór stil vóór volledig) die over de negen jaren hoogstens 2 punten onder het volledige plan zit, 2023–2026 niet lager dan S>geen>P (80,5%) en over negen jaar minstens 3 punten beter dan de beste eenvoudige versie van deel A (67,4%). Allebei kwijt over alles samen hoogstens 2 punten meer dan nu. In C4 moet elke variant minstens 10 (nieuw) en 5 punten (oud) boven 1.3 Plus met één challenge blijven.
 - **Daarna van de gekozen versie meten:** na een jaar, aantal challenges en hoe vaak één kwijt is, langste tijd zonder trades (FTMO kan een stille rekening sluiten), en met hele lots op 10.000 dollar op de momenten van het kantoor.
+
+**Uitkomst C: de versies zonder klok vallen af, maar twee onderdelen steken eruit** (183 starts, binnen 180 dagen)
+
+| Versie | FTMO 2023/24/25/26 | 2023–2026 | 2018–2022 | negen jaar | allebei kwijt (nieuw / oud) |
+|---|---|---|---|---|---|
+| 1.3 Plus, één challenge | 97/107/152/127 | 69,6% | 30,6% | 51,9% | 0,5 / 0,3% |
+| S>geen>P (deel A) | 123/129/182/132 | 80,5% | 45,7% | 64,7% | 0,0 / 0,4% |
+| Berekend plan, volledig | 161/130/181/132 | 82,6% | 61,5% | 73,0% | 0,0 / 3,5% |
+| C1 stil, 120 dagen (90 / 150) | 164/136/178/113 | 80,4% (70,6 / 79,0) | 42,8% (46,4 / 41,1) | 63,3% | 0,0 / 1,7% |
+| C2 hand | 145/138/180/113 | 78,1% | 53,3% | 66,9% | 0,8 / 2,0% |
+| C3 half risico uit vorm | 144/144/182/78 | 74,4% | 51,1% | 63,8% | 0,0 / 2,1% |
+| C3 geen afbouw bij het doel | 142/138/176/113 | 77,7% | 57,4% | 68,5% | 1,0 / 2,1% |
+| C3 geen rem in de tweede | 145/139/180/113 | 78,9% | 53,4% | 67,3% | 3,8 / 5,3% |
+| **C3 fase 2 even groot als fase 1** | **161/148/180/147** | **85,8%** | 60,2% | 74,2% | 0,8 / 1,0% |
+| **C3 S>geen>P met "uit vorm 0"** | **171/145/183/132** | **83,7%** | **62,6%** | **74,1%** | 0,2 / 0,7% |
+| C4 geleerd op alleen het andere tijdvak, volledig | 164/126/180/139 | 83,2% | 56,5% | 71,0% | 0,3 / 0,7% |
+| C4 idem, stil | 163/135/180/124 | 80,7% | 39,7% | 62,1% | 0,1 / 0,7% |
+| C4 andere prijzen (vier varianten) | | 82,6 tot 83,3% | 61,1 tot 62,2% | 73,1 tot 73,5% | tot 0,2 / tot 3,9% |
+
+- Volgens de keuzeregel vallen stil en hand af (meer dan 2 punten onder het volledige plan). Het volledige plan houdt overal stand, ook in de strengste splitsing: geleerd op 2018–2022 haalt het 83% op 2023–2026, en andersom 57%.
+- De twee vetgedrukte versies waren bedoeld om te zien wat elk deel doet, niet om te kiezen. Dat ze boven het volledige plan uitkomen is dus nog geen bewijs. Wel hebben ze hetzelfde gemeen: **uit vorm niet handelen, en de eerste challenge in beide fases op volle grootte.**
+- Waarom "uit vorm" telt: op dagen dat de resultaatlijn onder haar gemiddelde van 60 dagen staat, verdient het pakket 2018–2022 −0,11% per dag en in vorm +0,15%. In 2023–2026 +0,10% tegen +0,28%. Het filter is gekozen op 2023 en later, dus de oude jaren zijn hier een echte controle.
+- **Regel van FTMO om rekening mee te houden** (Challenge-voorwaarden van 12 oktober 2026, 13.2.3): FTMO mag een rekening sluiten als er 30 dagen achter elkaar geen trade is geopend, of als het verlies langer dan 30 dagen tussen 8 en 10% blijft staan. "Uit vorm" duurde sinds 2018 15 keer langer dan 30 dagen (langst 205 dagen in 2022, 84 in 2026). Zonder handelen is dan minstens één kleine trade per maand nodig. De tweede regel raakt 1.3 Plus in 1,3% van de fases, 1.3 Plus zonder filter in 4,5% (2018–2022 15%), en de snelle versie nooit.
+
+**Vervolg D, vastgelegd vóór de uitkomst: dezelfde eerlijke keuze over alle versies rond die twee**
+
+- **768 versies**, naam = `a/b@u>T@v`. Eerste challenge: vast risico a in fase 1 (1 of 1,25 keer) en b in fase 2 (0,5, 0,75, 1 of 1,25), uit vorm keer u (0, 0,25, 0,5 of 1). Tweede challenge: T = P (rem van 1.3 Plus), R1 (mildere rem), V (0,75 met een rem vanaf −6%), of vast 0,75, 1 of 1,25; uit vorm keer v (0, 0,25, 0,5 of 1). Geen stopregel, geen afbouw bij het doel, geen klok. Verder alles zoals deel A.
+- **Kiezen met dezelfde kruiscontrole** (per testjaar op de andere jaren zonder het jaar ervoor en erna, gemiddeld met de buren: telkens één stap in a, b, u, v of T), allebei kwijt hoogstens 2 punten meer dan 1.3 Plus met één challenge.
+- **Eisen:** alle eisen van deel A, en over negen jaar minstens 3 punten beter dan de kruiscontrole van deel A (65,9%), met 2023–2026 niet lager dan daar (79,9%). Het doel is alleen gehaald als elk jaar 2023–2026 bij FTMO-kosten minstens 85% haalt.
+- **Eenvoud gaat voor:** a = b, u = v en T = P worden genomen als dat over negen jaar samen hoogstens 1 punt kost tegenover de vaste keuze op alle jaren.
+- **Daarna meten:** na een jaar, aantal challenges, hoe vaak de eerste kwijt is, hele lots op 10.000 dollar op de momenten van het kantoor, geloot per half jaar, en de regel van 30 dagen.
