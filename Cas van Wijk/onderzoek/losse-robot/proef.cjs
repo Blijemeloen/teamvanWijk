@@ -1,0 +1,74 @@
+// Proeven op de echte code van TVW-Plus.mq5 (1.3 Plus als losse robot), op de koersen van MT5 en met de kosten van FTMO.
+// node losse-robot/proef.cjs <werkmap> [alles]        61 starts per jaar en alle storingen. Met "alles" 183 starts per jaar, ook met top en bodem van elke candle andersom, met extra glijden en met een heel jaar de tijd. Uitgang 0 = alles goed.
+// node losse-robot/proef.cjs <werkmap> tikken <map>    10 starts per jaar op echte goudtikken (jjjj-mm.bin: per tik UTC in ms als int64, bied en laat in duizendsten als int32), een paar minuten.
+// TVW_OUD=<map> node losse-robot/proef.cjs <werkmap> oud    alleen de starts van 2018-2022 op de oude koersen (zie oud/laad.cjs), ook met een heel jaar de tijd.
+// De werkmap krijgt candles, code en uitkomsten en hoort buiten de repo. Nodig: g++ met C++20.
+const fs=require('fs'),path=require('path'),{execFileSync,spawn}=require('child_process');
+const [W,wat='',TIK]=process.argv.slice(2);if(!W)throw Error('geef een werkmap');
+const O=path.join(__dirname,'..','o2')+'/',DATA=path.join(__dirname,'..','..','marktdata-mt5')+'/',OUD=wat==='oud',WM=OUD?W+'/oud':W;fs.mkdirSync(WM,{recursive:true});
+const {MK}=require(O+'mkt.cjs');let goed=0,mis=0;const eis=(ok,tekst)=>{ok?goed++:mis++;console.log((ok?'goed  ':'FOUT  ')+tekst)};
+
+// 1. Candles naar bestanden van zes getallen: tijd, open, hoog, laag, slot, spread in punten
+const candles=(naam,B)=>{const F=new Float64Array(B.length*6);B.forEach((b,i)=>F.set([b.t/1000,b.o,b.h,b.l,b.c,b.sp||0],i*6));fs.writeFileSync(WM+'/'+naam+'.bin',Buffer.from(F.buffer))};
+const m5=()=>fs.readFileSync(DATA+fs.readdirSync(DATA).find(x=>/^XAUUSD.*_M5_/.test(x)),'latin1').split(/\r?\n/).slice(1).filter(Boolean).map(r=>{const x=r.split('\t'),[j,m,d]=x[0].split('.').map(Number),[u,n]=x[1].split(':').map(Number);return{t:Date.UTC(j,m-1,d,u,n),o:+x[2],h:+x[3],l:+x[4],c:+x[5],sp:+x[8]}});
+if(OUD){const L=require('../oud/laad.cjs').laad(MK,2018,2022);candles('0K',L.G())}else candles('0K',m5());
+const XH=MK.XAU.H(),XM=MK.XAU.M(),BH=MK.BTC5.H(),BM=MK.BTC5.M();candles('0H',XH);candles('0M',XM);candles('1H',BH);candles('1M',BM);
+
+// 2. MQL5 naar C++: eigenschappen en invoer weg, rijen zonder maat worden Arr<>
+function omzetten(){
+ const T='string|double|long|int|bool|ulong|Kaars|Markt|Dag|Keus|Proef|Opdracht|Trade|MqlRates';let s=fs.readFileSync(path.join(__dirname,'..','..','kantoor','TVW-Plus.mq5'),'utf8').replace(/^#(property|include).*$/gm,'').replace(/^input (?=\w)/gm,'');
+ s=s.replace(new RegExp('(const )?\\b('+T+') &(\\w+)\\[\\]','g'),(_,c,t,n)=>(c||'')+'Arr<'+t+'> &'+n);
+ return s.replace(new RegExp('((?:^|(?<=[;{(\\n]))\\s*)('+T+') ([^;()=]*\\w\\[\\][^;()]*|[^;()]*,\\w+\\[\\][^;()]*);','g'),(_,wit,t,rest)=>{const d=[];let diep=0,cur='';for(const c of rest){if('({['.includes(c))diep++;if(')}]'.includes(c))diep--;if(c===','&&!diep){d.push(cur);cur=''}else cur+=c}d.push(cur);
+  const rij=d.map(x=>x.trim()).filter(x=>x.endsWith('[]')).map(x=>x.slice(0,-2)),rest2=d.filter(x=>!x.trim().endsWith('[]'));return wit+(rest2.length?t+' '+rest2.join(',')+';':'')+'Arr<'+t+'> '+rij.join(',')+';'});
+}
+fs.writeFileSync(W+'/robot.inc',omzetten());for(const f of ['mt5.hpp','sim.cpp'])fs.copyFileSync(path.join(__dirname,f),W+'/'+f);
+execFileSync('g++',['-O3','-march=native','-std=c++20','-Wall','-Wno-unused','-o',W+'/sim',W+'/sim.cpp'],{stdio:'inherit'});
+
+// Hoogstens vier programma's tegelijk
+let bezig=0;const rij=[];const volgende=()=>{while(bezig<4&&rij.length){const [a,klaar]=rij.shift();bezig++;const k=spawn(W+'/sim',a);let u='',f='';k.stdout.on('data',x=>u+=x);k.stderr.on('data',x=>f+=x);k.on('close',code=>{bezig--;klaar({u:u.split('\n').filter(Boolean),f:f.trim(),code});volgende()})}};
+const sim=(...a)=>new Promise(r=>{rij.push([a.map(String),r]);volgende()});
+const starten=async(jaar,opties)=>{const r=await sim('starten',WM,jaar,...opties),j=r.u.find(x=>x.startsWith('J;'))?.split(';')||[];return{S:r.u.filter(x=>x.startsWith('S;')).map(x=>x.split(';')),T:r.u.filter(x=>x.startsWith('T;')),n:+j[2],ok:+j[3],weg:+j[4],trades:+j[5],laag:+j[6],dag:+j[7],fouten:+j[8],f:r.f}};
+const stukken=async(soort,van,tot)=>{const s=Math.ceil((tot-van)/16),d=await Promise.all([...Array(16).keys()].map(i=>sim(soort,WM,van+i*s,Math.min(tot,van+(i+1)*s))));return d.flatMap(x=>x.u).map(x=>x.split(' '))};
+
+(async()=>{
+ const DAG=864e5,van=Math.floor((OUD?Date.UTC(2018,0,1):XM[0].t)/DAG),tot=Math.floor(XM.at(-1).t/DAG)+1;
+ // 3. Signalen naast de testmotor: keuze van het Azie-deel en stand van het filter, met alleen de geschiedenis die de robot live opvraagt
+ const {prep,phase}=require(O+'engP.cjs'),{donH,combo}=require(O+'stratH.cjs'),{gptA}=require(O+'stratA.cjs'),{wrap}=require(O+'cand2.cjs');
+ const [K,L]=[await stukken('keus',van,tot),await stukken('lijn',van,tot)];
+ const c=gptA({M:XM,N:120,thr:2}).init(XH),eigen=new Map(K.map(x=>[+x[0],x]));let zelfde=0,anders=0;
+ for(const [d,k] of c.pick){const x=eigen.get(d);if(!x||+x[4]<200||d<van)continue;const s=c.sig.get(d);(+x[1]===k*s.dir&&Math.abs(x[3]-Math.max(2.5,.15*s.typical))<.0002)?zelfde++:anders++}
+ eis(zelfde>500&&anders===0,`keuze van het Azie-deel gelijk aan de testmotor op ${zelfde} dagen, anders op ${anders}`);
+ const P=prep([{name:'XAU',H:XH,M:XM,cfg:MK.XAU,S:combo([wrap(donH({N:48,X:24,sk:3,U:4,step:1,tf:0,both:false,tag:'T'}),.7),wrap(gptA({M:XM,N:120,thr:2}),.8)]),w:1},{name:'BTC5',H:BH,M:BM,cfg:MK.BTC5,S:donH({N:96,X:24,sk:3,U:3,step:1,tf:0,both:false}),w:.5}]);
+ const o={r:1,cost:'high',noLimit:true,rec:[],eqCap:4.5/.7};phase(P,0,XM.at(-1).t,1e9,o);
+ const motor=new Map(o.rec.map((x,k)=>[x[0],k<60?1:x&&o.rec[k-1][1]>=o.rec.slice(k-60,k).reduce((s,y)=>s+y[1],0)/60?1:0])),stand=new Map(L.map(x=>[+x[0],+x[1]]));zelfde=anders=0;
+ for(const [d,s] of motor)if(stand.get(d)>=0)s===stand.get(d)?zelfde++:anders++;
+ eis(zelfde>500&&anders<=(OUD?.02*zelfde:0),`stand van het filter gelijk aan de testmotor op ${zelfde} dagen, anders op ${anders}`);
+ const F=WM+'/filter.txt';fs.writeFileSync(F,[...motor].map(([d,s])=>d+' '+(stand.get(d)>=0?stand.get(d):s)).join('\n')); // zolang er te weinig geschiedenis is telt de testmotor
+ const basis=['filter='+F,'saldo=10000','fijn=1','sluitslip=0.0001','comuit=0.5'];
+
+ if(wat==='tikken'){ // 4a. Echte tikken naast de candles uit dezelfde tikken
+  execFileSync(W+'/sim',['tikcandles',TIK,W],{stdio:'inherit'});const J=[2023,2024,2025,2026],q=(j,i)=>j===2026?4*i:5+19*i,B=['filter='+F,'saldo=10000','tester=1','handel=1'];
+  const R=await Promise.all(J.flatMap(j=>[...Array(10).keys()].map(i=>Promise.all([['tik='+TIK],['tikcandles=1','fijn=1']].map(x=>starten(j,[...B,'eerste='+q(j,i),'laatste='+q(j,i),...x]))))));
+  J.forEach((j,k)=>{const r=R.slice(10*k,10*k+10);console.log(`${j}: gehaald op tikken ${r.filter(x=>x[0].ok).length}/10, op candles ${r.filter(x=>x[1].ok).length}/10, laagste ${Math.min(...r.map(x=>x[0].laag))}%, slechtste dag ${Math.min(...r.map(x=>x[0].dag))}%`)});
+  eis(R.every(x=>x[0].fouten===0&&x[0].trades>0),'eigen controles op echte tikken: elke trade een stop, hoogstens 0,90% risico, stops alleen strakker');
+  return}
+
+ // 4b. De starts van elk jaar
+ const jaren=OUD?[2018,2019,2020,2021,2022]:[2023,2024,2025,2026],veel=wat==='alles'||OUD,R=[];
+ const lijst=[['90 dagen','elke='+(veel?1:3)],...(veel?[['90 dagen, top en bodem van elke candle in omgekeerde volgorde','elke=1','omkeer=1'],['90 dagen, 2 bp glijden per kant in plaats van 0,6','elke=1','slip=0.0002'],['een heel jaar de tijd, top en bodem in omgekeerde volgorde','elke=3','omkeer=1','dagen=365']]:[])];
+ for(const [naam,...x] of lijst){const jj=x.includes('dagen=365')?jaren.slice(0,-1):jaren,r=await Promise.all(jj.map(j=>starten(j,[...basis,...x]))); // het laatste jaar heeft nog geen heel jaar koersen erna
+  console.log(naam+':');jj.forEach((j,i)=>console.log(`  ${j}: ${r[i].ok} van ${r[i].n} gehaald (${Math.round(r[i].ok/r[i].n*100)}%), kwijt ${r[i].weg}, trades per start ${r[i].trades}, laagste ${r[i].laag}%, slechtste dag ${r[i].dag}%`));if(!x.includes('slip=0.0002'))R.push(...r)}
+ eis(R.every(r=>r.fouten===0&&r.n>=61),'eigen controles: elke trade een stop, hoogstens 0,90% risico, stops alleen strakker');
+ if(OUD)return;
+ // 5. Storingen: tien starts in 2024 en 2025
+ const proef=async(...x)=>{const r=await Promise.all([2024,2025].map(j=>starten(j,[...basis,'handel=1','elke=40',...x])));return{T:r.flatMap(y=>y.T),n:r.reduce((s,y)=>s+(y.n||0),0),fouten:r.reduce((s,y)=>s+(y.fouten||0),0),f:r.map(y=>y.f).join(' ').trim()}};
+ const ref=await proef(),deel=(a,b)=>{const s=new Set(b);return a.filter(x=>s.has(x)).length/a.length};
+ const mag=[['herstart gemiddeld elke 6 uur',.99,'herstart=6'],['herstart gemiddeld elk uur',.99,'herstart=1','zaad=5'],['berichten naar de telefoon aan',1,'meld=1'],['een op vijf orders geweigerd',0,'weiger=0.2'],['een op twee orders geweigerd',0,'weiger=0.5'],['handelsgeschiedenis komt later binnen',0,'verberg=3'],['5.000 gestort na 20 dagen',0,'stort=5000'],['alleen fase 2',0,'fase=2'],['MT5 laat een nieuwe trade 3 tikken later zien',.8,'traag=3'],['robot op twee grafieken tegelijk',1,'dubbel=1'],['eigen filter live berekend',1,'filter=robot']];
+ const niet=[['geen rekeningnummer ingevuld','demo=0'],['rekening met echt geld','modus=2'],['wedstrijdrekening','modus=1'],['andere demo ingelogd','login=5002'],['Algo Trading uit','algo=0'],['rekening zonder losse trades naast elkaar','marge=0'],['servertijd een uur voor','klok=3600'],['servertijd een uur achter','klok=-3600'],['order van iets anders op de rekening','wachtend=1']];
+ const [A,B]=await Promise.all([Promise.all(mag.map(x=>proef(...x.slice(2)))),Promise.all(niet.map(x=>proef(...x.slice(1))))]);
+ // Saldo komt later binnen: hij wacht. Elke start die daarna met dezelfde trade begint moet verder precies gelijk zijn.
+ const groep=T=>{const g=new Map();for(const x of T){const t=x.split(';')[1];g.set(t,[...(g.get(t)||[]),x].sort((a,b)=>a.split(';')[5]-b.split(';')[5]))}return g},laat=await proef('leeg=200'),g0=groep(ref.T),g1=groep(laat.T),gelijk=[...g0].filter(([t,x])=>x[0]===g1.get(t)?.[0]);
+ eis(gelijk.length>=5&&laat.fouten===0&&gelijk.every(([t,x])=>x.length===g1.get(t).length&&deel(x,g1.get(t))===1),`saldo pas na 200 tikken binnen: geen order zonder saldo, ${gelijk.length} van ${g0.size} starts met dezelfde eerste trade en die zijn verder precies gelijk, ${laat.fouten} fouten ${laat.f.slice(0,120)}`);
+ mag.forEach(([naam,min],i)=>{const r=A[i],d=r.T.length?deel(r.T,ref.T):0;eis(r.T.length>50&&r.fouten===0&&d>=min,`${naam}: ${r.T.length} trades (gewoon ${ref.T.length}), ${Math.round(d*1000)/10}% precies gelijk, ${r.fouten} fouten ${r.f.slice(0,120)}`)});
+ niet.forEach(([naam],i)=>eis(B[i].T.length===0&&B[i].n>0,`${naam}: ${B[i].T.length} trades in ${B[i].n} starts`));
+})().then(()=>{console.log(`${goed} goed, ${mis} fout`);process.exit(mis?1:0)}).catch(e=>{console.error(e);process.exit(1)});

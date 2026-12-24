@@ -1,4 +1,67 @@
-﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00
+﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.00
+
+NIEUW · TVW-PLUS 1.00: 1.3 PLUS ALS LOSSE ROBOT (KANTOOR BLIJFT V27.52)
+Dezelfde tactiek als 1.3 Plus, maar helemaal in MetaTrader zelf. Hij heeft
+het kantoor en Windows niet nodig. Daarom kan hij dag en nacht draaien op de
+VPS van MetaTrader, terwijl je pc uit staat. In het kantoor verandert niets.
+ALLEEN DEMO: hij handelt alleen op de demorekening waarvan je zelf het
+nummer invult. Op een rekening met echt geld doet hij nooit iets.
+
+A. OP JE EIGEN PC ZETTEN
+1. Log in MT5 in op een demo waar verder niets op draait. Neem een demo met
+   losse trades naast elkaar (hedging), bijvoorbeeld 10.000 dollar.
+2. Bestand > Datamap openen > MQL5 > Experts. Zet TVW-Plus.mq5 daar.
+3. Open hem in MetaEditor en druk op F7. Er horen 0 fouten te staan.
+4. Zorg dat XAUUSD en BTCUSD allebei in Marktoverzicht staan.
+5. Open één M15-grafiek van XAUUSD en sleep TVW-Plus erop. Bitcoin handelt
+   hij vanaf diezelfde grafiek. Vul bij DemoRekening het nummer van je demo
+   in. De rest laat je zo staan.
+6. Zet Algo Trading aan. Linksboven in de grafiek staat dan "Handelt op
+   demo" met je nummer. Staat er iets anders, dan is dat de reden.
+
+B. DAG EN NACHT OP DE VPS VAN METATRADER
+1. Sluit alle andere grafieken, want alles wat open staat gaat mee.
+2. Klik in de Navigator met rechts op je demo en kies Virtuele server
+   registreren (Register a Virtual Server). Kies een abonnement en betaal,
+   ongeveer 15 dollar per maand. MT5 pakt zelf een server dicht bij je broker.
+3. Kies Migreren (Migrate) en dan Alles (All).
+4. Kijk bij Toolbox > VPS > Journaal, soort Experts. Daar hoort te staan
+   "TVW-Plus 1.00" en "handelt op deze demo". Je pc mag nu uit.
+MT5 zet Algo Trading op je pc daarna zelf uit. Laat dat zo, anders handelen
+je pc en de VPS dubbel. Verander je later iets op je pc, dan geldt dat pas na
+opnieuw migreren.
+
+WAT HIJ DOET
+* Goudtrend, Azië en bitcointrend, met dezelfde rem, hetzelfde filter en
+  dezelfde grenzen als 1.3 Plus: hoogstens 0,90% per trade, 2% per idee en
+  4,5% samen. Elke trade krijgt meteen een stop.
+* Fase 1 is +10%. Dan wacht hij 2 hele dagen en begint fase 2 (+5%). Bij het
+  doel gaat alles dicht. Bij -10%, of -5% op een dag, stopt hij.
+* Na een herstart leest hij alles terug uit de rekening. Er gaat niets kwijt.
+* Staat er een trade of order van iets anders op de demo, dan opent hij niets.
+* Berichten op je telefoon: zet ze in MT5 aan bij Extra > Opties > Meldingen,
+  vóór het migreren. Of ze ook vanaf de VPS aankomen kon ik niet nakijken. Je
+  trades zie je altijd in de MT5-app.
+* OPNIEUW BEGINNEN op dezelfde demo: sluit alles, vul bij TelVanaf de datum
+  en tijd van nu in (tijd van MT5) en migreer opnieuw. Of neem een nieuwe demo.
+* NOG NIET VOOR EEN CHALLENGE: vul het nummer van een FTMO-rekening niet in.
+  MT5 kan zo'n rekening een demo noemen en dan zou hij daar echt op handelen.
+
+HOE GOED HIJ IS
+De robot zelf nagespeeld op de koersen uit MT5, met de kosten van FTMO, saldo
+10.000 en om de dag een nieuwe start. Beide fases binnen 90 dagen:
+  2023 43%  |  2024 45%  |  2025 80%  |  2026 41%  |  samen 52%
+Dat is ongeveer evenveel als in het onderzoek (50%). Het doel van 85% haalt
+hij niet. Glijdt elke trade ruim drie keer zo ver, dan is het 49% en raken 13
+van de 732 rekeningen kwijt. Met gewoon glijden waren dat er 0.
+Met een heel jaar de tijd: 92% van de starts uit 2023 t/m 2025 geslaagd, 1
+van de 183 kwijt. In slechte jaren gaat het mis: van de starts uit 2018 t/m
+2021 slaagde binnen een jaar 53% en raakte 24% de rekening kwijt, vooral in
+2021 en 2022.
+NIET GETEST: een echte broker en de VPS zelf, dat kon hier niet. Kijk de
+eerste dagen dus mee of hij trades opent en of er bij elke trade een stop
+staat. Zelf naspelen kan in de Strategietester van MT5: XAUUSD, M15, "elke
+tick op basis van echte ticks". Daar is geen rekeningnummer voor nodig.
 
 NIEUW · V27.52: FUNDED-SCHERM EENVOUDIGER (EA 2.23 BLIJFT)
 (geldt boven alle oudere secties hieronder)
