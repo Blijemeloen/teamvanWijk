@@ -252,3 +252,47 @@ Dit is een stap meer dan de ene vervolgstap uit het plan, omdat de meting hierbo
 - **Het doel is alleen gehaald** als elk jaar 2023–2026 bij FTMO-kosten minstens 85% haalt.
 - **Na de keuze meten:** aantal challenges, hoe vaak challenge 1 kwijt is, na een jaar (starts 2018–2025), per kwartaal geloot, en met hele lots op 10.000 dollar zoals het kantoor.
 - Haalt een versie alles, dan is het een voorstel aan Cas, alleen voor een demo. Meer dan twee challenges, of twee tegelijk, blijft buiten beeld: daar is geen ja op.
+
+**Uitkomst ronde 130, deel A: een tweede challenge achter de hand helpt duidelijk**
+
+IJking klopt precies: 1.3 Plus met één challenge 97/107/152/127 (FTMO), 123/118/179/125, 96/105/175/125 en oud 48/71/99/22/15, 49/91/120/27/18; snel en daarna snel gelijk aan de motor (FTMO 2023 en 2026 143 en 68, glijden 2024 en 2025 125 en 179).
+
+Kruiscontrole, keuze per testjaar op de andere jaren (geslaagd binnen 180 dagen van 183; FTMO/eigen/glijden):
+
+| Testjaar | Keuze | Uitkomst | 1.3 Plus, één challenge |
+|---|---|---|---|
+| 2018 / 2019 | D>60d>D | 81/82 en 145/146 | 48/49 en 71/91 |
+| 2020 / 2021 | D>90d>D | 136/126 en 49/54 | 99/120 en 22/27 |
+| 2022 | D>60d>D | 40/40 | 15/18 |
+| 2023 | D>60d>D | 122/143/115 | 97/123/96 |
+| 2024 | D>90d>D | 143/153/141 | 107/118/105 |
+| 2025 | D>60d>R1 | 176/183/181 | 152/179/175 |
+| 2026 | D>60d>D | 132/134/132 | 127/125/125 |
+
+- Som 2023–2026 **1.755 tegen 1.529 van 2.196 (80% tegen 70%)**, som 2018–2022 899 tegen 560 van 1.830 (49% tegen 31%). Grootste daling −2 punten, zwakste FTMO-jaar 67% tegen 53%. Allebei kwijt 0,0% in 2023–2026 en 2,4% in 2018–2022 (tegen 0,3%, dus daar net boven de grens van 2 punten; over alles samen eronder). Het doel van 85% in elk jaar is **niet** gehaald: FTMO 67/78/96/72%.
+- Elf van de 225 versies halen los ook elke eis. Eén daarvan heeft geen stopregel en bestaat al helemaal: **S>geen>P, eerst de snelle versie en na verlies 1.3 Plus.** 2023–2026 80% (FTMO 123/129/182/132, samen 77%), 2018–2022 46%, allebei kwijt 0,0% en 0,4%. De eerste challenge gaat dan wel in 53% van de starts kwijt (2018–2022 72%). S>geen>D zit binnen 2 punten van de beste, maar daar zijn in 2018–2022 in 8% van de starts allebei kwijt, dus die valt af.
+- Alleen 1.3 Plus, en na 60 dagen onder de start een nieuwe (P>60d>P): 78% en 44%. Net onder de eis van 10 punten, bijna nooit een challenge echt kwijt. Gekocht worden in al deze versies gemiddeld ongeveer 1,5 challenges per half jaar (2018–2022 1,6 tot 1,7).
+- Snel en daarna weer snel (nu in het kantoor) is over een half jaar niet goed: 71%, en in 29% van de starts zijn allebei kwijt (FTMO 2026: 63%).
+- Geloot per half jaar van de startdag: D>60d>D +10,5 punten (95% tussen +6 en +18) en S>geen>P +10,8 (+6 tot +17) boven één challenge met 1.3 Plus. Onderling is er in 2023–2026 geen aantoonbaar verschil.
+- Binnen een jaar (starts 2018–2025): één challenge 93% en 39%, P>60d>P 96% en 53%, S>geen>P 96% en 54%, D>60d>D 98% en 60%.
+
+**Berekend plan voor twee challenges** (geleerd zonder het testjaar en het jaar erna, 183 starts, zelfde metingen):
+
+| | FTMO 2023/24/25/26 | 2023–2026 | 2018–2022 | allebei kwijt |
+|---|---|---|---|---|
+| Berekend plan | 161/130/181/132 (88/71/99/72%) | 1.814 (83%) | 1.126 (62%) | 0,0% en 3,5% |
+| Kruiscontrole hierboven | 122/143/176/132 | 1.755 (80%) | 899 (49%) | 0,0% en 2,4% |
+| 1.3 Plus, één challenge | 97/107/152/127 | 1.529 (70%) | 560 (31%) | 0,5% en 0,3% |
+
+Beter dan 1.3 Plus met één challenge in alle 22 metingen, en over negen jaar samen 73% tegen hoogstens 67% voor de beste eenvoudige versie. Geleerd mét het testjaar 80% en 67%: geen echte bovengrens, want het plan rekent met losse dagen. De negen geleerde plannen lijken bijna precies op elkaar. In gewone taal: **uit vorm (resultaatlijn onder haar gemiddelde van 60 dagen) niet handelen; eerste challenge in fase 1 op volle grootte (1,25 keer), dicht bij het doel minder; fase 2 op ongeveer de helft; de tweede challenge op 0,75 keer met een rem onder −6%.** Zelf opgeven doet het plan bijna nooit.
+
+**Vervolg C, vastgelegd vóór de uitkomst: kan dat eenvoudiger, en past het bij de regels van Cas?**
+
+Twee bezwaren tegen het volledige plan: het verhoogt het risico als de tijd opraakt (FTMO heeft geen tijdslimiet, dus dat dient alleen onze eigen telling) en het neemt onder de start soms iets meer risico dan op de start. Cas wil geen verliesverdubbeling. Daarom versies zonder klok, waarbij het risico onder de start nooit hoger is dan op de start:
+
+- **C1 "stil":** de kolom "120 dagen over" uit het geleerde plan (zonder testjaar en jaar erna), voor alle dagen gelijk, onder de start afgekapt op het risico van de start. Buren ter controle: 90 en 150 dagen.
+- **C2 "hand":** dezelfde vorm met een handvol getallen, voor elk jaar gelijk. Uit vorm 0. Eerste challenge fase 1: 1,25, vanaf +4% 1, vanaf +6% 0,75, vanaf +8% 0,5. Eerste challenge fase 2: 0,5, vanaf +3% 0,25, vanaf +4% 0,1. Tweede challenge fase 1: 0,75, vanaf +8% 0,5, vanaf −6% 0,5, vanaf −8% 0,25, vanaf −9% 0,1. Tweede challenge fase 2: 0,5, vanaf +3% 0,25, vanaf +4% 0,1, vanaf −6% 0,25, vanaf −9% 0,1. Deze getallen zijn op alle jaren gezien; C1 is de eerlijke tegenhanger.
+- **C3, wat doet elk deel** (hand, telkens één ding anders): uit vorm half risico in plaats van 0; geen afbouw bij het doel; fase 2 van de eerste challenge even groot als fase 1; geen rem in de tweede; en alleen "uit vorm 0" toegevoegd aan S>geen>P.
+- **C4, strengste splitsing:** het volledige plan en C1 geleerd op alleen 2018–2022 en getoetst op 2023–2026, en andersom. En het plan met andere prijzen (extra challenge 0,02 of 0,10; laatste kwijt 0,5 of 2).
+- **Keuze:** de eenvoudigste (hand vóór stil vóór volledig) die over de negen jaren hoogstens 2 punten onder het volledige plan zit, 2023–2026 niet lager dan S>geen>P (80,5%) en over negen jaar minstens 3 punten beter dan de beste eenvoudige versie van deel A (67,4%). Allebei kwijt over alles samen hoogstens 2 punten meer dan nu. In C4 moet elke variant minstens 10 (nieuw) en 5 punten (oud) boven 1.3 Plus met één challenge blijven.
+- **Daarna van de gekozen versie meten:** na een jaar, aantal challenges en hoe vaak één kwijt is, langste tijd zonder trades (FTMO kan een stille rekening sluiten), en met hele lots op 10.000 dollar op de momenten van het kantoor.
