@@ -1,7 +1,9 @@
 # Ronde 124: informatie die achteraf niet verandert (bitcoin-netwerk, hefboomkosten van BTC-futures, rentebesluiten) naast de eigen trades van 1.3.
 # python3 -B mini/vast.py <trades BTC echt> <trades BTC benadering 2014-2017> <trades goudtrend> <netwerk.json> <map fundingRate> <rente.csv> [nieuw]
 #   trades: leer/oud.cjs (tin,tout,nr,R in servertijd). netwerk.json: Coin Metrics, CapMVRVCur CapMrktCurUSD AdrBalCnt AdrActCnt FeeTotNtv TxTfrCnt per dag. rente.csv: land,dag,rente (BIS).
+#   Ronde 125: meter <maketo.csv> in plaats van 'nieuw' = de netwerkmeter met buren en tweede bron (bitcoin_addresses_daily.csv van Maketo, CC BY 4.0).
 #   Zonder 'nieuw' alleen trades tot en met 2022. In plaats van 'nieuw': poort <uit.json> <naam> [<naam> ...] = de stand per uur voor o2/p38.cjs (optie poort, TVW_PREMIE).
+# python3 -B mini/vast.py koers <map kraken> <5_EURUSD.npz> <uit BTC_M15.csv> = de BTC-benadering vanaf oktober 2013 uit uurslotkoersen; daarna: TVW_OUD=<map daarvan> node leer/oud.cjs B oud <uitmap> 2014 2.2
 import sys, glob, json, io, zipfile, numpy as np, pandas as pd
 UUR, DAG = pd.Timedelta(hours=1), pd.Timedelta(days=1)
 
@@ -44,6 +46,17 @@ def meter(net, maketo, a=7, zonder=None, adressen='CM'):                    # ro
     z = pd.DataFrame({k: v / v.shift(1).rolling(365).std() for k, v in d.items() if k != zonder}).dropna(); s = z.mean(axis=1); s.index += 2 * DAG; return s
 
 
+def koers(map_, eurusd, uit):                                              # uurslot van Kraken (UTC) naar M15 in servertijd: elk uur loopt in vier gelijke stappen van het vorige slot naar dit slot
+    sys.argv = ['x', map_, '', '']; sys.path.insert(0, __file__.rsplit('/', 1)[0] if '/' in __file__ else '.'); from premie import kraken
+    s, e = (x[~x.index.duplicated()].sort_index() for x in (kraken('XBTUSD', '1h'), kraken('XBTEUR', '1h')))
+    e = e[(e.index >= '2013-10-01') & (e.index < '2016-01-01')]; z = np.load(eurusd); w = pd.Series(z['c'], pd.to_datetime(z['t'], unit='s')); w = w[~w.index.duplicated()].sort_index().reindex(e.index + UUR, method='ffill')
+    s = pd.concat([pd.Series(e.to_numpy() * w.to_numpy(), e.index), s[s.index >= '2016-01-01']]).dropna()                     # tot en met 2015 is het dollarpaar daar te stil
+    i = pd.date_range(s.index[0].floor('D'), '2022-12-31 23:00', freq='h'); x = s.reindex(i); r = np.log(x.ffill()).diff(); x[(r.abs() > .25) & ((r + r.shift(-1)).abs() < .3 * r.abs())] = np.nan; x = x.ffill().dropna()
+    v = x.shift(1).fillna(x); t = (x.index.tz_localize('UTC').tz_convert('America/New_York').tz_localize(None) + 7 * UUR).as_unit('ms').asi8; D = []
+    for k in range(4): a, b = (v + (x - v) * q / 4 for q in (k, k + 1)); D.append(pd.DataFrame({'t': t + k * 900000, 'o': a.to_numpy(), 'h': np.maximum(a, b).to_numpy(), 'l': np.minimum(a, b).to_numpy(), 'c': b.to_numpy(), 'v': 1}))
+    pd.concat(D).sort_values('t', kind='stable').drop_duplicates('t').round(2).to_csv(uit, index=False, header=False)
+
+
 def toets(s, t, R, H, seed=124, N=2000):
     """verschil in R per trade tussen aan en uit; kans op toeval met hetzelfde signaal op een andere plek in de tijd"""
     g = (t >= s.index[0]) & (t >= pd.Timestamp(H[0][0])) & (t < pd.Timestamp(H[-1][1])); t, R = t[g], R[g]; s = s[s.index < t.max() + DAG]; i = np.searchsorted(s.index.values, t.values, 'right') - 1; v = s.to_numpy() > 0
@@ -59,11 +72,15 @@ def poort(uit, S, namen):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['koers']: koers(*sys.argv[2:5]); sys.exit()
     B, K, T, NET, FR, RE, *rest = sys.argv[1:]; S = signalen(NET, FR, RE)
     if rest[:1] == ['poort']: poort(rest[1], S, rest[2:]); sys.exit()
     b, k, g = map(pd.read_csv, (B, K, T)); nieuw = 'nieuw' in rest; tb = utc(b.tin); tk = utc(k.tin); m = tk < pd.Timestamp('2018-01-01'); w = tb >= pd.Timestamp('2018-01-01')
     lang = (tk[m].append(tb[w]), np.r_[k.R.to_numpy()[m], b.R.to_numpy()[w]]); kort = (tb, b.R.to_numpy()); goud = (utc(g.tin), g.R.to_numpy())
     D = {'G': (lang, [('2014-01-01', '2018-01-01'), ('2018-01-01', '2021-01-01'), ('2021-01-01', '2023-01-01')]), 'F': (kort, [('2020-04-01', '2021-07-01'), ('2021-07-01', '2023-01-01')]), 'R': (goud, [('2007-01-01', '2015-01-01'), ('2015-01-01', '2023-01-01')])}; D['H'] = D['N'] = D['G']
+    if rest[:1] == ['meter']:
+        V = {'M netwerkmeter 7 dagen': {}, **{f'M buur {a} dagen': {'a': a} for a in (5, 10, 14)}, **{f'M buur zonder {x}': {'zonder': x} for x in ('adressen', 'boekingen', 'kosten', 'nieuw', 'geld', 'houders')}, 'M adressen van Maketo': {'adressen': 'MK'}}
+        S = {n: meter(NET, rest[1], **o) for n, o in V.items()}; D['M'] = D['G']
     for n, s in S.items():
         (t, R), H = D[n[0]]; h, e, p = toets(s, t, R, H if not nieuw else [('2023-01-01', '2027-01-01')])
         print(f"{n:26} verschil {' / '.join(f'{x[0]:+.2f}R' for x in h)} | samen {e:+.2f}R, kans op toeval {p:5.1%} | aan in {' / '.join(f'{100 * x[1]:.0f}%' for x in h)} van {' / '.join(str(x[2]) for x in h)} trades | aan {' / '.join(f'{x[3]:+.2f}' for x in h)}, uit {' / '.join(f'{x[4]:+.2f}' for x in h)}")

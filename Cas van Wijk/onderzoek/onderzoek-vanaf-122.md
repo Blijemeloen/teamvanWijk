@@ -273,3 +273,26 @@ N als hele rekening, 2018–2022, FTMO-kosten en eigen broker samen (1.830 start
 4. *Dan één keer 2023–2026* op MT5: som minstens 1.104 van 2.196 (1.3 Plus 1.064), geen jaar per meting meer dan 9 lager, zwakste FTMO-jaar minstens 65, en beter dan alleen meer BTC-risico zonder signaal.
 
 *Eerlijk vooraf:* de oude jaren zijn hier geen blinde toets meer, want N en G zijn er al op bekeken. Alleen stap 4 is dat nog.
+
+**Uitkomst ronde 125: net niet.** Verschil per trade, meter aan min uit, in 2014–2017 / 2018–2020 / 2021–2022:
+
+| Versie | Verschil | Kans op toeval |
+|---|---|---|
+| **Netwerkmeter, 7 dagen** | +0,21 / +0,25 / +0,24R | **3,1%** (eis 2,5%) |
+| Buren 5, 10 en 14 dagen | −0,05 / +0,59 / +0,12R, +0,17 / +0,46 / +0,22R en +0,03 / +0,42 / +0,02R | 2,4%, 1,9% en 5,8% |
+| Eén telling weglaten (zes keer) | altijd positief, +0,12 tot +0,53R | 1,6 tot 3,4% |
+| Actieve adressen van Maketo | +0,21 / +0,24 / +0,24R | 3,1% |
+
+Gelijkmatig positief, buren en tweede bron goed, maar de kans op toeval is te hoog. **Stap 1 niet gehaald**, dus geen rekening-toets en geen blik op 2023–2026. Per jaar wisselt het sterk (2014 −1,20R, 2016 +1,11R, 2018 −0,35R, 2019 +1,08R, 2020 −0,36R). Nog een versie op dezelfde BTC-trades maken is geluk zoeken.
+
+## Ronde 126: is het netwerkeffect echt? Dezelfde regel op elf andere munten
+
+**Waarom.** BTC alleen heeft te weinig trades om dit te beslissen. Als meer drukte op een netwerk een trend echt beter maakt, moet dat ook gelden voor andere munten met een eigen netwerk. Dat is nieuw bewijs en raakt 2023–2026 van BTC niet aan.
+
+- **Munten, vooraf gekozen op gegevens en niet op uitkomst:** eigen netwerk, alle zes metingen gratis bij Coin Metrics en uurkoersen van Kraken van vóór 2020: ADA, BCH, DASH, DOGE, ETC, ETH, LTC, XLM, XRP, XTZ en ZEC. Geen munten op het netwerk van een ander, geen dollar- of goudmunten.
+- **Regel:** precies de BTC-trend van 1.3 (96 uur in, 24 uur uit, drie eenheden) op dezelfde benadering uit uurslotkoersen. Per jaar het volledigste paar (dollar, of euro keer EURUSD), alleen jaren met minstens 90% van de uren. Zelfde meter, zonder "nieuwe adressen" (die telt Maketo alleen voor bitcoin). Alleen trades tot en met 2022.
+- **A. Elke munt met zichzelf vergeleken:** meter boven nul tegen eronder, samengevoegd over de munten.
+- **B. Munten onderling, in dezelfde maand:** meter boven het gemiddelde van de andere munten tegen eronder. Dat meet het netwerk zelf en niet of heel crypto in trek is.
+- **Kans op toeval:** alle meters samen 2.000 keer evenveel in de tijd verschoven (minstens 60 dagen).
+
+**Eis, vastgelegd vóór de uitkomst.** A: minstens +0,10R in 2016–2019 én 2020–2022, kans op toeval hoogstens 2,5%, minstens 7 van de 11 munten positief. B: positief, kans op toeval hoogstens 10%. Haalt hij beide, dan gaat de netwerkmeter van ronde 125 alsnog door naar stap 3 en 4 (zelfde eisen). Haalt hij het niet, dan is het bitcoin-netwerk als signaal definitief klaar.
