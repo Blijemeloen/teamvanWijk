@@ -123,6 +123,18 @@ De keuze hierboven leunt op 2018–2022, jaren met veel minder trend. Daarom nog
 
 - Het plan is een sprint: iets vaker klaar binnen 90 dagen, maar na een half jaar al slechter, en wie het niet haalt staat meestal diep in de min. Met hele lots blijft er 3 procentpunt winst over.
 
+**Wat wel helpt is tijd.** 1.3 Plus bij FTMO-kosten, beide fases klaar binnen zoveel maanden (183 starts per jaar, laatste start 19 december 2025):
+
+| Starts | 1 | 2 | 3 | 4 | 6 | 9 | 12 maanden | Kwijt na een jaar |
+|---|---|---|---|---|---|---|---|---|
+| 2023 | 16% | 29% | 36% | 48% | 53% | 71% | 95% | 0% |
+| 2024 | 17% | 31% | 46% | 51% | 58% | 62% | 83% | 0% |
+| 2025 | 23% | 48% | 67% | 69% | 85% | 96% | 99% | 1% |
+| 2023–2025 samen | 19% | 36% | 50% | 56% | 66% | 76% | 93% | 0,2% |
+| 2018–2022 samen | 7% | 16% | 20% | 23% | 28% | 32% | 34% | 9,6% |
+
+FTMO heeft geen tijdslimiet. 2026 telt hier niet mee, want daar is nog geen jaar koers na.
+
 ### Eindoordeel ronde 128: niets overgenomen, 1.3 Plus blijft precies zoals hij is
 
 - Risico anders verdelen, wachten buiten vorm, een mildere rem, een rem op vermogen en een berekend plan zijn hiermee afgesloten voor de 90 dagen. Niet opnieuw proberen op deze koersen.
