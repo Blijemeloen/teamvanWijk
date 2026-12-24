@@ -380,3 +380,22 @@ Gelijkmatig positief, buren en tweede bron goed, maar de kans op toeval is te ho
 - **Daarna als rekening** op 2018–2022: overslaan als de meter uit staat. Minstens 402 van 1.830 (1.3 Plus 372), hoogstens 2 procentpunt meer kwijt, buren gemiddeld boven 372 (half risico in plaats van overslaan is ook een buur).
 - **Dan één keer 2023–2026** op MT5 (FTMO, eigen broker, extra glijden): som minstens 1.104 van 2.196 (1.3 Plus 1.064), geen jaar per meting meer dan 9 lager, zwakste FTMO-jaar minstens 65.
 - **Eerlijk vooraf:** vier hoofdtoetsen, dus ongeveer 8% kans dat er één toevallig door de eerste stap komt. De losse uitkomsten op de oude jaren heb ik bijna allemaal al gezien, en van dollar, rente, GLD en onrust ook die op 2023–2026; daarom is er niets weggelaten. In 2023 en 2024 steeg goud terwijl het fonds leegliep en de rente steeg, dus de controle op de nieuwe jaren wordt lastig.
+
+**IJking vóór de toets.** Met één stem tegelijk geeft `mini/meter.py` acht bekende uitkomsten van ronde 123 en 124 precies terug. Een meter die de toekomst kent wordt herkend, en 60 gelote meters geven gewoon toeval (12% onder de 10%-grens).
+
+**Uitkomst stap 1 (oude jaren): geen van de vier haalt de eis.** Verschil per trade, meter aan min uit:
+
+| Toets | Verschil per deel | Kans op toeval | Vijf buren positief | Eén bron weg | Eis gehaald? |
+|---|---|---|---|---|---|
+| A goudtrend | +0,15 / +0,18R | 5,3% (eis 2,5%) | 4 van 5 (vensters half −0,11 / +0,05R) | 14 van 14 | nee, toeval te groot |
+| B Azië | −0,05 / +0,04R | 53,6% | 1 van 5 | 1 van 12 | nee |
+| C BTC-trend | +0,75 / +0,98 / +0,02R | onder 0,1% | 1 van 5 | 9 van 12 | nee, 2021–2022 te laag |
+| D goud los (Sharpe) | −0,15 / −0,37 | | 0 van 5 | 0 van 12 | nee |
+
+- **De goudmeter voorspelt goud zelf niet** (D en B), maar goudtrades met de meter uit verdienden in beide helften niets (−0,01 en −0,04R) en met de meter aan +0,14R.
+- **De bitcoinmeter** was heel sterk tot en met 2020 en deed in 2021–2022 niets, net als veel losse signalen eerder.
+
+**Stap E: twee bijna-treffers toch op de rekening** (afwijking van het plan, zoals in ronde 120, vastgelegd vóór de uitkomst). Los haalden ze de eis niet, dus de kans op toeval is groter. Daarom blijven de eisen voor rekening en controle precies gelijk en telt alleen 2023–2026 als bewijs.
+- *E1:* BTC-instap overslaan als de bitcoinmeter uit staat. *E2:* goudtrend-instap overslaan als de goudmeter uit staat. *E3:* allebei. *Buren:* vensters half, dubbel en driedubbel, sterkte, per soort, en half risico in plaats van overslaan.
+- **Eis op 2018–2022:** minstens 402 van 1.830 (1.3 Plus 372), hoogstens 2 procentpunt meer kwijt, buren gemiddeld boven 372. **Dan één keer 2023–2026** op MT5 met de eisen van hierboven. Halen er meer de eerste eis, dan gaat alleen de beste door.
+- Halen ze het, dan is het een kandidaat met een aantekening (eerste eis gemist) en beslist Cas. Halen ze het niet, dan is het zoeken naar informatie van buiten klaar.
