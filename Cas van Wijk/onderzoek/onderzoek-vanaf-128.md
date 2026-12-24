@@ -85,7 +85,7 @@ Geslaagd binnen 90 dagen, van 183 starts per jaar (2023 / 2024 / 2025 / 2026):
 | Veilig (b 0,8 v 3) | 91 / 56 / 123 / 73 | 95 / 58 / 151 / 70 | 88 / 61 / 119 / 71 | 1.056 | 0,0% |
 | C2 (wachten 45/20) | 80 / 82 / 100 / 72 | 88 / 83 / 144 / 73 | 81 / 75 / 114 / 72 | 1.064 | 0,5% |
 
-- **Snel afgekeurd.** De som is ruim genoeg (eis 1.104), maar 2024 zakt met 23 (FTMO) en 15 (extra glijden), en het zwakste FTMO-jaar wordt 61 in plaats van 65. In 2024 kwam de winst langzaam: met minder risico per trade is 90 dagen dan te kort.
+- **Snel afgekeurd.** De som is ruim genoeg (eis 1.104), maar 2024 zakt met 23 (FTMO) en 15 (extra glijden), en het zwakste FTMO-jaar wordt 61 in plaats van 65. Waarom 2024 lager is, staat onder de kruiscontrole.
 - **Veilig en C2 afgekeurd** op de som. C2 schuift alleen: 2023 beter, 2025 slechter.
 - Acht losse runs van deze versies met de gewone testmotor gaven precies dezelfde aantallen als de snelle draaier.
 
@@ -97,3 +97,36 @@ De keuze hierboven leunt op 2018–2022, jaren met veel minder trend. Daarom nog
 - Per testjaar (2023, 2024, 2025, 2026) kies ik op de andere jaren, zonder het jaar ervoor en erna. Score = gemiddeld percentage geslaagd (elk jaar telt even zwaar; oude jaren FTMO en eigen broker, nieuwe jaren ook extra glijden), gemiddeld met de directe buren in de kaart. Grens: in die andere jaren hoogstens 2 procentpunt meer kwijt dan 1.3 Plus.
 - Eis: som minstens 1.130 van 2.196, geen jaar per meting meer dan 9 lager, zwakste FTMO-jaar minstens 65, hoogstens 2 procentpunt meer kwijt.
 - Haalt het dat niet, dan is risicoverdeling voor de 90 dagen afgesloten. Als informatie noem ik ook de beste van de 24 achteraf: dat is het plafond, geen keuze.
+
+**Uitkomst van de kruiscontrole: afgewezen, weer op 2024**
+
+| Testjaar | Gekozen op de andere jaren | FTMO | Eigen broker | Extra glijden |
+|---|---|---|---|---|
+| 2023 | b 0,8 v 0 | 65 → 108 | 72 → 110 | 62 → 104 |
+| 2024 | b 0,7 v 0 | 84 → **63** | 86 → 77 | 79 → **64** |
+| 2025 | b 0,7 v 0 | 120 → 140 | 145 → 158 | 133 → 140 |
+| 2026 | b 0,7 v 0 | 72 → 79 | 74 → 77 | 72 → 80 |
+
+- Som 1.064 → **1.200** (eis 1.130, gehaald), kwijt 0,5% → 0,0%. Maar 2024 is 21 en 15 lager (hoogstens 9 mocht) en het zwakste FTMO-jaar wordt 63 (minstens 65 moest). Op 2018–2022 kiest dezelfde werkwijze steeds b 0,7 v 0: 372 → 589, met in 2019 14% (FTMO) en 9% (eigen broker) kwijt binnen 90 dagen.
+- **In alle 24 versies is 2024 lager dan bij 1.3 Plus** (FTMO 56 tot en met 73 tegen 84). Ontleed op 2024 (drie metingen samen, van 549): 1.3 Plus 249, plan 204. De kleinere inzet kost er 38 en het wachten buiten vorm 18; de ruimere rem en geen filter leveren er 11 op.
+- **Plafond.** De beste van de 24 achteraf haalt bij FTMO 395 van 732 (54%). Een berekend plan dat de dagresultaten van elk jaar al kent (`ZELF=1`, geen keuze maar een bovengrens onder de aanname dat dagen los van elkaar zijn) haalt 109/69/152/71 = 401 (55%). Met deze trades is er voor de 90 dagen met risico verdelen dus niet veel meer te halen dan ongeveer 55%.
+
+**Wat het plan kost** (b 0,7 v 0 tegen 1.3 Plus)
+
+| | 1.3 Plus | Plan |
+|---|---|---|
+| Na 90 dagen onder 92, FTMO 2023–2026 (van 732) | 11 (2%) | 209 (29%) |
+| Na 90 dagen onder 92, FTMO 2018–2022 (van 915) | 2 (0%) | 473 (52%) |
+| Geslaagd binnen 90 / 180 / 365 dagen, starts 2023–2025, drie metingen (van 549) | 288 / 387 / 517 (52 / 70 / 94%) | 318 / 367 / 446 (58 / 67 / 81%) |
+| Kwijt na een jaar, zelfde starts | 0,0% | 7,8% |
+| 10.000 dollar met hele lots zoals het kantoor (FTMO, van 732) | 76/73/137/75 = 361 (49%) | 104/66/136/79 = 385 (53%) |
+
+- Het plan is een sprint: iets vaker klaar binnen 90 dagen, maar na een half jaar al slechter, en wie het niet haalt staat meestal diep in de min. Met hele lots blijft er 3 procentpunt winst over.
+
+### Eindoordeel ronde 128: niets overgenomen, 1.3 Plus blijft precies zoals hij is
+
+- Risico anders verdelen, wachten buiten vorm, een mildere rem, een rem op vermogen en een berekend plan zijn hiermee afgesloten voor de 90 dagen. Niet opnieuw proberen op deze koersen.
+- De volglijst is op 2018–2022 gemeten. De snelle goudtrend, de terugkeer naar de mediaan en de mislukte uitbraak gaan eraf (alle drie slechter dan 1.3 Plus). De driehoek blijft op de volglijst: 396 en 394 tegen 372, beter maar onder de eis van 402.
+- Beperkingen: 2023–2026 is al vaak bekeken, de starts overlappen, en 1.3 Plus is zelf op die jaren gekozen. Alleen nieuwe koersen of echte trades geven nog een schone toets.
+
+**Maken en narekenen:** `python3 -I mini/kruis.py lijst > versies.txt`, daarna per meting en jaar `node mini/veel.cjs <meting> <jaar> < versies.txt >> uit.txt` en `python3 -I mini/kruis.py uit.txt`. Berekend plan: `leer` in `o2/p38.cjs`, dan `node o2/p103.cjs <uitvoer> 2 0 <dagen.json>` (met `ZELF=1` de bovengrens) en `"r":1,"r2":1,"stuur":"<uitvoer>-{jaar}.json"`. De driehoek: `detect` uit `patronen/bekend.py` op H1 van `oud/laad.cjs`, zonder overlap binnen 24 uur; op 2023+ geeft dat precies de 194 en 272 signalen van ronde 93. Nieuwe velden: `regelTot`, `wachtVorm`, `remEq` en `regel.uv`. De gewone testmotor en `mini/veel.cjs` geven dezelfde aantallen (13 runs vergeleken, plus de bekende aantallen van 1.3 Plus in alle 22 metingen).
