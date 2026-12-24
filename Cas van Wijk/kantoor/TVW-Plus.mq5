@@ -1,5 +1,5 @@
 #property strict
-#property version "1.00"
+#property version "1.01"
 #property description "TVW-Plus: tactiek 1.3 Plus van Team van Wijk als losse robot. Handelt alleen op een demo, nooit met echt geld."
 #property description "Zet hem op een M15-grafiek van goud (XAUUSD). Zonder rekeningnummer kijkt hij alleen mee."
 #include <Trade/Trade.mqh>
@@ -11,6 +11,7 @@ input datetime TelVanaf=0; // Opnieuw beginnen op dezelfde demo: trades van voor
 input string GoudNaam=""; // Leeg = de grafiek waar hij op staat, of zelf zoeken naar XAUUSD
 input string BitcoinNaam=""; // Leeg = zelf zoeken naar BTCUSD
 input bool Meldingen=true; // Berichten naar de MT5-app op je telefoon, als meldingen in MT5 aan staan
+input int NieuweNa=60; // Staat fase 1 zoveel dagen na de eerste trade nog onder de start, dan elke ochtend: tijd voor een nieuwe challenge. 0 = uit (bij je tweede).
 input ulong Magic=27120000;
 
 // De drie onderdelen van 1.3 Plus: 0 goudtrend, 1 Azie (goud), 2 bitcointrend. Dit is de geteste tactiek, daarom geen instellingen.
@@ -26,8 +27,7 @@ struct Keus{long d,t,klaar;int kant,doe;double ver,mee,tegen;}; // kant = richti
 struct Proef{int deel,d,n;long t;double in,sl,doel,u,r,top,vorig;}; // r = afstand tot de eerste stop, top en vorig = winst in r
 struct Opdracht{bool aan;int d;double px,sl,doel;};
 int Teken(const double x){return x>0?1:x<0?-1:0;}
-int Weekdag(const long t){return (int)((t/86400+4)%7);}
-bool Werkdag(const long dag){return (dag+3)%7<5;}
+int Weekdag(const long t){return (int)((t/86400+4)%7);} bool Werkdag(const long dag){return (dag+3)%7<5;}
 long Dagen(int y,const int m,const int d){
   if(m<=2)y--;
   const long era=y/400,yoe=y-era*400,doy=(153*(m+(m>2?-3:9))+2)/5+d-1;
@@ -440,7 +440,7 @@ string Stand(){
 }
 void Ronde(){
   const long nu=(long)TimeTradeServer();Verstuur(nu);
-  if(!Koersen()||!Lees(nu)){if(nu!=wachtNu){wachtNu=nu;Comment("TVW-Plus 1.00: wacht op MT5. De koersen of de handelsgeschiedenis zijn nog niet binnen.");}return;}
+  if(!Koersen()||!Lees(nu)){if(nu!=wachtNu){wachtNu=nu;Comment("TVW-Plus 1.01: wacht op MT5. De koersen of de handelsgeschiedenis zijn nog niet binnen.");}return;}
   if(nu/86400!=filterDag||(vorm<0&&nu/60!=filterMin))Filter(nu);
   const string nee=Waarom(),stand=nu==laatsteStand?vorigeStand:Stand();const double vermogen=AccountInfoDouble(ACCOUNT_EQUITY),saldo=AccountInfoDouble(ACCOUNT_BALANCE);
   if(nee!=waarom){waarom=nee;Print("TVW-Plus: ",nee==""?"handelt op deze demo":nee);}
@@ -467,9 +467,12 @@ void Paneel(const long nu){
   if(!ochtend&&Proefdraaien()&&!MQLInfoInteger(MQL_VISUAL_MODE))return;
   const double saldo=AccountInfoDouble(ACCOUNT_BALANCE),vermogen=AccountInfoDouble(ACCOUNT_EQUITY);
   const string kort="vermogen "+Getal(vermogen)+" ("+Getal((vermogen/start-1)*100)+"%), vandaag "+Getal((vandaag+vermogen-saldo)/start*100)+"%, open trades "+IntegerToString(eigen)+", handelsdagen "+IntegerToString(dagen);
+  // Advies uit ronde 130: een nieuwe challenge haalt het doel dan vaker dan deze. De robot zelf handelt gewoon door.
+  const long loopt=ArraySize(T)>0?PraagDag(nu)-PraagDag(T[0].van):0;
+  const string nieuw=NieuweNa>0&&loopt>=NieuweNa&&fase==1&&stadium==LOOPT&&vermogen<start?"TIJD VOOR EEN NIEUWE CHALLENGE: fase 1 loopt "+IntegerToString(loopt)+" dagen en staat onder de start":"";
   MqlTick g,b;const bool goud=SymbolInfoTick(K[0].naam,g),btc=SymbolInfoTick(K[1].naam,b);
-  if(ochtend)Meld("goedemorgen. "+waarom+(waarom==""?"":" ")+vorigeStand+", "+kort+(btc&&nu-(long)b.time<3600?"":". Let op: al een uur geen koers van bitcoin")); // elke ochtend om 8 uur een teken van leven
-  Comment("TVW-Plus 1.00 (tactiek 1.3 Plus)\n",waarom==""?"Handelt op demo "+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)):waarom,"\n",vorigeStand,"\nNu: ",kort,"\nRisico: rem x",Getal(Rem()),", ",filterTekst,
+  if(ochtend)Meld("goedemorgen. "+waarom+(waarom==""?"":" ")+(nieuw==""?vorigeStand:nieuw)+", "+kort+(btc&&nu-(long)b.time<3600?"":". Let op: al een uur geen koers van bitcoin")); // elke ochtend om 8 uur een teken van leven
+  Comment("TVW-Plus 1.01 (tactiek 1.3 Plus)\n",waarom==""?"Handelt op demo "+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)):waarom,"\n",vorigeStand,nieuw==""?"":"\n"+nieuw,"\nNu: ",kort,"\nRisico: rem x",Getal(Rem()),", ",filterTekst,
     "\nGoud: laatste koers ",goud?TimeToString(g.time):"geen",", hoogste punt van 48 uur ",Getal(K[0].hoog),", uurbeweging ",Getal(K[0].atr),
     "\nBitcoin: laatste koers ",btc?TimeToString(b.time):"geen",", hoogste punt van 96 uur ",Getal(K[1].hoog),", uurbeweging ",Getal(K[1].atr),
     vreemd?"\nEr staat een trade of order van iets anders op deze rekening. Zolang die er is opent de robot niets nieuws.":"",compleet?"":"\nMT5 haalt de handelsgeschiedenis nog op.");
@@ -490,8 +493,7 @@ int OnInit(){
   K[0].naam=Zoek(GoudNaam,"XAUUSD");K[1].naam=Zoek(BitcoinNaam,"BTCUSD");K[0].uur=0;K[1].uur=0;
   if(K[0].naam==""||K[1].naam==""){Print("TVW-Plus: ",K[0].naam==""?"goud":"bitcoin"," niet gevonden bij deze broker. Vul de naam zelf in.");return INIT_PARAMETERS_INCORRECT;}
   begin=(long)TimeTradeServer();kwartier=begin/900;if(!EventSetTimer(1))return INIT_FAILED;
-  Print("TVW-Plus 1.00: goud = ",K[0].naam,", bitcoin = ",K[1].naam);return INIT_SUCCEEDED;
+  Print("TVW-Plus 1.01: goud = ",K[0].naam,", bitcoin = ",K[1].naam);return INIT_SUCCEEDED;
 }
 void OnDeinit(const int reden){EventKillTimer();Comment("");}
-void OnTick(){Ronde();}
-void OnTimer(){Ronde();}
+void OnTick(){Ronde();} void OnTimer(){Ronde();}

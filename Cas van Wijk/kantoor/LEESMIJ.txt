@@ -1,4 +1,23 @@
-﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.00
+﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.01
+
+NIEUW · TVW-PLUS 1.01: BERICHT "TIJD VOOR EEN NIEUWE CHALLENGE"
+De losse robot geeft nu een seintje als je challenge vastzit. Hij handelt
+precies zoals 1.00 en alleen op een demo. Zelf opnieuw beginnen doet hij niet.
+* WANNEER: fase 1 loopt 60 dagen of langer en staat dan onder de start, met
+  open trades meegeteld. Het staat elke ochtend om 8 uur in het bericht op je
+  telefoon en de hele dag in de grafiek, tot je weer boven de start staat.
+* WAT JE DOET: sluit alles en begin één keer opnieuw, op een demo met
+  TelVanaf (zie OPNIEUW BEGINNEN hieronder). Haast is niet nodig, een week
+  later maakt bijna niets uit.
+* BIJ JE TWEEDE CHALLENGE zet je NieuweNa op 0. Dan komt het bericht niet
+  meer. Het advies is voor één nieuwe challenge, niet voor telkens weer een.
+* HOEVEEL HET SCHEELT, beide fases binnen een half jaar, nagespeeld op 10.000
+  dollar: zonder nieuwe challenge 70 / 63 / 100 / 38% (2023 t/m 2026), met een
+  nieuwe na het bericht 76 / 78 / 100 / 74%. In een slecht jaar helpt het
+  weinig: 2022 bleef op 1%.
+* BIJWERKEN: zet de nieuwe TVW-Plus.mq5 over de oude, druk in MetaEditor op
+  F7, sleep hem opnieuw op de grafiek met je demonummer en migreer opnieuw
+  naar de VPS. Hij leest alles terug, ook een challenge die al loopt.
 
 NIEUW · TVW-PLUS 1.00: 1.3 PLUS ALS LOSSE ROBOT (KANTOOR BLIJFT V27.52)
 Dezelfde tactiek als 1.3 Plus, maar helemaal in MetaTrader zelf. Hij heeft
@@ -26,7 +45,7 @@ B. DAG EN NACHT OP DE VPS VAN METATRADER
    ongeveer 15 dollar per maand. MT5 pakt zelf een server dicht bij je broker.
 3. Kies Migreren (Migrate) en dan Alles (All).
 4. Kijk bij Toolbox > VPS > Journaal, soort Experts. Daar hoort te staan
-   "TVW-Plus 1.00" en "handelt op deze demo". Je pc mag nu uit.
+   "TVW-Plus 1.01" en "handelt op deze demo". Je pc mag nu uit.
 MT5 zet Algo Trading op je pc daarna zelf uit. Laat dat zo, anders handelen
 je pc en de VPS dubbel. Verander je later iets op je pc, dan geldt dat pas na
 opnieuw migreren.

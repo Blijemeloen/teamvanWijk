@@ -27,7 +27,7 @@ execFileSync('g++',['-O3','-march=native','-std=c++20','-Wall','-Wno-unused','-o
 // Hoogstens vier programma's tegelijk
 let bezig=0;const rij=[];const volgende=()=>{while(bezig<4&&rij.length){const [a,klaar]=rij.shift();bezig++;const k=spawn(W+'/sim',a);let u='',f='';k.stdout.on('data',x=>u+=x);k.stderr.on('data',x=>f+=x);k.on('close',code=>{bezig--;klaar({u:u.split('\n').filter(Boolean),f:f.trim(),code});volgende()})}};
 const sim=(...a)=>new Promise(r=>{rij.push([a.map(String),r]);volgende()});
-const starten=async(jaar,opties)=>{const r=await sim('starten',WM,jaar,...opties),j=r.u.find(x=>x.startsWith('J;'))?.split(';')||[];return{S:r.u.filter(x=>x.startsWith('S;')).map(x=>x.split(';')),T:r.u.filter(x=>x.startsWith('T;')),n:+j[2],ok:+j[3],weg:+j[4],trades:+j[5],laag:+j[6],dag:+j[7],fouten:+j[8],f:r.f}};
+const starten=async(jaar,opties)=>{const r=await sim('starten',WM,jaar,...opties),j=r.u.find(x=>x.startsWith('J;'))?.split(';')||[];return{S:r.u.filter(x=>x.startsWith('S;')).map(x=>x.split(';')),T:r.u.filter(x=>x.startsWith('T;')),n:+j[2],ok:+j[3],weg:+j[4],trades:+j[5],laag:+j[6],dag:+j[7],fouten:+j[8],adv:+j[11],f:r.f}};
 const stukken=async(soort,van,tot)=>{const s=Math.ceil((tot-van)/16),d=await Promise.all([...Array(16).keys()].map(i=>sim(soort,WM,van+i*s,Math.min(tot,van+(i+1)*s))));return d.flatMap(x=>x.u).map(x=>x.split(' '))};
 
 (async()=>{
@@ -55,15 +55,16 @@ const stukken=async(soort,van,tot)=>{const s=Math.ceil((tot-van)/16),d=await Pro
 
  // 4b. De starts van elk jaar
  const jaren=OUD?[2018,2019,2020,2021,2022]:[2023,2024,2025,2026],veel=wat==='alles'||OUD,R=[];
- const lijst=[['90 dagen','elke='+(veel?1:3)],...(veel?[['90 dagen, top en bodem van elke candle in omgekeerde volgorde','elke=1','omkeer=1'],['90 dagen, 2 bp glijden per kant in plaats van 0,6','elke=1','slip=0.0002'],['een heel jaar de tijd, top en bodem in omgekeerde volgorde','elke=3','omkeer=1','dagen=365']]:[])];
+ const lijst=[['90 dagen','elke='+(veel?1:3)],...(veel?[['90 dagen, top en bodem van elke candle in omgekeerde volgorde','elke=1','omkeer=1'],['90 dagen, 2 bp glijden per kant in plaats van 0,6','elke=1','slip=0.0002'],['een heel jaar de tijd, top en bodem in omgekeerde volgorde','elke=3','omkeer=1','dagen=365']]:[]),...(OUD?[['een half jaar de tijd, en na halen of verlies nog 30 dagen door','elke=3','omkeer=1','dagen=180','door=30']]:[])];
  for(const [naam,...x] of lijst){const jj=x.includes('dagen=365')?jaren.slice(0,-1):jaren,r=await Promise.all(jj.map(j=>starten(j,[...basis,...x]))); // het laatste jaar heeft nog geen heel jaar koersen erna
   console.log(naam+':');jj.forEach((j,i)=>console.log(`  ${j}: ${r[i].ok} van ${r[i].n} gehaald (${Math.round(r[i].ok/r[i].n*100)}%), kwijt ${r[i].weg}, trades per start ${r[i].trades}, laagste ${r[i].laag}%, slechtste dag ${r[i].dag}%`));if(!x.includes('slip=0.0002'))R.push(...r)}
- eis(R.every(r=>r.fouten===0&&r.n>=61),'eigen controles: elke trade een stop, hoogstens 0,90% risico, stops alleen strakker');
+ eis(R.every(r=>r.fouten===0&&r.n>=61),'eigen controles: elke trade een stop, hoogstens 0,90% risico, stops alleen strakker, het advies op de goede ochtenden en na het einde stil');
+ eis(R.reduce((s,r)=>s+r.adv,0)>100,`advies voor een nieuwe challenge: ${R.reduce((s,r)=>s+r.adv,0)} ochtenden in ${R.reduce((s,r)=>s+r.n,0)} starts`);
  if(OUD)return;
  // 5. Storingen: tien starts in 2024 en 2025
  const proef=async(...x)=>{const r=await Promise.all([2024,2025].map(j=>starten(j,[...basis,'handel=1','elke=40',...x])));return{T:r.flatMap(y=>y.T),n:r.reduce((s,y)=>s+(y.n||0),0),fouten:r.reduce((s,y)=>s+(y.fouten||0),0),f:r.map(y=>y.f).join(' ').trim()}};
  const ref=await proef(),deel=(a,b)=>{const s=new Set(b);return a.filter(x=>s.has(x)).length/a.length};
- const mag=[['herstart gemiddeld elke 6 uur',.99,'herstart=6'],['herstart gemiddeld elk uur',.99,'herstart=1','zaad=5'],['berichten naar de telefoon aan',1,'meld=1'],['een op vijf orders geweigerd',0,'weiger=0.2'],['een op twee orders geweigerd',0,'weiger=0.5'],['handelsgeschiedenis komt later binnen',0,'verberg=3'],['5.000 gestort na 20 dagen',0,'stort=5000'],['alleen fase 2',0,'fase=2'],['MT5 laat een nieuwe trade 3 tikken later zien',.8,'traag=3'],['robot op twee grafieken tegelijk',1,'dubbel=1'],['eigen filter live berekend',1,'filter=robot']];
+ const mag=[['herstart gemiddeld elke 6 uur',.99,'herstart=6'],['herstart gemiddeld elk uur',.99,'herstart=1','zaad=5'],['berichten naar de telefoon aan',1,'meld=1'],['na halen of verlies nog 10 dagen door',1,'door=10'],['een op vijf orders geweigerd',0,'weiger=0.2'],['een op twee orders geweigerd',0,'weiger=0.5'],['handelsgeschiedenis komt later binnen',0,'verberg=3'],['5.000 gestort na 20 dagen',0,'stort=5000'],['alleen fase 2',0,'fase=2'],['MT5 laat een nieuwe trade 3 tikken later zien',.8,'traag=3'],['robot op twee grafieken tegelijk',1,'dubbel=1'],['eigen filter live berekend',1,'filter=robot']];
  const niet=[['geen rekeningnummer ingevuld','demo=0'],['rekening met echt geld','modus=2'],['wedstrijdrekening','modus=1'],['andere demo ingelogd','login=5002'],['Algo Trading uit','algo=0'],['rekening zonder losse trades naast elkaar','marge=0'],['servertijd een uur voor','klok=3600'],['servertijd een uur achter','klok=-3600'],['order van iets anders op de rekening','wachtend=1']];
  const [A,B]=await Promise.all([Promise.all(mag.map(x=>proef(...x.slice(2)))),Promise.all(niet.map(x=>proef(...x.slice(1))))]);
  // Saldo komt later binnen: hij wacht. Elke start die daarna met dezelfde trade begint moet verder precies gelijk zijn.
