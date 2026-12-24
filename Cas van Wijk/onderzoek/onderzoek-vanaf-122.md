@@ -410,3 +410,20 @@ Gelijkmatig positief, buren en tweede bron goed, maar de kans op toeval is te ho
 | **E3 allebei** | **425** | 0,1% | 467 / 382 / 313 / 435 / 408 / 380 | 398 | ja, de beste |
 
 E3 gaat volgens de regel naar de ene controle op 2023–2026.
+
+**De ene controle op 2023–2026 (MT5, van 183 starts per jaar): afgewezen.**
+
+| Meting | 1.3 Plus 2023 / 24 / 25 / 26 | Met beide meters | Verschil |
+|---|---|---|---|
+| FTMO-kosten | 65 / 84 / 120 / 72 | 56 / 75 / 130 / 63 | −17 |
+| Eigen broker | 72 / 86 / 145 / 74 | 76 / 79 / 136 / 74 | −12 |
+| Extra glijden | 62 / 79 / 133 / 72 | 43 / 75 / 129 / 58 | −41 |
+| **Samen van 2.196** | **1.064** | **994** (eis 1.104) | −70 |
+
+- **Uitleg achteraf, geen keuze meer.** Op de nieuwe jaren stonden de meters verkeerd om: goudtrades met de meter aan +0,35R en uit +0,42R, BTC-trades aan +0,26R en uit +0,46R. In 2023, 2024 en 2025 verdienden de goudtrades met de meter uit steeds het meest.
+- **Per stem wisselt het.** Op goud waren dollar (−0,31R) en speculanten (−0,52R) nu verkeerd om en verlagingen (+0,54R) goed. Samen stemmen middelt dat niet weg.
+- **Alleen de bitcoinmeter (E1)** gaf bij FTMO-kosten 66 / 85 / 131 / 74 = 356 tegen 341. Geen kandidaat: op de oude jaren deed hij niets (372 tegen 372, buren gemiddeld 354) en per trade wijst hij de andere kant op.
+- **Slot:** zoals vooraf afgesproken is het zoeken naar informatie van buiten hiermee klaar. 26 bronnen los en samen maken 1.3 Plus niet beter. 1.3 Plus blijft de beste vaste regel.
+- **Controle van de testmotor:** de nieuwe optie `anders` in de poort (`o2/p112.cjs`) verandert niets aan oude uitkomsten; met `anders:1` is de uitkomst gelijk aan 1.3 Plus.
+
+Zelf nadraaien vanuit `onderzoek`: `python -B mini/meter.py <bronnen.json> dekking | toets [nieuw] | poort <uit.json>`; daarna `TVW_PREMIE=<uit.json> node mini/firma.cjs '{…,"poort":{"B":{"premie":1,"doe":"hoger"},"T":{"premie":7,"doe":"hoger"}}}' 1.45 .14 .5 6.5 hoog 1.7 8.3`. `bronnen.json` is een lijst met paden naar de zelf opgehaalde bestanden; de koersen en cijfers zelf staan niet in GitHub.
