@@ -319,13 +319,45 @@ Gelijkmatig positief, buren en tweede bron goed, maar de kans op toeval is te ho
 | 50.000 | 73 | 78 | 125 | 72 | 48% |
 | 100.000 | 71 | 80 | 133 | 72 | 49% |
 
-## Ontwerp, nog niet gebouwd: 1.3 Plus als losse robot in MetaTrader
+## TVW-Plus 1.00: 1.3 Plus als losse robot in MetaTrader (gebouwd)
 
-**Waarom.** Nieuwe signalen leveren in vijf rondes niets zekers op, dag en nacht draaien levert 22 procentpunt op (ronde 121: 47% altijd aan, 25% bij 7.30–23.00 uur, 12% bij 17.00–23.00 uur). Cas heeft geen pc die altijd aan staat. Een losse robot draait op de VPS van MetaTrader zelf: geen Windows-server, geen Node.js, geen kantoor dat open moet blijven.
+**Waarom.** Nieuwe signalen leveren in vijf rondes niets zekers op, dag en nacht draaien levert 22 procentpunt op (ronde 121: 47% altijd aan, 25% bij 7.30–23.00 uur, 12% bij 17.00–23.00 uur). Cas heeft geen pc die altijd aan staat. De robot draait op de VPS van MetaTrader zelf: geen Windows-server, geen Node.js, geen kantoor dat open moet blijven. Ja van Cas op 24 december 2026, **alleen voor een demo**.
 
-- **De VPS van MetaTrader** (gelezen op 24 december 2026): $15 per maand, $39 per 3 maanden, $120 per jaar; huren kan alleen vanuit MT5 op een pc; hoogstens 32 grafieken; geen DLL's; onderhoud op werkdagen tot 15 minuten en in het weekend tot 4 uur per dag; het abonnement mag naar een andere rekening verhuizen (nodig bij fase 2 en funded) en de serverplek is te wijzigen. FTMO: VPS mag, met één uitzondering: geen locatie in de Verenigde Staten.
-- **Zelfde regels als 1.3 Plus:** goudtrend, Azië en BTC-trend, 1,25 keer de gewichten, hoogstens 0,90% per trade, rem, 60-dagenfilter, plafond 4,5% en 2% per idee. Bij het fasedoel alles dicht en stoppen.
-- **Geen geheugen nodig:** stand, open eenheden en filter komen na elke herstart uit de rekeninggeschiedenis en de koersen.
-- **Alleen demo**, met het rekeningnummer als extra slot, zoals `TVW-ORB.mq5`. Nakijken hoe FTMO een challenge-rekening aanmeldt (demo of echt).
-- **Bewijs vóór levering:** signalen uur voor uur gelijk aan de motor (2018–2026), de echte robotcode op tikken met `orb/ea/`, de 183 starts per jaar gelijk aan de tabel hierboven, en proeven met herstart, weekend, gaten en ontbrekende BTC-koersen. Niet hier te testen: vertalen in MetaEditor en de VPS zelf.
-- **Wacht op een ja van Cas.**
+- **Bestand:** `../kantoor/TVW-Plus.mq5`, uitleg bovenaan `../kantoor/LEESMIJ.txt`. Het kantoor (V27.52) en EA 2.23 zijn niet veranderd.
+- **De VPS van MetaTrader** (gelezen op 24 december 2026): $15 per maand, $39 per 3 maanden, $120 per jaar; huren kan alleen vanuit MT5 op een pc; geen DLL's; onderhoud op werkdagen tot 15 minuten en in het weekend tot 4 uur per dag; het abonnement mag naar een andere rekening verhuizen en de serverplek is te wijzigen. FTMO: VPS mag, met één uitzondering: geen locatie in de Verenigde Staten.
+- **Zelfde regels als 1.3 Plus:** goudtrend, Azië en BTC-trend, 1,25 keer de gewichten, hoogstens 0,90% per trade, rem, 60-dagenfilter, plafond 4,5% en 2% per idee (de strenge telling: een idee loopt door tot het een uur dicht is). Bij het fasedoel alles dicht, twee hele dagen wachten, dan fase 2.
+- **Geen geheugen nodig:** fase, startsaldo, handelsdagen, open eenheden en filter komen na elke herstart uit de rekeninggeschiedenis en de koersen.
+- **Sloten:** alleen een demo met precies het ingevulde nummer, alleen losse trades naast elkaar (hedging), alleen servertijd New York + 7, niets openen als er iets van een ander op de rekening staat, één robot per MT5, niet handelen zonder saldo of met een koers ouder dan twee minuten.
+- **Bij het doel** sluit hij pas op 0,1% boven het doel, zodat de kosten van het sluiten eraf kunnen: 12 starts extra gehaald, 0 verloren, gemiddeld 0,22 dag later (met 0,05%: 9 en 0).
+
+**Nagekeken.** `losse-robot/proef.cjs` vertaalt de echte robotcode naar C++ en laat hem handelen in een nagebootste MT5, met de kosten van FTMO, hele lots op 10.000, de 5-minutencandles van de gebruiker en 1 bp extra bij het sluiten.
+
+| Controle | Uitkomst |
+|---|---|
+| Vertalen in de echte MetaEditor | 0 fouten, 0 waarschuwingen |
+| Keuze Azië-deel naast de motor | 756 van 756 dagen gelijk (2018–2022: 1.207 van 1.207) |
+| Stand van het filter naast de motor | 1.129 van 1.129 dagen gelijk (2018–2022: 1.813 gelijk, 12 anders door ontbrekende spreads) |
+| Herstart elke 6 uur, elk uur, twee grafieken tegelijk, trades die later zichtbaar worden, telefoonberichten aan | 99,6 tot 100% van de trades precies gelijk |
+| 1 op 5 of 1 op 2 orders geweigerd, geschiedenis of saldo later binnen, geld bijgestort, alleen fase 2 | geen fouten: elke trade een stop, hoogstens 0,90%, stops alleen strakker |
+| Echt geld, wedstrijd, ander nummer, geen nummer, Algo uit, geen hedging, servertijd een uur anders, order van iets anders | 0 trades |
+| Tegenproef: slot voor twee grafieken eruit, of de wachttijd op het saldo eruit | de proef slaat alarm, zoals het hoort |
+| 40 starts op echte goudtikken naast de candles uit dezelfde tikken | in alle 40 dezelfde uitslag |
+| Geheugenfouten (sanitizer en valgrind) | geen |
+
+**Hoeveel haalt de robot zelf?** Geslaagd binnen 90 dagen van 183 starts per jaar:
+
+| Jaar | Testmotor, zelfde regels | Robot | Robot, top en bodem van elke candle andersom | Robot, 2 bp glijden per kant |
+|---|---|---|---|---|
+| 2023 | 76 | 87 | 79 | 72 |
+| 2024 | 81 | 82 | 82 | 77 |
+| 2025 | 138 | 146 | 146 | 130 |
+| 2026 | 73 | 84 | 75 | 80 |
+| Samen | 368 (50%) | 399 (55%) | **382 (52%)** | 359 (49%) |
+| Rekening kwijt | 2 | 0 | 0 | 13 |
+
+- Reken met 52%. Het verschil met de motor is klein en past bij geluk. Zwakste jaar 41%, het doel van 85% is niet gehaald.
+- **Oude jaren:** 2018–2022 32 / 65 / 69 / 33 / 2 van 183 (22%), 0 kwijt; andersom 21%, met 2 bp glijden 18%.
+- **Een heel jaar de tijd** (61 starts per jaar): 2023–2025 60 / 47 / 61, samen 92%, 1 kwijt. 2018–2021 27 / 32 / 58 / 13, samen 53%, en 1 / 8 / 3 / 46 kwijt, samen 24%. De starts van 2021 lopen door in 2022, het slechtste jaar voor deze tactiek.
+- **Niet nagekeken:** de Strategietester en de VPS (die weigeren zonder rekening), een echte broker, en of telefoonberichten vanaf de VPS aankomen.
+- **Vóór gebruik op een challenge nog nodig, en eerst een ja van Cas:** nakijken of FTMO een challenge-rekening als demo of als echt aanmeldt, en kleine trades om aan vier handelsdagen te komen als het doel eerder gehaald is (nu wacht de robot alleen).
+- Opnieuw maken: `node losse-robot/proef.cjs <werkmap> alles` (3 minuten), `TVW_OUD=<map> … oud` (5 minuten), `… tikken <map>` (3 minuten).
