@@ -142,3 +142,38 @@ FTMO heeft geen tijdslimiet. 2026 telt hier niet mee, want daar is nog geen jaar
 - Beperkingen: 2023–2026 is al vaak bekeken, de starts overlappen, en 1.3 Plus is zelf op die jaren gekozen. Alleen nieuwe koersen of echte trades geven nog een schone toets.
 
 **Maken en narekenen:** `python3 -I mini/kruis.py lijst > versies.txt`, daarna per meting en jaar `node mini/veel.cjs <meting> <jaar> < versies.txt >> uit.txt` en `python3 -I mini/kruis.py uit.txt`. Berekend plan: `leer` in `o2/p38.cjs`, dan `node o2/p103.cjs <uitvoer> 2 0 <dagen.json>` (met `ZELF=1` de bovengrens) en `"r":1,"r2":1,"stuur":"<uitvoer>-{jaar}.json"`. De driehoek: `detect` uit `patronen/bekend.py` op H1 van `oud/laad.cjs`, zonder overlap binnen 24 uur; op 2023+ geeft dat precies de 194 en 272 signalen van ronde 93. Nieuwe velden: `regelTot`, `wachtVorm`, `remEq` en `regel.uv`. De gewone testmotor en `mini/veel.cjs` geven dezelfde aantallen (13 runs vergeleken, plus de bekende aantallen van 1.3 Plus in alle 22 metingen).
+
+## Ronde 129: 1.3 Plus voor een half jaar (Claude)
+
+**Vraag van Cas (24 december 2026):** "Ja, verbeter 1.3 Plus voor een half jaar." Het hoofddoel is daarmee: beide fases samen binnen 180 dagen, in elk startjaar zo vaak mogelijk, streven 85%. De grens van 90 dagen vervalt.
+
+**Eerst gemeten: waar staat 1.3 Plus?** (FTMO-kosten, 183 starts per jaar, beschrijvend, geen keuze; laatste start 2026 is 4 juni)
+
+| Startjaar | Geslaagd binnen 180 dagen | Fase 1 tijd op | Fase 2 tijd op | Kwijt | Stand van wie het niet haalt (midden) |
+|---|---|---|---|---|---|
+| 2023 | 97 (53%) | 58 | 28 | 0 | 95,0 |
+| 2024 | 107 (58%) | 49 | 27 | 0 | 94,6 |
+| 2025 | 152 (83%) | 2 | 25 | 4 | 94,7 |
+| 2026 | 127 (69%) | 45 | 11 | 0 | 93,7 |
+| 2018 / 2019 / 2020 / 2021 / 2022 | 48 / 71 / 99 / 22 / 15 (28%) | 452 | 206 | 2 | 92,5–96,4 |
+
+- Alle metingen: 2023–2026 FTMO 97/107/152/127, eigen broker 123/118/179/125, extra glijden 96/105/175/125, samen **1.529 van 2.196 (70%), 0,5% kwijt**. 2018–2022 FTMO 255 en eigen broker 49/91/120/27/18 = 305, samen 560 van 1.830 (31%), 0,3% kwijt.
+- **Wie het niet haalt, staat na een half jaar 5 tot 6% onder de start.** Daar zet de rem het risico op een kwart of een tiende, en dan komt de rekening bijna niet meer vooruit.
+- **Hoe goed moeten de trades zijn?** Schatting met de dagresultaten los van elkaar en het best mogelijke risicoplan: 1.3 Plus had in 2023–2026 een Sharpe van 1,8, en daarmee is ongeveer 73% binnen een half jaar het hoogst haalbare. Voor 85% is ongeveer 2,5 nodig. Alleen het risico anders verdelen is dus waarschijnlijk niet genoeg; daarom ook andere trades.
+
+**Al gezien, dus niet blind:** (1) R (beide trends rustig, zonder Azië) haalt binnen 180 dagen bij FTMO 32/28/58/10 van 61 tegen 33/35/51/43 voor 1.3 Plus, op 2018–2022 77 tegen 85 van 305. (2) Ronde 128, 180 dagen, 2018–2022: wachten 45/20 238, 60/30 228 en b 0,8 v 3 228 tegen 185 van 610, maar het 90-dagenplan b 0,7 v 0 was op starts 2023–2025 slechter (367 tegen 387 van 549). (3) Losse onderdelen op 2018–2022 bij FTMO-kosten (Sharpe): goudtrend 0,11, rustige goudtrend 0,39, Azië −0,58, BTC-trend 0,95, rustige BTC-trend 144/36 1,25. Op 2023–2026 uit ronde 110: goud 1,56 en rustig 1,71, BTC 0,94 en rustig 1,20.
+
+**Plan, vastgelegd vóór de uitkomst (24 december 2026)**
+
+- **Versies: 52, plus 1.3 Plus zelf** (`mini/half.py lijst`). Nooit boven 0,90% per trade, 2% per idee, plafond 4,5% en 2 dagen controle tussen de fases blijven. Eerder afgewezen voor 90 dagen, nu eerlijk opnieuw omdat het doel een ander is.
+  - *W, wachten:* buiten vorm geen instap zolang er meer dan 30/15, 45/20, 60/30, 90/45 of 120/60 dagen over zijn (fase 1/2), of altijd wachten. 6 versies.
+  - *M, vast risico tot 94 + v in plaats van rem en filter, wachten 60/30:* b 0,5–1 en v 0–3. 24 versies.
+  - *R, mildere rem in beide fases* (1/0,7/0,4/0,1 en 1/1/0,5/0,1), zonder en met wachten. 4 versies.
+  - *F, vormlijn van 30, 40, 90 of 120 dagen in plaats van 60,* met wachten 60/30. 4 versies.
+  - *T, andere trades,* elk zonder en met wachten: rustige BTC-trend (0,625% en 0,90%), rustige goudtrend (0,90%), beide rustig met Azië, zonder Azië, zonder Azië met rustige BTC-trend, en een langzame trend náást de gewone (goud 240/96, BTC 240/48, 2 eenheden, 0,5%). 14 versies.
+- **Kiezen met de kruiscontrole, vanaf het begin.** Per testjaar 2018–2026 kies ik op de andere jaren, zonder het jaar ervoor en erna. Score: gemiddeld percentage geslaagd, elk jaar even zwaar, gemiddeld met de buren die in `mini/half.py` vastliggen. Hoogstens 2 punten meer kwijt dan 1.3 Plus, en minstens 2 punten beter dan 1.3 Plus, anders blijft het voor dat testjaar 1.3 Plus. 61 starts per jaar (starts liggen dan 6 dagen uit elkaar; dichter op elkaar geeft bijna geen nieuwe informatie), 22 metingen.
+- **Eisen:** som 2023–2026 minstens 3 punten beter dan 1.3 Plus, som 2018–2022 niet lager, geen jaar per meting in 2023–2026 meer dan 5 punten lager, zwakste FTMO-jaar niet lager, hoogstens 2 punten meer kwijt binnen 180 dagen.
+- **De vaste regel** is de keuze op alle negen jaren samen. Die moet dezelfde eisen halen met 183 starts per jaar, na een jaar hoogstens 2 punten minder geslaagd en hoogstens 2 punten meer kwijt zijn (starts 2018–2025), en ook met hele lots op 10.000 dollar beter zijn dan 1.3 Plus.
+- **Eén vervolgstap mag:** is de beste T-versie op alle negen jaren samen met haar buren minstens 2 punten beter dan 1.3 Plus, dan gaat de beste verdeling uit W, M, R en F ook op die trades, als één extra versie met dezelfde eisen.
+- **Berekend plan** (dynamisch programmeren voor 180 dagen, steeds geleerd zonder het testjaar en het jaar erna, en één keer mét het testjaar) alleen als bovengrens. Als keuze telt het pas als het 3 punten beter is dan de beste eenvoudige versie.
+- Haalt een versie alles, dan is het een voorstel als aparte keuze naast 1.3 Plus, alleen voor een demo, en bouw ik pas na een ja van Cas.
