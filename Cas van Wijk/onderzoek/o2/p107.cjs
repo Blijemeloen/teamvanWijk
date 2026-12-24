@@ -40,7 +40,16 @@ function leer(X,{K=1,lam=.05,L=2,D=90,wacht=0}={}){const S=[0,1].map(s=>X.filter
  return {F,ST,D,K,lam,L,plan,waarde:W.map(w=>w[D])}}
 // Stuur uit een bestand. Antwoord: risicofactor of 'op'. k = pogingen die er na deze nog zijn.
 function stuur(bestand){const P=JSON.parse(fs.readFileSync(bestand,'utf8'));return ({eq,target,left,s,k=0})=>{const A=P.plan[Math.min(k,P.K-1)][target===5?'f2':'f1'],n=nE(target===5?5:10),d=Math.max(0,Math.min(A.length-1,Math.ceil(left)-1)),i=Math.max(1,Math.min(n-2,Math.round((eq-90)/P.ST))),a=A[d][s][i];return a===OP?'op':P.F[a]}}
-module.exports={meter,fase,btcfase,leer,stuur};
+// D. Ronde 130: plan zonder klok. stil = de kolom "d dagen over" uit een geleerd plan voor alle dagen, onder de start nooit meer risico dan op de start.
+function stil(P,d=120){const kol=A=>[[0,1].map(s=>{const r=A[Math.min(d,A.length)-1][s];if(r.slice(1,-1).includes(OP))throw Error('opgeven kan niet in een plan zonder klok');return r.map((a,i)=>i<i0&&P.F[a]>P.F[r[i0]]?r[i0]:a)})];
+ return {...P,plan:P.plan.map(p=>({f1:kol(p.f1),f2:kol(p.f2)}))}}
+// hand = een handvol getallen: {een:{f1:[[8,.5],[-99,1.25]],f2:[...]},twee:{...},uit:0}. [grens,factor] = factor vanaf zoveel procent boven de start, hoogste grens eerst; uit = keer deze factor als de resultaatlijn uit vorm is.
+function hand({een,twee,uit=0}){const F=[0],nr=f=>{const i=F.indexOf(f);if(i>=0)return i;if(F.length===OP)F.push(null);return F.push(f)-1},kol=(L,doel)=>[[uit,1].map(m=>Array.from({length:nE(doel)},(_,i)=>nr(m*L.find(([g])=>i*ST-10>=g)[1])))];
+ return {ST,K:2,plan:[twee,een].map(p=>({f1:kol(p.f1,10),f2:kol(p.f2,5)})),F}}
+module.exports={meter,fase,btcfase,leer,stuur,stil,hand};
 // node o2/p107.cjs <uitvoer.json> '{"K":3,"lam":0.05,"L":2,"zonder":[2019,2020]}' dagen.json [...]
-if(require.main===module){const [uit,o,...B]=process.argv.slice(2),{zonder=[],...p}=JSON.parse(o),X=B.flatMap(b=>JSON.parse(fs.readFileSync(b,'utf8'))).filter(x=>!zonder.includes(new Date(x.d*DAY).getUTCFullYear())),t=leer(X,p);
+// node o2/p107.cjs <uitvoer.json> '{"stil":120}' <geleerd plan.json>   en   node o2/p107.cjs <uitvoer.json> '{"hand":{...}}'
+if(require.main===module){const [uit,o,...B]=process.argv.slice(2),{zonder=[],...p}=JSON.parse(o);
+ if(p.stil||p.hand){fs.writeFileSync(uit,JSON.stringify(p.hand?hand(p.hand):stil(JSON.parse(fs.readFileSync(B[0],'utf8')),p.stil)));process.exit()}
+ const X=B.flatMap(b=>JSON.parse(fs.readFileSync(b,'utf8'))).filter(x=>!zonder.includes(new Date(x.d*DAY).getUTCFullYear())),t=leer(X,p);
  fs.writeFileSync(uit,JSON.stringify(t));console.log(uit.split('/').pop(),'dagen',X.length,'waarde uit/in vorm',t.waarde.map(w=>w.map(v=>v.toFixed(3)).join('/')).join(' | '))}
