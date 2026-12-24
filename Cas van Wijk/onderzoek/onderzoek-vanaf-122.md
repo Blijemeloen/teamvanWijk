@@ -104,3 +104,18 @@ Allebei halen ze de eis en geen buur zakt onder 372. Dus nu voor A en G elk éé
 **Eindoordeel ronde 122: niets overgenomen. 1.3 en 1.3 Plus blijven precies zoals ze zijn.**
 
 **Maken en narekenen:** `breed/samen.py` (A–F), `breed/lang.py` (G), veld `efOnder` in `o2/p38.cjs`. Paden over een jaar met `"D":365,"duur":"<bestand>"`, daarna `mini/tweede.py`. Bronnen van de gegevens: beleidsrentes van de BIS (`WS_CBPOL_csv_flat.zip`), besluitdagen van federalreserve.gov, dagkoersen `bunqi/OANDA_*` op Hugging Face. Korter dan de rest: NL25 vanaf 2008, USDCNH vanaf 2011, SPN35 vanaf december 2016. De ruwe koersen staan niet in GitHub.
+
+## Ronde 123: nieuwe informatie over goud en BTC zelf
+
+**Waarom.** Ronde 122 liet zien dat voordelen uit andere markten niet blijven. Wat overblijft is informatie die de koers van goud of BTC zelf niet laat zien, en die in dit onderzoek nog nooit is gebruikt. Vier bronnen, allemaal met koersen of tellingen van vóór 2023:
+
+- **A. China-premie op goud.** Hoeveel duurder goud in Shanghai is dan in Londen: slot van het hoofdcontract om 15.00 uur Peking (07.00 UTC), omgerekend met de dollar-yuan van dat moment, tegenover XAUUSD op dezelfde minuut. Signaal = afwijking van het gemiddelde over 60 handelsdagen, gedeeld door de spreiding (zo vallen looptijd en contractwissel grotendeels weg). Positief = Chinezen betalen meer dan normaal. Vanaf 2014. *Buren:* 20 en 120 dagen, en de verandering over 5 dagen.
+- **B. Goudmijnen.** Newmont tegen goud over 20 dagen: lopen mijnen voorop, dan is de trend gezond. Vanaf 2016. *Buren:* 10 en 60 dagen.
+- **C. Breedte van de cryptomarkt.** Deel van ruim twintig munten dat boven zijn gemiddelde van 20 dagen staat; signaal aan bij minstens de helft. *Buren:* 10 en 50 dagen, en ETH sterker dan BTC over 20 dagen.
+- **D. Bitcoins van en naar beurzen** (CoinMetrics, open deel). Netto eruit over 7 dagen = mensen bewaren in plaats van verkopen. *Buren:* 14 en 30 dagen. Let op: de beurs-adressen worden achteraf bijgewerkt, dus de oude waarden weten iets meer dan je toen kon weten.
+
+**Toets, vastgelegd vóór de uitkomst.** Op alle eigen trades van 1.3 bij FTMO-kosten: goudtrend en Azië voor A en B, BTC-trend voor C en D. Het signaal is altijd van de dag ervoor (A: van 07.00 UTC, bruikbaar vanaf 08.00 UTC). Gemeten wordt het verschil in winst per trade (in R) tussen signaal aan en signaal uit.
+- **Eis:** hoofdversie minstens +0,10R verschil in béíde helften (goud 2014–2018 en 2019–2022, mijnen 2016–2018 en 2019–2022, BTC 2018–2020 en 2021–2022), kans op toeval hoogstens 2,5% over de hele oude periode (2.000 keer hetzelfde signaal op een andere plek in de tijd geschoven, minstens 60 dagen), en minstens de helft van de buren positief in beide helften.
+- **A ook los:** goud kopen zolang de premie boven normaal is (1% beweging per dag, FTMO-kosten en nachtrente). Eis: Sharpe minstens 0,5 in beide helften.
+- **Daarna als rekening** op 2018–2022: trades zonder signaal overslaan, minstens 402 van 1.830 en hoogstens 2 procentpunt meer kwijt, buren boven 372. Dan één keer 2023–2026 met de vaste eisen (som minstens 1.423, geen jaar per meting meer dan 9 lager, zwakste jaar bij FTMO niet onder 65).
+- Zes hoofdtoetsen (A en B elk op twee onderdelen), dus ongeveer 15% kans dat er toevallig één door de eerste stap komt; daarom de twee stappen erna.
