@@ -19,7 +19,8 @@ function leer(X,{L=1,D=90,later=0,H=365}={}){const S=[0,1].map(s=>X.filter(x=>x.
  if(later)Object.assign(u,{later,H,g1:kaal(lang.f1).slice(0,H-D),g2:kaal(lang.f2).slice(0,H-D)});return u}
 function stuur(bestand){const P=JSON.parse(fs.readFileSync(bestand,'utf8'));return ({eq,target,left,s,el})=>{const na=P.later&&el>=P.D,A=na?(target===5?P.g2:P.g1):target===5?P.f2:P.f1,n=nE(target===5?5:10),d=Math.max(0,Math.min(A.length-1,Math.ceil(P.later?(na?P.H:P.D)-el:left)-1));const i=Math.max(1,Math.min(n-2,Math.round((eq-90)/P.ST)));return P.F[A[d][s][i]]}}
 // Vuistregel die de geleerde tabel in gewone stappen navolgt. b = basis, w1/w2 = wachten buiten vorm zolang er meer dagen over zijn (fase 1/2), doel=false zet het gas terug vlak voor het doel uit, v = vloer zoveel punten hoger (daaronder 0,05 om te kunnen herstellen).
-const regel=({b=.75,w1=60,w2=30,doel=true,v=0}={})=>({eq,target,left,s})=>{if(!s&&left>(target===5?w2:w1))return 0;const x=eq-v;let f=x<91?(v?.05:0):x<92?.1:x<93?.25:x<94?.5:b;const rest=100+target-eq;if(doel)f=Math.min(f,rest<1?.25:rest<2.5?.5:b);return f};
+// Ronde 128: uv = risico buiten vorm zodra het wachten voorbij is (1 = zoals in vorm).
+const regel=({b=.75,w1=60,w2=30,doel=true,v=0,uv=1}={})=>({eq,target,left,s})=>{if(!s&&left>(target===5?w2:w1))return 0;const x=eq-v;let f=x<91?(v?.05:0):x<92?.1:x<93?.25:x<94?.5:b;if(!s)f*=uv;const rest=100+target-eq;if(doel)f=Math.min(f,rest<1?.25:rest<2.5?.5:b);return f};
 // B: per kanaallengte één eenheid, eigen naam zodat ze elkaar niet tellen als bijkoop.
 const snelheden=(Ns,tag,p={})=>Ns.map(N=>donH({N,X:24,sk:3,U:1,step:1,tf:0,both:false,tag:tag+N,...p}));
 module.exports={dagen,leer,stuur,regel,snelheden};
