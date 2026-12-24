@@ -198,3 +198,38 @@ Allebei halen ze de eis en geen buur zakt onder 372. Dus nu voor A en G elk éé
 +++++++++++++-++++++++++++++++ +++++++++++++++++++++++---+++- -+++++-+++++++++++++++++++++++ +++++++++------------+++++++++
 +++++
 ```
+
+### Nagekomen op ronde 123: het beurssignaal valt af (24 december 2026)
+
+Cas zei ja tegen een aparte tactiek in het kantoor. Bij de laatste controle vóór het bouwen bleek de bron live niet te gebruiken. **Er is niets gebouwd.**
+
+- **Wanneer is elk cijfer berekend?** De bron geeft dat per dag mee (velden `…-status-time`). Alles van vóór 10 april 2026 is in april 2026 opnieuw berekend. Pas vanaf 10 april staan er de cijfers zoals ze toen bekend waren, op 11 tot en met 18 december na (herrekend op 21 december).
+- **De live cijfers bevatten sprongen die geen echte stroom zijn.** Op 10 en 11 december 2026 "vertrok" 8,0% en 6,7% van alle bitcoins op beurzen, en op 16, 17, 18 en 23 december nog eens 2,2 tot 3,8% per dag. De voorraad verschoof op 11 december 294.000 BTC anders dan de stroom. Dat zijn adressen die anders worden ingedeeld. In de herrekende jaren 2023–2025 kwam een dag met meer dan 1% maar twee keer voor, sinds 10 april 2026 zeven keer. Zo'n sprong zet het signaal een week lang vast.
+- **Met de cijfers zoals ze toen bekend waren** (vanaf 19 april 2026, als de zeven dagen vol zijn):
+
+| Vanaf 19 april 2026 | 1.3 Plus | Beurssignaal (D2) |
+|---|---|---|
+| Geslaagd binnen 90 dagen (108 starts, FTMO-kosten) | 56 (52%) | 53 (49%) |
+| BTC-trades met uitstroom | | 65 trades, −0,63R per trade |
+| BTC-trades zonder uitstroom (overgeslagen) | | 26 trades, +2,29R per trade |
+
+- Eerlijk erbij: dat zijn maar 27 weken, en één uitbraak (17 augustus, drie eenheden, samen +77R) bepaalt het verschil. Los daarvan is het signaal er niet beter dan toeval. Dagen met een sprong weglaten verandert niets.
+- **De helft van de winst was gewoon meer risico.** BTC op 0,90% zónder signaal haalt 81/80/133/72 (366 van 732), 1.3 Plus 341 en D2 389. Op de oude jaren doet meer risico alleen niets (177 tegen 182).
+- **Oordeel:** de test van ronde 123 gebruikte cijfers die je toen niet had. D2 valt af, de controle van eind maart 2027 vervalt. Niet opnieuw proberen met cijfers die op beurs-adressen berusten (`FlowInEx…`, `FlowOutEx…`, `SplyEx…`), tenzij er een reeks is zoals die op de dag zelf bekend was.
+
+## Ronde 124: informatie die achteraf niet verandert
+
+**Waarom.** Ronde 123 liep stuk op cijfers die later worden aangepast. Deze ronde gebruikt alleen bronnen waarvan de waarde van een dag vastligt: wat er in het bitcoin-netwerk zelf staat, wat handelaren met hefboom aan elkaar betalen, en rentebesluiten van centrale banken. Geen daarvan is hier eerder gebruikt (wel MVRV, rekenkracht, long/short-verhouding en de rente op obligaties).
+
+- **G. Nieuw geld in bitcoin.** Marktwaarde gedeeld door MVRV = wat alle bezitters samen voor hun munten betaald hebben. Groeit dat over 7 dagen sneller dan gemiddeld over 90 dagen, dan komt er nieuw geld bij. *Buren:* 3 en 14 dagen, en gewoon groter dan nul.
+- **H. Nieuwe houders.** Aantal adressen met een saldo, zelfde maat. *Buren:* 14 dagen tegen 90, en 7 dagen tegen 30.
+- **N. Drukte op het netwerk.** Actieve adressen, 7 dagen tegen 90 dagen. *Buren:* 14 dagen, aantal overboekingen, en betaalde kosten.
+- **F. Hefboom.** Wat kopers van bitcoin-futures (Binance) elke acht uur aan verkopers betalen. Veel = iedereen zit al met geleend geld in de markt. Signaal aan als het gemiddelde van 3 dagen onder de middelste waarde van 90 dagen ligt (Schmeling, Schrimpf en Todorov, 2023: na hoge hefboomkosten volgen vaker dalingen). *Buren:* 1 en 7 dagen, en gewoon onder 0,01%.
+- **R. Rente wereldwijd, voor goud.** Zeventien centrale banken (BIS): meer verlagingen dan verhogingen in 90 dagen. *Buren:* 180 dagen, en alleen Amerika, eurozone, Japan en Engeland.
+
+**Toets, vastgelegd vóór de uitkomst.** Zelfde toets als in ronde 123: verschil in R per trade tussen signaal aan en uit, 2.000 keer verschoven in de tijd voor de kans op toeval. Netwerkcijfers tellen pas twee dagen na de dag zelf, de futures een uur na de betaling, rentebesluiten de volgende dag.
+- **Meer jaren voor G, H en N.** Voor 2014 tot en met 2017 dezelfde BTC-regel op uurslotkoersen van Kraken (binnen het uur in vier gelijke stappen, want hoog en laag ontbreken). Die benadering telt alleen als hij op 2018–2022 ongeveer hetzelfde doet als de echte koersen.
+- **Eis:** hoofdversie minstens +0,10R in elk deel (G, H, N: 2014–2017, 2018–2020 en 2021–2022; F: 2020 tot en met juni 2021 en daarna tot en met 2022; R: 2007–2014 en 2015–2022), kans op toeval hoogstens 2,5%, en minstens de helft van de buren positief in elk deel.
+- **Daarna als rekening** op 2018–2022, zoals ronde 123: overslaan zonder signaal, en hetzelfde met 0,90% per BTC-trade. Minstens 402 van 1.830 (1.3 Plus 372), hoogstens 2 procentpunt meer kwijt, buren gemiddeld boven 372.
+- **Dan één keer 2023–2026**, alleen op MT5 (FTMO, eigen broker, extra glijden): som minstens 1.104 van 2.196 (1.3 Plus 1.064), geen jaar per meting meer dan 9 lager, zwakste FTMO-jaar minstens 65, en beter dan alleen maar meer BTC-risico.
+- Vijf hoofdtoetsen, dus ongeveer 12% kans dat er toevallig één door de eerste stap komt.
