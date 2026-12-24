@@ -341,3 +341,17 @@ Twee bezwaren tegen het volledige plan: het verhoogt het risico als de tijd opra
 Voor goud alleen zegt de vorm dus niets aantoonbaars. Dat "uit vorm" in het hele pakket wel telt, komt van bitcoin en van goud en bitcoin samen, en rust alleen op 2018–2026.
 
 **Vervolg E2, vastgelegd vóór de uitkomst:** dezelfde vraag op markten die niets met 1.3 te maken hebben. Dagresultaten van de BTC-regel van 1.3 (96 uur in, 24 uit) uit ronde 112 op alle markten behalve goud en bitcoin, koop en verkoop samen, hoge kosten, 2007–2026. Per markt een eigen resultaatlijn met hetzelfde filter. Maat: gemiddeld dagresultaat in vorm min uit vorm, per markt gedeeld door de eigen spreiding, daarna per dag gemiddeld over de markten. Toeval met blokken van een maand. Eis: in vorm beter met een kans op toeval van hoogstens 5%. Slaagt dit, dan is het beeld gemengd en niet bevestigd, want E is gezakt.
+
+**Uitkomst E2: ook niet bevestigd.** 32 andere markten, 240 maanden: in vorm −49,0 en uit vorm −44,4 duizendste spreiding per dag, verschil −4,6 (95% tussen −18,9 en +9,0), kans dat het niet beter is **75%** (eis 5%). In 10 van de 32 markten was in vorm beter. Ter vergelijking, niet in de eis: de rustige regel op dezelfde markten juist andersom (uit vorm beter, 99,9%), BTC alleen 2017–2026 ook andersom (92%), goud alleen 29%.
+
+**Waar het verschil in het pakket vandaan komt** (losse trades naar de vorm van het hele pakket, som van R keer gewicht):
+
+| Onderdeel | 2018–2022 in vorm | uit vorm | 2023–2026 in vorm | uit vorm |
+|---|---|---|---|---|
+| Goudtrend | +19% | +8% | +157% | +80% |
+| Azië | +37% | **−115%** | +56% | +25% |
+| BTC-trend | +49% | +91% | +142% | **−10%** |
+
+In 2018–2022 komt het hele verschil van Azië (vooral 2022), in 2023–2026 van bitcoin. Telkens een ander onderdeel, dus geen vaste oorzaak. **"Uit vorm niet handelen" is daarmee niet betrouwbaar genoeg om op te bouwen.** Het helpt op 2018–2026, maar de twee controles daarbuiten (goud 2007–2017 en 32 andere markten) vinden niets. Hetzelfde geldt voor het berekende plan, dat er zwaar op leunt. De winst van een tweede challenge zelf (deel A) hangt er niet van af.
+
+**Vervolg F, vastgelegd vóór de uitkomst: hele lots en de grootte van de rekening.** Bij de goudprijs van 2026 is het kleinste lot (1 ounce) op 10.000 dollar al ongeveer 0,6 tot 0,9% risico. De rem kan dan niet meer kleiner handelen. Al gezien: 1.3 Plus met één challenge haalt met hele lots op 10.000 dollar 64,8% (2026 maar 72/59/67 van 183) tegen 69,6% zonder afronden. Voor 90 dagen maakte de rekeninggrootte niet uit (ronde 124), voor een half jaar dus misschien wel. Meten bij FTMO-kosten, 2023–2026, 183 starts: 1.3 Plus met één challenge, P>60d>P, S>geen>P en de keuze van D, op 10.000, 25.000, 50.000 en 100.000 dollar, met orders op de momenten van het kantoor. Op 10.000 ook de oude jaren. Dit kiest niets, het zegt alleen welke rekening past en hoeveel er in de praktijk overblijft.
