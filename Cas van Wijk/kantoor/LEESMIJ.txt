@@ -38,6 +38,21 @@ A. OP JE EIGEN PC ZETTEN
 6. Zet Algo Trading aan. Linksboven in de grafiek staat dan "Handelt op
    demo" met je nummer. Staat er iets anders, dan is dat de reden.
 
+EXACT ZO MOET HIJ STAAN (tabblad Invoer, op een demo als oefen-challenge)
+Dit zijn de geteste instellingen. Alleen het rekeningnummer vul je zelf in.
+  DemoRekening   het nummer van je demo
+  BeginFase      1       (eerst +10%, daarna vanzelf fase 2 met +5%)
+  StartSaldo     0       (hij neemt het saldo vlak voor zijn eerste trade)
+  TelVanaf       0       (alleen invullen als je opnieuw begint)
+  GoudNaam       leeg
+  BitcoinNaam    leeg
+  Meldingen      true
+  NieuweNa       60      (0 bij je tweede challenge)
+  Magic          27120000
+MT5 toont soms de uitleg in plaats van deze namen; de volgorde is gelijk.
+Risico, stops, rem en filter zitten vast in de robot. Daar hoef je niets
+voor in te stellen. De demo zelf: 10.000 dollar, hefboom 1:100, hedging.
+
 B. DAG EN NACHT OP DE VPS VAN METATRADER
 1. Sluit alle andere grafieken, want alles wat open staat gaat mee.
 2. Klik in de Navigator met rechts op je demo en kies Virtuele server

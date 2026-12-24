@@ -113,3 +113,33 @@ Nodig was +3 punten; het is +1,6, en 2021 zakt 5 tot 7 punten (grens 5). De cont
 Met een veilige rem is hij slechter, met een ruime rem is hij bij twee of drie challenges hoogstens 5,5 punten beter, maar dan ben je 5 tot 15 keer op de 100 alles kwijt in plaats van bijna nooit (eis: hoogstens 2 punten vaker). Geen versie haalt de eisen, dus geen controle op 2023–2026.
 
 **Besluit van ronde 131.** 1.3 Plus en de robot blijven zoals ze zijn. Eén mogelijkheid om aan Cas voor te leggen: hoogstens twee keer opnieuw beginnen in plaats van één keer (82% → 86%, gemiddeld 1,7 in plaats van 1,5 challenges, zwakste jaren 79%). In de robot hoeft daarvoor niets te veranderen: `NieuweNa` ook bij de tweede op 60 laten en pas bij de derde op 0 zetten. Eén vraag voor de klantenservice van FTMO: een challenge zonder rente per nacht (+3 tot 7 punten). 85% in élk jaar binnen een half jaar is niet gehaald.
+
+## Ronde 132: gaat de robot bij een echte challenge net zo als in de test? (Claude, 24 december 2026)
+
+**Waarom.** Cas wil precies weten hoe de robot moet staan voor de challenge, en daarna weer verder. Bij het nalopen bleken twee dingen anders te zijn dan in de test. (1) FTMO geeft voor fase 2 een nieuwe rekening van weer 10.000 dollar. De robot is altijd op één rekening nagespeeld, dus met ongeveer 11.000 in fase 2. Met hele lots kan dat uitmaken. (2) De regels van 30 dagen (voorwaarden 13.2.3) zijn nooit gemeten.
+
+**Plan, vastgelegd vóór de uitkomst** (echte robotcode 1.01, FTMO-kosten, 10.000 dollar, 180 dagen, 183 starts, na 60 dagen onder de start opnieuw, hoogstens twee en hoogstens drie; 2023–2026 en apart 2018–2022)
+- **A. Fase 2 op een eigen rekening:** `apart=1` begint na fase 1 een nieuwe rekening van 10.000 met `BeginFase=2`. Scheelt het samen meer dan 2 punten, dan worden dit de cijfers die ik voortaan noem, ook als ze lager zijn.
+- **B. Regels van 30 dagen:** per challenge de langste tijd tussen twee geopende trades (ook van start tot eerste en van laatste tot eind) en het langste aantal dagen achter elkaar dat het vermogen om middernacht 8% of meer onder de start staat. Daarna streng geteld met `dertig=1`: gaat een van de twee over de 30 dagen, dan is de challenge kwijt en begint de volgende.
+- **C. Alleen als B meer dan 1 punt kost:** een oplossing ontwerpen, met een eigen plan vooraf. Aan de robot zelf verandert niets zonder ja van Cas.
+
+**Uitkomst A en B: de test klopt ook voor een echte challenge.** Fase 2 op een eigen rekening van 10.000 dollar:
+
+| Jaar | Eén rekening, hoogstens drie | Fase 2 apart, hoogstens twee | Fase 2 apart, hoogstens drie |
+|---|---|---|---|
+| 2023 | 145 | 143 | 153 (84%) |
+| 2024 | 145 | 149 | 149 (81%) |
+| 2025 | 183 | 183 | 183 (100%) |
+| 2026 | 153 | 135 | 153 (84%) |
+| **Samen van 732** | **626 (86%)** | **610 (83%)** | **638 (87%)** |
+| 2018–2022 van 915 | 448 (49%) | 409 (45%) | 465 (51%) |
+
+- Met hoogstens twee was het op één rekening 599 (82%). Het verschil is 1,5 tot 1,7 punt, onder de grens van 2: de oude cijfers blijven staan en zijn eerder iets te laag dan te hoog. Alles kwijt 0 van 732.
+- **30 dagen zonder trade** komt niet voor: het langste gat was 9,9 dagen. **30 nachten 8% of meer onder de start** kwam bij 3 van de 732 starts voor (langst 65 nachten) en bij 10 van de 915 in 2018–2022. Streng geteld als kwijt verandert het aantal geslaagde starts niet (638 en 465). C is dus niet nodig.
+- **Let op bij een echte challenge:** de robot gaat na fase 1 vanzelf door met fase 2 op dezelfde rekening. Op een demo is dat goed. Bij FTMO komt er een nieuwe rekening en hoort hij daar met `BeginFase=2` te staan, en moet hij van de oude rekening af.
+
+**Vervolg D, vastgelegd vóór de uitkomst: fase 2 vast? Laten doorlopen en er een nieuwe naast.** In ronde 131 F stopte de oude rekening; van die rekeningen had 37% het alsnog gehaald. Nu loopt hij door en telt de start als een van de twee het haalt. Zelfde regel in fase 1 (60 dagen onder 100, oude stopt), hoogstens drie challenges samen. Fase 2: vanaf dag 45, 60 of 75 onder 100, 97 of 95 een nieuwe ernaast; hoofdversie 60 dagen onder 97. Paden, 180 dagen. *Eis:* tegenover hoogstens drie zonder deze regel minstens 3 punten beter op 2023–2026 én op 2018–2022, zwakste FTMO-jaar niet lager, alle negen beter. Zelfs dan alleen een voorstel: twee rekeningen tegelijk heeft nog geen ja van Cas.
+
+**Uitkomst D: helpt een beetje, te weinig. Afgewezen.** Hoogstens drie challenges, 60 dagen onder 97: 83,7 → 85,3% en 52,6 → 54,2% (+1,6 en +1,6, eis 3), FTMO 142/138/183/150 → 150/142/183/150, 1,73 → 1,87 gekocht. Alle negen versies geven +1,4 tot +1,6 en +1,6 tot +2,5; met hoogstens twee +1,2 tot +1,5 en +0,1 tot +0,7. Narekenen: `python3 -B mini/opnieuw.py vast <map met paden>`; A en B met `sim starten … tweede=60 hoogstens=3 apart=1 dertig=1`.
+
+**Besluit van ronde 132.** Aan 1.3 Plus en de robot verandert niets. De standaardinstellingen zijn precies de geteste; ze staan nu ook als lijst in `../kantoor/LEESMIJ.txt`.

@@ -1,5 +1,5 @@
 # Ronde 131: opnieuw beginnen met meer dan twee challenges, op een slimmer moment, ook in fase 2, of met goud en bitcoin op eigen rekeningen.
-# python3 -B mini/opnieuw.py <stap> <map met paden> [map met paden G en B, of van de 1-Step]     stap: meer, naast, moment, grens, fase2, over, tussen, eenstap, los
+# python3 -B mini/opnieuw.py <stap> <map met paden> [map met paden G en B, of van de 1-Step]     stap: meer, naast, moment, grens, fase2, over, tussen, eenstap, vast (ronde 132), los
 # Paden: zie ronde 130 F ("D":180, "pad":true, "kijk":1, hele lots), bestanden <map>/<meting>/P.json (naast ook S.json). G en B met "goldOnly":"M15" en met "tw":0,"aw":0,"bw":0.72.
 import sys, json, random
 from pathlib import Path
@@ -136,10 +136,37 @@ def eenstap(M, D):
         for K in (1, 2, 3): tel(f'{n}, hoogstens {K}', keer(E, K, een=True), E)
 
 
+def ernaast(B, d0, e, K, N, G):
+    """Ronde 132 D: zoals start, maar vast in fase 2 (vanaf dag N onder G) = de oude laten doorlopen en er een nieuwe naast. Geeft (gelukt, gekocht)."""
+    if d0 >= e: return False, 0
+    f = B.d[d0][0]
+    weg = next((d0 + i for i, v in f[-2] if i >= 60 and d0 + i < e and v < 100), None) if K > 1 else None
+    if weg is None and f[0] < 0 and f[1] < e * DAG: weg = int(f[1] // DAG) + 1
+    if weg is not None:
+        if K < 2: return False, 1
+        ok, n = ernaast(B, weg, e, K - 1, N, G); return ok, n + 1
+    if not (f[0] == 1 and f[1] < e * DAG): return False, 1
+    t = int(f[2] // DAG) + 1 + WACHT
+    if t >= e: return False, 1
+    g = B.d[t][1]; ok = g[0] == 1 and g[1] < e * DAG
+    weg = next((t + i for i, v in g[-2] if i >= N and t + i < e and v < G), None) if K > 1 and N else None
+    if weg is None and K > 1 and g[0] < 0 and g[1] < e * DAG: weg = int(g[1] // DAG) + 1
+    if weg is None: return ok, 1
+    ok2, n = ernaast(B, weg, e, K - 1, N, G); return ok or ok2, n + 1
+
+
+def vast(M):
+    P = lees(M, 'P'); f = lambda K, N, G: lambda m, d: (lambda u: (u[0], u[1], 0))(ernaast(P[m], d, d + H, K, N, G))
+    for K in (2, 3):
+        tel(f'hoogstens {K}, zonder', f(K, 0, 0), P)
+        for N in (45, 60, 75):
+            for G in (100, 97, 95): tel(f'hoogstens {K}, na {N} onder {G}', f(K, N, G), P)
+
+
 def los(M, D):
     P, G, B = lees(M, 'P'), lees(D, 'G'), lees(D, 'B')
     for n, F in (('P, hoogstens 2', [keer(P, 2)]), ('G', [keer(G, 1)]), ('B', [keer(B, 1)]), ('G naast B', [keer(G, 1), keer(B, 1)]), ('G naast B, elk hoogstens 2', [keer(G, 2), keer(B, 2)]), ('P, hoogstens 2, naast G', [keer(P, 2), keer(G, 1)]), ('P, hoogstens 2, naast B', [keer(P, 2), keer(B, 1)])): tel(n, samen(*F), P)
 
 
 if __name__ == '__main__':
-    {f.__name__: f for f in (meer, naast, moment, grens, fase2, over, tussen, eenstap, los)}[sys.argv[1]](*sys.argv[2:])
+    {f.__name__: f for f in (meer, naast, moment, grens, fase2, over, tussen, eenstap, vast, los)}[sys.argv[1]](*sys.argv[2:])
