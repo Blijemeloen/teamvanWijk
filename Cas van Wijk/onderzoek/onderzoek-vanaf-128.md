@@ -364,3 +364,15 @@ Voor goud alleen zegt de vorm dus niets aantoonbaars. Dat "uit vorm" in het hele
 In 2018–2022 komt het hele verschil van Azië (vooral 2022), in 2023–2026 van bitcoin. Telkens een ander onderdeel, dus geen vaste oorzaak. **"Uit vorm niet handelen" is daarmee niet betrouwbaar genoeg om op te bouwen.** Het helpt op 2018–2026, maar de twee controles daarbuiten (goud 2007–2017 en 32 andere markten) vinden niets. Hetzelfde geldt voor het berekende plan, dat er zwaar op leunt. De winst van een tweede challenge zelf (deel A) hangt er niet van af.
 
 **Vervolg F, vastgelegd vóór de uitkomst: hele lots en de grootte van de rekening.** Bij de goudprijs van 2026 is het kleinste lot (1 ounce) op 10.000 dollar al ongeveer 0,6 tot 0,9% risico. De rem kan dan niet meer kleiner handelen. Al gezien: 1.3 Plus met één challenge haalt met hele lots op 10.000 dollar 64,8% (2026 maar 72/59/67 van 183) tegen 69,6% zonder afronden. Voor 90 dagen maakte de rekeninggrootte niet uit (zie `onderzoek-vanaf-122.md`), voor een half jaar dus misschien wel. Meten bij FTMO-kosten, 2023–2026, 183 starts: 1.3 Plus met één challenge, P>60d>P, S>geen>P en de keuze van D, op 10.000, 25.000, 50.000 en 100.000 dollar, met orders op de momenten van het kantoor. Op 10.000 ook de oude jaren. Dit kiest niets, het zegt alleen welke rekening past en hoeveel er in de praktijk overblijft.
+
+**Vervolg G, vastgelegd vóór de uitkomst van D: dezelfde kruiscontrole zonder de vormregel.** Omdat E en E2 de vormregel niet bevestigen, telt voor een voorstel aan Cas alleen een versie die er niet op leunt. Uit de 768 versies van D dus alleen die met u = 1 en v = 1 (48 stuks), plus 1.3 Plus zoals hij nu is (filter keer 0,5) als tweede challenge (8 stuks): `1/…@1` en `1.25/…@1` met T = P@0.5, P, R1, V, v0.75, v1 of v1.25. Buren zoals bij D, P@0.5 naast P@1. Eisen zoals deel A, en minstens 2 punten beter dan S>geen>P over negen jaar (64,7%), anders blijft het S>geen>P: daar hoeft niets voor gebouwd te worden.
+
+**Hoeveel tijd is er nodig voor 85% in elk jaar?** (paden van deel A, FTMO-kosten, 183 starts per jaar; 2026 alleen starts die zoveel dagen koersen hebben, bij 300 dagen dus tot begin februari)
+
+| Versie | 180 dagen | 240 | 270 | 300 | 330 | 365 (2023–2025) |
+|---|---|---|---|---|---|---|
+| 1.3 Plus, één challenge | 53/58/83/69% | 65/62/90/59 | 71/62/95/46 | 79/71/98/84 | 85/79/98/100 | 95/83/99 |
+| P>60d>P | 66/73/90/71% | 72/81/97/100 | 78/81/100/100 | 84/84/100/100 | 90/89/100/100 | 98/93/100 |
+| S>geen>P | 67/70/99/72% | 77/70/99/98 | 81/70/99/97 | 85/75/100/100 | 94/83/100/100 | 100/86/100 |
+
+Met een tweede challenge achter de hand duurt het dus ongeveer tien tot elf maanden voor elk jaar 2023–2026 rond de 85% zit; met één challenge ongeveer een jaar. In 2018–2022 komt het er ook na een jaar niet (P>60d>P 51/84/81/22/13%).
