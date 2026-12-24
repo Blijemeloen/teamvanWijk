@@ -26,3 +26,90 @@ Cas zei ja op de vraag of de robot op de telefoon kan zeggen wanneer het tijd is
 - **B. Rente per nacht.** Dezelfde rekening zonder rente op goud en bitcoin, verder FTMO-kosten. Eén vergelijkingssite zegt dat FTMO op verzoek een renteloze rekening geeft, een andere van niet; op de eigen pagina's van FTMO staat er niets over. Scheelt het minstens 3 punten, dan is het een vraag voor de klantenservice waard.
 - **C. Sneller bijkopen.** Nu koopt de trend hoogstens één eenheid per uur. Versie C1: de volgende eenheid mag zodra de koers één ATR48 boven de hoogste instap staat, ook in hetzelfde uur; hoogste aantal, stop, risico per trade en grens per idee blijven gelijk. Echte robotcode met `tweede=60`, goud op 5-minutencandles in vier stapjes, beide volgordes van top en bodem. Eerst 2018–2022: minstens 3 punten beter in beide volgordes samen en in geen jaar meer dan 5 punten slechter. Haalt het dat, dan één controle op 2023–2026 met dezelfde eis, zwakste jaar niet lager en niet vaker kwijt.
 - **Geen van de drie wordt gebouwd** zonder een ja van Cas.
+- Narekenen: `python3 -B mini/opnieuw.py <meer|naast|moment|grens|fase2|over|tussen|eenstap|los> <map met paden>`; paden als in ronde 130 F, voor D met `"goldOnly":"M15"` (G) en `"tw":0,"aw":0,"bw":0.72` (B), voor B met `0 0` als rente in `mini/firma.cjs`, voor H met `"one":true` (rem vanaf de start: ook `"trail":0`). C1 = `../kantoor/TVW-Plus.mq5` zonder `gedaan[deel]>=K[m].uur` en zonder `if(T[i].van>=K[m].uur)return;` in `Trend()`, met `sim starten … fijn=4 tweede=60`.
+
+**Vervolg D, vastgelegd vóór de uitkomst: goud en bitcoin elk op een eigen rekening.** Goud en bitcoin bewegen bijna los van elkaar. In één rekening dempt dat de schommelingen, maar wie twee losse kansen heeft, hoeft er maar één te halen. Rekening G = goudtrend en Azië van 1.3 Plus, rekening B = alleen de bitcointrend met 0,90% per trade in plaats van 0,625%; verder alles gelijk (rem, filter, hele lots op 10.000 dollar). Geteld: G en B naast elkaar, en hetzelfde met de regel van 60 dagen op allebei. Vergelijken bij evenveel gekochte challenges: tegenover 1.3 Plus met hoogstens twee (gemiddeld 1,5) en hoogstens drie (1,7). Alleen interessant als het op 2023–2026 en op 2018–2022 minstens 3 punten beter is dan de versie met hoogstens drie, zonder meer te kopen.
+
+**Vervolg E, vastgelegd vóór de uitkomst: kan het moment van opnieuw beginnen slimmer?** De regel kijkt nu alleen naar de dag en naar boven of onder de start. Paden met hele lots op 10.000 dollar, hoogstens twee challenges, FTMO, eigen broker en extra glijden.
+- *E1 wachten op vorm:* vanaf dag N onder de start pas een nieuwe challenge op de eerste dag dat de tactiek in vorm is (resultaatlijn van gisteren boven haar gemiddelde van 60 dagen, die stand kent de robot al), en uiterlijk op dag M toch. N/M = 60/90 (de versie), buren 45/75, 45/90, 60/75, 60/120, 75/105. De oude challenge loopt zo lang door.
+- *E2 de draai:* vanaf dag 30 onder de start een nieuwe zodra de vorm van uit naar in draait, uiterlijk op dag 75; buren 20/75, 30/60, 30/90.
+- *Eis:* minstens 3 punten beter dan de regel van 60 dagen op 2023–2026 én op 2018–2022, zwakste FTMO-jaar niet lager, en alle buren niet slechter dan die regel.
+- *E3 bovengrens:* de grens waaronder je stopt mag per dag anders zijn (knopen op dag 20, 40, 60, 90 en 120, elk tussen 90 en 108, met rechte lijnen ertussen), achteraf gekozen op alle negen jaren samen. Levert zelfs dat hoogstens 3 punten op, dan valt er met het moment niets meer te winnen en is dit punt afgesloten.
+
+**Vervolg F, vastgelegd vóór de uitkomst: ook in fase 2 opnieuw beginnen.** Waar zitten de missers die overblijven bij hoogstens drie challenges na 60 dagen (FTMO-kosten)? In 2023 29 van de 41 en in 2024 33 van de 45 in fase 2, meestal van de eerste of tweede challenge, met een stand rond 93 tot 95. De eerste fase was dan snel gehaald, daarna zakte de rekening en staat het risico door de rem bijna op nul. De regel keek tot nu toe alleen naar fase 1; in fase 2 stoppen is nooit gemeten (rondes 107, 115 en 130 alleen fase 1).
+- *Versies:* staat fase 2 vanaf dag N2 (geteld vanaf de eerste dag van fase 2) onder stand G2, dan een nieuwe challenge vanaf fase 1. N2 = 30, 45, 60, 75, 90 en G2 = 100, 98, 97, 96, 95, 94. Fase 1 blijft 60 dagen onder 100. Apart voor hoogstens twee en hoogstens drie challenges, 180 dagen, hele lots op 10.000 dollar, drie en twee metingen.
+- *Eerst de eenvoudigste:* precies dezelfde regel als in fase 1 (60 dagen, onder 100). Pas als die de eis niet haalt telt de eerlijke keuze: per testjaar de beste op de andere jaren zonder het jaar ervoor en erna, gemiddeld met de buren in N2 en G2.
+- *Eis:* tegenover dezelfde regel zonder fase 2 en met evenveel challenges minstens 3 punten beter op 2023–2026 én op 2018–2022, geen jaar per meting meer dan 5 punten lager, zwakste FTMO-jaar niet lager, niet vaker alles kwijt. Alle directe buren ook beter.
+- *Haalt het de eis:* dan narekenen met de echte robotcode, beide volgordes van top en bodem, en het aantal gekochte challenges erbij melden.
+
+**Uitkomst A: een derde challenge helpt een beetje, 85% in elk jaar komt er niet van** (hele lots op 10.000 dollar, geslaagd binnen 180 dagen)
+
+| Regel | FTMO 2023/24/25/26 | 2023–2026, drie metingen | 2018–2022 | Gekocht |
+|---|---|---|---|---|
+| Eén challenge | 60/59/98/39% | 64,8% | 34,5% | 1,00 |
+| Hoogstens twee, na 60 dagen (nu) | 73/74/100/72% | 79,7% | 48,0% | 1,51 |
+| **Hoogstens drie, na 60 dagen** | **78/75/100/82%** | **83,7%** | **52,6%** | 1,73 |
+| Buur 45 dagen, twee → drie | 70/72/100/68 → 72/75/100/74 | 77,2 → 81,2% | 46,6 → 52,3% | 1,55 → 1,86 |
+| Buur 75 dagen, twee → drie | 72/74/100/80 → 78/75/100/84 | 81,8 → 84,4% | 48,2 → 51,1% | 1,45 → 1,59 |
+| Buur 90 dagen, twee → drie | 70/75/100/74, gelijk | 80,6 → 80,6% | 46,9 → 47,0% | 1,40 |
+| A1 plafond: onbeperkt, achteraf de beste dag | 96/86/100/91% | 94,3% | 84,6% | – |
+
+- Drie is op alle metingen +4,0 (nieuw) en +4,6 punten (oud), nooit alles kwijt. Ook op 25.000 (79,8 → 83,5%), 50.000 (76,9 → 81,7%) en 100.000 dollar (80,6 → 84,3%). Eén eis is op de letter niet gehaald: bij de buur van 90 dagen is drie gelijk aan twee, omdat er dan in een half jaar geen tijd meer is voor een derde. Te noemen aan Cas als mogelijkheid, met die kanttekening. Meer dan drie kan met 60 dagen niet binnen een half jaar.
+- Het plafond ligt in elk jaar van 2023–2026 op 86% of hoger. Het doel is met opnieuw beginnen dus niet onmogelijk, maar vraagt achteraf de beste dag kennen.
+- A3, twee rekeningen tegelijk vanaf dag 0: 1.3 Plus naast de snelle versie 67,9% (2,0 gekocht); 1.3 Plus met 60 dagen naast snel-en-na-verlies-weer-snel 86,4% (FTMO 92/81/100/72%), maar daar zijn 3,05 challenges voor nodig en 2026 blijft 72%.
+- **FTMO:** het aantal rekeningen is vrij, samen hoogstens $400.000. De blog over gokken noemt "account rolling" (veel challenges kopen om er roekeloos op te kunnen handelen) en iemand die steeds rekeningen na elkaar koopt. Een nieuwe challenge met gewoon risico staat er niet als verboden, maar een harde grens in aantal staat er ook niet.
+
+**A nagerekend met de echte robotcode** (1.01, op 10.000 dollar, FTMO-kosten, 183 starts per jaar, regel van 60 dagen, ongunstige volgorde van top en bodem; `sim starten … tweede=60 hoogstens=3`):
+
+| Jaar | Hoogstens twee | Hoogstens drie | Percentage | Gekocht |
+|---|---|---|---|---|
+| 2023 | 137 | 145 | 75% → 79% | 1,64 |
+| 2024 | 145 | 145 | 79% → 79% | 1,67 |
+| 2025 | 183 | 183 | 100% | 1,21 |
+| 2026 | 134 | 153 | 73% → 84% | 2,27 |
+| **Samen** | **599 van 732** | **626 van 732** | **82% → 86%** | **1,70** |
+| 2018–2022 | 75/117/140/63/2 = 397 | 96/127/142/81/2 = 448 van 915 | 43% → 49% | 2,03 |
+
+Alles kwijt: 0 van 732 en 0 van 915. Wie slaagt, is daar in het midden 73 dagen mee bezig; binnen 90 / 120 / 150 / 180 dagen is 52 / 64 / 77 / 86% klaar. In 2023 en 2024 zitten 26 van de 38 missers na een half jaar nog in fase 2. Het is ongeveer dezelfde winst als met de paden (+3,7 en +5,6 punten), en ook hier halen 2023 en 2024 de 85% niet. Precies volgens het eigen bericht van de robot, met de nieuwe challenge een dag later (`volg=1 hoogstens=3`): 145/144/183/153 = 625 van 732, tegen 601 met hoogstens twee. De proefbank na de kleine aanpassing in `sim.cpp`: 26 goed, 0 fout.
+
+**Uitkomst B: zonder rente per nacht scheelt 3 tot 7 punten.** Hoogstens twee challenges na 60 dagen: FTMO 133/135/183/132 → 147/148/183/131 (79,6 → 83,2%), extra glijden 79,4 → 82,4%, 2018–2022 46,8 → 53,7%. Eén challenge 64,1 → 69,0%. Alleen goud zonder rente +2,6 punten, alleen bitcoin +1,3. Het zwakste jaar 2026 verandert niet. Boven de eis van 3 punten, dus een vraag aan de klantenservice van FTMO waard: *kan ik een challenge zonder swap krijgen, en wat kost dat?* Op hun eigen pagina's staat er niets over, dus reken er niet op.
+
+**Uitkomst D: goud en bitcoin op aparte rekeningen is slechter. Afgewezen.** G naast B haalt 61,2% met twee challenges, en 76,0% met 3,27 (elk hoogstens twee), tegen 79,7% met 1,51 voor 1.3 Plus. Alleen goud 53,4%, alleen bitcoin met 0,90% 15,7% (2025 en 2026 allebei 0%). Samen op één rekening werken ze dus beter dan los. Ook na 60 dagen overstappen op alleen goud (75,0%) of alleen bitcoin (49,3%) is slechter.
+
+**Uitkomst E: het moment slimmer kiezen helpt niet. Afgewezen en afgesloten.** E1 60/90: 81,0% en 49,8% (+1,3 en +1,8 punten), de buren +0,4 tot +2,2 en +1,2 tot +4,3; E2 30/75: 81,5% en 50,5%, buren −0,5 tot +1,0. De eis was +3 op allebei. E3: zelfs de stopgrens die achteraf op alle jaren het beste is, haalt 80,6% en 49,0%; alleen op 2023–2026 gekozen 81,9%. Er valt met het moment hoogstens een of twee punten te winnen.
+
+**Uitkomst F: ook in fase 2 opnieuw beginnen helpt te weinig. Afgewezen.** Dezelfde regel in fase 2 (60 dagen onder 100): hoogstens twee 80,4% en 47,5% (+0,7 en −0,5), hoogstens drie 84,4% en 53,7% (+0,7 en +1,1). Van alle 60 versies is de beste +2,1 en die verliest 2,0 op de oude jaren; geen enkele haalt +3 op allebei, dus een kruiscontrole heeft geen zin. Waarom zo weinig: het gaat maar om 10% van de starts (oud 25%), en daarvan haalt 37% (33%) het ook door gewoon door te gaan, tegen 52% (39%) met een nieuwe challenge. Er zijn dan in het midden nog 104 (75) dagen over.
+
+**Alles bij elkaar, alleen om te zien hoever het komt:** hoogstens drie challenges, na 75 dagen, ook in fase 2 en zonder rente: FTMO 87/84/100/83% (88%), 2018–2022 57%. Met rente 83/77/100/84% (86%). Zelfs dan net geen 85% in elk jaar, en het is op dezelfde jaren samengesteld.
+
+**Uitkomst C: sneller bijkopen binnen het uur is te weinig beter. Afgewezen.** Echte robotcode met en zonder C1, regel van 60 dagen, goud op 5-minutencandles in vier stapjes, 183 starts, 180 dagen, 2018–2022:
+
+| Volgorde van top en bodem | Robot nu 2018/19/20/21/22 | C1 | Percentage |
+|---|---|---|---|
+| Ongunstig | 76/115/140/65/2 = 398 | 68/143/149/55/4 = 419 | 43,5% → 45,8% |
+| Andersom | 57/146/146/65/2 = 416 | 74/143/151/52/4 = 424 | 45,5% → 46,3% |
+| Samen | 814 van 1.830 | 843 van 1.830 | 44,5% → 46,1% |
+
+Nodig was +3 punten; het is +1,6, en 2021 zakt 5 tot 7 punten (grens 5). De controle op 2023–2026 is dus niet gedaan. Kwijt 6 → 4 van 1.830, eigen controles 0 fouten.
+
+**Vervolg G, vastgelegd vóór de uitkomst: langer wachten tussen fase 1 en fase 2.** Fase 1 wordt vaak gehaald aan het eind van een sterke trend, en fase 2 begint nu 2 dagen later. FTMO geeft geen tijdslimiet, dus je mag wachten. *G1:* 5, 9, 16, 23 of 30 dagen in plaats van 2. *G2:* pas beginnen als de tactiek in vorm is, hoogstens 14 of 30 dagen later. Hoogstens twee en hoogstens drie challenges, zelfde paden, zelfde eis (+3 punten op 2023–2026 én op 2018–2022, zwakste FTMO-jaar niet lager).
+
+**Uitkomst G: wachten tussen de fases maakt het slechter. Afgewezen.** Hoogstens twee challenges, 2 / 5 / 9 / 16 / 23 / 30 dagen ertussen: 79,7 / 79,9 / 73,9 / 65,3 / 62,7 / 49,3% (2023–2026) en 48,0 / 44,2 / 46,2 / 44,6 / 38,3 / 40,4% (2018–2022). G2 verandert niets: na het halen van fase 1 is de tactiek altijd al in vorm. Praktisch: begin fase 2 zodra FTMO hem opent.
+
+**Vervolg H, vastgelegd vóór de uitkomst: de FTMO 1-Step over een half jaar, met opnieuw beginnen.** Ronde 119 wees de 1-Step af voor 90 dagen (evenveel geslaagd als de 2-Step bij een gelijke kans op verlies). Over een half jaar met een tweede of derde poging is hij nooit gemeten, en één fase van 10% kost minder tijd dan 10% en daarna 5%. Regels als in ronde 119: 3% per dag, 10% vanaf het hoogste saldo om middernacht, beste dag hoogstens 50% van de winst.
+- *Versies:* signalen en filter van 1.3 Plus, risico 1 of 1,25 keer, plafond 2,5 of 4,5%, rem vanaf de start of vanaf het hoogste saldo: 8. Hele lots op 10.000 dollar, na 60 dagen onder de start een nieuwe, hoogstens twee en hoogstens drie.
+- *Kiezen op 2018–2022* (FTMO en eigen broker): de beste met hoogstens 2 punten vaker alles kwijt dan de 2-Step met evenveel challenges, en minstens 3 punten beter. Haalt er geen een dat, dan is het klaar.
+- *Controle, één keer, op 2023–2026* (drie metingen): minstens 3 punten beter dan de 2-Step met evenveel challenges, zwakste FTMO-jaar niet lager.
+- *Slaagt dat,* dan ook meten hoe lang het account daarna leeft onder de strengere regels (die gelden daar ook). Pas daarna noemen aan Cas; de opdracht zelf gaat over de 2-Step.
+
+**Uitkomst H: de 1-Step valt ook over een half jaar af.** 2018–2022, FTMO en eigen broker samen, geslaagd (tussen haakjes: alles kwijt):
+
+| Versie | Eén challenge | Hoogstens twee | Hoogstens drie |
+|---|---|---|---|
+| **2-Step, 1.3 Plus (nu)** | 34,5% (6,1%) | 48,0% (0,1%) | 52,6% (0,0%) |
+| 1-Step, rem vanaf het hoogste saldo, vier versies | 24,5–28,0% (0,4–12,3%) | 35,9–42,0% (0,2–1,8%) | 39,8–46,6% (0,0–0,3%) |
+| 1-Step, rem vanaf de start, vier versies | 24,0–35,8% (25,9–49,1%) | 39,8–50,4% (15,2–28,9%) | 48,2–58,1% (4,8–12,5%) |
+
+Met een veilige rem is hij slechter, met een ruime rem is hij bij twee of drie challenges hoogstens 5,5 punten beter, maar dan ben je 5 tot 15 keer op de 100 alles kwijt in plaats van bijna nooit (eis: hoogstens 2 punten vaker). Geen versie haalt de eisen, dus geen controle op 2023–2026.
+
+**Besluit van ronde 131.** 1.3 Plus en de robot blijven zoals ze zijn. Eén mogelijkheid om aan Cas voor te leggen: hoogstens twee keer opnieuw beginnen in plaats van één keer (82% → 86%, gemiddeld 1,7 in plaats van 1,5 challenges, zwakste jaren 79%). In de robot hoeft daarvoor niets te veranderen: `NieuweNa` ook bij de tweede op 60 laten en pas bij de derde op 0 zetten. Eén vraag voor de klantenservice van FTMO: een challenge zonder rente per nacht (+3 tot 7 punten). 85% in élk jaar binnen een half jaar is niet gehaald.
