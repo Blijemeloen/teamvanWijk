@@ -378,3 +378,25 @@ In 2018–2022 komt het hele verschil van Azië (vooral 2022), in 2023–2026 va
 Met een tweede challenge achter de hand duurt het dus ongeveer tien tot elf maanden voor elk jaar 2023–2026 rond de 85% zit; met één challenge ongeveer een jaar. In 2018–2022 komt het er ook na een jaar niet (P>60d>P 51/84/81/22/13%).
 
 **Vervolg F2, vastgelegd vóór de uitkomst: een andere afrondregel op 10.000 dollar.** Nu rondt het kantoor (en de robot) af op het dichtstbijzijnde lot en neemt het kleinste lot al als de tactiek er een kwart van wilde. Dan is een trade tot vier keer zo groot als bedoeld, juist als de rem hem klein wil hebben. Bij 1.0 is om die reden al een half gekozen (ronde 106). Versies, alleen 1.3 Plus met één challenge en P>60d>P, vijf metingen, 183 starts, 180 dagen: het kleinste lot vanaf een half; naar beneden afronden met het kleinste lot vanaf een kwart of een half; en altijd naar beneden (kleiner dan één lot = geen trade). Voorstel aan Cas alleen als het met één challenge op 2023–2026 minstens 3 punten beter is dan nu, op 2018–2022 niet slechter, geen jaar per meting meer dan 5 punten lager, en niet vaker kwijt. Buur ter controle: de versie ernaast moet ook beter zijn dan nu.
+
+**Uitkomst D: veel hoger, maar het leunt op de vormregel** (kruiscontrole over 768 versies, geslaagd binnen 180 dagen van 183; FTMO/eigen/glijden)
+
+| Testjaar | Keuze op de andere jaren | Uitkomst | 1.3 Plus, één challenge |
+|---|---|---|---|
+| 2018 / 2019 | 1.25/1@0>v0.75@0.25 | 105/104 en 147/147 | 48/49 en 71/91 |
+| 2020 / 2021 | 1.25/1.25@0>V@0.5 | 167/168 en 95/143 | 99/120 en 22/27 |
+| 2022 | 1.25/1.25@0>V@0.25 | 46/43 | 15/18 |
+| 2023 | 1.25/1@0>V@0 | 169/161/167 | 97/123/96 |
+| 2024 / 2025 / 2026 | 1.25/1@0>V@0.25 | 142/145/143, 182/183/182 en 146/140/150 | 107/118/105, 152/179/175 en 127/125/125 |
+
+- Som 2023–2026 **1.910 van 2.196 (87%)** tegen 1.755 in deel A en 1.529 met één challenge; FTMO **92/78/99/80%**. Som 2018–2022 1.165 (64%) tegen 899 en 560. Allebei kwijt 0,4% en 4,3%. Dat laatste is net als in deel A meer dan 2 punten boven 1.3 Plus in de oude jaren (over alles samen +1,8). **85% in elk jaar is niet gehaald**: 2024 78%, 2026 80%. Geen van de 768 versies haalt het; de beste komt op 81% in het zwakste jaar.
+- Elke keuze heeft uit vorm keer 0 in de eerste challenge. Gemiddeld over alle versies: uit vorm 0 / 0,25 / 0,5 / 1 geeft 81,4 / 81,3 / 77,7 / 74,5% (nieuw) en 61,7 / 59,6 / 56,7 / 53,0% (oud). De rest (grootte per fase, soort tweede challenge) scheelt veel minder.
+- Eenvoudigste volgens de regel van tevoren: `1.25/1.25@0>V@0.5`, 87,5% en 63,7%, FTMO 166/149/182/150, allebei kwijt 0,2% en 2,6%. Nog eenvoudiger, 1 tot 2 punten lager en nooit allebei kwijt: **`1.25/1.25@0>P@0.5`, dus S>geen>P waarbij alleen de eerste challenge niet handelt als de tactiek uit vorm is.** 84,8% en 63,7%, FTMO 167/147/183/140, allebei kwijt 0,0% en 0,0%, haalt alle eisen van deel A.
+
+**Uitkomst G: zonder de vormregel wordt het niet beter dan S>geen>P.** Kruiscontrole 74,4% en 44,5%, 2026 zakt 22 starts, dus afgewezen. S>geen>P (80,5% en 45,7%) blijft de beste zonder vormregel. V, R1 of vast risico in de tweede challenge verliest zonder vormregel te vaak allebei (tot 34% in 2018–2022).
+
+**Alles hangt dus aan één vraag: is de vormregel echt?** Op het pakket zelf is het verschil per dag in vorm min uit vorm +0,26 punt in 2018–2022 (kans op toeval bij willekeurig verschuiven 0,4%; het filter is op 2023 en later gekozen, dus dit is een echte controle) en +0,18 punt in 2023–2026 (6%). Maar goud alleen op 2007–2017 en 32 andere markten bevestigen het niet (E en E2). Twee toetsen erbij, **vastgelegd vóór de uitkomst:**
+
+- **E3, pakketten van andere markten.** Misschien werkt de vorm pas bij een pakket. 1.000 willekeurige pakketten van drie verschillende markten uit de 32 van E2, zelfde regel (koop en verkoop samen, hoge kosten), elk deel gedeeld door zijn eigen spreiding. Zelfde maat, blokken van een maand. Eis: in vorm beter, kans op toeval hoogstens 5%.
+- **E4, nepvorm op de rekening zelf.** `1.25/1.25@0>P@0.5` met een vormreeks die in de tijd verschoven is, 19 verschuivingen, FTMO-kosten, 183 starts, 180 dagen; alleen de eerste challenge krijgt de nepvorm. Eis: de echte reeks haalt op 2018–2022 meer dan alle 19 en op 2023–2026 meer dan minstens 17. Het gemiddelde van de 19 is wat het kost als de vormregel niets waard is.
+- **Oordeel:** slagen E3 en E4 allebei, dan is de vormregel een voorstel waard (alleen demo). Slaagt alleen E4, dan is het een aanwijzing op dit pakket zonder bewijs daarbuiten, en zeg ik dat zo. Zakt E4, dan valt de vormregel af.
