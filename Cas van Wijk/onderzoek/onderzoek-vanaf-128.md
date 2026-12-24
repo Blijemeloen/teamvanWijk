@@ -208,6 +208,8 @@ FTMO heeft geen tijdslimiet. 2026 telt hier niet mee, want daar is nog geen jaar
 | Beide trends rustig, BTC 0,90% | 51 / 75% | 49 / 78% | 47 / 77% | 45 / 75% | 42 / 71% |
 | Beide trends rustig, BTC 0,625% | 47 / 74% | 42 / 77% | 42 / 76% | 44 / 73% | 39 / 69% |
 
+- *Vier pakketten met een eigen berekend plan* (geleerd zonder het testjaar, risico keer 0,7) op echte starts, 2023–2026 van 732: zoals nu 484, beide trends rustig 454, zonder Azië met rustige BTC-trend 423, zonder Azië met beide trends rustig 416 (2026 0 van 61). Geen ervan komt bij 1.3 Plus (514) in de buurt.
+
 **Vervolg B, vastgelegd vóór de uitkomst: minder Azië**
 
 Dit is een stap meer dan de ene vervolgstap uit het plan, omdat de meting hierboven iets nieuws liet zien. De eisen blijven daarom precies gelijk, en hierna komt er geen derde.
@@ -215,3 +217,38 @@ Dit is een stap meer dan de ene vervolgstap uit het plan, omdat de meting hierbo
 - 36 versies: Azië-gewicht 0 / 0,2 / 0,4 / 0,6 × trades (zoals nu; goud rustig; goud en BTC rustig met BTC 0,90%) × risico (zoals 1.3 Plus; idem met wachten 45/20; M b 0,6 v 0). De versies met 0,8 zijn al gemeten en doen mee. Buren: het Azië-gewicht ernaast en de trades ernaast bij hetzelfde risico.
 - **Zelfde kruiscontrole over alle versies samen** (de 53 en deze 36) en dezelfde eisen: som 2023–2026 minstens 536 van 732, 2018–2022 niet lager, geen jaar per meting meer dan 3 van 61 lager, zwakste FTMO-jaar niet lager, hoogstens 2 punten meer kwijt.
 - *Al gezien:* zonder Azië bij risico zoals 1.3 Plus FTMO 40/50/61/6 (T-zonderA) en 36/39/60/11 (met rustige BTC-trend). 2026 leunt dus op Azië en 2024 heeft er last van. De vraag is of een kleiner deel beide jaren redt.
+
+**Uitkomst B: afgewezen.** Kruiscontrole over alle 89 versies: 2018–2022 273 tegen 185 van 610, 2023–2026 **497 tegen 514 van 732** (eis 536), grootste daling 2024 bij FTMO van 35 naar 24. Er wordt nooit een versie met minder Azië gekozen.
+
+| Azië-gewicht, verder zoals 1.3 Plus | 2018–2022 (van 610) | 2023–2026 (van 732) | FTMO 2023/24/25/26 (van 61) |
+|---|---|---|---|
+| 0,8 (0,90%, nu) | 185 | 514 | 33/35/51/43 |
+| 0,6 (0,75%) | 166 | 531 | 37/36/61/43 |
+| 0,4 (0,50%) | 173 | 453 | 39/44/61/**5** |
+| 0,2 (0,25%) | 179 | 441 | 38/38/61/**6** |
+| 0 | 200 | 473 | 40/50/61/**6** |
+
+- Tussen 0,6 en 0,4 zakt 2026 van 43 naar 5 van de 61. Eén klein stapje in het risico van Azië beslist dus over het hele jaar 2026. Zo gevoelig is de uitkomst van één jaar: bijna alle starts van dat jaar hangen aan dezelfde paar trades. Verschillen van een paar punten in één jaar zeggen daarom weinig.
+- De schatting met losse dagen (minder Azië beter) klopt niet voor echte starts. Die maat is dus hoogstens een aanwijzing, geen bewijs.
+
+**Conclusie ronde 129:** 1.3 Plus wordt met één challenge niet aantoonbaar beter voor een half jaar. 89 eenvoudige versies en zeven berekende plannen: de beste op 2023–2026 is 2 punten beter, het plafond met perfect verdeeld risico ook. Wel is er een versie die in slechte jaren veel beter is en in goede jaren even goed: M b 0,6 v 0 (30% → 52% in 2018–2022, 70% → 70% in 2023–2026), maar 2024 zakt daarmee van 57 naar 31%. Voor 85% in een half jaar zijn betere trades nodig (Sharpe ongeveer 2,5 in plaats van 1,8), meer tijd (na een jaar 95/83/99%), of een tweede kans. Dat laatste is ronde 130.
+
+## Ronde 130: een half jaar, met een tweede challenge achter de hand (Claude)
+
+**Waarom.** Met één challenge is het plafond voor een half jaar ongeveer 72% (ronde 129), ook als het risico perfect verdeeld wordt. Wie het niet haalt, zit vast op 5 tot 6% onder de start. Een nieuwe challenge begint weer op 100, en in een half jaar is daar tijd voor. De snelle versie (V27.49) doet dat al voor 90 dagen: 73% geslaagd, maar in 23% van de starts zijn dan allebei de challenges kwijt. Nog nooit gemeten: een half jaar met een rustige tweede challenge, of de eerste op tijd opgeven. Alles met tactieken die al in het kantoor zitten, dus misschien hoeft er niets voor gebouwd te worden.
+
+**Al gezien, dus niet blind:** (1) 90 dagen, FTMO-kosten, van 183: snel en daarna snel 143/119/180/91; na een jaar 80% geslaagd en 20% allebei kwijt. (2) Snel en daarna 1.3 op 2018–2022 binnen 90 dagen 623 tegen 768 van 1.830, 0% allebei kwijt. (3) 1.3, en na 40 dagen onder de start een nieuwe: 48% tegen 43%.
+
+**Plan, vastgelegd vóór de uitkomst (24 december 2026)**
+
+- **Versies: 225** (`mini/tweede.py half`), naam = challenge 1 > wanneer daarmee stoppen > challenge 2.
+  - *Tactieken, vijf bestaande, voor beide challenges:* P = 1.3 Plus; R1 = 1.3 Plus met mildere rem (1/0,7/0,4/0,1); D = 1.3 Plus zonder filter (ronde 117); S = de snelle versie (vast 1,25 keer, geen rem, geen filter); S1 = zelfde met 1 keer.
+  - *Challenge 1 stoppen:* pas als hij kwijt is; of in fase 1 zodra hij na 30, 45, 60 of 90 dagen onder de start staat; of in fase 1 op −3, −4, −5 of −6%.
+- **Vaste regels:** hoogstens twee challenges per start en nooit twee tegelijk. Na verlies begint de volgende de dag erna, bij opgeven dezelfde dag. 2 dagen controle tussen fase 1 en 2, hoogstens 0,90% per trade en 2% per idee, plafond 4,5%. Geslaagd = één van de twee haalt beide fases binnen 180 dagen na de eerste start.
+- **Kiezen met dezelfde kruiscontrole als ronde 129** (per testjaar kiezen op de andere jaren zonder het jaar ervoor en erna, gemiddeld met de buren, 22 metingen), nu met 183 starts per jaar. Allebei kwijt telt als kwijt en mag hoogstens 2 punten hoger zijn dan bij 1.3 Plus met één challenge.
+- **Eisen.** Een tweede challenge kost geld (€89 voor 10.000), dus de winst moet groot zijn: som 2023–2026 minstens 10 punten hoger dan 1.3 Plus met één challenge, som 2018–2022 minstens 5 punten hoger, geen jaar per meting meer dan 5 punten lager, zwakste FTMO-jaar niet lager, allebei kwijt hoogstens 2 punten meer. En ook beter dan de snelle versie met twee challenges in dezelfde 180 dagen, of hoogstens 3 punten lager met minstens gehalveerde kans dat allebei kwijt zijn.
+- **Eenvoud gaat voor:** haalt een versie zonder stopregel op alle negen jaren samen (met haar buren) hoogstens 2 punten minder dan de beste, dan wordt het die.
+- **Berekend plan voor twee challenges** (`o2/p107.cjs`, 180 dagen, een extra challenge kost 0,05, de laatste kwijt kost 1): geleerd zonder het testjaar en het jaar erna, en één keer mét het testjaar als bovengrens. Als keuze telt het pas als het 3 punten beter is dan de beste eenvoudige versie.
+- **Het doel is alleen gehaald** als elk jaar 2023–2026 bij FTMO-kosten minstens 85% haalt.
+- **Na de keuze meten:** aantal challenges, hoe vaak challenge 1 kwijt is, na een jaar (starts 2018–2025), per kwartaal geloot, en met hele lots op 10.000 dollar zoals het kantoor.
+- Haalt een versie alles, dan is het een voorstel aan Cas, alleen voor een demo. Meer dan twee challenges, of twee tegelijk, blijft buiten beeld: daar is geen ja op.

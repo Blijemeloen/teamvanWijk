@@ -19,10 +19,10 @@ class Basis:
         return [a + int((b - a) * q / (Q - 1) + .5) for q in range(Q)]
 
 
-def keten(B, d0, K, regel=None, wacht=2, uitstel=0):
-    """Eén start: hoogstens K challenges na elkaar binnen D dagen. B = één basis, of een lijst met een basis per challenge (de laatste geldt ook voor alle volgende).
+def keten(B, d0, K, regel=None, wacht=2, uitstel=0, H=None):
+    """Eén start: hoogstens K challenges na elkaar binnen D dagen (of H dagen, met paden die minstens zo lang zijn). B = één basis, of een lijst met een basis per challenge (de laatste geldt ook voor alle volgende).
     regel(i, stand) -> True = nu stoppen (alleen in fase 1, nooit bij de laatste). Geeft (uitslag, aantal challenges, aantal echt kwijt, dag van slagen)."""
-    L = B if isinstance(B, list) else [B]; e = d0 + L[0].D; t = d0; n = kwijt = 0
+    L = B if isinstance(B, list) else [B]; e = d0 + (H or L[0].D); t = d0; n = kwijt = 0
     while t < e and n < K:
         n += 1; B = L[min(n, len(L)) - 1]; f = B.d[t][0]; pad = f[-2]; weg = None
         if n < K and regel and (len(L) == 1 or n < len(L)):  # bij een lijst geldt de stopregel alleen voor de eerste challenges

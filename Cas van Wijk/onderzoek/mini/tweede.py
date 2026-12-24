@@ -3,7 +3,7 @@
 # Uitkomst: geslaagd binnen 90 dagen per jaar (van 183), allebei kwijt binnen 90 dagen, en voor starts met een heel jaar koersen: geslaagd en allebei kwijt binnen 365 dagen.
 import sys, datetime as dt
 from pathlib import Path
-from optijd import Basis, Q, DAG
+from optijd import Basis, Q, DAG, tijd, verlies, keten as stopketen
 METING = {'oud': ['oud-ftmo', 'oud-eigen'], 'nieuw': ['nieuw-ftmo', 'nieuw-eigen', 'oanda-ftmo', 'nieuw-glij']}
 
 
@@ -42,7 +42,38 @@ def meet(L, H):
     return per, op, n / (Q * len(per))
 
 
+# Ronde 130: een half jaar met een tweede challenge achter de hand. python3 -B tweede.py half <map met paden, "D":365 en "pad":true> [termijn, standaard 180] > uit.txt , daarna python3 -B half.py twee uit.txt 183
+# Naam van een versie: tactiek van challenge 1 > wanneer daarmee stoppen (geen = pas als hij kwijt is) > tactiek van challenge 2. basis = 1.3 Plus met één challenge.
+# Tactieken (bestanden): P = 1.3 Plus; R1 = P met mildere rem ("b1" en "b2" [1,0.7,0.4,0.1]); D = P zonder filter ("eg":1); S1 en S = vast risico 1 en 1,25 keer zonder rem en filter (S = de snelle versie).
+STOP = {'geen': None, **{f'{n}d': tijd(n, 0) for n in (30, 45, 60, 90)}, **{f'-{x}': verlies(x) for x in (3, 4, 5, 6)}}
+TAC = ('P', 'R1', 'D', 'S1', 'S')
+
+
+def versies():
+    """naam -> (challenge 1, stopregel, challenge 2), en per naam de buren: de tactiek of de stopregel ernaast."""
+    V = {'basis': ('P', 'geen', None), **{f'{a}>{s}>{b}': (a, s, b) for a in TAC for s in STOP for b in TAC}}; N = {n: set() for n in V}
+    lijn = lambda *x: list(zip(x, x[1:])); tac = [('P', 'R1'), ('P', 'D'), ('R1', 'S1'), ('D', 'S1'), ('S1', 'S')]; stop = lijn('30d', '45d', '60d', '90d', 'geen', '-6', '-5', '-4', '-3')
+    for n, (a, s, b) in V.items():
+        if b:
+            for p, q in [(f'{y}>{s}>{b}', x == a) for x, y in tac] + [(f'{a}>{s}>{y}', x == b) for x, y in tac] + [(f'{a}>{y}>{b}', x == s) for x, y in stop]:
+                if q: N[n].add(p); N[p].add(n)
+    return V, N
+
+
+def half(M, H=180):
+    V, _ = versies()
+    for m in ('oud-ftmo', 'oud-eigen', 'nieuw-ftmo', 'nieuw-eigen', 'nieuw-glij'):
+        B = {t: Basis(M / m / f'{t}.json') for t in TAC}
+        for j in B['P'].jaren:
+            D0 = rooster(B['P'], j, H)
+            for n, (a, s, b) in (V.items() if D0 else ()):
+                r = [stopketen([B[a], B[b]] if b else B[a], d, 2 if b else 1, STOP[s], H=H) for d in D0]; d1 = sorted(x[3] for x in r if x[3] is not None)
+                print(f"{n} {m} {j} {len(d1)} | {sum(x[1] for x in r) / Q:.2f} challenges, {sum(x[2] for x in r) / Q:.2f} kwijt, midden dag {d1[len(d1) // 2] if d1 else 0:.0f} \u00b7 verlies {sum(x[0] == 'op' for x in r) / Q:.1%}")
+
+
 def main():
+    if sys.argv[1:2] == ['half']:
+        return half(Path(sys.argv[2]), int((sys.argv[3:] or [180])[0]))
     M, w, V = Path(sys.argv[1]), sys.argv[2], sys.argv[3:]; mem = {}
     lees = lambda m, b: mem.setdefault((m, b), Basis(M / m / f'{b}.json'))
     print('metingen:', ' | '.join(METING[w]), '· per meting: geslaagd per jaar binnen 90 dagen, allebei kwijt, challenges per start; daarna binnen 365 dagen')
