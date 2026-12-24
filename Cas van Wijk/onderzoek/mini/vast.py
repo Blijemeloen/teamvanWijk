@@ -46,15 +46,21 @@ def meter(net, maketo, a=7, zonder=None, adressen='CM'):                    # ro
     z = pd.DataFrame({k: v / v.shift(1).rolling(365).std() for k, v in d.items() if k != zonder}).dropna(); s = z.mean(axis=1); s.index += 2 * DAG; return s
 
 
-def koers(map_, eurusd, uit):                                              # uurslot van Kraken (UTC) naar M15 in servertijd: elk uur loopt in vier gelijke stappen van het vorige slot naar dit slot
-    sys.argv = ['x', map_, '', '']; sys.path.insert(0, __file__.rsplit('/', 1)[0] if '/' in __file__ else '.'); from premie import kraken
-    s, e = (x[~x.index.duplicated()].sort_index() for x in (kraken('XBTUSD', '1h'), kraken('XBTEUR', '1h')))
-    e = e[(e.index >= '2013-10-01') & (e.index < '2016-01-01')]; z = np.load(eurusd); w = pd.Series(z['c'], pd.to_datetime(z['t'], unit='s')); w = w[~w.index.duplicated()].sort_index().reindex(e.index + UUR, method='ffill')
-    s = pd.concat([pd.Series(e.to_numpy() * w.to_numpy(), e.index), s[s.index >= '2016-01-01']]).dropna()                     # tot en met 2015 is het dollarpaar daar te stil
-    i = pd.date_range(s.index[0].floor('D'), '2022-12-31 23:00', freq='h'); x = s.reindex(i); r = np.log(x.ffill()).diff(); x[(r.abs() > .25) & ((r + r.shift(-1)).abs() < .3 * r.abs())] = np.nan; x = x.ffill().dropna()
+def m15(x, uit, rond=2):                                                    # uurslot in UTC naar M15 in servertijd: elk uur loopt in vier gelijke stappen van het vorige slot naar dit slot
     v = x.shift(1).fillna(x); t = (x.index.tz_localize('UTC').tz_convert('America/New_York').tz_localize(None) + 7 * UUR).as_unit('ms').asi8; D = []
     for k in range(4): a, b = (v + (x - v) * q / 4 for q in (k, k + 1)); D.append(pd.DataFrame({'t': t + k * 900000, 'o': a.to_numpy(), 'h': np.maximum(a, b).to_numpy(), 'l': np.minimum(a, b).to_numpy(), 'c': b.to_numpy(), 'v': 1}))
-    pd.concat(D).sort_values('t', kind='stable').drop_duplicates('t').round(2).to_csv(uit, index=False, header=False)
+    pd.concat(D).sort_values('t', kind='stable').drop_duplicates('t').round(rond).to_csv(uit, index=False, header=False)
+
+
+def paren(map_, eurusd, naam):                                              # uurslot van Kraken in dollar, en het europaar keer EURUSD van het einde van dat uur
+    sys.argv = ['x', map_, '', '']; sys.path.insert(0, __file__.rsplit('/', 1)[0] if '/' in __file__ else '.'); from premie import kraken
+    s, e = (x[~x.index.duplicated()].sort_index() for x in (kraken(naam + 'USD', '1h'), kraken(naam + 'EUR', '1h')))
+    z = np.load(eurusd); w = pd.Series(z['c'], pd.to_datetime(z['t'], unit='s')); w = w[~w.index.duplicated()].sort_index(); return s, pd.Series(e.to_numpy() * w.reindex(e.index + UUR, method='ffill').to_numpy(), e.index)
+
+
+def koers(map_, eurusd, uit):
+    s, e = paren(map_, eurusd, 'XBT'); s = pd.concat([e[(e.index >= '2013-10-01') & (e.index < '2016-01-01')], s[s.index >= '2016-01-01']]).dropna()     # tot en met 2015 is het dollarpaar daar te stil
+    i = pd.date_range(s.index[0].floor('D'), '2022-12-31 23:00', freq='h'); x = s.reindex(i); r = np.log(x.ffill()).diff(); x[(r.abs() > .25) & ((r + r.shift(-1)).abs() < .3 * r.abs())] = np.nan; m15(x.ffill().dropna(), uit)
 
 
 def toets(s, t, R, H, seed=124, N=2000):
