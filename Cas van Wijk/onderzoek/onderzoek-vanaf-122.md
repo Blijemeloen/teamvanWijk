@@ -233,3 +233,26 @@ Cas zei ja tegen een aparte tactiek in het kantoor. Bij de laatste controle vó�
 - **Daarna als rekening** op 2018–2022, zoals ronde 123: overslaan zonder signaal, en hetzelfde met 0,90% per BTC-trade. Minstens 402 van 1.830 (1.3 Plus 372), hoogstens 2 procentpunt meer kwijt, buren gemiddeld boven 372.
 - **Dan één keer 2023–2026**, alleen op MT5 (FTMO, eigen broker, extra glijden): som minstens 1.104 van 2.196 (1.3 Plus 1.064), geen jaar per meting meer dan 9 lager, zwakste FTMO-jaar minstens 65, en beter dan alleen maar meer BTC-risico.
 - Vijf hoofdtoetsen, dus ongeveer 12% kans dat er toevallig één door de eerste stap komt.
+
+### Uitkomst stap 1 en 2 (oude jaren)
+
+De Kraken-benadering is bruikbaar: op 2018–2022 evenveel trades per jaar als met de echte koersen, en 400 toevalssignalen geven op beide lijsten hetzelfde beeld (samenhang 0,87). Tot en met 2015 is het europaar gebruikt (keer EURUSD), want het dollarpaar was toen te stil. De stop en de stap zijn 2,2 keer zo wijd gezet, omdat uurslotkoersen de echte beweging binnen het uur missen.
+
+| Hoofdversie | Verschil per trade, signaal aan min uit, per deel | Kans op toeval | Door stap 1? |
+|---|---|---|---|
+| G nieuw geld | +0,58 / +0,07 / −0,01R | 9,3% | nee |
+| H nieuwe houders | −0,38 / −0,10 / −0,12R | 78,9% | nee |
+| **N drukte op het netwerk** | **+0,53 / +0,59 / +0,15R** | **0,1%** | **ja** (buren 3 van 3, 2 van 3 en 3 van 3 positief) |
+| F lage hefboom | −0,12 / +0,18R | 60,4% | nee |
+| R verlagingen (goud) | −0,17 / +0,25R | 44,2% | nee |
+
+"G groter dan nul" is als buur sterk (+0,58 / +0,53 / +0,30R, 0,7%), maar was niet de hoofdversie en telt dus niet. In 2020 werkte N verkeerd om (−0,63R), in 2022 niet (0,00R).
+
+N als hele rekening, 2018–2022, FTMO-kosten en eigen broker samen (1.830 starts, 1.3 Plus 372 en 0,3% kwijt):
+
+| Versie | Drukte 7 dagen | Buren: 14 dagen / overboekingen / kosten | Kwijt |
+|---|---|---|---|
+| BTC overslaan zonder signaal | 448 | 394 / 392 / 312, gemiddeld 366 → **valt af** | 0,1% |
+| Hetzelfde met 0,90% per BTC-trade | **445** | 416 / 395 / 372, gemiddeld 394 → **door** | 1,5% |
+
+**Bronproef, vastgelegd vóór de uitkomst (les van ronde 123).** Zelfde signaal met een tweede, onafhankelijke telling: Maketo telt op een eigen bitcoin-knooppunt (CC BY 4.0, vanaf 20 maart 2018 volledig). Eis: beide tellingen geven op minstens 90% van de dagen sinds juli 2018 dezelfde stand, en met de telling van Maketo is het verschil per trade in 2018–2020 en in 2021–2022 ook minstens +0,10R. Pas daarna één keer 2023–2026.
