@@ -329,3 +329,15 @@ Twee bezwaren tegen het volledige plan: het verhoogt het risico als de tijd opra
 - **Daarna meten:** na een jaar, aantal challenges, hoe vaak de eerste kwijt is, hele lots op 10.000 dollar op de momenten van het kantoor, geloot per half jaar, en de regel van 30 dagen.
 
 **Vervolg E, vastgelegd vóór de uitkomst: klopt "uit vorm niet handelen" ook op jaren die er nooit voor gebruikt zijn?** Het filter van 60 dagen is gekozen op 2023 en later en gecontroleerd op 2018–2022. Op 2007–2017 is er nog nooit mee gekeken. Bitcoinkoersen zijn er dan niet, dus alleen goud: goudtrend (gewicht 0,875) en Azië (0,90), trades met kosten zoals in ronde 129. Resultaatlijn per dag met open winst en verlies erbij, uit vorm = de stand van gisteren ligt onder het gemiddelde van de 60 dagen ervoor, precies zoals de motor. Maat: gemiddeld resultaat per trade (R keer gewicht) van trades die in vorm en uit vorm geopend zijn. Toeval: de vormreeks 5.000 keer willekeurig verschoven in de tijd (minstens 60 dagen). Eis: 2007–2017 in vorm beter, met een kans op toeval van hoogstens 5%. Ook 2018–2022 en 2023–2026 met dezelfde maat, ter vergelijking. Haalt het de eis niet, dan staat "uit vorm niet handelen" alleen op 2018–2026 en zeg ik dat erbij.
+
+**Uitkomst E: niet bevestigd.** Alleen goud, gemiddeld per trade (R keer gewicht):
+
+| Jaren | In vorm | Uit vorm | Verschil | Kans op toeval |
+|---|---|---|---|---|
+| **2007–2017** | +0,015 (2.045 trades) | −0,006 (2.350) | +0,021 | **33%** (eis 5%) |
+| 2018–2022 | +0,024 (762) | −0,056 (1.240) | +0,080 | 21% |
+| 2023–2026 | +0,152 (1.068) | +0,303 (480) | −0,151 | 83% |
+
+Voor goud alleen zegt de vorm dus niets aantoonbaars. Dat "uit vorm" in het hele pakket wel telt, komt van bitcoin en van goud en bitcoin samen, en rust alleen op 2018–2026.
+
+**Vervolg E2, vastgelegd vóór de uitkomst:** dezelfde vraag op markten die niets met 1.3 te maken hebben. Dagresultaten van de BTC-regel van 1.3 (96 uur in, 24 uit) uit ronde 112 op alle markten behalve goud en bitcoin, koop en verkoop samen, hoge kosten, 2007–2026. Per markt een eigen resultaatlijn met hetzelfde filter. Maat: gemiddeld dagresultaat in vorm min uit vorm, per markt gedeeld door de eigen spreiding, daarna per dag gemiddeld over de markten. Toeval met blokken van een maand. Eis: in vorm beter met een kans op toeval van hoogstens 5%. Slaagt dit, dan is het beeld gemengd en niet bevestigd, want E is gezakt.
