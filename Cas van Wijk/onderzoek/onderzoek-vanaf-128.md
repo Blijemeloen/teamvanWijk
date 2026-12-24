@@ -123,7 +123,7 @@ De keuze hierboven leunt op 2018–2022, jaren met veel minder trend. Daarom nog
 
 - Het plan is een sprint: iets vaker klaar binnen 90 dagen, maar na een half jaar al slechter, en wie het niet haalt staat meestal diep in de min. Met hele lots blijft er 3 procentpunt winst over.
 
-**Wat wel helpt is tijd.** 1.3 Plus bij FTMO-kosten, beide fases klaar binnen zoveel maanden (183 starts per jaar, laatste start 19 december 2025):
+**Wat wel helpt is tijd.** 1.3 Plus bij FTMO-kosten, beide fases klaar binnen zoveel maanden (183 starts per jaar, laatste start 1 december 2025):
 
 | Starts | 1 | 2 | 3 | 4 | 6 | 9 | 12 maanden | Kwijt na een jaar |
 |---|---|---|---|---|---|---|---|---|
