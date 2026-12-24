@@ -71,5 +71,29 @@ Na een jaar (61 starts per jaar, van 610; 90 / 180 / 365 dagen):
 - **Snel = b 0,7 v 1** (hoogste gemiddelde met de buren, 559, binnen de grens van 2,3% kwijt).
 - **Veilig = b 0,8 v 3.** Met de buren staat b 0,9 v 3 een kwart start hoger (495,5 tegen 495,25). Dat is gelijk, dus kies ik de versie die zelf ook het hoogst is (525 tegen 465) en midden in de kaart ligt.
 - **C2 gaat als derde mee.** Dat is een afwijking van het plan (drie blikken in plaats van twee). Reden: het is maar één extra regel op 1.3 Plus, en op de oude jaren is hij als enige op alles beter: meer geslaagd na 90, 180 en 365 dagen en minder kwijt. Voor C2 gelden dezelfde eisen als voor Veilig.
-- **Buurcontrole:** Snel 496–583 (niet wachten 496, wachten 45/20 583, gas terug voor het doel 576, half risico buiten vorm 504), Veilig 408–548 (niet wachten 408), C2 met wachten 30/10, 60/30, 75/45 of nooit handelen buiten vorm: 478, 450, 411 en 459. Alles boven 372.
+- **Buurcontrole:** Snel 496–583 (niet wachten 496, wachten 45/20 583, gas terug voor het doel 576, half risico buiten vorm 504), Veilig 408–548 (niet wachten 408), C2 met wachten 30/10, 60/30, 75/45 of nooit handelen buiten vorm: 479, 450, 415 en 457. Alles boven 372.
 - **Waarschuwing vooraf:** in ronde 113 hielp wachten op een goed moment niet op 2023–2026 (46–47% tegen 50%), en in ronde 103 maakte het wachten daar niets uit. Op 2018–2022 is het juist de sterkste hefboom.
+
+### Uitkomst van de ene controle (2023–2026): geen van de drie haalt de eisen
+
+Geslaagd binnen 90 dagen, van 183 starts per jaar (2023 / 2024 / 2025 / 2026):
+
+| Versie | FTMO-kosten | Eigen broker | Extra glijden | Som van 2.196 | Kwijt |
+|---|---|---|---|---|---|
+| 1.3 Plus | 65 / 84 / 120 / 72 | 72 / 86 / 145 / 74 | 62 / 79 / 133 / 72 | 1.064 | 0,5% |
+| Snel (b 0,7 v 1) | 100 / 61 / 138 / 79 | 106 / 77 / 156 / 75 | 97 / 64 / 135 / 81 | **1.169** | 0,9% |
+| Veilig (b 0,8 v 3) | 91 / 56 / 123 / 73 | 95 / 58 / 151 / 70 | 88 / 61 / 119 / 71 | 1.056 | 0,0% |
+| C2 (wachten 45/20) | 80 / 82 / 100 / 72 | 88 / 83 / 144 / 73 | 81 / 75 / 114 / 72 | 1.064 | 0,5% |
+
+- **Snel afgekeurd.** De som is ruim genoeg (eis 1.104), maar 2024 zakt met 23 (FTMO) en 15 (extra glijden), en het zwakste FTMO-jaar wordt 61 in plaats van 65. In 2024 kwam de winst langzaam: met minder risico per trade is 90 dagen dan te kort.
+- **Veilig en C2 afgekeurd** op de som. C2 schuift alleen: 2023 beter, 2025 slechter.
+- Acht losse runs van deze versies met de gewone testmotor gaven precies dezelfde aantallen als de snelle draaier.
+
+### Kruiscontrole: haalt risicoverdeling hier hoe dan ook nog iets? (plan vóór de uitkomst)
+
+De keuze hierboven leunt op 2018–2022, jaren met veel minder trend. Daarom nog één proef die alle jaren gebruikt zonder het testjaar te zien. Dit is een tweede blik op 2023–2026, dus de eis gaat omhoog.
+
+- Dezelfde 24 versies van kaart A, niets erbij.
+- Per testjaar (2023, 2024, 2025, 2026) kies ik op de andere jaren, zonder het jaar ervoor en erna. Score = gemiddeld percentage geslaagd (elk jaar telt even zwaar; oude jaren FTMO en eigen broker, nieuwe jaren ook extra glijden), gemiddeld met de directe buren in de kaart. Grens: in die andere jaren hoogstens 2 procentpunt meer kwijt dan 1.3 Plus.
+- Eis: som minstens 1.130 van 2.196, geen jaar per meting meer dan 9 lager, zwakste FTMO-jaar minstens 65, hoogstens 2 procentpunt meer kwijt.
+- Haalt het dat niet, dan is risicoverdeling voor de 90 dagen afgesloten. Als informatie noem ik ook de beste van de 24 achteraf: dat is het plafond, geen keuze.
