@@ -172,9 +172,9 @@ if __name__ == '__main__':
             S = maak(); print(markt, len(S), 'stemmen')
             for n, s in S.items(): v = op(s, u); g = ~np.isnan(v); print(f"  {n:18} bekend vanaf {s.index[0]} t/m {s.index[-1]} | voor {100 * (v[g] > 0).mean():3.0f}% van de uren, onbekend {100 * (~g).mean():3.0f}%")
         sys.exit()
-    if stap == 'poort':
-        u = pd.date_range('2005-12-01', '2026-12-24', freq='h'); ms = u.as_unit('ms').asi8; t = utc(ms) + UUR; G, B = goud(), bitcoin(); W = [meter(G, t), meter({n: s for n, s in G.items() if n not in ('zilver', 'mand')}, t), meter(B, t)]
-        json.dump({'n': [1, 2, 3], 't': {str(int(a)): [round(float(x), 4) if x == x else 0 for x in q] for a, q in zip(ms, np.column_stack(W))}}, open(rest[0], 'w'), separators=(',', ':')); sys.exit()
+    if stap == 'poort':                                                     # kolom 1-6 bitcoinmeter, 7-12 goudmeter: hoofdversie, vensters half, dubbel, driedubbel, sterkte, per soort
+        u = pd.date_range('2017-06-01', '2026-12-24', freq='h'); ms = u.as_unit('ms').asi8; t = utc(ms) + UUR; W = [meter(X, t, **o) for V in (buren(bitcoin, 'btc'), buren(goud, 'goud')) for n, (X, o) in V.items() if n[:7] != 'zonder ']
+        json.dump({'n': list(range(1, len(W) + 1)), 't': {str(int(a)): [round(float(x), 4) if x == x else 0 for x in q] for a, q in zip(ms, np.column_stack(W))}}, open(rest[0], 'w'), separators=(',', ':')); sys.exit()
     nieuw = 'nieuw' in rest; NW = [('2023-01-01', '2027-01-01')]; PG = NW if nieuw else [('2007-01-01', '2015-01-01'), ('2015-01-01', '2023-01-01')]
     lees = lambda f: (lambda d: (utc(d.tin), d.R.to_numpy(), d.nr.to_numpy()))(pd.read_csv(f)); T, A, B, K = map(lees, (BR['tr'] + '/T-oud-trades.csv', BR['tr'] + '/A-oud-trades.csv', BR['btc'], BR['btckr'])); een_ = lambda x: np.ones(len(x[0]))
     dag12 = [n for n in goud() if n not in ('zilver', 'mand')]; GT, GA, BT = buren(goud, 'goud'), buren(goud, 'goud', dag12), buren(bitcoin, 'btc')

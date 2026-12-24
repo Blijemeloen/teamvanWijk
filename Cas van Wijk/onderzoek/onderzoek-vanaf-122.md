@@ -399,3 +399,14 @@ Gelijkmatig positief, buren en tweede bron goed, maar de kans op toeval is te ho
 - *E1:* BTC-instap overslaan als de bitcoinmeter uit staat. *E2:* goudtrend-instap overslaan als de goudmeter uit staat. *E3:* allebei. *Buren:* vensters half, dubbel en driedubbel, sterkte, per soort, en half risico in plaats van overslaan.
 - **Eis op 2018–2022:** minstens 402 van 1.830 (1.3 Plus 372), hoogstens 2 procentpunt meer kwijt, buren gemiddeld boven 372. **Dan één keer 2023–2026** op MT5 met de eisen van hierboven. Halen er meer de eerste eis, dan gaat alleen de beste door.
 - Halen ze het, dan is het een kandidaat met een aantekening (eerste eis gemist) en beslist Cas. Halen ze het niet, dan is het zoeken naar informatie van buiten klaar.
+
+**Uitkomst E op 2018–2022** (van 1.830; FTMO + eigen broker; eis 402 en buren gemiddeld boven 372)
+
+| Versie | Geslaagd | Kwijt | Buren: half / dubbel / driedubbel / sterkte / per soort / half risico | Gemiddeld | Door? |
+|---|---|---|---|---|---|
+| 1.3 Plus | 372 | 0,3% | | | |
+| E1 bitcoinmeter | 372 | 0,1% | 410 / 317 / 292 / 364 / 377 / 365 | 354 | nee |
+| E2 goudmeter | 415 | 0,1% | 399 / 395 / 349 / 415 / 388 / 388 | 389 | ja |
+| **E3 allebei** | **425** | 0,1% | 467 / 382 / 313 / 435 / 408 / 380 | 398 | ja, de beste |
+
+E3 gaat volgens de regel naar de ene controle op 2023–2026.
