@@ -296,3 +296,36 @@ Gelijkmatig positief, buren en tweede bron goed, maar de kans op toeval is te ho
 - **Kans op toeval:** alle meters samen 2.000 keer evenveel in de tijd verschoven (minstens 60 dagen).
 
 **Eis, vastgelegd vóór de uitkomst.** A: minstens +0,10R in 2016–2019 én 2020–2022, kans op toeval hoogstens 2,5%, minstens 7 van de 11 munten positief. B: positief, kans op toeval hoogstens 10%. Haalt hij beide, dan gaat de netwerkmeter van ronde 125 alsnog door naar stap 3 en 4 (zelfde eisen). Haalt hij het niet, dan is het bitcoin-netwerk als signaal definitief klaar.
+
+**Uitkomst ronde 126: afgewezen, het bitcoin-netwerk is als signaal klaar.** 6.690 trades op elf munten, 2016–2022. Verschil per trade, meter aan min uit:
+
+| Toets | 2016–2019 | 2020–2022 | Kans op toeval | Eis gehaald? |
+|---|---|---|---|---|
+| A. Elke munt met zichzelf | +0,48R | +0,17R | 5,6% (eis 2,5%) | nee, wel 7 van 11 munten positief |
+| B. Munten onderling, zelfde maand | +0,11R | −0,07R | 51,6% (eis 10%) | **nee** |
+
+- Buren (5, 10, 14 dagen) geven bij A 5,0 tot 5,2% en bij B 38 tot 65%. Alleen actieve adressen: A 10%, B 92%.
+- **Wat het betekent:** als heel crypto in trek is, zijn alle netwerken drukker en lopen trends iets beter door. Maar de munt met het drukste netwerk doet het niet beter dan de rest. Het netwerk zelf voorspelt dus niets, en het effect van de markt als geheel is te zwak om op te handelen. 2023–2026 is in ronde 124, 125 en 126 niet bekeken.
+- *Meetfout hersteld vóór de uitkomst:* Kraken lag van 11 tot 13 januari 2018 stil. Bij DASH gaf dat een onmogelijke trade van −211R. Gaten van 6 uur of langer zijn bij alle munten vloeiend gevuld en trades in of binnen 48 uur na zo'n gat vervallen (22 trades).
+- Opnieuw maken: `mini/vast.py` (ronde 124 en 125) en `mini/netwerk.py` (ronde 126), gebruik staat bovenaan. Cijfers van Coin Metrics (CC BY-NC 4.0), Maketo (CC BY 4.0), Binance en BIS staan niet in de repo.
+
+**Rekeninggrootte maakt niet uit.** 1.3 Plus bij FTMO-kosten met hele lots en orders zoals het kantoor ze plaatst (`"prak":{"lot":10000,"rond":0.5,"min":0.25},"kijk":1`), geslaagd binnen 90 dagen van 183 per jaar:
+
+| Rekening | 2023 | 2024 | 2025 | 2026 | Samen |
+|---|---|---|---|---|---|
+| zonder afronding | 65 | 84 | 120 | 72 | 47% |
+| 10.000 | 76 | 73 | 137 | 75 | 49% |
+| 25.000 | 71 | 78 | 128 | 72 | 48% |
+| 50.000 | 73 | 78 | 125 | 72 | 48% |
+| 100.000 | 71 | 80 | 133 | 72 | 49% |
+
+## Ontwerp, nog niet gebouwd: 1.3 Plus als losse robot in MetaTrader
+
+**Waarom.** Nieuwe signalen leveren in vijf rondes niets zekers op, dag en nacht draaien levert 22 procentpunt op (ronde 121: 47% altijd aan, 25% bij 7.30–23.00 uur, 12% bij 17.00–23.00 uur). Cas heeft geen pc die altijd aan staat. Een losse robot draait op de VPS van MetaTrader zelf: geen Windows-server, geen Node.js, geen kantoor dat open moet blijven.
+
+- **De VPS van MetaTrader** (gelezen op 24 december 2026): $15 per maand, $39 per 3 maanden, $120 per jaar; huren kan alleen vanuit MT5 op een pc; hoogstens 32 grafieken; geen DLL's; onderhoud op werkdagen tot 15 minuten en in het weekend tot 4 uur per dag; het abonnement mag naar een andere rekening verhuizen (nodig bij fase 2 en funded) en de serverplek is te wijzigen. FTMO: VPS mag, met één uitzondering: geen locatie in de Verenigde Staten.
+- **Zelfde regels als 1.3 Plus:** goudtrend, Azië en BTC-trend, 1,25 keer de gewichten, hoogstens 0,90% per trade, rem, 60-dagenfilter, plafond 4,5% en 2% per idee. Bij het fasedoel alles dicht en stoppen.
+- **Geen geheugen nodig:** stand, open eenheden en filter komen na elke herstart uit de rekeninggeschiedenis en de koersen.
+- **Alleen demo**, met het rekeningnummer als extra slot, zoals `TVW-ORB.mq5`. Nakijken hoe FTMO een challenge-rekening aanmeldt (demo of echt).
+- **Bewijs vóór levering:** signalen uur voor uur gelijk aan de motor (2018–2026), de echte robotcode op tikken met `orb/ea/`, de 183 starts per jaar gelijk aan de tabel hierboven, en proeven met herstart, weekend, gaten en ontbrekende BTC-koersen. Niet hier te testen: vertalen in MetaEditor en de VPS zelf.
+- **Wacht op een ja van Cas.**
