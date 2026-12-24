@@ -33,7 +33,7 @@ for r, (x, h) in RI.items():
     for (t, a), n in nm.items(): V[n] = {**TR[t], "aw": a, **x}
     for t in TR: rij(*(nm[t, a] for a in AZ), *([h[t]] if t in h else []))
     for a in AZ: rij(*(nm[t, a] for t in TR))
-if sys.argv[1:2] == ['twee']: from tweede import versies; V, N = versies(); del sys.argv[1]   # Ronde 130: tweede challenge, uitvoer van mini/tweede.py half (starten met -B in plaats van -I)
+if sys.argv[1:2] in (['twee'], ['vorm']): import tweede; V, N = {'twee': tweede.versies, 'vorm': tweede.vormen}[sys.argv.pop(1)]()   # Ronde 130: tweede challenge, uitvoer van mini/tweede.py half of vorm (starten met -B in plaats van -I)
 if sys.argv[1:2] == ['lijst']: [print(n, json.dumps({"D": 180, "starts": 61, **x})) for n, x in V.items() if n.startswith(tuple(sys.argv[2:]) or '')]; sys.exit()
 
 Q = int(sys.argv.pop()) if sys.argv[-1].isdigit() else 61; D = collections.defaultdict(dict)   # D[versie][jaar, meting] = (geslaagd, kwijt %)

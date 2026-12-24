@@ -71,9 +71,54 @@ def half(M, H=180):
                 print(f"{n} {m} {j} {len(d1)} | {sum(x[1] for x in r) / Q:.2f} challenges, {sum(x[2] for x in r) / Q:.2f} kwijt, midden dag {d1[len(d1) // 2] if d1 else 0:.0f} \u00b7 verlies {sum(x[0] == 'op' for x in r) / Q:.1%}")
 
 
+# Ronde 130 D: hoe groot in welke challenge, en wat doen als de tactiek uit vorm is. python3 -B tweede.py vorm <map> [termijn] > uit.txt , daarna python3 -B half.py vorm uit.txt 183
+# Naam: a/b@u>T@v. Challenge 1 = vast risico a in fase 1 en b in fase 2, uit vorm keer u; challenge 2 = tactiek T, uit vorm keer v. Bestanden heten v<risico>@<u>, P@<v>, R1@<v> en V@<v> (V = 0,75 met rem vanaf -6%, zie "hand" in o2/p107.cjs).
+UIT = ('0', '0.25', '0.5', '1'); TW = ('P', 'R1', 'V', 'v0.75', 'v1', 'v1.25'); F2 = ('0.5', '0.75', '1', '1.25')
+
+
+def vormen():
+    V = {'basis': None, **{f'{a}/{b}@{u}>{T}@{v}': (a, b, u, T, v) for a in ('1', '1.25') for b in F2 for u in UIT for T in TW for v in UIT}}; N = {n: set() for n in V}
+    lijn = lambda *x: list(zip(x, x[1:])); stap = (lijn('1', '1.25'), lijn(*F2), lijn(*UIT), lijn('P', 'R1', 'v1', 'v1.25') + lijn('P', 'V', 'v0.75', 'v1'), lijn(*UIT)); naam = lambda a, b, u, T, v: f'{a}/{b}@{u}>{T}@{v}'
+    for n, x in V.items():
+        for i, L in enumerate(stap if x else ()):
+            for p, q in L:
+                if x[i] == p: m = naam(*x[:i], q, *x[i + 1:]); N[n].add(m); N[m].add(n)
+    return V, N
+
+
+def vorm(M, H=180, wat=None):
+    V, _ = vormen(); V = {n: V[n] for n in wat or V}; nodig = {'P@0.5'} | {f for x in V.values() if x for f in (f'v{x[0]}@{x[2]}', f'v{x[1]}@{x[2]}', f'{x[3]}@{x[4]}')}
+    for m in ('oud-ftmo', 'oud-eigen', 'nieuw-ftmo', 'nieuw-eigen', 'nieuw-glij'):
+        B = {}
+        for f in nodig:
+            b = B[f] = Basis(M / m / f'{f}.json'); b.d = {d: [g and g[:3] for g in x] for d, x in b.d.items()}   # de paden zelf zijn hier niet nodig
+        for j in B['P@0.5'].jaren:
+            D0 = rooster(B['P@0.5'], j, H)
+            for n, x in (V.items() if D0 else ()):
+                L = [(B[f'v{x[0]}@{x[2]}'], B[f'v{x[1]}@{x[2]}']), (B[f'{x[3]}@{x[4]}'],) * 2] if x else [(B['P@0.5'],) * 2]
+                r = [tweekans(L, d, H) for d in D0]; d1 = sorted(q[3] for q in r if q[3] is not None)
+                print(f"{n} {m} {j} {len(d1)} | {sum(q[1] for q in r) / len(r):.2f} challenges, {sum(q[2] for q in r) / len(r):.2f} kwijt, midden dag {d1[len(d1) // 2] if d1 else 0:.0f} \u00b7 verlies {sum(q[0] == 'op' for q in r) / len(r):.1%}")
+
+
+def tweekans(L, d0, H, wacht=2):
+    """Als keten van optijd.py zonder stopregel, maar met een eigen bestand per fase: L = [(fase 1, fase 2) van challenge 1, (fase 1, fase 2) van challenge 2]."""
+    e, t, kw = d0 + H, d0, 0
+    for n, (A, B) in enumerate(L, 1):
+        if t >= e: return 'tijd', n - 1, kw, None
+        f = A.d[t][0]
+        if f[0] == 1 and f[1] < e * DAG:
+            t2 = int(f[2] // DAG) + 1 + wacht
+            if t2 >= e: return 'tijd', n, kw, None
+            f = B.d[t2][1]
+            if f[0] == 1 and f[1] < e * DAG: return 'ok', n, kw, f[1] / DAG - d0
+        if f[0] < 0 and f[1] < e * DAG: kw += 1; t = int(f[1] // DAG) + 1; continue
+        return 'tijd', n, kw, None
+    return 'op', len(L), kw, None
+
+
 def main():
-    if sys.argv[1:2] == ['half']:
-        return half(Path(sys.argv[2]), int((sys.argv[3:] or [180])[0]))
+    if sys.argv[1:2] in (['half'], ['vorm']):
+        return {'half': half, 'vorm': vorm}[sys.argv[1]](Path(sys.argv[2]), int((sys.argv[3:] or [180])[0]))
     M, w, V = Path(sys.argv[1]), sys.argv[2], sys.argv[3:]; mem = {}
     lees = lambda m, b: mem.setdefault((m, b), Basis(M / m / f'{b}.json'))
     print('metingen:', ' | '.join(METING[w]), '· per meting: geslaagd per jaar binnen 90 dagen, allebei kwijt, challenges per start; daarna binnen 365 dagen')
