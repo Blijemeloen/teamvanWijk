@@ -7,7 +7,7 @@
 //        fijn=<stapjes> (goud volgt echte 5-minutencandles met zoveel stapjes per stuk, bitcoin ertussendoor), omkeer=1 (top en bodem van elke candle andersom), sluitslip (deel van de prijs), comuit (deel van de commissie bij het sluiten),
 //        tik=<tikmap> (goud volgt echte tikken met bied en laat, jjjj-mm.bin met per tik UTC in ms en bied en laat in duizendsten), tikcandles=1 (candles uit die tikken, zonder de tikken zelf),
 //        herstart=<gemiddeld aantal uren>, weiger=<kans per order>, modus, login, algo, marge, klok (seconden), demo, wachtend, verberg, btcweg=<dagen vanaf de start zonder bitcoin>, meld=1 (berichten naar de telefoon), leeg=<tikken zonder saldo na de start>, traag=<tikken voor MT5 een nieuwe trade laat zien>, dubbel=1 (de robot op twee grafieken), stort=<bedrag dat er na 20 dagen bij komt>, zaad,
-//        tweede=<dagen> (ronde 130: staat fase 1 na zoveel dagen of later onder de start, of is de rekening kwijt, dan een nieuwe challenge voor de rest van de tijd), hoogstens=<aantal challenges na elkaar, standaard 2; de laatste loopt altijd door>, volg=1 (hetzelfde, maar de dag na het bericht van de robot zelf), nieuwena=<dagen> (de instelling NieuweNa van de robot), door=<dagen> (zo lang nog door nadat de challenge gehaald of kwijt is: hij mag dan niets meer doen)
+//        tweede=<dagen> (ronde 130: staat fase 1 na zoveel dagen of later onder de start, of is de rekening kwijt, dan een nieuwe challenge voor de rest van de tijd), hoogstens=<aantal challenges na elkaar, standaard 2; de laatste loopt altijd door>, volg=1 (hetzelfde, maar de dag na het bericht van de robot zelf), nieuwena=<dagen> (de instelling NieuweNa van de robot), apart=1 (fase 2 op een nieuwe rekening met hetzelfde beginsaldo), dertig=1 (streng: 30 dagen zonder nieuwe trade of 30 nachten 8% onder de start = kwijt), door=<dagen> (zo lang nog door nadat de challenge gehaald of kwijt is: hij mag dan niets meer doen)
 #include "mt5.hpp"
 #include <map>
 #include <cfenv>
@@ -27,31 +27,32 @@ void laad(const string&map){for(int m=0;m<2;m++)for(int k=0;k<2;k++){string f=ma
  if(FILE*x=fopen((map+(o.count("tikcandles")?"/tK.bin":"/0K.bin")).c_str(),"rb")){double r[6];while(fread(r,8,6,x)==6)bron[0].K.push_back({(long)r[0],r[1],r[2],r[3],r[4],1,(int)r[5],0});fclose(x);}
  std::map<long,Slot>S;for(int m=0;m<2;m++)for(size_t i=0;i<bron[m].M.size();i++){auto&s=S.try_emplace(bron[m].M[i].time,Slot{bron[m].M[i].time,{-1,-1}}).first->second;s.i[m]=(long)i;}for(auto&x:S)slots.push_back(x.second);}
 long zoek(const std::vector<MqlRates>&B,long t){return std::lower_bound(B.begin(),B.end(),t,[](const MqlRates&b,long x){return b.time<x;})-B.begin();}
-Robot*nieuw(){auto*r=new Robot();r->DemoRekening=(long)getal("demo",5001);r->BeginFase=(int)getal("fase",1);r->NieuweNa=(int)getal("nieuwena",60);return r;}
+int beginFase=0;Robot*nieuw(){auto*r=new Robot();r->DemoRekening=(long)getal("demo",5001);r->BeginFase=beginFase?beginFase:(int)getal("fase",1);r->NieuweNa=(int)getal("nieuwena",60);return r;}
 int fouten=0;inline void fout(const string&s){if(fouten++<20)fprintf(stderr,"FOUT %s %s\n",TimeToString(sim.nu).c_str(),s.c_str());}
 // Eigen controles, los van de robot: elke trade een stop, hoogstens 4 + 1 + 3 trades, nooit meer dan 0,90% gepland risico, stops alleen strakker.
 struct Wacht{size_t n=1;std::map<long,double>sl;std::map<long,double>risico;void kijk(){static const int top[3]={4,1,3};int a[3]={0,0,0};
  for(;n<sim.D.size();n++){auto&d=sim.D[n];if(d.entry!=DEAL_ENTRY_IN)continue;const double r=fabs(d.price-d.sl)*d.lots*bron[d.m].maat/(sim.saldo-d.com)*100;risico[d.id]=r;if(r>.9*1.03)fout("risico "+std::to_string(r)+"%");}
  for(auto&p:sim.P){const int k=(int)(p.magic%10);if(k>2)fout("vreemde magic");else if(++a[k]>top[k])fout("te veel trades");if(p.sl<=0)fout("trade zonder stop");auto it=sl.find(p.id);if(it!=sl.end()&&(p.type==0?p.sl<it->second-.011:p.sl>it->second+.011))fout("stop ruimer gezet");sl[p.id]=p.sl;}}};
-struct Uitslag{int res,fase;long t;int n;double laag,dag;};
+struct Uitslag{int res,fase;long t;int n;double laag,dag;double gat=0;int diep=0;}; // gat = langste aantal dagen zonder nieuwe trade, diep = langste aantal nachten achter elkaar 8% of meer onder de start
 long adviezen=0; // zo vaak zei de robot in alle starts samen: tijd voor een nieuwe challenge
 Uitslag draai(long t0,long eind,int tweede=0){
  const double acc=getal("saldo",10000),spreadM[2]={sim.spreadBp[0]*1e-4,sim.spreadBp[1]*1e-4};sim=Sim();sim.slip=getal("slip",.00006);sim.sluitSlip=getal("sluitslip");sim.comUit=getal("comuit");sim.saldo=acc;sim.nu=t0;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,t0-3600,0,0,0,acc,0,0,0,'x'});
  sim.weiger=getal("weiger");sim.modus=(int)getal("modus");sim.login=(long)getal("login",5001);sim.algo=(int)getal("algo",1);sim.marge=(int)getal("marge",ACCOUNT_MARGIN_MODE_RETAIL_HEDGING);sim.klok=(long)getal("klok");sim.wachtend=(int)getal("wachtend");sim.tester=(int)getal("tester");sim.meld=(int)getal("meld");sim.leeg=(int)getal("leeg");sim.traag=(int)getal("traag");post.clear();wereld.clear();sim.praat=getal("praat")>0;sim.kans.seed((unsigned)getal("zaad",1));
  const double herstart=getal("herstart")*3600,btcweg=getal("btcweg");const bool samen=getal("samen")>0,omkeer=getal("omkeer")>0,eigenFilter=o["filter"]=="robot";const long verberg=(long)getal("verberg");const int fijn=o.count("tik")?1:(int)getal("fijn");const string tikmap=o.count("tik")?o["tik"]:"";std::mt19937 kans((unsigned)getal("zaad",1)+7);std::exponential_distribution<>duur(herstart>0?1/herstart:1);
  Robot*R=nieuw(),*R2=nullptr;if(R->OnInit()!=INIT_SUCCEEDED){printf("OnInit geweigerd\n");delete R;return{-2,0,t0,0,0,0};}if(getal("dubbel")>0){R2=nieuw();R2->OnInit();}
- long dag=t0/86400,opnieuw=herstart>0?t0+(long)duur(kans):LONG_MAX;Wacht w;Uitslag u{0,1,eind,0,0,0};long praag=-1,acht=-1,eerste=0,klaar=0;size_t was=0;bool net=true;const long door=(long)getal("door")*86400;const long na=(long)getal("nieuwena",60);const bool volg=tweede!=0&&getal("volg")>0;double nacht=acc,stort=getal("stort");
+ long dag=t0/86400,opnieuw=herstart>0?t0+(long)duur(kans):LONG_MAX;Wacht w;Uitslag u{0,1,eind,0,0,0};long praag=-1,acht=-1,eerste=0,klaar=0;size_t was=0;bool net=true;const long door=(long)getal("door")*86400;const long na=(long)getal("nieuwena",60);const bool volg=tweede!=0&&getal("volg")>0;double nacht=acc,stort=getal("stort");long opende=t0;int diep=0;const bool apart=getal("apart")>0&&beginFase==0,dertig=getal("dertig")>0;
  auto tik=[&](int m,double bid,double ask,long t,bool gat){
   sim.nu=t;sim.q[m]={t,bid,ask};sim.stops(m,gat);
   if(stort!=0&&t-t0>20*86400){sim.saldo+=stort;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,t+sim.klok,0,0,0,stort,0,0,0,'x'});nacht+=stort;stort=0;}
   if(t>=opnieuw){R->OnDeinit(3);delete R;R=nieuw();R->OnInit();opnieuw=t+(long)duur(kans)+1;net=true;} // een herstart weet niets meer uit het geheugen
   if(!eigenFilter){const long sd=(t+sim.klok)/86400;auto p=stand.find(sd);const int s=o["filter"]=="goed"||p==stand.end()?1:p->second;R->vorm=s;R->filter=s==1?1:.5;R->filterDag=sd;}
   const long d=R->Utc(t)/86400;auto k=keus.find(d);if(k!=keus.end()){R->keusDag=d;R->keusDoe=k->second.first;R->keusVer=k->second.second;}
-  const size_t voor=sim.D.size();if(verberg&&sim.D.size()>1)sim.verberg=(kans()%3==0)?(int)std::min<long>(verberg,(long)sim.D.size()-1):0;
+  const size_t voor=sim.D.size();size_t gezien=voor;if(verberg&&sim.D.size()>1)sim.verberg=(kans()%3==0)?(int)std::min<long>(verberg,(long)sim.D.size()-1):0;
   if(m==0)R->OnTick();else R->OnTimer();
   if(R2){sim.grafiek=2;R2->vorm=R->vorm;R2->filter=R->filter;R2->filterDag=R->filterDag;R2->keusDag=R->keusDag;R2->keusDoe=R->keusDoe;R2->keusVer=R->keusVer;R2->OnTick();sim.grafiek=1;if(R2->waarom=="")fout("twee robots handelen tegelijk");}
   sim.leeg=std::max(0,sim.leeg-1);sim.laat=std::max(0,sim.laat-1);
   sim.verberg=0;if(k==keus.end()&&R->keusDag==d)keus[d]={R->keusDoe,R->keusVer};
+  for(;gezien<sim.D.size();gezien++)if(sim.D[gezien].entry==DEAL_ENTRY_IN&&sim.D[gezien].type<2){u.gat=std::max(u.gat,(t-opende)/86400.);opende=t;}
   if(sim.D.size()!=voor||t%900<2)w.kijk();
   // Eigen controle op het advies: elke ochtend om 8 uur in Praag wel of geen bericht, uitgerekend uit de trades en het saldo van MT5 zelf. Niet als de robot net herstart is of nog op MT5 wacht.
   if(!eerste)for(auto&d:sim.D)if(d.entry==DEAL_ENTRY_IN&&d.type<2){eerste=d.t;break;}
@@ -61,7 +62,7 @@ Uitslag draai(long t0,long eind,int tweede=0){
     if(zegt){adviezen++;if(volg)u.res=2;}}
    acht=a;net=false;}
   if(R->start<=0)return;
-  const double v=sim.saldo+sim.open();u.laag=std::min(u.laag,(v/R->start-1)*100);const long pd=R->PraagDag(t);if(pd!=praag){praag=pd;nacht=sim.saldo;}u.dag=std::min(u.dag,(v-nacht)/R->start*100);};
+  const double v=sim.saldo+sim.open();u.laag=std::min(u.laag,(v/R->start-1)*100);const long pd=R->PraagDag(t);if(pd!=praag){praag=pd;nacht=sim.saldo;if(R->stadium==R->LOOPT){diep=v<=R->start*.92?diep+1:0;u.diep=std::max(u.diep,diep);}}u.dag=std::min(u.dag,(v-nacht)/R->start*100);};
  auto niveau=[&](int deel){const int m=deel/2;int n=0;double h=0;for(auto&t:R->T.v)if(t.deel==deel&&t.open){n++;h=std::max(h,t.in);}return n>0?h+R->K[m].atr:R->K[m].hoog;};
  for(size_t k=std::lower_bound(slots.begin(),slots.end(),t0,[](const Slot&s,long t){return s.t<t;})-slots.begin();k<slots.size()&&slots[k].t<eind;k++){
   const Slot&s=slots[k];
@@ -85,7 +86,9 @@ Uitslag draai(long t0,long eind,int tweede=0){
    const double sb=B?spreadM[1]*bron[1].M[s.i[1]].close:0,sg=s.i[0]>=0?spreadM[0]*bron[0].M[s.i[0]].close:0;if(s.i[0]>=0)zet(0);if(B){zet(1);pad(bron[1].M[s.i[1]],c);tik(1,c[0],c[0]+sb,s.t+1,true);}
    for(int k=0;k<3;k++){const long t=s.t+300*k;if(s.i[0]>=0&&j<K.size()&&K[j].time==t){pad(K[j++],g);tik(0,g[0],g[0]+sg,t+2,true);for(int q=0;q<3;q++)loop(0,g[q],g[q+1],sg,t+3+80*q,80);}if(B)loop(1,c[k],c[k+1],sb,t+250,48);}
   }else if(samen)for(int q=0;q<4;q++)for(int m=0;m<2;m++)stap(m,q);else for(int m=0;m<2;m++)for(int q=0;q<4;q++)stap(m,q);
-  u.fase=R->fase;if(volg&&u.res==2){u.t=s.t;break;}if(!klaar&&(R->stadium==R->GEHAALD||R->stadium==R->KWIJT)){u.res=R->stadium==R->GEHAALD?1:-1;u.t=klaar=s.t;was=sim.D.size();}
+  u.fase=R->fase;if(volg&&u.res==2){u.t=s.t;break;}
+  if(apart&&R->stadium==R->WACHT){u.res=3;u.t=R->wachtTot;break;} // fase 1 gehaald: verder op een nieuwe rekening
+  if(R->stadium==R->LOOPT){u.gat=std::max(u.gat,(s.t-opende)/86400.);if(dertig&&(u.gat>30||u.diep>30)){u.res=-1;u.t=s.t;break;}}if(!klaar&&(R->stadium==R->GEHAALD||R->stadium==R->KWIJT)){u.res=R->stadium==R->GEHAALD?1:-1;u.t=klaar=s.t;was=sim.D.size();}
   if(klaar&&s.t-klaar>=door){if(sim.D.size()!=was)fout("handelt nog na het einde van de challenge");break;}
  }
  for(auto&d:sim.D)u.n+=d.entry==DEAL_ENTRY_IN&&d.type<2;
@@ -99,6 +102,9 @@ int tikcandles(const string&map,const string&uit){std::vector<MqlRates>B[3];cons
  for(int m=121*12;m<130*12;m++){tm a{};a.tm_year=m/12;a.tm_mon=m%12;a.tm_mday=1;maand.open(map,timegm(&a));for(size_t i=0;i<maand.n;i++){const Tik&x=maand.p[i];const long u=x.t/1000;const double p=x.b*.001;erbij(B[2],{u+(zomer(u)?3:2)*3600L,p,p,p,p,1,(int)((x.a-x.b)/10),0},duur[2]);}}
  for(int k=0;k<2;k++)for(auto&x:B[2])erbij(B[k],x,duur[k]);
  for(int k=0;k<3;k++){FILE*f=fopen((uit+"/t"+"HMK"[k]+".bin").c_str(),"wb");for(auto&b:B[k]){const double r[6]={(double)b.time,b.open,b.high,b.low,b.close,(double)b.spread};fwrite(r,8,6,f);}fclose(f);printf("%c %zu candles, %s tot %s\n","HMK"[k],B[k].size(),TimeToString(B[k][0].time).c_str(),TimeToString(B[k].back().time).c_str());}return 0;}
+// apart=1: fase 2 op een nieuwe rekening met hetzelfde beginsaldo, zoals FTMO het doet.
+Uitslag challenge(long t,long eind,int tweede){Uitslag u=draai(t,eind,tweede);if(u.res!=3)return u;if(u.t>=eind){u.res=0;u.t=eind;return u;}
+ beginFase=2;Uitslag w=draai(u.t,eind,0);beginFase=0;w.fase=2;w.n+=u.n;w.laag=std::min(u.laag,w.laag);w.dag=std::min(u.dag,w.dag);w.gat=std::max(u.gat,w.gat);w.diep=std::max(u.diep,w.diep);return w;}
 int main(int c,char**v){
  const string wat=v[1];if(wat=="tikcandles")return tikcandles(v[2],v[3]);
  feenableexcept(FE_DIVBYZERO|FE_INVALID); // delen door nul zet een robot in MT5 stil, hier stopt het programma
@@ -109,8 +115,8 @@ int main(int c,char**v){
   return 0;}
  if(o["filter"]!="robot"&&o["filter"]!="goed"){FILE*x=fopen(o["filter"].c_str(),"r");if(!x){fprintf(stderr,"geen filterbestand\n");return 1;}long d;int s;while(fscanf(x,"%ld %d",&d,&s)==2)stand[d]=s;fclose(x);}
  const int jaar=atoi(v[3]),Q=(int)getal("starts",183);auto dagnr=[](int j,int m,int d){tm a{};a.tm_year=j-1900;a.tm_mon=m-1;a.tm_mday=d;return(long)(timegm(&a)/86400);};const long D=(long)getal("dagen",90),a=dagnr(jaar,1,1),b=std::min(dagnr(jaar,12,31),dagnr(2026,12,1)-D);int n=0,ok=0,weg=0,elke=(int)getal("elke",1);double laag=0,dag=0;long trades=0;int dubbel=0,eersteKwijt=0;
- for(int q=(int)getal("eerste",0);q<=(int)getal("laatste",Q-1);q+=elke){const long d=a+lround((double)(b-a)*q/(Q-1));const bool nog=getal("tweede")>0||getal("volg")>0;const int regel=getal("volg")>0?-1:(int)getal("tweede"),hoogstens=(int)getal("hoogstens",2);Uitslag u=draai(d*86400,(d+D)*86400,regel);
+ for(int q=(int)getal("eerste",0);q<=(int)getal("laatste",Q-1);q+=elke){const long d=a+lround((double)(b-a)*q/(Q-1));const bool nog=getal("tweede")>0||getal("volg")>0;const int regel=getal("volg")>0?-1:(int)getal("tweede"),hoogstens=(int)getal("hoogstens",2);Uitslag u=challenge(d*86400,(d+D)*86400,regel);
   for(int k=2;nog&&k<=hoogstens&&(u.res==2||u.res==-1);k++){const long t=u.t/86400*86400+(u.res==2&&getal("volg")==0?0:86400);dubbel++;eersteKwijt+=u.res==-1;if(t>=(d+D)*86400){u.res=0;break;}
-   const Uitslag w=draai(t,(d+D)*86400,k<hoogstens?regel:0),v=u;u=w;u.n+=v.n;u.laag=std::min(v.laag,w.laag);u.dag=std::min(v.dag,w.dag);}
-  n++;ok+=u.res==1;weg+=u.res==-1;laag=std::min(laag,u.laag);dag=std::min(dag,u.dag);trades+=u.n;printf("S;%d;%d;%ld;%d;%d;%.2f;%d;%.2f;%.2f\n",jaar,q,d,u.res,u.fase,(u.t-d*86400)/86400.,u.n,u.laag,u.dag);}
+   const Uitslag w=challenge(t,(d+D)*86400,k<hoogstens?regel:0),v=u;u=w;u.gat=std::max(v.gat,w.gat);u.diep=std::max(v.diep,w.diep);u.n+=v.n;u.laag=std::min(v.laag,w.laag);u.dag=std::min(v.dag,w.dag);}
+  n++;ok+=u.res==1;weg+=u.res==-1;laag=std::min(laag,u.laag);dag=std::min(dag,u.dag);trades+=u.n;printf("S;%d;%d;%ld;%d;%d;%.2f;%d;%.2f;%.2f;%.1f;%d\n",jaar,q,d,u.res,u.fase,(u.t-d*86400)/86400.,u.n,u.laag,u.dag,u.gat,u.diep);}
  printf("J;%d;%d;%d;%d;%.1f;%.2f;%.2f;%d;%d;%d;%ld\n",jaar,n,ok,weg,(double)trades/n,laag,dag,fouten,dubbel,eersteKwijt,adviezen);return fouten>0;}
