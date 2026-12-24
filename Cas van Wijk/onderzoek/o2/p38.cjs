@@ -60,6 +60,8 @@ if(c.snT)gold.splice(0,1,...require('./p103.cjs').snelheden(c.snT,'T').map(s=>wr
 if(c.ruim){const {ruim}=require('./p110.cjs'),mak=(L,t)=>L.map((e,i)=>wrap(ruim({smin:2,step:1,U:2,...e,tag:t+(i||'')}),t==='B'?e.w/c.bw:e.w));if(c.ruim.T)gold.splice(0,1,...mak(c.ruim.T,'T'));if(c.ruim.B)btc.splice(0,1,...mak(c.ruim.B,'B'))}
 // Ronde 111 E: kort={T:[{N,X,U,step,smin,w}],B:[...]} = verkoopkant met de stop op de uitstapgrens erbij (w = risico in % per trade bij r=1).
 if(c.kort){const {ruim}=require('./p110.cjs');for(const [lijst,t] of [[gold,'T'],[btc,'B']])lijst.push(...(c.kort[t]||[]).map((e,i)=>wrap(ruim({smin:2,step:1,U:3,...e,kort:true,tag:t+'K'+i}),t==='B'?e.w/c.bw:e.w)))}
+// Ronde 129: naast={T:[{N,X,U,w}],B:[...]} = zulke trends met ruimte erbij, naast de gewone (zelfde velden als ruim). Samen met de gewone trend één idee, dus dezelfde grens per idee.
+if(c.naast){const {ruim}=require('./p110.cjs');for(const [lijst,t] of [[gold,'T'],[btc,'B']])lijst.push(...(c.naast[t]||[]).map((e,i)=>wrap(ruim({smin:2,step:1,U:2,...e,tag:t+'N'+i}),t==='B'?e.w/c.bw:e.w)))}
 // Ronde 117: nieuw={T:{...},B:{...}} = veranderde goudtrend en BTC-trend (velden in o2/p117.cjs), ook in de resultaatlijn.
 if(c.nieuw){const {verander}=require('./p117.cjs');if(c.nieuw.T)gold[0]=verander(gold[0],c.nieuw.T);if(c.nieuw.B)btc[0]=verander(btc[0],c.nieuw.B)}
 // Ronde 120: poort={T:{premie:nr,doe:'hoger'},B:{...}} = instapvoorwaarde uit o2/p112.cjs op de goudtrend of BTC-trend (bestand in TVW_PREMIE), ook in de resultaatlijn.

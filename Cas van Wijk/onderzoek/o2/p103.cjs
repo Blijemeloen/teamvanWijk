@@ -25,6 +25,6 @@ const regel=({b=.75,w1=60,w2=30,doel=true,v=0,uv=1}={})=>({eq,target,left,s})=>{
 const snelheden=(Ns,tag,p={})=>Ns.map(N=>donH({N,X:24,sk:3,U:1,step:1,tf:0,both:false,tag:tag+N,...p}));
 module.exports={dagen,leer,stuur,regel,snelheden};
 // Jaar eruit: leer per testjaar op alle andere jaren, zonder dat jaar en het jaar erna. node o2/p103.cjs <uitvoer> <L> <later> dagen1.json dagen2.json ...
-// Ronde 128: met ZELF=1 leert hij juist op het testjaar zelf en de 90 dagen erna. Dat is alleen een bovengrens, nooit een keuze.
-if(require.main===module){const [uit,L,later,...B]=process.argv.slice(2),X=B.flatMap(b=>JSON.parse(fs.readFileSync(b,'utf8'))),jr=x=>new Date(x.d*DAY).getUTCFullYear();
- for(let y=2018;y<=2026;y++){const a=Date.UTC(y,0,1)/DAY,e=Date.UTC(y+1,0,1)/DAY+90,Z=X.filter(process.env.ZELF?x=>x.d>=a&&x.d<e:x=>jr(x)!==y&&jr(x)!==y+1);fs.writeFileSync(uit+'-'+y+'.json',JSON.stringify(leer(Z,{L:+L,later:+later})));console.log(y,'dagen',Z.length)}}
+// Ronde 128: met ZELF=1 leert hij juist op het testjaar zelf en de D dagen erna. Dat is alleen een bovengrens, nooit een keuze. Ronde 129: D=180 in de omgeving = een half jaar (standaard 90).
+if(require.main===module){const [uit,L,later,...B]=process.argv.slice(2),X=B.flatMap(b=>JSON.parse(fs.readFileSync(b,'utf8'))),jr=x=>new Date(x.d*DAY).getUTCFullYear(),D=+(process.env.D||90);
+ for(let y=2018;y<=2026;y++){const a=Date.UTC(y,0,1)/DAY,e=Date.UTC(y+1,0,1)/DAY+D,Z=X.filter(process.env.ZELF?x=>x.d>=a&&x.d<e:x=>jr(x)!==y&&jr(x)!==y+1);fs.writeFileSync(uit+'-'+y+'.json',JSON.stringify(leer(Z,{L:+L,later:+later,D})));console.log(y,'dagen',Z.length)}}
