@@ -117,7 +117,25 @@ def tweekans(L, d0, H, wacht=2):
     return 'op', len(L), kw, None
 
 
+# Ronde 130 F: losse versies naast elkaar, bijvoorbeeld met hele lots. python3 -B tweede.py naast <map> <termijn>[+<dagen later beginnen aan challenge 2>] <versie> ...
+# versie = P (één challenge) of a>stop>b met stop = geen, 60d, -5 of 60d<98 (vanaf dag 60 onder 98). a en b zijn bestandsnamen zonder .json; elke meting (map) die beide heeft telt mee.
+def naast(M, H, uitstel, V):
+    regel = lambda s: STOP[s] if s in STOP else tijd(int(s.split('d')[0]), int(s.partition('<')[2] or 100) - 100)
+    for v in V:
+        a, s, b = v.split('>') if '>' in v else (v, 'geen', None); som = {}
+        for m in ('nieuw-ftmo', 'nieuw-eigen', 'nieuw-glij', 'oud-ftmo', 'oud-eigen'):
+            if all((M / m / f'{t}.json').exists() for t in (a, b or a)):
+                L = [Basis(M / m / f'{t}.json') for t in ((a, b) if b else (a,))]; e = som.setdefault(m.split('-')[0], [0, 0, 0, 0, []]); per = []
+                for D0 in filter(None, (rooster(L[0], j, H) for j in L[0].jaren)):
+                    r = [stopketen(L, d, len(L), regel(s), uitstel=uitstel, H=H) for d in D0]; per.append(sum(x[0] == 'ok' for x in r))
+                    for i, w in enumerate((per[-1], sum(x[0] == 'op' for x in r), sum(x[1] for x in r), len(r))): e[i] += w
+                e[4].append(m.split('-')[1] + ' ' + '/'.join(map(str, per)))
+        print(f'{v:12}', ' | '.join(f"{w}: {o / n:.1%}, alles kwijt {k / n:.1%}, {g / n:.2f} gekocht ({'; '.join(t)})" for w, (o, k, g, n, t) in som.items()))
+
+
 def main():
+    if sys.argv[1:2] == ['naast']:
+        return naast(Path(sys.argv[2]), *map(int, (sys.argv[3] + '+0').split('+')[:2]), sys.argv[4:])
     if sys.argv[1:2] in (['half'], ['vorm']):
         return {'half': half, 'vorm': vorm}[sys.argv[1]](Path(sys.argv[2]), int((sys.argv[3:] or [180])[0]))
     M, w, V = Path(sys.argv[1]), sys.argv[2], sys.argv[3:]; mem = {}
