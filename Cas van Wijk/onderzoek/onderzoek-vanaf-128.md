@@ -320,6 +320,15 @@ Twee bezwaren tegen het volledige plan: het verhoogt het risico als de tijd opra
 - Waarom "uit vorm" telt: op dagen dat de resultaatlijn onder haar gemiddelde van 60 dagen staat, verdient het pakket 2018–2022 −0,11% per dag en in vorm +0,15%. In 2023–2026 +0,10% tegen +0,28%. Het filter is gekozen op 2023 en later, dus de oude jaren zijn hier een echte controle.
 - **Regel van FTMO om rekening mee te houden** (Challenge-voorwaarden van 12 oktober 2026, 13.2.3): FTMO mag een rekening sluiten als er 30 dagen achter elkaar geen trade is geopend, of als het verlies langer dan 30 dagen tussen 8 en 10% blijft staan. "Uit vorm" duurde sinds 2018 15 keer langer dan 30 dagen (langst 205 dagen in 2022, 84 in 2026). Zonder handelen is dan minstens één kleine trade per maand nodig. De tweede regel raakt 1.3 Plus in 1,3% van de fases, 1.3 Plus zonder filter in 4,5% (2018–2022 15%), en de snelle versie nooit.
 
+**C in de praktijk en na een jaar** (hele lots op 10.000 dollar op de momenten van het kantoor, 180 dagen; daarnaast zonder afronden binnen een jaar, starts 2018–2025):
+
+| Versie | 2023–2026 hele lots, FTMO | samen (allebei kwijt) | 2018–2022 | na een jaar 2023–2025 | na een jaar 2018–2022 |
+|---|---|---|---|---|---|
+| 1.3 Plus, één challenge | 109/108/180/**72** | 64,8% (1,5%) | 34,5% (6,1%) | 93% | 39% |
+| Berekend plan, volledig | 161/130/181/146 | 85,0% (0,0%) | 62,8% (4,2%) | 94,5% | 67,0% |
+| C1 stil | 161/112/180/140 | 82,7% (0,0%) | 49,4% (0,3%) | 93,9% | 64,1% |
+| C2 hand | 128/142/182/139 | 80,9% (2,1%) | 57,0% (0,4%) | 94,4% | 71,4% |
+
 **Vervolg D, vastgelegd vóór de uitkomst: dezelfde eerlijke keuze over alle versies rond die twee**
 
 - **768 versies**, naam = `a/b@u>T@v`. Eerste challenge: vast risico a in fase 1 (1 of 1,25 keer) en b in fase 2 (0,5, 0,75, 1 of 1,25), uit vorm keer u (0, 0,25, 0,5 of 1). Tweede challenge: T = P (rem van 1.3 Plus), R1 (mildere rem), V (0,75 met een rem vanaf −6%), of vast 0,75, 1 of 1,25; uit vorm keer v (0, 0,25, 0,5 of 1). Geen stopregel, geen afbouw bij het doel, geen klok. Verder alles zoals deel A.
@@ -354,4 +363,4 @@ Voor goud alleen zegt de vorm dus niets aantoonbaars. Dat "uit vorm" in het hele
 
 In 2018–2022 komt het hele verschil van Azië (vooral 2022), in 2023–2026 van bitcoin. Telkens een ander onderdeel, dus geen vaste oorzaak. **"Uit vorm niet handelen" is daarmee niet betrouwbaar genoeg om op te bouwen.** Het helpt op 2018–2026, maar de twee controles daarbuiten (goud 2007–2017 en 32 andere markten) vinden niets. Hetzelfde geldt voor het berekende plan, dat er zwaar op leunt. De winst van een tweede challenge zelf (deel A) hangt er niet van af.
 
-**Vervolg F, vastgelegd vóór de uitkomst: hele lots en de grootte van de rekening.** Bij de goudprijs van 2026 is het kleinste lot (1 ounce) op 10.000 dollar al ongeveer 0,6 tot 0,9% risico. De rem kan dan niet meer kleiner handelen. Al gezien: 1.3 Plus met één challenge haalt met hele lots op 10.000 dollar 64,8% (2026 maar 72/59/67 van 183) tegen 69,6% zonder afronden. Voor 90 dagen maakte de rekeninggrootte niet uit (ronde 124), voor een half jaar dus misschien wel. Meten bij FTMO-kosten, 2023–2026, 183 starts: 1.3 Plus met één challenge, P>60d>P, S>geen>P en de keuze van D, op 10.000, 25.000, 50.000 en 100.000 dollar, met orders op de momenten van het kantoor. Op 10.000 ook de oude jaren. Dit kiest niets, het zegt alleen welke rekening past en hoeveel er in de praktijk overblijft.
+**Vervolg F, vastgelegd vóór de uitkomst: hele lots en de grootte van de rekening.** Bij de goudprijs van 2026 is het kleinste lot (1 ounce) op 10.000 dollar al ongeveer 0,6 tot 0,9% risico. De rem kan dan niet meer kleiner handelen. Al gezien: 1.3 Plus met één challenge haalt met hele lots op 10.000 dollar 64,8% (2026 maar 72/59/67 van 183) tegen 69,6% zonder afronden. Voor 90 dagen maakte de rekeninggrootte niet uit (zie `onderzoek-vanaf-122.md`), voor een half jaar dus misschien wel. Meten bij FTMO-kosten, 2023–2026, 183 starts: 1.3 Plus met één challenge, P>60d>P, S>geen>P en de keuze van D, op 10.000, 25.000, 50.000 en 100.000 dollar, met orders op de momenten van het kantoor. Op 10.000 ook de oude jaren. Dit kiest niets, het zegt alleen welke rekening past en hoeveel er in de praktijk overblijft.
