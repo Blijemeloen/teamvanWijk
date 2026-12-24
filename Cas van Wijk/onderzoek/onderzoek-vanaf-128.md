@@ -177,3 +177,41 @@ FTMO heeft geen tijdslimiet. 2026 telt hier niet mee, want daar is nog geen jaar
 - **Eén vervolgstap mag:** is de beste T-versie op alle negen jaren samen met haar buren minstens 2 punten beter dan 1.3 Plus, dan gaat de beste verdeling uit W, M, R en F ook op die trades, als één extra versie met dezelfde eisen.
 - **Berekend plan** (dynamisch programmeren voor 180 dagen, steeds geleerd zonder het testjaar en het jaar erna, en één keer mét het testjaar) alleen als bovengrens. Als keuze telt het pas als het 3 punten beter is dan de beste eenvoudige versie.
 - Haalt een versie alles, dan is het een voorstel als aparte keuze naast 1.3 Plus, alleen voor een demo, en bouw ik pas na een ja van Cas.
+
+**Uitkomst kruiscontrole (53 versies, 22 metingen, 61 starts per jaar): afgewezen**
+
+| Testjaar | Gekozen op de andere jaren | Uitkomst (FTMO / eigen / glijden) | 1.3 Plus |
+|---|---|---|---|
+| 2018 / 2019 | M b 0,5 v 0 / M b 0,6 v 0 | 19/27 en 33/34 | 16/17 en 26/29 |
+| 2020 / 2021 / 2022 | 1.3 Plus / M b 0,6 v 0 / M b 0,5 v 0 | 32/39, 29/44, 0/0 | 32/39, 8/10, 3/5 |
+| 2023 | M b 0,5 v 0 | 42/43/43 | 33/41/32 |
+| 2024 | M b 0,6 v 0 | **19/29/23** | 35/41/36 |
+| 2025 | M b 0,7 v 0 | 58/60/59 | 51/60/58 |
+| 2026 | M b 0,7 v 0 | 33/44/33 | 43/42/42 |
+
+- 2018–2022: 257 tegen 185 van 610, 2023–2026: **486 tegen 514 van 732** (eis minstens 536). Net als bij 90 dagen gaat het mis in 2024.
+- Vaste regel op alle negen jaren: M b 0,6 v 0 (vast 0,6 keer de volle grootte tot 94, buiten vorm wachten). 2018–2022 319 tegen 185, 2023–2026 512 tegen 514, FTMO 46/19/59/42 tegen 33/35/51/43. Even goed in goede jaren, veel beter in slechte, maar 2024 zakt van 57% naar 31%.
+- Geen enkele van de 52 versies is op 2023–2026 meer dan 1 procentpunt beter dan 1.3 Plus: vormlijn 90, 40 en 30 dagen 521, 520 en 519, rustige goudtrend 516. 1.3 Plus is op die jaren gekozen, dus elke stap opzij kost daar iets en levert op 2018–2022 bijna altijd iets op.
+- **Bovengrens:** een berekend plan dat elk jaar al kent haalt op 2023–2026 528 van 732 (72%, FTMO 42/42/60/37) en op 2018–2022 341 van 610. Geleerd zonder het testjaar 492 (met waarde voor later 488) en 289 (258). Risico anders verdelen kan met deze trades dus hoogstens 2 procentpunt opleveren. Die hefboom is hiermee ook voor een half jaar afgesloten.
+- **Vervolgstap uit het plan** (langzame trend ernaast, met M b 0,6 v 0): 477 van 732, 2026 21 van 61. Afgewezen.
+
+**Daarna gemeten zonder iets te kiezen: waar zit nog ruimte in de trades zelf?** Maat: de dagresultaten van een heel pakket met het best mogelijke risicoplan voor 180 dagen, dagen los van elkaar. Dat zegt niets over een echte start, maar wel welke set trades beter is, zonder het geluk van de startdatum.
+
+- De grens van 2% per idee remt de rustige trends niet (3% en 4,5% geven hetzelfde). Het plafond van 4,5% wel: rustige trends hebben een stop die ver weg ligt.
+- *Azië kost te veel ten opzichte van de stop?* Nee. De kosten zijn elk jaar 0,08 tot 0,18R en hangen niet samen met de uitkomst. Azië levert op 2007–2022 na FTMO-kosten in 11 van de 16 jaren verlies (3.559 trades), op 2023–2026 −0,02 / +0,02 / +0,29 / +0,08R per trade.
+- **Wel gevonden: Azië weegt te zwaar.** Het heeft het hoogste risico per trade (0,90%) en de laagste opbrengst. Kans binnen 180 dagen bij het best mogelijke plan, 2018–2022 / 2023–2026:
+
+| Azië-gewicht (risico per trade) | 0 | 0,2 (0,25%) | 0,4 (0,50%) | 0,6 (0,75%) | 0,8 (0,90%, nu) |
+|---|---|---|---|---|---|
+| Trends zoals nu, BTC 0,625% | 43 / 75% | 43 / 77% | 45 / 77% | 46 / 75% | 41 / 73% |
+| Trends zoals nu, BTC 0,90% | 45 / 73% | 44 / 73% | 44 / 74% | 41 / 73% | 41 / 72% |
+| Beide trends rustig, BTC 0,90% | 51 / 75% | 49 / 78% | 47 / 77% | 45 / 75% | 42 / 71% |
+| Beide trends rustig, BTC 0,625% | 47 / 74% | 42 / 77% | 42 / 76% | 44 / 73% | 39 / 69% |
+
+**Vervolg B, vastgelegd vóór de uitkomst: minder Azië**
+
+Dit is een stap meer dan de ene vervolgstap uit het plan, omdat de meting hierboven iets nieuws liet zien. De eisen blijven daarom precies gelijk, en hierna komt er geen derde.
+
+- 36 versies: Azië-gewicht 0 / 0,2 / 0,4 / 0,6 × trades (zoals nu; goud rustig; goud en BTC rustig met BTC 0,90%) × risico (zoals 1.3 Plus; idem met wachten 45/20; M b 0,6 v 0). De versies met 0,8 zijn al gemeten en doen mee. Buren: het Azië-gewicht ernaast en de trades ernaast bij hetzelfde risico.
+- **Zelfde kruiscontrole over alle versies samen** (de 53 en deze 36) en dezelfde eisen: som 2023–2026 minstens 536 van 732, 2018–2022 niet lager, geen jaar per meting meer dan 3 van 61 lager, zwakste FTMO-jaar niet lager, hoogstens 2 punten meer kwijt.
+- *Al gezien:* zonder Azië bij risico zoals 1.3 Plus FTMO 40/50/61/6 (T-zonderA) en 36/39/60/11 (met rustige BTC-trend). 2026 leunt dus op Azië en 2024 heeft er last van. De vraag is of een kleiner deel beide jaren redt.

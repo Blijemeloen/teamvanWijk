@@ -1,5 +1,5 @@
 # Ronde 129: 1.3 Plus voor een half jaar (180 dagen). Lijst met versies en kruiscontrole: per testjaar kiezen op de andere jaren, zonder het jaar ervoor en erna.
-# python3 -I mini/half.py lijst > versies.txt ; node mini/veel.cjs <meting> <jaar> < versies.txt >> uit.txt (alle metingen en jaren) ; python3 -I mini/half.py uit.txt [starts per jaar, standaard 61]
+# python3 -I mini/half.py lijst [begin van de naam] > versies.txt ; node mini/veel.cjs <meting> <jaar> < versies.txt >> uit.txt (alle metingen en jaren) ; python3 -I mini/half.py uit.txt [starts per jaar, standaard 61]
 import collections, json, re, sys
 V, N = {'basis': {}}, collections.defaultdict(set)   # versie -> wat er anders is dan 1.3 Plus, versie -> buren
 def rij(*n): [(N[a].add(b), N[b].add(a)) for a, b in zip(n, n[1:])]
@@ -25,7 +25,15 @@ T = {'T-btc5': {"ruim": {"B": btc(.5)}}, 'T-btc7': {"ruim": {"B": btc(.72)}}, 'T
      'T-naast': {"naast": {"T": [{"N": 240, "X": 96, "U": 2, "w": .4}], "B": [{"N": 240, "X": 48, "U": 2, "w": .4}]}}}
 for n, x in T.items(): V[n] = x; V[n + '-w'] = {**x, **W(60, 30)}; rij(n, n + '-w')
 for e, z in (('', 'basis'), ('-w', 'W-60')): rij(z, 'T-btc5' + e, 'T-btc7' + e, 'T-beide' + e, 'T-goud' + e, z); rij(z, 'T-zonderA' + e, 'T-zonderAbtc7' + e, 'T-btc7' + e); rij(z, 'T-naast' + e)
-if sys.argv[1:2] == ['lijst']: [print(n, json.dumps({"D": 180, "starts": 61, **x})) for n, x in V.items()]; sys.exit()
+# B (vervolg): minder Azië (gewicht a, nu 0,8) bij drie soorten trades en drie manieren van risico verdelen. Bij a = 0,8 zijn het versies van hierboven.
+RI = {'plus': ({}, {'nu': 'basis', 'goud': 'T-goud', 'beide': 'T-beide'}), 'wacht': (W(45, 20), {'nu': 'W-45'}), 'vast': (V['M-b0.6-v0'], {'nu': 'M-b0.6-v0'})}
+TR = {'nu': {}, 'goud': T['T-goud'], 'beide': T['T-beide']}; AZ = (0, .2, .4, .6)
+for r, (x, h) in RI.items():
+    nm = {(t, a): f'B-{t}-a{a:g}-{r}' for t in TR for a in AZ}
+    for (t, a), n in nm.items(): V[n] = {**TR[t], "aw": a, **x}
+    for t in TR: rij(*(nm[t, a] for a in AZ), *([h[t]] if t in h else []))
+    for a in AZ: rij(*(nm[t, a] for t in TR))
+if sys.argv[1:2] == ['lijst']: [print(n, json.dumps({"D": 180, "starts": 61, **x})) for n, x in V.items() if n.startswith(tuple(sys.argv[2:]) or '')]; sys.exit()
 
 Q = int(sys.argv.pop()) if sys.argv[-1].isdigit() else 61; D = collections.defaultdict(dict)   # D[versie][jaar, meting] = (geslaagd, kwijt %)
 for f in sys.argv[1:]:
