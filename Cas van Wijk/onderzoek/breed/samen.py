@@ -117,9 +117,8 @@ if __name__ == '__main__':
     print('D. seizoenen (helften 2011-2016 / 2017-2022)'); ST = [*STOF, 'XAU', 'WTI', 'BRENT', 'NATGAS']; MD = Mark(G7 + list(IX) + ST); MS = Mark(ST)
     def seizoen(M, N, deel=True):
         lc = np.log(M.c); e = np.flatnonzero(np.r_[MND[1:] != MND[:-1], False]); mr = np.vstack([np.full(len(M.L), np.nan), lc[e[1:]] - lc[e[:-1]]]); km = MND[e] % 12
-        sv = pd.DataFrame(mr).std().to_numpy() * 0 + 1; W = {}
         def f(i):                                                           # i = eerste dag van de maand: het mandje geldt voor deze maand, maar is pas vanaf morgen in bezit
-            t = np.searchsorted(e, i) ; R = mr[:t]; g = km[:t] == MND[i] % 12; n = np.isfinite(R[g]).sum(0); x = np.nansum(R[g], 0) / np.maximum(n, 1); s = pd.DataFrame(R).std().to_numpy(); x = np.where(n >= 5, x / s if deel else x, np.nan)
+            t = np.searchsorted(e, i); R = mr[:t]; g = km[:t] == MND[i] % 12; n = np.isfinite(R[g]).sum(0); x = np.nansum(R[g], 0) / np.maximum(n, 1); s = pd.DataFrame(R).std().to_numpy(); x = np.where(n >= 5, x / s if deel else x, np.nan)
             o = [j for j in np.argsort(np.where(np.isfinite(x), x, 0), kind='stable') if np.isfinite(x[j])]; w = np.zeros(len(M.L))
             if len(o) >= 2 * N:
                 for t_, L in ((1, o[-N:]), (-1, o[:N])):
