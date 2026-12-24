@@ -76,13 +76,14 @@ def half(M, H=180):
 UIT = ('0', '0.25', '0.5', '1'); TW = ('P', 'R1', 'V', 'v0.75', 'v1', 'v1.25'); F2 = ('0.5', '0.75', '1', '1.25')
 
 
-def vormen():
+def vormen(geen=False):   # geen = alleen versies zonder de vormregel (u en v 1), plus 1.3 Plus zoals hij is (P@0.5) als tweede challenge
     V = {'basis': None, **{f'{a}/{b}@{u}>{T}@{v}': (a, b, u, T, v) for a in ('1', '1.25') for b in F2 for u in UIT for T in TW for v in UIT}}; N = {n: set() for n in V}
     lijn = lambda *x: list(zip(x, x[1:])); stap = (lijn('1', '1.25'), lijn(*F2), lijn(*UIT), lijn('P', 'R1', 'v1', 'v1.25') + lijn('P', 'V', 'v0.75', 'v1'), lijn(*UIT)); naam = lambda a, b, u, T, v: f'{a}/{b}@{u}>{T}@{v}'
     for n, x in V.items():
         for i, L in enumerate(stap if x else ()):
             for p, q in L:
                 if x[i] == p: m = naam(*x[:i], q, *x[i + 1:]); N[n].add(m); N[m].add(n)
+    if geen: V = {n: x for n, x in V.items() if not x or x[2] == '1' and (x[4] == '1' or x[3:] == ('P', '0.5'))}; N = {n: N[n] & V.keys() for n in V}
     return V, N
 
 
@@ -91,7 +92,7 @@ def vorm(M, H=180, wat=None):
     for m in ('oud-ftmo', 'oud-eigen', 'nieuw-ftmo', 'nieuw-eigen', 'nieuw-glij'):
         B = {}
         for f in nodig:
-            b = B[f] = Basis(M / m / f'{f}.json'); b.d = {d: [g and g[:3] for g in x] for d, x in b.d.items()}   # de paden zelf zijn hier niet nodig
+            b = B[f] = Basis(M / m / f'{f}.json'); b.d = {d: [g[:3] for g in x[:2]] for d, x in b.d.items()}   # de paden zelf zijn hier niet nodig
         for j in B['P@0.5'].jaren:
             D0 = rooster(B['P@0.5'], j, H)
             for n, x in (V.items() if D0 else ()):
