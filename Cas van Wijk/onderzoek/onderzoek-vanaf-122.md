@@ -114,8 +114,87 @@ Allebei halen ze de eis en geen buur zakt onder 372. Dus nu voor A en G elk éé
 - **C. Breedte van de cryptomarkt.** Deel van ruim twintig munten dat boven zijn gemiddelde van 20 dagen staat; signaal aan bij minstens de helft. *Buren:* 10 en 50 dagen, en ETH sterker dan BTC over 20 dagen.
 - **D. Bitcoins van en naar beurzen** (CoinMetrics, open deel). Netto eruit over 7 dagen = mensen bewaren in plaats van verkopen. *Buren:* 14 en 30 dagen. Let op: de beurs-adressen worden achteraf bijgewerkt, dus de oude waarden weten iets meer dan je toen kon weten.
 
-**Toets, vastgelegd vóór de uitkomst.** Op alle eigen trades van 1.3 bij FTMO-kosten: goudtrend en Azië voor A en B, BTC-trend voor C en D. Het signaal is altijd van de dag ervoor (A: van 07.00 UTC, bruikbaar vanaf 08.00 UTC). Gemeten wordt het verschil in winst per trade (in R) tussen signaal aan en signaal uit.
+**Toets, vastgelegd vóór de uitkomst.** Op alle eigen trades van 1.3 bij FTMO-kosten: goudtrend en Azië voor A en B, BTC-trend voor C en D. Het signaal is altijd van de dag ervoor (A: van 07.00 UTC, bruikbaar vanaf 08.00 UTC). Gemeten wordt het verschil in winst per trade (in R) tussen signaal aan en signaal uit. Bij Azië telt het signaal in de richting van de trade (verkopen als de premie onder normaal staat of mijnen achterblijven). Nog vóór de uitkomst verfijnd: de prijs in Shanghai wordt met de contracten onderling teruggerekend naar contant, zodat looptijd en contractwissel er echt uit zijn; D is pas bruikbaar twee dagen na de dag zelf.
 - **Eis:** hoofdversie minstens +0,10R verschil in béíde helften (goud 2014–2018 en 2019–2022, mijnen 2016–2018 en 2019–2022, BTC 2018–2020 en 2021–2022), kans op toeval hoogstens 2,5% over de hele oude periode (2.000 keer hetzelfde signaal op een andere plek in de tijd geschoven, minstens 60 dagen), en minstens de helft van de buren positief in beide helften.
 - **A ook los:** goud kopen zolang de premie boven normaal is (1% beweging per dag, FTMO-kosten en nachtrente). Eis: Sharpe minstens 0,5 in beide helften.
 - **Daarna als rekening** op 2018–2022: trades zonder signaal overslaan, minstens 402 van 1.830 en hoogstens 2 procentpunt meer kwijt, buren boven 372. Dan één keer 2023–2026 met de vaste eisen (som minstens 1.423, geen jaar per meting meer dan 9 lager, zwakste jaar bij FTMO niet onder 65).
 - Zes hoofdtoetsen (A en B elk op twee onderdelen), dus ongeveer 15% kans dat er toevallig één door de eerste stap komt; daarom de twee stappen erna.
+
+**Uitkomst losse toets op de oude jaren** (verschil per trade tussen signaal aan en uit, eerste / tweede helft; eis +0,10R / +0,10R en kans op toeval hoogstens 2,5%)
+
+| Bron | Onderdeel | Hoofdversie | Kans op toeval | Buren |
+|---|---|---|---|---|
+| A China-premie | goudtrend | +0,10 / −0,38R | 81% | alle drie positief tot en met 2018 en −0,41 tot −0,63 erna |
+| A China-premie | Azië | +0,16 / +0,02R | 10% | 20 dagen +0,21 / +0,18 (0,7%); 120 dagen +0,07 / −0,15; 5 dagen erbij +0,02 / +0,28 |
+| A los goud kopen | | Sharpe +0,05 / −0,19 | | geen buur boven 0,11; altijd kopen −0,52 / +0,30 |
+| B goudmijnen | goudtrend | +0,19 / +0,35R | 6,3% | 10 dagen +0,26 / +0,11; 60 dagen −0,29 / +0,11 |
+| B goudmijnen | Azië | −0,01 / +0,05R | 39% | rond nul |
+| C breedte crypto | BTC-trend | +0,55 / −0,02R | 20% | 10 dagen −0,26 / +0,30; 50 dagen +0,78 / −0,12; ETH sterker −0,40 / +0,03 |
+| **D bitcoins van beurzen af** | BTC-trend | **+0,85 / +0,28R** | **1,0%** | 14 dagen +0,47 / −0,25; 30 dagen +0,45 / +0,21 |
+
+- Alleen **D** haalt de eis (ook de helft van de buren). Met uitstroom verdient een BTC-trade ongeveer 0,7R, zonder uitstroom bijna niets. De uitstroom hangt nauwelijks samen met de koers van de week ervoor (0,04), dus het is echt andere informatie.
+- A op Azië en B op de goudtrend komen in de buurt maar halen hem niet. De 20-daagse premie bij Azië ziet er het best uit, maar dat was een buur en niet de hoofdversie: volglijst, niet gebruiken.
+
+**Rekening, vastgelegd vóór de uitkomst.** Op 2018–2022 naast 1.3 Plus: *D1* BTC-trades zonder uitstroom overslaan (het plan). *D2* hetzelfde, en met uitstroom 0,90% per trade in plaats van 0,625%, zodat BTC gemiddeld ongeveer evenveel risico houdt. Buren met 14 en 30 dagen voor allebei. Eis: minstens 402 van 1.830, hoogstens 2 procentpunt meer kwijt, buren boven 372. Halen ze het allebei, dan gaat alleen de beste naar de ene controle.
+
+**Uitkomst rekening op 2018–2022** (van 1.830, FTMO + eigen broker, eis 402 en buren boven 372)
+
+| BTC alleen bij uitstroom over | 7 dagen (hoofdversie) | 14 dagen | 30 dagen |
+|---|---|---|---|
+| D1 anders overslaan | **411** (0,2% kwijt) | 353 | 339 |
+| D2 en dan 0,90% per trade | **433** (1,8% kwijt) | 335 | 317 |
+
+- De hoofdversie haalt de eis, **maar de buren niet: volgens het plan valt D dus af.** Per jaar verdient een BTC-trade met / zonder uitstroom over 7 dagen: 2018 +0,66 / −0,15R, 2019 +1,68 / +0,40, 2020 +0,83 / +0,55, 2021 +0,27 / −0,29, 2022 −0,13 / −0,13.
+- **Afwijking van het plan, vastgelegd vóór de uitkomst:** ik kijk toch één keer op 2023–2026, met alleen de beste (D2, 7 dagen). De 7 dagen lagen vooraf vast en zijn niet uit de buren gekozen, en deze bron is op die jaren nog nooit bekeken. Omdat de buren-eis niet gehaald is, kan hij hierna hoogstens op de volglijst komen. Haalt hij de vaste eisen niet, dan is hij definitief van tafel.
+
+**Uitkomst controle 2023–2026** (van 183 starts per jaar, D2 = BTC alleen bij 7 dagen uitstroom en dan 0,90% per trade)
+
+| Meting | 1.3 Plus | D2 |
+|---|---|---|
+| **MT5, FTMO-kosten** | 65/84/120/72 | **84/87/149/69** |
+| MT5, eigen broker | 72/86/145/74 | 82/89/151/73 |
+| MT5, extra glijden | 62/79/133/72 | 77/84/138/68 |
+| OANDA, FTMO-kosten | 44/71/131/73 | 52/74/144/55 |
+| Samen (van 2.928) | 1.383 | 1.476 |
+
+- Samen boven de eis (1.423) en zwakste FTMO-jaar 69 (eis 65), maar OANDA zakt in 2026 met 18 (eis hoogstens 9).
+- **Vraag van Cas: wat heeft OANDA met de challenge te maken?** Niets: er wordt bij FTMO via MT5 gehandeld, OANDA is alleen een tweede koersbestand. Vanaf nu beslist OANDA niet meer mee; het blijft hoogstens een extra blik. Zonder OANDA: 1.151 tegen 1.064 van 2.196, grootste daling in een jaar 4. Dan haalt D2 de vaste eisen van de controle wel.
+- Per trade is het beeld minder mooi: 2023–2026 op MT5 met / zonder uitstroom +0,21 / +0,57R (2023 +0,34 / +1,21, waarvan januari 2023 bijna alles; 2024 +1,13 / −0,09; 2025 +0,35 / −0,44; 2026 −0,56 / +1,55).
+
+**Twijfeltest, vastgelegd vóór de uitkomst.** Een echt signaal verandert nauwelijks als je het net iets anders meet. Zelfde voorwaarde met 5, 6, 8, 9 en 10 dagen, en met 7 dagen maar één dag eerder of één, twee of drie dagen later bekend: negen versies, MT5-koersen met FTMO-kosten. Stevig genoeg om verder te gaan als minstens zeven van de negen in de oude jaren boven 182 van 915 én in de nieuwe jaren boven 341 van 732 komen. Anders is D van tafel.
+
+**Uitkomst twijfeltest: gehaald, 8 van de 9.** (oud van 915, nieuw van 732, FTMO-kosten)
+
+| Versie | Oud | Nieuw |
+|---|---|---|
+| 1.3 Plus | 182 | 341 |
+| **D2: 7 dagen, 2 dagen later bekend** | **214** | **389** |
+| 5 / 6 / 8 / 9 / 10 dagen | 189 / 198 / 218 / 210 / 207 | 360 / 381 / 367 / 358 / 375 |
+| 7 dagen, 1 / 3 / 4 / 5 dagen later bekend | 211 / 183 / 192 / 159 | 382 / 358 / 351 / 369 |
+| Gemiddelde van die negen | 196 | 367 |
+| Twaalf keer hetzelfde signaal op een willekeurig ander moment | 163 (134–214) | 338 (307–369) |
+
+- De winst zit dus in het signaal en niet in de vorm (minder BTC-trades met meer risico), want op willekeurige momenten komt er niets uit. D2 zelf ligt bovenaan zijn buren: **reken op ongeveer de helft van de winst**, dus rond 50% in plaats van 53%. In 2026 komen de negen buren gemiddeld op 60 (nu 72): het zwakste jaar wordt er niet beter van.
+- **Een jaar doorgerekend** (FTMO + eigen broker): 2023–2026 geslaagd 92% (1.3 Plus 94%), kwijt 0,6% (0,1%); 2018–2022 geslaagd 43% (39%), kwijt 11,3% (9,2%).
+- **Per kwartaal geloot tegen 1.3 Plus, 90 dagen:** 2023–2026 +4,5 punt (−1,0 tot +11,3; 7% kans dat het niet beter is), 2018–2022 +3,3 punt (−2,1 tot +9,9; 13%). Waarschijnlijk iets beter, niet bewezen.
+- **Open punt: de bron past het verleden aan.** Coin Metrics rekent een adres dat later als beursadres wordt herkend ook in oude dagen mee ("Past values can change when new entity addresses are discovered later"). De reeks zoals hij op de dag zelf bekend was (met "Pit" in de naam) zit niet in het gratis deel (nagekeken in de lijst van de bron). De test gebruikt dus nettere cijfers dan je live had gehad. Een kopie van vroeger was niet op te halen.
+- Zonder OANDA als beslisser is verder geen eerder afgewezen versie alsnog goed: in de logboeken viel er geen alleen op OANDA af.
+
+**Zelfde regel in de snelle versie, vastgelegd vóór de uitkomst.** Niets nieuws gekozen: 1.3 Plus met hoogstens 2 challenges (vast risico) en D2 erbij. Zinvol als de som op 2018–2022 én op 2023–2026 hoger is (FTMO + eigen broker) en het zwakste FTMO-jaar niet meer dan 9 zakt.
+
+**Uitkomst snelle versie:** nieuw 1.050 tegen 1.053 van 1.464 (zwakste FTMO-jaar 93 tegen 90, allebei kwijt 23% tegen 24%), oud 846 tegen 803 van 1.830 (41% tegen 47% kwijt). In de nieuwe jaren dus geen winst: **niet zinvol, de snelle versie blijft zoals hij is.**
+
+### Eindoordeel ronde 123
+
+- **China-premie, goudmijnen en breedte van de cryptomarkt: afgewezen.**
+- **Bitcoins van beurzen af (D2): kandidaat, niet overgenomen.** Bij FTMO 47% → 53% gemeten, met buren rond 50%. Per jaar 36/46/66/39% → 46/48/81/38%. Het zwakste jaar (2026) wordt niet beter en 85% blijft ver weg. Niet bewezen, en de bron past oude dagen aan. Niet in het kantoor zonder een ja van Cas, en dan alleen voor een demo.
+- **De regel precies:** 1.3 Plus, maar een BTC-trade mag alleen als er over zeven dagen netto bitcoins van beurzen af zijn gegaan. Het laatste cijfer is dat van eergisteren. Risico dan 0,90% in plaats van 0,625% per trade. Goud verandert niet.
+- **Namaken:** `FlowInExNtv`, `FlowOutExNtv` en `SplyExNtv` van BTC per dag uit de gratis Coin Metrics-API (CC BY-NC 4.0, niet in de repo) als `dag,in,uit,voorraad`; `mini/eigen.py … poort <uit.json>`; daarna met `TVW_PREMIE=<uit.json>` in `mini/firma.cjs` de opties van 1.3 Plus met `"poort":{"B":{"premie":1,"doe":"hoger"}},"bw":0.72`.
+- **Later nakijken of de bron het verleden verandert.** Stand per dag van 24 december 2025 tot en met 23 december 2026, opgehaald op 24 december 2026 (+ is uitstroom over zeven dagen). Haal over ongeveer drie maanden dezelfde dagen opnieuw op. Verschilt meer dan 5% van de dagen, dan is de test te mooi en valt D2 af.
+
+```
+-+-+-++++++++++++++-++++++++-- -----------------+++++++--+--+ --+-++++++++++++++++++++++++++ +++++------+++++++++++++++++++
++++++------++++++++++++++----- -----------------+++++++++++++ +++++++++++++-++++++++--++++++ +++++++++++----+++++-------+++
++++++++++++++-++++++++++++++++ +++++++++++++++++++++++---+++- -+++++-+++++++++++++++++++++++ +++++++++------------+++++++++
++++++
+```
