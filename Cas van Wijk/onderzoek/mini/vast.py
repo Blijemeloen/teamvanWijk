@@ -37,6 +37,13 @@ def signalen(net, fr, rente):
     return S
 
 
+def meter(net, maketo, a=7, zonder=None, adressen='CM'):                    # ronde 125: zes tellingen van het netwerk samen, elk gedeeld door de eigen spreiding van het jaar ervoor
+    n = netwerk(net); m = pd.read_csv(maketo, parse_dates=['date']).set_index('date').sort_index(); G = n.CapMrktCurUSD / n.CapMVRVCur
+    druk = lambda x: np.log(x.rolling(a).mean() / x.rolling(90).mean()); groei = lambda x: np.log(x / x.shift(a)) / a - np.log(x / x.shift(90)) / 90
+    d = {'adressen': druk(n.AdrActCnt if adressen == 'CM' else m.active_addresses.astype(float)), 'boekingen': druk(n.TxTfrCnt), 'kosten': druk(n.FeeTotNtv), 'nieuw': druk(m.new_addresses.astype(float)), 'geld': groei(G), 'houders': groei(n.AdrBalCnt)}
+    z = pd.DataFrame({k: v / v.shift(1).rolling(365).std() for k, v in d.items() if k != zonder}).dropna(); s = z.mean(axis=1); s.index += 2 * DAG; return s
+
+
 def toets(s, t, R, H, seed=124, N=2000):
     """verschil in R per trade tussen aan en uit; kans op toeval met hetzelfde signaal op een andere plek in de tijd"""
     g = (t >= s.index[0]) & (t >= pd.Timestamp(H[0][0])) & (t < pd.Timestamp(H[-1][1])); t, R = t[g], R[g]; s = s[s.index < t.max() + DAG]; i = np.searchsorted(s.index.values, t.values, 'right') - 1; v = s.to_numpy() > 0

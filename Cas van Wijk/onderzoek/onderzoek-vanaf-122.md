@@ -256,3 +256,20 @@ N als hele rekening, 2018–2022, FTMO-kosten en eigen broker samen (1.830 start
 | Hetzelfde met 0,90% per BTC-trade | **445** | 416 / 395 / 372, gemiddeld 394 → **door** | 1,5% |
 
 **Bronproef, vastgelegd vóór de uitkomst (les van ronde 123).** Zelfde signaal met een tweede, onafhankelijke telling: Maketo telt op een eigen bitcoin-knooppunt (CC BY 4.0, vanaf 20 maart 2018 volledig). Eis: beide tellingen geven op minstens 90% van de dagen sinds juli 2018 dezelfde stand, en met de telling van Maketo is het verschil per trade in 2018–2020 en in 2021–2022 ook minstens +0,10R. Pas daarna één keer 2023–2026.
+
+**Uitkomst bronproef: N valt af op de eigen eis.** De tellingen zelf zijn gelijk (verhouding 1,00, op 99,1% van 3.075 dagen dezelfde stand), dus de bron is goed. Maar met de telling van Maketo is het verschil per trade +0,53R in 2018–2020 en maar **+0,05R in 2021–2022** (Coin Metrics +0,15R). Vier trades staan precies op de grens, drie ervan uit één uitbraak (1 oktober 2021). Een voordeel dat daaraan hangt is te wankel. 2023–2026 is niet bekeken.
+
+## Ronde 125: één netwerkmeter in plaats van één telling
+
+**Waarom.** N had van alle nieuwe informatie het sterkste beeld over negen oude jaren (0,1% kans op toeval), maar één telling met een harde grens is gevoelig. Zes tellingen samen zijn dat minder. Er wordt niet gekozen: alles wat in ronde 124 al op tafel lag telt even zwaar mee, ook wat daar zwak was, plus één nieuwe telling.
+
+- **De meter:** actieve adressen, overboekingen, betaalde kosten en nieuwe adressen (Maketo) als 7 dagen tegen 90 dagen; nieuw geld en adressen met een saldo als groei over 7 dagen tegen die over 90 dagen. Elk gedeeld door zijn eigen spreiding van de 365 dagen ervoor, daarna het gemiddelde. BTC-instap alleen als de meter boven nul staat, dan 0,90% per trade (de vorm die in ronde 124 overbleef).
+- **Buren:** 5, 10 en 14 dagen in plaats van 7, en zes keer één telling weglaten.
+
+**Eisen, vastgelegd vóór de uitkomst.**
+1. *Per trade:* hoofdversie minstens +0,10R in 2014–2017, 2018–2020 én 2021–2022, kans op toeval hoogstens 2,5%, en minstens zeven van de negen buren positief in elk deel.
+2. *Tweede bron:* actieve adressen van Maketo in plaats van Coin Metrics: ook minstens +0,10R in elk deel vanaf 2018.
+3. *Als rekening op 2018–2022:* minstens 402 van 1.830 (1.3 Plus 372), hoogstens 2 procentpunt meer kwijt, buren gemiddeld boven 372.
+4. *Dan één keer 2023–2026* op MT5: som minstens 1.104 van 2.196 (1.3 Plus 1.064), geen jaar per meting meer dan 9 lager, zwakste FTMO-jaar minstens 65, en beter dan alleen meer BTC-risico zonder signaal.
+
+*Eerlijk vooraf:* de oude jaren zijn hier geen blinde toets meer, want N en G zijn er al op bekeken. Alleen stap 4 is dat nog.
