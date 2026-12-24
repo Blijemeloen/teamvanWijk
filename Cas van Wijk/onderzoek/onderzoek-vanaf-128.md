@@ -400,3 +400,93 @@ Met een tweede challenge achter de hand duurt het dus ongeveer tien tot elf maan
 - **E3, pakketten van andere markten.** Misschien werkt de vorm pas bij een pakket. 1.000 willekeurige pakketten van drie verschillende markten uit de 32 van E2, zelfde regel (koop en verkoop samen, hoge kosten), elk deel gedeeld door zijn eigen spreiding. Zelfde maat, blokken van een maand. Eis: in vorm beter, kans op toeval hoogstens 5%.
 - **E4, nepvorm op de rekening zelf.** `1.25/1.25@0>P@0.5` met een vormreeks die in de tijd verschoven is, 19 verschuivingen, FTMO-kosten, 183 starts, 180 dagen; alleen de eerste challenge krijgt de nepvorm. Eis: de echte reeks haalt op 2018–2022 meer dan alle 19 en op 2023–2026 meer dan minstens 17. Het gemiddelde van de 19 is wat het kost als de vormregel niets waard is.
 - **Oordeel:** slagen E3 en E4 allebei, dan is de vormregel een voorstel waard (alleen demo). Slaagt alleen E4, dan is het een aanwijzing op dit pakket zonder bewijs daarbuiten, en zeg ik dat zo. Zakt E4, dan valt de vormregel af.
+
+**Uitkomst E3: gezakt.** 1.000 pakketten van drie andere markten: in vorm −84,0 en uit vorm −70,7 duizendste spreiding per dag, verschil −13,2 (95% tussen −30,8 en +5,1), kans dat het niet beter is **93%** (eis 5%). In 27% van de pakketten was in vorm beter. Ter vergelijking: alleen kopen ook niet (84%), en bij de rustige trend juist duidelijk andersom (100%). Een pakket dat onder zijn gemiddelde staat, doet het daarna dus niet slechter. De vormregel is geen algemene wet; hoogstens een eigenschap van dit ene pakket in deze jaren.
+
+**Uitkomst F: op 10.000 dollar is "na 60 dagen een nieuwe" de beste** (FTMO-kosten, hele lots, orders op de momenten van het kantoor, geslaagd binnen 180 dagen van 183)
+
+| Rekening | 1.3 Plus, één challenge | P>60d>P | S>geen>P |
+|---|---|---|---|
+| zonder afronden | 97/107/152/127 (66%) | 121/133/165/130 (75%) | 123/129/182/132 (77%) |
+| **10.000** | 109/108/180/**72** (64%) | **133/135/183/132 (80%)** | 142/148/175/**82** (75%) |
+| 25.000 | 114/100/168/130 (70%) | 141/135/175/133 (80%) | 144/130/183/131 (80%) |
+| 50.000 | 112/97/153/124 (66%) | 141/124/168/130 (77%) | 145/124/182/134 (80%) |
+| 100.000 | 109/107/173/127 (70%) | 136/141/183/130 (81%) | 145/145/183/132 (83%) |
+
+- **2026 is op 10.000 dollar het probleem.** Eén ounce goud is dan zo duur dat het kleinste lot al te groot is, en de rem kan niet kleiner. 1.3 Plus met één challenge zakt van 127 naar 72. Vanaf 25.000 dollar is dat weg.
+- P>60d>P heeft daar geen last van: de nieuwe challenge begint weer op de start, waar de rem niets hoeft te doen. Eigen broker 136/141/183/126 en meer glijden 126/141/183/131 (80% en 79%), 2018–2022 47% en 49% tegen 32% en 37%. Allebei kwijt 0,0% (oud 0,1%), gemiddeld 1,51 challenges gekocht (oud 1,63).
+- **Vlak gebied:** opnieuw beginnen vanaf dag 45 / 60 / 75 / 90 / 120 geeft 77 / 80 / 82 / 81 / 80% (nieuw) en 47 / 48 / 48 / 47 / 45% (oud). Of de grens op 97, 98, 99, 100, 101 of 102 ligt, scheelt hoogstens een half punt. Stoppen op verlies (−3 tot −6%) is minder goed: 71 tot 76%.
+- **Geloot per half jaar van de startdag, tegen één challenge:** +14,9 punten in 2023–2026 (95% tussen +5 en +25) en +13,4 in 2018–2022 (+7 tot +21), in geen van de 17 halve jaren slechter. Tegen S>geen>P op 10.000 dollar: +4,4 (−7 tot +16), dus geen aantoonbaar verschil.
+- De regel precies: staat fase 1 op dag 60 of later aan het einde van een dag onder de start (open trades meegeteld), dan stoppen en dezelfde dag een nieuwe challenge beginnen. Hoogstens één keer, en nooit in fase 2.
+
+**Uitkomst F2: de afronding blijft zoals hij is.** Op 10.000 dollar, samen over de metingen (2023–2026 | 2018–2022):
+
+| Afronding | 1.3 Plus, één challenge | Kwijt | P>60d>P |
+|---|---|---|---|
+| **nu: dichtstbij, kleinste lot vanaf een kwart** | 64,8% \| 34,5% | 1,5% \| 6,1% | **79,7% \| 48,0%** |
+| dichtstbij, kleinste lot vanaf een half | 63,3% \| 31,2% | 0,4% \| 0,4% | 78,9% \| 43,6% |
+| naar beneden, kleinste lot vanaf een kwart | 65,8% \| 33,2% | 0,2% \| 1,6% | 78,9% \| 45,3% |
+| naar beneden, kleinste lot vanaf een half | 59,4% \| 33,0% | 0,2% \| 0,2% | 73,0% \| 44,8% |
+| altijd naar beneden | 52,6% \| 30,7% | 0,0% \| 0,2% | 69,1% \| 42,5% |
+
+Geen enkele haalt de eis van +3 punten, en elke andere regel verliest in minstens één jaar 16 punten of meer. Kleiner afronden maakt de kans op verlies van de rekening wel veel kleiner bij één challenge (oude jaren 6,1 naar 0,2–1,6%), maar met de regel van 60 dagen is dat verlies er al uit (0,1%). Afgewezen.
+
+**Uitkomst E4: geslaagd.** De echte vormreeks is op beide periodes beter dan alle 19 verschoven reeksen (`1.25/1.25@0>P@0.5`, FTMO-kosten, geslaagd binnen 180 dagen):
+
+| Periode | Echte vorm | Nepvorm gemiddeld | Nepvorm laagste tot hoogste | Beter dan |
+|---|---|---|---|---|
+| 2018–2022 | **550 van 915 (60%)** | 366 (40%) | 251 tot 506 | 19 van 19 (eis 19) |
+| 2023–2026 | **637 van 732 (87%)** | 511 (70%) | 421 tot 599 | 19 van 19 (eis 17) |
+
+- Verschuiving 0 geeft precies de cijfers van deel D, dus de rekenweg klopt.
+- **Zonder echte vorm is niet handelen juist slecht:** gemiddeld 40% en 70%, tegen 43% en 77% voor S>geen>P dat altijd doorhandelt. De winst komt dus echt van het moment, niet van minder handelen.
+- **Oordeel volgens de regel van tevoren:** E3 gezakt en E4 geslaagd, dus *een aanwijzing op dit pakket zonder bewijs daarbuiten*. Op goud en BTC van 2018 tot nu klopt het, ook in de jaren waarop het filter niet gekozen is. Bij andere markten, andere pakketten en goud van vóór 2018 klopt het niet. Daarom geen vaste belofte van 87%.
+
+**Vervolg F3, vastgelegd vóór de uitkomst: de vormregel op 10.000 dollar met hele lots.** Omdat E4 slaagde, moet bekend zijn wat de vormregel oplevert op de rekening die Cas echt koopt. Alleen de eerste challenge handelt niet als de tactiek uit vorm is, de tweede is gewoon 1.3 Plus. Drie versies: `S0>geen>P` (snelle versie, na verlies 1.3 Plus), `S0>60d>P` (ook opnieuw vanaf dag 60 onder de start) en `P0>60d>P` (1.3 Plus zelf). Vijf metingen, 183 starts, 180 dagen. Een voorstel waard alleen als het tegenover P>60d>P (79,7% en 48,0%) op 2023–2026 minstens 3 punten beter is, op 2018–2022 niet slechter, in geen jaar per meting meer dan 5 punten lager en hoogstens 2 punten vaker allebei kwijt. Ook dan blijft het een aanwijzing (E3 gezakt).
+
+**Uitkomst F3: net niet.** Hele lots op 10.000 dollar, samen over de metingen:
+
+| Versie | 2023–2026 | FTMO per jaar | 2018–2022 | Slechtste jaar tegenover P>60d>P |
+|---|---|---|---|---|
+| P>60d>P (vergelijking) | 79,7% | 133/135/183/132 | 48,0% | – |
+| **S0>geen>P** | **85,7%** | 167/151/175/136 | 64,8% | −7,7 punten (2025 met extra glijden) |
+| S0>60d>P | 81,5% | 150/146/177/122 | 62,7% | −6,6 |
+| P0>60d>P | 79,4% | 138/122/183/132 | 51,9% | −13,7 (2022) |
+
+S0>geen>P haalt drie van de vier eisen, maar 2025 zakt met extra glijden van 183 naar 169. Volgens de regel van tevoren dus geen voorstel, en bovendien zakte E3. Het blijft de beste gemeten versie en staat op de volglijst: beoordelen op koersen na 19 december 2026.
+
+**De echte robotcode bevestigt P>60d>P.** `losse-robot/sim.cpp` kreeg de optie `tweede=<dagen>`: de echte code van TVW-Plus handelt, en vanaf die dag begint er één keer een nieuwe challenge als fase 1 onder de start staat. Top en bodem van elke candle in de ongunstige volgorde (zoals bij de 52% van 90 dagen), 10.000 dollar, 183 starts, 180 dagen:
+
+| Jaar | Robot, één challenge | Robot, na 60 dagen een nieuwe | Percentage |
+|---|---|---|---|
+| 2023 | 129 | 137 | 70% → 75% |
+| 2024 | 116 | 145 | 63% → 79% |
+| 2025 | 183 | 183 | 100% → 100% |
+| 2026 | 70 | 134 | 38% → **73%** |
+| Samen | 498 van 732, 1,6% kwijt | **599 van 732**, 0% kwijt | 68% → **82%** |
+
+- Gewone volgorde 518 → 606 (71% → 83%). 25.000 dollar 532 → 598 (73% → 82%). 2 bp glijden per kant in plaats van 0,6: 426 → 551 (58% → 75%, zwakste jaar 2023 60%).
+- 2018–2022: 46/90/120/34/2 → 75/117/140/63/2, dus 32% → 43%. Kwijt 8,1% → 0,3%. **Een jaar als 2022 redt ook dit niet (1%).**
+- Gekocht: gemiddeld 1,5 challenges, in 2026 1,8. Eigen controles van de proef: 0 fouten. Alleen met 2 bp glijden komt het risico na de instap soms op 0,94%, omdat de instap dan slechter is dan gepland; het geplande risico blijft 0,90%.
+- **Het komt niet op de dag aan.** De nieuwe challenge 1 tot 7 dagen later beginnen, of maar één keer per week kijken, geeft 79,7 tot 80,4% (oud 47,9 tot 48,9%). Twee weken later 79,4%. Het kan dus met de hand.
+- **De oude challenge laten doorlopen naast de nieuwe voegt niets toe:** +0,1 punt (oud +0,9). Dat verklaart ook waarom het werkt: de nieuwe challenge doet dezelfde trades, maar begint op de start in plaats van in de min en zonder rem. Het is rekenwerk en geen voorspelling.
+
+**Meer tijd, met hele lots** (FTMO-kosten, P>60d>P, 2023/24/25/26; bij 270 dagen of meer telt 2026 alleen starts tot begin maart of eerder)
+
+| Rekening | 180 dagen | 240 | 270 | 300 | 330 | 365 (2023–2025) |
+|---|---|---|---|---|---|---|
+| 10.000 | 73/74/100/72% | 80/81/100/64 | 85/87/100/47 | 92/87/100/66 | 93/90/100/100 | 95/90/100 |
+| 25.000 | 77/74/96/73% | 80/80/99/100 | 81/83/100/100 | 86/86/100/100 | 92/88/100/100 | 98/90/100 |
+
+- **Correctie op de tabel zonder afronden hierboven:** "tien tot elf maanden voor elk jaar rond de 85%" klopt vanaf 25.000 dollar. Op 10.000 dollar halen starts van begin 2026 dat niet (47% na 270 dagen, 66% na 300).
+- Reden: het kleinste lot goud (1 ounce) met de stop van de tactiek (3 × ATR48) kostte in het eerste kwartaal van 2026 in het middelste uur 0,77% van 10.000 dollar, en in 39% van de uren paste het niet binnen 0,90%. In 2023 was dat 0,09 tot 0,15%, in het vierde kwartaal van 2026 0,50%. Op 25.000 dollar was het in 2026 0,31% en 0,20%.
+
+### Conclusie ronde 129 en 130 (half jaar)
+
+1. **Voorstel aan Cas: 1.3 Plus blijft zoals hij is, met één regel erbij.** Staat fase 1 vanaf dag 60 onder de start, dan stoppen en één keer een nieuwe challenge beginnen. Robot 68% → 82% (zwakste jaar 38% → 73%), motor 64% → 80%. Er hoeft niets gebouwd te worden.
+2. **85% in elk jaar binnen een half jaar is niet gehaald.** Geen van de versies met één challenge komt over alle jaren samen boven de 72%. Van de 768 versies met twee challenges komt het zwakste jaar hoogstens op 81%.
+3. Bij de goudkoers van nu past 25.000 dollar beter dan 10.000. Binnen een half jaar scheelt het met deze regel niets, daarna wel.
+4. De vormregel (S0>geen>P, 86%) is een aanwijzing, geen voorstel. E, E2 en E3 laten zien dat hij buiten dit pakket niet werkt.
+5. **Grenzen:** 2023–2026 is heel vaak bekeken en 1.3 Plus is op die jaren gekozen; per jaar zijn er maar ongeveer twee halve jaren die elkaar niet overlappen; niets is bij een echte broker nagekeken. FTMO keurt "account rolling" af: hoogstens één nieuwe challenge, met gewoon risico, en nooit met meer inzet om verlies terug te halen.
+
+**Namaken:** paden met `"duur":"<map>/<meting>/P.json","pad":true,"D":180,"kijk":1,"prak":{"lot":10000,"rond":0.5,"min":0.25}` in `mini/firma.cjs` of `o2/p38.cjs` (S met `"poging":{"K":1,"b":1.25}`), dan `python3 -B mini/tweede.py naast <map> 180 P 'P>60d>P' 'S>geen>P'` (`180+3` = drie dagen later beginnen, `60d<98` = pas onder 98). Robot: `node losse-robot/proef.cjs <werkmap>` maakt het programma, daarna `<werkmap>/sim starten <werkmap> 2026 filter=<werkmap>/filter.txt saldo=10000 fijn=1 sluitslip=0.0001 comuit=0.5 omkeer=1 dagen=180 tweede=60`. Nepvorm (E4): een eigen reeks met `"filter":"<bestand>"`.
