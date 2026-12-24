@@ -35,3 +35,41 @@ Vervolg op `onderzoek-vanaf-122.md`. Overzicht en regels staan in `OVERDRACHT.md
 - **Eén controle op 2023–2026** voor Veilig en één voor Snel (één als het dezelfde is), op MT5 met FTMO-kosten, eigen broker en extra glijden: som minstens 1.104 van 2.196 (1.3 Plus 1.064), geen jaar per meting meer dan 9 lager, zwakste FTMO-jaar minstens 65, hoogstens 2 procentpunt meer kwijt. Veilig moet ook na een jaar (starts 2023–2025) hoogstens 2 procentpunt minder geslaagd en hoogstens 2 procentpunt meer kwijt zijn.
 - **Haalt Veilig alles,** dan is het een voorstel als opvolger van 1.3 Plus. Haalt alleen Snel het, dan is het een keuze voor Cas, met de prijs erbij: hoeveel rekeningen na 90 dagen kwijt zijn of onder 92 vastzitten, en wat er na een jaar slaagt.
 - Bij bijna 40 versies kan er door toeval één boven de eis komen. Daarom de buren en de ene controle.
+
+**Uitkomst op 2018–2022** (FTMO + eigen broker, 1.3 Plus = 372 van 1.830 geslaagd, 0,3% kwijt)
+
+Kaart A, geslaagd / kwijt in % binnen 90 dagen (v = zoveel punten hoger begint het afbouwen van het risico):
+
+| Risico b | v 0 | v 1 | v 2 | v 3 |
+|---|---|---|---|---|
+| 0,5 | 436 / 0,1 | 432 / 0,0 | 398 / 0,1 | 324 / 0,0 |
+| 0,6 | 550 / 1,1 | 514 / 1,2 | 507 / 1,2 | 406 / 1,2 |
+| 0,7 | 589 / 2,4 | **572 / 1,3** | 523 / 1,1 | 450 / 1,1 |
+| 0,8 | 613 / 4,9 | 598 / 3,1 | 541 / 2,3 | **525 / 1,9** |
+| 0,9 | 622 / 5,1 | 579 / 3,3 | 520 / 2,1 | 465 / 1,5 |
+| 1 | 597 / 5,0 | 551 / 3,2 | 491 / 2,1 | 472 / 1,6 |
+
+- **C:** buiten vorm wachten C1 450 en **C2 467** (0,1% kwijt), mildere rem in beide fases C6 454 en C7 437, rem alleen in fase 2 milder C4 381 en C5 389, rem op het vermogen C3 376.
+- **T:** berekende tabel 583 (4,2% kwijt) en met waarde voor later slagen 536 (2,0%). Niet 30 beter dan de beste eenvoudige versie, dus klaar. De vuistregel zit al bij het berekende maximum.
+- **B: geen enkele haalt 402.** Driehoek 0,3 en 0,5: 396 en 394 (1,5% en 0,9% kwijt), net te laag. Terugkeer naar de mediaan 362, snelle goudtrend 0,3 en 0,5: 361 en 348, uit na mislukte uitbraak 359, snelle goudtrend met Aziatische uren 304. De snelle goudtrend gaat van de volglijst af.
+
+Na een jaar (61 starts per jaar, van 610; 90 / 180 / 365 dagen):
+
+| Versie | Geslaagd | Kwijt na een jaar | Jaar-eis |
+|---|---|---|---|
+| 1.3 Plus | 130 / 185 / 235 | 9,0% | – |
+| **C2 wachten 45/20** | 160 / 238 / 276 | 5,9% | gehaald |
+| C1 wachten 60/30 | 158 / 228 / 261 | 6,4% | gehaald |
+| b 0,8 v 3 | 167 / 228 / 281 | 9,7% | gehaald |
+| b 0,9 v 3 | 151 / 207 / 260 | 9,5% | gehaald |
+| b 0,7 v 3 | 149 / 206 / 265 | 8,7% | gehaald |
+| b 0,7 v 1 | 193 / 223 / 260 | 20,5% | nee |
+| b 0,8 v 2, b 0,7 v 2, b 0,9 v 2, b 1 v 2, b 0,6 v 0–2, b 1 v 3, b 0,5 v 0, C6 | 146–182 / 171–221 / 208–268 | 11,2–31,1% | nee |
+
+**Keuze, vastgelegd vóór de controle**
+
+- **Snel = b 0,7 v 1** (hoogste gemiddelde met de buren, 559, binnen de grens van 2,3% kwijt).
+- **Veilig = b 0,8 v 3.** Met de buren staat b 0,9 v 3 een kwart start hoger (495,5 tegen 495,25). Dat is gelijk, dus kies ik de versie die zelf ook het hoogst is (525 tegen 465) en midden in de kaart ligt.
+- **C2 gaat als derde mee.** Dat is een afwijking van het plan (drie blikken in plaats van twee). Reden: het is maar één extra regel op 1.3 Plus, en op de oude jaren is hij als enige op alles beter: meer geslaagd na 90, 180 en 365 dagen en minder kwijt. Voor C2 gelden dezelfde eisen als voor Veilig.
+- **Buurcontrole:** Snel 496–583 (niet wachten 496, wachten 45/20 583, gas terug voor het doel 576, half risico buiten vorm 504), Veilig 408–548 (niet wachten 408), C2 met wachten 30/10, 60/30, 75/45 of nooit handelen buiten vorm: 478, 450, 411 en 459. Alles boven 372.
+- **Waarschuwing vooraf:** in ronde 113 hielp wachten op een goed moment niet op 2023–2026 (46–47% tegen 50%), en in ronde 103 maakte het wachten daar niets uit. Op 2018–2022 is het juist de sterkste hefboom.
