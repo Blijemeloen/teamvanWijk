@@ -66,7 +66,7 @@ Allebei halen ze de eis en geen buur zakt onder 372. Dus nu voor A en G elk éé
 | OANDA, FTMO-kosten | 44/71/131/73 | 41/74/118/72 | 50/75/127/63 |
 | Samen (van 2.928) | **1.383** | **1.335** | **1.364** |
 
-**Allebei afgewezen.** De losse stromen hadden na 2022 geen voordeel meer: A Sharpe −0,10 (per jaar −1,18 / +0,29 / +0,34 / −0,40), G −0,20 (−0,21 / +1,12 / +0,48 / −1,95). Dit is de vijfde keer dat iets buiten goud en BTC op 2007–2022 goed was en daarna wegviel (openingsgat, betaaldagen, valuta na de maandfixing, trendjacht, en nu de verzameling regels zelf).
+**Allebei afgewezen.** De losse stromen hadden na 2022 geen voordeel meer: A Sharpe −0,10 (per jaar −1,18 / +0,29 / +0,34 / −0,40), G −0,20 (−0,21 / +1,12 / +0,48 / −1,95). Dit is de vijfde keer dat iets buiten goud en BTC op 2007–2022 goed was en daarna wegviel (openingsgat, betaaldagen, valuta na de maandfixing, trendjacht, en nu de verzameling regels zelf). Eén zo'n uitkomst kan pech zijn, want over vier jaar is een Sharpe maar op ±0,5 nauwkeurig. Vijf samen niet: gemiddeld −0,39 (−0,66, −0,02, −0,95, −0,10, −0,20) waar rond +0,5 werd verwacht. **Zoeken in oude koersen van andere markten levert dus niets op dat blijft werken; niet nog eens doen zonder nieuwe informatie.**
 
 **Hoeveel is toeval? Acht nepstromen zonder enig voordeel** (de dagen van A met per week een gelot teken, gemiddelde precies 0, 0,5% beweging per dag), naast 1.3 Plus bij FTMO-kosten:
 
@@ -74,10 +74,10 @@ Allebei halen ze de eis en geen buur zakt onder 372. Dus nu voor A en G elk éé
 |---|---|---|
 | 1.3 Plus alleen | 182 | 341 |
 | Acht nepstromen: gemiddeld (laagste – hoogste) | 183 (125 – 219) | 343 (314 – 357) |
-| A trendjacht / G lange historie | 194 / 210 | 359 / 353 |
+| A trendjacht / G lange historie | 196 / 210 | 359 / 353 |
 
-- Een extra stroom zonder voordeel verandert gemiddeld niets, maar schuift de oude jaren al snel 32 op en de nieuwe jaren 15. **De eis van +30 op de oude rekening is voor een extra stroom dus te makkelijk:** drie van de acht nepstromen halen hem ook. Voortaan telt daar de losse Sharpe, en moet de rekening minstens 65 van 915 (twee keer het toeval) beter zijn.
-- De +11 en +15 van A en G in 2023 zijn ook niet meer dan toeval: de nepstromen geven in 2023 tussen 49 en 78.
+- Een extra stroom zonder voordeel verandert gemiddeld niets, maar schuift de oude jaren al snel 32 op en de nieuwe jaren 15. **De eis van +30 op de oude rekening is voor een extra stroom dus te makkelijk:** omgerekend naar deze ene meting (+15) halen vier van de acht nepstromen hem ook. Voortaan telt daar de losse Sharpe, en moet de rekening minstens 65 van 915 (twee keer het toeval) beter zijn.
+- De winst van A en G in 2023 (76 en 80 tegen 65) valt bijna helemaal binnen het toeval: de nepstromen geven dat jaar tussen 49 en 78.
 
 ## Vervolg op ronde 122: het filter alleen als de rekening in de min staat
 
@@ -87,3 +87,20 @@ Allebei halen ze de eis en geen buur zakt onder 372. Dus nu voor A en G elk éé
 - **Eis op 2018–2022** (FTMO + eigen broker, 1.3 Plus = 372 van 1.830): H1 minstens 402; hoogstens 2 procentpunt meer kwijt binnen 90 dagen; na een jaar niet minder geslaagd dan 1.3 Plus (39%) en hoogstens 2 procentpunt meer kwijt (9%, dus hoogstens 11%); H2 en H3 ook boven 372.
 - **Daarna één keer 2023–2026**, met de vaste eisen (som van de vier metingen minstens 1.423 van 2.928, geen jaar per meting meer dan 9 lager, zwakste jaar bij FTMO niet onder 65) en na een jaar hoogstens 2 procentpunt meer kwijt. **Dit is een tweede blik**, geen onafhankelijke controle: H1 ligt tussen 1.3 Plus en D in, en die ken ik allebei al op deze jaren.
 - Ook gelden dan de kwartalen: verschil met 1.3 Plus per kwartaal geloot, 5.000 keer.
+
+**Uitkomst op 2018–2022: afgewezen** (FTMO + eigen broker, van 1.830; H1 moest minstens 402 halen)
+
+| Filter telt | Geslaagd in 90 dagen | Kwijt in 90 dagen | Geslaagd in een jaar | Kwijt in een jaar |
+|---|---|---|---|---|
+| altijd (1.3 Plus) | 372 | 0,3% | 39% | 9% |
+| H1 alleen onder 100% | **363** | 0,3% | 38% | 10% |
+| H2 alleen onder 99,5% | 361 | 0,4% | 38% | 10% |
+| H3 alleen onder 98% | 356 | 0,4% | 38% | 10% |
+| nooit (D) | 407 | 1,6% | 42% | 44% |
+
+- Precies andersom dan gedacht. In de plus houdt het filter slechte weken tegen en kost het niets. De winst van D komt helemaal uit rekeningen die al in de min staan en sneller terugkomen, en juist die gaan later ook vaker verloren. Met deze knop is meer geslaagd dus altijd ook meer verloren: het filter van 1.3 Plus staat goed.
+- Geen blik op 2023–2026 (eis op de oude jaren niet gehaald). Zonder `efOnder` geeft de motor byte voor byte dezelfde paden als in ronde 117.
+
+**Eindoordeel ronde 122: niets overgenomen. 1.3 en 1.3 Plus blijven precies zoals ze zijn.**
+
+**Maken en narekenen:** `breed/samen.py` (A–F), `breed/lang.py` (G), veld `efOnder` in `o2/p38.cjs`. Paden over een jaar met `"D":365,"duur":"<bestand>"`, daarna `mini/tweede.py`. Bronnen van de gegevens: beleidsrentes van de BIS (`WS_CBPOL_csv_flat.zip`), besluitdagen van federalreserve.gov, dagkoersen `bunqi/OANDA_*` op Hugging Face. Korter dan de rest: NL25 vanaf 2008, USDCNH vanaf 2011, SPN35 vanaf december 2016. De ruwe koersen staan niet in GitHub.
