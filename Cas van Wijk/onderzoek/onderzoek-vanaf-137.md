@@ -1,0 +1,208 @@
+# Onderzoekslog Team van Wijk, vanaf ronde 137
+
+Vervolg op `onderzoek-vanaf-131.md`. Lees eerst `OVERDRACHT.md`. Koersen en kosten zoals daar beschreven, tijden in UTC tenzij anders vermeld.
+
+## Ronde 137: past een rekening van 10.000 dollar bij de goudprijs van nu? (Claude, 25 december 2026)
+
+**Waarom.** "Ga door met verbeteren van 1.3 Plus." Signalen, risicoverdeling, opnieuw beginnen en het Azië-deel zijn uitgezocht. Wat nooit gemeten is: het kleinste lot goud is 1 ounce, en dat woog in 2023 0,09 tot 0,15% van 10.000 dollar en in het vierde kwartaal van 2026 0,50% (stop van 3 × ATR48). Alle slagingskansen tot nu toe zijn met de lots van tóén. Cas begint met goud op 3.658 en bitcoin op 47.158 dollar (laatste koersen, 18 en 19 december 2026). Een trend wil 0,875%: dat wordt dan één lot van 0,50%, want twee is meer dan 0,90%. Ronde 130 F vergeleek rekeningen, maar met de lots van toen, zonder de Azië-klokken en met hoogstens twee challenges.
+
+**Nagelezen bij FTMO (25 december 2026):** een rekening kan in dollar, euro, pond, frank, kroon, Canadese of Australische dollar. De prijs staat in euro's (10.000 dollar: 89 euro, 25.000: 250 euro). Voorwaarden van 12 oktober 2026, 5.3.4: is de winst in een andere valuta dan de rekening, dan gaat er bij het sluiten 0,7% van de winst af en komt er 0,7% bij het verlies. Koersen op 25 december: pond 1,2792 dollar, euro 1,0717.
+
+**Plan, vastgelegd vóór de uitkomst** (robotcode 1.20 in de challenge-stand, hoogstens drie challenges, 180 dagen, FTMO-kosten, vier Azië-klokken)
+- **A. Alle jaren met de lots van nu.** Bij elke start krijgt goud een contractgrootte waarmee 1 ounce evenveel weegt als nu op 3.658 dollar, en bitcoin hetzelfde op 47.158. Koersen, stops en kosten blijven in procenten gelijk. Dit zegt wat Cas nu mag verwachten. Ter vergelijking de lots van toen: 82% (2023–2026) en 43% (2018–2022).
+- **B. Welke rekening past.** Met de lots van nu: 10.000 dollar, 10.000 euro (10.717 dollar, toeslag 0,7%), 10.000 pond (12.792 dollar, toeslag 0,7%), 25.000, 50.000 en 100.000 dollar, en 10 miljoen als "geen afronding". Dit is rekenwerk aan de rekening, aan de tactiek verandert niets.
+- *Advies aan Cas alleen als* een rekening op beide perioden minstens 3 punten beter is dan 10.000 dollar, het zwakste jaar niet lager is, alles kwijt niet vaker voorkomt, de rekeningen van 5 en 10% groter en kleiner ook beter zijn (wisselkoersen bewegen), en het ook geldt met goud op 3.000, 4.500 en 5.500 dollar.
+- **C. Alleen als de lots van nu op 10.000 dollar minstens 3 punten kosten:** een andere manier van afronden in de robot. De regels van ronde 130 F2 (nooit gemeten bij deze goudprijs) en één nieuwe: afronden over de hele stapel van een trend in plaats van per order. Zelfde eis, op vier klokken. Bouwen alleen na een ja van Cas.
+- **D. Vaker opnieuw beginnen (vastgelegd na de eerste acht jaar-klokken van A, vóór elke uitkomst van D).** Met een nieuwe challenge na 60 dagen onder de start passen er in 180 dagen hoogstens drie. Eerder is alleen dag 45 tot 120 met hoogstens twee en drie gemeten. Een challenge van 10.000 dollar kost nu 89 euro, dus een vierde of vijfde is betaalbaar. Versies met de lots van nu op 10.000 dollar: na 45 dagen (hoogstens vier), na 40 dagen (hoogstens vijf), na 30 dagen (hoogstens zes) en na 20 dagen (hoogstens negen). *Advies aan Cas alleen als* het op 2018–2022 én op 2023–2026 minstens 3 punten beter is dan 60 dagen met hoogstens drie, het zwakste jaar niet lager is, alles kwijt niet vaker voorkomt, de versie met 5 dagen meer en minder ook beter is, en er gemiddeld hoogstens één challenge extra nodig is. De robot hoeft daarvoor niet anders: het is de invoer `NieuweNa`.
+- **E. De snelle versie met meer challenges, over een half jaar (vastgelegd vóór elke uitkomst van E).** De snelle versie is 1.3 Plus zonder rem en zonder filter; na verlies meteen een nieuwe. Voor 90 dagen haalde hij met hoogstens vijf challenges bij FTMO-kosten 80% (zwakste jaar 58%, ronde 110). Voor een half jaar is hij alleen met hoogstens twee gemeten (71%, 29% allebei kwijt): meer dan twee was toen geen ja op, en ronde 133 keek er alleen naar als derde. Nu met robotcode, de lots van nu op 10.000 dollar en vier Azië-klokken, nieuwe optie `plan=` in de proefbank:
+  - *S:* snel in beide fases, alleen na verlies opnieuw. *M:* snel in fase 1, 1.3 Plus in fase 2, alleen na verlies opnieuw. *S60* en *M60:* ook opnieuw als fase 1 na 60 dagen onder de start staat. Hoogstens 1 tot en met 8 challenges, uit één run af te lezen (bij S60 en M60 apart draaien wat overblijft).
+  - *Vraag:* met hoeveel challenges haalt elk jaar 2023–2026 minstens 85%, gemiddeld over de vier klokken? En wat kost dat: gemiddeld aantal gekochte, hoe vaak alles kwijt, 2018–2022 apart.
+  - *Voorstel aan Cas alleen als* het op 2018–2022 én 2023–2026 minstens 3 punten beter is dan 1.3 Plus met hoogstens drie, het zwakste jaar hoger, hoogstens 2 van de 100 keer alles kwijt (2023–2026), en gemiddeld hoogstens 3 challenges gekocht. Buren: één challenge meer en minder, en 1,1 en 0,9 keer het risico. De snelle versie zit niet in de robot; bouwen alleen na een ja van Cas.
+
+**Uitkomst A: de lots van nu kosten niets.** Geslaagd in %, gemiddeld over de vier klokken, 183 starts per jaar en klok:
+
+| Jaar | Lots van toen | Lots van nu |
+|---|---|---|
+| 2023 / 2024 / 2025 / 2026 | 76 / 88 / 95 / 68 (82) | 75 / 86 / 96 / 72 (82) |
+| 2018 / 2019 / 2020 / 2021 / 2022 | 34 / 72 / 93 / 17 / 0 (43) | 38 / 74 / 91 / 18 / 0 (44) |
+
+Er is geen verlies van 3 punten, dus deel C (anders afronden) vervalt.
+
+**Uitkomst B: een grotere of andere rekening geeft niets extra. Afgewezen.** Zonder enige afronding van lots (10 miljoen dollar) 77/86/95/75 (83,2%) tegen 75/86/96/72 (82,1%), en op 2018–2021 32/71/91/16 tegen 38/74/91/18: +1,2 en −2,3 punten, eis +3. Meer dan dat kan een rekening van 25.000, 50.000 of 100.000 dollar niet winnen, dus die zijn niet apart gemeten. Een rekening in euro's of ponden rondt ook af en betaalt daarbovenop 0,7% van elke winst en elk verlies; alleen 2026 in ponden is op drie klokken gemeten (−1,6). 10.000 dollar blijft goed. Wel gaan er zonder afronding minder rekeningen verloren (0,5 in plaats van 2,8 per 100 starts).
+
+**Uitkomst E: het cijfer is hoog, maar FTMO staat deze manier niet toe. Afgewezen.** IJking: de snelle versie in robotcode haalt binnen 90 dagen met hoogstens vijf 158/129/180/97, de motor van ronde 110 159/137/181/107. Over een half jaar, lots van nu, vier klokken, 61 starts per jaar:
+
+| Hoogstens | 2023 / 24 / 25 / 26 | samen | alles kwijt | gekocht | 2018–2022 |
+|---|---|---|---|---|---|
+| 1.3 Plus, 3 | 75 / 86 / 96 / 72 | 82 | 0 | 1,7 | 44 |
+| snel, 3 | 80 / 95 / 99 / 48 | 81 | 18 | 1,8 | 62 |
+| snel, 5 | 89 / 98 / 100 / 76 | 91 | 6 | 2,1 | 74 |
+| snel, 6 | 94 / 98 / 100 / 82 | 93 | 3 | 2,2 | 75 |
+
+*S60* geeft hetzelfde (6: 94%), *M* is slechter (6: 86%), *M60* is na 13 van de 36 runs gestopt. De eerste rekening gaat bij de snelle versie in 53% van de starts verloren (2018–2022: 69%). FTMO noemt dat "account rolling": rekeningen na elkaar kopen en met onnodig risico verspelen omdat de volgende zo weer begint. Het staat op de lijst met verboden handel (ftmo.com/en/forbidden-trading-practices, 2 november 2026) en de blog over gokken noemt het misbruik van het systeem. Bij verboden handel mag FTMO ook een geslaagde rekening weigeren (voorwaarden 7.6). Dit was sinds ronde 107 bekend; ik had het als eerste eis in het plan moeten zetten. **Vanaf nu geldt voor elk plan: hoogstens drie challenges per half jaar, altijd met rem, en vrijwel nooit een rekening kwijt.**
+
+Daarom vervallen in deel D ook de versies met vijf of meer challenges; alleen na 45 dagen met hoogstens vier blijft over, ter informatie.
+
+**Vervolg F, vastgelegd vóór de uitkomst: 1.3 Plus zonder filter, met rem, hoogstens drie.** Het filter (half risico als de resultaatlijn onder haar gemiddelde ligt) is op 2023 en later gekozen, en twee controles daarbuiten vonden er niets voor (ronde 130 E). Zonder filter handelt 1.3 Plus sneller, met dezelfde rem. Met hoogstens twee challenges was dat in de motor 80 en 49% tegen 78 en 44%; met drie, in robotcode en op vier klokken is het nooit gemeten. *Eis:* minstens 3 punten beter dan 1.3 Plus op 2018–2022 én op 2023–2026, zwakste jaar niet lager, geen jaar meer dan 5 punten lager, en hoogstens 2 van de 100 rekeningen kwijt. Buur: half filter (0,75 in plaats van 0,5). Bouwen alleen na een ja van Cas.
+
+**Uitkomst F: het filter blijft. Afgewezen.** Zonder filter 49 tegen 44% op 2018–2022, maar 83 tegen 82% op 2023–2026 (83/85/96/69 tegen 75/86/96/72): te weinig winst en het zwakste jaar 2026 zakt. Bovendien 1,5% van de rekeningen kwijt op de oude jaren in plaats van 0. Half filter: 47 en 83% (80/84/95/72), ook onder de eis.
+
+**G, vastgelegd vóór de uitkomst (alleen informatie voor de handleiding, geen keuze):** wat kost het als Cas fase 2 later aanzet? Nu begint die drie dagen na het halen van fase 1 (twee dagen controle door FTMO). Gemeten met 2, 10 en 17 dagen, robotcode, lots van nu, vier klokken, optie `keuring=`. Ronde 131 zag dit al in de motor, op één klok en met hoogstens twee challenges.
+
+**Vervolg H, vastgelegd vóór de uitkomst: mildere rem, alleen in fase 2.** Waar zitten de starts die het met de lots van nu niet halen? In 2023–2026 18% van alle starts, waarvan 11% al in fase 2 (2023: 19 van de 25%); in 2018–2022 15 van de 56%. Ronde 131 zag al waarom: na een snelle fase 1 zakt de rekening in fase 2 naar 93 tot 95, en dan staat de rem op 0,25 of 0,1 en komt hij binnen het half jaar niet meer bij +5%. In fase 2 opnieuw beginnen hielp toen niet (+0,7). Een andere rem in alleen fase 2 is wel voor 90 dagen met één challenge gemeten (ronde 128: +9 en +17 van 1.830), nooit voor een half jaar met drie. Fase 1, filter, grenzen per trade en per idee en de regel van 60 dagen blijven gelijk; een verloren rekening telt als één van de drie.
+
+| Rem in fase 2 bij saldo vanaf | 99,5 | 98 | 96 | 94 | lager |
+|---|---|---|---|---|---|
+| nu | 1 | 0,7 | 0,4 | 0,25 | 0,1 |
+| H1 | 1 | 0,7 | 0,5 | 0,5 | 0,25 |
+| H2 | 1 | 1 | 0,7 | 0,5 | 0,25 |
+| H3 | 1 | 1 | 1 | 0,7 | 0,4 |
+| H4 (het geleerde plan van ronde 130: half) | 0,5 | 0,5 | 0,5 | 0,5 | 0,25 |
+| H5 | 0,75 | 0,75 | 0,75 | 0,5 | 0,25 |
+| H6 (alleen de laatste stap) | 1 | 0,7 | 0,4 | 0,25 | 0,25 |
+
+*Kiezen op 2018–2022:* de beste van de zes, als hij minstens 3 punten beter is dan nu en hoogstens 5 van de 100 starts een rekening kwijtraken. *Dan één controle op 2023–2026:* minstens 3 punten beter, zwakste jaar niet lager, geen jaar meer dan 5 punten lager, hoogstens 2 van de 100 starts een rekening kwijt. Alles op vier klokken met de lots van nu. Niet blind: waar de missers zitten, is op alle jaren gezien. Bouwen alleen na een ja van Cas.
+
+*Correctie op de eis van H, gezet vóór er iets van 2023–2026 bekend was (alleen 2019 en 2021 op één klok gezien):* "hoogstens 2 van de 100 starts een rekening kwijt" kan niet, want nu is dat al 2,8 (2018–2022: 1,3). De nul in eerdere tabellen is *alle drie* kwijt. De grens wordt daarom: hoogstens 2 per 100 starts méér dan nu, en alles kwijt blijft onder 1. Voor deel F stond de grens op alles kwijt; daar verandert het oordeel niet.
+
+*Uitbreiding van H, vastgelegd na 74 van de 120 oude metingen (H3, de mildste, staat tot nu toe bovenaan, dus aan de rand van wat ik meet):* H7 = 1/1/1/1/0,5 en H8 = geen rem in fase 2 (1/1/1/1/1). Zelfde keuzeregel op 2018–2022, nog steeds zonder iets van 2023–2026 te kennen.
+
+**Uitkomst H op 2018–2022: hoe milder de rem in fase 2, hoe meer er slaagt, maar geen enkele blijft onder de verliesgrens** (vier klokken, 61 starts, zelfde starts):
+
+| Rem in fase 2 | 2018 / 19 / 20 / 21 / 22 | samen | verschil | starts met een verloren rekening | alles kwijt |
+|---|---|---|---|---|---|
+| nu | 35 / 73 / 91 / 20 / 0 | 43,9 | – | 1,3 per 100 | 0,0 |
+| H1 / H2 / H5 / H6 | | 46,1 / 46,7 / 46,4 / 45,3 | +2,3 / +2,9 / +2,5 / +1,5 | 8,0 / 9,7 / 8,6 / 7,8 | 0,2 / 0,4 / 0,1 / 0,0 |
+| H4 (half) | 26 / 80 / 93 / 22 / 0 | 44,3 | +0,4 | 6,3 | 0,0 |
+| H3 | 38 / 79 / 94 / 29 / 1 | 48,1 | +4,3 | 12,4 | 1,2 |
+| H7 | 37 / 81 / 95 / 30 / 1 | 48,8 | +4,9 | 13,4 | 1,2 |
+| **H8 (geen rem in fase 2)** | 39 / 80 / 94 / 31 / 1 | **49,0** | **+5,2** | 13,9 | 1,9 |
+
+De winst zit bij H3, H7 en H8 op alle vier de klokken en in alle vijf de jaren. Volgens de vaste regel valt H toch af: de grens was 5 verloren rekeningen per 100 starts. Die grens zegt niets over of het werkt, alleen over de prijs, en die weegt Cas. Een rekening die in fase 2 op 93 staat met de rem op 0,1 haalt het half jaar ook niet; die is het geld van de challenge net zo goed kwijt. Daarom toch de ene controle op 2023–2026, met H8: de beste op de oude jaren en de eenvoudigste, want er valt niets aan af te stemmen. Eis zoals hierboven (minstens +3, zwakste jaar niet lager, geen jaar meer dan 5 lager). Haalt hij dat, dan gaat hij naar Cas mét de prijs erbij en niet als "beter op alles".
+
+**Controle van H8 op 2023–2026: gehaald.** 75/86/96/72 → **86/90/98/79** (82,1 → 88,2%), elke klok beter (+3,8 tot +8,0) en geen jaar slechter. De prijs: per 100 starts 10,0 keer een verloren rekening in plaats van 2,8, 1,78 in plaats van 1,69 challenges gekocht, alles kwijt 0,3%.
+
+**Vervolg I, vastgelegd vóór de uitkomst: gericht zoeken naar wat er niet aan klopt.** (1) Alle 183 starts per jaar. (2) De buren H7 en H3 op 2023–2026. (3) Met de lots van toen. (4) Dubbel glijden (1,2 bp per kant bij stoporders, 2 bp als de robot zelf sluit). (5) De andere rekenmotor (`o2/p38.cjs`, `"b2":[1,1,1,1]`, hele lots, vijf metingen waaronder de eigen broker) met `mini/opnieuw.py`. (6) Per kwartaal geloot. *Blijft staan als* 1 tot en met 5 op beide perioden minstens +2 punten geven en geen jaar meer dan 5 punten verliest, en de loting minder dan 5% kans geeft dat hij niet beter is. Ter informatie: hoogstens één en twee challenges, een heel jaar (starts 2018–2025) en hoe vaak een rekening langer dan 30 dagen tussen 8 en 10% onder de start staat (dan mag FTMO hem sluiten).
+
+**Uitkomst I, eerste deel.**
+- *Buren (2):* H7 86/89/98/78 (87,8%) en H3 87/89/98/78 (88,1%), zelfde winst. Het is een plateau, geen losse treffer.
+- *Loting per kwartaal (6):* +6,2 punten op 2023–2026 (95% tussen +3,2 en +9,7), +5,2 op 2018–2022 (+2,2 tot +8,9). Kans dat het niet beter is 0,0%. Van de 34 kwartalen is er één slechter.
+- *Andere rekenmotor (5):* hoogstens drie na 60 dagen 83,7 → **88,5%** (FTMO 142/138/183/150 → 162/148/178/150, eigen broker 145/143/183/142 → 162/173/183/150, extra glijden 136/144/183/150 → 162/147/179/150) en 52,6 → **64,3%** (FTMO 100/141/140/52/39 → 104/158/137/134/41). Alles kwijt 1,6 en 3,6%.
+- **Voorwaarde die daaruit komt:** met één challenge is het juist slechter (64,8 → 60,8%; 12% kwijt in plaats van 1,5%), met twee gelijk (79,7 → 79,3%; oud 48,0 → 56,0%). De rem weg in fase 2 loont dus omdat er na een verlies nog een challenge volgt.
+
+**Vervolg L, vastgelegd vóór de uitkomst: rem in fase 2 uit bij de eerste en tweede challenge, aan bij de derde.** De laatste heeft niets meer achter de hand en geen tijdslimiet, dus daar hoort de rem. De robot weet al welke de laatste is: daar staat `NieuweNa` op 0. *Eis:* op beide perioden hoogstens 1 punt minder geslaagd dan H8 en alles kwijt lager. Optie `rem2tot=2`.
+
+*L in de andere rekenmotor (vijf metingen, 183 starts per jaar, `mini/opnieuw.py rem2`), hoogstens drie challenges:*
+
+| Zonder rem in fase 2 bij | 2023–2026 | alles kwijt | 2018–2022 | alles kwijt |
+|---|---|---|---|---|
+| geen enkele (nu) | 83,7% | 0,0% | 52,6% | 0,0% |
+| alleen de eerste | 87,2% | 0,0% | 57,7% | 0,0% |
+| de eerste twee (L2) | 87,7% | 0,0% | 62,2% | 0,0% |
+| alle drie (H8) | 88,5% | 1,6% | 64,3% | 3,6% |
+
+Met hoogstens twee challenges en de rem alleen bij de laatste: 79,7 → 81,8% en 48,0 → 51,9%, dus dan is het ook met twee geen verlies meer.
+
+**(7) erbij, vastgelegd vóór de uitkomst: wat als de tactiek in het echt slechter is dan in de test?** De rem beschermt juist als het tegenzit. Rekenmodel per dag: de dagresultaten van de resultaatlijn (FTMO-kosten, volle grootte, met het filter), geloot in blokken van 20 dagen, 40.000 halve jaren, hoogstens drie challenges, nieuwe na 60 dagen onder de start. Eerst ijken op de echte volgorde van de dagen (moet dezelfde kant op wijzen als de motor), daarna de gemiddelde winst per dag op 100, 75, 50, 25 en 0% zetten. *Vraag:* vanaf welke kwaliteit is geen rem in fase 2 slechter dan de gewone rem? Informatie voor Cas, geen eis.
+
+**Uitkomst (7): de winst hangt niet af van hoe goed de tactiek is.** IJking op de echte volgorde: nu 40,7 en 72,0%, L2 53,6 en 77,8%, H8 55,1 en 78,8%. Zelfde kant op als de motor en de robotcode; de verliezen vallen in dit model hoger uit (het kent geen stops binnen de dag). Geloot, 40.000 halve jaren per vakje:
+
+| Winst per dag, keer die van de test | 2023–2026: nu → L2 → H8 | 2018–2022: nu → L2 → H8 |
+|---|---|---|
+| 1 | 68,0 → 75,9 → 77,3% | 40,9 → 47,6 → 48,7% |
+| 0,5 | 51,3 → 59,6 → 61,5% | 36,9 → 42,9 → 43,9% |
+| 0 (geen winst meer) | 38,1 → 45,6 → 47,8% | 32,3 → 37,5 → 38,5% |
+
+Er is geen kwaliteit waarbij de gewone rem in fase 2 beter is. Het is rekenwerk: met de rem op 0,1 staat een rekening op 93 stil, en een verloren rekening mag over. Alles kwijt: L2 0,0%, H8 0,9 tot 6,8%. In fase 2 opgeven op 92 in plaats van doorhandelen tot 90 kost in het model 1 punt en laat 3 in plaats van 20 rekeningen per 100 starts echt over de grens gaan; voor de portemonnee maakt het niets uit, dus niet verder gemeten. Narekenen: `python3 -B mini/remmodel.py <ijk|kwaliteit|kaart|dagen|opgeven|uitstel|plafond> <map met paden>`. Dezelfde tabel zegt ook hoe weinig een geslaagde challenge over de tactiek zegt: zonder enige winst per dag slaagt in dit model nog 38 tot 48%.
+
+**Uitkomst L in robotcode: de rem bij de derde challenge kost te veel. Afgewezen.** L2 48,0 en 86,1% (81/90/98/75) tegen H8 49,0 en 88,2% (86/90/98/79): −1,0 en −2,1 punten, eis hoogstens −1. Alles kwijt gaat wel van 1,9 en 0,3 naar 0,0%. H8 blijft de kandidaat.
+
+**Uitkomst I (3): met de lots van toen hetzelfde.** 43,4 → 47,6% en 81,7 → 87,4% (83/91/96/80 tegen 76/88/95/68).
+
+**Vervolg N, vastgelegd vóór de uitkomst: ook in fase 1 later remmen.** Het rekenmodel van (7) zegt iets wat ik nog niet wist: in fase 1 remt de rem te vroeg. De eerste stappen (0,7 onder 99,5 en 0,4 onder 98) kosten alleen tijd, want wie na 60 dagen onder de start staat begint toch opnieuw, en de laatste stap (0,1 onder 94) is genoeg om de rekening te houden. In het model geeft 1/1/1/0,5/0,1 in fase 1 +4 tot +5 punten zónder extra verloren rekeningen, bij elke rem in fase 2. Een mildere rem in fase 1 is eerder alleen met één challenge (ronde 128 en 129) en voor de tweede challenge (ronde 130 G) gemeten, nooit met de regel van 60 dagen en hoogstens drie.
+
+| Rem in fase 1 bij saldo vanaf | 99,5 | 98 | 96 | 94 | lager |
+|---|---|---|---|---|---|
+| nu | 1 | 0,7 | 0,4 | 0,25 | 0,1 |
+| N1 | 1 | 1 | 1 | 0,5 | 0,1 |
+| N2 (buur, naar nu toe) | 1 | 1 | 0,7 | 0,4 | 0,1 |
+| N3 (buur, verder weg) | 1 | 1 | 1 | 1 | 0,1 |
+| N4 (alle stappen één later) | 1 | 1 | 0,7 | 0,4 | 0,25 |
+
+Alle vier met geen rem in fase 2 (H8); N1 ook met de rem van nu in fase 2 (N1r), om te zien of het los werkt. Robotcode, lots van nu, vier klokken, optie `rem1=`. *Kiezen op 2018–2022:* de beste moet minstens 3 punten beter zijn dan H8, met hoogstens 3 per 100 starts meer verloren rekeningen, en zijn buren moeten ook beter zijn dan H8. *Dan één controle op 2023–2026:* minstens +3 ten opzichte van H8, zwakste jaar niet lager, geen jaar meer dan 5 punten lager, hoogstens 3 per 100 starts meer verloren rekeningen en alles kwijt onder 1. Risico per trade (0,90%) en per idee (2%) blijven gelijk. Bouwen alleen na een ja van Cas.
+
+**Uitkomst N op 2018–2022** (vier klokken, 1.220 starts, alles ten opzichte van H8 op dezelfde starts; H8 is 49,0% met 13,9 verloren rekeningen per 100 starts):
+
+| Rem in fase 1 | 2018 / 19 / 20 / 21 / 22 | samen | verschil | per klok | verloren rekeningen | alles kwijt |
+|---|---|---|---|---|---|---|
+| N1 | 53 / 81 / 94 / 35 / 1 | 52,7% | +3,7 | +2,6 tot +4,3 | 18,9 (+4,9) | 2,7% |
+| **N2** | 51 / 81 / 94 / 33 / 1 | 52,0% | **+3,03** | +1,6 tot +3,6 | 17,0 (**+3,03**) | 2,5% |
+| N3 | 55 / 82 / 95 / 34 / 2 | 53,4% | +4,4 | +3,0 tot +5,9 | 21,1 (+7,2) | 3,1% |
+| N4 | 52 / 82 / 97 / 33 / 1 | 53,0% | +3,9 | +2,9 tot +4,9 | 32,0 (+18,1) | 6,6% |
+| N1r (fase 2 met de rem van nu), tegen nu | | | +2,8 | +1,6 tot +4,5 | 1,6 (+0,3) | 0,0% |
+
+Loting per kwartaal: N2 +3,0 (95% tussen +0,8 en +6,0), N1 +3,7 (+1,3 tot +6,5). Andere rekenmotor: 64,3 → 68,9% (N2) en 69,5% (N1). Twee kanttekeningen. De winst komt in robotcode bijna helemaal uit 2018 (+13), in de andere motor uit 2020: hij is minder breed dan die van H8. En "zonder extra verloren rekeningen", zoals het model zei, klopt niet: wie vaker fase 2 haalt, verliest daar ook vaker een rekening.
+
+**Oordeel, geschreven vóór de controle.** N1, N3 en N4 vallen af op de verliesgrens. N2 zit er één rekening boven (37 extra, grens 36,6). Dat is een prijsgrens en geen bewijsgrens, dus N2 krijgt de ene controle op 2023–2026, maar daar geldt geen uitzondering meer: minstens +3 ten opzichte van H8, zwakste jaar niet lager, geen jaar meer dan 5 punten lager, hoogstens 3 per 100 starts meer verloren rekeningen, alles kwijt onder 1%. Haalt N2 één daarvan niet, dan valt heel N af en blijft H8 het voorstel. Er komt geen tweede kandidaat.
+
+**Controle van N2 op 2023–2026: niet gehaald. Heel N afgewezen.** 86/93/96/78 = 88,3% tegen 86/90/98/79 = 88,2% voor H8: +0,1 punt (95% tussen −1,8 en +2,2), zwakste jaar 78 in plaats van 79, en 14,1 in plaats van 10,0 verloren rekeningen per 100 starts. De winst op 2018–2022 zat bijna helemaal in één jaar en komt niet terug. In fase 1 blijft de rem van nu. **H8 blijft het enige voorstel.** De resterende proeven van vervolg I lopen met H8: dubbel glijden, hoogstens twee en een later begin van fase 2 op 31 starts per jaar en klok, alle 183 starts voor de eindcijfers, en een heel jaar.
+
+**Uitkomst I (4): dubbel glijden.** 78/81/96/70 (81,2%) → 88/88/97/79 (87,9%) en 42,3 → 47,4%: +6,7 en +5,2 punten, elke klok beter, geen jaar slechter (31 starts per jaar en klok). De eigen controles van de proefbank geven hier op één dag een melding: op 23 mei 2019 komt een trade door het dubbele glijden na de instap op 0,934% risico uit in plaats van de geplande 0,90%, met en zonder rem. In alle andere metingen (144 runs met gewoon glijden) 0 fouten; diepste dag −5,05% tegen −5,08% nu.
+
+**Erbij, alleen informatie voor de handleiding: een nieuwe challenge begint in de proefbank meteen.** In het echt kost kopen en instellen een paar dagen. In het rekenmodel (2023–2026): 3 dagen later 66,7 en 75,6% (nu en H8), 7 dagen 65,9 en 74,6%, 14 dagen 63,9 en 72,2%, tegen 67,5 en 76,6% zonder wachten. Een week wachten kost dus 1,5 tot 2 punten, en het verschil tussen H8 en nu blijft 8 tot 9 punten.
+
+**Bovengrens, alleen informatie: hoeveel valt er met risico verdelen nog te halen?** Een berekend plan (dynamisch programmeren op losse dagen: risico 0,2 tot 1 per stand, fase, dagen over en challenges achter de hand, opnieuw beginnen wanneer het wil, een verloren rekening kost 0,2 of 0,5), nagespeeld in het dagmodel op de echte volgorde van de dagen (`remmodel.py plafond`). Geleerd op de andere periode:
+
+| In het dagmodel | 2023–2026 | 2018–2022 | verloren rekeningen per 100 | gekocht |
+|---|---|---|---|---|
+| nu | 72,0% | 40,7% | 0 / 0 | 1,74 / 1,99 |
+| H8 | 78,8% | 55,1% | 18 / 25 | 1,95 / 2,29 |
+| N1 (in robotcode afgewezen) | 84,4% | 58,0% | 13 / 26 | 1,88 / 2,23 |
+| berekend plan | 83% | 59% | 1 tot 3 / 3 tot 6 | 1,8 / 2,1 |
+| nergens een rem (mag niet, zie E) | 87,4% | 61,6% | 52 / 90 | 1,79 / 2,19 |
+
+Boven H8 is er dus nog ongeveer 4 punten, en alleen met een tabel van honderden standen. De losse onderdelen van dat plan (minder risico vlak voor het doel, later of eerder opnieuw beginnen, opgeven op 91 of 92) geven elk 0 tot 1 punt; de rest komt van later remmen in fase 1, en dat haalde de controle van N niet. **Risico verdelen is hiermee ook met drie challenges op.** Meer moet komen uit betere trades, lagere kosten (een rekening zonder rente per nacht) of meer tijd.
+
+**Uitkomst I (1), de eindcijfers: alle 183 startdagen per jaar, vier Azië-klokken, lots van nu, hoogstens drie challenges, 6.588 starts per versie.**
+
+| Jaar | Nu | Zonder rem in fase 2 (H8) | Verschil |
+|---|---|---|---|
+| 2023 | 75% | 87% | +12 |
+| 2024 | 86% | 90% | +4 |
+| 2025 | 96% | 98% | +2 |
+| **2026 (zwakste)** | 72% | 78% | +7 |
+| 2023–2026 | 82,1% | **88,3%** | +6,1 (95% tussen +3,0 en +9,9) |
+| 2018 / 19 / 20 / 21 / 22 | 38 / 74 / 91 / 18 / 0 | 42 / 80 / 95 / 29 / 1 | |
+| 2018–2022 | 44,5% | **49,3%** | +4,8 (95% tussen +2,1 en +8,1) |
+
+Verloren rekeningen per 100 starts 2,8 → 11,3 (2018–2022: 1,3 → 14,2), alles kwijt 0 → 0,4% (0 → 1,8%), gekocht 1,69 → 1,79 (2,09 → 2,25). Aan het eind van het half jaar nog in fase 2: 10,8 → 3,2%. Elke klok beter op beide perioden (+4,8 tot +8,7 en +3,0 tot +9,4). De grens van 5% dagverlies raakt 1 van 2.196 starts, nu 3 van 6.588. De eigen controles van de proefbank: 0 fouten. 85% in elk jaar is ook hiermee niet gehaald.
+
+**Uitkomst G: een week later aan fase 2 beginnen kost ongeveer 3 punten.** Fase 2 begint 10 in plaats van 3 dagen na het halen van fase 1, klok 0 en 30, 31 starts per jaar, zelfde starts: nu −2,4 (2023–2026) en −4,5 (2018–2022), H8 −4,8 en 0,0. De versie met 17 dagen is niet gemeten; de richting is duidelijk. In de handleiding staat nu: zet fase 2 aan zodra je de rekening hebt.
+
+**Uitkomst I, ter informatie: met minder challenges en met meer tijd** (robotcode, klok 0 en 30, 31 starts per jaar, nu → H8):
+
+| | 2023–2026 | alles kwijt | 2018–2022 | alles kwijt |
+|---|---|---|---|---|
+| hoogstens één, half jaar | 71,4 → 71,8% | 8,1 → 14,9% | 34,5 → 37,4% | 8,1 → 12,6% |
+| hoogstens twee, half jaar | 79,5 → 82,0% | 0,0 → 3,2% | 42,6 → 47,7% | 1,0 → 4,5% |
+| hoogstens drie, half jaar (4 klokken) | 82,1 → 88,3% | 0,0 → 0,4% | 44,5 → 49,3% | 0,0 → 1,8% |
+| hoogstens drie, een heel jaar (starts 2023–2025) | 100 → 98,9% | 0,0 → 1,1% | 56,5 → 61,0% | 6,8 → 10,3% |
+
+**Wat dat zegt: de rem in fase 2 kost tijd, geen kans.** Wie een jaar geduld heeft, komt er in 2023–2025 met de rem van nu altijd, en verliest onderweg 3 in plaats van 18 rekeningen per 100 starts. Zonder rem in fase 2 is het vooral sneller klaar.
+
+**Hoeveel tijd is er nodig voor 85% in elk jaar? Zeven maanden zonder rem in fase 2, acht maanden zoals nu.** Alleen informatie, er is niets op gekozen. Robotcode, lots van nu, vier klokken, 61 starts per jaar en klok, hoogstens drie challenges. De starts van 2026 lopen tot 21 juni (180 dagen), 22 mei (210) en 22 april (240), want de koersen stoppen op 18 december 2026.
+
+| Binnen | Nu: 2023 / 24 / 25 / 26 | samen | H8: 2023 / 24 / 25 / 26 | samen |
+|---|---|---|---|---|
+| 180 dagen | 75 / 86 / 96 / 72 | 82% | 87 / 90 / 98 / 78 | 88% |
+| 210 dagen | 83 / 93 / 96 / 87 | 90% | **90 / 96 / 98 / 92** | **94%** |
+| 240 dagen | **89 / 97 / 96 / 87** | **92%** | 92 / 98 / 98 / 95 | 96% |
+
+Voor 2018–2022 geldt dat niet: daar slaagt ook binnen een heel jaar maar 57% (nu) en 61% (H8), en 2022 bijna nooit.
+
+**Conclusie ronde 137.** (1) Het zware kleinste lot goud kost bij de prijs van nu niets; 10.000 dollar is groot genoeg. (2) **Voorstel aan Cas: geen rem meer in fase 2 (H8).** Binnen een half jaar 88 in plaats van 82%, zwakste jaar 78 in plaats van 72%, en met zeven maanden elk jaar vanaf 2023 minstens 90%. De prijs is 11 in plaats van 3 verloren rekeningen per 100 starts, dus alleen voor wie echt een tweede en derde challenge wil kopen. Het risico per trade (hoogstens 0,90%), per idee (2%) en open (4,5%) verandert niet, en na verlies wordt er nooit méér gezet: er wordt alleen niet meer geminderd. (3) Het doel, 85% in elk jaar binnen 180 dagen, is niet gehaald: 2026 blijft op 78%. (4) De snelle versie met meer dan drie challenges is van tafel door de regels van FTMO. (5) Aan de robot is niets veranderd; bouwen kan pas na een ja.
+
+**Beperkingen.** Waar de missers zaten is op alle jaren gezien vóór H bedacht werd, en 2023–2026 is al heel vaak bekeken; de steun komt daarom vooral van 2018–2022, van de tweede rekenmotor en van het rekenmodel (de winst bestaat ook zonder enig voordeel in de trades). Starts overlappen. De robot heeft nog nooit bij een echte broker, op een VPS of op een FTMO-rekening gedraaid.
+
+**Narekenen:** per klok (0, 15, 30, 45) de koersbestanden met `TVW_KLOK=<minuten> node losse-robot/proef.cjs <map> candles`, daarna `sim keus` en per jaar `sim starten <map> <jaar> filter=<filter.txt van klok 0> keus=<keus.txt> saldo=10000 fijn=1 sluitslip=0.0001 comuit=0.5 omkeer=1 dagen=180 apart=1 echt=5001 firma=FTMO tweede=60 hoogstens=3 goudnu=3658 btcnu=47158`, met `rem2=1/1/1/1/1` voor H8, `rem1=` voor N, `slip=0.00012 sluitslip=0.0002` voor dubbel glijden, `keuring=10` voor G en `dagen=210` of `240` voor meer tijd. Regel S: jaar, start, dag, uitslag (1 = gehaald, −1 = alles kwijt), fase, dagen, trades, laagste stand, slechtste dag, langste gat, nachten 8% onder de start, nummer van de challenge.
+

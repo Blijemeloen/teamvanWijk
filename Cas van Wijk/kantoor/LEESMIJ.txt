@@ -73,9 +73,13 @@ doet hij niets.)
 * OPNIEUW BEGINNEN: hoogstens twee keer, dus maximaal drie challenges in een
   half jaar. Alleen als de robot het zegt (fase 1 loopt 60 dagen en staat
   onder de start). Je derde challenge laat je gewoon doorlopen.
+  Niet vaker. Steeds nieuwe rekeningen kopen en die met veel risico verspelen
+  noemt FTMO "account rolling". Dat staat op hun lijst met verboden handel, en
+  dan mogen ze ook een geslaagde challenge afkeuren.
 * EEN FASE, DAN STOP: bij +10% (fase 1) of +5% (fase 2) sluit hij alles en
   opent hij daar niets meer. Je krijgt een bericht. Zet hem op de nieuwe
-  rekening van FTMO neer met de kolom voor fase 2.
+  rekening van FTMO neer met de kolom voor fase 2. Doe dat zodra je die hebt:
+  een week wachten kostte in de test ongeveer 3 punten kans.
 * 4 HANDELSDAGEN: is het doel binnen maar heb je nog geen 4 dagen met een
   nieuwe trade, dan doet hij op elke volgende werkdag een minuut lang een zo
   klein mogelijke trade in goud, met een stop van 0,02% (2 dollar bij 10.000).
@@ -103,6 +107,7 @@ doet hij niets.)
   68%. Met hoogstens een keer opnieuw 75%, zwakste jaar 48%. (Eerder stond
   hier 83% bij een keer. Dat was te mooi: het hangt sterk af van het kwartier
   waarin het Azie-deel instapt, en 2.00 uur UTC kwam toevallig het beste uit.)
+  Met acht maanden de tijd ongeveer 92%, zwakste jaar 87%.
   In slechte jaren veel lager (2018 t/m 2022 43%). In de test
   waren gemiddeld bijna twee challenges nodig. Je kunt het geld voor alle
   drie kwijtraken.

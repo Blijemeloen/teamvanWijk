@@ -1,5 +1,5 @@
 # Ronde 131: opnieuw beginnen met meer dan twee challenges, op een slimmer moment, ook in fase 2, of met goud en bitcoin op eigen rekeningen.
-# python3 -B mini/opnieuw.py <stap> <map met paden> [map met paden G en B, of van de 1-Step]     stap: meer, naast, moment, grens, fase2, over, tussen, eenstap, vast (ronde 132), snel (ronde 133), los
+# python3 -B mini/opnieuw.py <stap> <map met paden> [map met paden G en B, of van de 1-Step]     stap: meer, naast, moment, grens, fase2, over, tussen, eenstap, vast (ronde 132), snel (ronde 133), rem2 (ronde 137), los
 # Paden: zie ronde 130 F ("D":180, "pad":true, "kijk":1, hele lots), bestanden <map>/<meting>/P.json (naast ook S.json). G en B met "goldOnly":"M15" en met "tw":0,"aw":0,"bw":0.72.
 import sys, json, random
 from pathlib import Path
@@ -10,14 +10,14 @@ NU, OUD = ('nieuw-ftmo', 'nieuw-eigen', 'nieuw-glij'), ('oud-ftmo', 'oud-eigen')
 dagen = lambda N, G=100: (lambda B, d, i, v: i >= N and v < G)          # vanaf dag N onder stand G
 
 
-def start(B, d0, K, r1=dagen(60), r2=None, H=H, wacht=lambda B, d: WACHT, een=False):
+def start(B, d0, K, r1=dagen(60), r2=None, H=H, wacht=lambda B, d: WACHT, een=False, vrij=None):
     """Een start: hoogstens K challenges na elkaar binnen H dagen. r1 en r2 zeggen in fase 1 en 2 wanneer je stopt (nooit bij de laatste), wacht hoeveel dagen er tussen fase 1 en 2 zitten, een = de 1-Step (alleen fase 1). Geeft (uitslag, gekocht, keer kwijt, dagen over bij stoppen in fase 2)."""
     e = d0 + H; t = d0; n = kw = 0; over = []
     while t < e and n < K:
         n += 1; weg = None
         for fase, regel in ((0, r1), (1, r2)):
             if fase and t >= e: return 'tijd', n, kw, over
-            f = B.d[t][fase]
+            f = (vrij[0] if vrij and fase and n <= vrij[1] else B).d[t][fase]   # vrij = (andere paden, N): fase 2 daaruit bij de eerste N challenges
             if n < K and regel:
                 weg = next((t + i for i, v in f[-2] if i > 0 and t + i < e and regel(B, t, i, v)), None)
                 if weg is not None:
@@ -180,10 +180,17 @@ def snel(M):
     for n, L in (('altijd 1.3 Plus', 0), ('derde snel bij minder dan 45 dagen', 45), ('60 dagen', 60), ('75 dagen', 75), ('90 dagen', 90), ('altijd snel als derde', 999)): tel(n, lambda m, d, L=L: doe(m, d, L), P)
 
 
+def rem2(M, D):
+    """Ronde 137 H en L: bij de eerste N challenges geen rem in fase 2 (paden D, gemaakt met "b2":[1,1,1,1]), daarna de gewone (paden M)."""
+    P, V = lees(M, 'P'), lees(D, 'P')
+    for K in (1, 2, 3):
+        for N in range(K + 1): tel(f'hoogstens {K}, zonder rem bij de eerste {N}', lambda m, d, K=K, N=N: (lambda u: (u[0] == 'ok', u[1], u[0] == 'op'))(start(P[m], d, K, vrij=(V[m], N))), P)
+
+
 def los(M, D):
     P, G, B = lees(M, 'P'), lees(D, 'G'), lees(D, 'B')
     for n, F in (('P, hoogstens 2', [keer(P, 2)]), ('G', [keer(G, 1)]), ('B', [keer(B, 1)]), ('G naast B', [keer(G, 1), keer(B, 1)]), ('G naast B, elk hoogstens 2', [keer(G, 2), keer(B, 2)]), ('P, hoogstens 2, naast G', [keer(P, 2), keer(G, 1)]), ('P, hoogstens 2, naast B', [keer(P, 2), keer(B, 1)])): tel(n, samen(*F), P)
 
 
 if __name__ == '__main__':
-    {f.__name__: f for f in (meer, naast, moment, grens, fase2, over, tussen, eenstap, vast, snel, los)}[sys.argv[1]](*sys.argv[2:])
+    {f.__name__: f for f in (meer, naast, moment, grens, fase2, over, tussen, eenstap, vast, snel, rem2, los)}[sys.argv[1]](*sys.argv[2:])
