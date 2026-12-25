@@ -291,3 +291,61 @@ Niet doorgerekend als hele rekening. Wel een feit om te onthouden: over 19 jaar 
 **Besluit van ronde 134.** Aan 1.3 Plus verandert niets. Azië heeft over 2008–2022 geen voordeel, met geen enkele keuze, filter op kosten of verdeling over tijden, maar weglaten of halveren maakt de kans op slagen kleiner (ronde 133 E). Verder zoeken aan het Azië-deel op dezelfde koersen heeft geen zin; pas bij een nieuwe export opnieuw beoordelen. Gemiddeld gekocht bij hoogstens drie challenges over de vier klokken: 1,7 (2023–2026) en 2,1 (2018–2022).
 
 **Narekenen:** `sim keus <map> <van> <tot> > keus.txt`, daarna `sim starten … keus=keus.txt mee=1`.
+
+## Ronde 135: past 1.3 Plus in de hefboom van FTMO? (Claude, 25 december 2026)
+
+**Waarom.** "Ga door met verbeteren van 1.3 Plus." Signalen, risicoverdeling, opnieuw beginnen en het Azië-deel zijn uitgezocht. Nooit gemeten: de marge. In ronde 107 gebruikte 1.3 op een Standard-rekening op zijn drukst 78% (goud 1:50, bitcoin 1:3,33). 1.3 Plus handelt 1,25 keer zo groot, en de proefbank van de robot kent geen marge: elke order gaat door. Bij te weinig marge weigert MT5 de order, en onder een grens sluit de broker zelf trades.
+
+**Nagelezen bij FTMO (25 december 2026):** Standard "up to 1:100", Swing "up to 1:30"; van Standard naar Swing wisselen kan later niet. Per markt staat het niet op de gelezen pagina's; 1:50 en 1:3,33 komen uit ronde 107. Eenmaal funded moet op Standard alles dicht bij een marktpauze langer dan 2 uur.
+
+**Plan, vastgelegd vóór de uitkomst** (robotcode 1.10, hoogstens drie challenges, 180 dagen, FTMO-kosten)
+- **A. Meten.** Marge = lots × koers / hefboom, alle trades opgeteld (streng: tegengestelde goudtrades niet weggestreept). Past een order niet in de vrije marge, dan weigert de nagebootste broker hem. Gemeten: hoogste gebruik, hoeveel starts een weigering zien, en geslaagde starts. Hoofdversie goud 1:50, bitcoin 1:3,33. *Buren:* bitcoin 1:2 en 1:1, goud 1:20, en Swing (1:15 en 1:1).
+- **B. Alleen als A in een jaar meer dan 2 punten kost of weigeringen geeft bij meer dan 2% van de starts:** een oplossing ontwerpen (kleinere order die nog past, of een andere volgorde), met de eis dat hij minstens de helft van het verlies terugwint en zonder margetekort niets verandert. Bouwen pas na een ja van Cas.
+
+**Nagezocht:** andere sites noemen voor Standard goud 1:50 en crypto 1:3,3 (LuxAlgo, Propfirmmatch), maar ook 1:40 / 1:5 en 1:30 / 1:3. FTMO's eigen tabel is niet gevonden. Daarom een buur erbij: goud 1:30, bitcoin 1:3.
+
+**Vervolg C, vastgelegd vóór de uitkomst: wat gebeurt er na het slagen?** De robot stopt na fase 2, en de bestaande funded-tactiek 1.0 zit alleen in het kantoor, dat een Windows-computer nodig heeft die dag en nacht aan staat. Cas heeft die niet. Wie slaagt, heeft dus nog niets om funded mee te handelen. Daarom: 1.3 Plus als robotcode op een funded Standard-rekening van 10.000 dollar, een jaar lang, zonder winstdoel, FTMO-kosten.
+- *Regels:* verlies 10% vast en 5% per dag; goud dicht op vrijdag 23.30 uur servertijd en niets nieuws tot maandag; bitcoin loopt door in het weekend (buur: ook dicht). Elke 14 dagen uitbetalen wat boven de start plus een buffer van 3% staat (buur: geen buffer). Rond nieuws mag Standard 2 minuten niet openen of sluiten: niet nagebootst.
+- *Grootte:* 1,0 / 0,8 / 0,6 / 0,48 keer 1.3 Plus (0,48 is ongeveer tactiek 1.0). Rem, filter, plafond en grens per idee gelijk.
+- *Meten:* 61 starts per jaar, 2018–2026; rekening kwijt binnen een jaar, bruto uitbetaald per maand (Cas krijgt daar 80% van). 2026 is korter dan een jaar.
+- *Kiezen* op 2018–2022: de grootste met hoogstens 2% kwijt. Daarna 2023–2026 ernaast. Doel van Cas: 3 tot 4% per maand met een heel kleine kans op verlies. Bouwen alleen na een ja.
+
+**Uitkomst A en B: 1.3 Plus past in de hefboom van FTMO.** Hoogstens drie challenges, 180 dagen, klok 0:
+
+| Hefboom goud / bitcoin | Hoogste gebruik 2023/24/25/26 | Starts met een geweigerde order (van 732) | Geslaagd |
+|---|---|---|---|
+| Geen marge (tot nu toe) | – | – | 640 |
+| **1:50 / 1:3,33 (Standard)** | 95/84/78/89% | 0 | 640 |
+| 1:30 / 1:3 | 96/93/94/99% | 39 | 640 |
+| 1:20 / 1:3,33 | 93/92/97/96% | 39 | 640 |
+| 1:50 / 1:2 | 100% | 170 | 640 |
+| 1:50 / 1:1 | 100% | 533 | 617 |
+| 1:15 / 1:1 (Swing) | 100% | 606 | 613 |
+
+2018–2022 op Standard hoogstens 49% en 463 geslaagd, gelijk. Er is dus niets op te lossen. Vooral bitcoin gebruikt de marge. De nagebootste broker weigert alleen orders; gedwongen sluiten door de broker komt pas ver boven dit gebruik en is niet nagebootst.
+
+**Uitkomst C: op volle grootte is 1.3 Plus gevaarlijk op een funded rekening, op ongeveer de helft niet.** Robotcode, 10.000 dollar, een jaar, 31 starts per jaar (2018–2026, 279 per versie; van de 61 om en om vanwege de rekentijd). Uitbetaald is bruto per maand.
+
+| Grootte | Kwijt 2018–2022 | Kwijt 2023–2026 | Per maand 2018–2022 | Per maand 2023–2026 |
+|---|---|---|---|---|
+| 1,0 (zoals in de challenge) | **45,8%** | 16,9% | 0,78% | 2,98% |
+| 0,8 | 14,2% | 0% | 0,69% | 3,17% |
+| 0,7 (later erbij) | 1,9% | 4,0% | 0,83% | 3,16% |
+| **0,6** | 0% | 0% | 0,71% | 3,05% |
+| 0,48 | 0% | 0% | 0,62% | 2,81% |
+| 0,6 zonder buffer | 0% | 0% | 0,74% | 2,99% |
+| 0,6, bitcoin ook dicht in het weekend | 0% | 0% | 0,65% | 3,31% |
+
+Volgens de regel vooraf wordt dat 0,6. Op de vier Azië-klokken blijkt die net te krap: klok 45 raakt in 2021 19% kwijt. Daarom ook 0,48 op vier klokken gemeten:
+
+| Gemiddeld over vier klokken | 0,6 | 0,48 |
+|---|---|---|
+| Kwijt binnen een jaar 2018–2022 / 2023–2026 | 1,0% / 0% | **0% / 0%** (1.116 starts) |
+| Diepste stand | −10,1% | −9,4% |
+| Per maand 2023 / 24 / 25 / 26 | 3,0 / 3,1 / 4,0 / 1,4% | 2,6 / 2,8 / 4,0 / 0,9% |
+| Per maand samen 2023–2026 | 3,0% | 2,7% |
+| Per maand 2018–2022 (2022: 0) | 1,1% | 0,9% |
+
+**Besluit van ronde 135.** Aan de robot verandert niets. Wel een voorstel voor Cas: een aparte funded-stand met 0,48 keer de grootte (hoogstens 0,48% per trade), goud dicht voor het weekend, geen winstdoel. 3 tot 4% per maand wordt niet gehaald. Beperkingen: 0% in de test is geen garantie (diepste stand −9,4%, grens −10%; starts overlappen), nieuwsregel van Standard niet nagebootst, en de regels van FTMO voor uitbetalen moeten eerst worden nagelezen. **Zonder ja niet bouwen.**
+
+**Narekenen:** marge met `hefg=50 hefb=3.33` in `sim starten`; funded met `python3 -B losse-robot/funded.py <map>` (uitleg bovenaan).

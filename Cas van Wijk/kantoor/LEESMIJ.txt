@@ -29,9 +29,12 @@ doet hij niets.)
   klein mogelijke trade in goud, met een stop van 0,02% (2 dollar bij 10.000).
 * SLOTEN: alleen bij FTMO, alleen op precies dat nummer, alleen met losse
   trades naast elkaar (hedging). Anders kijkt hij mee en zegt hij waarom.
-* NIET VOOR EEN FUNDED REKENING. Daar is hij niet voor gemaakt of getest. De
-  robot kan een funded rekening niet van een challenge onderscheiden, dus vul
-  zo'n nummer nooit in.
+* NIET VOOR EEN FUNDED REKENING. Daar handelt hij te groot voor: nagespeeld op
+  2018 t/m 2022 was bijna de helft van de funded rekeningen binnen een jaar
+  kwijt. De robot kan een funded rekening niet van een challenge onderscheiden,
+  dus vul zo'n nummer nooit in.
+* HEFBOOM: past bij FTMO Standard (goud 1:50, bitcoin 1:3,3; op zijn drukst 95%
+  van de marge). Op een demo bij een andere broker is bitcoin 1:2 ook genoeg.
 * VOOR JE BEGINT:
   1. Laat hem eerst een paar weken op een demo of een Free Trial van FTMO
      draaien. Bij een echte broker is hij nog nooit getest.
