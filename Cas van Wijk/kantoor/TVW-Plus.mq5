@@ -1,11 +1,12 @@
 #property strict
-#property version "1.10"
-#property description "TVW-Plus: tactiek 1.3 Plus van Team van Wijk als losse robot. Handelt op een demo, of op een FTMO-challenge die je zelf invult."
+#property version "1.20"
+#property description "TVW-Plus: tactiek 1.3 Plus van Team van Wijk als losse robot. Handelt op een demo, op een FTMO-challenge of, met tactiek 1.0, op je funded rekening."
 #property description "Zet hem op een M15-grafiek van goud (XAUUSD). Zonder rekeningnummer kijkt hij alleen mee."
 #include <Trade/Trade.mqh>
 
 input long DemoRekening=0; // Nummer van je demorekening. Alleen daar handelt hij. 0 = alleen meekijken.
 input long ChallengeRekening=0; // Nummer van je echte FTMO-challenge of verificatie. Hij doet daar een fase en stopt dan. 0 = uit.
+input long FundedRekening=0; // Na het slagen: nummer van je funded rekening bij FTMO, of van een demo om te oefenen. Daar handelt hij met tactiek 1.0. 0 = uit.
 input int BeginFase=1; // 1 = fase 1 (+10%), op een demo daarna vanzelf fase 2 (+5%). 2 = alleen fase 2 (verificatie).
 input double StartSaldo=0; // Saldo aan het begin van die fase. 0 = het saldo vlak voor de eerste trade van deze robot.
 input datetime TelVanaf=0; // Opnieuw beginnen op dezelfde demo: trades van voor dit moment (servertijd) tellen niet mee. 0 = alles telt.
@@ -14,12 +15,11 @@ input string BitcoinNaam=""; // Leeg = zelf zoeken naar BTCUSD
 input bool Meldingen=true; // Berichten naar de MT5-app op je telefoon, als meldingen in MT5 aan staan
 input int NieuweNa=60; // Staat fase 1 zoveel dagen na de eerste trade nog onder de start, dan elke ochtend: tijd voor een nieuwe challenge. 0 = uit (bij je derde).
 input ulong Magic=27120000;
-
 // De drie onderdelen van 1.3 Plus: 0 goudtrend, 1 Azie (goud), 2 bitcointrend. Dit is de geteste tactiek, daarom geen instellingen.
 const string NAAM[3]={"goudtrend","Azie","bitcointrend"};
 const int UREN[3]={48,0,96},EENHEDEN[3]={4,1,3};
 const double GEWICHT[3]={0.875,1.0,0.625}; // risico per trade in % van het saldo, voor rem en filter, daarna hoogstens 0,90
-
+const double KLEINER=0.48,UITBUFFER=1.03; // tactiek 1.0 op de funded rekening: dezelfde drie, 0,42 / 0,48 / 0,30%
 //+++ ZUIVER: rekenwerk zonder MT5. Tijden zijn servertijd (New York + 7 uur) in seconden, dagen en uren van het Azie-deel zijn UTC.
 struct Kaars{long t;double o,h,l,c,s;}; // s = spread in prijs
 struct Markt{Kaars H[],M[];}; // gesloten uur- en kwartiercandles
@@ -40,6 +40,24 @@ int UurNewYork(const long utc){const int y=Jaar(utc);return utc>=NdeZondag(y,3,2
 int UurLonden(const long utc){const int y=Jaar(utc);return utc>=LaatsteZondag(y,3)+3600&&utc<LaatsteZondag(y,10)+3600?1:0;}
 long Utc(const long server){return server-(UurNewYork(server-7200)+7)*3600;}
 long Server(const long utc){return utc+(UurNewYork(utc)+7)*3600;}
+// Dagen waarop goud dicht is of eerder stopt, nagekeken in de koersen van 2018 tot en met 2026. nde = zoveelste weekdag w van de maand, vrij = feestdag in het weekend telt op vrijdag of maandag.
+long Nde(const int y,const int m,const int w,const int n){const long e=Dagen(y,m,1);return e+(w-Weekdag(e*86400)+7)%7+7*(n-1);}
+long Vrij(const int y,const int m,const int d){const long e=Dagen(y,m,d);const int w=Weekdag(e*86400);return w==6?e-1:w==0?e+1:e;}
+long GoedeVrijdag(const int y){const int a=y%19,b=y/100,c=y%100,d=(19*a+b-b/4-(b-(b+8)/25+1)/3+15)%30,e=(32+2*(b%4)+2*(c/4)-d-c%4)%7,m=(a+11*d+22*e)/451,p=d+e-7*m+114;return Dagen(y,p/31,p%31+1)-2;}
+bool GoudVrij(const long d){const int y=Jaar(d*86400);return !Werkdag(d)||d==GoedeVrijdag(y)||d==Vrij(y,12,25)||d==Dagen(y,1,1)||(d==Dagen(y,1,2)&&Vrij(y,1,1)==d);}
+// Tot deze minuut van de serverdag mag goud op een funded rekening open staan: 0 = dichte dag, 19:00 = korte dag, 23:30 = morgen dicht, 1440 = gewone dag.
+int GoudTot(const long d){const int y=Jaar(d*86400);if(GoudVrij(d))return 0;
+  const bool kort=d==Nde(y,1,1,3)||d==Nde(y,2,1,3)||d==Nde(y,6,1,1)-7||d==Vrij(y,6,19)||d==Vrij(y,7,4)||d==Nde(y,9,1,1)||d==Nde(y,11,4,4)||d==Nde(y,11,4,4)+1||d==Dagen(y,12,24);
+  return kort?1140:GoudVrij(d+1)?1410:1440;}
+// Dollarnieuws waarbij FTMO op funded niets in goud toestaat, ook geen geraakte stop: rente, banen en loon, bbp, notulen en inflatie.
+bool GrootNieuws(const string code){
+  const string L[8]={"nonfarm-payrolls","unemployment-rate","average-hourly-earnings","consumer-price-index","gross-domestic-product","fed-interest-rate","fomc-minutes","fomc-statement"};
+  bool ja=false;for(int i=0;i<8;i++)ja=ja||StringFind(code,L[i])>=0;return ja;}
+// Terugval als de agenda niet te lezen is: de tijden waarop dat nieuws op zulke dagen kan komen, 8:30 en 14:00 in New York. Mist 6 van de 444 keer uit 2018 tot en met 2026.
+bool Nieuwstijd(const long nu){
+  const long d=nu/86400,s=nu%86400;const int y=Jaar(nu),w=Weekdag(nu);int m=12;while(Dagen(y,m,1)>d)m--;const int g=(int)(d-Dagen(y,m,1))+1;if(!Werkdag(d))return false;
+  if(s>=55500&&s<55980)return g>=(m==2||m>10?19:25)||(g>9&&g<16)||(g<10&&w==5)||(m==7&&g<4);
+  return s>=75300&&s<75780&&(w==3||m>10||(m==1&&g<9));}
 // Dagen van FTMO lopen van middernacht tot middernacht in Praag (zelfde tijd als Nederland).
 long PraagDag(const long server){const long u=Utc(server);return (u+(UurLonden(u)+1)*3600)/86400;}
 long PraagNacht(const long dag){return Server(dag*86400-(UurLonden(dag*86400-7200)+1)*3600);}
@@ -65,23 +83,19 @@ int Werkdagen(const Kaars &H[],Dag &D[]){
   for(int i=0;i<ArraySize(H);i++){
     const long u=Utc(H[i].t),d=u/86400;if(!Werkdag(d))continue;
     if(n==0||D[n-1].d!=d){ArrayResize(D,n+1,500);D[n].d=d;for(int q=0;q<24;q++)D[n].uur[q]=-1;n++;}
-    D[n-1].uur[u%86400/3600]=i;
-  }
+    D[n-1].uur[u%86400/3600]=i;}
   for(int k=0;k<n;k++){
     const long noen=D[k].d*86400+43200;const int s=12-UurNewYork(noen);double hoog=0,laag=DBL_MAX,groot=-1;int vol=0;
     D[k].bereik=0;D[k].piek=0;D[k].piekUur=-1;D[k].ny=true;D[k].h=0;D[k].l=DBL_MAX;D[k].o=0;D[k].c=0;
     for(int q=1;q<17;q++){
       const int i=D[k].uur[q];if(i<0)continue;
       vol++;hoog=MathMax(hoog,H[i].h);laag=MathMin(laag,H[i].l);
-      if(q>=6&&H[i].h-H[i].l>groot){groot=H[i].h-H[i].l;D[k].piek=Teken(H[i].c-H[i].o);D[k].piekUur=q+UurLonden(noen);}
-    }
+      if(q>=6&&H[i].h-H[i].l>groot){groot=H[i].h-H[i].l;D[k].piek=Teken(H[i].c-H[i].o);D[k].piekUur=q+UurLonden(noen);}}
     if(vol==16)D[k].bereik=hoog-laag;
     for(int q=s;q<s+4;q++){ // New York 12:00-16:00
       const int i=D[k].uur[q];if(i<0){D[k].ny=false;break;}
       if(q==s)D[k].o=H[i].o;
-      D[k].c=H[i].c;D[k].h=MathMax(D[k].h,H[i].h);D[k].l=MathMin(D[k].l,H[i].l);
-    }
-  }
+      D[k].c=H[i].c;D[k].h=MathMax(D[k].h,H[i].h);D[k].l=MathMin(D[k].l,H[i].l);}}
   return n;}
 // Signaal van het Azie-deel op werkdag j, alleen met gegevens tot 02:00 UTC. false = geen signaal.
 bool Signaal(const Markt &g,const Dag &D[],const int j,Keus &k){
@@ -93,8 +107,7 @@ bool Signaal(const Markt &g,const Dag &D[],const int j,Keus &k){
   const double slot=g.H[D[j].uur[1]].c;const long t=g.H[D[j].uur[0]].t;const int a=Vind(g.M,m,t);
   for(int q=j-5;q<j;q++){ // sterke middagen in New York van de vorige vijf werkdagen
     const double v=D[q].c-D[q].o;const int d=Teken(v);if(!D[q].ny||d==0)continue;
-    if(MathAbs(v)/(D[q].h-D[q].l)>=0.5&&d*(slot-(D[q].h+D[q].l)/2)>0){if(sterk>0&&d!=vorige)eens=false;vorige=d;sterk++;}
-  }
+    if(MathAbs(v)/(D[q].h-D[q].l)>=0.5&&d*(slot-(D[q].h+D[q].l)/2)>0){if(sterk>0&&d!=vorige)eens=false;vorige=d;sterk++;}}
   const int una=sterk>=2&&eens?vorige:0;
   if(a+8>m)return false;
   for(int q=0;q<8;q++)if(g.M[a+q].t!=t+q*900)return false;
@@ -115,8 +128,7 @@ double Rit(const Kaars &M[],const int k,const int d,const double ver,long &klaar
     if(d*((d>0?M[j].h:M[j].l)+s-in)>=8*ver)return 8;
     R=d*(M[j].c-in)/ver;
     if(uur>=13&&R>=1&&d*(in-sl)>0)sl=in;
-    if(uur>=17||M[j].t-M[k].t>72000)return R;
-  }
+    if(uur>=17||M[j].t-M[k].t>72000)return R;}
   klaar=LONG_MAX;return R;}
 // Alle signaaldagen. De laatste 120 afgelopen proefritten beslissen: mee met het signaal, ertegenin of niets (verschil van meer dan 2R).
 int Keuzes(const Markt &g,Keus &A[]){
@@ -129,8 +141,7 @@ int Keuzes(const Markt &g,Keus &A[]){
     else continue;
     double v=0;int w=0;for(int q=z-1;q>=0&&w<120;q--)if(A[q].klaar<k.t){v+=A[q].mee-A[q].tegen;w++;}
     k.doe=w<60?0:v>2?k.kant:v<-2?-k.kant:0;
-    ArrayResize(A,z+1,500);A[z++]=k;
-  }
+    ArrayResize(A,z+1,500);A[z++]=k;}
   return z;}
 // Resultaatlijn: dezelfde drie onderdelen met vast risico over de hele geschiedenis. Gaf de lijn gisteren minstens het gemiddelde van 60 dagen, dan 1, anders 0.
 // Te weinig geschiedenis = -1. stand en gemiddeld zijn voor het scherm.
@@ -146,8 +157,7 @@ int Resultaatlijn(const Markt &L[],const long dagNu,double &stand,double &gemidd
     if(t/86400!=dag){ // nieuwe dag: rente en de stand van de lijn
       double v=0;
       for(int k=0;k<n;k++){const int m=P[k].deel/2;bal-=P[k].u*slot[m]*(m==0&&P[k].d<0?0.00005:rente[m])*(double)(t/86400-dag+(m==0&&Weekdag(t)==4?2:0));v+=P[k].u*(slot[m]-P[k].in)*P[k].d;}
-      dag=t/86400;ArrayResize(lijn,z+1,1000);lijn[z++]=MathMax(bal,bal+v);
-    }
+      dag=t/86400;ArrayResize(lijn,z+1,1000);lijn[z++]=MathMax(bal,bal+v);}
     for(int m=0;m<2;m++){
       raak[m]=i[m]<ArraySize(L[m].M)&&L[m].M[i[m]].t==t;if(!raak[m])continue;
       const Kaars b=L[m].M[i[m]];sp[m]=1.6*(m==0?MathMax(b.s,0.08):b.s);slot[m]=b.c;
@@ -157,16 +167,13 @@ int Resultaatlijn(const Markt &L[],const long dagNu,double &stand,double &gemidd
         if(px==0)continue;
         O[q].aan=false;const double r=O[q].d*(px-O[q].sl);if(r<=0)continue;
         ArrayResize(P,n+1,16);P[n].deel=q;P[n].d=O[q].d;P[n].n=0;P[n].t=t;P[n].in=px;P[n].sl=O[q].sl;P[n].doel=O[q].doel;P[n].u=bal*risico[q]/r;P[n].r=0;P[n].top=0;P[n].vorig=0;
-        bal-=P[n].u*px*com[m];n++;
-      }
-    }
+        bal-=P[n].u*px*com[m];n++;}}
     for(int k=n-1;k>=0;k--){ // stops en doelen
       const int m=P[k].deel/2,d=P[k].d;if(!raak[m])continue;
       const Kaars b=L[m].M[i[m]];double x=0;
       if(d>0?b.l<=P[k].sl:b.h+sp[m]>=P[k].sl)x=d>0?MathMin(P[k].sl,b.o)*0.99994:MathMax(P[k].sl,b.o+sp[m])*1.00006;
       else if(P[k].doel>0&&P[k].t!=t&&(d>0?b.h>P[k].doel:b.l+sp[m]<P[k].doel))x=P[k].doel;
-      if(x>0){bal+=P[k].u*(x-P[k].in)*d;P[k]=P[--n];}
-    }
+      if(x>0){bal+=P[k].u*(x-P[k].in)*d;P[k]=P[--n];}}
     double eq=bal,open=0; // plafond
     for(int k=0;k<n;k++){const int m=P[k].deel/2;const double px=slot[m]+(P[k].d<0?sp[m]:0);eq+=P[k].u*(px-P[k].in)*P[k].d;open+=P[k].u*MathMax(0,(px-P[k].sl)*P[k].d);}
     const double f=open>0?MathMax(0,eq*0.045/0.7/open):1;
@@ -181,32 +188,28 @@ int Resultaatlijn(const Markt &L[],const long dagNu,double &stand,double &gemidd
         if(P[k].deel/2!=m)continue;
         if(P[k].deel==q){P[k].sl=MathMax(P[k].sl,laag);aantal++;top=MathMax(top,P[k].in);continue;}
         if(P[k].r==0)P[k].r=MathAbs(P[k].in-P[k].sl);
-        if(AzieUur(P[k],b)){bal+=P[k].u*(b.c+(P[k].d<0?sp[m]:0)-P[k].in)*P[k].d;P[k]=P[--n];}
-      }
+        if(AzieUur(P[k],b)){bal+=P[k].u*(b.c+(P[k].d<0?sp[m]:0)-P[k].in)*P[k].d;P[k]=P[--n];}}
       O[q].aan=h[m]>=UREN[q]+5&&aantal<EENHEDEN[q];O[q].d=1;O[q].px=aantal>0?top+atr:hoog;O[q].sl=O[q].px-3*atr;O[q].doel=0;
       if(m==1)continue;
       const long u=Utc(b.t),d=u/86400;O[1].aan=false;while(a<nA&&A[a].d<d)a++;
-      if(u%86400/3600==1&&a<nA&&A[a].d==d&&A[a].doe!=0){O[1].aan=true;O[1].d=A[a].doe;O[1].sl=b.c-A[a].doe*A[a].ver;O[1].doel=b.c+A[a].doe*8*A[a].ver;}
-    }
-  }
+      if(u%86400/3600==1&&a<nA&&A[a].d==d&&A[a].doe!=0){O[1].aan=true;O[1].d=A[a].doe;O[1].sl=b.c-A[a].doe*A[a].ver;O[1].doel=b.c+A[a].doe*8*A[a].ver;}}}
   if(z<61)return -1;
   for(int q=z-60;q<z;q++)gemiddeld+=lijn[q]/60;
   stand=lijn[z-1];return stand>=gemiddeld?1:0;}
 //--- EINDE ZUIVER
-
 const int LOOPT=0,WACHT=1,GEHAALD=2,KWIJT=3,VULT=4; // VULT = doel van de challenge binnen, nog geen 4 handelsdagen
 struct Trade{long id;ulong ticket;int deel,d;long van,tot;double in,eerst,sl,doel,lots,uit,vast,net;bool open;}; // vast = geboekt resultaat, net = met de rente van een open trade erbij
 struct Live{string naam;Kaars H[];long uur;double hoog,laag,atr;};
 Live K[2];Trade T[];
 int fase=1,stadium=0,dagen=0,eigen=0,dicht=0,keusDoe=0,vorm=-1,boekingen=-1,fout[3]={0,0,0},mis=0;
 double start=0,vandaag=0,keusVer=0,filter=0.5;
-long begin=0,leesDag=-1,wachtTot=0,filterDag=-1,filterMin=-1,wachtNu=0,keusDag=-1,kwartier=0,laatsteStand=0,postTijd=0,pauze[2]={0,0},gedaan[3]={0,0,0},handelsdag=-1,Vorig[];
+long begin=0,leesDag=-1,wachtTot=0,filterDag=-1,filterMin=-1,wachtNu=0,keusDag=-1,kwartier=0,agendaTot=0,agendaPas=0,uitDag=-1,laatsteStand=0,postTijd=0,pauze[2]={0,0},gedaan[3]={0,0,0},handelsdag=-1,Vorig[],Cijfers[];
 bool verloren=false,heel=false,compleet=false,vreemd=false;
 string waarom="?",vorigeStand="",filterTekst="",post="";
 CTrade trade;
-
 bool Proefdraaien(){return MQLInfoInteger(MQL_TESTER)!=0;} // Strategietester: niets is echt
 bool Echt(){return ChallengeRekening>0;} // de stand voor een echte challenge bij FTMO
+bool Funded(){return FundedRekening>0;} // de stand voor na het slagen: tactiek 1.0
 string Getal(const double x,const int n=2){return DoubleToString(x,n);}
 void Meld(const string tekst){Print("TVW-Plus: ",tekst);if(Meldingen&&!Proefdraaien())post+=(post==""?"":" | ")+tekst;}
 // Berichten gebundeld naar de telefoon: MT5 staat er hoogstens 10 per minuut toe, van hoogstens 255 tekens.
@@ -228,37 +231,51 @@ string Waarom(){
   if(Echt()){
     if(StringFind(AccountInfoString(ACCOUNT_COMPANY)+" "+AccountInfoString(ACCOUNT_SERVER),"FTMO")<0)return "Dit is geen rekening van FTMO. Alleen daar mag de challenge-stand handelen.";
     if(ChallengeRekening!=AccountInfoInteger(ACCOUNT_LOGIN))return "Je bent ingelogd op een andere rekening dan bij ChallengeRekening staat.";
+  }else if(Funded()){
+    if(StringFind(AccountInfoString(ACCOUNT_COMPANY)+" "+AccountInfoString(ACCOUNT_SERVER),"FTMO")<0&&AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO)return "Dit is geen rekening van FTMO en geen demo. Daar mag de funded-stand niet handelen.";
+    if(FundedRekening!=AccountInfoInteger(ACCOUNT_LOGIN))return "Je bent ingelogd op een andere rekening dan bij FundedRekening staat.";
   }else if(DemoRekening==0)return "Alleen meekijken: vul bij DemoRekening het nummer van je demo in om te handelen.";
   else if(AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO)return "Dit is geen demorekening. Deze robot handelt nooit met echt geld.";
   else if(DemoRekening!=AccountInfoInteger(ACCOUNT_LOGIN))return "Je bent ingelogd op een andere rekening dan bij DemoRekening staat.";
   if(!TerminalInfoInteger(TERMINAL_CONNECTED))return "MT5 heeft geen verbinding met de broker.";
   if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED)||!MQLInfoInteger(MQL_TRADE_ALLOWED)||!AccountInfoInteger(ACCOUNT_TRADE_ALLOWED)||!AccountInfoInteger(ACCOUNT_TRADE_EXPERT))return "Algo Trading staat uit in MT5.";
   const long anders=(long)MathRound((double)((long)TimeTradeServer()-Server((long)TimeGMT()))/900.0);
-  return anders!=0?"De servertijd van deze broker wijkt "+Getal((double)anders/4)+" uur af van New York + 7. Daar is de tactiek niet op getest.":Alleen()?"":"TVW-Plus staat al op een andere grafiek. Alleen die ene handelt.";
-}
+  return anders!=0?"De servertijd van deze broker wijkt "+Getal((double)anders/4)+" uur af van New York + 7. Daar is de tactiek niet op getest.":Alleen()?"":"TVW-Plus staat al op een andere grafiek. Alleen die ene handelt.";}
 bool Vers(const int m,MqlTick &q){return SymbolInfoTick(K[m].naam,q)&&q.bid>0&&q.ask>=q.bid&&(long)TimeTradeServer()-(long)q.time<120;}
 int Haal(const string naam,const ENUM_TIMEFRAMES tf,const int aantal,Kaars &B[]){
   MqlRates r[];const int n=CopyRates(naam,tf,1,aantal,r);const double punt=SymbolInfoDouble(naam,SYMBOL_POINT);
   ArrayResize(B,MathMax(0,n));
   for(int i=0;i<n;i++){B[i].t=(long)r[i].time;B[i].o=r[i].open;B[i].h=r[i].high;B[i].l=r[i].low;B[i].c=r[i].close;B[i].s=r[i].spread*punt;}
   return n;}
+// Agenda van MT5: elk uur het grote dollarnieuws van de komende week. Lukt het lezen een paar dagen niet, dan gelden vaste tijden.
+void Agenda(const long nu){if(!Funded()||nu<agendaPas)return;
+  MqlCalendarValue w[];MqlCalendarEvent e;const int n=CalendarValueHistory(w,(datetime)(nu-600),(datetime)(nu+7*86400),"US");agendaPas=nu+(n>=5?3600:60);if(n<5)return;
+  int z=0;ArrayResize(Cijfers,0,32);for(int i=0;i<n;i++)if(!CalendarEventById(w[i].event_id,e)||GrootNieuws(e.event_code)){ArrayResize(Cijfers,z+1,32);Cijfers[z++]=(long)w[i].time;}
+  agendaTot=nu+5*86400;}
+// Funded: moet deze markt nu dicht zijn? Leeg = nee. Weekend en feestdagen, en goud van 5 minuten voor tot 3 minuten na groot dollarnieuws.
+string MoetDicht(const int m,const long nu){
+  const long d=nu/86400,s=nu%86400;const int w=Weekdag(nu);if(!Funded())return "";
+  if(m==1)return w==0||w==6||(w==5&&s>=84600)?"weekend":"";
+  if(s>=60*GoudTot(d))return w==0||w>=5?"weekend":"feestdag";
+  if(nu>=agendaTot)return Nieuwstijd(nu)?"kans op dollarnieuws":"";
+  for(int i=0;i<ArraySize(Cijfers);i++)if(nu>=Cijfers[i]-300&&nu<Cijfers[i]+180)return "dollarnieuws";
+  return "";}
 // Elk nieuw uur per markt de gesloten uurcandles en de niveaus.
 bool Koersen(){
   for(int m=0;m<2;m++){
     const long uur=(long)iTime(K[m].naam,PERIOD_H1,0);if(uur<=0)return false;
     if(uur==K[m].uur)continue;
     const int n=Haal(K[m].naam,PERIOD_H1,150,K[m].H);if(n<102||K[m].H[n-1].t>=uur)return false;
-    Niveaus(K[m].H,n-1,UREN[2*m],K[m].hoog,K[m].laag,K[m].atr);K[m].uur=uur;for(int q=2*m;q<2+m;q++)fout[q]=0;
-  }
+    Niveaus(K[m].H,n-1,UREN[2*m],K[m].hoog,K[m].laag,K[m].atr);K[m].uur=uur;for(int q=2*m;q<2+m;q++)fout[q]=0;}
   return true;}
 double Netto(const ulong q){return HistoryDealGetInteger(q,DEAL_TYPE)==DEAL_TYPE_CREDIT?0:HistoryDealGetDouble(q,DEAL_PROFIT)+HistoryDealGetDouble(q,DEAL_SWAP)+HistoryDealGetDouble(q,DEAL_COMMISSION)+HistoryDealGetDouble(q,DEAL_FEE);}
 int Welke(const long id){for(int i=ArraySize(T)-1;i>=0;i--)if(T[i].id==id)return i;return -1;}
-double Doel(){return start*(fase==2?1.05:1.10);}
+double Doel(){return Funded()?DBL_MAX:start*(fase==2?1.05:1.10);} // funded heeft geen winstdoel
 // Alles komt uit de rekening zelf: eigen trades, fase, startsaldo, handelsdagen en dagresultaat. Daarom is er na een herstart niets kwijt.
 bool Geschiedenis(const int n,const long nu){
   const double saldo=AccountInfoDouble(ACCOUNT_BALANCE);double loopt=saldo,lots=0;long dag=-1;handelsdag=-1;
   for(int i=0;i<n;i++)loopt-=Netto(HistoryDealGetTicket(i)); // saldo voor de eerste boeking: 0 als MT5 de hele geschiedenis heeft
-  heel=MathAbs(loopt)<1||nu-begin>600;
+  const bool klopt=MathAbs(loopt)<1;heel=klopt||nu-begin>600; // na een uitbetaling kan het saldo al lager zijn terwijl de boeking nog niet binnen is
   fase=BeginFase;start=StartSaldo;stadium=LOOPT;dagen=0;vandaag=0;verloren=false;ArrayResize(T,0,400);
   for(int i=0;i<n;i++){
     const ulong q=HistoryDealGetTicket(i);if(q==0)return false;
@@ -269,16 +286,15 @@ bool Geschiedenis(const int n,const long nu){
       if(stadium==WACHT&&t>=wachtTot){fase=2;start=loopt;stadium=LOOPT;dagen=0;}
       if(start<=0)start=loopt;
       if(pd!=handelsdag){handelsdag=pd;dagen++;}
-      k=Nieuw(id,(int)nummer,soort==DEAL_TYPE_BUY?1:-1,t,HistoryDealGetDouble(q,DEAL_SL));T[k].in=HistoryDealGetDouble(q,DEAL_PRICE);
-    }
-    if(soort==DEAL_TYPE_BALANCE&&Echt()&&start<=0)start=geld; // challenge: FTMO rekent vanaf het beginsaldo, ook als je eerst zelf handelde
-    if(soort==DEAL_TYPE_BALANCE&&stadium==LOOPT&&ArraySize(T)>0)start+=geld; // storten of opnemen tijdens een fase: start, doel en grens schuiven mee
+      k=Nieuw(id,(int)nummer,soort==DEAL_TYPE_BUY?1:-1,t,HistoryDealGetDouble(q,DEAL_SL));T[k].in=HistoryDealGetDouble(q,DEAL_PRICE);}
+    if(soort==DEAL_TYPE_BALANCE&&(Echt()||Funded())&&start<=0)start=geld; // challenge: FTMO rekent vanaf het beginsaldo, ook als je eerst zelf handelde
+    if(soort==DEAL_TYPE_BALANCE&&stadium==LOOPT&&ArraySize(T)>0){if(Funded())uitDag=pd;else start+=geld;} // funded: uitbetalen verandert de grens niet. Anders storten of opnemen tijdens een fase: start, doel en grens schuiven mee
     loopt+=geld;
     if(handel&&t>=(long)TelVanaf){if(pd!=dag){dag=pd;vandaag=0;}vandaag+=geld;}
     if(k<0)continue;
     T[k].vast+=geld;if(in){T[k].lots+=vol;lots+=vol;}else{T[k].uit+=vol;lots-=vol;T[k].tot=t;}
     if(stadium!=LOOPT&&stadium!=VULT)continue;
-    if(nummer==9||loopt<=start*0.9||vandaag<=-start*0.05)verloren=true;
+    if(nummer==9||(loopt<=start*0.9&&(klopt||!Funded()))||vandaag<=-start*0.05)verloren=true;
     if(lots>1e-9)continue;
     if(verloren)stadium=KWIJT;
     else if(Echt())stadium=loopt<Doel()+0.01?LOOPT:dagen<4?VULT:GEHAALD; // een fase, dan klaar
@@ -304,8 +320,7 @@ bool Lees(const long nu){
     if(nummer<0||nummer>2||(k<0&&van<(long)TelVanaf)){vreemd=true;continue;}
     if(k<0){k=Nieuw(id,(int)nummer,PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY?1:-1,van,PositionGetDouble(POSITION_SL));compleet=false;} // net geopend, nog niet in de geschiedenis
     T[k].ticket=q;T[k].open=true;T[k].in=PositionGetDouble(POSITION_PRICE_OPEN);T[k].sl=PositionGetDouble(POSITION_SL);T[k].doel=PositionGetDouble(POSITION_TP);T[k].lots=PositionGetDouble(POSITION_VOLUME);
-    T[k].net+=PositionGetDouble(POSITION_SWAP);eigen++;
-  }
+    T[k].net+=PositionGetDouble(POSITION_SWAP);eigen++;}
   for(int i=0;i<ArraySize(T);i++)if(!T[i].open&&T[i].uit<T[i].lots-1e-9)compleet=false; // net gesloten, nog niet in de geschiedenis
   if(stadium==LOOPT&&eigen==0&&compleet&&AccountInfoDouble(ACCOUNT_BALANCE)<=start*0.9)stadium=KWIJT;
   return true;}
@@ -319,13 +334,11 @@ double Idee(const int m,const int d,const long nu){
     if(T[i].deel/2!=m||T[i].d!=d)continue;
     if(!open&&tot+3600<=T[i].van)som=0;
     som+=T[i].net;
-    if(T[i].open){const double w=T[i].sl>0?Waarde(m,d,T[i].lots,T[i].in,T[i].sl):EMPTY_VALUE;if(w==EMPTY_VALUE)return -start;som+=w;open=true;}else tot=MathMax(tot,T[i].tot);
-  }
+    if(T[i].open){const double w=T[i].sl>0?Waarde(m,d,T[i].lots,T[i].in,T[i].sl):EMPTY_VALUE;if(w==EMPTY_VALUE)return -start;som+=w;open=true;}else tot=MathMax(tot,T[i].tot);}
   return open||tot+3600>nu?som:0;}
 void Klaarzetten(const int nummer,const int m){
   const string s=K[m].naam;const double punt=SymbolInfoDouble(s,SYMBOL_POINT);
-  trade.SetExpertMagicNumber(Magic+nummer);trade.SetTypeFillingBySymbol(s);trade.SetDeviationInPoints(punt>0?(ulong)MathRound(0.0005*SymbolInfoDouble(s,SYMBOL_BID)/punt):0);
-}
+  trade.SetExpertMagicNumber(Magic+nummer);trade.SetTypeFillingBySymbol(s);trade.SetDeviationInPoints(punt>0?(ulong)MathRound(0.0005*SymbolInfoDouble(s,SYMBOL_BID)/punt):0);}
 bool Gelukt(const bool verstuurd,const string wat){
   const uint code=trade.ResultRetcode();if(verstuurd&&(code==TRADE_RETCODE_DONE||code==TRADE_RETCODE_DONE_PARTIAL||code==TRADE_RETCODE_PLACED)){mis=0;return true;}
   mis++;Print("TVW-Plus: ",wat," niet gelukt: ",code," ",trade.ResultRetcodeDescription());return false;}
@@ -333,8 +346,7 @@ int Straks(){return mis>10?60:5;} // blijft het misgaan, dan hoogstens een pogin
 void Sluit(const int i,const int nummer,const string reden){
   const int m=T[i].deel/2;const long nu=(long)TimeTradeServer();MqlTick q;if(nu<pauze[m]||!Vers(m,q))return;
   Klaarzetten(nummer,m);
-  if(Gelukt(trade.PositionClose(T[i].ticket),NAAM[T[i].deel]+" sluiten"))Print("TVW-Plus: ",NAAM[T[i].deel]," gesloten, ",reden);else pauze[m]=nu+Straks();
-}
+  if(Gelukt(trade.PositionClose(T[i].ticket),NAAM[T[i].deel]+" sluiten"))Print("TVW-Plus: ",NAAM[T[i].deel]," gesloten, ",reden);else pauze[m]=nu+Straks();}
 // Stop alleen strakker zetten. Staat de koers er al voorbij, dan gaat de trade dicht.
 void Schuif(const int i,double sl,const string reden){
   const int m=T[i].deel/2,d=T[i].d;const string s=K[m].naam;const long nu=(long)TimeTradeServer();MqlTick q;
@@ -345,8 +357,7 @@ void Schuif(const int i,double sl,const string reden){
   if(ver<=0){Sluit(i,T[i].deel,"de koers staat al voorbij de nieuwe stop");return;}
   if(ver<=SymbolInfoInteger(s,SYMBOL_TRADE_STOPS_LEVEL)*SymbolInfoDouble(s,SYMBOL_POINT))return;
   Klaarzetten(T[i].deel,m);
-  if(Gelukt(trade.PositionModify(T[i].ticket,sl,T[i].doel),"stop van "+NAAM[T[i].deel]+" verzetten")){Print("TVW-Plus: stop van ",NAAM[T[i].deel]," naar ",sl," (",reden,")");T[i].sl=sl;}else pauze[m]=nu+Straks();
-}
+  if(Gelukt(trade.PositionModify(T[i].ticket,sl,T[i].doel),"stop van "+NAAM[T[i].deel]+" verzetten")){Print("TVW-Plus: stop van ",NAAM[T[i].deel]," naar ",sl," (",reden,")");T[i].sl=sl;}else pauze[m]=nu+Straks();}
 // Alles wat nog tot de stops open staat, samen hoogstens 4,5% van het vermogen. Daarboven gaan alle stops evenveel strakker.
 void Plafond(){
   double open=0,px[];ArrayResize(px,ArraySize(T));
@@ -354,10 +365,9 @@ void Plafond(){
     MqlTick q;px[i]=0;if(!T[i].open||T[i].sl<=0||!SymbolInfoTick(K[T[i].deel/2].naam,q))continue;
     const double p=T[i].d>0?q.bid:q.ask;if((p-T[i].sl)*T[i].d<=0)continue;
     const double w=Waarde(T[i].deel/2,T[i].d,T[i].lots,T[i].sl,p);if(w==EMPTY_VALUE)return;
-    px[i]=p;open+=w;
-  }
-  const double top=0.045*AccountInfoDouble(ACCOUNT_EQUITY);
-  if(open>top)for(int i=0;i<ArraySize(T);i++)if(px[i]>0)Schuif(i,px[i]-(px[i]-T[i].sl)*top/open,"plafond van 4,5%");}
+    px[i]=p;open+=w;}
+  const double top=0.045*AccountInfoDouble(ACCOUNT_EQUITY)*(Funded()?Rem():1);
+  if(open>top)for(int i=0;i<ArraySize(T);i++)if(px[i]>0)Schuif(i,px[i]-(px[i]-T[i].sl)*top/open,"plafond op het open risico");}
 // Na elk vol uur: trend naar het laagste punt van 24 uur, Azie volgens AzieUur. Trades van dit uur blijven nog staan.
 void Beheer(){
   for(int i=0;i<ArraySize(T);i++){
@@ -370,19 +380,18 @@ void Beheer(){
 void Open(const int deel,const int d,const MqlTick &q,double stop,double doel,const string wat,const long nu){
   const int m=deel/2;const string s=K[m].naam;const double prijs=d>0?q.ask:q.bid,ver=(prijs-stop)*d,saldo=AccountInfoDouble(ACCOUNT_BALANCE);
   const double tick=SymbolInfoDouble(s,SYMBOL_TRADE_TICK_SIZE),stap=SymbolInfoDouble(s,SYMBOL_VOLUME_STEP);const int cijfers=(int)SymbolInfoInteger(s,SYMBOL_DIGITS);
-  if(nu<pauze[m]||fout[deel]>=3||tick<=0||stap<=0||ver<=0||q.ask-q.bid>0.15*ver)return; // spread hoogstens 15% van de stopafstand
+  if(MoetDicht(m,nu)!=""||nu<pauze[m]||fout[deel]>=3||tick<=0||stap<=0||ver<=0||q.ask-q.bid>0.15*ver)return; // spread hoogstens 15% van de stopafstand
   stop=NormalizeDouble(MathRound(stop/tick)*tick,cijfers);doel=NormalizeDouble(MathRound(doel/tick)*tick,cijfers);
   // Risico: gewicht x rem x filter, hoogstens 0,90%, en per idee samen hoogstens 2% van het startsaldo. Blijft er minder dan een kwart over, dan geen trade.
-  const double per=-Waarde(m,d,stap,prijs,stop),ruimte=start*0.02+Idee(m,d,nu),wens=MathMin(0.9,GEWICHT[deel]*Rem()*filter)/100*saldo;
+  const double per=-Waarde(m,d,stap,prijs,stop),ruimte=start*0.02+Idee(m,d,nu),wens=MathMin(0.9,GEWICHT[deel]*Rem()*filter*(Funded()?KLEINER:1))/100*saldo;
   if(per<=0||ruimte<wens*0.25)return;
   const double wil=MathMin(wens,ruimte),top=MathMin(0.009*saldo,ruimte);double n=MathMin(MathFloor(wil/per+0.5),MathFloor(top/per+1e-9));
-  if(n<1&&per<=top&&wil>=0.25*per)n=1;
+  if(n<1&&per<=top&&wil>=(Funded()?0.5:0.25)*per)n=1;
   const double lots=NormalizeDouble(MathMin(n*stap,SymbolInfoDouble(s,SYMBOL_VOLUME_MAX)),8);if(n<1||lots<SymbolInfoDouble(s,SYMBOL_VOLUME_MIN)-1e-9)return;
   const string tekst=wat+": "+(d>0?"koop ":"verkoop ")+Getal(lots)+" "+s+" op "+Getal(prijs,cijfers)+", stop "+Getal(stop,cijfers)+", risico "+Getal(lots/stap*per/saldo*100)+"%";
   if(waarom!=""){Print("TVW-Plus (alleen meekijken): ",tekst);gedaan[deel]=K[m].uur;return;}
   Klaarzetten(deel,m);
-  if(Gelukt(d>0?trade.Buy(lots,s,prijs,stop,doel,"TVW+ "+wat):trade.Sell(lots,s,prijs,stop,doel,"TVW+ "+wat),tekst)){gedaan[deel]=K[m].uur;pauze[m]=nu+2;Meld(tekst);Lees(nu);}else{fout[deel]++;pauze[m]=nu+Straks();}
-}
+  if(Gelukt(d>0?trade.Buy(lots,s,prijs,stop,doel,"TVW+ "+wat):trade.Sell(lots,s,prijs,stop,doel,"TVW+ "+wat),tekst)){gedaan[deel]=K[m].uur;pauze[m]=nu+2;Meld(tekst);Lees(nu);}else{fout[deel]++;pauze[m]=nu+Straks();}}
 // Goudtrend en bitcointrend: koop als de koers het hoogste punt van N uur raakt, en bij elke ATR48 boven de hoogste instap een eenheid erbij.
 // Zoals getest: het niveau ligt een uur vast, hoogstens een koop per uur, en geen koop in het uur waarin de laatste trade dichtging.
 void Trend(const int deel,const long nu){
@@ -390,8 +399,7 @@ void Trend(const int deel,const long nu){
   for(int i=0;i<ArraySize(T);i++){
     if(T[i].deel!=deel)continue;
     if(T[i].van>=K[m].uur)return;
-    if(T[i].open||T[i].tot>=K[m].uur){n++;hoogste=MathMax(hoogste,T[i].in);if(T[i].open)open++;}
-  }
+    if(T[i].open||T[i].tot>=K[m].uur){n++;hoogste=MathMax(hoogste,T[i].in);if(T[i].open)open++;}}
   const double niveau=n>0?hoogste+K[m].atr:K[m].hoog;
   if(n>=EENHEDEN[deel]||(n>0&&open==0)||q.ask<niveau)return;
   Open(deel,1,q,niveau-3*K[m].atr,0,NAAM[deel]+" "+IntegerToString(n+1)+" van "+IntegerToString(EENHEDEN[deel]),nu);}
@@ -402,13 +410,11 @@ void Vul(const long nu){
   if(waarom!=""||eigen>0||PraagDag(nu)==handelsdag||uur<8||uur>=16||nu<pauze[0]||!Vers(0,q))return;
   const double lots=SymbolInfoDouble(s,SYMBOL_VOLUME_MIN),per=-Waarde(0,1,lots,q.ask,q.ask-1),ver=per>0?0.0002*start/per:0;if(q.ask-q.bid>0.5*ver)return;
   Klaarzetten(1,0);
-  if(Gelukt(trade.Buy(lots,s,q.ask,NormalizeDouble(q.ask-ver,(int)SymbolInfoInteger(s,SYMBOL_DIGITS)),0,"TVW+ handelsdag"),"kleine trade voor een handelsdag")){pauze[0]=nu+2;Meld("kleine trade voor handelsdag "+IntegerToString(dagen+1)+" van 4");Lees(nu);}else pauze[0]=nu+60;
-}
+  if(Gelukt(trade.Buy(lots,s,q.ask,NormalizeDouble(q.ask-ver,(int)SymbolInfoInteger(s,SYMBOL_DIGITS)),0,"TVW+ handelsdag"),"kleine trade voor een handelsdag")){pauze[0]=nu+2;Meld("kleine trade voor handelsdag "+IntegerToString(dagen+1)+" van 4");Lees(nu);}else pauze[0]=nu+60;}
 // Lange geschiedenis: 7000 uur- en 28000 kwartiercandles van goud, 3000 en 12000 van bitcoin.
 void Lang(Markt &L[],const int markten){
   ArrayResize(L,2);
-  for(int m=0;m<markten;m++){Haal(K[m].naam,PERIOD_H1,m==0?7000:3000,L[m].H);Haal(K[m].naam,PERIOD_M15,m==0?28000:12000,L[m].M);}
-}
+  for(int m=0;m<markten;m++){Haal(K[m].naam,PERIOD_H1,m==0?7000:3000,L[m].H);Haal(K[m].naam,PERIOD_M15,m==0?28000:12000,L[m].M);}}
 // Azie: op werkdagen tussen 02:00 en 02:15 UTC een trade in goud, mee met het signaal van de nacht of ertegenin.
 void Azie(const long nu){
   const long u=Utc(nu),d=u/86400,minuut=u%86400/60;MqlTick q;
@@ -418,47 +424,42 @@ void Azie(const long nu){
     Lang(L,1);const int m=ArraySize(L[0].M);
     if(ArraySize(L[0].H)<1500||m==0||L[0].M[m-1].t!=K[0].uur-900){pauze[0]=nu+5;return;} // MT5 haalt de geschiedenis nog op
     const int n=Keuzes(L[0],A);keusDag=d;keusDoe=n>0&&A[n-1].d==d?A[n-1].doe:0;keusVer=n>0?A[n-1].ver:0;
-    Print("TVW-Plus: Azie vandaag ",keusDoe>0?"kopen":keusDoe<0?"verkopen":"niets",", ",n," signaaldagen bekeken");
-  }
+    Print("TVW-Plus: Azie vandaag ",keusDoe>0?"kopen":keusDoe<0?"verkopen":"niets",", ",n," signaaldagen bekeken");}
   for(int i=0;i<ArraySize(T);i++)if(T[i].deel==1&&(T[i].open||T[i].van>=K[0].uur))return;
   if(keusDoe!=0)Open(1,keusDoe,q,q.bid-keusDoe*keusVer,q.bid+8*keusDoe*keusVer,"Azie",nu);}
 void Filter(const long nu){
   Markt L[];double stand=0,gemiddeld=0;Lang(L,2);vorm=Resultaatlijn(L,nu/86400,stand,gemiddeld);filter=vorm==1?1:0.5;filterDag=nu/86400;filterMin=nu/60;
   const string tekst="filter x"+Getal(filter,1)+(vorm<0?", nog te weinig geschiedenis van goud en bitcoin (hij probeert het elke minuut opnieuw)":", resultaatlijn "+Getal(stand)+" tegen gemiddeld "+Getal(gemiddeld));
   if(tekst!=filterTekst){filterTekst=tekst;Print("TVW-Plus: ",tekst);}}
-string Stand(){
-  const double saldo=AccountInfoDouble(ACCOUNT_BALANCE);
+string Stand(){const double saldo=AccountInfoDouble(ACCOUNT_BALANCE);
+  if(Funded())return stadium==KWIJT?"De funded rekening is verloren (begonnen met "+Getal(start)+"). De robot opent niets meer.":"Funded met tactiek 1.0, begonnen met "+Getal(start)+", grens "+Getal(start*0.9);
   if(Echt()&&stadium==VULT)return "Doel van fase "+IntegerToString(fase)+" binnen, saldo "+Getal(saldo)+". Nu nog "+IntegerToString(4-dagen)+" handelsdagen: elke dag een heel kleine trade.";
   if(Echt()&&stadium==GEHAALD)return "FASE "+IntegerToString(fase)+" GEHAALD, saldo "+Getal(saldo)+". De robot opent hier niets meer. "+(fase==1?"Krijg je de rekening voor fase 2, zet hem daar neer met BeginFase 2.":"Wacht op bericht van FTMO.");
   return stadium==GEHAALD?"Gehaald! Het doel van fase 2 is binnen. De robot opent niets meer.":
     stadium==KWIJT?"De challenge is verloren (begonnen met "+Getal(start)+"). De robot opent niets meer."+(Echt()?"":" Opnieuw beginnen kan met TelVanaf."):
     stadium==WACHT?"Fase 1 gehaald met saldo "+Getal(saldo)+". Fase 2 begint "+TimeToString((datetime)wachtTot)+" (servertijd).":
-    "Fase "+IntegerToString(fase)+", start "+Getal(start)+", doel "+Getal(Doel())+", grens "+Getal(start*0.9);
-}
+    "Fase "+IntegerToString(fase)+", start "+Getal(start)+", doel "+Getal(Doel())+", grens "+Getal(start*0.9);}
 void Ronde(){
-  const long nu=(long)TimeTradeServer();Verstuur(nu);
-  if(!Koersen()||!Lees(nu)){if(nu!=wachtNu){wachtNu=nu;Comment("TVW-Plus 1.10: wacht op MT5. De koersen of de handelsgeschiedenis zijn nog niet binnen.");}return;}
+  const long nu=(long)TimeTradeServer();Verstuur(nu);Agenda(nu);
+  if(!Koersen()||!Lees(nu)){if(nu!=wachtNu){wachtNu=nu;Comment("TVW-Plus 1.20: wacht op MT5. De koersen of de handelsgeschiedenis zijn nog niet binnen.");}return;}
   if(nu/86400!=filterDag||(vorm<0&&nu/60!=filterMin))Filter(nu);
   const string nee=Waarom(),stand=nu==laatsteStand?vorigeStand:Stand();const double vermogen=AccountInfoDouble(ACCOUNT_EQUITY),saldo=AccountInfoDouble(ACCOUNT_BALANCE);
-  if(nee!=waarom){waarom=nee;Print("TVW-Plus: ",nee==""?(Echt()?"handelt op deze challenge":"handelt op deze demo"):nee);}
+  if(nee!=waarom){waarom=nee;Print("TVW-Plus: ",nee==""?(Echt()?"handelt op deze challenge":Funded()?"handelt op deze funded rekening":"handelt op deze demo"):nee);}
   if(compleet){
     if(stand!=vorigeStand){vorigeStand=stand;Meld(stand);}
     for(int i=0;i<ArraySize(Vorig);i++){const int k=Welke(Vorig[i]);if(k>=0&&!T[k].open)Meld(NAAM[T[k].deel]+" dicht: "+Getal(T[k].net)+", saldo "+Getal(saldo));}
-    ArrayResize(Vorig,0,16);for(int i=0;i<ArraySize(T);i++)if(T[i].open){const int z=ArraySize(Vorig);ArrayResize(Vorig,z+1,16);Vorig[z]=T[i].id;}
-  }
+    ArrayResize(Vorig,0,16);for(int i=0;i<ArraySize(T);i++)if(T[i].open){const int z=ArraySize(Vorig);ArrayResize(Vorig,z+1,16);Vorig[z]=T[i].id;}}
   if(eigen==0)dicht=0;
   else if(dicht==0){
     dicht=verloren||vermogen<=start*0.9||vandaag+vermogen-saldo<=-start*0.05?9:stadium==LOOPT&&vermogen>=Doel()+0.001*start?8:0; // 0,1% boven het doel, zodat de kosten van het sluiten eraf kunnen
-    if(dicht>0)Meld((dicht==9?"verliesgrens":"doel van fase "+IntegerToString(fase))+" geraakt bij vermogen "+Getal(vermogen)+", alles gaat dicht");
-  }
+    if(dicht>0)Meld((dicht==9?"verliesgrens":"doel van fase "+IntegerToString(fase))+" geraakt bij vermogen "+Getal(vermogen)+", alles gaat dicht");}
   if(waarom==""){
     if(dicht>0)for(int i=0;i<ArraySize(T);i++)if(T[i].open)Sluit(i,dicht,dicht==9?"verliesgrens":"doel gehaald");
-    if(dicht==0){if(nu/900!=kwartier){kwartier=nu/900;Plafond();}Beheer();}
-  }
+    if(dicht==0&&Funded())for(int i=0;i<ArraySize(T);i++)if(T[i].open&&MoetDicht(T[i].deel/2,nu)!="")Sluit(i,T[i].deel,MoetDicht(T[i].deel/2,nu));
+    if(dicht==0){if(nu/900!=kwartier){kwartier=nu/900;Plafond();}Beheer();}}
   if(dicht==0&&stadium==LOOPT&&compleet&&!vreemd&&(vorm>=0||nu-begin>600)){Trend(0,nu);Azie(nu);Trend(2,nu);}
   if(dicht==0&&stadium==VULT&&compleet&&!vreemd)Vul(nu);
-  Paneel(nu);
-}
+  Paneel(nu);}
 void Paneel(const long nu){
   if(nu==laatsteStand)return;
   const bool ochtend=laatsteStand>0&&PraagDag(nu-8*3600)!=PraagDag(laatsteStand-8*3600);laatsteStand=nu;
@@ -467,14 +468,16 @@ void Paneel(const long nu){
   const string kort="vermogen "+Getal(vermogen)+" ("+Getal((vermogen/start-1)*100)+"%), vandaag "+Getal((vandaag+vermogen-saldo)/start*100)+"%, open trades "+IntegerToString(eigen)+", handelsdagen "+IntegerToString(dagen);
   // Advies uit ronde 130: een nieuwe challenge haalt het doel dan vaker dan deze. De robot zelf handelt gewoon door.
   const long loopt=ArraySize(T)>0?PraagDag(nu)-PraagDag(T[0].van):0;
-  const string nieuw=NieuweNa>0&&loopt>=NieuweNa&&fase==1&&stadium==LOOPT&&vermogen<start?"TIJD VOOR EEN NIEUWE CHALLENGE: fase 1 loopt "+IntegerToString(loopt)+" dagen en staat onder de start":"";
+  const string nieuw=!Funded()&&NieuweNa>0&&loopt>=NieuweNa&&fase==1&&stadium==LOOPT&&vermogen<start?"TIJD VOOR EEN NIEUWE CHALLENGE: fase 1 loopt "+IntegerToString(loopt)+" dagen en staat onder de start":"";
   MqlTick g,b;const bool goud=SymbolInfoTick(K[0].naam,g),btc=SymbolInfoTick(K[1].naam,b);
-  if(ochtend)Meld("goedemorgen. "+waarom+(waarom==""?"":" ")+(nieuw==""?vorigeStand:nieuw)+", "+kort+(btc&&nu-(long)b.time<3600?"":". Let op: al een uur geen koers van bitcoin")); // elke ochtend om 8 uur een teken van leven
-  Comment("TVW-Plus 1.10 (tactiek 1.3 Plus)\n",waarom==""?(Echt()?"Handelt op challenge ":"Handelt op demo ")+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)):waarom,"\n",vorigeStand,nieuw==""?"":"\n"+nieuw,"\nNu: ",kort,"\nRisico: rem x",Getal(Rem()),", ",filterTekst,
+  // Funded: wat er nu dicht moet blijven, en op zaterdagochtend of er iets uit te betalen valt (vanaf 14 dagen na de eerste trade of de vorige keer).
+  const string g0=MoetDicht(0,nu),let=(g0==""?"goud mag":"goud dicht ("+g0+")")+(nu<agendaTot?", nieuwsagenda gelezen":", nieuwsagenda niet gelezen: goud gaat op vaste tijden dicht");
+  const double over=saldo-start*UITBUFFER;const bool uit=Funded()&&Weekdag(nu)==6&&ArraySize(T)>0&&eigen==0&&PraagDag(nu)-(uitDag>=0?uitDag:PraagDag(T[0].van))>=14&&over>=0.005*start;
+  if(ochtend)Meld("goedemorgen. "+(uit?"UITBETALEN KAN: "+Getal(over)+" boven je buffer, alles staat dicht tot maandag. ":"")+(Funded()&&nu>=agendaTot?"Let op: "+let+". ":"")+waarom+(waarom==""?"":" ")+(nieuw==""?vorigeStand:nieuw)+", "+kort+(btc&&nu-(long)b.time<3600?"":". Let op: al een uur geen koers van bitcoin")); // elke ochtend om 8 uur een teken van leven
+  Comment(Funded()?"TVW-Plus 1.20 (tactiek 1.0, funded)\n":"TVW-Plus 1.20 (tactiek 1.3 Plus)\n",waarom==""?(Echt()?"Handelt op challenge ":Funded()?"Handelt op funded rekening ":"Handelt op demo ")+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)):waarom,"\n",vorigeStand,nieuw==""?"":"\n"+nieuw,"\nNu: ",kort,"\nRisico: rem x",Getal(Rem()),", ",filterTekst,Funded()?"\n"+let:"",
     "\nGoud: laatste koers ",goud?TimeToString(g.time):"geen",", hoogste punt van 48 uur ",Getal(K[0].hoog),", uurbeweging ",Getal(K[0].atr),
     "\nBitcoin: laatste koers ",btc?TimeToString(b.time):"geen",", hoogste punt van 96 uur ",Getal(K[1].hoog),", uurbeweging ",Getal(K[1].atr),
-    vreemd?"\nEr staat een trade of order van iets anders op deze rekening. Zolang die er is opent de robot niets nieuws.":"",compleet?"":"\nMT5 haalt de handelsgeschiedenis nog op.");
-}
+    vreemd?"\nEr staat een trade of order van iets anders op deze rekening. Zolang die er is opent de robot niets nieuws.":"",compleet?"":"\nMT5 haalt de handelsgeschiedenis nog op.");}
 bool Kies(const string naam){return naam!=""&&SymbolSelect(naam,true)&&SymbolInfoInteger(naam,SYMBOL_TRADE_MODE)!=SYMBOL_TRADE_MODE_DISABLED;}
 string Zoek(const string zelf,const string basis){ // sommige brokers zetten iets achter de naam, zoals XAUUSD+ of XAUUSD.r
   if(zelf!="")return Kies(zelf)?zelf:"";
@@ -482,17 +485,15 @@ string Zoek(const string zelf,const string basis){ // sommige brokers zetten iet
   if(Kies(basis))return basis;
   for(int i=0;i<SymbolsTotal(false);i++){
     const string s=SymbolName(i,false);const ushort na=StringLen(s)>StringLen(basis)?StringGetCharacter(s,StringLen(basis)):'0';
-    if(StringFind(s,basis)==0&&(na<'0'||na>'9')&&(na<'A'||na>'Z')&&Kies(s))return s;
-  }
-  return "";
-}
+    if(StringFind(s,basis)==0&&(na<'0'||na>'9')&&(na<'A'||na>'Z')&&Kies(s))return s;}
+  return "";}
 int OnInit(){
-  if(BeginFase<1||BeginFase>2||StartSaldo<0||DemoRekening<0){Print("TVW-Plus: kies fase 1 of 2 en geen negatieve bedragen");return INIT_PARAMETERS_INCORRECT;}
+  if(BeginFase<1||BeginFase>2||StartSaldo<0||DemoRekening<0||FundedRekening<0){Print("TVW-Plus: kies fase 1 of 2 en geen negatieve bedragen");return INIT_PARAMETERS_INCORRECT;}
   if(ChallengeRekening<0||(Echt()&&(DemoRekening>0||TelVanaf>0))){Print("TVW-Plus: bij ChallengeRekening blijven DemoRekening en TelVanaf leeg (0)");return INIT_PARAMETERS_INCORRECT;}
+  if(Funded()&&(Echt()||DemoRekening>0||TelVanaf>0)){Print("TVW-Plus: bij FundedRekening blijven DemoRekening, ChallengeRekening en TelVanaf leeg (0)");return INIT_PARAMETERS_INCORRECT;}
   K[0].naam=Zoek(GoudNaam,"XAUUSD");K[1].naam=Zoek(BitcoinNaam,"BTCUSD");K[0].uur=0;K[1].uur=0;
   if(K[0].naam==""||K[1].naam==""){Print("TVW-Plus: ",K[0].naam==""?"goud":"bitcoin"," niet gevonden bij deze broker. Vul de naam zelf in.");return INIT_PARAMETERS_INCORRECT;}
   begin=(long)TimeTradeServer();kwartier=begin/900;if(!EventSetTimer(1))return INIT_FAILED;
-  Print("TVW-Plus 1.10: goud = ",K[0].naam,", bitcoin = ",K[1].naam);return INIT_SUCCEEDED;
-}
+  Print("TVW-Plus 1.20: goud = ",K[0].naam,", bitcoin = ",K[1].naam);return INIT_SUCCEEDED;}
 void OnDeinit(const int reden){EventKillTimer();Comment("");}
 void OnTick(){Ronde();} void OnTimer(){Ronde();}
