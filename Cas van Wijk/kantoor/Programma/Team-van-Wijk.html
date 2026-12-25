@@ -9984,11 +9984,18 @@ const tvwSnelParts=[tvwSnelAzie,tvwSnelGoud,tvwSnelBtc], tvwIsSnel=x=>x===tvwSne
 const tvwPlusPack="1.3 Plus: goud trend + Azië-signaal + BTC-trend op 1,25 keer risico + rem + resultaatlijn-filter · alleen demo";
 const tvwPlusGoud="1.3 Plus goud-trend: 48-uurs uitbraak (long)", tvwPlusAzie="1.3 Plus goud-Azië: signaal 02:00 UTC (adaptief)", tvwPlusBtc="1.3 Plus BTC-trend: 96-uurs uitbraak (long)";
 const tvwPlusParts=[tvwPlusAzie,tvwPlusGoud,tvwPlusBtc], tvwIsPlus=x=>x===tvwPlusPack||tvwPlusParts.includes(x);
+// V27.53: de twee hoofdkeuzes. Challenge halen = 1.3 Plus zonder rem in fase 2 (onderzoek ronde 137, H8). Funded houden = tactiek 1.0 (0,48 × 1.3 Plus) met rem en filter,
+// dicht in het weekend, op feestdagen en rond groot dollarnieuws (ronde 136, zoals TVW-Plus 1.20). MT5 noemt een FTMO-challenge en een funded-rekening ook demo.
+const tvwHaalPack="Challenge halen: 1.3 Plus zonder rem in fase 2 · alleen demo of FTMO", tvwHoudPack="Funded houden: 1.0 met filter, dicht in het weekend en rond nieuws · alleen demo of FTMO";
+const tvwHaalGoud="Challenge halen goud-trend: 48-uurs uitbraak (long)", tvwHaalAzie="Challenge halen goud-Azië: signaal 02:00 UTC (adaptief)", tvwHaalBtc="Challenge halen BTC-trend: 96-uurs uitbraak (long)";
+const tvwHoudGoud="Funded houden goud-trend: 48-uurs uitbraak (long)", tvwHoudAzie="Funded houden goud-Azië: signaal 02:00 UTC (adaptief)", tvwHoudBtc="Funded houden BTC-trend: 96-uurs uitbraak (long)";
+const tvwHaalParts=[tvwHaalAzie,tvwHaalGoud,tvwHaalBtc], tvwIsHaal=x=>x===tvwHaalPack||tvwHaalParts.includes(x);
+const tvwHoudParts=[tvwHoudAzie,tvwHoudGoud,tvwHoudBtc], tvwIsHoud=x=>x===tvwHoudPack||tvwHoudParts.includes(x), tvwHoudRisk=.48;
 // Tactieken met een eigen ronde in snel.js.
-const tvwRondeParts=[...tvwSnelParts,...tvwPlusParts];
+const tvwRondeParts=[...tvwSnelParts,...tvwPlusParts,...tvwHaalParts,...tvwHoudParts];
 let tvwSnelRondes={};
-let tvwFundMode="funded", tvwFundGoalHit=false, tvwFundFilter=false, tvwFundPhaseRisk=false, tvwFundRust=false, tvwFundSnel=false, tvwFundPlus=false;
-const tvwFundRonde=()=>tvwFundSnel||tvwFundPlus;
+let tvwFundMode="funded", tvwFundGoalHit=false, tvwFundFilter=false, tvwFundPhaseRisk=false, tvwFundRust=false, tvwFundSnel=false, tvwFundPlus=false, tvwFundHaal=false, tvwFundHoud=false;
+const tvwFundRonde=()=>tvwFundSnel||tvwFundPlus||tvwFundHaal||tvwFundHoud;
 const tvwFundTrend="Funded goud-trend: 48-uurs uitbraak (long)";
 const tvwFundAsia="Funded goud-Azië: signaal 02:00 UTC (adaptief)";
 const tvwFundBtc="Funded BTC-trend: 96-uurs uitbraak (long)";
@@ -10060,12 +10067,12 @@ function tvwNewsPanel(){
     node("div",{class:"tvw-toolbar"},tvwButton(tvwNewsBusy?"Bezig…":"Nu controleren",()=>tvwNewsCheck(true)),
       tvwButton("Logboek kopiëren",async()=>{await navigator.clipboard.writeText(JSON.stringify(tvwWacht.log,null,1));toast("Logboek gekopieerd.");})));
 }
-const tvwFundRiskNow=()=>(tvwFundMode==="challenge"?(tvwFundRust||tvwFundRonde()?1:tvwFundPhaseRisk?tvwChalPhaseRisk():tvwChalRisk)*(tvwFundFilter?tvwShadowNow():1):tvwFundRisk)*tvwNewsFactor();
+const tvwFundRiskNow=()=>(tvwFundMode==="challenge"?(tvwFundHoud?tvwHoudRisk:tvwFundRust||tvwFundRonde()?1:tvwFundPhaseRisk?tvwChalPhaseRisk():tvwChalRisk)*(tvwFundFilter?tvwShadowNow():1):tvwFundRisk)*tvwNewsFactor();
 const tvwFundBrakeFactor=(balance,start)=>{if(!(start>0)||!Number.isFinite(balance))return 1;const drop=(1-balance/start)*100,st=tvwFundSteps.filter(([p])=>drop>p).at(-1);return st?st[1]:1;};
 // Per positie de nieuwe stop als het totaal boven het plafond komt: elke afstand tot de stop × (plafond / totaal). Alleen strakker.
 function tvwFundCapStops(positions,equity,balance,start){
   const own=positions.filter(p=>tvwPackParts.includes(p.strategy)&&p.sl>0&&Number.isFinite(p.slMoney)&&Number.isFinite(p.pnl)&&p.price>0);
-  const risk=p=>Math.max(0,p.pnl-p.slMoney),open=own.reduce((q,p)=>q+risk(p),0),cap=tvwFundCap/100*equity*(tvwFundMode==="challenge"?1:tvwFundBrakeFactor(balance,start));
+  const risk=p=>Math.max(0,p.pnl-p.slMoney),open=own.reduce((q,p)=>q+risk(p),0),cap=tvwFundCap/100*equity*(tvwFundMode==="challenge"&&!tvwFundHoud?1:tvwFundBrakeFactor(balance,start));
   const out=new Map();if(!(equity>0)||!(open>cap))return {open,cap,out};
   const f=cap/open;for(const p of own){const d=p.side==="LONG"?1:-1,dist=(p.price-p.sl)*d;if(dist>0&&risk(p)>0)out.set(p.id,p.price-d*dist*f);}
   return {open,cap,out};
@@ -10355,12 +10362,14 @@ const tvwFundPlan={[tvwFundTrend]:{market:"XAU/USD",n:48,x:24,sk:3,units:4,step:
   [tvwRustGoud]:{market:"XAU/USD",n:48,x:24,smin:2,units:4,step:1,weight:.896},[tvwRustBtc]:{market:"BTC/USD",n:144,x:36,smin:2,units:3,step:1,weight:.64},
   // Snelle versie en 1.3 Plus: 0,70 en 0,50 × 1,25.
   [tvwSnelGoud]:{market:"XAU/USD",n:48,x:24,sk:3,units:4,step:1,weight:.875},[tvwSnelBtc]:{market:"BTC/USD",n:96,x:24,sk:3,units:3,step:1,weight:.625}};
-tvwFundPlan[tvwPlusGoud]=tvwFundPlan[tvwSnelGoud];tvwFundPlan[tvwPlusBtc]=tvwFundPlan[tvwSnelBtc];
+for(const x of [tvwPlusGoud,tvwHaalGoud,tvwHoudGoud])tvwFundPlan[x]=tvwFundPlan[tvwSnelGoud];
+for(const x of [tvwPlusBtc,tvwHaalBtc,tvwHoudBtc])tvwFundPlan[x]=tvwFundPlan[tvwSnelBtc];
 // Risico per Azië-trade. Snelle versie: 0,80 × 1,25 is 1,00, begrensd op 0,90. 1.3 Plus: 1,00 voor rem en filter; pas daarna geldt de grens van 0,90 (tvwLotMax in snel.js), net als in de test.
-const tvwAzieGewicht={[tvwFundAsia]:.8,[tvwSnelAzie]:.9,[tvwPlusAzie]:1};
+const tvwAzieGewicht={[tvwFundAsia]:.8,[tvwSnelAzie]:.9,[tvwPlusAzie]:1,[tvwHaalAzie]:1,[tvwHoudAzie]:1};
 // Snelle versie en 1.3 Plus: het gewicht dat nu mag volgens de ronde, de rem (alleen 1.3 Plus) en de grens per idee (snel.js), of de reden waarom er geen trade komt.
 const tvwSnelGewicht=(market,sign,weight)=>window.tvwSnel?tvwSnel.gewicht(market,sign>0?"LONG":"SHORT",weight):{reason:"Het bestand snel.js ontbreekt. Pak de hele kantoormap opnieuw uit."};
-const tvwMetRem=(name,mag)=>tvwPlusParts.includes(name)?" (filter ×"+tvwNumber(tvwShadowNow(),1)+", rem ×"+tvwNumber(mag.rem,2)+")":"";
+const tvwMetFilter=name=>[...tvwPlusParts,...tvwHaalParts,...tvwHoudParts].includes(name);
+const tvwMetRem=(name,mag)=>tvwMetFilter(name)?" (filter ×"+tvwNumber(tvwShadowNow(),1)+", rem ×"+tvwNumber(mag.rem,2)+")":"";
 // MT5 stuurt per markt 125 uurcandles mee (EA 2.23). De rustige trend op BTC kijkt 144 uur terug: de oudere candles komen uit de lange BTC-historie.
 // Alleen als die doorloopt tot in de verse candles, want dan ontbreekt er niets tussen.
 function tvwLongerH1(h,long){
@@ -10465,7 +10474,7 @@ function tvwFundFresh(market,close,at){
   const c=tvwMins(tvwNY,close),n=tvwMins(tvwNY,at);
   return c.min===1020&&n.min>=1080&&n.min<1140&&(c.day==="Fri"?n.day==="Sun"&&at-close<3*tvwFD:at-close<2*tvwFH);
 }
-const tvwNietGekozen=name=>tvwSnelParts.includes(name)&&!tvwFundSnel?"Dit onderdeel hoort bij de snelle versie. Die kies je bij Overzicht > Live.":tvwPlusParts.includes(name)&&!tvwFundPlus?"Dit onderdeel hoort bij 1.3 Plus. Die kies je bij Overzicht > Live.":"";
+const tvwNietGekozen=name=>tvwSnelParts.includes(name)&&!tvwFundSnel?"Dit onderdeel hoort bij de snelle versie. Die kies je bij Overzicht > Live.":tvwPlusParts.includes(name)&&!tvwFundPlus?"Dit onderdeel hoort bij 1.3 Plus. Die kies je bij Overzicht > Live.":tvwHaalParts.includes(name)&&!tvwFundHaal?"Dit onderdeel hoort bij Challenge halen. Die kies je bij Overzicht > Live.":tvwHoudParts.includes(name)&&!tvwFundHoud?"Dit onderdeel hoort bij Funded houden. Die kies je bij Overzicht > Live.":"";
 // Trend-onderdelen (goud 48 uur, BTC 96 uur, rustige trend 48 en 144 uur, snelle versie en 1.3 Plus 48 en 96 uur): koop zodra de koers het hoogste punt van de laatste N uur raakt.
 // Extra eenheid telkens als de koers stap × ATR48 boven de vorige instap komt. Stop 3× ATR48 onder het instapniveau.
 function tvwFundTrendSetup(bars,market,at,price,name){
@@ -10490,7 +10499,7 @@ function tvwFundTrendSetup(bars,market,at,price,name){
   if(mag.reason)return {state:"NIET",reason:mag.reason,uitleg:true};
   const stop=p.smin?Math.min(level-p.smin*atr,...h.slice(-p.x).map(b=>b.l)):level-p.sk*atr;
   return {state:"NU",sign:1,stop,target:price+60*atr,daily:"fund",weight:mag.weight,baseRisk:tvwFundRiskNow(),...(snel?{}:{brake:tvwFundSteps[0][0],brakeSteps:tvwFundSteps}),signalAt:close,fund:{kind:"trend",level,atr,unit:own.length+1},
-    reason:"Koers raakt "+what+". Alleen long. Stop "+(p.smin?"op het laagste punt van de laatste "+p.x+" uur, minstens "+p.smin:p.sk)+"× ATR48 onder het instapniveau. Het kantoor schuift de stop elk uur op naar het laagste punt van de laatste "+p.x+" uur. Risico "+tvwNumber(tvwFundRiskNow()*mag.weight,2)+"% per eenheid"+tvwMetRem(name,mag)+(snel?mag.minder?", verlaagd door de grens van 2% per idee.":(tvwFundPlus?"":", vast")+". Hoogstens 2% verlies per idee.":"; rem in stappen: ×0,7 vanaf 0,5%, ×0,4 vanaf 2%, ×0,25 vanaf 4% en ×0,1 vanaf 6% onder de start.")};
+    reason:"Koers raakt "+what+". Alleen long. Stop "+(p.smin?"op het laagste punt van de laatste "+p.x+" uur, minstens "+p.smin:p.sk)+"× ATR48 onder het instapniveau. Het kantoor schuift de stop elk uur op naar het laagste punt van de laatste "+p.x+" uur. Risico "+tvwNumber(tvwFundRiskNow()*mag.weight,2)+"% per eenheid"+tvwMetRem(name,mag)+(snel?mag.minder?", verlaagd door de grens van 2% per idee.":(tvwMetFilter(name)?"":", vast")+". Hoogstens 2% verlies per idee.":"; rem in stappen: ×0,7 vanaf 0,5%, ×0,4 vanaf 2%, ×0,25 vanaf 4% en ×0,1 vanaf 6% onder de start.")};
 }
 // Azië-onderdeel goud: om 02:00 UTC het signaal van de dag, mee of tegen volgens de laatste 120 signaaldagen.
 function tvwFundAsiaSetup(market,at,price,long,name=tvwFundAsia){
@@ -10509,7 +10518,7 @@ function tvwFundAsiaSetup(market,at,price,long,name=tvwFundAsia){
   const sign=r.pick*r.signal.dir,dist=r.signal.dist,mag=snel?tvwSnelGewicht(market,sign,tvwAzieGewicht[name]):{weight:tvwAzieGewicht[name]};
   if(mag.reason)return {state:"NIET",reason:mag.reason,uitleg:true};
   return {state:"NU",sign,stop:price-sign*dist,target:price+sign*8*dist,daily:"fund",weight:mag.weight,baseRisk:tvwFundRiskNow(),...(snel?{}:{brake:tvwFundSteps[0][0],brakeSteps:tvwFundSteps}),signalAt:d*tvwFD+2*tvwFH,fund:{kind:"asia",dir:r.signal.dir,pick:r.pick,dist},
-    reason:"Azië-signaal "+(r.signal.dir>0?"omhoog":"omlaag")+", "+r.why+". Stop "+tvwNumber(dist,2)+" (max. van 2,50 en 15% van het typische dagbereik), doel 8R. Break-even na 1R vanaf 13:00 UTC, winst vastzetten vanaf 2R, uit om 17:00 UTC."+(tvwPlusParts.includes(name)?" Risico "+tvwNumber(tvwFundRiskNow()*mag.weight,2)+"%"+tvwMetRem(name,mag)+".":"")+(mag.minder?" Risico verlaagd door de grens van 2% per idee.":"")};
+    reason:"Azië-signaal "+(r.signal.dir>0?"omhoog":"omlaag")+", "+r.why+". Stop "+tvwNumber(dist,2)+" (max. van 2,50 en 15% van het typische dagbereik), doel 8R. Break-even na 1R vanaf 13:00 UTC, winst vastzetten vanaf 2R, uit om 17:00 UTC."+(tvwMetFilter(name)?" Risico "+tvwNumber(tvwFundRiskNow()*mag.weight,2)+"%"+tvwMetRem(name,mag)+".":"")+(mag.minder?" Risico verlaagd door de grens van 2% per idee.":"")};
 }
 // Beheer per afgesloten uur (alleen strakker): trend-onderdelen naar het laagste punt van de laatste 24 uur; Azië volgens de regels hierboven.
 function tvwFundPlanFor(position,bars,now){
@@ -10548,9 +10557,9 @@ const tvwDailyTactics=[tvwCryptoTactic,tvwDipTactic,tvwMixTactic,tvwH1Tactic,...
 // Eén aan te vinken tactiek die de hele geteste live-portefeuille handelt (zelfde als een lege selectie).
 const tvwLivePack="Live-portefeuille: goud + crypto dag/uur + index-dip";
 // Alleen deze tactieken zijn over 2013–2022 na kosten winstgevend getest. Andere tactieken geven in een live sessie alleen signalen, geen automatische orders.
-const tvwProvenTactics=[tvwChalPack13,tvwChalPack12,tvwChalPack,tvwFundPack,tvwRustPack,tvwSnelPack,tvwPlusPack,...tvwPackParts,tvwLivePack,tvwMixTactic,tvwH1Tactic,tvwFastTactic,tvwCryptoTactic,tvwDipTactic,tvwAsiaTactic,tvwAsiaPhase1,tvwAsiaInstant];
+const tvwProvenTactics=[tvwHaalPack,tvwHoudPack,tvwChalPack13,tvwChalPack12,tvwChalPack,tvwFundPack,tvwRustPack,tvwSnelPack,tvwPlusPack,...tvwPackParts,tvwLivePack,tvwMixTactic,tvwH1Tactic,tvwFastTactic,tvwCryptoTactic,tvwDipTactic,tvwAsiaTactic,tvwAsiaPhase1,tvwAsiaInstant];
 const tvwLivePackParts=[tvwMixTactic,tvwH1Tactic];
-const tvwLiveTactics=cfg=>{const list=cfg.strategies.length?cfg.strategies:[tvwLivePack];tvwFundRust=list.some(tvwIsRust);tvwFundSnel=list.some(tvwIsSnel);tvwFundPlus=list.some(tvwIsPlus);tvwFundPhaseRisk=list.includes(tvwChalPack13);tvwFundFilter=tvwFundRust||tvwFundPlus||tvwFundPhaseRisk||list.includes(tvwChalPack12);tvwFundMode=tvwFundFilter||tvwFundSnel||list.includes(tvwChalPack)?"challenge":"funded";return [...new Set(list.flatMap(x=>x===tvwLivePack?tvwLivePackParts:x===tvwRustPack?tvwRustParts:x===tvwSnelPack?tvwSnelParts:x===tvwPlusPack?tvwPlusParts:x===tvwFundPack||x===tvwChalPack||x===tvwChalPack12||x===tvwChalPack13?tvwFundParts:[x]))];};
+const tvwLiveTactics=cfg=>{const list=cfg.strategies.length?cfg.strategies:[tvwLivePack];tvwFundRust=list.some(tvwIsRust);tvwFundSnel=list.some(tvwIsSnel);tvwFundPlus=list.some(tvwIsPlus);tvwFundHaal=list.some(tvwIsHaal);tvwFundHoud=list.some(tvwIsHoud);tvwFundPhaseRisk=list.includes(tvwChalPack13);tvwFundFilter=tvwFundRust||tvwFundPlus||tvwFundHaal||tvwFundHoud||tvwFundPhaseRisk||list.includes(tvwChalPack12);tvwFundMode=tvwFundFilter||tvwFundSnel||list.includes(tvwChalPack)?"challenge":"funded";return [...new Set(list.flatMap(x=>x===tvwLivePack?tvwLivePackParts:x===tvwRustPack?tvwRustParts:x===tvwSnelPack?tvwSnelParts:x===tvwPlusPack?tvwPlusParts:x===tvwHaalPack?tvwHaalParts:x===tvwHoudPack?tvwHoudParts:x===tvwFundPack||x===tvwChalPack||x===tvwChalPack12||x===tvwChalPack13?tvwFundParts:[x]))];};
 // [stop× ATR48, doel in R, rem bij % onder start, max. slot buiten de range in ATR48,
 //  rem bij % (van de start) onder het hoogste saldo]
 const tvwAsiaPlans={[tvwAsiaTactic]:[1.5,4,5],[tvwAsiaPhase1]:[1.5,5,5],[tvwAsiaInstant]:[1.75,2,0,1,4],[tvwFastTactic]:[1.5,4,5]};
@@ -10565,6 +10574,8 @@ const tvwGoed13={ hours:24, interval:60, markets:["XAU/USD","BTC/USD"], strategi
 const tvwGoedRust={ ...tvwGoed13, strategies:[tvwRustPack] };
 const tvwGoedSnel={ ...tvwGoed13, strategies:[tvwSnelPack] };
 const tvwGoedPlus={ ...tvwGoed13, strategies:[tvwPlusPack] };
+const tvwGoedHaal={ ...tvwGoed13, strategies:[tvwHaalPack] };
+const tvwGoedHoud={ ...tvwGoed13, strategies:[tvwHoudPack] };
 const tvwRules = [
   "Handel alleen mee met de marktstructuur.",
   "Gebruik Fibonacci premium/discount: short boven 50%, long onder 50%, en 80% is extra sterk.",
@@ -11267,7 +11278,8 @@ function tvwAnalyse(market, quote, at=Date.now(), selected=[]){
     tvwFundTrendSetup(bars,market,at,quote.ask,tvwSnelBtc),
     tvwFundAsiaSetup(market,at,mid,quote.goldLong,tvwPlusAzie),
     tvwFundTrendSetup(bars,market,at,quote.ask,tvwPlusGoud),
-    tvwFundTrendSetup(bars,market,at,quote.ask,tvwPlusBtc)
+    tvwFundTrendSetup(bars,market,at,quote.ask,tvwPlusBtc),
+    ...[[tvwHaalAzie,tvwHaalGoud,tvwHaalBtc],[tvwHoudAzie,tvwHoudGoud,tvwHoudBtc]].flatMap(([azie,...trend])=>[tvwFundAsiaSetup(market,at,mid,quote.goldLong,azie),...trend.map(x=>tvwFundTrendSetup(bars,market,at,quote.ask,x))])
   ];
   const learnState=tvwLearnState(tvwTerminal?.account,at), newsReduced=!!news.reduced;
   out.strategies=assessments.map((x,i)=>{
@@ -11478,7 +11490,7 @@ function tvwLotRisk(result,terminal,wanted){
   const vrij=tvwRondeParts.includes(result.strategy)&&window.tvwSnel?tvwSnel.vrij(result.market,result.direction):Infinity;
   const top=Math.min(tvwLotMax,terminal.maxRisk||tvwLotMax,vrij), pct=x=>tvwNumber(x,2).replace(".",",")+"%";
   let n=Math.min(Math.floor(wanted/unit+.5),Math.floor(top/unit+1e-9));
-  if(n<1&&unit<=top&&wanted>=(tvwFundMode==="challenge"?.25:.5)*unit)n=1;
+  if(n<1&&unit<=top&&wanted>=(tvwFundMode==="challenge"&&!tvwFundHoud?.25:.5)*unit)n=1;
   if(n<1)return {skip:"Te klein voor deze rekening: het kleinste lot is "+pct(unit)+" risico en de tactiek wil "+pct(wanted)+". Geen order."};
   // MT5 rekent het aantal lots uit en rondt naar beneden. De extra ruimte (hooguit 5%) vangt een koers op die net iets verschuift.
   const ask=(n+Math.min(.5,.05*n))*unit;
@@ -11780,7 +11792,7 @@ async function tvwRunLive(session) {
   const goalStop=tvwFundMode==="challenge"&&tvwFundGoalHit;
   if(goalStop)tvwLog(session,"Challenge-stand: fasedoel gehaald, deze ronde geen nieuwe orders.");
   const snelNee=tvwFundRonde()&&cfg.auto&&window.tvwSnel?tvwSnel.mag():"";
-  if(snelNee)tvwLog(session,(tvwFundPlus?"1.3 Plus":"Snelle versie")+" · geen nieuwe orders: "+snelNee);
+  if(snelNee)tvwLog(session,(tvwFundHaal?"Challenge halen":tvwFundHoud?"Funded houden":tvwFundPlus?"1.3 Plus":"Snelle versie")+" · geen nieuwe orders: "+snelNee);
   const goldLong=tvwLiveTactics(cfg).some(x=>x in tvwAzieGewicht)&&cfg.markets.includes("XAU/USD")||tvwFundFilter?await tvwLoadGoldLong():null;
   if(tvwFundFilter){const was=tvwShadowInfo.ok;await tvwUpdateShadow(goldLong);if(session.shadowLogged!==tvwShadowInfo.ok||was!==tvwShadowInfo.ok){session.shadowLogged=tvwShadowInfo.ok;tvwLog(session,tvwShadowText());}}
   for(const market of cfg.markets){
@@ -11901,7 +11913,7 @@ async function tvwManageDaily(session,terminal){
       if(r.state!=="queued"){prev.state=r.state;tvwLog(session,prev.label+" · MT5: "+(r.detail||r.state));}
     }catch{}
   }
-  const capped=tvwFundCapStops(p.positions||[],+p.equity,+p.balance,tvwFundedProfile?.start);
+  const capped=tvwFundCapStops(p.positions||[],+p.equity,+p.balance,tvwFundHoud?window.tvwSnel?.startsaldo():tvwFundedProfile?.start);
   // Challenge-stand: fasedoel gehaald (vermogen ≥ start + doel van de fase) → alle funded-onderdelen sluiten, geen nieuwe orders.
   const goal=tvwChalGoal(+p.equity);
   if(goal.hit&&!tvwFundGoalHit)tvwLog(session,"Fasedoel "+tvwNumber(goal.pct,0)+"% gehaald: vermogen "+tvwNumber(+p.equity,2)+" ≥ "+tvwNumber(goal.level,2)+". Alles sluiten, geen nieuwe orders. Zet onder Funded de volgende fase en het nieuwe startsaldo.");
@@ -11912,6 +11924,9 @@ async function tvwManageDaily(session,terminal){
     let plan=tvwDailyPlan(position,terminal?.quotes?.[position.market]?.bars);
     if(goal.hit&&tvwPackParts.includes(position.strategy))plan={key:position.id+":doel",action:"close",reason:"fasedoel "+tvwNumber(goal.pct,0)+"% gehaald"};
     if(rondeDicht&&tvwRondeParts.includes(position.strategy))plan={key:position.id+":ronde:"+Math.floor(Date.now()/tvwFH),action:"close",reason:rondeDicht};
+    // Funded houden: dicht voor het weekend, een feestdag of groot dollarnieuws. Lukt dat niet, dan elke 2 minuten opnieuw.
+    const rust=!rondeDicht&&tvwHoudParts.includes(position.strategy)&&window.tvwSnel?tvwSnel.pauze(position.market):"";
+    if(rust)plan={key:position.id+":rust:"+Math.floor(Date.now()/120000),action:"close",reason:"dicht door "+rust};
     const capSl=capped.out.get(position.id);
     if(capSl!=null&&plan?.action!=="close"){const d=position.side==="LONG"?1:-1,base=plan?.sl??position.sl,dist=(position.price-position.sl)*d;
       // Alleen als de nieuwe stop duidelijk strakker is (minstens 5% van de afstand), zodat MT5 niet elke ronde een verzoek krijgt.
@@ -11977,7 +11992,9 @@ async function tvwStartLive(signalsOnly=false, liveConfirmed=false, reviewedBind
   if(snel&&cfg.strategies.length>1)throw Error("Vink alleen de snelle versie aan. Samen met een andere tactiek is hij niet getest.");
   const plus=cfg.strategies.some(tvwIsPlus);
   if(plus&&cfg.strategies.length>1)throw Error("Vink alleen 1.3 Plus aan. Samen met een andere tactiek is hij niet getest.");
-  if((snel||plus)&&!window.tvwSnel)throw Error("Het bestand snel.js ontbreekt. Pak de hele kantoormap opnieuw uit.");
+  const haal=cfg.strategies.some(tvwIsHaal), houd=cfg.strategies.some(tvwIsHoud), hoofd=haal?"Challenge halen":houd?"Funded houden":"";
+  if(hoofd&&cfg.strategies.length>1)throw Error("Vink alleen "+hoofd+" aan. Samen met een andere tactiek is hij niet getest.");
+  if((snel||plus||hoofd)&&!window.tvwSnel)throw Error("Het bestand snel.js ontbreekt. Pak de hele kantoormap opnieuw uit.");
   let t=null;
   if(cfg.auto){
     t=await tvwReadTerminal();
@@ -11986,8 +12003,9 @@ async function tvwStartLive(signalsOnly=false, liveConfirmed=false, reviewedBind
     if(rust&&!t.demo)throw Error("De rustige trend werkt alleen op een demorekening. Deze rekening is met echt geld.");
     if(snel&&!t.demo)throw Error("De snelle versie werkt alleen op een demorekening. Deze rekening is met echt geld.");
     if(plus&&!t.demo)throw Error("1.3 Plus werkt alleen op een demorekening. Deze rekening is met echt geld.");
+    if(hoofd&&!t.demo)throw Error(hoofd+" werkt alleen op een FTMO-rekening of een demo. Deze rekening is met echt geld.");
     if(!t.demo&&!liveConfirmed)throw Error("Vink de bevestiging voor een live-account aan.");
-    if(snel||plus)begin=await tvwSnel.start(t,plus?"plus":"snel");
+    if(snel||plus||hoofd)begin=await tvwSnel.start(t,haal?"halen":houd?"funded":plus?"plus":"snel");
   }
   // Doorlopen kan alleen op een demo- of challenge-rekening. Met echt geld bevestig je elke 24 uur zelf.
   cfg.doorlopend=!!cfg.doorlopend&&cfg.auto&&!cfg.pick&&t.demo;
@@ -12034,8 +12052,11 @@ function tvwPickPanel(cfg,active){
     pick&&!active&&node("p",{class:"small"},"Zelf kiezen maakt de instellingen weer vrij en zet automatisch traden uit."));
 }
 // V27.50: wat openstaat blijft open als het paneel zich ververst.
-const tvwOpen={meer:false,log:false,bewaking:false};
+const tvwOpen={meer:false,log:false,bewaking:false,andere:false};
+// V27.53: twee hoofdkeuzes, de rest staat onder Andere tactieken.
 const tvwKeuzes=[
+  {id:"halen",hoofd:true,naam:"Challenge halen",uitleg:"De snelste. Test: 88% haalt beide fases binnen een half jaar, met hoogstens drie challenges",goed:tvwGoedHaal,ronde:true,tip:"Kies hieronder je fase en klik op Start sessie."},
+  {id:"funded",hoofd:true,naam:"Funded houden",uitleg:"Als je geslaagd bent. Test: gemiddeld 1,9% per maand, geen rekening verloren binnen een jaar",goed:tvwGoedHoud,ronde:true,tip:"Kijk hieronder of het startsaldo klopt en klik op Start sessie."},
   {id:"1.3",naam:"1.3",uitleg:"Test: 45% haalt beide fases in 90 dagen met één challenge",goed:tvwGoed13},
   {id:"plus",naam:"1.3 Plus",uitleg:"Test: 47% in 90 dagen en 88% binnen een jaar (1.3: 80%) · alleen demo",goed:tvwGoedPlus,ronde:true,tip:"Klik op Start sessie. Dan begint fase 1 met het saldo van deze demo. Bij Funded hoef je niets in te vullen."},
   {id:"snel",naam:"Snelle versie",uitleg:"Test: 73% in 90 dagen met hoogstens twee challenges · alleen demo",goed:tvwGoedSnel,ronde:true,tip:"Klik op Start sessie. Dan begint challenge 1 met het saldo van deze demo. Bij Funded hoef je niets in te vullen."},
@@ -12065,17 +12086,21 @@ function tvwLivePanel() {
   const fonds=tvwFundedProfile||{}, regels=tvwFundedRules(fonds), fase={10:"fase 1",5:"fase 2"}[+regels.target];
   const metFonds=tvwLocal&&!active&&gekozen&&!gekozen.ronde;
   const stand=tvwElders?"Loopt in een ander venster":session?.wacht?"Wacht op MT5":active?"Loopt":"Gestopt", bezig=active&&session?.config?.strategies?.length===1&&tvwKeuzes.find(k=>k.goed.strategies[0]===session.config.strategies[0]);
+  const keuzeKnop=k=>{
+    const knop=tvwButton("",()=>allesGoed(k.goed,k.tip),"keuze");
+    knop.dataset.tactiek=k.id;knop.setAttribute("aria-pressed",String(gekozen===k));
+    knop.append(node("strong",{},k.naam),node("small",{},k.uitleg));return knop;
+  };
+  const andere=tvwKeuzes.filter(k=>!k.hoofd);
   return node("div",{class:"tvw-board"},
     node("div",{class:"live-stand"},node("h3",{},"Live"),node("span",{class:active?"aan":""},"● "+stand+(bezig?" · "+bezig.naam:""))),
     node("p",{class:"small"},tvwTerminalLabel()),tvwServerHelp(),
     active&&tvwButton("Stop sessie",()=>tvwStopLive("Sessie handmatig gestopt."),"secondary live-start"),
-    tvwLocal&&!active&&node("div",{class:"keuzes"},node("strong",{},"1. Kies je tactiek"),...tvwKeuzes.map(k=>{
-      const knop=tvwButton("",()=>allesGoed(k.goed,k.tip),"keuze");
-      knop.dataset.tactiek=k.id;knop.setAttribute("aria-pressed",String(gekozen===k));
-      knop.append(node("strong",{},k.naam),node("small",{},k.uitleg));return knop;
-    })),
+    tvwLocal&&!active&&node("div",{class:"keuzes"},node("strong",{},"1. Kies je tactiek"),...tvwKeuzes.filter(k=>k.hoofd).map(keuzeKnop),
+      node("details",{class:"andere",open:tvwOpen.andere||andere.includes(gekozen),ontoggle:e=>{tvwOpen.andere=e.target.open}},node("summary",{},"Andere tactieken"),node("div",{class:"keuzes"},...andere.map(keuzeKnop)))),
     !active&&(cfg.pick||!gekozen||!zelfde)&&node("p",{class:"small"},cfg.pick?"Je gebruikt nu "+cfg.pick.name+" op "+cfg.pick.market+".":gekozen?"Je hebt instellingen van "+gekozen.naam+" aangepast. Klik nog eens op de tactiek om ze goed te zetten.":"Je gebruikt nu eigen instellingen"+(cfg.strategies.length?": "+cfg.strategies.join(", "):"")+"."),
     metFonds&&node("div",{class:"tvw-toolbar"},node("span",{class:"small"},fase&&fonds.start>0?"Funded: "+fase+", startsaldo "+tvwPrice(+fonds.start)+".":"Vul eerst je fase en startsaldo in."),btn("Aanpassen","section",null,"secondary",{"data-key":"funded"})),
+    !active&&gekozen?.hoofd&&window.tvwSnel?.vragen(),
     active&&window.tvwSnel?.tegel(),
     !active&&node("strong",{},tvwLocal?"2. Start":"Start"),
     !active&&!demo&&node("label",{class:"check"},confirm,"Toestemming voor automatische orders op een live-account"),
@@ -12101,7 +12126,9 @@ function tvwLivePanel() {
       node("p",{class:"small"},tvwRustPack+" koopt dezelfde soort uitbraken als 1.2, maar geeft elke trade meer ruimte. De stop ligt op het laagste punt van de laatste 24 uur (goud) of 36 uur (BTC), minstens 2× ATR48 onder de instap, en schuift elk uur mee. Geen Azië-deel. Risico hooguit 0,90% per goudtrade (tot 4 tegelijk) en 0,64% per BTC-trade (tot 3), in beide fases gelijk. De rem, het plafond van 4,5%, het resultaatlijn-filter en het sluiten bij het fasedoel werken zoals bij 1.2. Test 2023–2026 met de kosten van FTMO: 82% van de starts haalt beide fases binnen een jaar, 39% binnen 90 dagen (1.3: 49%), 0 rekeningen verloren. Zwakste jaar is 2026 met 27 van 61. In 2018–2022 haalde 42% het binnen een jaar. Bij de kosten van je eigen broker was 1.2 op je eigen MT5-koersen beter: 98% tegen 83% binnen een jaar. Alleen voor een demorekening, liefst met 50.000 of meer: op 10.000 valt met de koersen van 2026 64% van de goudtrades weg, omdat 0,01 lot dan al meer dan 0,90% risico is. MT5 noemt een FTMO-challenge ook een demo: begin daar nog niet mee."),
       node("p",{class:"small"},tvwSnelPack+" gebruikt dezelfde drie signalen als 1.3, maar op vast risico: goud-trend 0,88%, Azië 0,90% en BTC-trend 0,63% per trade. In beide fases gelijk, zonder rem en zonder filter. Alles in één markt en één richting samen mag hoogstens 2% van het startsaldo verliezen. Verliest een challenge 10%, of 5% op één dag, dan gaat alles dicht en begint de volgende dag challenge 2, weer bij fase 1. Na twee is het klaar. Het kantoor houdt zelf bij welke challenge en fase het is; het Funded-profiel telt hier niet mee. Test 2023–2026 met de kosten van FTMO: 73% van de starts haalt beide fases binnen 90 dagen met één of twee challenges (1.3 met één challenge: 45%). Zwakste jaar is 2026 met 50%. In 23% van de starts gaan beide challenges verloren. In 2018–2022 haalde 41% het. Alleen voor een demorekening waar verder niets op draait. MT5 noemt een FTMO-challenge ook een demo: begin daar nog niet mee. FTMO kan klanten weigeren die steeds opnieuw kopen en te veel risico nemen."),
       node("p",{class:"small"},tvwPlusPack+" gebruikt dezelfde drie signalen, rem en filter als 1.3, maar met 1,25 keer het basisrisico in beide fases: goud-trend hooguit 0,88%, Azië 0,90% en BTC-trend 0,63% per trade. De rem (×0,7 tot ×0,1 onder het startsaldo) en het filter (×0,5) verlagen dat. Alles in één markt en één richting samen mag hoogstens 2% van het startsaldo verliezen. Het kantoor houdt zelf bij welke fase het is en met welk saldo die begon; het Funded-profiel telt hier niet mee. Bij het doel gaat alles dicht en na 2 hele dagen begint fase 2 vanzelf. Test 2023–2026 met de kosten van FTMO, binnen 90 dagen: 36%, 46%, 66% en 39% van de starts, samen 47% (1.3: 45%). Binnen een jaar 88% (1.3: 80%) en geen rekening verloren. In 2018–2022 was het zwakker: 20% binnen 90 dagen (1.3: 18%) en na een jaar 39% geslaagd en 9% verloren (1.3: 28% en 1%). In 2025 deed 1.3 het beter (76% tegen 66%). Alleen voor een demorekening waar verder niets op draait. MT5 noemt een FTMO-challenge ook een demo: begin daar nog niet mee."),
-      picks("strategies",[tvwChalPack13,tvwPlusPack,tvwChalPack12,tvwChalPack,tvwFundPack,tvwRustPack,tvwSnelPack,tvwLivePack,...tvwStrategies.filter(x=>!tvwRustParts.includes(x)&&!tvwRondeParts.includes(x))],m=>tvwProvenTactics.includes(m)?"✓ "+m:m)),
+      node("p",{class:"small"},tvwHaalPack+" is 1.3 Plus met één verschil: in fase 2 is er geen rem. Risico goud-trend 0,88%, Azië hooguit 0,90% en BTC-trend 0,63% per trade, het filter halveert dat als de resultaatlijn zwak staat. In fase 1 geldt de rem van 1.3. Hoogstens 2% verlies per idee. Hij doet één fase en stopt dan, want FTMO geeft voor fase 2 een nieuwe rekening. Staat fase 1 na 60 dagen onder de start, dan zegt het kantoor dat het tijd is voor een nieuwe challenge, hoogstens drie. Test 2023–2026, beide fases binnen een half jaar: 87%, 90%, 98% en 78%, samen 88% (1.3 Plus: 82%). In 2018–2022 was het 49%. Van elke 100 keer dat je begint raak je onderweg 11 rekeningen kwijt (1.3 Plus: 3). Met maar één challenge: 72% geslaagd en 15% verloren."),
+      node("p",{class:"small"},tvwHoudPack+" is tactiek 1.0 voor na het slagen: dezelfde drie onderdelen op 0,42%, 0,48% en 0,30%, met de rem van 1.0 en het filter. Er is geen winstdoel. Vrijdag om 16.30 uur New York (22.30 uur in Nederland) gaat alles dicht tot maandag, ook bitcoin. Goud gaat ook dicht op feestdagen en van 5 minuten voor tot 3 minuten na groot dollarnieuws, want dat vraagt FTMO. Laat bij uitbetalen 3% boven je start staan. Test 2023–2026: 2,1%, 1,6%, 2,7% en 0,9% per maand, samen 1,9%. Geen van de 1.116 nagespeelde rekeningen ging binnen een jaar verloren; de diepste stand was 8,6% onder de start. In 2018–2022 was het 0,7% per maand."),
+      picks("strategies",[tvwHaalPack,tvwHoudPack,tvwChalPack13,tvwPlusPack,tvwChalPack12,tvwChalPack,tvwFundPack,tvwRustPack,tvwSnelPack,tvwLivePack,...tvwStrategies.filter(x=>!tvwRustParts.includes(x)&&!tvwRondeParts.includes(x))],m=>tvwProvenTactics.includes(m)?"✓ "+m:m)),
     tvwLearnPanel(),
     tvwNewsPanel(),
     node("div",{class:"tvw-toolbar"},choose("auto","Automatisch traden"),choose("doorlopend","Doorlopend, tot ik stop"),choose("repeat","Meerdere trades per markt")),
@@ -12444,7 +12471,7 @@ afterBoot=async()=>{
   if(live?.config){
     const config={...tvwDefaultLive,...live.config};
     config.markets=Array.isArray(config.markets)?config.markets.filter(m=>tvwAll.includes(m)):["XAU/USD"];
-    config.strategies=Array.isArray(config.strategies)?config.strategies.map(s=>tvwFundPackOld.includes(s)?tvwFundPack:tvwChalPackOld.includes(s)?tvwChalPack:s).filter(s=>s===tvwLivePack||s===tvwFundPack||s===tvwChalPack||s===tvwChalPack12||s===tvwChalPack13||s===tvwRustPack||s===tvwSnelPack||s===tvwPlusPack||tvwStrategies.includes(s)):[];
+    config.strategies=Array.isArray(config.strategies)?config.strategies.map(s=>tvwFundPackOld.includes(s)?tvwFundPack:tvwChalPackOld.includes(s)?tvwChalPack:s).filter(s=>s===tvwLivePack||s===tvwFundPack||s===tvwChalPack||s===tvwChalPack12||s===tvwChalPack13||s===tvwRustPack||s===tvwSnelPack||s===tvwPlusPack||s===tvwHaalPack||s===tvwHoudPack||tvwStrategies.includes(s)):[];
     if(config.pick)config.auto=false;
     config.doorlopend=config.doorlopend!==false;
     tvwLive={config,session:live.session||null};
@@ -13225,7 +13252,7 @@ function tvwFundedPanel(){
     node("details",{class:"tvw-tile",open:tvwOpen.bewaking,ontoggle:e=>{if(e.target===e.currentTarget)tvwOpen.bewaking=e.target.open}},
       node("summary",{},tvwLocal?"Funded-bewaking · ":"Funded-bewaking en meting · ",kop),
       node("div",{class:"stack"},
-        tvwLocal&&node("p",{class:"small"},"Extra slot op nieuwe orders. Voor 1.0 t/m 1.3, 1.3 Plus, de snelle versie en de rustige trend laat je hem uit: die hebben hun eigen regels, en met bewaking aan kan er maar één positie tegelijk open staan."),
+        tvwLocal&&node("p",{class:"small"},"Extra slot op nieuwe orders. Voor Challenge halen, Funded houden, 1.0 t/m 1.3, 1.3 Plus, de snelle versie en de rustige trend laat je hem uit: die hebben hun eigen regels, en met bewaking aan kan er maar één positie tegelijk open staan."),
         node("p",{class:"small"},tvwLocal?"Eva gebruikt het actuele saldo en vermogen uit MT5. Neem de dag- en verliesreferenties over van je firmadashboard.":
           "Vergelijk een handmatige meting met de regels van je programma. Bij een andere fase vul je een nieuwe meting in."),
         node("h4",{},tvwLocal?"Cijfers uit het firmadashboard":"Handmatige rekeningmeting"),
@@ -13874,6 +13901,7 @@ function tvwPortfolioPanel(){
   queueMicrotask(tvwPortfolioUpdate);
   return panel;
 }
+let tvwWissel=0;
 async function tvwPortfolioTick(){
   const started=performance.now();
   try{
@@ -13886,6 +13914,10 @@ async function tvwPortfolioTick(){
     if(tvwPortfolio?.account)tvwLearnManual(tvwPortfolio).catch(()=>{});
     if(Date.now()-tvwLearnPoll>60000&&tvwLearning.some(x=>!x.final&&Date.now()-x.at<30*86400000&&(!Number.isFinite(x.pnl)||x.position&&!x.checked&&Date.now()-(x.closedAt||x.at)<86400000))){
       tvwLearnPoll=Date.now();tvwReadTerminal();
+    }
+    // V27.53: een andere rekening in MetaTrader? Dan laat Live die vanzelf zien, met de vraag welke fase het is.
+    if(tvwPortfolio?.live&&tvwTerminal&&String(tvwPortfolio.account)!==String(tvwTerminal.account)&&!tvwLive.session?.active&&!tvwLive.session?.wacht&&!tvwElders&&Date.now()-tvwWissel>5000){
+      tvwWissel=Date.now();tvwReadTerminal().then(()=>tvwRefresh("live")).catch(()=>{});
     }
     setTimeout(tvwPortfolioTick,Math.max(0,1000-(performance.now()-started)));
   }

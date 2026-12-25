@@ -12,7 +12,7 @@ const tot=async(f,wat,s=30)=>{for(let i=0;i<s*4;i++){const x=await f();if(x)retu
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(URL);await p.waitForFunction(()=>typeof tvwLive==='object'&&!!tvwTerminal,null,{timeout:20000});await W(400);
  const foto=async naam=>{if(FOTO)await p.screenshot({path:FOTO+'/'+naam+'.png',fullPage:true})},logt=()=>p.evaluate(()=>(tvwLive.session?.log||[]).map(x=>x.line));
  const fonds=()=>p.evaluate(async()=>{tvwFundedProfile={...tvwFundedProfile,program:'ftmo-2',stage:'phase1',start:100000};await tvwDoc('funded-profiel',tvwFundedProfile)});
- const klaar=async()=>{await p.click('[data-key=live]');await W(300);await p.click('[data-tactiek="rustig"]');await W(300)};
+ const klaar=async()=>{await p.click('[data-key=live]');await W(300);if(!await p.isVisible('[data-tactiek="rustig"]'))await p.click('details.andere > summary');await p.click('[data-tactiek="rustig"]');await W(300)};
 
  if(DEEL==='gelijk'){
   // Elk uur van de hele testperiode: geeft het kantoor hetzelfde instapniveau, dezelfde stop en dezelfde opschuifstop als de testmotor? Ook voor de trends van 1.0 t/m 1.3.

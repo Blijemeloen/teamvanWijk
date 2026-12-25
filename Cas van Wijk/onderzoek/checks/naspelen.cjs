@@ -1,14 +1,15 @@
 // Naspelen (V27.49, V27.51): echte koersen door de complete kantoorpagina (tvwRunLive en alles daaronder) met een nagebootst MT5 en FTMO-kosten, daarna elke trade naast die van de testmotor.
-// Vanuit onderzoek:  TVW_FLOW=<map met BTC_M5.csv> [TVW_NIEUWS=nieuws.json] node checks/naspelen.cjs <snel|plus|13|rust> <jaar> <starts per jaar> <welke starts, bv 0,2> [html-bestand]
+// Vanuit onderzoek:  TVW_FLOW=<map met BTC_M5.csv> [TVW_NIEUWS=nieuws.json] node checks/naspelen.cjs <snel|plus|halen|funded|13|rust> <jaar> <starts per jaar> <welke starts, bv 0,2> [html-bestand]
+// halen en funded (V27.53): FASE=1 of 2 is de fase waarmee halen begint. De test ernaast is die van plus: gelijk aan halen tot het doel van fase 1. Voor funded is er geen test, kijk dan met CONTROLE=1 of alles klopt met de regels.
 // Bestanden: zie info/ronde106-praktijk.txt. Per start 10 tot 100 seconden. Begin 2023 (goud) en voor maart 2024 (BTC, 1.3, plus en rust) is de historie te kort: dan rekent het kantoor voorzichtig met half risico.
 // ACC = saldo (100000), SCHUIF = seconden na het 5-minutenslot waarop het kantoor kijkt (-10), TOON=n verschillen, MATEN=1 andere groottes, ALLES=n alle trades, LOG=1 logboek, UURORDER=1 test met orders die een uur blijven staan.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const [,,TAC,JAAR,NST,WELK,HTML]=process.argv,O=process.cwd()+'/o2/',PROG=(process.env.TVW_PROG||process.cwd()+'/../kantoor/Programma')+'/',NIEUWS=process.env.TVW_NIEUWS;
-const RONDE=['snel','plus'].includes(TAC); // tactieken met een eigen ronde in snel.js
+const RONDE=['snel','plus','halen','funded'].includes(TAC); // tactieken met een eigen ronde in snel.js
 const HR=36e5,DAY=864e5,MIN=6e4,ACC=+(process.env.ACC||100000);
 const kosten=['1.45','.14','.5','6.5','hoog','1.7','8.3'];
 const prak={...(NIEUWS?{nieuws:NIEUWS,half:false}:{}),dstop:3,eqb:true,lot:ACC,rond:.5,min:.25,poll:5};
-const inst=TAC==='snel'?{r:1,r2:1,cap:4.5,ef:60,eg:.5,shCap:4.5/.7,wacht:2,idee:{max:2,strak:true},poging:{K:2,b:1.25}}:TAC==='plus'?{r:1.25,r2:1.25,cap:4.5,ef:60,eg:.5,shCap:4.5/.7,wacht:2,idee:{max:2,strak:true}}:TAC==='rust'?{r:1.28,shCap:8.23,aw:0,ef:60,eg:.5,wacht:2,ruim:{T:[{N:48,X:24,U:4,w:.7}],B:[{N:144,X:36,U:3,w:.5}]}}:{r:1,r2:.8,cap:4.5,ef:60,eg:.5,shCap:4.5/.7,wacht:2};
+const inst=TAC==='snel'?{r:1,r2:1,cap:4.5,ef:60,eg:.5,shCap:4.5/.7,wacht:2,idee:{max:2,strak:true},poging:{K:2,b:1.25}}:['plus','halen','funded'].includes(TAC)?{r:1.25,r2:1.25,cap:4.5,ef:60,eg:.5,shCap:4.5/.7,wacht:2,idee:{max:2,strak:true}}:TAC==='rust'?{r:1.28,shCap:8.23,aw:0,ef:60,eg:.5,wacht:2,ruim:{T:[{N:48,X:24,U:4,w:.7}],B:[{N:144,X:36,U:3,w:.5}]}}:{r:1,r2:.8,cap:4.5,ef:60,eg:.5,shCap:4.5/.7,wacht:2};
 // 1. De test
 const uit=execFileSync('node',['mini/firma.cjs',JSON.stringify({...inst,kijk:!process.env.UURORDER,starts:+NST,years:[+JAAR],trace:true,prak}),...kosten],{encoding:'utf8',maxBuffer:1e9,env:process.env});
 const T=uit.split('\n').filter(l=>l.startsWith('{"t0"')).map(l=>JSON.parse(l));
@@ -27,7 +28,7 @@ const kort=(B,a,b)=>{const i=B.findIndex(x=>x.t>=a);let j=B.findIndex(x=>x.t>=b)
   await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.pathname==='/')return r.fulfill({contentType:'text/html; charset=utf-8',body:html});const f=PROG+path.basename(u.pathname);if(u.hostname==='127.0.0.1'&&/\.js$/.test(u.pathname)&&fs.existsSync(f))return r.fulfill({contentType:'text/javascript; charset=utf-8',body:fs.readFileSync(f)});return r.fulfill({status:500,contentType:'application/json',body:'{"error":"naspelen"}'})});
   await p.goto('http://127.0.0.1:18764/');await p.waitForFunction(()=>typeof tvwLive==='object'&&!!window.tvwSnel,null,{timeout:20000});await p.waitForTimeout(800);
   const rij=(B,m)=>B.map(x=>[U(x.t),x.o,x.h,x.l,x.c,Math.round(cost[m].sp*x.c*100)]);
-  const D={schuif:+(process.env.SCHUIF||-10)*1000,tac:TAC,ronde:RONDE,acc:ACC,cost,t0:U(t0),eind:U(eind),xh:rij(kort(XH,t0-420*DAY,eind),'XAUUSD'),xm:rij(kort(XM,t0-420*DAY,eind),'XAUUSD'),bh:rij(kort(BH,t0-140*DAY,eind),'BTCUSD'),bm:rij(kort(BM,t0-140*DAY,eind),'BTCUSD'),nieuws:nieuws(t0-DAY,eind+DAY).map(U),serv:[...Array(93)].map((_,i)=>[U(t0+i*DAY),Math.floor(t0/DAY)+i])};
+  const D={fase:+(process.env.FASE||1),schuif:+(process.env.SCHUIF||-10)*1000,tac:TAC,ronde:RONDE,acc:ACC,cost,t0:U(t0),eind:U(eind),xh:rij(kort(XH,t0-420*DAY,eind),'XAUUSD'),xm:rij(kort(XM,t0-420*DAY,eind),'XAUUSD'),bh:rij(kort(BH,t0-140*DAY,eind),'BTCUSD'),bm:rij(kort(BM,t0-140*DAY,eind),'BTCUSD'),nieuws:nieuws(t0-DAY,eind+DAY).map(U),serv:[...Array(93)].map((_,i)=>[U(t0+i*DAY),Math.floor(t0/DAY)+i])};
   const vijf=(M,V)=>kort(M,t0,eind).map(m=>{const e=V.get(m.t+10*MIN);return [U(m.t),...[0,5,10].map(q=>{let x=V.get(m.t+q*MIN);if(x==null)x=q===10?m.c:null;else if(e)x*=m.c/e;return x}),m.o,m.h,m.l,m.c]});
   D.x5=vijf(XM,X5);D.b5=vijf(BM,B5);
   const R=await p.evaluate(async D=>{
@@ -50,7 +51,7 @@ const kort=(B,a,b)=>{const i=B.findIndex(x=>x.t>=a);let j=B.findIndex(x=>x.t>=b)
     if(url.startsWith('/tvw/portfolio'))return port();
     if(url.startsWith('/tvw/gold-history')){const m=nu%DAY/MIN;if(!gl||m>=115&&m<=140||D.tac!=='snel'&&gl.dag!==sdag())gl={dag:sdag(),...{H1:tot(XH,HR,7000),M15:tot(XM,9e5,28000),version:'2.23'}};return gl}
     if(url.startsWith('/tvw/btc-history')){if(D.tac==='snel')return {H1:[],M15:[]};const d=sdag();if(!btcL||btcL.d!==d)btcL={d,H1:tot(BH,HR,3000),M15:tot(BM,9e5,12000)};return btcL}
-    if(url.startsWith('/tvw/calendar'))return D.nieuws.filter(t=>t>nu-DAY&&t<nu+7*DAY).map(t=>({title:'Groot dollarnieuws',country:'USD',impact:'High',date:new Date(t).toISOString()})).concat([{title:'Klein',country:'USD',impact:'Low',date:new Date(nu+DAY).toISOString()}]);
+    if(url.startsWith('/tvw/calendar'))return D.nieuws.filter(t=>t>nu-DAY&&t<nu+7*DAY).map(t=>({title:'CPI m/m',country:'USD',impact:'High',date:new Date(t).toISOString()})).concat([{title:'Klein',country:'USD',impact:'Low',date:new Date(nu+DAY).toISOString()}]);
     throw Error('niet nagespeeld '+url)};
    tvwBridge=async(route,o)=>{
     if(route.startsWith('result/')||route.startsWith('modify-result/')||route.startsWith('close-result/'))return orders.get(route.split('/')[1])||{state:'unknown'};
@@ -68,7 +69,8 @@ const kort=(B,a,b)=>{const i=B.findIndex(x=>x.t>=a);let j=B.findIndex(x=>x.t>=b)
    // start zoals een gebruiker: alles goed zetten en starten
    const X5=new Map(D.x5.map(r=>[r[0],r])),B5=new Map(D.b5.map(r=>[r[0],r]));
    const voor=(M,B)=>{const l=B.filter(b=>b.t<nu).at(-1);W.px[M]=l.c};voor('XAUUSD',XM.filter(b=>b.t+9e5<=nu));voor('BTCUSD',BM.filter(b=>b.t+9e5<=nu));
-   Object.assign(tvwLive,{config:structuredClone(D.tac==='snel'?tvwGoedSnel:D.tac==='plus'?tvwGoedPlus:D.tac==='rust'?tvwGoedRust:tvwGoed13),session:null});W.dag=nl.format(nu);tvwLearning=[];tvwPortfolio=null;tvwCalendar={at:0,events:[]};tvwGoldLong=null;tvwManaged.clear();
+   Object.assign(tvwLive,{config:structuredClone(D.tac==='halen'?tvwGoedHaal:D.tac==='funded'?tvwGoedHoud:D.tac==='snel'?tvwGoedSnel:D.tac==='plus'?tvwGoedPlus:D.tac==='rust'?tvwGoedRust:tvwGoed13),session:null});W.dag=nl.format(nu);tvwLearning=[];tvwPortfolio=null;tvwCalendar={at:0,events:[]};tvwGoldLong=null;tvwManaged.clear();
+   if(['halen','funded'].includes(D.tac))tvwLive.config.rekening={account:'5550001',fase:D.fase,start:D.acc};
    if(!D.ronde){tvwFundedProfile={...tvwFundedProfile,program:'ftmo-2',stage:'phase1',start:D.acc}}
    const echt=tvwRunLive;tvwRunLive=async()=>{};await tvwStartLive(false,false,bind);tvwRunLive=echt;const s=tvwLive.session;if(!s)throw Error('niet gestart');
    let sd=0,n=0;const F={fase:1,log:[],uit:'tijd'};const t1=performance.now(),log=[];
@@ -88,7 +90,8 @@ const kort=(B,a,b)=>{const i=B.findIndex(x=>x.t>=a);let j=B.findIndex(x=>x.t>=b)
      if(e<=.9*st||W.dagGeld+e-W.bal<=-.05*(W.bal-W.dagGeld)){F.log.push([nu,'Rekening kwijt, vermogen '+e.toFixed(2)]);F.uit='kwijt';break}}
    }
    const r=tvwSnelRondes?.['5550001']?.ronde;
-   return {ms:Math.round(performance.now()-t1),n,uit:W.uit,teller,log,ronde:D.ronde?r.log.map(x=>[x.at,x.tekst]).reverse():F.log,status:D.ronde?(r.status==='loopt'||r.status==='wacht'||r.status==='sluit'?'tijd':r.status):F.uit,fase1:D.ronde?r.log.map(x=>x).reverse().find(x=>/Doel van fase 1|verloren/.test(x.tekst))?.at:F.log[0]?.[0],eq:eq(),regels:s.log.filter(x=>!/geen bevestigde setup|Wacht/.test(x.line)).slice(0,60).map(x=>new Date(x.at).toISOString().slice(0,16)+' '+(x.n||1)+'x '+x.line)};
+   const stil=[];if(D.tac==='funded'){const open=new Map();for(const [t,soort,tag,px] of W.uit){const m=tag==='B'?'BTCUSD':'XAUUSD',nee=tvwSnel.dicht(m,t,{at:t,events:D.nieuws.map(time=>({time,country:'USD',title:'CPI m/m'}))});if(nee&&soort!=='dicht')stil.push([new Date(t).toISOString().slice(0,16),soort,tag,nee])}}
+   return {stil,risico:W.uit.filter(x=>x[1]==='in').map(x=>[x[2],x[5]]),ms:Math.round(performance.now()-t1),n,uit:W.uit,teller,log,ronde:D.ronde?r.log.map(x=>[x.at,x.tekst]).reverse():F.log,status:D.ronde?(r.status==='loopt'||r.status==='wacht'||r.status==='sluit'?'tijd':r.status):F.uit,fase1:D.ronde?r.log.map(x=>x).reverse().find(x=>/Doel van fase 1|verloren/.test(x.tekst))?.at:F.log[0]?.[0],eq:eq(),regels:s.log.filter(x=>!/geen bevestigde setup|Wacht/.test(x.line)).slice(0,60).map(x=>new Date(x.at).toISOString().slice(0,16)+' '+(x.n||1)+'x '+x.line)};
   },D);
   tot.push({wi,t0,test:S,R,fout});await ctx.close();
  }));
@@ -106,5 +109,8 @@ const kort=(B,a,b)=>{const i=B.findIndex(x=>x.t>=a);let j=B.findIndex(x=>x.t>=b)
   if(process.env.MATEN)for(const m of maten)console.log('     maat',m);
   anders.sort((a,b)=>a[1]<b[1]?-1:1);for(const x of anders.slice(0,+(process.env.TOON||0)))console.log('    ',x.join(' '));if(process.env.LOG)console.log(R.regels.join('\n'));
  }
+ if(process.env.CONTROLE)for(const {wi,R} of tot){const w={T:.875,A:1,B:.625},rem=s=>{const d=(1-s/ACC)*100;return d>6?.1:d>4?.25:d>2?.4:d>.5?.7:1},k=TAC==='funded'?.48:1;let mis=0,n=0,met=0;
+  for(const [tag,x] of R.risico){const [,s,f]=x.match(/^saldo (\d+) .*filter ([\d.]+)/),wil=Math.min(.9,k*w[tag]*f*(TAC==='halen'&&process.env.FASE==='2'?1:rem(+s))),v=+(x.match(/de tactiek wilde ([\d,]+)%/)||[])[1]?.replace(',','.');n++;if(rem(+s)<1)met++;if(!(v<=wil+.0051))mis++;else if(Math.abs(v-wil)>.0051)R.minder=(R.minder||0)+1}
+  console.log('CONTROLE start',wi,TAC,'fase',process.env.FASE||1,'| orders',n,'| onder de start',met,'| te groot',mis,'| kleiner door de grens per idee',R.minder||0,'| in verboden tijd',R.stil.length,JSON.stringify(R.stil.slice(0,4)),'| vermogen',Math.round(R.eq))}
  for(const x of SOM)console.log('SOM',x.join(' '));
 })().catch(e=>{console.error(e);process.exit(1)});
