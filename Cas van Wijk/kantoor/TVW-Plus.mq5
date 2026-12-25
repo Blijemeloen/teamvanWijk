@@ -1,12 +1,12 @@
 #property strict
-#property version "1.20"
-#property description "TVW-Plus: tactiek 1.3 Plus van Team van Wijk als losse robot. Handelt op een demo, op een FTMO-challenge of, met tactiek 1.0, op je funded rekening."
+#property version "1.30"
+#property description "TVW-Plus van Team van Wijk: Challenge halen (demo of FTMO-challenge) en Funded houden (na het slagen), dezelfde twee tactieken als in het kantoor."
 #property description "Zet hem op een M15-grafiek van goud (XAUUSD). Zonder rekeningnummer kijkt hij alleen mee."
 #include <Trade/Trade.mqh>
 
 input long DemoRekening=0; // Nummer van je demorekening. Alleen daar handelt hij. 0 = alleen meekijken.
-input long ChallengeRekening=0; // Nummer van je echte FTMO-challenge of verificatie. Hij doet daar een fase en stopt dan. 0 = uit.
-input long FundedRekening=0; // Na het slagen: nummer van je funded rekening bij FTMO, of van een demo om te oefenen. Daar handelt hij met tactiek 1.0. 0 = uit.
+input long ChallengeRekening=0; // Nummer van je echte FTMO-challenge of verificatie. Tactiek Challenge halen: hij doet een fase en stopt dan. 0 = uit.
+input long FundedRekening=0; // Na het slagen: nummer van je funded rekening bij FTMO, of van een demo om te oefenen. Tactiek Funded houden. 0 = uit.
 input int BeginFase=1; // 1 = fase 1 (+10%), op een demo daarna vanzelf fase 2 (+5%). 2 = alleen fase 2 (verificatie).
 input double StartSaldo=0; // Saldo aan het begin van die fase. 0 = het saldo vlak voor de eerste trade van deze robot.
 input datetime TelVanaf=0; // Opnieuw beginnen op dezelfde demo: trades van voor dit moment (servertijd) tellen niet mee. 0 = alles telt.
@@ -14,6 +14,7 @@ input string GoudNaam=""; // Leeg = de grafiek waar hij op staat, of zelf zoeken
 input string BitcoinNaam=""; // Leeg = zelf zoeken naar BTCUSD
 input bool Meldingen=true; // Berichten naar de MT5-app op je telefoon, als meldingen in MT5 aan staan
 input int NieuweNa=60; // Staat fase 1 zoveel dagen na de eerste trade nog onder de start, dan elke ochtend: tijd voor een nieuwe challenge. 0 = uit (bij je derde).
+input bool RemInFase2=false; // false = Challenge halen, het snelst. true = rustiger (1.3 Plus): kies dat als je maar een challenge kunt kopen.
 input ulong Magic=27120000;
 // De drie onderdelen van 1.3 Plus: 0 goudtrend, 1 Azie (goud), 2 bitcointrend. Dit is de geteste tactiek, daarom geen instellingen.
 const string NAAM[3]={"goudtrend","Azie","bitcointrend"};
@@ -324,7 +325,7 @@ bool Lees(const long nu){
   for(int i=0;i<ArraySize(T);i++)if(!T[i].open&&T[i].uit<T[i].lots-1e-9)compleet=false; // net gesloten, nog niet in de geschiedenis
   if(stadium==LOOPT&&eigen==0&&compleet&&AccountInfoDouble(ACCOUNT_BALANCE)<=start*0.9)stadium=KWIJT;
   return true;}
-double Rem(){const double b=AccountInfoDouble(ACCOUNT_BALANCE)/start*100;return b<94?0.1:b<96?0.25:b<98?0.4:b<99.5?0.7:1;}
+double Rem(){if(fase==2&&!RemInFase2&&!Funded())return 1;const double b=AccountInfoDouble(ACCOUNT_BALANCE)/start*100;return b<94?0.1:b<96?0.25:b<98?0.4:b<99.5?0.7:1;}
 double Waarde(const int m,const int d,const double lots,const double van,const double naar){
   double w=0;return OrderCalcProfit(d>0?ORDER_TYPE_BUY:ORDER_TYPE_SELL,K[m].naam,lots,van,naar,w)?w:EMPTY_VALUE;}
 // Resultaat van het lopende idee (zelfde markt en richting, hoogstens een uur ertussen) als alles wat open staat nu op zijn stop sluit.
@@ -432,16 +433,16 @@ void Filter(const long nu){
   const string tekst="filter x"+Getal(filter,1)+(vorm<0?", nog te weinig geschiedenis van goud en bitcoin (hij probeert het elke minuut opnieuw)":", resultaatlijn "+Getal(stand)+" tegen gemiddeld "+Getal(gemiddeld));
   if(tekst!=filterTekst){filterTekst=tekst;Print("TVW-Plus: ",tekst);}}
 string Stand(){const double saldo=AccountInfoDouble(ACCOUNT_BALANCE);
-  if(Funded())return stadium==KWIJT?"De funded rekening is verloren (begonnen met "+Getal(start)+"). De robot opent niets meer.":"Funded met tactiek 1.0, begonnen met "+Getal(start)+", grens "+Getal(start*0.9);
+  if(Funded())return stadium==KWIJT?"De funded rekening is verloren (begonnen met "+Getal(start)+"). De robot opent niets meer.":"Funded houden, begonnen met "+Getal(start)+", grens "+Getal(start*0.9);
   if(Echt()&&stadium==VULT)return "Doel van fase "+IntegerToString(fase)+" binnen, saldo "+Getal(saldo)+". Nu nog "+IntegerToString(4-dagen)+" handelsdagen: elke dag een heel kleine trade.";
-  if(Echt()&&stadium==GEHAALD)return "FASE "+IntegerToString(fase)+" GEHAALD, saldo "+Getal(saldo)+". De robot opent hier niets meer. "+(fase==1?"Krijg je de rekening voor fase 2, zet hem daar neer met BeginFase 2.":"Wacht op bericht van FTMO.");
+  if(Echt()&&stadium==GEHAALD)return "FASE "+IntegerToString(fase)+" GEHAALD, saldo "+Getal(saldo)+". De robot opent hier niets meer. "+(fase==1?"Krijg je de rekening voor fase 2, zet hem daar neer met BeginFase 2.":"Krijg je de funded rekening, zet hem daar neer met FundedRekening.");
   return stadium==GEHAALD?"Gehaald! Het doel van fase 2 is binnen. De robot opent niets meer.":
     stadium==KWIJT?"De challenge is verloren (begonnen met "+Getal(start)+"). De robot opent niets meer."+(Echt()?"":" Opnieuw beginnen kan met TelVanaf."):
     stadium==WACHT?"Fase 1 gehaald met saldo "+Getal(saldo)+". Fase 2 begint "+TimeToString((datetime)wachtTot)+" (servertijd).":
     "Fase "+IntegerToString(fase)+", start "+Getal(start)+", doel "+Getal(Doel())+", grens "+Getal(start*0.9);}
 void Ronde(){
   const long nu=(long)TimeTradeServer();Verstuur(nu);Agenda(nu);
-  if(!Koersen()||!Lees(nu)){if(nu!=wachtNu){wachtNu=nu;Comment("TVW-Plus 1.20: wacht op MT5. De koersen of de handelsgeschiedenis zijn nog niet binnen.");}return;}
+  if(!Koersen()||!Lees(nu)){if(nu!=wachtNu){wachtNu=nu;Comment("TVW-Plus 1.30: wacht op MT5. De koersen of de handelsgeschiedenis zijn nog niet binnen.");}return;}
   if(nu/86400!=filterDag||(vorm<0&&nu/60!=filterMin))Filter(nu);
   const string nee=Waarom(),stand=nu==laatsteStand?vorigeStand:Stand();const double vermogen=AccountInfoDouble(ACCOUNT_EQUITY),saldo=AccountInfoDouble(ACCOUNT_BALANCE);
   if(nee!=waarom){waarom=nee;Print("TVW-Plus: ",nee==""?(Echt()?"handelt op deze challenge":Funded()?"handelt op deze funded rekening":"handelt op deze demo"):nee);}
@@ -474,7 +475,7 @@ void Paneel(const long nu){
   const string g0=MoetDicht(0,nu),let=(g0==""?"goud mag":"goud dicht ("+g0+")")+(nu<agendaTot?", nieuwsagenda gelezen":", nieuwsagenda niet gelezen: goud gaat op vaste tijden dicht");
   const double over=saldo-start*UITBUFFER;const bool uit=Funded()&&Weekdag(nu)==6&&ArraySize(T)>0&&eigen==0&&PraagDag(nu)-(uitDag>=0?uitDag:PraagDag(T[0].van))>=14&&over>=0.005*start;
   if(ochtend)Meld("goedemorgen. "+(uit?"UITBETALEN KAN: "+Getal(over)+" boven je buffer, alles staat dicht tot maandag. ":"")+(Funded()&&nu>=agendaTot?"Let op: "+let+". ":"")+waarom+(waarom==""?"":" ")+(nieuw==""?vorigeStand:nieuw)+", "+kort+(btc&&nu-(long)b.time<3600?"":". Let op: al een uur geen koers van bitcoin")); // elke ochtend om 8 uur een teken van leven
-  Comment(Funded()?"TVW-Plus 1.20 (tactiek 1.0, funded)\n":"TVW-Plus 1.20 (tactiek 1.3 Plus)\n",waarom==""?(Echt()?"Handelt op challenge ":Funded()?"Handelt op funded rekening ":"Handelt op demo ")+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)):waarom,"\n",vorigeStand,nieuw==""?"":"\n"+nieuw,"\nNu: ",kort,"\nRisico: rem x",Getal(Rem()),", ",filterTekst,Funded()?"\n"+let:"",
+  Comment(Funded()?"TVW-Plus 1.30 (Funded houden)\n":"TVW-Plus 1.30 (Challenge halen)\n",waarom==""?(Echt()?"Handelt op challenge ":Funded()?"Handelt op funded rekening ":"Handelt op demo ")+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)):waarom,"\n",vorigeStand,nieuw==""?"":"\n"+nieuw,"\nNu: ",kort,"\nRisico: rem ",fase==2&&!RemInFase2&&!Funded()?"uit in fase 2":"x"+Getal(Rem()),", ",filterTekst,Funded()?"\n"+let:"",
     "\nGoud: laatste koers ",goud?TimeToString(g.time):"geen",", hoogste punt van 48 uur ",Getal(K[0].hoog),", uurbeweging ",Getal(K[0].atr),
     "\nBitcoin: laatste koers ",btc?TimeToString(b.time):"geen",", hoogste punt van 96 uur ",Getal(K[1].hoog),", uurbeweging ",Getal(K[1].atr),
     vreemd?"\nEr staat een trade of order van iets anders op deze rekening. Zolang die er is opent de robot niets nieuws.":"",compleet?"":"\nMT5 haalt de handelsgeschiedenis nog op.");}
@@ -494,6 +495,5 @@ int OnInit(){
   K[0].naam=Zoek(GoudNaam,"XAUUSD");K[1].naam=Zoek(BitcoinNaam,"BTCUSD");K[0].uur=0;K[1].uur=0;
   if(K[0].naam==""||K[1].naam==""){Print("TVW-Plus: ",K[0].naam==""?"goud":"bitcoin"," niet gevonden bij deze broker. Vul de naam zelf in.");return INIT_PARAMETERS_INCORRECT;}
   begin=(long)TimeTradeServer();kwartier=begin/900;if(!EventSetTimer(1))return INIT_FAILED;
-  Print("TVW-Plus 1.20: goud = ",K[0].naam,", bitcoin = ",K[1].naam);return INIT_SUCCEEDED;}
-void OnDeinit(const int reden){EventKillTimer();Comment("");}
-void OnTick(){Ronde();} void OnTimer(){Ronde();}
+  Print("TVW-Plus 1.30: goud = ",K[0].naam,", bitcoin = ",K[1].naam);return INIT_SUCCEEDED;}
+void OnDeinit(const int reden){EventKillTimer();Comment("");} void OnTick(){Ronde();} void OnTimer(){Ronde();}
