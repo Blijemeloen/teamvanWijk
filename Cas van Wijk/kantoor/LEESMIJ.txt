@@ -1,4 +1,47 @@
-﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.01
+﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.10
+
+NIEUW · TVW-PLUS 1.10: STAND VOOR EEN ECHTE FTMO-CHALLENGE
+De robot kan nu ook op een echte FTMO 2-Step challenge handelen. Op een demo
+handelt hij precies zoals 1.01. Deze stand staat uit tot jij het nummer van
+de challenge invult.
+EXACT ZO MOET HIJ STAAN (tabblad Invoer):
+                      FASE 1 (Challenge)     FASE 2 (Verification)
+  DemoRekening        0                      0
+  ChallengeRekening   nummer van fase 1      nummer van fase 2
+  BeginFase           1                      2
+  StartSaldo          0                      0
+  TelVanaf            0                      0
+  GoudNaam            leeg                   leeg
+  BitcoinNaam         leeg                   leeg
+  Meldingen           true                   true
+  NieuweNa            60                     60
+  Magic               27120000               27120000
+(NieuweNa op 0 bij je tweede challenge. In fase 2 doet hij niets.)
+* EEN FASE, DAN STOP: bij +10% (fase 1) of +5% (fase 2) sluit hij alles en
+  opent hij daar niets meer. Je krijgt een bericht. Zet hem op de nieuwe
+  rekening van FTMO neer met de kolom voor fase 2.
+* 4 HANDELSDAGEN: is het doel binnen maar heb je nog geen 4 dagen met een
+  nieuwe trade, dan doet hij op elke volgende werkdag een minuut lang een zo
+  klein mogelijke trade in goud, met een stop van 0,02% (2 dollar bij 10.000).
+* SLOTEN: alleen bij FTMO, alleen op precies dat nummer, alleen met losse
+  trades naast elkaar (hedging). Anders kijkt hij mee en zegt hij waarom.
+* NIET VOOR EEN FUNDED REKENING. Daar is hij niet voor gemaakt of getest. De
+  robot kan een funded rekening niet van een challenge onderscheiden, dus vul
+  zo'n nummer nooit in.
+* VOOR JE BEGINT:
+  1. Laat hem eerst een paar weken op een demo of een Free Trial van FTMO
+     draaien. Bij een echte broker is hij nog nooit getest.
+  2. Kies 2-Step, 10.000 dollar, rekeningtype Standard en geen Swing. Lees op
+     het bestelformulier na: fase 2 is 5%, dagverlies 5%, verlies 10%.
+  3. Zet hem op een verse rekening en handel er zelf niet op. Een trade van
+     jezelf houdt hem tegen.
+  4. Draait hij op de VPS, laat Algo Trading op je pc dan uit. Twee robots op
+     dezelfde rekening nemen samen dubbel risico.
+  5. In de grafiek hoort "Handelt op challenge" met je nummer te staan, in het
+     journaal van de VPS "handelt op deze challenge".
+* KANS volgens de test, beide fases binnen een half jaar, hoogstens één keer
+  opnieuw: ongeveer 83% over 2023 t/m 2026. In slechte jaren veel lager (2018
+  t/m 2022 45%, 2022 maar 1%). Je kunt het geld voor de challenge kwijtraken.
 
 NIEUW · TVW-PLUS 1.01: BERICHT "TIJD VOOR EEN NIEUWE CHALLENGE"
 De losse robot geeft nu een seintje als je challenge vastzit. Hij handelt
@@ -23,8 +66,8 @@ NIEUW · TVW-PLUS 1.00: 1.3 PLUS ALS LOSSE ROBOT (KANTOOR BLIJFT V27.52)
 Dezelfde tactiek als 1.3 Plus, maar helemaal in MetaTrader zelf. Hij heeft
 het kantoor en Windows niet nodig. Daarom kan hij dag en nacht draaien op de
 VPS van MetaTrader, terwijl je pc uit staat. In het kantoor verandert niets.
-ALLEEN DEMO: hij handelt alleen op de demorekening waarvan je zelf het
-nummer invult. Op een rekening met echt geld doet hij nooit iets.
+SLOT: hij handelt alleen op de demo waarvan je zelf het nummer invult, of
+sinds 1.10 op een FTMO-challenge die je invult (zie bovenaan).
 
 A. OP JE EIGEN PC ZETTEN
 1. Log in MT5 in op een demo waar verder niets op draait. Neem een demo met
@@ -41,6 +84,7 @@ A. OP JE EIGEN PC ZETTEN
 EXACT ZO MOET HIJ STAAN (tabblad Invoer, op een demo als oefen-challenge)
 Dit zijn de geteste instellingen. Alleen het rekeningnummer vul je zelf in.
   DemoRekening   het nummer van je demo
+  ChallengeRekening  0   (alleen voor een echte challenge, zie bovenaan)
   BeginFase      1       (eerst +10%, daarna vanzelf fase 2 met +5%)
   StartSaldo     0       (hij neemt het saldo vlak voor zijn eerste trade)
   TelVanaf       0       (alleen invullen als je opnieuw begint)
@@ -60,7 +104,7 @@ B. DAG EN NACHT OP DE VPS VAN METATRADER
    ongeveer 15 dollar per maand. MT5 pakt zelf een server dicht bij je broker.
 3. Kies Migreren (Migrate) en dan Alles (All).
 4. Kijk bij Toolbox > VPS > Journaal, soort Experts. Daar hoort te staan
-   "TVW-Plus 1.01" en "handelt op deze demo". Je pc mag nu uit.
+   "TVW-Plus 1.10" en "handelt op deze demo". Je pc mag nu uit.
 MT5 zet Algo Trading op je pc daarna zelf uit. Laat dat zo, anders handelen
 je pc en de VPS dubbel. Verander je later iets op je pc, dan geldt dat pas na
 opnieuw migreren.
@@ -78,8 +122,9 @@ WAT HIJ DOET
   trades zie je altijd in de MT5-app.
 * OPNIEUW BEGINNEN op dezelfde demo: sluit alles, vul bij TelVanaf de datum
   en tijd van nu in (tijd van MT5) en migreer opnieuw. Of neem een nieuwe demo.
-* NOG NIET VOOR EEN CHALLENGE: vul het nummer van een FTMO-rekening niet in.
-  MT5 kan zo'n rekening een demo noemen en dan zou hij daar echt op handelen.
+* VOOR EEN CHALLENGE vul je ChallengeRekening in en niet DemoRekening. In de
+  demo-stand gaat hij na fase 1 door op dezelfde rekening, en dat hoort bij
+  een echte challenge niet.
 
 HOE GOED HIJ IS
 De robot zelf nagespeeld op de koersen uit MT5, met de kosten van FTMO, saldo
