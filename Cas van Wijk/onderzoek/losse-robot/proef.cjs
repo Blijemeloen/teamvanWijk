@@ -2,6 +2,7 @@
 // node losse-robot/proef.cjs <werkmap> [alles]        61 starts per jaar en alle storingen. Met "alles" 183 starts per jaar, ook met top en bodem van elke candle andersom, met extra glijden en met een heel jaar de tijd. Uitgang 0 = alles goed.
 // node losse-robot/proef.cjs <werkmap> tikken <map>    10 starts per jaar op echte goudtikken (jjjj-mm.bin: per tik UTC in ms als int64, bied en laat in duizendsten als int32), een paar minuten.
 // TVW_OUD=<map> node losse-robot/proef.cjs <werkmap> oud    alleen de starts van 2018-2022 op de oude koersen (zie oud/laad.cjs), ook met een heel jaar de tijd.
+// Met TVW_KLOK=15, 30 of 45 ervoor schuiven alle koersen zoveel minuten en komen er nieuwe uurcandles (ronde 133). Met "candles" (of TVW_ALLEEN=1 bij oud) alleen de koersbestanden en het filter, voor sim starten.
 // De werkmap krijgt candles, code en uitkomsten en hoort buiten de repo. Nodig: g++ met C++20.
 const fs=require('fs'),path=require('path'),{execFileSync,spawn}=require('child_process');
 const [W,wat='',TIK]=process.argv.slice(2);if(!W)throw Error('geef een werkmap');
@@ -11,8 +12,10 @@ const {MK}=require(O+'mkt.cjs');let goed=0,mis=0;const eis=(ok,tekst)=>{ok?goed+
 // 1. Candles naar bestanden van zes getallen: tijd, open, hoog, laag, slot, spread in punten
 const candles=(naam,B)=>{const F=new Float64Array(B.length*6);B.forEach((b,i)=>F.set([b.t/1000,b.o,b.h,b.l,b.c,b.sp||0],i*6));fs.writeFileSync(WM+'/'+naam+'.bin',Buffer.from(F.buffer))};
 const m5=()=>fs.readFileSync(DATA+fs.readdirSync(DATA).find(x=>/^XAUUSD.*_M5_/.test(x)),'latin1').split(/\r?\n/).slice(1).filter(Boolean).map(r=>{const x=r.split('\t'),[j,m,d]=x[0].split('.').map(Number),[u,n]=x[1].split(':').map(Number);return{t:Date.UTC(j,m-1,d,u,n),o:+x[2],h:+x[3],l:+x[4],c:+x[5],sp:+x[8]}});
-if(OUD){const L=require('../oud/laad.cjs').laad(MK,2018,2022);candles('0K',L.G())}else candles('0K',m5());
-const XH=MK.XAU.H(),XM=MK.XAU.M(),BH=MK.BTC5.H(),BM=MK.BTC5.M();candles('0H',XH);candles('0M',XM);candles('1H',BH);candles('1M',BM);
+const KL=(+process.env.TVW_KLOK||0)*6e4,schuif=B=>KL?B.map(b=>({...b,t:b.t-KL})):B;
+const uren=(H,M)=>{if(!KL)return H;const U=schuif(H).filter(b=>b.t<M[0].t);let u=null;for(const b of M){const t=Math.floor(b.t/36e5)*36e5;if(!u||u.t!==t)U.push(u={...b,t});else{u.h=Math.max(u.h,b.h);u.l=Math.min(u.l,b.l);u.c=b.c}}return U};
+if(OUD){const L=require('../oud/laad.cjs').laad(MK,2018,2022);candles('0K',schuif(L.G()))}else candles('0K',schuif(m5()));
+const XM=schuif(MK.XAU.M()),BM=schuif(MK.BTC5.M()),XH=uren(MK.XAU.H(),XM),BH=uren(MK.BTC5.H(),BM);candles('0H',XH);candles('0M',XM);candles('1H',BH);candles('1M',BM);
 
 // 2. MQL5 naar C++: eigenschappen en invoer weg, rijen zonder maat worden Arr<>
 function omzetten(){
@@ -44,6 +47,7 @@ const stukken=async(soort,van,tot)=>{const s=Math.ceil((tot-van)/16),d=await Pro
  for(const [d,s] of motor)if(stand.get(d)>=0)s===stand.get(d)?zelfde++:anders++;
  eis(zelfde>500&&anders<=(OUD?.02*zelfde:0),`stand van het filter gelijk aan de testmotor op ${zelfde} dagen, anders op ${anders}`);
  const F=WM+'/filter.txt';fs.writeFileSync(F,[...motor].map(([d,s])=>d+' '+(stand.get(d)>=0?stand.get(d):s)).join('\n')); // zolang er te weinig geschiedenis is telt de testmotor
+ if(wat==='candles'||process.env.TVW_ALLEEN)return;
  const basis=['filter='+F,'saldo=10000','fijn=1','sluitslip=0.0001','comuit=0.5'];
 
  if(wat==='tikken'){ // 4a. Echte tikken naast de candles uit dezelfde tikken

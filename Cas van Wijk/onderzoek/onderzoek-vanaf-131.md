@@ -168,3 +168,74 @@ Met hoogstens twee challenges, zoals LEESMIJ zegt: 143, 150, 183 en 135 = 611 va
 
 - **Controles:** demo-stand start voor start gelijk aan 1.01 (1.647 starts, 2018–2026). De proef kijkt zelf na of er bij "gehaald" 4 dagen met een nieuwe trade zijn, het saldo boven het doel staat en alles dicht is: 0 fouten. Drie robots met een expres ingebouwde fout (3 dagen, 20 dollar te vroeg, handelsdagen overslaan) worden betrapt. Ook met herstarts, geweigerde orders, late geschiedenis, en zes sloten: 0 trades. MetaEditor 0 fouten, 0 waarschuwingen.
 - **Niet te testen hier:** een echte FTMO-rekening, hun precieze firmanaam in MT5 en de VPS. Herkent hij FTMO niet, dan handelt hij niet en staat de reden in de grafiek.
+
+## Ronde 133: hangt 1.3 Plus af van het hele uur, en wat doet de spread om middernacht? (Claude, 25 december 2026)
+
+**Waarom.** Cas vraagt verder te gaan met verbeteren. Signalen, risicoverdeling en het moment van opnieuw beginnen zijn uitgezocht (rondes 112 tot 132). Nooit gemeten: (1) de robot rekent zijn hoogste punt, uitstap en ATR op uurcandles van heel uur tot heel uur. Dat het hele uur goed uitkomt kan geluk zijn. (2) De test rekent de spread van FTMO dag en nacht gelijk, terwijl die rond middernacht servertijd breder is.
+
+**Plan, vastgelegd vóór de uitkomst** (robotcode 1.10, FTMO-kosten, 10.000 dollar, 183 starts per jaar, 180 dagen, na 60 dagen onder de start opnieuw, fase 2 apart, ongunstige volgorde van top en bodem)
+- **A. Andere klok:** alle koersen 15, 30 en 45 minuten verschoven en de uurcandles opnieuw gemaakt uit kwartiercandles; filter en Azië-keuze gaan mee. Hoogstens twee en hoogstens drie challenges, 2023–2026 en apart 2018–2022. Het gemiddelde van de vier klokken is een eerlijker verwachting dan het hele uur alleen; scheelt dat meer dan 2 punten, dan noem ik voortaan het gemiddelde.
+- **B. Elk kwartier kijken:** hoogste punt, laagste punt en ATR over dezelfde 48, 96 en 24 uur, maar elk kwartier bijgewerkt in plaats van elk uur; nog steeds hoogstens één nieuwe eenheid per uur. Dat haalt het toeval van de klok eruit. *Eis:* eerst 2018–2022, minstens 3 punten beter dan het gemiddelde van de vier klokken én beter dan het hele uur, geen jaar meer dan 5 punten lager. Dan pas één keer 2023–2026 met dezelfde eis, zwakste jaar niet lager.
+- **C. Spread om middernacht:** goud 5 en 10 keer de gewone spread van 23.55 tot 00.05 en in het eerste kwartier na de dagelijkse pauze en het weekend, bitcoin 3 keer rond middernacht. Kost het minstens 2 punten, dan een versie zonder nieuwe instap in die kwartieren, met een eigen eis vooraf.
+- **D. Derde challenge sneller:** is er bij de derde minder dan 90 dagen over, dan met de snelle versie. Paden van ronde 130. *Eis:* +3 punten op 2023–2026 én op 2018–2022, zwakste FTMO-jaar niet lager, en hoogstens 1 op de 100 starts vaker alles kwijt.
+- Er wordt niets gebouwd zonder een ja van Cas.
+
+**Aanvulling op A, vastgelegd na de eerste uitkomst van A en vóór deze meting.** Met een andere klok schuift ook het Azië-deel (instap 2.00 uur UTC, bij de opening in China) een kwartier of meer op, en dat hoort echt bij een vaste tijd. Daarom *A2*: alleen de twee trends op klok 15, 30 of 45, Azië op het hele uur, filter gelijk. En *B* zo gebouwd dat Azië op het hele uur blijft. De eis van B geldt tegenover het gemiddelde van A2 en het hele uur.
+
+**Aanvulling A3, vastgelegd vóór de meting: komt het van het filter of van Azië?** De trends op een andere klok geven bijna hetzelfde (A2), dus het verschil in A zit in het filter of in Azië. *Filter:* gewone koersen met de filterstand van klok 15, 30 en 45. *Azië:* verschoven koersen met de filterstand van het hele uur. Komt meer dan de helft van het verschil van één van de twee, dan volgt daarvoor een eigen plan.
+
+**Uitkomst A3: het is Azië.** Met de filterstand van een andere klok 642, 643 en 639 van 732 (hele uur 640), op 2018–2022 lager (413, 387, 395 tegen 463). Met Azië 15, 30 of 45 minuten later 584, 525 en 642. Het Azië-deel los, gemiddelde winst per trade na FTMO-kosten in R (keer het risico), `gptA` op verschoven koersen:
+
+| Klok | −60 | −45 | −30 | −15 | **0** | +15 | +30 | +45 | +60 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2023–2026 | +0,06 | +0,06 | +0,05 | +0,10 | **+0,17** | +0,12 | +0,01 | +0,11 | +0,03 |
+| 2018–2022 | −0,08 | −0,14 | −0,12 | −0,10 | **−0,17** | −0,11 | −0,05 | −0,17 | −0,03 |
+
+Het hele uur is in 2023–2026 de beste van de negen en in 2018–2022 een van de twee slechtste. Op de oude jaren verliest Azië op alle negen klokken. Een eerlijke verwachting is dus ongeveer nul, niet +0,17.
+
+**Vervolg E, vastgelegd vóór de uitkomst: minder of geen Azië, voor een half jaar met opnieuw beginnen.** Voor 90 dagen en met één challenge is dit eerder gemeten (rondes 107, 110 en 129), niet met de regel van 60 dagen en niet met de robotcode. Rest van de robot en het filter gelijk.
+- *E1* Azië 0 (nu 1,0), *E2* Azië 0,5, *E3* Azië 0 en bitcoin 0,75 in plaats van 0,625. Hoogstens twee en hoogstens drie challenges.
+- *Vergelijken met* het gemiddelde van 1.3 Plus met Azië op de vier klokken (0, 15, 30, 45 minuten), want het hele uur is achteraf de beste. Het hele uur zelf staat er altijd naast.
+- *Eis:* minstens 3 punten beter dan dat gemiddelde op 2018–2022 én op 2023–2026, bij twee en bij drie challenges samen; op 2018–2022 ook niet slechter dan het hele uur; zwakste jaar van 2023–2026 niet lager dan bij dat gemiddelde; niet vaker alles kwijt.
+
+**Uitkomst E: zonder Azië valt 2026 om. Afgewezen.** Hoogstens drie challenges, 2023/24/25/26: E1 138/155/183/**23**, E2 136/150/183/78, E3 142/156/183/23, tegen 138/161/175/124 gemiddeld over de vier Azië-klokken en 153/151/183/153 op het hele uur. 2018–2022 358, 390 en 366 tegen gemiddeld 397. 2026 leunt dus bijna helemaal op Azië, en Azië op het moment van instappen.
+
+**Vervolg F, vastgelegd vóór de uitkomst: Azië verdelen over vier instappen.** Een kwart van de gewone grootte om 2.00, 2.15, 2.30 en 2.45 uur UTC. Elk kwart kiest zijn eigen richting uit zijn eigen 120 dagen en stapt uit volgens zijn eigen uren, precies zoals Azië op die klok in A3. Trends, rem, filter en grenzen gelijk. Zo middelt het geluk van één moment weg.
+- *Vergelijken met* het gemiddelde van de vier losse klokken (Z): 597,75 en 550 van 732 (hoogstens drie en twee) en 396,75 en 367,75 van 915.
+- *Eis:* minstens 3 punten beter dan dat gemiddelde op 2018–2022 én op 2023–2026, twee en drie challenges samen; zwakste jaar van 2023–2026 niet lager dan bij dat gemiddelde (hoogstens drie 124, hoogstens twee 87); niet vaker alles kwijt. Dat het hele uur alleen achteraf hoger uitkomt telt niet als bezwaar, maar staat er wel bij.
+- *Buren:* alleen 2.00 en 2.30 (elk de helft), en 2.15 en 2.45 (elk de helft): allebei ook beter dan hun eigen gemiddelde.
+- *Controle van de rekenweg:* met alleen het kwart van 2.00 uur op volle grootte moet elke trade gelijk zijn aan de robot.
+
+**Uitkomst F: beter op 2023–2026, slechter op 2018–2022. Afgewezen.** Eén kwart op volle grootte is trade voor trade gelijk aan de robot (hoogstens 1 cent afronding in de stop).
+
+| | Vier klokken gemiddeld | Verdeeld over vier | Punten |
+|---|---|---|---|
+| 2023–2026, hoogstens twee | 550 van 732 | 140/161/183/99 = 583 | +4,5 |
+| 2023–2026, hoogstens drie | 597,75 van 732 | 148/164/183/138 = 633 | +4,8 |
+| 2018–2022, hoogstens twee | 367,75 van 915 | 19/130/171/4/0 = 324 | −4,8 |
+| 2018–2022, hoogstens drie | 396,75 van 915 | 19/136/171/4/0 = 330 | −7,3 |
+
+De buurversies zijn daarom niet afgemaakt.
+
+**Uitkomst A en A2: de trends zijn stevig, het hele pakket niet.** Alleen de trends op klok 15 / 30 / 45: 636 / 634 / 636 met hoogstens drie en 604 / 607 / 599 met hoogstens twee (hele uur 640 en 611); 2018–2022 478 / 488 / 474 en 433 / 445 / 430 (463 en 407). Alles verschoven: 595 / 522 / 648 en 537 / 479 / 588; 2018–2022 385 / 414 / 317 en 361 / 387 / 297.
+
+**Uitkomst B: elk kwartier kijken is te weinig beter. Afgewezen.** 2018–2022 102/145/157/83/3 = 490 en 77/139/154/66/3 = 439, tegen gemiddeld 475,75 en 428,75 over de vier trendklokken: +1,6 en +1,1 punt, eis 3. Geen controle op 2023–2026.
+
+**Uitkomst C: de brede spread om middernacht kost bijna niets.** Goud 5 en 10 keer, bitcoin 3 keer: 636 en 607 van 732 bij allebei (nu 640 en 611). 2018–2022 469 en 424 bij 5 keer, 449 en 393 bij 10 keer (463 en 407). Minder dan 2 punten, dus geen aparte regel nodig.
+
+**Uitkomst D: een snellere derde challenge. Afgewezen.** Paden: 83,7 → 84,7% en 52,6 → 56,3%, maar alles kwijt gaat van 0,0 naar 6,1% en naar 24,7% (`mini/opnieuw.py snel`).
+
+**Besluit van ronde 133. Aan 1.3 Plus verandert niets, wel aan het cijfer dat we noemen.** Welk kwartier Azië instapt bepaalt veel, en 2.00 uur is in 2023–2026 achteraf de beste van negen. Een eerlijke verwachting is het gemiddelde van de vier klokken (robotcode, fase 2 apart, 180 dagen):
+
+| Jaar | Hoogstens twee: genoemd → eerlijk | Hoogstens drie: genoemd → eerlijk |
+|---|---|---|
+| 2023 | 78% → 70% | 84% → 76% |
+| 2024 | 82% → 87% | 83% → 88% |
+| 2025 | 100% → 95% | 100% → 95% |
+| 2026 | 74% → **48%** | 84% → **68%** |
+| **Samen** | **83% → 75%** | **87% → 82%** |
+| 2018–2022 | 44% → 40% | 51% → 43% |
+
+Alles kwijt gemiddeld 1,2% met hoogstens twee en 0% met hoogstens drie. Met hoogstens drie challenges scheelt het in 2026 20 punten, dus een derde achter de hand is nu belangrijker dan we dachten. Nieuwe versies moeten voortaan ook op de vier Azië-klokken beter zijn, niet alleen op 2.00 uur.
+
+**Narekenen:** `TVW_KLOK=15 node losse-robot/proef.cjs <werkmap> candles` (met `TVW_OUD` en `TVW_ALLEEN=1` en `oud` voor 2018–2022) maakt verschoven koersen en het filter; daarna `sim starten <werkmap> <jaar> filter=<werkmap van klok 0>/filter.txt saldo=10000 fijn=1 sluitslip=0.0001 comuit=0.5 omkeer=1 dagen=180 apart=1 echt=5001 firma=FTMO tweede=60 hoogstens=3`. C met `breed=5` of `breed=10`. E is `GEWICHT` in de robot. Azië los: `node mini/azie.cjs`.
