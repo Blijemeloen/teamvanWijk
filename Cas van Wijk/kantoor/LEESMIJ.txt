@@ -48,8 +48,9 @@ doet hij niets.)
   68%. Met hoogstens een keer opnieuw 75%, zwakste jaar 48%. (Eerder stond
   hier 83% bij een keer. Dat was te mooi: het hangt sterk af van het kwartier
   waarin het Azie-deel instapt, en 2.00 uur UTC kwam toevallig het beste uit.)
-  In slechte jaren veel lager (2018 t/m 2022 43%). Je kunt het geld voor alle
-  drie de challenges kwijtraken.
+  In slechte jaren veel lager (2018 t/m 2022 43%). In de test
+  waren gemiddeld bijna twee challenges nodig. Je kunt het geld voor alle
+  drie kwijtraken.
 
 NIEUW · TVW-PLUS 1.01: BERICHT "TIJD VOOR EEN NIEUWE CHALLENGE"
 De losse robot geeft nu een seintje als je challenge vastzit. Hij handelt

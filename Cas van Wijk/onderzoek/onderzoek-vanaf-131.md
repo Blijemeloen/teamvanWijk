@@ -239,3 +239,55 @@ De buurversies zijn daarom niet afgemaakt.
 Alles kwijt gemiddeld 1,2% met hoogstens twee en 0% met hoogstens drie. Met hoogstens drie challenges scheelt het in 2026 20 punten, dus een derde achter de hand is nu belangrijker dan we dachten. Nieuwe versies moeten voortaan ook op de vier Azië-klokken beter zijn, niet alleen op 2.00 uur.
 
 **Narekenen:** `TVW_KLOK=15 node losse-robot/proef.cjs <werkmap> candles` (met `TVW_OUD` en `TVW_ALLEEN=1` en `oud` voor 2018–2022) maakt verschoven koersen en het filter; daarna `sim starten <werkmap> <jaar> filter=<werkmap van klok 0>/filter.txt saldo=10000 fijn=1 sluitslip=0.0001 comuit=0.5 omkeer=1 dagen=180 apart=1 echt=5001 firma=FTMO tweede=60 hoogstens=3`. C met `breed=5` of `breed=10`. E is `GEWICHT` in de robot. Azië los: `node mini/azie.cjs`.
+
+## Ronde 134: kan Azië minder van geluk afhangen? (Claude, 25 december 2026)
+
+Ja van Cas op hoogstens twee keer opnieuw beginnen (maximaal drie challenges); LEESMIJ en de uitleg bij `NieuweNa` zijn aangepast, de handel niet. Daarna weer verder.
+
+**Waarom.** Ronde 133: het kwartier waarin Azië instapt bepaalt veel, vooral in 2026. Azië kiest elke dag mee of tegen op grond van zijn eigen laatste 120 dagen. Dat is een schatting uit weinig, ruizige trades. Dezelfde 120 dagen op vier klokken geven vier metingen van hetzelfde, dus een rustiger schatting.
+
+**Plan, vastgelegd vóór de uitkomst**
+- **A. Gedeelde keuze.** De robot blijft op één tijd instappen met hetzelfde signaal, dezelfde stop en hetzelfde beheer. Alleen de keuze mee, tegen of niets komt uit het gemiddelde van de vier klokken (hele uur, 15, 30, 45 minuten) over de laatste 120 dagen, zelfde drempel van 2R. Alleen trades die dan al dicht zijn tellen mee. *Buren:* 60, 180 en 240 dagen, drempel 0 en 4R.
+- *Eerst het Azië-deel los,* zonder rekening: gemiddelde R na FTMO-kosten (1,59 bp), gemiddeld over de vier klokken, apart voor de jaren vóór 2018, 2018–2022 en 2023–2026. Door naar de hele rekening als A in minstens twee van de drie perioden beter is dan de eigen keuze en in geen ervan meer dan 0,03R slechter, en de meeste buren ook beter zijn.
+- *Dan de hele rekening:* robotcode, vier klokken, hoogstens twee en drie challenges, 180 dagen. Eis zoals in ronde 133: gemiddeld over de vier klokken minstens 3 punten beter op 2018–2022 én 2023–2026, zwakste jaar niet lager, niet vaker alles kwijt.
+- *Ter informatie:* altijd mee en altijd tegen, om te zien of de keuze zelf iets waard is.
+
+**Uitkomst A: een gedeelde keuze helpt niet. Afgewezen.** Azië los, gemiddelde R na kosten over de vier klokken (`node mini/keus.cjs <van> <tot>`):
+
+| Keuze | 2008–2017 | 2018–2022 | 2023–2026 |
+|---|---|---|---|
+| Eigen 120 dagen (nu) | −0,029 | −0,125 | **+0,100** |
+| Gedeeld over vier klokken, 120 dagen | −0,020 | −0,132 | +0,041 |
+| Buren (60, 180, 240 dagen; 0R, 4R) | −0,035 tot +0,003 | −0,146 tot −0,113 | +0,017 tot +0,074 |
+| Altijd mee | +0,031 | −0,097 | +0,056 |
+| Altijd tegen | −0,157 | −0,113 | −0,015 |
+
+Niet doorgerekend als hele rekening. Wel een feit om te onthouden: over 19 jaar en vier klokken heeft Azië geen voordeel, met geen enkele keuze. Het verdient alleen in 2024–2026.
+
+**Vervolg B, vastgelegd vóór de uitkomst: iets beters op die plek, goud kopen op vaste uren.** Bekend uit de literatuur: goud stijgt vooral buiten de Amerikaanse handelsuren. Kaart van alle instap- en uitstapuren (New York-tijd, werkdagen, 3 tot 20 uur vasthouden, kopen en verkopen), beweging in basispunten min FTMO-kosten (1,59 heen en terug, 1,2 glijden, 1,7 rente over 17.00 New York bij kopen, 3 keer op woensdag).
+- *Kiezen* op 2008–2017: beste venster, waarbij alle vensters met een uur eerder of later instappen of uitstappen ook positief zijn, t minstens 3.
+- *Controle* op 2018–2022: t minstens 1,65 en minstens 3 van de 5 jaren positief. Daarna pas 2023–2026 bekijken, alle jaren positief.
+- *Alleen dan* als vervanger van Azië in de hele rekening, op vier klokken.
+
+**Uitkomst B: vaste uren leveren niets op na kosten. Afgewezen.** Beste van 864 vensters op 2008–2017: kopen om 20 uur, verkopen om 4 uur New York, +1,3 bp per nacht, t 1,42 (nodig 3). Het patroon is er wel (avond en Aziatische uren +0,5 tot +1,0 bp per uur, 7 en 11 uur −1,5), maar het is kleiner dan spread, glijden en rente. Niet verder gecontroleerd (`mini/uren.py`).
+
+**Vervolg C, vastgelegd vóór de uitkomst: Azië altijd mee met het signaal, zonder keuze.** Dit was in A alleen ter informatie; los was het beter dan de eigen keuze in 2008–2017 en 2018–2022 en slechter in 2023–2026. Het is eenvoudiger en heeft niets om op af te stemmen. Zelfde signaal, stop en beheer; zelfde eis voor de hele rekening als in A (vier klokken, +3 punten op 2018–2022 én op 2023–2026, zwakste jaar niet lager, niet vaker alles kwijt). Eerst hoogstens drie challenges; alleen als dat slaagt ook hoogstens twee. *Controle van de rekenweg:* met de eigen keuze uit een bestand moeten alle starts gelijk zijn.
+
+**Vervolg D, vastgelegd vóór de uitkomst: Azië alleen als de kosten klein zijn tegenover de stop.** De stop is 0,15 keer de gewone dagbeweging. Op een rustige markt is dat zo krap dat spread, commissie en glijden (2,8 bp heen en terug) een groot deel van het risico opeten; in 2025 en 2026 bewoog goud veel meer. Dat kan verklaren waarom Azië alleen in 2024–2026 verdient, en het is vooraf bekend op elke dag. Regel: alleen handelen als de kosten hoogstens 15% van de stopafstand zijn (stop minstens 18,7 bp). *Buren:* 10, 12,5, 17,5 en 20%. *Eerst los* (drie perioden, vier klokken, keuze zoals nu): per vijfde deel van de stopafstand moet het resultaat vóór kosten gelijk en ná kosten oplopend zijn, en de overgebleven trades moeten in alle drie de perioden beter zijn dan nu. Pas dan de hele rekening met de eis van A.
+
+**Uitkomst D: de kosten verklaren het niet. Afgewezen.** Alleen handelen bij kosten tot 15% van de stop: 2008–2017 −0,029 → −0,027, 2018–2022 −0,125 → **−0,212**, 2023–2026 +0,100 → +0,146. Vóór kosten zou elke groep van de stopafstand gelijk moeten zijn; dat is niet zo (2023–2026 +0,06 / +0,25 / +0,20, 2018–2022 −0,01 / −0,03 / −0,08 bij 11–15 / 15–20 / boven 20 bp). In 2018–2022 verliest Azië dus al zonder kosten.
+
+**Uitkomst C: altijd mee met het signaal is niet beter. Afgewezen.** Robotcode, gemiddeld over vier klokken, hoogstens drie challenges (met de eigen keuze uit een bestand waren alle starts van 2019 en 2026 gelijk aan de gewone robot):
+
+| Jaar | Nu | Altijd mee | Percentage |
+|---|---|---|---|
+| 2023 | 138 | 114 | 76% → 62% |
+| 2024 | 161 | 166 | 88% → 91% |
+| 2025 | 175 | 183 | 95% → 100% |
+| 2026 | 124 | 125 | 68% → 68% |
+| **Samen van 732** | **598** | **587** | **82% → 80%** |
+| 2018–2022 van 915 | 397 | 390 | 43% → 43% |
+
+**Besluit van ronde 134.** Aan 1.3 Plus verandert niets. Azië heeft over 2008–2022 geen voordeel, met geen enkele keuze, filter op kosten of verdeling over tijden, maar weglaten of halveren maakt de kans op slagen kleiner (ronde 133 E). Verder zoeken aan het Azië-deel op dezelfde koersen heeft geen zin; pas bij een nieuwe export opnieuw beoordelen. Gemiddeld gekocht bij hoogstens drie challenges over de vier klokken: 1,7 (2023–2026) en 2,1 (2018–2022).
+
+**Narekenen:** `sim keus <map> <van> <tot> > keus.txt`, daarna `sim starten … keus=keus.txt mee=1`.
