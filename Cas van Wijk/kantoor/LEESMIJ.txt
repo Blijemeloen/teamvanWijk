@@ -16,7 +16,11 @@ EXACT ZO MOET HIJ STAAN (tabblad Invoer):
   Meldingen           true                   true
   NieuweNa            60                     60
   Magic               27120000               27120000
-(NieuweNa op 0 bij je tweede challenge. In fase 2 doet hij niets.)
+(NieuweNa: 60 bij je eerste en tweede challenge, 0 bij je derde. In fase 2
+doet hij niets.)
+* OPNIEUW BEGINNEN: hoogstens twee keer, dus maximaal drie challenges in een
+  half jaar. Alleen als de robot het zegt (fase 1 loopt 60 dagen en staat
+  onder de start). Je derde challenge laat je gewoon doorlopen.
 * EEN FASE, DAN STOP: bij +10% (fase 1) of +5% (fase 2) sluit hij alles en
   opent hij daar niets meer. Je krijgt een bericht. Zet hem op de nieuwe
   rekening van FTMO neer met de kolom voor fase 2.
@@ -39,12 +43,13 @@ EXACT ZO MOET HIJ STAAN (tabblad Invoer):
      dezelfde rekening nemen samen dubbel risico.
   5. In de grafiek hoort "Handelt op challenge" met je nummer te staan, in het
      journaal van de VPS "handelt op deze challenge".
-* KANS volgens de test, beide fases binnen een half jaar, hoogstens één keer
-  opnieuw: ongeveer 75% over 2023 t/m 2026, zwakste jaar 2026 met 48%. (Eerder
-  stond hier 83%. Dat was te mooi: het hangt sterk af van het kwartier waarin
-  het Azie-deel instapt, en 2.00 uur UTC kwam toevallig het beste uit.) Met
-  hoogstens twee keer opnieuw 82%, zwakste jaar 68%. In slechte jaren veel
-  lager (2018 t/m 2022 40%). Je kunt het geld voor de challenge kwijtraken.
+* KANS volgens de test, beide fases binnen een half jaar, over 2023 t/m
+  2026: met hoogstens twee keer opnieuw ongeveer 82%, zwakste jaar 2026 met
+  68%. Met hoogstens een keer opnieuw 75%, zwakste jaar 48%. (Eerder stond
+  hier 83% bij een keer. Dat was te mooi: het hangt sterk af van het kwartier
+  waarin het Azie-deel instapt, en 2.00 uur UTC kwam toevallig het beste uit.)
+  In slechte jaren veel lager (2018 t/m 2022 43%). Je kunt het geld voor alle
+  drie de challenges kwijtraken.
 
 NIEUW · TVW-PLUS 1.01: BERICHT "TIJD VOOR EEN NIEUWE CHALLENGE"
 De losse robot geeft nu een seintje als je challenge vastzit. Hij handelt
@@ -52,15 +57,17 @@ precies zoals 1.00 en alleen op een demo. Zelf opnieuw beginnen doet hij niet.
 * WANNEER: fase 1 loopt 60 dagen of langer en staat dan onder de start, met
   open trades meegeteld. Het staat elke ochtend om 8 uur in het bericht op je
   telefoon en de hele dag in de grafiek, tot je weer boven de start staat.
-* WAT JE DOET: sluit alles en begin één keer opnieuw, op een demo met
+* WAT JE DOET: sluit alles en begin opnieuw, op een demo met
   TelVanaf (zie OPNIEUW BEGINNEN hieronder). Haast is niet nodig, een week
   later maakt bijna niets uit.
-* BIJ JE TWEEDE CHALLENGE zet je NieuweNa op 0. Dan komt het bericht niet
-  meer. Het advies is voor één nieuwe challenge, niet voor telkens weer een.
-* HOEVEEL HET SCHEELT, beide fases binnen een half jaar, nagespeeld op 10.000
-  dollar: zonder nieuwe challenge 70 / 63 / 100 / 38% (2023 t/m 2026), met een
+* HOOGSTENS TWEE KEER. Bij je tweede challenge laat je NieuweNa op 60 staan.
+  Bij je derde zet je hem op 0. Dan komt het bericht niet meer en laat je hem
+  lopen.
+* HOEVEEL EEN KEER OPNIEUW SCHEELT, beide fases binnen een half jaar,
+  nagespeeld op 10.000 dollar: zonder nieuwe challenge 70 / 63 / 100 / 38% (2023 t/m 2026), met een
   nieuwe na het bericht 76 / 78 / 100 / 74%. In een slecht jaar helpt het
-  weinig: 2022 bleef op 1%.
+  weinig: 2022 bleef op 1%. Deze cijfers gelden alleen voor 2.00 uur UTC en
+  zijn dus te mooi, zie KANS bovenaan.
 * BIJWERKEN: zet de nieuwe TVW-Plus.mq5 over de oude, druk in MetaEditor op
   F7, sleep hem opnieuw op de grafiek met je demonummer en migreer opnieuw
   naar de VPS. Hij leest alles terug, ook een challenge die al loopt.
@@ -94,7 +101,7 @@ Dit zijn de geteste instellingen. Alleen het rekeningnummer vul je zelf in.
   GoudNaam       leeg
   BitcoinNaam    leeg
   Meldingen      true
-  NieuweNa       60      (0 bij je tweede challenge)
+  NieuweNa       60      (0 bij je derde challenge)
   Magic          27120000
 MT5 toont soms de uitleg in plaats van deze namen; de volgorde is gelijk.
 Risico, stops, rem en filter zitten vast in de robot. Daar hoef je niets
