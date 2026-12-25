@@ -349,3 +349,47 @@ Volgens de regel vooraf wordt dat 0,6. Op de vier Azië-klokken blijkt die net t
 **Besluit van ronde 135.** Aan de robot verandert niets. Wel een voorstel voor Cas: een aparte funded-stand met 0,48 keer de grootte (hoogstens 0,48% per trade), goud dicht voor het weekend, geen winstdoel. 3 tot 4% per maand wordt niet gehaald. Beperkingen: 0% in de test is geen garantie (diepste stand −9,4%, grens −10%; starts overlappen), nieuwsregel van Standard niet nagebootst, en de regels van FTMO voor uitbetalen moeten eerst worden nagelezen. **Zonder ja niet bouwen.**
 
 **Narekenen:** marge met `hefg=50 hefb=3.33` in `sim starten`; funded met `python3 -B losse-robot/funded.py <map>` (uitleg bovenaan).
+
+## Ronde 136: tactiek 1.0 in de losse robot (25 december 2026)
+
+**Vraag van Cas:** "Ja, zet 1.0 in de losse robot." Na het slagen gaat hij van 1.3 Plus naar 1.0, en dat kon alleen in het kantoor.
+
+**1.0 volgens het kantoor:** 0,42 / 0,48 / 0,30% per trade (precies 0,48 keer 1.3 Plus), dezelfde rem, plafond 4,5% **keer de rem**, en het kleinste lot pas vanaf de **helft** (1.3 Plus: een kwart). Geen filter.
+
+**Nagelezen bij FTMO, funded 2-Step Standard:** (1) alles dicht voor elke pauze langer dan 2 uur; (2) van 2 minuten voor tot 2 minuten na groot dollarnieuws mag goud niet openen of sluiten, en **een geraakte stop telt ook**: rentebesluit, banen, bbp (eerste raming), Fed-notulen, inflatie. Bitcoin staat niet in die lijst; (3) uitbetalen kan vanaf 14 dagen na de eerste trade, met alles dicht; (4) verliesgrens vast op 10% onder het beginbedrag, dag 5%; geen regel over de beste dag.
+Pauzes in de goudkoersen 2018–2026: elk weekend, Goede Vrijdag, kerst en nieuwjaar, en elf Amerikaanse feestdagen waarop goud tussen 19.50 en 21.45 uur servertijd stopt. Allemaal uit te rekenen.
+
+**Plan, vastgelegd vóór de uitkomst.** Goud gaat dicht om 23.30 uur voor een dichte dag en om 19.00 uur op een korte dag. Een jaar per start, 61 starts per jaar om en om, vier Azië-klokken, kosten en hefboom van FTMO, uitbetalen zoals in ronde 135 C.
+- *Nieuws:* A niets doen (telt alleen de overtredingen); B goud dicht van 5 minuten voor tot 3 minuten na; C als B, maar op vaste tijden (elke werkdag 8.30 en 14.00 uur New York), voor als de nieuwsagenda van MT5 er niet is. De regel van FTMO gaat voor winst: het wordt B, met C als terugval, tenzij A nul overtredingen heeft.
+- *Bitcoin in het weekend:* door laten lopen of ook dicht. FTMO zegt er niets over. Scheelt dicht minder dan 0,3% per maand over alle jaren, dan dicht: dan is het hele weekend alles dicht en kan Cas uitbetalen.
+- *Filter:* geen, of half zo groot als uit vorm. Gekozen op 2018–2022: minst rekeningen kwijt, bij gelijk (verschil onder 0,5 punt) de kleinste kans op 8% onder de start, daarna de hoogste uitbetaling.
+- *Buffer:* 3% laten staan of alles opnemen, alleen als advies.
+
+**Vervolg D, vastgelegd toen alleen klok 0 van A, B, filter en weekend binnen was.** Op 10.000 dollar valt met het filter een deel van de trades weg, omdat het kleinste lot dan te groot is. Daarom ook: filter met het kleinste lot vanaf een kwart (zoals 1.3 Plus), en daarbij het plafond zonder rem. Overnemen alleen als er op vier klokken 2018–2022 geen rekening kwijt raakt, de kans op 8% onder de start hoogstens 1 punt hoger is dan met alleen het filter, en de uitbetaling in beide perioden hoger is.
+
+**Uitkomst.** Geen enkele rekening kwijt, bij A, B, C, F en G. Per maand bruto, vier klokken, 576 dezelfde starts per versie:
+
+| Versie | 8% of meer onder de start, 2018–2022 / 2023–2026 | Diepste stand | Per maand 2018–2022 | Per maand 2023–2026 (23/24/25/26) |
+|---|---|---|---|---|
+| B: 1.0, goud dicht rond nieuws, alles dicht in het weekend | 17,8% / 2,3% | −9,5% | 0,70% | 1,95% (1,77/2,38/2,77/0,43) |
+| B, bitcoin door in het weekend | 20,9% / 2,3% | −9,8% | 0,67% | 1,98% |
+| **F: B met het filter** | **0% / 1,2%** | −8,4% | 0,71% | 1,92% (2,13/1,68/2,67/0,88) |
+| G: F, kleinste lot vanaf een kwart | 11,9% / 5,1% | −9,5% | 0,70% | 2,20% |
+| H: G, plafond zonder rem | 13,1% / 5,1%, **1,2% kwijt** | −10,0% | 0,74% | 2,23% |
+
+- *Nieuws (klok 0, 144 starts):* niets doen geeft 1.248 openingen of sluitingen in goud binnen 2 minuten van groot nieuws, 8 à 9 per jaar. Mijden kost 2,34 → 2,20% (2023–2026) en 0,46 → 0,43% (2018–2022).
+- *Terugval zonder agenda:* elke werkdag twee keer dicht kost te veel (2,20 → 0,83%). Daarom na de eerste uitkomst veranderd: alleen de dagen waarop zulk nieuws kan vallen. Mist 6 van 444 tijden (spoedbesluit van maart 2020, data na de sluiting van de overheid in 2025, 5 juli 2018).
+- *Bitcoin in het weekend* scheelt 0,03%: alles dicht.
+- G en H vallen af volgens vervolg D.
+
+**De robot zoals hij nu is** (F met de nieuwe terugval, vier klokken, 31 starts per jaar, 1.116 starts): 0 kwijt, diepste stand −8,6%, slechtste dag −3,0%, 1,91% per maand (2,08/1,64/2,72/**0,88**), 2018–2022 0,70% (0,36/1,49/1,59/0,07/0,00). Nul keer goud rond nieuws, nul keer iets open in het weekend. Goud stond alleen open in de storing van de beurs op 28 november 2025, die niemand kon voorzien.
+Agenda werkt nooit (klok 0 en 30): 1,79 → 1,33%. Alles opnemen in plaats van 3% laten staan: 1,79 → 1,45% (2023–2026), 0,80 → 0,86% (2018–2022), ook 0 kwijt. Advies: 3% laten staan als FTMO dat toelaat.
+
+**Lager dan de 2,7% van ronde 135.** Daar telden nog niet mee: het kleinste lot en het plafond van 1.0, feestdagen, nieuws, bitcoin dicht in het weekend, en het filter. 1,9% is het eerlijke getal.
+
+**Gebouwd: TVW-Plus 1.20.** Nieuwe instelling `FundedRekening`. Demo en challenge handelen gelijk aan 1.10: 12 vergelijkingen (en 6 met storingen) zonder verschil in een trade. Feestdagen nagerekend tegen de koersen: alle dichte en korte dagen van 2018–2026 goed, alleen Juneteenth voor 2022 onnodig streng.
+**Fout gevonden en hersteld door de proefbank:** staat een uitbetaling al in het saldo maar nog niet in de geschiedenis van MT5, dan rekende de robot terug vanaf een te laag bedrag en noemde hij de rekening verloren (17 van 28 starts, allemaal vlak na een uitbetaling). Op funded telt dat terugrekenen nu alleen als saldo en geschiedenis kloppen; de grens blijft bewaakt op het echte saldo en vermogen. Daarna 0 kwijt, ook met negen boekingen achterstand, en zonder achterstand is de handel gelijk gebleven.
+**Tijdstappen:** in stappen van 9 in plaats van 40 seconden blijft de uitbetaling gelijk (1,97/1,13/2,90/0,88 tegen 1,93/1,13/2,95/0,88%, 22 starts per jaar, twee klokken). Met een op vijf orders geweigerd geeft de grove stap 47 keer goud rond nieuws, omdat de robot dan maar 3 keer mag proberen; met fijne stappen 0.
+**Niet getest:** een echte broker, een FTMO-rekening, en of de nieuwsagenda op de VPS van MetaTrader werkt (een artikel op mql5.com zegt van wel, de handleiding zwijgt). Nieuwstijden: `nieuws.csv` van ronde 108, met 21 + 17 tijden die een uur verkeerd stonden hersteld, en de gaten van 2020–2022 en 2025 met de hand aangevuld; goud beweegt op die momenten 3 keer zo veel als op dezelfde tijd op andere dagen.
+
+**Narekenen:** `sim starten <map> <jaar> … funded=5001 firma=FTMO modus=2 dagen=365 starts=61 elke=2 nieuws=<bestand> agenda=1 buffer=3` (uitleg boven in `sim.cpp`). `losse-robot/funded.py` van ronde 135 is hierdoor vervangen en staat nog in commit 4357ca5.

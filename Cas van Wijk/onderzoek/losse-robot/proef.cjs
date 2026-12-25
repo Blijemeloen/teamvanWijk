@@ -19,7 +19,7 @@ const XM=schuif(MK.XAU.M()),BM=schuif(MK.BTC5.M()),XH=uren(MK.XAU.H(),XM),BH=ure
 
 // 2. MQL5 naar C++: eigenschappen en invoer weg, rijen zonder maat worden Arr<>
 function omzetten(){
- const T='string|double|long|int|bool|ulong|Kaars|Markt|Dag|Keus|Proef|Opdracht|Trade|MqlRates';let s=fs.readFileSync(path.join(__dirname,'..','..','kantoor','TVW-Plus.mq5'),'utf8').replace(/^#(property|include).*$/gm,'').replace(/^input (?=\w)/gm,'');
+ const T='string|double|long|int|bool|ulong|Kaars|Markt|Dag|Keus|Proef|Opdracht|Trade|MqlRates|MqlCalendarValue';let s=fs.readFileSync(path.join(__dirname,'..','..','kantoor','TVW-Plus.mq5'),'utf8').replace(/^#(property|include).*$/gm,'').replace(/^input (?=\w)/gm,'');
  s=s.replace(new RegExp('(const )?\\b('+T+') &(\\w+)\\[\\]','g'),(_,c,t,n)=>(c||'')+'Arr<'+t+'> &'+n);
  return s.replace(new RegExp('((?:^|(?<=[;{(\\n]))\\s*)('+T+') ([^;()=]*\\w\\[\\][^;()]*|[^;()]*,\\w+\\[\\][^;()]*);','g'),(_,wit,t,rest)=>{const d=[];let diep=0,cur='';for(const c of rest){if('({['.includes(c))diep++;if(')}]'.includes(c))diep--;if(c===','&&!diep){d.push(cur);cur=''}else cur+=c}d.push(cur);
   const rij=d.map(x=>x.trim()).filter(x=>x.endsWith('[]')).map(x=>x.slice(0,-2)),rest2=d.filter(x=>!x.trim().endsWith('[]'));return wit+(rest2.length?t+' '+rest2.join(',')+';':'')+'Arr<'+t+'> '+rij.join(',')+';'});
@@ -30,7 +30,7 @@ execFileSync('g++',['-O3','-march=native','-std=c++20','-Wall','-Wno-unused','-o
 // Hoogstens vier programma's tegelijk
 let bezig=0;const rij=[];const volgende=()=>{while(bezig<4&&rij.length){const [a,klaar]=rij.shift();bezig++;const k=spawn(W+'/sim',a);let u='',f='';k.stdout.on('data',x=>u+=x);k.stderr.on('data',x=>f+=x);k.on('close',code=>{bezig--;klaar({u:u.split('\n').filter(Boolean),f:f.trim(),code});volgende()})}};
 const sim=(...a)=>new Promise(r=>{rij.push([a.map(String),r]);volgende()});
-const starten=async(jaar,opties)=>{const r=await sim('starten',WM,jaar,...opties),j=r.u.find(x=>x.startsWith('J;'))?.split(';')||[];return{S:r.u.filter(x=>x.startsWith('S;')).map(x=>x.split(';')),T:r.u.filter(x=>x.startsWith('T;')),n:+j[2],ok:+j[3],weg:+j[4],trades:+j[5],laag:+j[6],dag:+j[7],fouten:+j[8],adv:+j[11],vul:+j[12],f:r.f}};
+const starten=async(jaar,opties)=>{const r=await sim('starten',WM,jaar,...opties),j=r.u.find(x=>x.startsWith('J;'))?.split(';')||[];return{S:r.u.filter(x=>x.startsWith('S;')).map(x=>x.split(';')),T:r.u.filter(x=>x.startsWith('T;')),n:+j[2],ok:+j[3],F:r.u.filter(x=>x.startsWith('F;')).map(x=>x.split(';').map(Number)),weg:+j[4],trades:+j[5],laag:+j[6],dag:+j[7],fouten:+j[8],adv:+j[11],vul:+j[12],f:r.f}};
 const stukken=async(soort,van,tot)=>{const s=Math.ceil((tot-van)/16),d=await Promise.all([...Array(16).keys()].map(i=>sim(soort,WM,van+i*s,Math.min(tot,van+(i+1)*s))));return d.flatMap(x=>x.u).map(x=>x.split(' '))};
 
 (async()=>{
@@ -82,5 +82,13 @@ const stukken=async(soort,van,tot)=>{const s=Math.ceil((tot-van)/16),d=await Pro
  const [ref2,GC,NC]=await Promise.all([loop(...H),Promise.all(goedC.map(x=>loop(...x.slice(1)))),Promise.all(nietC.map(x=>proef(...x.slice(1))))]);
  console.log(`  demo-stand met fase 2 apart: ${ref2.ok} van ${ref2.n}`);GC.forEach((r,i)=>eis(r.fouten===0&&r.ok>.4*r.n&&r.vul>0,`${goedC[i][0]}: ${r.ok} van ${r.n} gehaald, ${r.vul} kleine trades voor een handelsdag, ${r.fouten} fouten ${r.f.slice(0,120)}`));
  nietC.forEach(([naam],i)=>eis(NC[i].T.length===0&&NC[i].n>0,`${naam}: ${NC[i].T.length} trades in ${NC[i].n} starts`));
+ // 7. De funded-stand (tactiek 1.0): geen doel, elke 14 dagen uitbetalen, goud nooit binnen 2 minuten van groot nieuws, in het weekend alles dicht. Het nieuws staat hier op vaste dagen: eerste vrijdag en twaalfde om 15:30, derde woensdag om 21:00.
+ const nieuws=[];for(let d=van;d<=tot;d++){const x=new Date(d*DAG),w=x.getUTCDay(),m=x.getUTCDate();if((w===5&&m<8)||(m===12&&w%6))nieuws.push(d*86400+55800);if(w===3&&m>14&&m<22)nieuws.push(d*86400+75600)}fs.writeFileSync(W+'/nieuws.txt',nieuws.join('\n')+'\n');
+ const FU=['funded=5001','nieuws='+W+'/nieuws.txt','starts=61','omkeer=1','dagen=365'],FF=['firma=FTMO','modus=2'],fun=async(...x)=>{const r=await Promise.all(jaren.map(j=>starten(j,[...basis,...FU,veel?'elke=10':'elke=30',...x]))),F=r.flatMap(y=>y.F),k=i=>F.reduce((s,y)=>s+y[i],0);return{n:F.length,weg:k(3),uit:k(5)/F.length,nieuws:k(7),pauze:k(8),weekend:k(9),fouten:r.reduce((s,y)=>s+(y.fouten||0),0),f:r.map(y=>y.f).join(' ').trim()}};
+ const goedF=[['funded-stand bij FTMO',...FF],['funded-stand oefenen op een demo'],['funded-stand, herstart gemiddeld elk uur',...FF,'herstart=1','zaad=5'],['funded-stand, een op vijf orders geweigerd',...FF,'weiger=0.2','fijn=8'],['funded-stand, geschiedenis komt later binnen',...FF,'verberg=3'],['funded-stand, nieuwsagenda werkt de helft van de keren',...FF,'agenda=0.5'],['funded-stand, nieuwsagenda werkt nooit',...FF,'agenda=0'],['funded-stand, berichten aan',...FF,'meld=1']];
+ const nietF=[['funded-stand met echt geld buiten FTMO','modus=2'],['funded-stand, ander nummer','login=5002',...FF],['funded en challenge allebei ingevuld','echt=5001',...FF],['funded en demo allebei ingevuld','demo=5001',...FF],['funded met TelVanaf','telvanaf=5',...FF],['funded zonder losse trades naast elkaar','marge=0',...FF],['funded met Algo Trading uit','algo=0',...FF]];
+ const [GF,NF]=await Promise.all([Promise.all(goedF.map(x=>fun(...x.slice(1)))),Promise.all(nietF.map(x=>proef('funded=5001',...x.slice(1))))]);
+ GF.forEach((r,i)=>eis(r.fouten===0&&r.weg===0&&r.uit>5&&r.nieuws===0&&r.weekend===0&&r.pauze===0,`${goedF[i][0]}: ${r.n} starts van een jaar, ${r.weg} kwijt, gemiddeld ${r.uit.toFixed(1)}% uitbetaald, ${r.nieuws} keer goud rond nieuws, ${r.weekend} keer iets open in het weekend, ${r.pauze} keer goud open in een pauze van meer dan 2 uur, ${r.fouten} fouten ${r.f.slice(0,120)}`));
+ nietF.forEach(([naam],i)=>eis(NF[i].T.length===0&&NF[i].n>0,`${naam}: ${NF[i].T.length} trades in ${NF[i].n} starts`));
  niet.forEach(([naam],i)=>eis(B[i].T.length===0&&B[i].n>0,`${naam}: ${B[i].T.length} trades in ${B[i].n} starts`));
 })().then(()=>{console.log(`${goed} goed, ${mis} fout`);process.exit(mis?1:0)}).catch(e=>{console.error(e);process.exit(1)});

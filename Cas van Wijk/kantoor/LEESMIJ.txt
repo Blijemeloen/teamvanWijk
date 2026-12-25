@@ -1,13 +1,65 @@
-﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.10
+﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.20
 
-NIEUW · TVW-PLUS 1.10: STAND VOOR EEN ECHTE FTMO-CHALLENGE
-De robot kan nu ook op een echte FTMO 2-Step challenge handelen. Op een demo
+NIEUW · TVW-PLUS 1.20: NA HET SLAGEN OVER OP TACTIEK 1.0 (FUNDED)
+Dezelfde robot, een derde stand. Op een demo en op een challenge handelt hij
+precies zoals 1.10. Deze stand staat uit tot jij het nummer van je funded
+rekening invult.
+EXACT ZO MOET HIJ STAAN (tabblad Invoer), na het halen van fase 2:
+  DemoRekening        0
+  ChallengeRekening   0
+  FundedRekening      nummer van je funded rekening
+  BeginFase           1      (doet hier niets)
+  StartSaldo          0
+  TelVanaf            0
+  GoudNaam            leeg
+  BitcoinNaam         leeg
+  Meldingen           true
+  NieuweNa            60     (doet hier niets)
+  Magic               27120000
+* TACTIEK 1.0: dezelfde drie onderdelen als 1.3 Plus, op de helft van de
+  grootte: 0,42% goudtrend, 0,48% Azië, 0,30% bitcoin. Er is geen winstdoel.
+* MET HET FILTER VAN 1.3 PLUS. 1.0 in het kantoor heeft dat niet. In de test
+  was de uitbetaling gelijk, maar kwam de rekening in slechte jaren veel
+  minder diep: 8% of meer onder de start in 0% van de starts, zonder filter
+  in 18%.
+* WEEKEND EN FEESTDAGEN: vrijdag om 23.30 uur (tijd van MT5) gaat alles
+  dicht, ook bitcoin, tot maandag. Goud gaat ook dicht voor Goede Vrijdag,
+  kerst en nieuwjaar, en om 19.00 uur op Amerikaanse feestdagen. FTMO
+  verplicht dat op funded bij elke pauze langer dan 2 uur.
+* GROOT DOLLARNIEUWS: goud is dicht van 5 minuten voor tot 3 minuten na de
+  rente, de notulen van de Fed, banen, inflatie en bbp. Bij FTMO telt op funded
+  ook een geraakte stop in die minuten als overtreding.
+* NIEUWSAGENDA: hij leest die in MT5 zelf. In de grafiek hoort "nieuwsagenda
+  gelezen" te staan. Lukt dat niet, dan staat er elke ochtend "Let op" in het
+  bericht en in het journaal (ook dat van de VPS), en sluit hij goud op alle
+  dagen en tijden waarop dat nieuws kan komen. Dat kost winst en
+  mist heel soms een datum (6 van de 444 sinds 2018).
+* UITBETALEN: op zaterdagochtend zegt hij UITBETALEN KAN, vanaf 14 dagen na de
+  eerste trade of de vorige keer, met het bedrag dat boven de start plus 3%
+  staat. Alles is dan dicht, zoals FTMO wil. Vraag het dat weekend aan. Krijg
+  je daarna een ander rekeningnummer, vul dat dan in en migreer opnieuw.
+* EERST OEFENEN: vul bij FundedRekening het nummer van een nieuwe demo in. Dan
+  handelt hij daar precies zo.
+* SLOTEN: alleen dat ene nummer, alleen bij FTMO of op een demo, nooit met echt
+  geld bij een andere broker, en niet samen met een van de andere nummers.
+* WAT JE KUNT VERWACHTEN volgens de test, 10.000 dollar, voor de winstdeling:
+    2023 2,1%  |  2024 1,6%  |  2025 2,7%  |  2026 0,9% per maand
+    samen 1,9% per maand; 2018 t/m 2022 0,7% (2021 en 2022 bijna niets)
+  Van de 1.116 nagespeelde rekeningen ging er binnen een jaar geen een kwijt.
+  De diepste stand was 8,6% onder de start; bij 10% ben je hem kwijt. Een
+  garantie is het dus niet, en 3 tot 4% per maand haalt hij niet.
+NIET GETEST: een echte broker, een echte FTMO-rekening en de nieuwsagenda op
+de VPS. Kijk de eerste weken mee.
+
+TVW-PLUS 1.10: STAND VOOR EEN ECHTE FTMO-CHALLENGE
+De robot kan ook op een echte FTMO 2-Step challenge handelen. Op een demo
 handelt hij precies zoals 1.01. Deze stand staat uit tot jij het nummer van
 de challenge invult.
 EXACT ZO MOET HIJ STAAN (tabblad Invoer):
                       FASE 1 (Challenge)     FASE 2 (Verification)
   DemoRekening        0                      0
   ChallengeRekening   nummer van fase 1      nummer van fase 2
+  FundedRekening      0                      0
   BeginFase           1                      2
   StartSaldo          0                      0
   TelVanaf            0                      0
@@ -29,10 +81,10 @@ doet hij niets.)
   klein mogelijke trade in goud, met een stop van 0,02% (2 dollar bij 10.000).
 * SLOTEN: alleen bij FTMO, alleen op precies dat nummer, alleen met losse
   trades naast elkaar (hedging). Anders kijkt hij mee en zegt hij waarom.
-* NIET VOOR EEN FUNDED REKENING. Daar handelt hij te groot voor: nagespeeld op
-  2018 t/m 2022 was bijna de helft van de funded rekeningen binnen een jaar
-  kwijt. De robot kan een funded rekening niet van een challenge onderscheiden,
-  dus vul zo'n nummer nooit in.
+* NOOIT JE FUNDED NUMMER BIJ ChallengeRekening. Dan handelt hij te groot:
+  nagespeeld op 2018 t/m 2022 was bijna de helft van de funded rekeningen
+  binnen een jaar kwijt. De robot ziet het verschil niet. Vul het in bij
+  FundedRekening, zie bovenaan.
 * HEFBOOM: past bij FTMO Standard (goud 1:50, bitcoin 1:3,3; op zijn drukst 95%
   van de marge). Op een demo bij een andere broker is bitcoin 1:2 ook genoeg.
 * VOOR JE BEGINT:
@@ -81,7 +133,8 @@ Dezelfde tactiek als 1.3 Plus, maar helemaal in MetaTrader zelf. Hij heeft
 het kantoor en Windows niet nodig. Daarom kan hij dag en nacht draaien op de
 VPS van MetaTrader, terwijl je pc uit staat. In het kantoor verandert niets.
 SLOT: hij handelt alleen op de demo waarvan je zelf het nummer invult, of
-sinds 1.10 op een FTMO-challenge die je invult (zie bovenaan).
+sinds 1.10 op een FTMO-challenge en sinds 1.20 op een funded rekening bij FTMO
+die je invult (zie bovenaan).
 
 A. OP JE EIGEN PC ZETTEN
 1. Log in MT5 in op een demo waar verder niets op draait. Neem een demo met
@@ -99,6 +152,7 @@ EXACT ZO MOET HIJ STAAN (tabblad Invoer, op een demo als oefen-challenge)
 Dit zijn de geteste instellingen. Alleen het rekeningnummer vul je zelf in.
   DemoRekening   het nummer van je demo
   ChallengeRekening  0   (alleen voor een echte challenge, zie bovenaan)
+  FundedRekening  0      (alleen na het slagen, zie bovenaan)
   BeginFase      1       (eerst +10%, daarna vanzelf fase 2 met +5%)
   StartSaldo     0       (hij neemt het saldo vlak voor zijn eerste trade)
   TelVanaf       0       (alleen invullen als je opnieuw begint)
@@ -118,7 +172,7 @@ B. DAG EN NACHT OP DE VPS VAN METATRADER
    ongeveer 15 dollar per maand. MT5 pakt zelf een server dicht bij je broker.
 3. Kies Migreren (Migrate) en dan Alles (All).
 4. Kijk bij Toolbox > VPS > Journaal, soort Experts. Daar hoort te staan
-   "TVW-Plus 1.10" en "handelt op deze demo". Je pc mag nu uit.
+   "TVW-Plus 1.20" en "handelt op deze demo". Je pc mag nu uit.
 MT5 zet Algo Trading op je pc daarna zelf uit. Laat dat zo, anders handelen
 je pc en de VPS dubbel. Verander je later iets op je pc, dan geldt dat pas na
 opnieuw migreren.
