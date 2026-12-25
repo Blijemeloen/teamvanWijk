@@ -12,7 +12,7 @@ input datetime TelVanaf=0; // Opnieuw beginnen op dezelfde demo: trades van voor
 input string GoudNaam=""; // Leeg = de grafiek waar hij op staat, of zelf zoeken naar XAUUSD
 input string BitcoinNaam=""; // Leeg = zelf zoeken naar BTCUSD
 input bool Meldingen=true; // Berichten naar de MT5-app op je telefoon, als meldingen in MT5 aan staan
-input int NieuweNa=60; // Staat fase 1 zoveel dagen na de eerste trade nog onder de start, dan elke ochtend: tijd voor een nieuwe challenge. 0 = uit (bij je tweede).
+input int NieuweNa=60; // Staat fase 1 zoveel dagen na de eerste trade nog onder de start, dan elke ochtend: tijd voor een nieuwe challenge. 0 = uit (bij je derde).
 input ulong Magic=27120000;
 
 // De drie onderdelen van 1.3 Plus: 0 goudtrend, 1 Azie (goud), 2 bitcointrend. Dit is de geteste tactiek, daarom geen instellingen.
