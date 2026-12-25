@@ -143,3 +143,28 @@ Met een veilige rem is hij slechter, met een ruime rem is hij bij twee of drie c
 **Uitkomst D: helpt een beetje, te weinig. Afgewezen.** Hoogstens drie challenges, 60 dagen onder 97: 83,7 → 85,3% en 52,6 → 54,2% (+1,6 en +1,6, eis 3), FTMO 142/138/183/150 → 150/142/183/150, 1,73 → 1,87 gekocht. Alle negen versies geven +1,4 tot +1,6 en +1,6 tot +2,5; met hoogstens twee +1,2 tot +1,5 en +0,1 tot +0,7. Narekenen: `python3 -B mini/opnieuw.py vast <map met paden>`; A en B met `sim starten … tweede=60 hoogstens=3 apart=1 dertig=1`.
 
 **Besluit van ronde 132.** Aan 1.3 Plus en de robot verandert niets. De standaardinstellingen zijn precies de geteste; ze staan nu ook als lijst in `../kantoor/LEESMIJ.txt`.
+
+## Robot TVW-Plus 1.10: stand voor een echte FTMO-challenge (Claude, 25 december 2026)
+
+Ja van Cas op de vraag of er een aparte challenge-stand in mag die op een echte FTMO-challenge handelt en na elke fase vanzelf stopt.
+
+- **Hoe het werkt:** `ChallengeRekening` = nummer van de challenge of de verificatie. Handelt alleen als firma of server FTMO heet, het nummer klopt en er losse trades naast elkaar mogen. `DemoRekening` en `TelVanaf` moeten dan leeg zijn. Start = eerste storting. Bij het doel alles dicht en klaar; het saldo moet echt boven het doel staan.
+- **4 handelsdagen:** FTMO telt een dag (Praag) waarop een trade is geopend. In de demo-stand wacht de robot die dagen alleen af, bij een echte challenge moeten ze er komen: per werkdag tussen 8 en 16 uur UTC een kleinste trade in goud van een minuut, stop 0,02% van de start. Kost dat het doel, dan handelt hij gewoon door.
+- **Opdrachten:** na meer dan 10 mislukte opdrachten op rij nog hoogstens een poging per minuut (FTMO kan bij te veel serververkeer ingrijpen).
+- **Regels nagelezen bij FTMO (25 december 2026):** robots mogen; platformtijd volgt de Amerikaanse zomertijd (New York + 7); dagverlies vanaf het saldo om middernacht in Praag; doel telt met alles dicht; fase 2 krijgt een nieuwe login na 1 tot 2 werkdagen. Over heel kleine trades voor handelsdagen staat niets op de gelezen pagina's.
+
+| Jaar | Demo-stand, fase 2 apart | Challenge-stand | Percentage |
+|---|---|---|---|
+| 2023 | 153 | 153 | 84% |
+| 2024 | 149 | 151 | 81% → 83% |
+| 2025 | 183 | 183 | 100% |
+| 2026 | 153 | 153 | 84% |
+| **Samen van 732** | **638** | **640** | **87%** |
+| 2018–2022 van 915 | 465 | 463 | 51% |
+
+(robotcode, 10.000 dollar, FTMO-kosten, 180 dagen, na 60 dagen onder de start opnieuw, hoogstens drie; `sim starten … apart=1 echt=5001 firma=FTMO`. Niets kwijt.)
+
+Met hoogstens twee challenges, zoals LEESMIJ zegt: 143, 150, 183 en 135 = 611 van 732 (83%), zwakste jaar 2026 met 74%.
+
+- **Controles:** demo-stand start voor start gelijk aan 1.01 (1.647 starts, 2018–2026). De proef kijkt zelf na of er bij "gehaald" 4 dagen met een nieuwe trade zijn, het saldo boven het doel staat en alles dicht is: 0 fouten. Drie robots met een expres ingebouwde fout (3 dagen, 20 dollar te vroeg, handelsdagen overslaan) worden betrapt. Ook met herstarts, geweigerde orders, late geschiedenis, en zes sloten: 0 trades. MetaEditor 0 fouten, 0 waarschuwingen.
+- **Niet te testen hier:** een echte FTMO-rekening, hun precieze firmanaam in MT5 en de VPS. Herkent hij FTMO niet, dan handelt hij niet en staat de reden in de grafiek.

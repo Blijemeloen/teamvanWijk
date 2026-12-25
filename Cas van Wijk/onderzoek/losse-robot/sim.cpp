@@ -7,7 +7,7 @@
 //        fijn=<stapjes> (goud volgt echte 5-minutencandles met zoveel stapjes per stuk, bitcoin ertussendoor), omkeer=1 (top en bodem van elke candle andersom), sluitslip (deel van de prijs), comuit (deel van de commissie bij het sluiten),
 //        tik=<tikmap> (goud volgt echte tikken met bied en laat, jjjj-mm.bin met per tik UTC in ms en bied en laat in duizendsten), tikcandles=1 (candles uit die tikken, zonder de tikken zelf),
 //        herstart=<gemiddeld aantal uren>, weiger=<kans per order>, modus, login, algo, marge, klok (seconden), demo, wachtend, verberg, btcweg=<dagen vanaf de start zonder bitcoin>, meld=1 (berichten naar de telefoon), leeg=<tikken zonder saldo na de start>, traag=<tikken voor MT5 een nieuwe trade laat zien>, dubbel=1 (de robot op twee grafieken), stort=<bedrag dat er na 20 dagen bij komt>, zaad,
-//        tweede=<dagen> (ronde 130: staat fase 1 na zoveel dagen of later onder de start, of is de rekening kwijt, dan een nieuwe challenge voor de rest van de tijd), hoogstens=<aantal challenges na elkaar, standaard 2; de laatste loopt altijd door>, volg=1 (hetzelfde, maar de dag na het bericht van de robot zelf), nieuwena=<dagen> (de instelling NieuweNa van de robot), apart=1 (fase 2 op een nieuwe rekening met hetzelfde beginsaldo), dertig=1 (streng: 30 dagen zonder nieuwe trade of 30 nachten 8% onder de start = kwijt), door=<dagen> (zo lang nog door nadat de challenge gehaald of kwijt is: hij mag dan niets meer doen)
+//        tweede=<dagen> (ronde 130: staat fase 1 na zoveel dagen of later onder de start, of is de rekening kwijt, dan een nieuwe challenge voor de rest van de tijd), hoogstens=<aantal challenges na elkaar, standaard 2; de laatste loopt altijd door>, volg=1 (hetzelfde, maar de dag na het bericht van de robot zelf), nieuwena=<dagen> (de instelling NieuweNa van de robot), apart=1 (fase 2 op een nieuwe rekening met hetzelfde beginsaldo), echt=<nummer> firma=FTMO (de challenge-stand van de robot, samen met apart=1), telvanaf=<tijd>, dertig=1 (streng: 30 dagen zonder nieuwe trade of 30 nachten 8% onder de start = kwijt), door=<dagen> (zo lang nog door nadat de challenge gehaald of kwijt is: hij mag dan niets meer doen)
 #include "mt5.hpp"
 #include <map>
 #include <cfenv>
@@ -27,20 +27,20 @@ void laad(const string&map){for(int m=0;m<2;m++)for(int k=0;k<2;k++){string f=ma
  if(FILE*x=fopen((map+(o.count("tikcandles")?"/tK.bin":"/0K.bin")).c_str(),"rb")){double r[6];while(fread(r,8,6,x)==6)bron[0].K.push_back({(long)r[0],r[1],r[2],r[3],r[4],1,(int)r[5],0});fclose(x);}
  std::map<long,Slot>S;for(int m=0;m<2;m++)for(size_t i=0;i<bron[m].M.size();i++){auto&s=S.try_emplace(bron[m].M[i].time,Slot{bron[m].M[i].time,{-1,-1}}).first->second;s.i[m]=(long)i;}for(auto&x:S)slots.push_back(x.second);}
 long zoek(const std::vector<MqlRates>&B,long t){return std::lower_bound(B.begin(),B.end(),t,[](const MqlRates&b,long x){return b.time<x;})-B.begin();}
-int beginFase=0;Robot*nieuw(){auto*r=new Robot();r->DemoRekening=(long)getal("demo",5001);r->BeginFase=beginFase?beginFase:(int)getal("fase",1);r->NieuweNa=(int)getal("nieuwena",60);return r;}
+int beginFase=0;Robot*nieuw(){auto*r=new Robot();r->DemoRekening=(long)getal("demo",o.count("echt")?0:5001);r->ChallengeRekening=(long)getal("echt");r->TelVanaf=(long)getal("telvanaf");r->BeginFase=beginFase?beginFase:(int)getal("fase",1);r->NieuweNa=(int)getal("nieuwena",60);return r;}
 int fouten=0;inline void fout(const string&s){if(fouten++<20)fprintf(stderr,"FOUT %s %s\n",TimeToString(sim.nu).c_str(),s.c_str());}
 // Eigen controles, los van de robot: elke trade een stop, hoogstens 4 + 1 + 3 trades, nooit meer dan 0,90% gepland risico, stops alleen strakker.
 struct Wacht{size_t n=1;std::map<long,double>sl;std::map<long,double>risico;void kijk(){static const int top[3]={4,1,3};int a[3]={0,0,0};
  for(;n<sim.D.size();n++){auto&d=sim.D[n];if(d.entry!=DEAL_ENTRY_IN)continue;const double r=fabs(d.price-d.sl)*d.lots*bron[d.m].maat/(sim.saldo-d.com)*100;risico[d.id]=r;if(r>.9*1.03)fout("risico "+std::to_string(r)+"%");}
  for(auto&p:sim.P){const int k=(int)(p.magic%10);if(k>2)fout("vreemde magic");else if(++a[k]>top[k])fout("te veel trades");if(p.sl<=0)fout("trade zonder stop");auto it=sl.find(p.id);if(it!=sl.end()&&(p.type==0?p.sl<it->second-.011:p.sl>it->second+.011))fout("stop ruimer gezet");sl[p.id]=p.sl;}}};
 struct Uitslag{int res,fase;long t;int n;double laag,dag;double gat=0;int diep=0;}; // gat = langste aantal dagen zonder nieuwe trade, diep = langste aantal nachten achter elkaar 8% of meer onder de start
-long adviezen=0; // zo vaak zei de robot in alle starts samen: tijd voor een nieuwe challenge
+long vulling=0;long adviezen=0; // zo vaak zei de robot in alle starts samen: tijd voor een nieuwe challenge
 Uitslag draai(long t0,long eind,int tweede=0){
  const double acc=getal("saldo",10000),spreadM[2]={sim.spreadBp[0]*1e-4,sim.spreadBp[1]*1e-4};sim=Sim();sim.slip=getal("slip",.00006);sim.sluitSlip=getal("sluitslip");sim.comUit=getal("comuit");sim.saldo=acc;sim.nu=t0;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,t0-3600,0,0,0,acc,0,0,0,'x'});
- sim.weiger=getal("weiger");sim.modus=(int)getal("modus");sim.login=(long)getal("login",5001);sim.algo=(int)getal("algo",1);sim.marge=(int)getal("marge",ACCOUNT_MARGIN_MODE_RETAIL_HEDGING);sim.klok=(long)getal("klok");sim.wachtend=(int)getal("wachtend");sim.tester=(int)getal("tester");sim.meld=(int)getal("meld");sim.leeg=(int)getal("leeg");sim.traag=(int)getal("traag");post.clear();wereld.clear();sim.praat=getal("praat")>0;sim.kans.seed((unsigned)getal("zaad",1));
+ sim.weiger=getal("weiger");sim.modus=(int)getal("modus");sim.login=(long)getal("login",5001);sim.algo=(int)getal("algo",1);sim.marge=(int)getal("marge",ACCOUNT_MARGIN_MODE_RETAIL_HEDGING);sim.klok=(long)getal("klok");sim.wachtend=(int)getal("wachtend");sim.tester=(int)getal("tester");sim.meld=(int)getal("meld");sim.leeg=(int)getal("leeg");sim.traag=(int)getal("traag");post.clear();wereld.clear();sim.praat=getal("praat")>0;if(o.count("firma"))sim.firma=o["firma"];sim.kans.seed((unsigned)getal("zaad",1));
  const double herstart=getal("herstart")*3600,btcweg=getal("btcweg");const bool samen=getal("samen")>0,omkeer=getal("omkeer")>0,eigenFilter=o["filter"]=="robot";const long verberg=(long)getal("verberg");const int fijn=o.count("tik")?1:(int)getal("fijn");const string tikmap=o.count("tik")?o["tik"]:"";std::mt19937 kans((unsigned)getal("zaad",1)+7);std::exponential_distribution<>duur(herstart>0?1/herstart:1);
  Robot*R=nieuw(),*R2=nullptr;if(R->OnInit()!=INIT_SUCCEEDED){printf("OnInit geweigerd\n");delete R;return{-2,0,t0,0,0,0};}if(getal("dubbel")>0){R2=nieuw();R2->OnInit();}
- long dag=t0/86400,opnieuw=herstart>0?t0+(long)duur(kans):LONG_MAX;Wacht w;Uitslag u{0,1,eind,0,0,0};long praag=-1,acht=-1,eerste=0,klaar=0;size_t was=0;bool net=true;const long door=(long)getal("door")*86400;const long na=(long)getal("nieuwena",60);const bool volg=tweede!=0&&getal("volg")>0;double nacht=acc,stort=getal("stort");long opende=t0;int diep=0;const bool apart=getal("apart")>0&&beginFase==0,dertig=getal("dertig")>0;
+ long dag=t0/86400,opnieuw=herstart>0?t0+(long)duur(kans):LONG_MAX;Wacht w;Uitslag u{0,1,eind,0,0,0};long praag=-1,acht=-1,eerste=0,klaar=0;size_t was=0;bool net=true;const long door=(long)getal("door")*86400;const long na=(long)getal("nieuwena",60);const bool volg=tweede!=0&&getal("volg")>0;double nacht=acc,stort=getal("stort");bool gekeurd=false;long opende=t0;int diep=0;const bool apart=getal("apart")>0&&beginFase==0,dertig=getal("dertig")>0;
  auto tik=[&](int m,double bid,double ask,long t,bool gat){
   sim.nu=t;sim.q[m]={t,bid,ask};sim.stops(m,gat);
   if(stort!=0&&t-t0>20*86400){sim.saldo+=stort;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,t+sim.klok,0,0,0,stort,0,0,0,'x'});nacht+=stort;stort=0;}
@@ -87,7 +87,14 @@ Uitslag draai(long t0,long eind,int tweede=0){
    for(int k=0;k<3;k++){const long t=s.t+300*k;if(s.i[0]>=0&&j<K.size()&&K[j].time==t){pad(K[j++],g);tik(0,g[0],g[0]+sg,t+2,true);for(int q=0;q<3;q++)loop(0,g[q],g[q+1],sg,t+3+80*q,80);}if(B)loop(1,c[k],c[k+1],sb,t+250,48);}
   }else if(samen)for(int q=0;q<4;q++)for(int m=0;m<2;m++)stap(m,q);else for(int m=0;m<2;m++)for(int q=0;q<4;q++)stap(m,q);
   u.fase=R->fase;if(volg&&u.res==2){u.t=s.t;break;}
-  if(apart&&R->stadium==R->WACHT){u.res=3;u.t=R->wachtTot;break;} // fase 1 gehaald: verder op een nieuwe rekening
+  // Eigen controle op de challenge-stand: gehaald = 4 dagen (Praag) met een nieuwe trade, saldo boven het doel en niets meer open. Kleine trades voor een handelsdag tellen we apart.
+  if(o.count("echt")&&!gekeurd&&R->compleet&&R->stadium==R->GEHAALD){gekeurd=true;std::map<long,int>pd;for(auto&d:sim.D)if(d.entry==DEAL_ENTRY_IN&&d.type<2)pd[R->PraagDag(d.t)]++;
+   if(pd.size()<4)fout("gehaald met "+std::to_string(pd.size())+" handelsdagen");
+   if(sim.saldo<=acc*(R->fase==2?1.05:1.10))fout("gehaald met saldo "+std::to_string(sim.saldo));
+   if(!sim.P.empty())fout("gehaald met open trades");
+   if(R->fase!=R->BeginFase)fout("andere fase dan ingevuld");
+   for(auto&d:sim.D)vulling+=d.entry==DEAL_ENTRY_IN&&d.type<2&&d.m==0&&d.lots<.011&&fabs(d.price-d.sl)<.00024*acc;} // stop op 0,02% van de start: 2 dollar bij 10.000
+  if(apart&&(!o.count("echt")||R->compleet)&&(R->stadium==R->WACHT||(R->stadium==R->GEHAALD&&R->fase==1))){u.res=3;u.t=R->stadium==R->WACHT?R->wachtTot:R->PraagNacht(R->PraagDag(s.t)+3);break;} // fase 1 gehaald: verder op een nieuwe rekening
   if(R->stadium==R->LOOPT){u.gat=std::max(u.gat,(s.t-opende)/86400.);if(dertig&&(u.gat>30||u.diep>30)){u.res=-1;u.t=s.t;break;}}if(!klaar&&(R->stadium==R->GEHAALD||R->stadium==R->KWIJT)){u.res=R->stadium==R->GEHAALD?1:-1;u.t=klaar=s.t;was=sim.D.size();}
   if(klaar&&s.t-klaar>=door){if(sim.D.size()!=was)fout("handelt nog na het einde van de challenge");break;}
  }
@@ -119,4 +126,4 @@ int main(int c,char**v){
   for(int k=2;nog&&k<=hoogstens&&(u.res==2||u.res==-1);k++){const long t=u.t/86400*86400+(u.res==2&&getal("volg")==0?0:86400);dubbel++;eersteKwijt+=u.res==-1;if(t>=(d+D)*86400){u.res=0;break;}
    const Uitslag w=challenge(t,(d+D)*86400,k<hoogstens?regel:0),v=u;u=w;u.gat=std::max(v.gat,w.gat);u.diep=std::max(v.diep,w.diep);u.n+=v.n;u.laag=std::min(v.laag,w.laag);u.dag=std::min(v.dag,w.dag);}
   n++;ok+=u.res==1;weg+=u.res==-1;laag=std::min(laag,u.laag);dag=std::min(dag,u.dag);trades+=u.n;printf("S;%d;%d;%ld;%d;%d;%.2f;%d;%.2f;%.2f;%.1f;%d\n",jaar,q,d,u.res,u.fase,(u.t-d*86400)/86400.,u.n,u.laag,u.dag,u.gat,u.diep);}
- printf("J;%d;%d;%d;%d;%.1f;%.2f;%.2f;%d;%d;%d;%ld\n",jaar,n,ok,weg,(double)trades/n,laag,dag,fouten,dubbel,eersteKwijt,adviezen);return fouten>0;}
+ printf("J;%d;%d;%d;%d;%.1f;%.2f;%.2f;%d;%d;%d;%ld;%ld\n",jaar,n,ok,weg,(double)trades/n,laag,dag,fouten,dubbel,eersteKwijt,adviezen,vulling);return fouten>0;}
