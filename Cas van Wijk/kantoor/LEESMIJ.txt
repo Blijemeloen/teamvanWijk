@@ -40,8 +40,11 @@ EXACT ZO MOET HIJ STAAN (tabblad Invoer):
   5. In de grafiek hoort "Handelt op challenge" met je nummer te staan, in het
      journaal van de VPS "handelt op deze challenge".
 * KANS volgens de test, beide fases binnen een half jaar, hoogstens één keer
-  opnieuw: ongeveer 83% over 2023 t/m 2026. In slechte jaren veel lager (2018
-  t/m 2022 45%, 2022 maar 1%). Je kunt het geld voor de challenge kwijtraken.
+  opnieuw: ongeveer 75% over 2023 t/m 2026, zwakste jaar 2026 met 48%. (Eerder
+  stond hier 83%. Dat was te mooi: het hangt sterk af van het kwartier waarin
+  het Azie-deel instapt, en 2.00 uur UTC kwam toevallig het beste uit.) Met
+  hoogstens twee keer opnieuw 82%, zwakste jaar 68%. In slechte jaren veel
+  lager (2018 t/m 2022 40%). Je kunt het geld voor de challenge kwijtraken.
 
 NIEUW · TVW-PLUS 1.01: BERICHT "TIJD VOOR EEN NIEUWE CHALLENGE"
 De losse robot geeft nu een seintje als je challenge vastzit. Hij handelt

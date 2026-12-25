@@ -1,5 +1,5 @@
 # Ronde 131: opnieuw beginnen met meer dan twee challenges, op een slimmer moment, ook in fase 2, of met goud en bitcoin op eigen rekeningen.
-# python3 -B mini/opnieuw.py <stap> <map met paden> [map met paden G en B, of van de 1-Step]     stap: meer, naast, moment, grens, fase2, over, tussen, eenstap, vast (ronde 132), los
+# python3 -B mini/opnieuw.py <stap> <map met paden> [map met paden G en B, of van de 1-Step]     stap: meer, naast, moment, grens, fase2, over, tussen, eenstap, vast (ronde 132), snel (ronde 133), los
 # Paden: zie ronde 130 F ("D":180, "pad":true, "kijk":1, hele lots), bestanden <map>/<meting>/P.json (naast ook S.json). G en B met "goldOnly":"M15" en met "tw":0,"aw":0,"bw":0.72.
 import sys, json, random
 from pathlib import Path
@@ -163,10 +163,27 @@ def vast(M):
             for G in (100, 97, 95): tel(f'hoogstens {K}, na {N} onder {G}', f(K, N, G), P)
 
 
+def snel(M):
+    """Ronde 133 D: 1.3 Plus na 60 dagen opnieuw, hoogstens drie; is er bij de derde minder dan L dagen over, dan met de snelle versie (S)."""
+    P, S = lees(M, 'P'), lees(M, 'S'); een = lambda B, d, e: start(B, d, 1, H=e - d)
+    def doe(m, d, L):
+        e = d + H; t = d
+        for k in range(3):                                     # k-de challenge; de eerste twee mogen na 60 dagen stoppen
+            B = S[m] if k == 2 and e - t < L else P[m]
+            if k == 2: u = een(B, t, e); return u[0] == 'ok', 3, u[0] == 'op'
+            f = B.d[t][0]; weg = next((t + i for i, v in f[-2] if i >= 60 and t + i < e and v < 100), None)
+            if weg is None:
+                u = start(B, t, 1, H=e - t)
+                if u[2] == 0: return u[0] == 'ok', k + 1, False
+                u = start(B, t, 3 - k, H=e - t); return u[0] == 'ok', k + u[1], u[0] == 'op'   # eerder kwijt: gewoon door met P
+            t = weg
+    for n, L in (('altijd 1.3 Plus', 0), ('derde snel bij minder dan 45 dagen', 45), ('60 dagen', 60), ('75 dagen', 75), ('90 dagen', 90), ('altijd snel als derde', 999)): tel(n, lambda m, d, L=L: doe(m, d, L), P)
+
+
 def los(M, D):
     P, G, B = lees(M, 'P'), lees(D, 'G'), lees(D, 'B')
     for n, F in (('P, hoogstens 2', [keer(P, 2)]), ('G', [keer(G, 1)]), ('B', [keer(B, 1)]), ('G naast B', [keer(G, 1), keer(B, 1)]), ('G naast B, elk hoogstens 2', [keer(G, 2), keer(B, 2)]), ('P, hoogstens 2, naast G', [keer(P, 2), keer(G, 1)]), ('P, hoogstens 2, naast B', [keer(P, 2), keer(B, 1)])): tel(n, samen(*F), P)
 
 
 if __name__ == '__main__':
-    {f.__name__: f for f in (meer, naast, moment, grens, fase2, over, tussen, eenstap, vast, los)}[sys.argv[1]](*sys.argv[2:])
+    {f.__name__: f for f in (meer, naast, moment, grens, fase2, over, tussen, eenstap, vast, snel, los)}[sys.argv[1]](*sys.argv[2:])
