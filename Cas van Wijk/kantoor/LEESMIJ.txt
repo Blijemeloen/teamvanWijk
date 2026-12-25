@@ -1,4 +1,65 @@
-﻿TEAM VAN WIJK V27.52   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.20
+﻿TEAM VAN WIJK V27.53   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.20
+
+NIEUW · V27.53: TWEE KNOPPEN, CHALLENGE HALEN EN FUNDED HOUDEN (EA 2.23 BLIJFT)
+(geldt voor het kantoor boven alle oudere secties hieronder)
+Bij Overzicht > Live staan nog maar twee keuzes. De oude tactieken staan
+onder "Andere tactieken" en handelen precies zoals in V27.52.
+
+ZO GEBRUIK JE HET
+  1. Koop bij FTMO een 2-Step van 10.000 dollar, rekeningtype Standard.
+  2. Log in MetaTrader in op die rekening. Zet MaxLots bij TeamVanWijk op 5
+     als Controle daarom vraagt.
+  3. Klik op Challenge halen, kies Fase 1, kijk of het startsaldo klopt en
+     klik op Start sessie. Laat je pc en MetaTrader dag en nacht aan.
+  4. Fase 1 gehaald? Hij sluit alles en stopt. Log in op je nieuwe rekening
+     van FTMO, kies Fase 2 en start meteen. Een week wachten kost kans.
+  5. Fase 2 gehaald? Log in op je funded-rekening, klik op Funded houden en
+     start.
+Kies de fase altijd zelf goed: het kantoor kan dat niet aan de rekening zien.
+Handel zelf niet op deze rekeningen, en laat TVW-PLUS er niet tegelijk op
+draaien. Dan komt elke trade dubbel.
+
+CHALLENGE HALEN (de snelste)
+Dit is 1.3 Plus met een verschil: in fase 2 is er geen rem.
+TEST, beide fases binnen een half jaar, met hoogstens drie challenges:
+                     2023  2024  2025  2026  samen  2018-2022
+  1.3 Plus            75%   86%   96%   72%    82%        44%
+  Challenge halen     87%   90%   98%   78%    88%        49%
+Sneller klaar (2023-2026): binnen 30 dagen 20%, 60 dagen 39%, 90 dagen 56%.
+DE PRIJS: per 100 keer beginnen raak je onderweg 11 rekeningen kwijt, bij
+1.3 Plus 3. Je koopt gemiddeld 1,8 challenges. Koop je er maar een, dan is
+de kans 72% en ben je hem in 15% van de gevallen kwijt. Neem dan 1.3 Plus:
+die haalt 71% en is in 8% kwijt.
+* NA 60 DAGEN onder de start in fase 1 zegt het kantoor: tijd voor een nieuwe
+  challenge. Hoogstens drie in een half jaar, want vaker noemt FTMO "account
+  rolling" en dat is verboden. Het kantoor telt niet mee hoeveel je er had.
+* 4 HANDELSDAGEN: is het doel eerder binnen, dan staat er hoeveel dagen je
+  zelf nog een heel kleine trade moet doen.
+
+FUNDED HOUDEN (als je geslaagd bent)
+Tactiek 1.0 met het filter en de rem, zoals in TVW-PLUS 1.20. Risico per trade
+hoogstens 0,42% goud, 0,48% Azie en 0,30% bitcoin. Geen winstdoel.
+TEST per maand: 2023 2,1%, 2024 1,6%, 2025 2,7%, 2026 0,9%, samen 1,9%. In
+2018-2022 0,7%. Van 1.116 nagespeelde rekeningen ging er binnen een jaar geen
+een kwijt; de diepste stand was 8,6% onder de start.
+* WEEKEND: vrijdag 22.30 uur gaat alles dicht tot maandag, ook bitcoin.
+  (Is de klok in Amerika al verzet en hier nog niet, dan is het 21.30 uur.)
+* FEESTDAGEN: goud gaat dicht zoals bij TVW-PLUS 1.20.
+* GROOT DOLLARNIEUWS: goud is dicht van 5 minuten voor tot 3 minuten erna.
+  Zonder nieuwskalender sluit hij op de vaste tijden waarop dat nieuws komt.
+* UITBETALEN: op het scherm staat hoeveel eruit kan. Laat 3% boven de start
+  staan en doe het in het weekend.
+Staat je pc op zo'n moment uit, dan gaat er niets dicht. De stops staan wel in
+MetaTrader.
+
+SLOTEN: beide werken alleen op een FTMO-rekening of een demo (MetaTrader noemt
+die allebei demo), nooit met echt geld bij een andere broker.
+NIET GETEST: een echte broker en een echte FTMO-rekening. De cijfers komen uit
+de losse robot met dezelfde regels. Het kantoor kijkt elke minuut in plaats van
+elke tik, opent niets rond nieuws en stopt met nieuwe trades na 3% verlies op
+een dag. In eerdere tests veranderde dat de kans niet zichtbaar.
+Bijwerken vanaf V27.44 of nieuwer: zie BIJWERKEN hieronder. Instellingen en
+trades blijven bewaard en de EA hoef je niet opnieuw te installeren.
 
 NIEUW · TVW-PLUS 1.20: NA HET SLAGEN OVER OP TACTIEK 1.0 (FUNDED)
 Dezelfde robot, een derde stand. Op een demo en op een challenge handelt hij
@@ -133,7 +194,7 @@ precies zoals 1.00 en alleen op een demo. Zelf opnieuw beginnen doet hij niet.
   F7, sleep hem opnieuw op de grafiek met je demonummer en migreer opnieuw
   naar de VPS. Hij leest alles terug, ook een challenge die al loopt.
 
-NIEUW · TVW-PLUS 1.00: 1.3 PLUS ALS LOSSE ROBOT (KANTOOR BLIJFT V27.52)
+NIEUW · TVW-PLUS 1.00: 1.3 PLUS ALS LOSSE ROBOT (KANTOOR BLEEF V27.52)
 Dezelfde tactiek als 1.3 Plus, maar helemaal in MetaTrader zelf. Hij heeft
 het kantoor en Windows niet nodig. Daarom kan hij dag en nacht draaien op de
 VPS van MetaTrader, terwijl je pc uit staat. In het kantoor verandert niets.

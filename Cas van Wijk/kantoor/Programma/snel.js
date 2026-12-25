@@ -1,6 +1,8 @@
-// De ronde van twee tactieken, allebei alleen voor een demorekening:
+// De ronde van vier tactieken, alleen voor een demo-, challenge- of funded-rekening (MT5 noemt die alle drie demo):
 // - de snelle versie (V27.49): hoogstens 2 challenges na elkaar, allebei met hetzelfde vaste risico;
-// - 1.3 Plus (V27.51): 1 challenge zonder tijdslimiet, met de rem en het filter van 1.3 (onderzoek ronde 117).
+// - 1.3 Plus (V27.51): 1 challenge zonder tijdslimiet, met de rem en het filter van 1.3 (onderzoek ronde 117);
+// - Challenge halen (V27.53): 1.3 Plus zonder rem in fase 2 (onderzoek ronde 137, H8). Doet een fase en stopt dan, want FTMO geeft voor fase 2 een nieuwe rekening;
+// - Funded houden (V27.53): tactiek 1.0 met rem en filter, zonder doel, dicht in het weekend, op feestdagen en rond groot dollarnieuws (ronde 136, gelijk aan TVW-Plus 1.20).
 // Boven staan de rekenregels (onderzoek ronde 107 en 115), los van scherm en MT5, zodat onderzoek/checks precies deze code toetst.
 // Onder staat het kantoordeel. Dat gebruikt functies uit Team-van-Wijk.html, maar pas als het kantoor draait.
 (wereld => {
@@ -11,8 +13,11 @@
   const REGELS = { challenges: 2, dagen: 90, doel: { 1: 10, 2: 5 }, verlies: 10, dagverlies: 5, handelsdagen: 4, perDag: 1.4, nakijken: 2, idee: 2, minDeel: .25 };
   const KLAAR = ["gehaald", "kwijt", "tijd"];
   // Wat per tactiek verschilt. Een ronde zonder soort is van de snelle versie.
-  const SOORT = { snel: { naam: "Snelle versie", challenges: REGELS.challenges, dagen: REGELS.dagen }, plus: { naam: "1.3 Plus", challenges: 1, dagen: Infinity } };
-  const soortVan = r => r?.soort === "plus" ? "plus" : "snel", vanSoort = r => SOORT[soortVan(r)], meer = r => vanSoort(r).challenges > 1;
+  const SOORT = { snel: { naam: "Snelle versie", noem: "de snelle versie", challenges: REGELS.challenges, dagen: REGELS.dagen }, plus: { naam: "1.3 Plus", noem: "1.3 Plus", challenges: 1, dagen: Infinity },
+    halen: { naam: "Challenge halen", noem: "Challenge halen", challenges: 1, dagen: Infinity, zelf: true }, funded: { naam: "Funded houden", noem: "Funded houden", challenges: 1, dagen: Infinity, zelf: true, geenDoel: true } };
+  // Staat fase 1 na zoveel dagen nog onder de start, dan is het tijd voor een nieuwe challenge. Bij uitbetalen blijft de buffer staan.
+  const NIEUW = { dagen: 60, hoogstens: 3 }, UITBUFFER = 3, MATEN = [10000, 25000, 50000, 100000, 200000];
+  const soortVan = r => Object.hasOwn(SOORT, r?.soort || "") ? r.soort : "snel", vanSoort = r => SOORT[soortVan(r)], meer = r => vanSoort(r).challenges > 1;
 
   // Dagen lopen van middernacht tot middernacht in Nederland, zoals bij FTMO.
   const datum = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" });
@@ -27,14 +32,19 @@
   const nl = (n, d = 2) => new Intl.NumberFormat("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
   const moment = t => new Date(t).toLocaleString("nl-NL", { timeZone: "Europe/Amsterdam", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   // Doel en grens op hele centen, het doel naar boven afgerond.
-  const doelVan = r => Math.ceil(r.start * (100 + REGELS.doel[r.fase]) - 1e-6) / 100, grensVan = r => Math.round(r.start * (100 - REGELS.verlies)) / 100;
-  const naam = r => meer(r) ? "Challenge " + r.poging + ", fase " + r.fase : "Fase " + r.fase, deze = r => meer(r) ? "Challenge " + r.poging : "De challenge";
+  const doelVan = r => vanSoort(r).geenDoel ? Infinity : Math.ceil(r.start * (100 + REGELS.doel[r.fase]) - 1e-6) / 100, grensVan = r => Math.round(r.start * (100 - REGELS.verlies)) / 100;
+  const naam = r => vanSoort(r).geenDoel ? "Funded" : meer(r) ? "Challenge " + r.poging + ", fase " + r.fase : "Fase " + r.fase, deze = r => vanSoort(r).geenDoel ? "De funded-rekening" : meer(r) ? "Challenge " + r.poging : "De challenge";
+  // De rem hoort bij het gesloten saldo. De snelle versie heeft er geen, en Challenge halen in fase 2 ook niet.
+  const metRem = r => soortVan(r) !== "snel" && !(soortVan(r) === "halen" && r.fase === 2);
+  const tijdVoorNieuw = (r, vermogen, nu, klok = nederland) => soortVan(r) === "halen" && r.fase === 1 && r.status === "loopt" && vermogen < r.start && dagNr(r, nu, klok) > NIEUW.dagen;
+  // Welk startsaldo hoort bij deze rekening? Dicht bij een rekeninggrootte van FTMO: die. Anders het saldo zelf.
+  const maatVan = saldo => MATEN.find(m => Math.abs(saldo / m - 1) < .1) || saldo;
 
   // dag = dagresultaat dat al op de rekening stond bij het begin. Dat hoort niet bij deze challenge en gaat die dag van het dagverlies af (basis).
-  function begin({ account, nu, saldo, dag = 0, soort = "snel" }, klok = nederland) {
-    if (!/^\d{1,20}$/.test(String(account)) || !(nu > 0) || !(saldo > 0) || !Number.isFinite(dag)) throw Error("Rekening, saldo of dagresultaat ontbreekt.");
-    const r = { v: 1, ...(soort === "plus" ? { soort } : {}), account: String(account), begin: nu, poging: 1, fase: 1, start: saldo, vanaf: nu, basis: { dag: klok.dag(nu), geld: dag }, status: "loopt", sluit: null, tot: null, straks: null, dagen: [], idee: {}, log: [] };
-    r.log.push({ at: nu, tekst: naam(r) + " begint met saldo " + nl(saldo) + "." });
+  function begin({ account, nu, saldo, dag = 0, soort = "snel", fase = 1 }, klok = nederland) {
+    if (!/^\d{1,20}$/.test(String(account)) || !(nu > 0) || !(saldo > 0) || !Number.isFinite(dag) || ![1, 2].includes(fase)) throw Error("Rekening, saldo of dagresultaat ontbreekt.");
+    const r = { v: 1, ...(soort === "snel" ? {} : { soort }), account: String(account), begin: nu, poging: 1, fase, start: saldo, vanaf: nu, basis: { dag: klok.dag(nu), geld: dag }, status: "loopt", sluit: null, tot: null, straks: null, dagen: [], idee: {}, log: [] };
+    r.log.push({ at: nu, tekst: naam(r) + " begint met " + (vanSoort(r).zelf ? "startsaldo " : "saldo ") + nl(saldo) + "." });
     return r;
   }
   const geldig = r => !!r && r.v === 1 && /^\d{1,20}$/.test(r.account) && r.begin > 0 && r.vanaf >= r.begin && r.start > 0 && [1, 2].includes(r.fase) && r.poging >= 1 && r.poging <= vanSoort(r).challenges && [undefined, ...Object.keys(SOORT)].includes(r.soort) &&
@@ -102,6 +112,9 @@
       if (r.sluit === "doel" && m.saldo < doelVan(r)) {
         Object.assign(r, { status: "loopt", sluit: null });
         zeg("Na het sluiten is het saldo " + nl(m.saldo) + ", net onder het doel. De fase loopt door.");
+      } else if (r.sluit === "doel" && vanSoort(r).zelf) {
+        r.status = "gehaald";
+        zeg("Klaar op dag " + dagNr(r, m.nu, klok) + " met saldo " + nl(m.saldo) + ". " + waarom(r));
       } else if (r.sluit === "doel" && r.fase === 2) {
         r.status = "gehaald";
         zeg("Beide fases gehaald op dag " + dagNr(r, m.nu, klok) + (meer(r) ? " met challenge " + r.poging : "") + ". De ronde is klaar.");
@@ -128,16 +141,60 @@
   }
   // Dag 1 is de dag waarop de ronde begon.
   const dagNr = (r, nu, klok = nederland) => Math.round((Date.parse(klok.dag(nu)) - Date.parse(klok.dag(r.begin))) / DAG) + 1;
+  // Challenge halen: FTMO geeft na elke fase een nieuwe rekening. Bij minder dan 4 handelsdagen telt de fase nog niet.
+  const gehaald = r => {
+    const mist = REGELS.handelsdagen - r.dagen.length;
+    return "Fase " + r.fase + " is gehaald. " + (mist > 0 ? "Let op: FTMO vraagt " + REGELS.handelsdagen + " handelsdagen en je hebt er " + r.dagen.length + ". Open op " + mist + (mist > 1 ? " andere dagen" : " andere dag") + " zelf in MetaTrader een trade van 0,01 lot goud en sluit die meteen weer. " : "") +
+      (r.fase === 1 ? "Krijg je van FTMO de rekening voor fase 2? Log daar in MetaTrader op in, kies hier Fase 2 en start meteen." : "De challenge is binnen. Krijg je je funded-rekening? Log daar in MetaTrader op in en kies hier Funded houden.");
+  };
   // Waarom er nu geen nieuwe orders komen. Leeg als het wel mag.
   const waarom = r => ({
     loopt: "",
     sluit: r.sluit === "kwijt" ? deze(r) + " is verloren. Eerst gaat alles dicht." : "Het doel van fase " + r.fase + " is gehaald. Eerst gaat alles dicht.",
     wacht: r.straks && (r.straks.fase === 2 ? "Fase 2" : "Challenge " + r.straks.poging) + " begint " + moment(r.tot) + ".",
-    gehaald: "Beide fases zijn gehaald. De ronde is klaar.",
-    kwijt: (meer(r) ? "Beide challenges zijn" : "De challenge is") + " verloren. De ronde is klaar.",
+    gehaald: vanSoort(r).zelf ? gehaald(r) : "Beide fases zijn gehaald. De ronde is klaar.",
+    kwijt: soortVan(r) === "funded" ? "De funded-rekening is verloren. Het kantoor handelt hier niet meer." : soortVan(r) === "halen" ? "De challenge is verloren. Je kunt een nieuwe kopen, met hoogstens " + NIEUW.hoogstens + " in een half jaar. Log daar in en begin weer met Fase 1." : (meer(r) ? "Beide challenges zijn" : "De challenge is") + " verloren. De ronde is klaar.",
     tijd: "De " + REGELS.dagen + " dagen zijn voorbij. De ronde is klaar.",
   })[r.status];
-  const regels = { REGELS, SOORT, KLAAR, nederland, begin, geldig, keten, ruimte, maat, stap, dagNr, waarom, doelVan, grensVan, vandaag };
+
+  // ---- Funded houden: wanneer een markt dicht moet (gelijk aan MoetDicht in TVW-Plus.mq5) ----
+  // Tijden zijn servertijd: New York + 7 uur, als milliseconden sinds 1970. d = dagnummer.
+  const inNY = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const server = t => Date.parse(inNY.format(t).replace(" ", "T") + "Z") + 7 * UUR;
+  const dagen1970 = (y, m, d) => Date.UTC(y, m - 1, d) / DAG, weekdag = d => (d + 4) % 7, nde = (y, m, w, n) => { const e = dagen1970(y, m, 1); return e + (w - weekdag(e) + 7) % 7 + 7 * (n - 1); };
+  // Een feestdag in het weekend telt op vrijdag of maandag.
+  const feestdag = (y, m, d) => { const e = dagen1970(y, m, d), w = weekdag(e); return w === 6 ? e - 1 : w === 0 ? e + 1 : e; };
+  function goedeVrijdag(y) {
+    const h = Math.floor, a = y % 19, b = h(y / 100), c = y % 100, d = (19 * a + b - h(b / 4) - h((b - h((b + 8) / 25) + 1) / 3) + 15) % 30, e = (32 + 2 * (b % 4) + 2 * h(c / 4) - d - c % 4) % 7, m = h((a + 11 * d + 22 * e) / 451), p = d + e - 7 * m + 114;
+    return dagen1970(y, h(p / 31), p % 31 + 1) - 2;
+  }
+  const goudVrij = d => { const y = new Date(d * DAG).getUTCFullYear(); return [0, 6].includes(weekdag(d)) || d === goedeVrijdag(y) || d === feestdag(y, 12, 25) || d === dagen1970(y, 1, 1) || d === dagen1970(y, 1, 2) && feestdag(y, 1, 1) === d; };
+  // Tot deze minuut mag goud open staan: 0 = dichte dag, 19:00 = korte dag, 23:30 = morgen dicht, 1440 = gewone dag.
+  function goudTot(d) {
+    if (goudVrij(d)) return 0;
+    const y = new Date(d * DAG).getUTCFullYear(), dank = nde(y, 11, 4, 4);
+    return [nde(y, 1, 1, 3), nde(y, 2, 1, 3), nde(y, 6, 1, 1) - 7, feestdag(y, 6, 19), feestdag(y, 7, 4), nde(y, 9, 1, 1), dank, dank + 1, dagen1970(y, 12, 24)].includes(d) ? 1140 : goudVrij(d + 1) ? 1410 : 1440;
+  }
+  // Dollarnieuws waarbij FTMO op funded niets in goud toestaat: banen en loon, inflatie, bbp, rente en notulen. Namen zoals in de kalender van het kantoor.
+  const GROOT = /^(Non-Farm Employment|Unemployment Rate|Average Hourly Earnings|(Core )?CPI\b|((Advance|Prelim|Final|Revised) )?GDP\b|Federal Funds Rate|FOMC (Statement|Meeting Minutes))/i;
+  // Terugval zonder kalender: de tijden waarop dat nieuws kan komen, 8:30 en 14:00 in New York.
+  function nieuwstijd(st) {
+    const x = new Date(st), d = Math.floor(st / DAG), s = st % DAG / 1000, m = x.getUTCMonth() + 1, g = x.getUTCDate(), w = weekdag(d);
+    if (w === 0 || w === 6) return false;
+    if (s >= 55500 && s < 55980) return g >= (m === 2 || m > 10 ? 19 : 25) || g > 9 && g < 16 || g < 10 && w === 5 || m === 7 && g < 4;
+    return s >= 75300 && s < 75780 && (w === 3 || m > 10 || m === 1 && g < 9);
+  }
+  // Leeg = de markt mag open zijn. kalender = {at, events:[{time,country,title}]} van het kantoor.
+  function dicht(market, nu, kalender) {
+    const st = server(nu), d = Math.floor(st / DAG), min = st % DAG / 6e4, w = weekdag(d);
+    if (market === "BTCUSD") return w === 0 || w === 6 || w === 5 && min >= 1410 ? "het weekend" : "";
+    if (min >= goudTot(d)) return w === 0 || w >= 5 ? "het weekend" : "een feestdag";
+    const lijst = kalender?.events || [];
+    if (!(nu - kalender?.at <= 3.5 * UUR) && !lijst.some(e => e.time > nu)) return nieuwstijd(st) ? "mogelijk groot dollarnieuws" : "";
+    const e = lijst.find(e => e.country === "USD" && GROOT.test(e.title) && nu >= e.time - 3e5 && nu < e.time + 18e4);
+    return e ? "groot dollarnieuws (" + e.title + ")" : "";
+  }
+  const regels = { REGELS, SOORT, KLAAR, NIEUW, UITBUFFER, metRem, tijdVoorNieuw, maatVan, server, goudTot, dicht, nederland, begin, geldig, keten, ruimte, maat, stap, dagNr, waarom, doelVan, grensVan, vandaag };
   if (typeof module === "object" && module.exports) { module.exports = regels; return; }
 
   // ---- Kantoordeel: bewaart per rekening de lopende ronde en de laatste 10 uitslagen (document snelle-ronde) ----
@@ -155,9 +212,12 @@
   const meterMee = async r => { try { await tvwBridge("meter-instellen", { account: r.account, start: nederland.dag(r.vanaf), saldo: r.start, fase: r.fase, tactiek: soortVan(r) }); return true; } catch { return false; } };
 
   // Dit bestand laadt voor de pagina, dus de onderdelen worden pas opgezocht als ze nodig zijn.
-  const deelVan = (soort, naam) => (soort === "plus" ? tvwPlusParts : tvwSnelParts).includes(naam);
+  const deelVan = (soort, naam) => ({ snel: tvwSnelParts, plus: tvwPlusParts, halen: tvwHaalParts, funded: tvwHoudParts })[soort].includes(naam);
   // De tactiek die nu is aangevinkt of loopt.
-  const gekozen = () => ((tvwLive.session?.active ? tvwLive.session : tvwLive).config?.strategies || []).some(tvwIsPlus) ? "plus" : "snel";
+  const gekozen = () => { const s = (tvwLive.session?.active ? tvwLive.session : tvwLive).config?.strategies || []; return s.some(tvwIsHaal) ? "halen" : s.some(tvwIsHoud) ? "funded" : s.some(tvwIsPlus) ? "plus" : "snel"; };
+  // Funded houden: waarom deze markt nu dicht moet zijn. Leeg bij de andere tactieken.
+  const pauze = market => tvwFundHoud ? dicht(tvwKey(market), Date.now(), tvwCalendar) : "";
+  const startsaldo = () => vak(tvwLive.session?.account).ronde?.start;
 
   // Waarom er nu geen nieuwe order mag. Een sessie met alleen signalen heeft geen ronde.
   function mag() {
@@ -176,28 +236,38 @@
   function gewicht(market, side, weight) {
     const nee = mag();
     if (nee) return { reason: nee };
+    const rust = pauze(market);
+    if (rust) return { reason: "Funded houden: " + market + " blijft dicht door " + rust + "." };
     if (tvwLive.session?.orders?.some(o => o.state === "queued" && o.market === market)) return { reason: "De vorige order op " + market + " is nog onderweg." };
-    // 1.3 Plus: eerst de rem op het gesloten saldo (het filter zit al in basis), dan hoogstens 0,90%. De snelle versie heeft geen rem en vraagt nooit meer.
-    const r = vak(tvwLive.session?.account).ronde, plus = soortVan(r) === "plus" && !alleenSignalen(), saldo = plus ? tvwLiveBalance() : 0;
+    // Eerst de rem op het gesloten saldo (het filter zit al in basis), dan hoogstens 0,90%. De snelle versie heeft geen rem en vraagt nooit meer.
+    const r = vak(tvwLive.session?.account).ronde, plus = !!r && metRem(r) && !alleenSignalen(), saldo = plus ? tvwLiveBalance() : 0;
     if (!Number.isFinite(saldo)) return { reason: "Het saldo uit MT5 ontbreekt, dus de rem kan niet rekenen." };
     const basis = tvwFundRiskNow(), rem = plus ? tvwFundBrakeFactor(saldo, r.start) : 1, wil = Math.min(tvwLotMax, basis * weight * rem), { risico, ruimte } = maatNu(market, side, wil);
     if (!(risico > 0)) return { reason: "Grens van " + REGELS.idee + "% per idee: voor " + market + (side === "LONG" ? " koop" : " verkoop") + " is nog " + nl(ruimte) + "% ruimte. Te weinig voor een trade van " + nl(wil) + "%." };
     return { weight: risico / basis, minder: risico < wil - 1e-9, rem };
   }
+  // Wat bij Challenge halen en Funded houden op het scherm is ingevuld. Het hoort bij een rekening: op een andere rekening kies je opnieuw.
+  const antwoord = (account, saldo) => { const k = tvwLive.config.rekening, van = k && k.account === String(account) ? k : {}; return { account: String(account), fase: [1, 2].includes(van.fase) ? van.fase : 0, start: van.start === undefined ? maatVan(saldo) : van.start }; };
   // Bij Start sessie, na de controle op demo. Kijkt of het kan en geeft een functie terug die de ronde vastlegt zodra de sessie echt loopt.
   async function start(t, soort = "snel") {
     await lees();
     const p = await overzicht(t), v = vak(t.account), r = v.ronde;
-    if (t.pending > 0 || p.positions.some(x => !deelVan(soort, x.strategy))) throw Error("Op deze demo staat nog een trade of order van een andere tactiek of van jezelf. " + (soort === "plus" ? "1.3 Plus" : "De snelle versie") + " is alleen getest als hij alleen op de rekening draait. Neem een aparte demo.");
+    if (t.pending > 0 || p.positions.some(x => !deelVan(soort, x.strategy))) throw Error((SOORT[soort].zelf ? "Op deze rekening" : "Op deze demo") + " staat nog een trade of order van een andere tactiek of van jezelf. " + (soort === "snel" ? "De snelle versie" : SOORT[soort].naam) + " is alleen getest als hij alleen op de rekening draait. " + (SOORT[soort].zelf ? "Sluit die eerst." : "Neem een aparte demo."));
     if (r && !geldig(r)) throw Error("De bewaarde stand van de ronde is onleesbaar. Klik op Nieuwe ronde beginnen.");
-    if (r && soortVan(r) !== soort) throw Error("Op deze rekening staat nog een ronde van " + (soort === "plus" ? "de snelle versie" : "1.3 Plus") + ". Klik op Nieuwe ronde beginnen om die af te sluiten.");
+    if (r && soortVan(r) !== soort) throw Error("Op deze rekening staat nog een ronde van " + vanSoort(r).noem + ". Klik op Nieuwe ronde beginnen om die af te sluiten.");
     if (r && KLAAR.includes(r.status)) throw Error(waarom(r) + " Klik op Nieuwe ronde beginnen als je nog een keer wilt testen.");
     if (!r && p.positions.length) throw Error("Er staan nog trades van een eerdere ronde open. Sluit die eerst bij Trades.");
+    const zelf = SOORT[soort].zelf, k = zelf && !r ? antwoord(t.account, p.balance) : null;
+    if (k && soort === "halen" && !k.fase) throw Error("Kies eerst of deze rekening voor fase 1 of fase 2 is.");
+    if (k && !(k.start >= 1 && k.start <= 1e9)) throw Error("Vul het startsaldo van deze rekening in.");
+    if (k && !(p.balance > k.start * (1 - REGELS.verlies / 100))) throw Error("Het saldo is " + nl(p.balance) + ". Dat is 10% of meer onder het startsaldo van " + nl(k.start) + ". Controleer het startsaldo.");
+    if (k && soort === "halen" && p.balance >= k.start * (1 + REGELS.doel[k.fase] / 100)) throw Error("Het saldo is " + nl(p.balance) + ". Dat is al boven het doel van fase " + k.fase + ". Controleer de fase en het startsaldo.");
     return async () => {
       storing = "";
       if (r) return;
-      const nieuw = begin({ account: t.account, nu: Date.now(), saldo: p.balance, dag: +t.dayPnl || 0, soort });
-      if (await meterMee(nieuw)) nieuw.meter = nieuw.vanaf;
+      const nieuw = begin({ account: t.account, nu: Date.now(), saldo: k ? k.start : p.balance, dag: +t.dayPnl || 0, soort, fase: k && soort === "halen" ? k.fase : 1 });
+      // De demo-meter kent de twee nieuwe tactieken niet.
+      if (!zelf && await meterMee(nieuw)) nieuw.meter = nieuw.vanaf;
       await bewaar(t.account, { ...v, ronde: nieuw });
     };
   }
@@ -208,16 +278,20 @@
     try {
       const posities = p.positions || [], uit = stap(oud, { nu: Date.now(), saldo: +p.balance, vermogen: +p.equity, dag: +terminal.dayPnl, open: posities.filter(x => deelVan(soortVan(oud), x.strategy)).length, posities, gesloten: p.closed || [] });
       const r = uit.ronde;
-      if (r.status === "loopt" && r.meter !== r.vanaf && await meterMee(r)) r.meter = r.vanaf;
+      if (!vanSoort(r).zelf && r.status === "loopt" && r.meter !== r.vanaf && await meterMee(r)) r.meter = r.vanaf;
       if (JSON.stringify(r) !== JSON.stringify(oud)) await bewaar(session.account, { ...v, ronde: r });
       for (const x of uit.regels) tvwLog(session, vanSoort(r).naam + " · " + x);
+      if (tijdVoorNieuw(r, +p.equity, Date.now()) && session.nieuwGemeld !== nederland.dag(Date.now())) { session.nieuwGemeld = nederland.dag(Date.now()); tvwLog(session, "Challenge halen · " + nieuwTekst(r)); }
       storing = "";
-      return uit.dicht ? r.sluit === "kwijt" ? (meer(r) ? "challenge " + r.poging : "de challenge") + " is verloren" : r.sluit === "doel" ? "het doel van fase " + r.fase + " is gehaald" : "de ronde staat stil" : "";
+      return uit.dicht ? r.sluit === "kwijt" ? (meer(r) ? "challenge " + r.poging : soortVan(r) === "funded" ? "de funded-rekening" : "de challenge") + " is verloren" : r.sluit === "doel" ? "het doel van fase " + r.fase + " is gehaald" : "de ronde staat stil" : "";
     } catch (e) { storing = "De ronde kan nu niet verder: " + e.message; return ""; }
   }
+  const nieuwTekst = r => "Tijd voor een nieuwe challenge: fase 1 loopt " + dagNr(r, Date.now()) + " dagen en staat onder de start. Stop de sessie, sluit alles, koop een nieuwe en begin met Fase 1. Is dit al je derde? Laat hem dan gewoon lopen. Vaker mag niet van FTMO.";
   // De ronde afsluiten en bij de eerdere uitslagen zetten. Ook voor Opnieuw beginnen (opnieuw.js).
   const sluitAf = async account => {
     const { ronde: r, eerder = [] } = vak(account);
+    // De volgende keer kies je de fase en het startsaldo opnieuw.
+    if (tvwLive.config?.rekening) { delete tvwLive.config.rekening; await tvwDoc("live", tvwLive); }
     if (r) await bewaar(account, { ronde: null, eerder: [...(geldig(r) ? [{ ...(r.soort ? { soort: r.soort } : {}), begin: r.begin, eind: Date.now(), status: r.status, poging: r.poging, fase: r.fase }] : []), ...eerder].slice(0, 10) });
   };
   async function nieuweRonde() {
@@ -225,43 +299,60 @@
     await lees();
     const t = await tvwReadTerminal(), p = await overzicht(t), r = vak(t.account).ronde;
     if (!r) return tvwRefresh("live");
-    if (p.positions.some(x => deelVan(soortVan(r), x.strategy))) throw Error("Sluit eerst de open trades van " + (meer(r) ? "de snelle versie" : "1.3 Plus") + " bij Trades.");
-    if (!window.confirm("Deze ronde afsluiten? Bij de volgende start begint " + (gekozen() === "plus" ? "fase 1" : "challenge 1") + " opnieuw. De uitslag blijft bewaard.")) return;
+    if (p.positions.some(x => deelVan(soortVan(r), x.strategy))) throw Error("Sluit eerst de open trades van " + vanSoort(r).noem + " bij Trades.");
+    if (!window.confirm("Deze ronde afsluiten? " + (SOORT[gekozen()].zelf ? "Bij de volgende start vul je de rekening opnieuw in." : "Bij de volgende start begint " + (gekozen() === "plus" ? "fase 1" : "challenge 1") + " opnieuw.") + " De uitslag blijft bewaard.")) return;
     await sluitAf(t.account);
     tvwRefresh("live");
   }
-  const uitslag = x => (x.soort ? vanSoort(x).naam + " " : "") + ({ gehaald: "beide fases gehaald", kwijt: meer(x) ? "beide challenges verloren" : "challenge verloren", tijd: "90 dagen voorbij" }[x.status] || "zelf gestopt bij " + (meer(x) ? "challenge " + x.poging + ", " : "") + "fase " + x.fase);
+  const uitslag = x => (x.soort ? vanSoort(x).naam + " " : "") + (soortVan(x) === "funded" ? { kwijt: "rekening verloren" }[x.status] || "zelf gestopt" : { gehaald: vanSoort(x).zelf ? "fase " + x.fase + " gehaald" : "beide fases gehaald", kwijt: meer(x) ? "beide challenges verloren" : "challenge verloren", tijd: "90 dagen voorbij" }[x.status] || "zelf gestopt bij " + (meer(x) ? "challenge " + x.poging + ", " : "") + "fase " + x.fase);
   const dagen = r => dagNr(r, Date.now()) + (meer(r) ? " van " + vanSoort(r).dagen : "");
   // Voor Controle: een regel over de ronde op deze rekening.
   function kort(account) {
     const r = vak(account).ronde;
-    if (!r) return { goed: true, tekst: "Nog niet begonnen. De ronde start met de sessie, met het saldo van dat moment." };
+    if (!r) return { goed: true, tekst: "Nog niet begonnen. De ronde start met de sessie" + (SOORT[gekozen()].zelf ? "." : ", met het saldo van dat moment.") };
     if (!geldig(r)) return { goed: false, tekst: "De bewaarde stand is onleesbaar.", doe: "Klik bij Overzicht > Live op Nieuwe ronde beginnen." };
     if (KLAAR.includes(r.status)) return { goed: false, tekst: waarom(r), doe: "Klik bij Overzicht > Live op Nieuwe ronde beginnen als je nog een keer wilt testen." };
-    return { goed: !storing, tekst: (meer(r) ? "Challenge " + r.poging + " van " + vanSoort(r).challenges + ", fase " : "Fase ") + r.fase + ", dag " + dagen(r) + ", startsaldo " + nl(r.start, 0) + ". " + (storing || waarom(r)) };
+    return { goed: !storing, tekst: (soortVan(r) === "funded" ? "Funded" : (meer(r) ? "Challenge " + r.poging + " van " + vanSoort(r).challenges + ", fase " : "Fase ") + r.fase) + ", dag " + dagen(r) + ", startsaldo " + nl(r.start, 0) + ". " + (storing || waarom(r)) };
+  }
+  // Challenge halen en Funded houden: voor de eerste start op een rekening alleen de fase en het startsaldo.
+  function vragen() {
+    const soort = gekozen(), t = tvwTerminal;
+    if (!tvwLocal || !SOORT[soort].zelf || bezig() || vak(t?.account).ronde) return null;
+    if (!t?.ready) return node("p", { class: "small" }, "Log in MetaTrader in op je " + (soort === "halen" ? "challenge" : "funded-rekening") + ". Daarna vul je hier " + (soort === "halen" ? "de fase" : "het startsaldo") + " in.");
+    const k = antwoord(t.account, tvwLiveBalance()), zet = x => { tvwLive.config.rekening = { ...antwoord(t.account, tvwLiveBalance()), ...x }; tvwDoc("live", tvwLive); };
+    const fase = node("select", { onchange: e => zet({ fase: +e.target.value }) }, option("0", "Kies…"), option("1", "Fase 1 (Challenge, +10%)"), option("2", "Fase 2 (Verification, +5%)"));
+    fase.value = String(k.fase);
+    const saldo = node("input", { type: "number", min: 1, step: "any", value: Number.isFinite(k.start) ? k.start : "", onchange: e => zet({ start: Math.round(e.target.valueAsNumber * 100) / 100 || 0 }) });
+    return node("div", { class: "stack", "data-vragen": soort }, node("div", { class: "tvw-grid" }, soort === "halen" ? field("Welke fase is rekening " + t.account + "?", fase) : null, field("Startsaldo (de grootte die je kocht)", saldo)));
   }
   // Tegel bij Overzicht > Live met de stand van de ronde.
   function tegel() {
     const loopt = tvwLive.session?.active || tvwLive.session?.wacht, account = loopt ? tvwLive.session.account : tvwTerminal?.account, { ronde: r } = vak(account), eerder = (vak(account).eerder || []).filter(x => tvwTelt(x.eind));
     if (!tvwLocal || !r && !eerder.length && !tvwLive.config.strategies.some(x => tvwIsSnel(x) || tvwIsPlus(x))) return null;
+    if (!r && !eerder.length && SOORT[gekozen()].zelf) return null;
     const oud = eerder.length ? node("p", { class: "small" }, "Eerdere rondes: " + eerder.map(x => nederland.dag(x.begin) + " " + uitslag(x)).join(" · ") + ".") : null;
     const opnieuw = bezig() ? null : node("div", { class: "tvw-toolbar" }, tvwButton("Nieuwe ronde beginnen", nieuweRonde)), kop = tekst => node("strong", {}, SOORT[r ? soortVan(r) : gekozen()].naam + " · " + tekst);
-    if (!r) return node("section", { class: "tvw-tile stack" }, kop("nog geen ronde op deze rekening"), node("p", { class: "small" }, (gekozen() === "plus" ? "Fase" : "Challenge") + " 1 begint zodra je de sessie start. Het saldo van dat moment is het startsaldo."), oud);
+    if (!r) return node("section", { class: "tvw-tile stack" }, kop("nog geen ronde op deze rekening"), node("p", { class: "small" }, SOORT[gekozen()].zelf ? "Hij begint zodra je de sessie start." : (gekozen() === "plus" ? "Fase" : "Challenge") + " 1 begint zodra je de sessie start. Het saldo van dat moment is het startsaldo."), oud);
     if (!geldig(r)) return node("section", { class: "tvw-tile stack" }, kop("stand onleesbaar"), oud, opnieuw);
     const p = tvwPortfolio?.live !== false && String(tvwPortfolio?.account) === r.account ? tvwPortfolio : null, eq = +p?.equity, geld = n => nl(n, 0) + (p?.currency ? " " + p.currency : "");
     const pct = n => nl(n / r.start * 100) + "%", dag = String(tvwTerminal?.account) === r.account ? vandaag(r, Date.now(), +tvwTerminal.dayPnl) : NaN, rij = [];
-    if (!KLAAR.includes(r.status)) rij.push(["Dag", dagen(r)], ["Startsaldo van deze fase", geld(r.start)]);
+    if (!KLAAR.includes(r.status)) rij.push(["Dag", dagen(r)], [soortVan(r) === "funded" ? "Startsaldo" : "Startsaldo van deze fase", geld(r.start)]);
     if (r.status === "loopt") {
-      if (eq > 0) rij.push(["Vermogen nu", geld(eq) + " (" + (eq >= r.start ? "+" : "") + pct(eq - r.start) + ")"], ["Doel", geld(doelVan(r)) + ", nog " + pct(Math.max(0, doelVan(r) - eq))], ["Verliesgrens", geld(grensVan(r)) + ", nog " + pct(Math.max(0, eq - grensVan(r)))]);
+      if (eq > 0) rij.push(["Vermogen nu", geld(eq) + " (" + (eq >= r.start ? "+" : "") + pct(eq - r.start) + ")"], ...(vanSoort(r).geenDoel ? [] : [["Doel", geld(doelVan(r)) + ", nog " + pct(Math.max(0, doelVan(r) - eq))]]), ["Verliesgrens", geld(grensVan(r)) + ", nog " + pct(Math.max(0, eq - grensVan(r)))]);
       if (Number.isFinite(dag)) rij.push(["Vandaag", (dag >= 0 ? "+" : "") + pct(dag) + " (grens -" + REGELS.dagverlies + "%)"]);
-      if (!meer(r) && p?.balance > 0) { const rem = tvwFundBrakeFactor(+p.balance, r.start); rij.push(["Rem", rem < 1 ? "×" + nl(rem) + ", saldo " + pct(r.start - p.balance) + " onder de start" : "uit"]); }
-      rij.push(["Handelsdagen", r.dagen.length + (r.dagen.length < REGELS.handelsdagen ? " van minstens " + REGELS.handelsdagen : "")]);
+      if (!meer(r) && !metRem(r)) rij.push(["Rem", "uit in fase 2"]);
+      else if (!meer(r) && p?.balance > 0) { const rem = tvwFundBrakeFactor(+p.balance, r.start); rij.push(["Rem", rem < 1 ? "×" + nl(rem) + ", saldo " + pct(r.start - p.balance) + " onder de start" : "uit"]); }
+      if (vanSoort(r).geenDoel) {
+        const los = p?.balance - r.start * (1 + UITBUFFER / 100), nu = ["XAUUSD", "BTCUSD"].map(m => [m === "XAUUSD" ? "Goud" : "Bitcoin", dicht(m, Date.now(), tvwCalendar)]).filter(x => x[1]);
+        if (p?.balance > 0) rij.push(["Uitbetalen", los >= 1 ? geld(Math.floor(los)) + " kan eruit. Doe het in het weekend, hoogstens elke 14 dagen" : "nog niet, laat 3% boven de start staan"]);
+        if (nu.length) rij.push(["Nu dicht", nu.map(x => x[0] + " door " + x[1]).join(", ")]);
+      } else rij.push(["Handelsdagen", r.dagen.length + (r.dagen.length < REGELS.handelsdagen ? " van minstens " + REGELS.handelsdagen : "")]);
       for (const idee of Object.keys(r.idee)) { const [m, s] = idee.split(":"); rij.push([({ XAUUSD: "Goud", BTCUSD: "Bitcoin" }[m] || m) + (s === "LONG" ? " koop" : " verkoop"), "nog " + pct(Math.max(0, ruimte(r, idee, Date.now()))) + " ruimte (grens " + REGELS.idee + "%)"]); }
     }
-    const uitleg = (storing || waarom(r)) + (KLAAR.includes(r.status) && bezig() ? " Stop de sessie als je een nieuwe ronde wilt beginnen." : "");
-    return node("section", { class: "tvw-tile stack" }, kop((meer(r) ? "challenge " + r.poging + " van " + vanSoort(r).challenges + " · " : "") + "fase " + r.fase), uitleg ? node("p", {}, uitleg) : null,
+    const nieuw = tijdVoorNieuw(r, eq, Date.now()) ? nieuwTekst(r) : "", uitleg = (storing || nieuw || waarom(r)) + (KLAAR.includes(r.status) && bezig() ? vanSoort(r).zelf ? " Stop eerst deze sessie." : " Stop de sessie als je een nieuwe ronde wilt beginnen." : "");
+    return node("section", { class: "tvw-tile stack" }, kop(soortVan(r) === "funded" ? "rekening " + r.account : (meer(r) ? "challenge " + r.poging + " van " + vanSoort(r).challenges + " · " : "") + "fase " + r.fase), uitleg ? node("p", {}, uitleg) : null,
       rij.length ? node("div", { class: "tvw-grid" }, ...rij.map(([wat, x]) => node("div", {}, node("small", {}, wat), node("div", {}, x)))) : null,
       node("details", {}, node("summary", {}, "Logboek van de ronde"), ...r.log.slice(0, 15).map(x => node("p", { class: "small" }, moment(x.at) + " · " + x.tekst))), oud, opnieuw);
   }
-  wereld.tvwSnel = { ...regels, mag, vrij, gewicht, start, ronde, kort, tegel, sluitAf };
+  wereld.tvwSnel = { ...regels, mag, vrij, gewicht, start, ronde, kort, tegel, sluitAf, pauze, startsaldo, vragen };
 })(globalThis);

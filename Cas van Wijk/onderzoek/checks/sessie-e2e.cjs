@@ -14,7 +14,7 @@ const tot=async(f,wat,s=30)=>{for(let i=0;i<s*4;i++){const x=await f();if(x)retu
  const logt=(p,re,s)=>tot(async()=>(await live(p)).log.find(x=>re.test(x)),re,s),foto=async(p,naam)=>{if(FOTO)await p.screenshot({path:FOTO+'/'+naam+'.png',fullPage:true})};
  const snel=(p,s=1)=>p.evaluate(x=>{const l=tvwLive.session;l.config.interval=x;clearTimeout(tvwLiveTimer);tvwNext(l)},s),paneel=p=>p.click('[data-key=live]').then(()=>W(300));
  const fonds=(p,start=100000)=>p.evaluate(async s=>{tvwFundedProfile={...tvwFundedProfile,program:'ftmo-2',stage:'phase1',start:s};await tvwDoc('funded-profiel',tvwFundedProfile)},start);
- const begin=async p=>{await paneel(p);await p.click('[data-tactiek="1.3"]');await W(300);await p.click('button:has-text("Start sessie")');await tot(async()=>(await live(p)).s?.rondes>0,'eerste ronde')};
+ const begin=async p=>{await paneel(p);if(!await p.isVisible('[data-tactiek="1.3"]'))await p.click('details.andere > summary');await p.click('[data-tactiek="1.3"]');await W(300);await p.click('button:has-text("Start sessie")');await tot(async()=>(await live(p)).s?.rondes>0,'eerste ronde')};
 
  if(DEEL==='regels'){
   const p=await open();

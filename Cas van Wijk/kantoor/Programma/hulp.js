@@ -203,12 +203,12 @@
     try {
       uit = await tvwBridge("controle", undefined, { signal: AbortSignal.timeout(30000) });
       const regel = (naam, stand, t, doe) => uit.regels.push({ naam, stand, tekst: t, doe }), pakket = tvwLive.config?.strategies || [], prof = tvwFundedProfile || {}, regels = tvwFundedRules(prof);
-      const met13 = pakket.includes(tvwChalPack13), metRust = !met13 && pakket.some(tvwIsRust), metPlus = !met13 && !metRust && pakket.some(tvwIsPlus), metSnel = !met13 && !metRust && !metPlus && pakket.some(tvwIsSnel), eigen = metSnel || metPlus, mee = met13 || metRust || eigen;
-      const naam = metRust ? "de rustige trend" : metSnel ? "de snelle versie" : metPlus ? "1.3 Plus" : "1.3", Naam = naam[0].toUpperCase() + naam.slice(1), markten = tvwLive.config?.markets || [];
+      const met13 = pakket.includes(tvwChalPack13), metRust = !met13 && pakket.some(tvwIsRust), metPlus = !met13 && !metRust && pakket.some(tvwIsPlus), metSnel = !met13 && !metRust && !metPlus && pakket.some(tvwIsSnel), hoofd = pakket.some(tvwIsHaal) ? "Challenge halen" : pakket.some(tvwIsHoud) ? "Funded houden" : "", eigen = metSnel || metPlus || !!hoofd, mee = met13 || metRust || eigen;
+      const naam = hoofd ? hoofd : metRust ? "de rustige trend" : metSnel ? "de snelle versie" : metPlus ? "1.3 Plus" : "1.3", Naam = naam[0].toUpperCase() + naam.slice(1), markten = tvwLive.config?.markets || [];
       const term = await tvwReadTerminal(), pct = n => nl(n, 2) + "%";
-      const apart = pakket.some(tvwIsRust) ? "De rustige trend" : pakket.some(tvwIsSnel) ? "De snelle versie" : pakket.some(tvwIsPlus) ? "1.3 Plus" : "", samen = apart && pakket.length > 1, live = (metRust || eigen) && term?.demo === false;
+      const apart = hoofd ? hoofd : pakket.some(tvwIsRust) ? "De rustige trend" : pakket.some(tvwIsSnel) ? "De snelle versie" : pakket.some(tvwIsPlus) ? "1.3 Plus" : "", samen = apart && pakket.length > 1, live = (metRust || eigen) && term?.demo === false;
       regel("Tactiek", live ? "fout" : mee && !samen ? "goed" : "let",
-        live ? Naam + " is aangevinkt, maar dit is een rekening met echt geld. Daar start hij niet." : samen ? apart + " staat aan samen met een andere tactiek. Dat is niet getest en start niet." : mee ? Naam + " is aangevinkt." : "1.3, 1.3 Plus, de rustige trend of de snelle versie is niet aangevinkt.",
+        live ? Naam + " is aangevinkt, maar dit is een rekening met echt geld. Daar start hij niet." : samen ? apart + " staat aan samen met een andere tactiek. Dat is niet getest en start niet." : mee ? Naam + " is aangevinkt." : "Challenge halen, Funded houden of een van de andere geteste tactieken is niet aangevinkt.",
         live ? "Kies een andere tactiek of open een demorekening in MT5." : samen ? "Vink bij Overzicht > Live > Meer instellingen > Strategieën maar één tactiek aan." : mee ? "" : "Kies er een bij Overzicht > Live.");
       if (mee) {
         const mist = ["XAU/USD", "BTC/USD"].filter(x => !markten.includes(x));
@@ -235,7 +235,7 @@
             !groot.length ? "" : metRust ? "Bij een ruimere stop komt dat boven 0,90% en dan plaatst het kantoor geen order. Een deel van de trades valt op deze rekening dus weg. Neem een demo met een hoger saldo, liefst 50.000 of meer." : "Boven 0,90% plaatst het kantoor geen order. Deze rekening is daar te klein voor.");
         }
         // Grootste lot: de Azië-trade heeft de kleinste stop. De EA laat standaard hooguit 1 lot goud toe (MaxLots).
-        const een = goud?.H1 ? tvwLotUnit("XAU/USD", tvwFundRows(goud.H1, goud.M15).at(-1)?.s.dist, term) : null, lots = een ? tvwAzieGewicht[eigen ? tvwSnelAzie : tvwFundAsia] / een * tvwLotMin : 0;
+        const een = goud?.H1 ? tvwLotUnit("XAU/USD", tvwFundRows(goud.H1, goud.M15).at(-1)?.s.dist, term) : null, lots = een ? (hoofd === "Funded houden" ? tvwHoudRisk : tvwAzieGewicht[eigen ? tvwSnelAzie : tvwFundAsia]) / een * tvwLotMin : 0;
         if (!metRust && lots > 1) regel("Grootste lot", "let", "De Azië-trade wil op deze rekening tot " + nl(lots, 1) + " lot goud.", "Zet MaxLots bij de Inputs van TeamVanWijk op 5. Anders wordt die trade kleiner dan in de test. Staat hij al op 5, dan is het goed.");
       }
       regel("Leren van trades", tvwSettings.leerVast ? "let" : "goed", tvwSettings.leerVast ? "Grijpt in bij 1.0 tot en met 1.3, 1.3 Plus, de rustige trend en de snelle versie. In de test zakte 1.3 daardoor van 53% naar 40% geslaagde starts." : "Kijkt bij 1.0 tot en met 1.3, 1.3 Plus, de rustige trend en de snelle versie alleen mee, zoals in de test.", tvwSettings.leerVast ? "Zet het vinkje uit bij Overzicht > Live > Meer instellingen > Leren van trades." : "");

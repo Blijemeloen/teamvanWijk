@@ -48,7 +48,7 @@ function regels(){
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());await p.goto(URL);await p.waitForFunction(()=>typeof tvwLive==='object'&&!!tvwTerminal,null,{timeout:20000});await W(400);
  const foto=async naam=>{if(FOTO)await p.screenshot({path:FOTO+'/'+naam+'.png',fullPage:true})},logt=()=>p.evaluate(()=>(tvwLive.session?.log||[]).map(x=>x.line)),staat=async re=>(await logt()).some(x=>re.test(x));
  const ronde=()=>p.evaluate(()=>tvwSnelRondes['5550001']?.ronde||null),tegel=()=>p.evaluate(()=>[...document.querySelectorAll('section.tvw-tile')].map(x=>x.innerText).find(x=>/Snelle versie ·/.test(x))||'');
- const klaar=async()=>{await p.click('[data-key=live]');await W(300);await p.click('[data-tactiek="snel"]');await W(300)};
+ const klaar=async()=>{await p.click('[data-key=live]');await W(300);if(!await p.isVisible('[data-tactiek="snel"]'))await p.click('details.andere > summary');await p.click('[data-tactiek="snel"]');await W(300)};
  // Eerst MT5 en de brug op de nieuwe tijd, dan de pagina. Langer dan 3 dagen stil stopt de sessie, dus grote sprongen gaan in stukken.
  // Nooit springen midden in een ronde: dan lijkt MT5 heel even weg, en de ronde erna komt pas een minuut later.
  const haak=()=>p.evaluate(()=>{if(tvwRunLive.haak)return;const echt=tvwRunLive;window.tvwBezig=0;tvwRunLive=async s=>{window.tvwBezig++;try{return await echt(s)}finally{window.tvwBezig--}};tvwRunLive.haak=true}),rust=async()=>{await haak();await tot(()=>p.evaluate(()=>!window.tvwBezig),'ronde klaar')};await haak();
