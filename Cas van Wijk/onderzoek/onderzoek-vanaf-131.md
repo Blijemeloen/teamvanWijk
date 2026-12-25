@@ -393,3 +393,5 @@ Agenda werkt nooit (klok 0 en 30): 1,79 → 1,33%. Alles opnemen in plaats van 3
 **Niet getest:** een echte broker, een FTMO-rekening, en of de nieuwsagenda op de VPS van MetaTrader werkt (een artikel op mql5.com zegt van wel, de handleiding zwijgt). Nieuwstijden: `nieuws.csv` van ronde 108, met 21 + 17 tijden die een uur verkeerd stonden hersteld, en de gaten van 2020–2022 en 2025 met de hand aangevuld; goud beweegt op die momenten 3 keer zo veel als op dezelfde tijd op andere dagen.
 
 **Narekenen:** `sim starten <map> <jaar> … funded=5001 firma=FTMO modus=2 dagen=365 starts=61 elke=2 nieuws=<bestand> agenda=1 buffer=3` (uitleg boven in `sim.cpp`). `losse-robot/funded.py` van ronde 135 is hierdoor vervangen en staat nog in commit 4357ca5.
+
+*Verder in `onderzoek-vanaf-137.md`.*
