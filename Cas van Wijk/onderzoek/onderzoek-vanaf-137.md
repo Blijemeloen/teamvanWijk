@@ -400,3 +400,28 @@ Eis was minstens 20% meer, het is 1%. De proeven met dubbel glijden en de lots v
 
 **Wat dat betekent voor het doel.** In procenten blijft Funded houden op ongeveer 2% per maand. In geld is 3 tot 4% van 10.000 dollar (300 tot 400 dollar) hetzelfde als ongeveer 2% van 15.000 tot 20.000 dollar. Een rekening van 25.000 dollar (challenge 250 euro in plaats van 89) zou bij 2% ongeveer 500 dollar per maand geven, vóór de verdeling. Cas begint bij 10.000; groter is een keuze voor na het slagen.
 
+## Ronde 142: het hele plan in geld (Claude, 26 december 2026)
+
+**Vraag van Cas:** "Ga door met verbeteren van de tactieken. Wat denk jij wat ik nu het beste moet doen met welke tactieken en alles?"
+
+**Waarom dit.** Challenge en funded zijn altijd los gemeten: de kans om te slagen, en de procenten per maand daarna. Wat er na een jaar in geld overblijft, met de prijs van de challenges en de VPS eraf, is nooit gemeten. Daarop hoort de keuze tussen de tactieken te rusten. Een snellere tactiek die meer rekeningen verliest kan in geld beter of slechter zijn.
+
+**Plan, vastgelegd vóór de uitkomst** (robotcode, vier klokken, FTMO-kosten, 10.000 dollar, lots van nu, 31 starts per jaar en klok)
+- *Eén doorlopende proef per start:* challenge (nieuwe na 60 dagen onder de start of na verlies), 3 dagen na fase 1 begint fase 2, 7 dagen na fase 2 begint Funded houden, en die loopt door tot een jaar na de eerste start. Nieuwe optie `daarna=7` in `sim.cpp`.
+- *Vier plannen:* **H3** Challenge halen met hoogstens drie challenges; **H1** idem met één; **P3** met rem in fase 2 (1.3 Plus, `reminfase2=1`) met hoogstens drie; **P1** idem met één.
+- *Geld:* uitbetaald keer 80%, plus het inschrijfgeld van de geslaagde challenge terug bij de eerste uitbetaling, min 95 dollar (89 euro) per gekochte challenge, min 15 dollar per maand voor de VPS. Wat nog op de rekening staat telt niet mee.
+- *Starts:* 2018–2025 een heel jaar. 2026 kan nog geen jaar duren: starts van 1 januari tot begin maart, negen maanden, apart vermeld.
+- *Maat:* gemiddeld en middelste bedrag na een jaar, en in hoeveel starts Cas winst heeft. Het advies van nu (H3, of P1 bij één challenge) verandert alleen als een ander plan met hetzelfde aantal challenges gemiddeld meer geld geeft op zowel 2018–2022 als 2023–2025.
+
+## Ronde 143: Funded houden staat te lang stil na verlies (Claude, 26 december 2026)
+
+**Wat ik zag (bij het bouwen van ronde 142, op de bestaande uitkomsten van Funded houden).** Van de starts van een jaar kreeg een deel helemaal niets uitbetaald: 2018 54%, 2019 5%, 2020 6%, 2021 83%, 2022 98%, 2023 3%, 2024 15%, 2025 6%, 2026 16% (257 dagen). "2% per maand" komt dus in stukken, niet elke maand.
+**Mogelijke oorzaak in de code.** Goud op 3.658 dollar: het kleinste lot weegt ongeveer 0,5% van 10.000 dollar, en Funded houden neemt dat lot alleen als het gewenste risico minstens de helft daarvan is (0,25%). Goud vraagt 0,42% keer rem keer filter. Onder 98% van de start (rem 0,4) is dat 0,17%, en uit vorm (filter 0,5) zelfs zonder rem 0,21%: geen goudtrade. De rekening kan dan bijna niet herstellen. Een mildere rem **onder** de start is voor Funded houden nog nooit gemeten.
+
+**Plan, vastgelegd vóór de uitkomst** (robotcode, vier klokken, een jaar per start, 31 starts per jaar en klok, 10.000 dollar, FTMO-kosten, **lots van nu**: `goudnu=3658 btcnu=47158`)
+- *Versies* (rem bij saldo vanaf 99,5 / 98 / 96 / 94% / lager): **nu** 1/0,7/0,4/0,25/0,1; **R1** 1/1/0,7/0,4/0,25; **R2** 1/1/1/0,5/0,25; **R3** nooit remmen; **L** rem van nu, kleinste lot vanaf een kwart (`kleinlot=0.25`, net als in de challenge); **R1L** beide. De grootte (0,42/0,48/0,30%) blijft, dus nergens meer dan 0,90% per trade en nooit meer risico na verlies dan ervoor.
+- *Al gezien:* L met de lots van toen haalde in ronde 136 meer (2,20 tegen 1,92% op 2023–2026, 0,70 tegen 0,71% op 2018–2022) zonder verloren rekening, maar viel toen af omdat hij vaker 8% onder de start stond (11,9% tegen 0%). Die eis was mijn eigen veiligheidsmarge. Nu geldt wat Cas vroeg: 0 tot 1% kans om de rekening te verliezen. Als extra marge: hoogstens 10% van de starts ooit 8% onder de start, in beide perioden.
+- *Kiezen op 2018–2022:* de hoogste opbrengst binnen die twee grenzen.
+- *Overnemen alleen als* op 2018–2022 én 2023–2026: hoogstens 1% kwijt, opbrengst minstens 10% hoger, niet vaker een jaar zonder uitbetaling, het zwakste jaar van 2023–2026 niet lager; de buren ook beter dan nu; en bij dubbel glijden nog steeds hoogstens 1% kwijt en niet minder opbrengst dan nu.
+- *Ter informatie:* de versie van nu op 25.000 dollar, waar het kleinste lot veel lichter weegt.
+
