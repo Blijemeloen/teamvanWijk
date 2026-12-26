@@ -185,3 +185,71 @@ Cas op 26 december 2026: "Ja isgoed en verbeter het nog meer". Dat is een ja op 
 *Eén controle op 2023–2026* van de winnaar: samengestelde groei hoger dan M, nooit meer dan 10% onder de inleg (dubbel glijden 11%), en hoogstens 33% onder het hoogste saldo. Daarna met hele lots op 10.000 dollar: ook daar beter dan M in beide periodes. Haalt hij dat niet, dan wordt M zelf gebouwd.
 *Alleen ter informatie:* een broker met lagere rente per nacht, en elke maand storten.
 
+**Uitkomst op 2018–2022** (120 starts, een jaar, zonder lots; samengestelde groei over alles / 2018–2019 / 2020–2022)
+
+| Versie | Alles | 2018–2019 | 2020–2022 | Beter in allebei |
+|---|---|---|---|---|
+| **M, ongewijzigd** | +34,4% | +99,8% | +3,2% | |
+| A. plafond 7% | +38,5% | +121,8% | +1,2% | nee |
+| A. plafond 10% | +43,3% | +124,9% | +6,1% | ja |
+| **A. geen plafond** | **+48,0%** | +138,6% | +7,7% | ja, beste van A |
+| B. 3% per idee | +42,7% | +119,0% | +7,2% | ja |
+| B. 4% per idee | +46,7% | +137,3% | +6,5% | ja, beste van B |
+| C. uit vorm: hele inzet / geen inzet | +30,7 / +21,2% | +91,8 / +55,5% | +1,3 / +2,6% | nee |
+| D. meer goud / meer bitcoin | +34,4 / +38,6% | +104,5 / +115,0% | +1,6 / +3,4% | nee / ja |
+| E. K 0,75 / 1,5 | +30,6 / +31,8% | +86,5 / +89,9% | +3,0 / +3,4% | nee |
+| E. hoogstens 2 / 5 keer | +32,4 / +34,4% | +90,8 / +99,8% | +3,8 / +3,2% | nee (5 is gelijk aan M: met deze vloer komt de factor nooit boven 3) |
+| F. stop op 48 uur | +40,1% | +109,3% | +7,2% | ja |
+| Combinatie van A, B, D en F | +44,5% | +141,0% | +2,7% | minder dan de beste losse |
+
+Winnaar volgens de regel: **geen plafond**.
+
+**De ene controle op 2023–2026: niet gehaald.**
+
+| Versie | Samengesteld | Middelste | Winst | Onder de inleg | Val vanaf hoogste saldo |
+|---|---|---|---|---|---|
+| **M** | **+79,4%** | +83,2% | 74% | 9,9% | 29,6% |
+| Geen plafond | +63,3% | +67,7% | 77% | 9,8% | 29,6% |
+| M, dubbel glijden | +69,1% | +76,6% | 74% | 9,9% | 29,6% |
+| Geen plafond, dubbel glijden | +56,6% | +57,8% | 76% | 9,9% | 29,6% |
+
+In 2023, 2024 en 2025 is geen plafond slechter, alleen in 2026 iets beter (−2,9 tegen −3,3%). Dus wordt **M zelf** gebouwd. De andere versies zijn niet op 2023–2026 bekeken en krijgen ook geen tweede kans: dat zou kiezen op de controlejaren zijn.
+
+**Correctie: de starts van 2022 liepen geen heel jaar.** De oude koersen stoppen op 31 december 2022. Een start van oktober 2022 liep dus maar tot het eind van dat jaar, en een challenge die dan nog liep telde als niet gehaald. Voor het *kiezen* is dat goed (zo blijven 2018–2022 en 2023–2026 gescheiden), maar als cijfer voor Cas klopt het niet. Opnieuw gerekend met de koersen van 2023 erachter (naad gecontroleerd: bitcoin sluit op 16.548,30 en opent op 16.548,28; de reeksen van 2021 zijn op de samengevoegde koersen gelijk aan die van eerst):
+
+| Starts van 2022, 10.000 dollar met hele lots | Gemeld | Heel jaar |
+|---|---|---|
+| Eigen account, tussenvorm, na een jaar | −6,5% | **−4,3%** |
+| Eigen account, rustig, na een jaar | −6,0% | **−3,0%** |
+| Challenge halen, binnen een half jaar, hoogstens drie | 1% | **26%** (124 starts) |
+| 1.3 Plus met rem, binnen een half jaar, hoogstens drie | 0% | **1%** (124 starts) |
+| Hele plan in geld na een jaar (ronde 142, H3) | −418 dollar | **−391 dollar** |
+
+De winst van Challenge halen op 1.3 Plus wordt er in 2022 dus groter van. Samen over 2018–2022 wordt het ongeveer 54% in plaats van 49% (gemiddelde van vijf jaren). Andere cijfers over 2022 in rondes 122 tot en met 144 hebben dezelfde beperking en zijn niet opnieuw gerekend. De jaren 2018–2021 en 2023–2026 veranderen niet.
+
+**Gebouwd: TVW-Plus 1.40 met `EigenRekening`.** De tussenvorm zoals in ronde 144, in de robot zelf: `PRIVE` (gewichten), `Vloer()` en `Basis()` (inzetfactor). De proefbank gebruikt nu die code en niet meer een eigen nabootsing.
+- *Sloten:* alleen een demo, niet van FTMO, alleen het ingevulde nummer, alleen hedging, en niet samen met een van de andere nummers. Echt geld blijft dicht: daar is geen ja voor.
+- *Inleg en hoogste saldo* rekent hij elke keer uit de handelsgeschiedenis uit, dus een herstart verandert niets. Storten telt bij allebei. Opnemen verkleint ze in verhouding, zodat de inzetfactor gelijk blijft. Na de verliesgrens opent hij niets meer tot er geld bij komt.
+- *Naast ronde 144* (216 starts met hele lots): 34 van de 36 reeksen precies gelijk. In de andere twee (klok 0, 2018 en 2019) nam de robot een keer 0,24 lot in plaats van 0,25. De robot kent elk saldo na elke trade, de nabootsing van ronde 144 keek alleen op het moment dat er iets geopend werd en miste zo een hoogste saldo van 56 dollar. De robot is hier de juiste.
+
+**Ter informatie: de rente per nacht telt zwaarder dan elke verandering aan de regels.** Dezelfde robot, 10.000 dollar met hele lots, gemiddeld na een jaar (2022 met een heel jaar, 2026 is negen maanden). Gewone rente = die van FTMO in deze tests: long goud 1,7 bp en long bitcoin 8,3 bp per nacht, bij de prijs van nu 62 dollar per lot goud en 39 dollar per lot bitcoin.
+
+| Startjaar | Rente van FTMO | Halve rente | Geen rente |
+|---|---|---|---|
+| 2018 | +75,1% | +101,6% | +128,7% |
+| 2019 | +185,7% | +235,1% | +296,0% |
+| 2020 | +41,0% | +58,9% | +75,7% |
+| 2021 | −8,9% | −8,8% | −8,7% |
+| 2022 | −4,3% | +4,3% | +8,4% |
+| 2023 | +173,9% | +231,4% | +289,2% |
+| 2024 | +96,4% | +132,5% | +176,7% |
+| 2025 | +119,7% | +157,3% | +207,5% |
+| 2026 | −5,0% | −4,7% | −4,0% |
+| Gemiddeld per maand, 2018–2022 / 2023–2026 | 3,9 / 5,8% | 4,9 / 7,2% | 6,0 / 8,5% |
+| Starts met winst | 46 / 68% | 49 / 72% | 51 / 77% |
+
+Onder de inleg overal hoogstens 9,7%, onder het hoogste saldo hoogstens 29,5%. Een rekening zonder rente rekent vaak andere kosten; die zitten hier niet in. Bij het kiezen van een broker is de rente per nacht op goud en bitcoin dus het eerste om naar te kijken.
+
+**Ter informatie: elke maand 500 dollar storten** (start 10.000, elf of twaalf keer, 2026 minder): eind min alles wat erin ging, gemiddeld per startjaar: 2018 +11.252, 2019 +24.315, 2020 +4.645, 2021 −1.327, 2022 +305, 2023 +27.411, 2024 +15.317, 2025 +16.605, 2026 −656 dollar.
+
+**Beperkingen.** Zie ronde 144; die gelden ook hier. De robot is niet getest bij een echte broker, op een VPS of in MetaEditor.

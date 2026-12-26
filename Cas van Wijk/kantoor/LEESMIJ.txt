@@ -1,4 +1,4 @@
-﻿TEAM VAN WIJK V27.53   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.30
+﻿TEAM VAN WIJK V27.53   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.40
 
 NIEUW · V27.53: TWEE KNOPPEN, CHALLENGE HALEN EN FUNDED HOUDEN (EA 2.23 BLIJFT)
 (geldt voor het kantoor boven alle oudere secties hieronder)
@@ -25,6 +25,8 @@ TEST, beide fases binnen een half jaar, met hoogstens drie challenges:
                      2023  2024  2025  2026  samen  2018-2022
   1.3 Plus            75%   86%   96%   72%    82%        44%
   Challenge halen     87%   90%   98%   78%    88%        49%
+(26 december 2026 nagerekend: starts van 2022 liepen in deze test niet het
+hele half jaar. Met een heel half jaar wordt 49% ongeveer 54%, 44% blijft.)
 Sneller klaar (2023-2026): binnen 30 dagen 20%, 60 dagen 39%, 90 dagen 56%.
 DE PRIJS: per 100 keer beginnen raak je onderweg 11 rekeningen kwijt, bij
 1.3 Plus 3. Je koopt gemiddeld 1,8 challenges. Koop je er maar een, dan is
@@ -61,8 +63,58 @@ een dag. In eerdere tests veranderde dat de kans niet zichtbaar.
 Bijwerken vanaf V27.44 of nieuwer: zie BIJWERKEN hieronder. Instellingen en
 trades blijven bewaard en de EA hoef je niet opnieuw te installeren.
 
-NIEUW · TVW-PLUS 1.30: DEZELFDE TWEE TACTIEKEN ALS HET KANTOOR
-(geldt voor de losse robot boven alle oudere TVW-PLUS-secties hieronder)
+NIEUW · TVW-PLUS 1.40: DERDE TACTIEK, EIGEN ACCOUNT (ALLEEN OP EEN DEMO)
+Voor later, als je op eigen geld handelt zonder regels van FTMO. Nu alleen om
+te oefenen: de robot weigert echt geld, een rekening van FTMO en elk ander
+nummer dan je invult. Challenge halen en Funded houden zijn niet veranderd.
+EXACT ZO MOET HIJ STAAN (tabblad Invoer):
+  DemoRekening        0
+  ChallengeRekening   0
+  FundedRekening      0
+  EigenRekening       nummer van je demo (niet van FTMO)
+  BeginFase           1      (doet hier niets)
+  StartSaldo          0      (hij neemt het saldo vlak voor zijn eerste trade)
+  TelVanaf            0
+  GoudNaam            leeg
+  BitcoinNaam         leeg
+  Meldingen           true
+  NieuweNa            60     (doet hier niets)
+  RemInFase2          false  (doet hier niets)
+  Magic               27120000
+De demo: 10.000 dollar, hedging. Onder 5.000 dollar is het kleinste lot vaak
+te groot en slaat hij te veel trades over.
+* WAT HIJ HANDELT: de goudtrend en de bitcointrend. Geen Azië-deel.
+* HOEVEEL HIJ INZET: dat hangt af van de ruimte boven de vloer. De vloer is
+  90% van je inleg of 70% van je hoogste saldo, welke van de twee hoger is.
+  Bij de start riskeert hij ongeveer 0,9% per trade. Groeit je winst, dan
+  wordt dat hoogstens 2,7%. Dicht bij de vloer zet hij bijna niets meer in.
+* DE GRENS: bij 10% verlies van je inleg sluit hij alles en stopt hij. Bij een
+  groot gat in de koers kan het verlies iets hoger zijn.
+* VEEL WINST TERUGGEVEN HOORT ERBIJ: van het hoogste saldo kan bijna 30% weer
+  verdwijnen. Je inleg min 10% is de grens, niet je hoogste stand.
+* STORTEN telt bij je inleg en bij je hoogste saldo. OPNEMEN maakt ze in
+  verhouding kleiner. De robot leest dat zelf uit je geschiedenis.
+* HIJ BLIJFT OPEN in het weekend en rond nieuws. Er is geen winstdoel.
+* OP HET SCHERM: je inleg, je hoogste saldo, de vloer en de inzet (x1 is
+  gewoon, x3 is het meeste).
+* WAT HET DEED IN DE OUDE KOERSEN, 10.000 dollar, na een jaar, per startjaar:
+  2018 +75%, 2019 +186%, 2020 +41%, 2021 -9%, 2022 -4%, 2023 +174%,
+  2024 +96%, 2025 +120%, 2026 (9 maanden) -5%. Van de starts in 2018-2022
+  stond 46% na een jaar op winst, in 2023-2026 68%. Een vaste 5% per maand
+  bestaat dus niet: het zijn een paar heel goede jaren en een paar jaren met
+  ongeveer 4 tot 9% verlies.
+* KIES LATER EEN BROKER MET LAGE RENTE PER NACHT. Dat scheelt meer dan elke
+  andere instelling: met de helft van de rente was het gemiddeld 4,9 in plaats
+  van 3,9% per maand (2018-2022) en 7,2 in plaats van 5,8% (2023-2026). Kijk
+  in MT5: rechtsklik op XAUUSD of BTCUSD > Specificatie > Swap long. In de
+  test kostte dat 62 dollar per lot goud en 39 dollar per lot bitcoin per nacht.
+* BIJWERKEN: zet de nieuwe TVW-Plus.mq5 over de oude, druk in MetaEditor op
+  F7 en controleer de instellingen. EigenRekening is een nieuwe regel.
+NIET GETEST: een echte broker, een VPS en echt geld.
+
+TVW-PLUS 1.30: DEZELFDE TWEE TACTIEKEN ALS HET KANTOOR
+(geldt voor Challenge halen en Funded houden boven alle oudere
+TVW-PLUS-secties hieronder; EigenRekening blijft dan 0)
 * CHALLENGE HALEN: in fase 2 is er geen rem meer. Dat geldt ook op een demo.
   Fase 1 handelt precies zoals 1.20.
 * FUNDED HOUDEN: dezelfde regels als 1.20, alleen de naam is nieuw.
@@ -250,6 +302,7 @@ Dit zijn de geteste instellingen. Alleen het rekeningnummer vul je zelf in.
   DemoRekening   het nummer van je demo
   ChallengeRekening  0   (alleen voor een echte challenge, zie bovenaan)
   FundedRekening  0      (alleen na het slagen, zie bovenaan)
+  EigenRekening  0       (alleen voor de tactiek Eigen account, zie bovenaan)
   BeginFase      1       (eerst +10%, daarna vanzelf fase 2 met +5%)
   StartSaldo     0       (hij neemt het saldo vlak voor zijn eerste trade)
   TelVanaf       0       (alleen invullen als je opnieuw begint)
@@ -269,7 +322,7 @@ B. DAG EN NACHT OP DE VPS VAN METATRADER
    ongeveer 15 dollar per maand. MT5 pakt zelf een server dicht bij je broker.
 3. Kies Migreren (Migrate) en dan Alles (All).
 4. Kijk bij Toolbox > VPS > Journaal, soort Experts. Daar hoort te staan
-   "TVW-Plus 1.30" en "handelt op deze demo". Je pc mag nu uit.
+   "TVW-Plus 1.40" en "handelt op deze demo". Je pc mag nu uit.
 MT5 zet Algo Trading op je pc daarna zelf uit. Laat dat zo, anders handelen
 je pc en de VPS dubbel. Verander je later iets op je pc, dan geldt dat pas na
 opnieuw migreren.
