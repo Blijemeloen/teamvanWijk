@@ -425,3 +425,19 @@ Eis was minstens 20% meer, het is 1%. De proeven met dubbel glijden en de lots v
 - *Overnemen alleen als* op 2018–2022 én 2023–2026: hoogstens 1% kwijt, opbrengst minstens 10% hoger, niet vaker een jaar zonder uitbetaling, het zwakste jaar van 2023–2026 niet lager; de buren ook beter dan nu; en bij dubbel glijden nog steeds hoogstens 1% kwijt en niet minder opbrengst dan nu.
 - *Ter informatie:* de versie van nu op 25.000 dollar, waar het kleinste lot veel lichter weegt.
 
+**Uitkomst op 2018–2022** (vier klokken, 620 dezelfde starts, lots van nu): geen enkele versie blijft binnen beide grenzen.
+
+| Versie | Kwijt | 8% onder de start | Diepste stand | Per maand | 2018/19/20/21/22 | Jaar zonder uitbetaling |
+|---|---|---|---|---|---|---|
+| nu | 0% | 0,3% | −8,1% | 0,67% | 0,40/1,30/1,57/0,09/0,01 | 48% |
+| R1 | **3,9%** | 25% | −10,0% | 0,83% | 0,54/1,80/1,71/0,10/0,01 | 46% |
+| R2 | **7,3%** | 38% | −10,1% | 0,94% | 0,55/1,86/2,16/0,11/0,01 | 46% |
+| R3, geen rem | **66,8%** | 77% | −10,3% | 1,08% | 0,66/2,18/2,44/0,13/0,01 | 45% |
+| L | 0% | **18,5%** | −9,95% | 0,86% | 0,35/2,08/1,79/0,08/0,01 | 49% |
+| R1L | **27,7%** | 51% | −10,2% | 0,95% | 0,51/2,19/1,95/0,11/0,01 | 45% |
+
+**Mijn vermoeden klopt dus grotendeels niet.** Ook zonder rem duurt een jaar zonder uitbetaling even vaak. De stilstand komt niet door de rem maar door jaren waarin goud en bitcoin geen trend hebben (2018, 2021, 2022). De rem is op funded juist onmisbaar: zonder rem is twee derde van de rekeningen binnen een jaar weg.
+
+**Vervolg B, vastgelegd vóór elke uitkomst ervan en vóór 2023–2026.** Alleen L brengt meer op zonder verloren rekening, maar hij komt te dicht bij de grens. Het gevaar zit onder in: daar neemt hij lots die tot vier keer zwaarder zijn dan bedoeld. Daarom drie versies die dat alleen doen als er ruimte is: **D98** en **D96** (kleinste lot vanaf een kwart, maar alleen bij een saldo vanaf 98 of 96% van de start, `kleinvan=`), en **M** (kleinste lot vanaf 0,35, altijd). Zelfde eisen. Haalt er geen een de grenzen op 2018–2022, dan blijft Funded houden zoals hij is.
+Tegelijk, ter informatie: de versie van nu op 25.000 dollar.
+
