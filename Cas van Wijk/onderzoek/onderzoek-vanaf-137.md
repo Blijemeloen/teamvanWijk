@@ -235,3 +235,17 @@ Voor 2018–2022 geldt dat niet: daar slaagt ook binnen een heel jaar maar 57% (
 Niemand stond ooit 8% onder de start. De verloren rekeningen (alle op klok 45, bijna alle op 5 september 2019) stonden juist op +14 tot +18% en raakten de **daggrens**: die is 5% van het beginbedrag, terwijl het plafond 4,5% van het vermogen van nu is. Op 118% is dat al 5,3%, en verliezen die vandaag al geboekt zijn tellen in het plafond niet mee.
 
 **Vervolg C, vastgelegd na 2018–2022 van A en vóór elke uitkomst van 2023–2026: een dagplafond.** Op funded mag alles wat open staat samen met het verlies van vandaag hoogstens 4% van het beginbedrag zijn (`dagruim=4`); het gewone plafond blijft ook gelden. Alle versies met x = 0, 10 of 20 en buffer 6 of 10, en T met buffer 3, opnieuw op 2018–2022. Eisen als bij A. De gekozen versie krijgt als buren 3,5 en 4,5% dagplafond. Daarna één blik op 2023–2026.
+
+**Uitkomst C: gehaald, op beide perioden.** Met het dagplafond van 4% gaat er in geen enkele versie nog een rekening verloren. Hoogste op 2018–2022 en dus gekozen: **T met buffer 10 en dagplafond** (`hellend=20 top=2.08 buffer=10 dagruim=4`). Vier klokken, dezelfde starts, opbrengst per maand met daarachter uitbetaald:
+
+| Versie, allemaal met dagplafond | 2018–2022 (620 starts) | 2023–2026 (496 starts) | 2023/24/25/26 |
+|---|---|---|---|
+| nu (zonder dagplafond) | 0,74 / 0,70% | 1,96 / 1,91% | 2,13/1,72/2,79/0,89 |
+| **T, buffer 10** | **0,97 / 0,85%** | **2,32 / 2,07%** | 3,17/2,24/2,56/0,90 |
+| buur: x = 10, buffer 10 | 0,93 / 0,80% | 2,38 / 2,09% | 3,23/2,40/2,60/0,82 |
+| buur: buffer 6 | 0,85 / 0,80% | 2,17 / 2,08% | 2,85/1,94/2,65/0,85 |
+| buur: buffer 3 | 0,87 / 0,84% | 1,99 / 1,95% | 2,33/1,81/2,59/0,88 |
+| buur: dagplafond 3,5% | 0,88 / 0,77% | 2,19 / 1,91% | 2,57/2,36/2,45/1,04 |
+| buur: dagplafond 4,5% | 0,97 / 0,86% | 2,36 / 2,11% | 3,36/2,27/2,59/0,74 |
+
+Alle eisen gehaald: 0 kwijt, 8% onder de start niet vaker (0 en 1,4%, nu 0 en 1,6%), +31 en +18% opbrengst, zwakste jaar 0,90 tegen 0,89%, alle buren beter dan nu. 2025 is wel lager (2,56 tegen 2,79%). **Zwakke plek: de slechtste dag is −4,7% (2018–2022) en −4,2% (2023–2026) tegen −2,6 en −3,0% nu, bij een grens van 5%.** Van de extra opbrengst staat een deel nog op de rekening.
