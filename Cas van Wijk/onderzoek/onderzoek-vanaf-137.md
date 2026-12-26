@@ -353,3 +353,16 @@ Ook op 2008–2017 raakte Funded houden in geen van de 620 starts de rekening kw
 
 **Eindstand ronde 140: Challenge halen verandert niet.** Voor elk volgend plan blijft gelden: hoogstens drie challenges per half jaar, en geen regel die een rekening opzettelijk laat verlopen omdat er een volgende is.
 
+## Ronde 141: wat kost 3 tot 4% per maand op funded? (Claude, 26 december 2026)
+
+**Vraag van Cas:** "Blijf beter maken tot mijn doel asjeblieft." Doel op funded: 3 tot 4% per maand met 0 tot 1% kans om de rekening kwijt te raken.
+
+**Waarom dit.** Altijd groter handelen is alleen in ronde 135 gemeten, zonder dagplafond, zonder nieuwsregel en zonder de lots en het plafond van 1.0. In ronde 138 bleek dat verloren rekeningen vooral aan de **daggrens** vielen en dat een dagplafond van 4% dat oplost. Vast groter handelen mét dat dagplafond is nooit gemeten. Het is geen nieuw signaal, dus er valt weinig te overpassen: de vraag is alleen hoeveel risico bij zijn grens past.
+
+**Plan, vastgelegd vóór de uitkomst** (robotcode, een jaar per start, 31 starts per jaar en klok, vier klokken, FTMO-kosten, 10.000 dollar)
+- *Versies:* `gewf` = 1,25 / 1,5 / 1,75 / 2,08 keer nu (goud 0,525 / 0,63 / 0,735 / 0,875%; 2,08 is de grootte van 1.3 Plus), allemaal met `dagruim=4`. Rem, filter, 2% per idee, plafond en buffer 3% blijven. Nooit boven 0,90% per trade.
+- *Kiezen op 2018–2022:* de hoogste opbrengst met hoogstens 1% van de rekeningen kwijt binnen een jaar.
+- *Overnemen alleen als* de gekozen versie op 2023–2026: hoogstens 1% kwijt, minstens 20% meer opbrengt dan nu, het zwakste jaar niet lager, en één stap groter hoogstens 3% kwijt heeft. Daarna op alle jaren met dubbel glijden en met de lots van nu: nog steeds hoogstens 1% kwijt en minstens 10% meer dan nu onder dezelfde proef.
+- *Het doel is alleen gehaald* bij minstens 3% per maand over 2023–2026 samen.
+- Alle stappen komen als tabel in het verslag, ook als niets de eisen haalt: dan weet Cas wat 3% per maand kost.
+
