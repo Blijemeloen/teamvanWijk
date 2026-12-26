@@ -280,3 +280,16 @@ Overal 0 kwijt; slechtste dag −4,3 tot −4,5% (nu −3,0 tot −3,1%). **Oord
 | b | 0,42 | 0,48 | 0,42 |
 
 Dezelfde versies en die van nu ook met dubbel glijden (klok 0 en 45). *Overnemen alleen als* op 2018–2022 én 2023–2026: 0 rekeningen kwijt, 8% onder de start hoogstens 1 punt vaker, opbrengst minstens 10% hoger, slechtste dag niet onder −3,5%, zwakste jaar van 2023–2026 niet lager, en bij dubbel glijden in beide perioden meer opbrengst én meer uitbetaald dan nu. Kiezen op 2018–2022 (hoogste opbrengst binnen de eisen), daarna één blik op 2023–2026 met de gekozen versie en de versies ernaast.
+
+## Ronde 140: Challenge halen, eindsprint en een andere tactiek na een mislukte challenge (Claude, 26 december 2026)
+
+**Vraag van Cas:** "Kijken als je of de challenge beter kan halen of de 1.0 kan verbeteren." De 1.0 is ronde 139, dit is de challenge.
+
+**Waarom deze twee.** Staat fase 1 na 60 dagen onder de start, dan koopt Cas toch een nieuwe. Zo'n rekening is de laatste weken dus niets meer waard, maar de rem houdt hem dan juist klein. En: is de eerste challenge mislukt, dan was dat vaak in een markt waarin het Azië-deel verloor (ronde 139), en de tweede doet nu precies hetzelfde.
+**Al bekend, dus niet blind:** later remmen op het *saldo* in fase 1 (N, ronde 137) gaf +3 op 2018–2022 en +0,1 op 2023–2026. Zonder Azië in álle challenges is slechter (ronde 133 E). Op de *tijd* remmen en wisselen ná een mislukking zijn nooit gemeten. De winst kan hoogstens een paar punten zijn: een berekend plan kwam 4 punten boven H8.
+
+**Plan, vastgelegd vóór de uitkomst.** Robot 1.30 (H8), lots van nu, vier klokken, 180 dagen, hoogstens drie challenges, 61 starts per jaar en klok, vergeleken op dezelfde starts met H8.
+- **A. Eindsprint:** in fase 1 van de eerste en tweede challenge staat de rem uit vanaf dag 20, 30 of 45 na de eerste trade (`sprint=`, namen e20, e30, e45). De derde challenge houdt de rem altijd. Het risico wordt nooit groter dan het gewone risico.
+- **B. Andere tactiek na een mislukking:** de eerste challenge zoals nu, de tweede en derde zonder Azië met goudtrend 0,875 en bitcoin 0,90 (`plan=PNN`), of alleen de tweede (`plan=PNP`).
+
+*Voorstel alleen als* het op 2018–2022 én 2023–2026 minstens 3 punten beter is dan H8, het zwakste jaar niet lager is, alles kwijt hoogstens 2% (2023–2026), en hoogstens 5 extra verloren rekeningen per 100 starts. Kiezen op 2018–2022, daarna één blik op 2023–2026. Haalt niets +3 op 2018–2022, dan komt die blik er niet.
