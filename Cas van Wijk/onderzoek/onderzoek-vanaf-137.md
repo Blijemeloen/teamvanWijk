@@ -249,3 +249,15 @@ Niemand stond ooit 8% onder de start. De verloren rekeningen (alle op klok 45, b
 | buur: dagplafond 4,5% | 0,97 / 0,86% | 2,36 / 2,11% | 3,36/2,27/2,59/0,74 |
 
 Alle eisen gehaald: 0 kwijt, 8% onder de start niet vaker (0 en 1,4%, nu 0 en 1,6%), +31 en +18% opbrengst, zwakste jaar 0,90 tegen 0,89%, alle buren beter dan nu. 2025 is wel lager (2,56 tegen 2,79%). **Zwakke plek: de slechtste dag is −4,7% (2018–2022) en −4,2% (2023–2026) tegen −2,6 en −3,0% nu, bij een grens van 5%.** Van de extra opbrengst staat een deel nog op de rekening.
+
+**Proberen te breken (na de controle, twee klokken: 0 en 45; 310 en 248 starts).** Opbrengst per maand, daarachter uitbetaald:
+
+| | 2018–2022 nu | 2018–2022 T | 2023–2026 nu | 2023–2026 T | 2026 nu → T |
+|---|---|---|---|---|---|
+| gewoon | 0,56 / 0,53% | 0,66 / 0,60% | 1,89 / 1,84% | 2,31 / 2,08% | 0,44 → 0,20% |
+| dubbel glijden (`slip=0.00012 sluitslip=0.0002`) | 0,45 / 0,43% | 0,52 / 0,46% | 1,56 / 1,52% | 1,58 / **1,43%** | 0,36 → 0,14% |
+| lots van nu (`goudnu=3658 btcnu=47158`) | 0,40 / 0,39% | 0,50 / 0,45% | 1,71 / 1,66% | 2,03 / 1,76% | 0,65 → 0,30% |
+
+Overal 0 kwijt; slechtste dag −4,3 tot −4,5% (nu −3,0 tot −3,1%). **Oordeel: haalt de vooraf gestelde eisen, maar is niet sterk genoeg om aan te raden.** Bij dubbel glijden is de winst op 2023–2026 weg en wordt er minder uitbetaald. Het zwakste jaar is op deze twee klokken in alle drie de proeven lager; op vier klokken was het gelijk. Daar staat een ruim zwaardere slechtste dag tegenover. Niet gebouwd; robot en kantoor houden de grootte van nu.
+
+**TVW-Plus 1.30** (ja van Cas: "Zet het ook zo in de losse robot"): `Rem()` geeft 1 in fase 2 van de challenge, nieuwe instelling `RemInFase2` (true = zoals 1.20). Vergeleken met 1.20, starts in 2019 en 2025: met `RemInFase2=true` 2.062 en 905 trades precies gelijk, funded 6.307 en 4.907 trades precies gelijk. Vaste proeven 55 en 4 goed, 0 fout. MetaEditor 0 fouten.
