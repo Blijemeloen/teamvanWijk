@@ -221,3 +221,17 @@ Voor 2018–2022 geldt dat niet: daar slaagt ook binnen een heel jaar maar 57% (
   *Overnemen alleen als* op 2018–2022 én 2023–2026: 0 rekeningen kwijt, 8% of meer onder de start hoogstens 1 punt vaker, opbrengst in beide perioden minstens 10% hoger, het zwakste jaar van 2023–2026 niet lager, en de buren (x en buffer) ook beter dan nu. Kiezen op 2018–2022 (hoogste opbrengst binnen de eisen), daarna één blik op 2023–2026.
 - **B. Challenge halen, alleen fase 2**, lots van nu, hoogstens drie challenges, 180 dagen, 61 starts per jaar en klok. *Z1* geen filter in fase 2. *Z2* bitcoin 0,90 in plaats van 0,625%. *Z3* goud en bitcoin 0,90% en geen filter.
   *Voorstel alleen als* het op 2018–2022 én 2023–2026 minstens 3 punten beter is dan H8, het zwakste jaar niet lager, alles kwijt hoogstens 2% (2023–2026), en hoogstens 5 extra verloren rekeningen per 100 starts.
+
+**Uitkomst B: afgewezen.** 2018–2022, vier klokken, 1.220 dezelfde starts: H8 49,0%, Z1 48,0%, Z2 50,2%, Z3 49,5%, evenveel of iets meer verloren rekeningen. Eis was +3, dus 2023–2026 is niet meer gedraaid. Fase 2 is met geen rem al zo snel als hij kan.
+
+**Uitkomst A op 2018–2022** (vier klokken, 620 starts per versie; opbrengst per maand, daarachter uitbetaald):
+
+| | buffer 3 | buffer 6 | buffer 10 |
+|---|---|---|---|
+| grootte van nu | 0,74 / 0,70% | 0,77 / 0,70% | 0,86 / 0,69% |
+| H (x = 10) | 0,77 / 0,74% | 0,80 / 0,74% | 0,93 / 0,80%, **1,9% kwijt** |
+| T (x = 20) | 0,84 / 0,81% | 0,87 / 0,82%, **1,9% kwijt** | 0,93 / 0,80%, **2,4% kwijt** |
+
+Niemand stond ooit 8% onder de start. De verloren rekeningen (alle op klok 45, bijna alle op 5 september 2019) stonden juist op +14 tot +18% en raakten de **daggrens**: die is 5% van het beginbedrag, terwijl het plafond 4,5% van het vermogen van nu is. Op 118% is dat al 5,3%, en verliezen die vandaag al geboekt zijn tellen in het plafond niet mee.
+
+**Vervolg C, vastgelegd na 2018–2022 van A en vóór elke uitkomst van 2023–2026: een dagplafond.** Op funded mag alles wat open staat samen met het verlies van vandaag hoogstens 4% van het beginbedrag zijn (`dagruim=4`); het gewone plafond blijft ook gelden. Alle versies met x = 0, 10 of 20 en buffer 6 of 10, en T met buffer 3, opnieuw op 2018–2022. Eisen als bij A. De gekozen versie krijgt als buren 3,5 en 4,5% dagplafond. Daarna één blik op 2023–2026.
