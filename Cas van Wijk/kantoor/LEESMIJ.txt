@@ -103,11 +103,26 @@ te groot en slaat hij te veel trades over.
   stond 46% na een jaar op winst, in 2023-2026 68%. Een vaste 5% per maand
   bestaat dus niet: het zijn een paar heel goede jaren en een paar jaren met
   ongeveer 4 tot 9% verlies.
-* KIES LATER EEN BROKER MET LAGE RENTE PER NACHT. Dat scheelt meer dan elke
-  andere instelling: met de helft van de rente was het gemiddeld 4,9 in plaats
-  van 3,9% per maand (2018-2022) en 7,2 in plaats van 5,8% (2023-2026). Kijk
-  in MT5: rechtsklik op XAUUSD of BTCUSD > Specificatie > Swap long. In de
-  test kostte dat 62 dollar per lot goud en 39 dollar per lot bitcoin per nacht.
+* HEFBOOM: bij een Europese broker mag goud hoogstens 1:20 en bitcoin 1:2, en
+  ook Vantage noemt voor bitcoin 1:2. De robot kijkt daarom eerst of een order
+  past. Past hij niet, dan verstuurt hij hem niet en staat er "te weinig vrije
+  marge" in het logboek. Dat is geen fout. Na een jaar kwam het er in de test
+  gemiddeld bijna even goed uit:
+              2018  2019 2020 2021 2022  2023  2024  2025 2026 (9 mnd)
+  Geen grens  +75% +186% +41%  -9%  -4% +174%  +96% +120%  -5%
+  Vantage     +59% +199% +62%  -9%  -2% +147% +104% +145%  -5%
+  Europa      +58% +197% +56%  -9%  -1% +145%  +97% +121%  -5%
+  Er staat dan soms bijna je hele saldo vast als marge. Handel er dus zelf niet
+  naast.
+* RENTE PER NACHT: kijk later bij het kiezen van een broker vooral naar bitcoin.
+  Op goud rekenen de meeste brokers ongeveer hetzelfde (57 tot 96 dollar per
+  lot per nacht, de test rekent 62). Op bitcoin loopt het van ongeveer 12 tot
+  30% per jaar (de test rekent 30%, dat is nu 39 dollar per lot per nacht).
+  Met 20% was het 4,2 in plaats van 3,9% per maand (2018-2022) en 6,3 in plaats
+  van 5,8% (2023-2026). Kijk in MT5: rechtsklik op BTCUSD of XAUUSD >
+  Specificatie > Swap long.
+* HERSTART: start MT5 of je VPS opnieuw, dan gaat hij precies verder waar hij
+  was, ook met de controle op al het open risico samen.
 * BIJWERKEN: zet de nieuwe TVW-Plus.mq5 over de oude, druk in MetaEditor op
   F7 en controleer de instellingen. EigenRekening is een nieuwe regel.
 NIET GETEST: een echte broker, een VPS en echt geld.

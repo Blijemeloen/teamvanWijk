@@ -298,3 +298,24 @@ Alleen K4 haalde de keuze. De ene controle op 2023–2026: Europa +69,7% tegen +
 - *Fout gevonden door de vaste tests.* Startte de robot opnieuw op de eerste tik van een nieuw kwartier, dan sloeg hij de controle op het open risico (plafond) een kwartier over. Bij Eigen account staat dat plafond vaker in de weg, en door de meegroeiende inzet liep de rest van het jaar dan anders: bij herstarten elk uur was maar 63% van de trades gelijk (eis 99%). Hij bewaart dat kwartier nu in een globale variabele van MT5. Daarna 100% gelijk (2.402 trades, 2024), en zonder herstart verandert er niets. Na een storing controleert hij nu ook meteen in plaats van bij het volgende kwartier.
 - *Proefbank:* `hefg=` en `hefb=` tellen nu ook gedwongen sluitingen en de laagste stand van vermogen tegen marge, met twee nieuwe vaste tests.
 
+**In gewone cijfers: 10.000 dollar met hele lots, gemiddeld na een jaar** (216 starts per regel, dezelfde als in ronde 145; 2022 met een heel jaar, 2026 is negen maanden):
+
+| Startjaar | Geen grens | Vantage | Europa | Bitcoinrente 20% | Bitcoinrente 12,5% |
+|---|---|---|---|---|---|
+| 2018 | +75,1% | +59,3% | +58,3% | +83,4% | +83,1% |
+| 2019 | +185,7% | +199,1% | +196,9% | +204,7% | +210,0% |
+| 2020 | +41,0% | +61,5% | +56,0% | +47,3% | +55,0% |
+| 2021 | −8,9% | −8,9% | −8,9% | −8,8% | −8,8% |
+| 2022 | −4,3% | −2,2% | −1,4% | −2,7% | −0,7% |
+| 2023 | +173,9% | +146,5% | +144,5% | +194,4% | +207,4% |
+| 2024 | +96,4% | +104,3% | +96,7% | +107,4% | +116,0% |
+| 2025 | +119,7% | +144,7% | +121,2% | +139,0% | +148,9% |
+| 2026 | −5,0% | −4,9% | −5,1% | −4,9% | −4,6% |
+| Gemiddeld per maand, 2018–2022 / 2023–2026 | 3,9 / 5,8% | 4,1 / 5,8% | 4,0 / 5,5% | 4,2 / 6,3% | 4,4 / 6,7% |
+| Starts met winst | 46 / 68% | 46 / 69% | 45 / 69% | 48 / 70% | 48 / 71% |
+
+Overal hoogstens 9,7% onder de inleg en 29,5% onder het hoogste saldo. Bij Vantage en Europa stond tot 100% van het vermogen vast als marge; de laagste stand was 91% (bij 50% grijpt de broker in), geen order geweigerd en niets gedwongen gesloten. **Correctie op ronde 145:** "kies een broker met de helft van de rente" klopt alleen voor bitcoin. Op goud rekent FTMO al ongeveer het laagste tarief.
+
+**Bronnen (gelezen als zoekresultaat, 26 december 2026):** ESMA (maatregelen voor CFD's: 20:1 goud, 2:1 crypto, sluiten bij 50%), vantagemarkets.com/en-au/markets/cryptocurrency (2:1), Finance Magnates en EarnForex (rente op goud), IG en FxPro (rente op bitcoin). De tarieven wisselen; kijk altijd in MT5 zelf.
+
+**Beperkingen.** Een broker kan de marge anders rekenen (staffels, andere hefboom per lotgrootte) en in het weekend of rond nieuws meer marge vragen. Dat zit hier niet in. Verder zie ronde 144 en 145.
