@@ -30,3 +30,50 @@ Eerdere rondes: `onderzoek-vanaf-144.md` en ouder. Regels: plan en eisen vóór 
 **C. Samen op één rekening.** Alles uit A en B dat slaagt, met evenveel risico per onderdeel (geen gewichten zoeken). De inzet is op 2016–2021 zo groot dat de diepste val 25% is. *Controle op 2022–2026 met precies die inzet:* elk kalenderjaar winst, val hoogstens 35%, en minstens de helft van de maandwinst van 2016–2021. Daarna pas: welke inzet geeft 5% per maand over 2016–2026, en wat is dan de diepste val en het slechtste jaar.
 
 **Niet doen:** martingale, grid, bijkopen in verlies (verboden door Cas), valuta-, grondstof- en indexregels die al zijn afgewezen opnieuw afstellen, of een jaar weglaten omdat het tegenzit.
+
+### Uitkomst A: liquidity sweep met break-even op kwartierkaarsen — afgewezen
+
+35 markten (bitcoin en ether van Binance, de rest als eerder), 1.620 versies per markt, 2016–2021. Programma: `prive/sweep.cpp`, uitdraai: `prive/sweep.py`.
+
+| Groep | Gemiddeld per trade na kosten | Zonder kosten | Versies die slagen |
+|---|---|---|---|
+| Valuta (10) | −0,28 keer het risico | +0,00 | 0 van 1.605 |
+| Metalen (5) | −0,98 | +0,03 | 0 van 1.560 |
+| Indexen (11) | −0,20 | +0,02 | 0 van 1.590 |
+| Energie en granen (7) | rond −0,57 (middelste versie) | +0,01 (middelste versie) | 0 van 1.560 |
+| Crypto (2) | −0,19 | −0,02 | 0 van 1.260 |
+| Alles samen | −0,41 | +0,01 tot +0,02 | 0 van 1.620 |
+
+- **Er zit vóór kosten een klein voordeel in sweeps** (+0,02 keer het risico per trade), maar de stop is zo klein dat de kosten twintig keer zo groot zijn.
+- **Break-even helpt niet:** alles samen −0,408 zonder, −0,420 bij +0,5 en −0,415 bij +1 keer het risico. Er gaan minder trades naar de volle stop, maar er gaan evenveel winnaars verloren (raak 30, 18 en 24%).
+- **Wachten op een omslag van structuur (C3) is het minst slecht** (−0,13 tegen −0,50 voor meteen instappen), en nog steeds verlies.
+- *Alleen goud* (niet vooraf als groep genoemd): vijf versies slaagden, de beste (draaipunt H4, C3, doel 1 keer het risico, tegen de dagtrend) met +0,30 per trade, t 4,1, zes van zes jaren winst, 109 trades. *Extra controle op 2007–2015:* **−0,16 per trade, t −2,4, twee van negen jaren winst.** Dat was dus toeval: wie 1.620 versies probeert, vindt er altijd een paar.
+
+**A2 en A3 (vooraf vastgelegd, na het zien van A):** omdat de kosten het probleem zijn, precies dezelfde 1.620 versies op *uurkaarsen* (hoogstens 5 dagen vast, C2 binnen 4 kaarsen, C3 binnen 8) en op *4-uurskaarsen* (hoogstens 20 dagen). Weekend blijft open, met een sprong op de openingskoers. Zelfde eis op 2016–2021, en wat slaagt moet ook op 2005–2015 boven nul zijn met t minstens 1,5, vóór de controle op 2022–2026.
+
+### Uitkomst A2 en A3 op 2016–2021: alleen crypto slaagt
+
+| Groep | Uurkaarsen, gemiddeld per trade | Geslaagd | 4-uurskaarsen, gemiddeld per trade | Geslaagd |
+|---|---|---|---|---|
+| Valuta | −0,16 | 0 | −0,10 | 0 |
+| Metalen | −0,56 | 0 | −0,32 | 0 |
+| Indexen | −0,13 | 0 | −0,12 | 0 |
+| Energie en granen (middelste versie) | −0,36 | 0 | −0,23 | 0 |
+| **Crypto (bitcoin en ether)** | −0,10 | **14** | −0,02 | **44** |
+| Alles samen | −0,24 | 0 | −0,16 | 0 |
+
+Break-even maakt ook hier bijna niets uit (alles samen op uurkaarsen −0,247 zonder, −0,241 met). Bij crypto slagen vooral versies met C3, mét de dagtrend mee en zonder doel (laten lopen): dat is eigenlijk instappen in een trend na een sweep. De trades overlappen, dus de t-waarden zijn te mooi.
+
+**Vastgelegd vóór het openen van 2022–2026** (oude jaren van crypto met echte toppen en bodems heb ik niet, dus die stap vervalt): per kaarslengte de versie met de hoogste t, plus alle geslaagde versies samen.
+- Uurkaarsen: 1070 = draaipunt H1, C3, hoogstens 5 dagen, break-even bij +0,5, trend mee (+0,41 per trade, t 3,7, 559 trades).
+- 4-uurskaarsen: 524 = Azië, C3, hoogstens 20 dagen, geen break-even, trend mee (+0,83 per trade, t 4,4, 438 trades).
+
+### Controle van de sweeps op bitcoin en ether, 2022–2026
+
+| Versie | Gemiddeld per trade 2016–2021 | 2022–2026 | t | 2022 / 2023 / 2024 / 2025 / 2026 | Oordeel (t ≥ 1,5 en 4 van 5 jaren) |
+|---|---|---|---|---|---|
+| 1070, uurkaarsen, draaipunt, 5 dagen, break-even +0,5 | +0,41 | +0,14 | 1,7 | −0,23 / +0,82 / +0,05 / −0,15 / +0,14 | niet gehaald (3 van 5) |
+| **524, 4-uurskaarsen, Azië-sweep, 20 dagen, geen break-even** | +0,83 | **+0,29** | 2,0 | +0,04 / +1,19 / +0,04 / −0,21 / +0,21 | **gehaald** |
+| 536, dezelfde met break-even bij +1 (niet vooraf gekozen) | +0,74 | +0,40 | 2,9 | +0,15 / +1,31 / +0,16 / −0,01 / +0,22 | gehaald |
+
+Van de 44 geslaagde 4-uursversies blijven er 36 boven nul in 2022–2026 (gemiddeld +0,14 per trade tegen +0,4 tot +1,2 ervoor). De sweep-instap mét de trend mee op bitcoin en ether gaat dus door naar C; de rest van A is afgewezen. Voor goud, valuta, indexen en olie levert liquidity sweep, met of zonder break-even, niets op na kosten.
