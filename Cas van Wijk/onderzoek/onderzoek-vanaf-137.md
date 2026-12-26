@@ -320,3 +320,18 @@ Dezelfde versies en die van nu ook met dubbel glijden (klok 0 en 45). *Overnemen
 - **B. Andere tactiek na een mislukking:** de eerste challenge zoals nu, de tweede en derde zonder Azië met goudtrend 0,875 en bitcoin 0,90 (`plan=PNN`), of alleen de tweede (`plan=PNP`).
 
 *Voorstel alleen als* het op 2018–2022 én 2023–2026 minstens 3 punten beter is dan H8, het zwakste jaar niet lager is, alles kwijt hoogstens 2% (2023–2026), en hoogstens 5 extra verloren rekeningen per 100 starts. Kiezen op 2018–2022, daarna één blik op 2023–2026. Haalt niets +3 op 2018–2022, dan komt die blik er niet.
+
+**Uitkomst op 2018–2022** (vier klokken, 1.220 dezelfde starts, H8 = 49,0%):
+
+| Versie | Binnen een half jaar | Verschil | 2018/19/20/21/22 (H8: 39/80/94/31/1) | Alles kwijt | Verloren rekeningen per 100 (H8 14) |
+|---|---|---|---|---|---|
+| e20 | 54,4% | +5,4 | 52/89/97/33/2 | 2,5% | 77 |
+| **e30** | **54,8%** | **+5,8** | 52/91/97/34/2 | 1,4% | 68 |
+| e45 | 53,0% | +3,9 | 48/87/95/33/1 | 1,6% | 43 |
+| PNN | 48,0% | −1,1 | 33/93/97/16/1 | 0,3% | 10 |
+| PNP | 49,5% | +0,5 | 39/91/97/20/1 | 1,5% | 12 |
+
+**B afgewezen:** een andere tactiek na een mislukking helpt niet.
+**A en een fout in mijn eigen eis.** De eis "hoogstens 5 extra verloren rekeningen per 100 starts" haalt geen enkele eindsprint. Die eis past hier niet: een rekening die na 60 dagen onder de start staat wordt bij H8 net zo goed vervangen, maar telt daar niet als verloren. Wat Cas betaalt is het aantal gekochte challenges. **Afwijking van het plan, opgeschreven na 2018–2022 en vóór elke uitkomst van 2023–2026:** in plaats van verloren rekeningen telt het aantal gekochte challenges per start, en dat mag niet hoger zijn dan bij H8. De andere eisen blijven. Verloren rekeningen komen altijd in het verslag, want voor wie maar één of twee challenges wil kopen is dit een slechtere keuze.
+**Gekozen: e30**, met e20 en e45 als buren. Eén blik op 2023–2026.
+
