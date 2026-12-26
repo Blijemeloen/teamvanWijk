@@ -158,6 +158,8 @@ Gekozen volgens de regel: **p 0,70 met K 1**.
 
 **Beperkingen.** (1) De goudtrend en het bitcoindeel zijn in eerdere rondes mede op 2023–2026 gekozen, en dat Azië eruit mocht wist ik uit ronde 139. (2) Een grote winst per jaar komt van een paar lange stijgingen van goud en bitcoin; blijven die weg, dan is het een verliesjaar. (3) De grens van 10% hangt aan stops die op tijd worden uitgevoerd; bij een groot gat in de koers kan het meer zijn. (4) Rente per nacht en kosten zijn die van FTMO; een andere broker kan anders rekenen. (5) Belasting en opnames zitten er niet in.
 
+**Vaste tests na de wijzigingen in de proefbank:** 55 goed en 0 fout (`alles`), 4 goed en 0 fout (`oud`). Zonder de nieuwe opties is de uitkomst gelijk aan die van ronde 143.
+
 **Niets gebouwd.** De robot blijft op slot voor eigen geld; een eigen account vraagt een apart ja van Cas en eerst een demo.
 
 **Narekenen:** `losse-robot/proef.cjs <map> candles`, daarna `sim starten … funded=5001 firma=FTMO modus=2 eigen=1 gewf=0.875/0/0.9 vloer=1` (rustig), `vloer=3 terug=0.7` (tussenvorm) of `vloer=2` (wild), met `starts=6 dagen=365`; `top=` geeft het hoogste saldo van vóór de start mee. Valuta's: `breed/forex.py`.
