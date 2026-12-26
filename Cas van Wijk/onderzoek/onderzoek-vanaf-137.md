@@ -366,3 +366,15 @@ Ook op 2008–2017 raakte Funded houden in geen van de 620 starts de rekening kw
 - *Het doel is alleen gehaald* bij minstens 3% per maand over 2023–2026 samen.
 - Alle stappen komen als tabel in het verslag, ook als niets de eisen haalt: dan weet Cas wat 3% per maand kost.
 
+**Uitkomst op 2018–2022** (vier klokken, 620 dezelfde starts):
+
+| Grootte | Goud per trade | Kwijt | 8% onder de start | Diepste stand | Slechtste dag | Per maand | 2018/19/20/21/22 |
+|---|---|---|---|---|---|---|---|
+| nu | 0,42% | 0% | 0% | −7,9% | −2,6% | 0,74% | 0,38/1,61/1,61/0,07/0,00 |
+| 1,25 keer | 0,525% | 0% | 2,3% | −8,2% | −3,6% | 0,83% | 0,37/1,91/1,74/0,12/0,00 |
+| **1,5 keer** | 0,63% | **0%** | 6,1% | −8,9% | −3,6% | **0,90%** | 0,52/2,15/1,71/0,12/0,01 |
+| 1,75 keer | 0,735% | 0,5% | 18,7% | −10,0% | −3,8% | 0,80% | 0,47/1,84/1,54/0,16/0,02 |
+| 2,08 keer | 0,875% | 5,2% | 37,3% | −10,0% | −4,4% | 0,68% | 0,48/1,30/1,45/0,17/0,02 |
+
+**Gekozen: 1,5 keer.** Nog groter brengt in moeilijke jaren minder op, omdat de rem dan vaker en langer aan staat. Nu één blik op 2023–2026, met 1,25 en 1,75 als buren en 2,08 voor de tabel.
+
