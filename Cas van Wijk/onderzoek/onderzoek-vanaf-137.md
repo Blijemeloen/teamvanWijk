@@ -413,6 +413,22 @@ Eis was minstens 20% meer, het is 1%. De proeven met dubbel glijden en de lots v
 - *Starts:* 2018–2025 een heel jaar. 2026 kan nog geen jaar duren: starts van 1 januari tot begin maart, negen maanden, apart vermeld.
 - *Maat:* gemiddeld en middelste bedrag na een jaar, en in hoeveel starts Cas winst heeft. Het advies van nu (H3, of P1 bij één challenge) verandert alleen als een ander plan met hetzelfde aantal challenges gemiddeld meer geld geeft op zowel 2018–2022 als 2023–2025.
 
+**Uitkomst ronde 142** (dollars, na alle kosten; 31 starts per jaar en klok, vier klokken; 2026 is negen maanden)
+
+| Plan | 2018–2022 | 2023 | 2024 | 2025 | 2026 (9 mnd) | Winst in % van de starts (18–22 / 23–25 / 26) |
+|---|---|---|---|---|---|---|
+| H3: Challenge halen, max drie | −44 | +1.341 | +493 | +1.279 | −135 | 26 / 71 / 17 |
+| P3: met rem in fase 2, max drie | −51 | +1.090 | +472 | +1.267 | −146 | 25 / 69 / 19 |
+| H1: Challenge halen, één | −19 | +667 | +261 | +1.110 | −140 | 20 / 53 / 13 |
+| P1: met rem in fase 2, één | −13 | +594 | +280 | +1.173 | −160 | 21 / 57 / 10 |
+
+- Geslaagd binnen het jaar met H3: 56% (2018–2022), 98% (2023–2025), 95% (2026, negen maanden). Gekocht per start: 2,24 / 1,63 / 2,13. Geen enkele funded rekening verloren.
+- H3 op 2023–2025: gemiddeld +1.038, de middelste start +953, de slechtste 10% −370 of lager.
+- **Oordeel volgens de vooraf gezette regel: het advies blijft.** Met drie challenges is H3 in beide perioden iets beter dan P3. Met één challenge scheelt P1 met H1 maar 2 tot 6 dollar: in geld gelijk.
+- **Eerlijk:** op 10.000 dollar is het eerste jaar in goede jaren ongeveer 500 tot 1.300 dollar waard en in slechte jaren een verlies van 200 tot 430 dollar. 2018, 2021, 2022 en 2026 (negen maanden) eindigden gemiddeld onder nul.
+
+**Vervolg, vastgelegd vóór de uitkomst (ter informatie, geen nieuwe tactiek):** H3 op 25.000 dollar vanaf het begin (`saldo=25000`), met 267 dollar (250 euro) per challenge en verder dezelfde regels, om te laten zien wat de rekeninggrootte in geld doet. Cas begint op 10.000; dat verandert hierdoor niet.
+
 ## Ronde 143: Funded houden staat te lang stil na verlies (Claude, 26 december 2026)
 
 **Wat ik zag (bij het bouwen van ronde 142, op de bestaande uitkomsten van Funded houden).** Van de starts van een jaar kreeg een deel helemaal niets uitbetaald: 2018 54%, 2019 5%, 2020 6%, 2021 83%, 2022 98%, 2023 3%, 2024 15%, 2025 6%, 2026 16% (257 dagen). "2% per maand" komt dus in stukken, niet elke maand.
