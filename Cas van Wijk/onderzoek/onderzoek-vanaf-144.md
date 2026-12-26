@@ -62,3 +62,30 @@ Van de 26 buren haalt er ook geen een 0,5 in beide helften; de beste is waarde t
 - *Controle op 2023–2026* van de gekozen versie, W met dezelfde K en vloer I. Eis: nergens meer dan 10% onder het hoogste saldo (dubbel glijden: hoogstens 11%), en gemiddeld winst in elk jaar.
 - *Daarna:* de kosten van de eigen broker (spread uit de MT5-export), hele lots op 1.000, 2.500, 5.000 en 10.000 dollar, en de hefboom van een Europese broker (goud 1:20, bitcoin 1:2).
 
+**Uitkomst A2 op 2018–2022** (120 starts, een jaar, geen lots; gemiddeld na een jaar, middelste, % van de starts met winst, diepste val vanaf het hoogste saldo)
+
+| Versie | K 0,25 | K 0,5 | K 1 | K 2 |
+|---|---|---|---|---|
+| W, vloer T | +3,4% | +5,5% | +5,1% | +4,1% |
+| H (half Azië), vloer T | +5,7% | +9,4% | +12,5% | +5,9% |
+| **Z (zonder Azië), vloer T** | +6,5% | +11,9% | **+17,8%** (middelste −0,8%, 45% winst, val 10,0%) | +15,5% |
+
+| Vloer I (inleg) | K 0,5 | K 1 |
+|---|---|---|
+| W | +16,1% (middelste −4,4%, val 54%) | +34,9% (−9,3%, 71%) |
+| H | +34,9% (−1,6%, 47%) | +74,7% (−7,2%, 64%) |
+| Z | +44,3% (−1,3%, 45%) | +102,4% (−6,1%, 55%; 31% van de starts verdubbelt, 38% wint) |
+
+Gekozen volgens de regel: **Z met vloer T en K 1** (hoogste, en niet lager dan het gemiddelde van K 0,5 en K 2). Per startjaar: 2018 +24,5%, 2019 +57,6%, 2020 +20,9%, 2021 −7,6%, 2022 −6,5%.
+
+**Controle op 2023–2026** (96 starts; 2026 is negen maanden)
+
+| Versie | Gemiddeld | Winst | Diepste val vanaf hoogste saldo | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|
+| **Z, vloer T, K 1** | +36,3% | 84% | −9,9% | +60,7% | +38,6% | +45,0% | +1,0% |
+| idem, dubbel glijden | +34,1% | 82% | −9,9% | +54,0% | +35,9% | +46,0% | +0,6% |
+| W, vloer T, K 1 | +25,1% | 82% | −10,6% | +34,1% | +29,1% | +35,5% | +1,9% |
+| Z, vloer I, K 1 | +145% (middelste +72%) | 69% | −68,8% | +244% | +175% | +171% | −7,3% |
+
+**Eis gehaald** (val hoogstens 10%, dubbel glijden hoogstens 11%, elk startjaar gemiddeld winst). Kanttekeningen: 2026 is bijna nul; vanaf de hoogste stand mét open winst is de val 15%; en de goudtrend en het bitcoindeel zijn in eerdere rondes mede op 2023–2026 gekozen, dus dit is geen schone, nooit geziene periode.
+
