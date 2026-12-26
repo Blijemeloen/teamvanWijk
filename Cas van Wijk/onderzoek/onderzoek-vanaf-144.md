@@ -397,3 +397,5 @@ Twee dingen volgen hieruit. (1) Op het echte koersverloop van 2018–2026 bleef 
 **Besluit van ronde 147.** Aan de robot verandert niets. De schokgrens (Z5) is een keuze voor Cas: veiliger bij een plotselinge val, maar ongeveer 0,5 tot 1,1 procentpunt per maand minder. De uitleg in `LEESMIJ.txt` over de 10%-grens was te mild ("iets hoger") en is verbeterd.
 
 **Narekenen:** `sim starten … prive=5001 schok=1 [schokgrens=5] [slecht=1] [slip=.0005]`, en voor D `week=1|2` bij de gewone challenge-opties.
+
+**Vervolg E, vastgelegd vóór de uitkomst: hoeveel glijdt een stop op goud echt?** De winst hangt sterk af van het glijden, dus is 0,6 bp eerlijk? Eigen account op echte goudtikken (bied en laat, 2023–2026) naast candles uit dezelfde tikken: zes starts per jaar, hele lots op 10.000 dollar, hefboom 1:20 en 1:2. Op tikken sluit een stop op de eerste koers die er echt was. Gemeten: het verschil per gesloten trade in bp (gemiddeld, slechtste 5%, slechtste) en de eindstand. Geen keuze, alleen meten. Is het gemiddelde glijden op tikken hoger dan 1,2 bp (dubbel), dan moeten de cijfers voor Cas naar beneden. Bitcoin: geen tikken, dus dat blijft een vraag voor de demo.
