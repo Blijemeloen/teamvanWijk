@@ -164,3 +164,24 @@ Gekozen volgens de regel: **p 0,70 met K 1**.
 
 **Narekenen:** `losse-robot/proef.cjs <map> candles`, daarna `sim starten … funded=5001 firma=FTMO modus=2 eigen=1 gewf=0.875/0/0.9 vloer=1` (rustig), `vloer=3 terug=0.7` (tussenvorm) of `vloer=2` (wild), met `starts=6 dagen=365`; `top=` geeft het hoogste saldo van vóór de start mee. Valuta's: `breed/forex.py`.
 
+## Ronde 145: de tussenvorm verbeteren en bouwen
+
+Cas op 26 december 2026: "Ja isgoed en verbeter het nog meer". Dat is een ja op de tussenvorm (M) als derde tactiek in de losse robot, voorlopig alleen voor een demo. Een robot op eigen geld heeft nog steeds geen ja.
+
+**Idee.** M gebruikt nog grenzen die voor FTMO bedacht zijn: open risico samen hoogstens 4,5%, hoogstens 2% per idee, halve inzet als de tactiek uit vorm is. Op een eigen account hoeft dat niet. De vloer (90% van de inleg, 70% van het hoogste saldo) blijft zoals hij is, want dat is wat Cas koos.
+
+**Versies, vastgelegd vóór de uitkomst** (elk één verandering aan M; alles × de inzetfactor van M)
+
+| Groep | Nu | Proeven |
+|---|---|---|
+| A. plafond op het open risico | 4,5% | 7% / 10% / geen |
+| B. grens per idee | 2% | 3% / 4% |
+| C. inzet als de tactiek uit vorm is | halve | hele / geen |
+| D. verdeling goud / bitcoin | 0,875 / 0,90 | 0,90 / 0,45 en 0,45 / 0,90 |
+| E. K en hoogste factor | K 1, hoogstens 3 | K 0,75 / 1,5 en hoogstens 2 / 5 |
+| F. stop van de trend | laagste punt van 24 uur | 48 uur |
+
+*Kiezen op 2018–2022* (120 starts, een jaar, vier klokken, zonder lots): een versie telt als beter als de samengestelde groei hoger is dan die van M, over alle starts én apart in 2018–2019 en in 2020–2022. Van elke groep gaat de beste door. Zijn er meer, dan ook de combinatie; die wint alleen als hij beter is dan de beste losse.
+*Eén controle op 2023–2026* van de winnaar: samengestelde groei hoger dan M, nooit meer dan 10% onder de inleg (dubbel glijden 11%), en hoogstens 33% onder het hoogste saldo. Daarna met hele lots op 10.000 dollar: ook daar beter dan M in beide periodes. Haalt hij dat niet, dan wordt M zelf gebouwd.
+*Alleen ter informatie:* een broker met lagere rente per nacht, en elke maand storten.
+
