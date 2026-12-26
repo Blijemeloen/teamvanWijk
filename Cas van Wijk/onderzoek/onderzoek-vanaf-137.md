@@ -295,6 +295,19 @@ Dezelfde versies en die van nu ook met dubbel glijden (klok 0 en 45). *Overnemen
 
 **Gekozen, vóór het bekijken van 2023–2026: a0t** (zonder Azië, goudtrend 0,525, bitcoin 0,375). De ene blik is met a0t en de versies ernaast, a0 en a5t, ook met dubbel glijden.
 
+**Controle op 2023–2026** (vier klokken, 496 starts; dubbel glijden twee klokken, 248 starts), 0 kwijt bij alles:
+
+| Versie | Gewoon | 2023/24/25/26 | 8% onder de start | Dubbel glijden | 2023/24/25/26 | Slechtste dag |
+|---|---|---|---|---|---|---|
+| nu | 1,96 / 1,91% | 2,13/1,72/2,79/**0,89** | 1,6% | 1,56 / 1,52% | 1,73/0,90/2,89/0,36 | −3,0% |
+| **a0t (gekozen)** | 1,95 / 1,88% | 2,71/2,00/2,12/**0,55** | 0% | 1,78 / 1,72% | 2,44/1,61/2,09/0,63 | −3,0% |
+| a0 | 2,13 / 2,03% | 2,83/2,13/2,64/0,43 | 0% | 1,91 / 1,82% | 2,47/1,69/2,63/0,39 | −2,5% |
+| a5t | 2,15 / 2,09% | 2,80/2,17/2,48/0,72 | 0% | 1,92 / 1,87% | 2,45/1,32/2,76/0,82 | −3,1% |
+
+**a0t is afgewezen:** geen 10% meer op 2023–2026 en het zwakste jaar zakt van 0,89 naar 0,55%. a5t haalt wel +30% en +10%, minder diepe standen en bij dubbel glijden +58% en +23%, maar ook daar is 2026 lager (0,72 tegen 0,89%), dus ook a5t haalt de eis over het zwakste jaar niet, en hij was niet de gekozen versie.
+
+**Vervolg D, vastgelegd vóór de uitkomst: is half Azië ook beter op koersen die nog nooit voor deze robot zijn gebruikt?** Goud van 2008–2017 (5 minuten), alleen goud omdat er nog geen bitcoin was, zonder filter, klok 0 en 30, 31 starts per jaar, een jaar funded: nu, a5t, a0t en a0 (alleen de gewichten van goudtrend en Azië). Niet helemaal blind: ronde 134 vond dat Azië los in 2008–2017 per trade ongeveer −0,03 keer het risico verdient. *Dan leg ik a5t aan Cas voor, met de lagere 2026 erbij, als* hij op 2008–2017 meer oplevert dan nu, niet meer rekeningen kwijtraakt, 8% onder de start hoogstens 1 punt vaker voorkomt en minstens 6 van de 10 jaren niet slechter is. Anders valt de hele verdeling af.
+
 ## Ronde 140: Challenge halen, eindsprint en een andere tactiek na een mislukte challenge (Claude, 26 december 2026)
 
 **Vraag van Cas:** "Kijken als je of de challenge beter kan halen of de 1.0 kan verbeteren." De 1.0 is ronde 139, dit is de challenge.
