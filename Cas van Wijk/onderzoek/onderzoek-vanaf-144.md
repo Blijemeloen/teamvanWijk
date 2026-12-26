@@ -253,3 +253,16 @@ Onder de inleg overal hoogstens 9,7%, onder het hoogste saldo hoogstens 29,5%. E
 **Ter informatie: elke maand 500 dollar storten** (start 10.000, elf of twaalf keer, 2026 minder): eind min alles wat erin ging, gemiddeld per startjaar: 2018 +11.252, 2019 +24.315, 2020 +4.645, 2021 −1.327, 2022 +305, 2023 +27.411, 2024 +15.317, 2025 +16.605, 2026 −656 dollar.
 
 **Beperkingen.** Zie ronde 144; die gelden ook hier. De robot is niet getest bij een echte broker, op een VPS of in MetaEditor.
+
+## Ronde 146: past de tactiek Eigen account bij de hefboom van een echte broker?
+
+**Vraag van Cas:** "Ga door met verbeteren van de tactieken". **Waarom dit.** Eigen account handelt tot drie keer zo groot als de challenge en is nooit met marge getest (ronde 135 keek alleen naar FTMO). In Europa mag een gewone klant hoogstens 1:20 op goud en 1:2 op bitcoin, en onder 50% marge sluit de broker zelf trades (ESMA). Ook Vantage noemt voor bitcoin 1:2, terwijl goud daar tot 1:500 kan. Weigert de broker een order, dan probeert de robot het nu drie keer en slaat hij het uur over. Hij handelt dan iets anders dan getest.
+
+**Vastgelegd vóór de uitkomsten.**
+
+- **Hefboom, vier soorten:** *vrij* (geen grens), *FTMO* (goud 1:50, bitcoin 1:3,33), *Vantage* (1:500 en 1:2), *Europa* (1:20 en 1:2). Marge = lots × koers / hefboom, alle trades opgeteld. Zakt het vermogen onder 50% van de gebruikte marge, dan sluit de nagebootste broker de trade met het grootste verlies.
+- **A. Meten** zonder iets te veranderen: hoogste gebruik van de marge, geweigerde orders, gedwongen sluitingen, resultaat na een jaar.
+- **B. Versies** (alleen voor Eigen account): K1 = lots kleiner maken tot hoogstens 80% van het vermogen als marge vaststaat, en geen trade als het kleinste lot niet past; K2 = 60%; K3 = 95%; K4 = 80% en inzet hoogstens 2 keer; K5 = 80% en hoogstens 1,5 keer; K6 = 80% en half zoveel bitcoin; K7 = 80% en bitcoin samen hoogstens 50%, zodat goud altijd past.
+- **Keuze op 2018–2022** (120 starts, een jaar, zoals ronde 145): hoogste samengestelde resultaat bij Europa, en in 2018–2019 én 2020–2022 minstens gelijk aan nu, bij Europa én bij Vantage.
+- **Eén controle op 2023–2026** (96 starts): bij Europa én Vantage minstens gelijk aan nu, nooit meer dan 10% onder de inleg, geen geweigerde orders en geen gedwongen sluitingen. Bij *vrij* moet elke trade precies gelijk blijven aan 1.40.
+- **C. Rente per nacht bij andere brokers, alleen ter informatie.** Opgezocht in december 2026: goud 57 tot 96 dollar per lot per nacht bij IC Markets, Eightcap, Pepperstone en Afterprime, dus gelijk aan FTMO (62) of duurder. Bitcoin 12,5 tot 25% per jaar bij IG en 20% bij FxPro, tegen 30% bij FTMO. De regel "helft van de rente" uit ronde 145 is dus alleen voor bitcoin echt te vinden. Gerekend: goud zoals FTMO met bitcoin 20% en 12,5% per jaar.
