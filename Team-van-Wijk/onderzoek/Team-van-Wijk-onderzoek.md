@@ -711,3 +711,6 @@ Correctie van 180–181 na ophalen 4043886. De aparte ORB-EA van het kantoor hee
 
 ## Ronde 183 — TVW-ORB M15 (concept)
 TVW-ORB: python orb.py standard && python stats.py standard && python audit.py && python office-test.py local-101. 14 controles goed met kantoorkopie en mock. Standaard sessie-einde, spreadgrens, R1 en 0,25% NYSE 893 trades, −599,06 USD, gemiddeld −0,1235%, 27 van 48 negatief en nul vanaf 5%. Zwakste 2026 −2,54%. Alle vier sessies apart 0/244, alleen tijd. Met 1 oz-stap en voorafgaande 5%-rem NYSE 209 trades −192,51 USD. Van 93792 M15 zijn 93765 volledig met M5 te reconstrueren, nul OHLC-verschillen op de overlap. Geen verbetering.
+
+## Ronde 184 — TVW-ORB M15 (concept)
+TVW-ORB: python build.py local-final && python replay.py local-final /workspace/lab2772. Open orders en onberekenbaar stoprisico blokkeren nieuwe posities. Hercontrole C++ 143 afgesloten in de offline demoproef, nul bij de vijf negatieve controles. Geen native MetaEditor of demo. Rapport README.md bundelt code, controlebestanden, kosten en negatieve resultaten. Strategie afgewezen voor inzet. Het bredere onderzoeksdoel is nog open.

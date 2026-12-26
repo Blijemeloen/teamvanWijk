@@ -251,9 +251,9 @@ double Resultaat(const datetime vanaf){
 double OpenRisico(){ // Wat er nog af kan als alle stops op de hele rekening geraakt worden
   double som=0;
   for(int i=0;i<PositionsTotal();i++){
-    if(PositionGetTicket(i)==0)continue;
+    if(PositionGetTicket(i)==0)return 1e100;
     const double stop=PositionGetDouble(POSITION_SL);double w=0;
-    if(stop>0&&OrderCalcProfit(PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY?ORDER_TYPE_BUY:ORDER_TYPE_SELL,PositionGetString(POSITION_SYMBOL),PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_CURRENT),stop,w))som+=MathMax(0,-w);
+    if(stop>0&&OrderCalcProfit(PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY?ORDER_TYPE_BUY:ORDER_TYPE_SELL,PositionGetString(POSITION_SYMBOL),PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_CURRENT),stop,w))som+=MathMax(0,-w);else return 1e100;
   }
   return som;
 }
@@ -351,6 +351,7 @@ void Beslis(Sessie &s,const long loopt,const int aantal){
     else if(afstand<=0)nee="De koers staat al voorbij de stop.";
     else if(spread>afstand*MaxSpreadPctVanStop/100)nee="De spread van "+Getal(spread,2)+" is te groot voor deze stop.";
     else if(afstand<vrij||d*(doel-prijs)<vrij)nee="Stop of doel ligt te dicht op de koers voor deze broker.";
+    else if(OrdersTotal()>0||OpenRisico()>=1e99)nee="Open order of onbekend stoprisico op de rekening.";
     else if(PositionsTotal()+OrdersTotal()>=MathMin(10,MaxOpenPositions))nee="Het maximum aantal open posities is bereikt.";
     else if(Weekend(false))nee="Vlak voor of tijdens het weekend.";
     else if(Nieuws())nee="Belangrijk dollarnieuws rond dit moment.";

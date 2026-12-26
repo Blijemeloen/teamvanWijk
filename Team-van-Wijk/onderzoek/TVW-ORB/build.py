@@ -22,7 +22,10 @@ def build(dest):
     ea=replace(ea,'if(!SymbolSelect(sym,true))','if(!Proef()&&!AlleenMeekijken&&sym!=_Symbol)return INIT_PARAMETERS_INCORRECT;\n  if(!SymbolSelect(sym,true))')
     ea=replace(ea,'#property version "1.00"','#property version "1.01"')
     ea=replace(ea,'Tekst("versie","1.00")','Tekst("versie","1.01")')
-    assert 'if(!Demo())'  in ea and 'input bool AlleenMeekijken=true;' in ea
+    ea=replace(ea,'if(PositionGetTicket(i)==0)continue;\n    const double stop=', 'if(PositionGetTicket(i)==0)return 1e100;\n    const double stop=')
+    ea=replace(ea,'stop,w))som+=MathMax(0,-w);','stop,w))som+=MathMax(0,-w);else return 1e100;')
+    ea=replace(ea,'else if(PositionsTotal()+OrdersTotal()>=', 'else if(OrdersTotal()>0||OpenRisico()>=1e99)nee="Open order of onbekend stoprisico op de rekening.";\n    else if(PositionsTotal()+OrdersTotal()>=')
+    assert 'if(!Demo())'   in ea and 'input bool AlleenMeekijken=true;' in ea
     js=(src/'Programma/orb.js').read_text(encoding='utf8')
     data=json.loads((here/'summary.json').read_text())
     import csv
