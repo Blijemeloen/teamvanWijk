@@ -266,3 +266,35 @@ Onder de inleg overal hoogstens 9,7%, onder het hoogste saldo hoogstens 29,5%. E
 - **Keuze op 2018–2022** (120 starts, een jaar, zoals ronde 145): hoogste samengestelde resultaat bij Europa, en in 2018–2019 én 2020–2022 minstens gelijk aan nu, bij Europa én bij Vantage.
 - **Eén controle op 2023–2026** (96 starts): bij Europa én Vantage minstens gelijk aan nu, nooit meer dan 10% onder de inleg, geen geweigerde orders en geen gedwongen sluitingen. Bij *vrij* moet elke trade precies gelijk blijven aan 1.40.
 - **C. Rente per nacht bij andere brokers, alleen ter informatie.** Opgezocht in december 2026: goud 57 tot 96 dollar per lot per nacht bij IC Markets, Eightcap, Pepperstone en Afterprime, dus gelijk aan FTMO (62) of duurder. Bitcoin 12,5 tot 25% per jaar bij IG en 20% bij FxPro, tegen 30% bij FTMO. De regel "helft van de rente" uit ronde 145 is dus alleen voor bitcoin echt te vinden. Gerekend: goud zoals FTMO met bitcoin 20% en 12,5% per jaar.
+
+**Uitkomst A: het knelt echt.** 1.40 zoals gebouwd, 120 starts op 2018–2022 en 96 op 2023–2026, samengesteld na een jaar:
+
+| Hefboom | 2018–2022 | 2023–2026 | Marge in gebruik | Geweigerde orders | Laagste vermogen / marge | Gedwongen dicht |
+|---|---|---|---|---|---|---|
+| Vrij | +34,5% | – | – | 0 | – | 0 |
+| FTMO (1:50, 1:3,33) | +36,3% | – | 100% | 1.428 | 96% | 0 |
+| Vantage (1:500, 1:2) | +35,1% | +85,1% | 100% | 23.662 / 71.914 | 91% | 0 |
+| Europa (1:20, 1:2) | +36,6% | +75,7% | 100% | 30.118 / 74.920 | 92% | 0 |
+
+Het resultaat lijdt er nauwelijks onder. Maar de broker krijgt per rekening honderden orders per jaar die niet kunnen. Het punt waarop de broker zelf gaat sluiten (50%) komt niet in de buurt.
+
+**Uitkomst B: geen enkele versie haalt het.** Samengesteld na een jaar, 2018–2022 (2018–2019 / 2020–2022):
+
+| Versie | Europa | Vantage |
+|---|---|---|
+| Nu | +36,6 (100,7 / 5,7) | +35,1 (94,6 / 5,9) |
+| K1 80% | +31,1 (80,7 / 5,9) | +43,7 (122,8 / 7,2) |
+| K2 60% | +22,7 (57,5 / 3,8) | +35,0 (96,3 / 5,2) |
+| K3 95% | +36,7 (102,4 / 5,2) | +36,5 (99,2 / 6,1) |
+| **K4 80%, hoogstens 2 keer** | **+37,5 (100,8 / 6,8)** | **+39,1 (104,1 / 7,8)** |
+| K5 80%, hoogstens 1,5 keer | +33,3 (86,3 / 6,7) | +35,6 (94,2 / 6,7) |
+| K6 half zoveel bitcoin | +24,3 (71,2 / 0,5) | +29,9 (88,1 / 1,5) |
+| K7 bitcoin hoogstens 50% marge | +26,6 (70,8 / 3,7) | +30,2 (82,3 / 4,0) |
+
+Alleen K4 haalde de keuze. De ene controle op 2023–2026: Europa +69,7% tegen +75,7% nu, Vantage +66,8% tegen +85,1%. **Afgewezen**, niet nog eens proberen op dezelfde koersen. (K4 had ook de eis "vrij precies gelijk" niet gehaald, want hoogstens 2 keer geldt daar ook.)
+
+**Wel gebouwd, zonder een trade te veranderen (nog steeds 1.40, die was nog niet geleverd):**
+- *Eerst kijken, dan pas versturen.* Alleen bij Eigen account: past een order niet in de vrije marge (`OrderCalcMargin` tegen `ACCOUNT_MARGIN_FREE`), dan verstuurt de robot hem niet en staat het in het logboek. Vergeleken op 16 reeksen (2019, 2020, 2023, 2025, twee klokken, Europa en Vantage): alle trades precies gelijk, geweigerde orders van 69.645 naar 0.
+- *Fout gevonden door de vaste tests.* Startte de robot opnieuw op de eerste tik van een nieuw kwartier, dan sloeg hij de controle op het open risico (plafond) een kwartier over. Bij Eigen account staat dat plafond vaker in de weg, en door de meegroeiende inzet liep de rest van het jaar dan anders: bij herstarten elk uur was maar 63% van de trades gelijk (eis 99%). Hij bewaart dat kwartier nu in een globale variabele van MT5. Daarna 100% gelijk (2.402 trades, 2024), en zonder herstart verandert er niets. Na een storing controleert hij nu ook meteen in plaats van bij het volgende kwartier.
+- *Proefbank:* `hefg=` en `hefb=` tellen nu ook gedwongen sluitingen en de laagste stand van vermogen tegen marge, met twee nieuwe vaste tests.
+
