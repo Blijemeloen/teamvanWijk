@@ -256,7 +256,7 @@ Onder de inleg overal hoogstens 9,7%, onder het hoogste saldo hoogstens 29,5%. E
 
 ## Ronde 146: past de tactiek Eigen account bij de hefboom van een echte broker?
 
-**Vraag van Cas:** "Ga door met verbeteren van de tactieken". **Waarom dit.** Eigen account handelt tot drie keer zo groot als de challenge en is nooit met marge getest (ronde 135 keek alleen naar FTMO). In Europa mag een gewone klant hoogstens 1:20 op goud en 1:2 op bitcoin, en onder 50% marge sluit de broker zelf trades (ESMA). Ook Vantage noemt voor bitcoin 1:2, terwijl goud daar tot 1:500 kan. Weigert de broker een order, dan probeert de robot het nu drie keer en slaat hij het uur over. Hij handelt dan iets anders dan getest.
+**Vraag van Cas:** "Ga door met verbeteren van de tactieken". **Waarom dit.** Eigen account handelt tot drie keer zo groot als de challenge. Ronde 144 rekende al uit dat het resultaat bij 1:20 en 1:2 overeind blijft, maar keek niet naar geweigerde orders en gedwongen sluiten. In Europa mag een gewone klant hoogstens 1:20 op goud en 1:2 op bitcoin, en onder 50% marge sluit de broker zelf trades (ESMA). Ook Vantage noemt voor bitcoin 1:2, terwijl goud daar tot 1:500 kan. Weigert de broker een order, dan probeert de robot het nu drie keer en slaat hij het uur over. Hij handelt dan iets anders dan getest.
 
 **Vastgelegd vóór de uitkomsten.**
 
@@ -321,3 +321,17 @@ Overal hoogstens 9,7% onder de inleg en 29,5% onder het hoogste saldo. Bij Vanta
 **Bronnen (gelezen als zoekresultaat, 26 december 2026):** ESMA (maatregelen voor CFD's: 20:1 goud, 2:1 crypto, sluiten bij 50%), vantagemarkets.com/en-au/markets/cryptocurrency (2:1), Finance Magnates en EarnForex (rente op goud), IG en FxPro (rente op bitcoin). De tarieven wisselen; kijk altijd in MT5 zelf.
 
 **Beperkingen.** Een broker kan de marge anders rekenen (staffels, andere hefboom per lotgrootte) en in het weekend of rond nieuws meer marge vragen. Dat zit hier niet in. Verder zie ronde 144 en 145.
+
+## Ronde 147: blijft het verlies onder 10% bij een grote sprong in de koers?
+
+**Vraag van Cas:** "Ga door met verbeteren van de tactieken". **Waarom dit.** Cas wil op zijn eigen account hoogstens 10% verliezen. Dat hangt aan stops die op tijd worden uitgevoerd (beperking 3 van ronde 144). Dat is nog nooit nagebootst.
+
+**Eerst alleen de koersen gemeten (2007–2026 goud, augustus 2017–2026 bitcoin).** Grootste gat omlaag na een weekend: goud −2,42% (2 februari 2026), daarna −1,75% en −1,35%. Snelste daling binnen 15 minuten: goud −5,4% (20 juli 2015), −5,2% (29 januari 2026), −5,1% (16 oktober 2008), −4,4% (9 augustus 2021); bitcoin −15,1% (13 maart 2020), −14,9% (19 mei 2021). Binnen een uur: goud −8,0%, bitcoin −24,5%. Bitcoin handelt in het weekend door en heeft geen gat.
+
+**Vastgelegd vóór de uitkomsten.**
+
+- **A. Schoktoets op Eigen account zoals gebouwd.** Op elk vol uur met open trades: wat blijft er over als de koers ineens valt en alle stops pas op de nieuwe koers sluiten? Drie schokken: *S1* goud −3% en bitcoin −15% tegelijk, *S2* goud −5%, *S3* bitcoin −25%. Gemeten: in hoeveel uren en starts komt het vermogen dan onder 90% van de inleg, en hoe diep. Zelfde 120 en 96 starts als ronde 145, zonder grens op de marge. Ook los voor het laatste uur voor het weekend.
+- **B. Schokgrens (Z).** Een nieuwe trade mag alleen zo groot zijn dat het vermogen na de schok niet onder 90% van de inleg komt; past het kleinste lot niet, dan geen trade. Z1 = S1; Z2 = de helft van S1 (1,5% en 7,5%); Z3 = goud −3% los en bitcoin −15% los, niet tegelijk; Z4 = Z3 en op vrijdag 22.30 uur servertijd de nieuwste trades sluiten tot het weer past; Z5 = Z1 met dezelfde vrijdagregel.
+- **Keuze op 2018–2022:** het aantal uren onder de grens bij S1 moet minstens halveren, en de eindstand (samengesteld) minstens 95% van die van nu zijn, in 2018–2019 en 2020–2022 apart. Daarvan de versie met de minste uren onder de grens. **Eén controle op 2023–2026** met dezelfde twee eisen. Gehaald: dan komt hij in TVW-Plus (alleen Eigen account). Kost het meer dan 5%, dan is het een keuze voor Cas en bouw ik niets.
+- **C. Eigen account op koersen die er nog nooit voor gebruikt zijn: goud 2008–2017** (alleen goud, bitcoin bestond niet of nauwelijks, zonder filter, twee klokken, zes starts per jaar). Eis: nooit meer dan 10,5% onder de inleg, ook in 2008 en 2013. Het gemiddelde resultaat staat erbij, wat het ook is.
+- **D. Challenge halen met alles dicht in het weekend** (vrijdag 22.30 uur tot maandag; buur: alleen goud dicht), beide fases binnen 180 dagen, hoogstens drie challenges, vier klokken. In ronde 107 kostte dat bij 1.3 niets (49% en 49% binnen 90 dagen), en het haalt de weekendgaten weg. Eis op 2018–2022: minstens 2 punten meer geslaagd dan nu; dan één controle op 2023–2026 met minstens gelijk en geen jaar meer dan 2 punten lager. Zo niet, dan blijft Challenge halen zoals hij is.
