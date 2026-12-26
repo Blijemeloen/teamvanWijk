@@ -702,3 +702,6 @@ In TVW-ORB met numpy, pandas en duckdb: python ticks.py /workspace && python sta
 
 ## Ronde 180 — TVW-ORB M15 (concept)
 In TVW-ORB python orb.py base && python stats.py base && python orb.py extras && python stats.py extras. 281338 MT5 M5 2023–18 december 2026, 93765 complete M15, 133 ontbrekende openingen, 47 onderbrekingen bij signaalcontrole over 12 startschema's. 900 basis- en 360 aanvullende combinaties. Schaduwcurves met hogere kosten, zonder accountstop. In de basis 421 dubbele treffers stop eerst en 12 eindafrekeningen. NYSE 09.30 1R 0,50% 865 trades, −310,25 USD, zwakste 2026 −3,72%, tweede kans −426,24 USD. Geen basisvariant elk jaar positief. Nieuwsbestand ontbreekt. Geen activering.
+
+## Ronde 181 — TVW-ORB M15 (concept)
+Na ronde 180 in TVW-ORB met TVW_THUIS op lokale testmap python review.py en sh compare.sh > compare.txt. 7252 events in bedrijf.db, alleen ongecontroleerd onderzoek en hypothesen. 36 voortschrijdende toetsen. 2000 blokpaden per sessie, NYSE 2R 0,50% 86% negatief. Indicatieve 2-Step simulatie met spread- en RR-poort, 1 oz stap, 100 oz maximum. Bij 0,50% per sessie 244 tijdoverschrijdingen. Bij 0,90% NYSE 3/244 alleen in 2025, 241 tijd, 0 verliesgrens. Drie vervolgvensters 90 dagen zonder uitval met of zonder maandopname. 15% consistentie aan geeft 0/244. Tactiek 1.1 en 1.2 eigen motor 118 en 116. Geen promotie.
