@@ -8,7 +8,7 @@ def load():
     x=pd.read_csv(f,sep='\t')
     x.columns='day time o h l c v real sp'.split()
     stamp=pd.to_datetime(x.day+' '+x.time,format='%Y.%m.%d %H:%M:%S')
-    x.index=pd.DatetimeIndex(stamp).tz_localize('Europe/Helsinki').tz_convert('UTC')
+    x.index=(pd.DatetimeIndex(stamp)-pd.Timedelta(hours=7)).tz_localize('America/New_York').tz_convert('UTC')
     assert x.index.is_monotonic_increasing and x.index.is_unique and (x.l<=x[['o','c']].min(axis=1)).all() and (x.h>=x[['o','c']].max(axis=1)).all()
     return x
 def indicators(x):
@@ -26,7 +26,7 @@ def run(extra):
     o,h,l,c=x[['o','h','l','c']].to_numpy().T
     sp=x.sp.clip(lower=8).to_numpy()*.016
     t=x.index.as_unit('s').asi8
-    days=x.index.tz_convert('Europe/Helsinki')
+    days=x.index.tz_convert('America/New_York').tz_localize(None)+pd.Timedelta(hours=7)
     diff=np.diff(days.tz_localize(None).normalize().as_unit('s').asi8)//86400
     swaps=np.cumsum(np.r_[0,(diff+2*((days.weekday[1:]==3)&(diff>0)))*c[:-1]])
     ix=dict(zip(t,range(len(x))))
@@ -116,7 +116,9 @@ def run(extra):
                     H1=d*y.trend1>0,H4=d*y.trend4>0,be=True,trail=True,half=True,close=True).items():
                     if ok:add('R2',2*r,mode)
                 if news and str(date.date()) not in news:add('R2',2*r,'news')
-                if sp[i]<=.15*r and 2*r-sp[i]>=1.5*(r+sp[i]):add('R2',2*r,'guard')
+                if sp[i]<=.15*r:
+                    add('R2',2*r,'guard')
+                    add('R1',r,'guard1')
                 for v in range(u+900,end,900):
                     p=bars.get(v)
                     if not p or v not in ix or d*(p.c-sl)<=0:break

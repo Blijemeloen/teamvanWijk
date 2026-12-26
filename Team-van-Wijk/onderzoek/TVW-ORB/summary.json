@@ -1,88 +1,128 @@
 {
-  "variants": 1560,
-  "events": 7252,
-  "folds": 36,
+  "variants": 1580,
+  "events": 7190,
+  "folds": 72,
   "reference": [
     {
       "session": "London",
       "mode": "base",
       "tp": "R1",
-      "n": 959,
-      "avgMonth": -0.711189,
-      "ddPct": 30.8734,
-      "winPct": 47.9666,
-      "pf": 0.859529
+      "n": 958,
+      "avgMonth": -0.737808,
+      "ddPct": 32.1868,
+      "winPct": 47.8079,
+      "pf": 0.855359
     },
     {
       "session": "NY",
       "mode": "base",
       "tp": "R1",
-      "n": 955,
-      "avgMonth": -0.661313,
-      "ddPct": 32.7601,
-      "winPct": 48.2723,
-      "pf": 0.871907
+      "n": 960,
+      "avgMonth": -0.770323,
+      "ddPct": 34.9658,
+      "winPct": 47.7083,
+      "pf": 0.851226
     },
     {
       "session": "NYSE",
       "mode": "base",
       "tp": "R1",
-      "n": 865,
-      "avgMonth": -0.0462386,
-      "ddPct": 16.439,
-      "winPct": 51.9075,
-      "pf": 0.98526
+      "n": 866,
+      "avgMonth": -0.181673,
+      "ddPct": 18.1871,
+      "winPct": 51.1547,
+      "pf": 0.955506
     },
     {
       "session": "Tokyo",
       "mode": "base",
       "tp": "R1",
-      "n": 993,
-      "avgMonth": -0.792819,
-      "ddPct": 33.1375,
-      "winPct": 48.137,
-      "pf": 0.844189
+      "n": 996,
+      "avgMonth": -0.907693,
+      "ddPct": 36.8379,
+      "winPct": 47.49,
+      "pf": 0.821997
+    },
+    {
+      "session": "London",
+      "mode": "guard1",
+      "tp": "R1",
+      "n": 958,
+      "avgMonth": -0.737808,
+      "ddPct": 32.1868,
+      "winPct": 47.8079,
+      "pf": 0.855359
     },
     {
       "session": "London",
       "mode": "guard",
       "tp": "R2",
-      "n": 934,
-      "avgMonth": -0.835787,
-      "ddPct": 37.636,
-      "winPct": 31.6916,
-      "pf": 0.859687
+      "n": 929,
+      "avgMonth": -0.725709,
+      "ddPct": 33.9515,
+      "winPct": 32.0775,
+      "pf": 0.875906
+    },
+    {
+      "session": "NY",
+      "mode": "guard1",
+      "tp": "R1",
+      "n": 960,
+      "avgMonth": -0.770323,
+      "ddPct": 34.9658,
+      "winPct": 47.7083,
+      "pf": 0.851226
     },
     {
       "session": "NY",
       "mode": "guard",
       "tp": "R2",
-      "n": 783,
-      "avgMonth": -0.577975,
-      "ddPct": 32.0264,
-      "winPct": 32.567,
-      "pf": 0.892704
+      "n": 824,
+      "avgMonth": -0.607558,
+      "ddPct": 32.4182,
+      "winPct": 32.5243,
+      "pf": 0.891459
+    },
+    {
+      "session": "NYSE",
+      "mode": "guard1",
+      "tp": "R1",
+      "n": 866,
+      "avgMonth": -0.181673,
+      "ddPct": 18.1871,
+      "winPct": 51.1547,
+      "pf": 0.955506
     },
     {
       "session": "NYSE",
       "mode": "guard",
       "tp": "R2",
-      "n": 665,
-      "avgMonth": -0.372384,
-      "ddPct": 31.4491,
-      "winPct": 33.6842,
-      "pf": 0.916589
+      "n": 666,
+      "avgMonth": -0.446646,
+      "ddPct": 31.0977,
+      "winPct": 33.3333,
+      "pf": 0.900915
+    },
+    {
+      "session": "Tokyo",
+      "mode": "guard1",
+      "tp": "R1",
+      "n": 996,
+      "avgMonth": -0.907693,
+      "ddPct": 36.8379,
+      "winPct": 47.49,
+      "pf": 0.821997
     },
     {
       "session": "Tokyo",
       "mode": "guard",
       "tp": "R2",
-      "n": 948,
-      "avgMonth": -0.494074,
-      "ddPct": 35.2202,
-      "winPct": 33.2278,
-      "pf": 0.91029
+      "n": 952,
+      "avgMonth": -0.613297,
+      "ddPct": 39.4006,
+      "winPct": 32.7731,
+      "pf": 0.888976
     }
   ],
-  "version": "93f868c03ea7"
+  "version": "acb8d2b4843f"
 }

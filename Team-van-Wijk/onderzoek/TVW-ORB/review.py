@@ -68,16 +68,16 @@ def review():
         c.executemany('INSERT OR IGNORE INTO orb_events VALUES (?,?,?,?)',[(cid,v['session'],v['signal'],json.dumps(v)) for v in json.loads(e.to_json(orient='records'))])
     rng=np.random.default_rng(180)
     folds=[];monte=[];prop=[]
-    for name,g in extra.query("mode=='guard'").groupby('session'):
+    for (name,tp),g in extra[extra['mode'].isin(['guard','guard1'])].groupby(['session','tp']):
         g=g.sort_values('entry')
         for r in [.5,.9]:
             for rule in (False,True):
-                prop.append(dict(session=name,risk=r,consistent=rule,**challenge(g,r,rule)))
+                prop.append(dict(session=name,tp=tp,risk=r,consistent=rule,**challenge(g,r,rule)))
         z=.005*g.R.to_numpy()
         indices=(rng.integers(len(z),size=(2000,(len(z)+4)//5,1))+np.arange(5))%len(z)
         eq=np.cumprod(1+z[indices.reshape(2000,-1)[:,:len(z)]],axis=1)
         dd=1-(eq/np.maximum.accumulate(np.maximum(1,eq),axis=1)).min(axis=1)
-        monte.append(dict(session=name,loss=np.mean(eq[:,-1]<1),dd95=np.quantile(dd,.95),p05=np.quantile(eq[:,-1]-1,.05)))
+        monte.append(dict(session=name,tp=tp,loss=np.mean(eq[:,-1]<1),dd95=np.quantile(dd,.95),p05=np.quantile(eq[:,-1]-1,.05)))
         for year in [2024,2025,2026]:
             cut=stamp(str(year)+'-01-01')
             train=g[g.exit<cut]
@@ -87,14 +87,15 @@ def review():
             mid=train.width.median()
             small=train.groupby(train.width<=mid).R.mean().idxmax()
             for typ,rule,mask in [('skip',bad,test.weekday!=bad),('side',direction,test.side==direction),('width',f'<= {mid:.3f} is {small}',(test.width<=mid)==small)]:
-                folds.append(dict(session=name,year=year,field=typ,rule=rule,n=sum(mask),baseR=test.R.sum(),newR=test[mask].R.sum()))
+                folds.append(dict(session=name,tp=tp,year=year,field=typ,rule=rule,n=sum(mask),baseR=test.R.sum(),newR=test[mask].R.sum()))
     for name,rows in [('prop',prop),('folds',folds),('monte',monte)]:pd.DataFrame(rows).to_csv(name+'.csv',index=False)
     result=pd.concat([pd.read_csv(x+'.csv') for x in ('base','extras','ticks')])
     fields=['session','mode','tp','n','avgMonth','ddPct','winPct','pf']
-    focus=result.query("risk==.5 & offset==0 & ((mode=='base' & tp=='R1') | mode=='guard')")[fields]
+    focus=result.query("risk==.5 & offset==0 & ((mode=='base' & tp=='R1') | mode=='guard' | mode=='guard1')")[fields]
     info=dict(variants=len(result),events=len(e),folds=len(folds),reference=json.loads(focus.to_json(orient='records')),version=cid)
     with open('summary.json','w') as f:json.dump(info,f,indent=2)
     for name,rows in [('resultaten',info),('hypothesen',folds),('challenge',prop)]:
-        brein.bewaar('TVW-ORB '+cid+' '+name,json.dumps(rows,default=str),'TVW-ORB offline M15',soort='hypothese' if name=='hypothesen' else 'onderzoek')
+        for i,part in enumerate([rows] if isinstance(rows,dict) else [rows[k:k+12] for k in range(0,len(rows),12)]):
+            brein.bewaar('TVW-ORB '+cid+' '+name+' '+str(i),json.dumps(part,default=str),'TVW-ORB offline M15',soort='hypothese' if name=='hypothesen' else 'onderzoek')
     print(cid,con.execute('SELECT count(*) FROM orb_events WHERE run=?',(cid,)).fetchone()[0])
 if __name__=='__main__':review()
