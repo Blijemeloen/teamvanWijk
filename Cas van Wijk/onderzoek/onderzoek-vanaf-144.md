@@ -362,3 +362,38 @@ Het gevaar is dus echt: zoals 1.40 nu is, kan een sprong die goud (niet als gat,
 | Alleen goud dicht (buur) | 40,2% | 85,3% | 95,7% | 31,5% | 26,6% | 55,9% (514) |
 
 Alles dicht komt op +1,96 punt en mist de eis van 2 punten net: afgewezen. Alleen goud dicht haalt hem (+2,28) en is in alle vijf jaren minstens gelijk. **Vastgelegd vóór de controle:** alleen de versie met goud dicht krijgt de ene controle op 2023–2026, met de eisen van hierboven (minstens gelijk, geen jaar meer dan 2 punten lager). De winst is klein (21 van 920 overlappende starts), dus ook bij slagen is het vooral een versie zonder weekendgaten, geen grote stap.
+
+**De ene controle van D op 2023–2026: goud dicht in het weekend niet gehaald.** 2023 85,9 → 87,5%, 2024 90,2 → 89,7%, 2025 97,3 → 95,7%, 2026 78,8 → 75,0%, samen 88,0 → 87,0% (736 starts). Challenge halen blijft open in het weekend. Niet nog eens proberen.
+
+**Ter informatie voor de keuze van Cas: Eigen account met hele lots op 10.000 dollar, vier klokken, 216 starts, gemiddeld na een jaar** (2026 negen maanden):
+
+| Startjaar | Vantage nu | Vantage Z5 | Europa nu | Europa Z5 |
+|---|---|---|---|---|
+| 2018 | +59% | +74% | +58% | +55% |
+| 2019 | +199% | +196% | +197% | +164% |
+| 2020 | +62% | +52% | +56% | +49% |
+| 2021 | −9% | −9% | −9% | −9% |
+| 2022 | −2% | −7% | −1% | −7% |
+| 2023 | +147% | +57% | +145% | +56% |
+| 2024 | +104% | +107% | +97% | +98% |
+| 2025 | +145% | +132% | +121% | +120% |
+| 2026 | −5% | −6% | −5% | −6% |
+| Per maand, 2018–2022 / 2023–2026 | 4,1 / 5,8% | 4,1 / 4,7% | 4,0 / 5,5% | 3,5 / 4,4% |
+| Uren onder de grens bij S1 / S2 / S3 | 19,8 / 18,5 / 24,8% | 5,5 / 16,7 / 21,5% | 19,0 / 17,6 / 24,0% | 5,4 / 16,7 / 21,3% |
+| Diepst bij S1 / S2 / S3 | −65 / −89 / −52% | −20 / −80 / −39% | −45 / −75 / −51% | −17 / −60 / −39% |
+
+**Toegevoegd na de uitkomsten, alleen om te meten (geen keuze op gemaakt): hoe slecht mogen stops sluiten?** Europa, klok 0 en 30, 108 starts. `slip` geldt voor de instap van de trends en voor elke stop; de gewone test rekent 0,6 bp (ongeveer 0,22 dollar op goud, 3 dollar op bitcoin).
+
+| Glijden | 2018–2022, gemiddeld per jaar | 2023–2026 | Per maand | Diepst onder de inleg |
+|---|---|---|---|---|
+| 0,6 bp (gewoon) | +58% | +96% | 3,9 / 5,8% | −9,7% |
+| 2 bp (goud 0,73, bitcoin 9 dollar) | +40% | +69% | 2,9 / 4,5% | −9,7% |
+| 5 bp (1,83 en 24 dollar) | +19% | +37% | 1,5 / 2,7% | −9,7% |
+| 10 bp (3,66 en 47 dollar) | +1% | +7% | 0,1 / 0,6% | −9,7% |
+| Elke stop op de slechtste koers van dat stuk candle (`slecht=1`) | −4% | +11% | −0,3 / 0,9% | −9,8% |
+
+Twee dingen volgen hieruit. (1) Op het echte koersverloop van 2018–2026 bleef het verlies zelfs met de slechtste sluitkoersen onder 10%: elke daling, ook die van maart 2020, 9 augustus 2021 en 29 januari 2026, gaf de stops tijd. Alleen een echte sprong zonder koersen ertussen breekt de grens, en dan hard, vooral na veel winst (er staat dan tot 18 keer het vermogen aan goud open). (2) De winst staat of valt met goede uitvoering: vanaf ongeveer 10 bp glijden is er niets meer over. Dat moet dus op de demo gemeten worden voordat er ooit echt geld bij komt. Een demo sluit vaak netter dan een echte rekening.
+
+**Besluit van ronde 147.** Aan de robot verandert niets. De schokgrens (Z5) is een keuze voor Cas: veiliger bij een plotselinge val, maar ongeveer 0,5 tot 1,1 procentpunt per maand minder. De uitleg in `LEESMIJ.txt` over de 10%-grens was te mild ("iets hoger") en is verbeterd.
+
+**Narekenen:** `sim starten … prive=5001 schok=1 [schokgrens=5] [slecht=1] [slip=.0005]`, en voor D `week=1|2` bij de gewone challenge-opties.
