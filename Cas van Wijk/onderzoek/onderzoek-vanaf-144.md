@@ -348,3 +348,17 @@ Overal hoogstens 9,7% onder de inleg en 29,5% onder het hoogste saldo. Bij Vanta
 | **Z5** | **+34,7% (+102,7 / +2,5)** | **8,0 / 21,5 / 16,3%** | **37.088** | **−18 / −59 / −80%** | **1,7%, −10%** |
 
 Het gevaar is dus echt: zoals 1.40 nu is, kan een sprong die goud (niet als gat, wel binnen een kwartier) al had je ver onder de 10% brengen. Er stond tot 17,6 keer het vermogen aan goud open. Z1 en Z5 halen de eisen, Z5 heeft de minste uren. **Vastgelegd vóór de controle: Z5 krijgt de ene controle op 2023–2026.**
+
+**De ene controle op 2023–2026 (96 starts): Z5 niet gehaald.** Uren onder de grens 69.866 → 32.310 (gehaald, meer dan gehalveerd), maar de eindstand +53,5% tegen +79,4% nu: 86% van de eindstand, de eis was 95%. Vooral 2023 (gemiddeld +183% → +56%): de grote bitcoinstijging van dat jaar begon toen er na een kleine winst nog weinig ruimte was. Zoals vooraf afgesproken bouw ik niets; het is een keuze voor Cas tussen veiliger en meer. (Diepst bij S1: −180% → −22%; op vrijdag −67% → −10%.)
+
+**Uitkomst C: goud 2008–2017, nooit eerder voor Eigen account gebruikt** (120 starts, alleen goud, zonder filter): nergens meer dan 9,9% onder de inleg, **gehaald**. Het resultaat is veel lager dan op 2018–2026: gemiddeld +8,0% per jaar, 38% van de starts met winst. Per startjaar: 2008 +29, 2009 +63, 2010 +10, 2011 −7, 2012 −10, 2013 −6, 2014 −7, 2015 +3, 2016 +13, 2017 −8%. Met hele lots op 10.000 dollar bijna gelijk (+7,7%). Bitcoin ontbreekt hier, maar het is een eerlijke waarschuwing: vier van de tien jaren verlies op rij (2011–2014) kan.
+
+**Uitkomst D op 2018–2022** (Challenge halen, 180 dagen, hoogstens drie challenges, 920 starts):
+
+| | 2018 | 2019 | 2020 | 2021 | 2022 | Samen |
+|---|---|---|---|---|---|---|
+| Nu | 39,7% | 79,9% | 94,6% | 27,7% | 26,1% | 53,6% (493) |
+| Alles dicht in het weekend | 41,8% | 89,7% | 96,7% | 27,2% | 22,3% | 55,5% (511) |
+| Alleen goud dicht (buur) | 40,2% | 85,3% | 95,7% | 31,5% | 26,6% | 55,9% (514) |
+
+Alles dicht komt op +1,96 punt en mist de eis van 2 punten net: afgewezen. Alleen goud dicht haalt hem (+2,28) en is in alle vijf jaren minstens gelijk. **Vastgelegd vóór de controle:** alleen de versie met goud dicht krijgt de ene controle op 2023–2026, met de eisen van hierboven (minstens gelijk, geen jaar meer dan 2 punten lager). De winst is klein (21 van 920 overlappende starts), dus ook bij slagen is het vooral een versie zonder weekendgaten, geen grote stap.
