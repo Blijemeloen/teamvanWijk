@@ -252,7 +252,7 @@ Onder de inleg overal hoogstens 9,7%, onder het hoogste saldo hoogstens 29,5%. E
 
 **Ter informatie: elke maand 500 dollar storten** (start 10.000, elf of twaalf keer, 2026 minder): eind min alles wat erin ging, gemiddeld per startjaar: 2018 +11.252, 2019 +24.315, 2020 +4.645, 2021 −1.327, 2022 +305, 2023 +27.411, 2024 +15.317, 2025 +16.605, 2026 −656 dollar.
 
-**Beperkingen.** Zie ronde 144; die gelden ook hier. De robot is niet getest bij een echte broker, op een VPS of in MetaEditor.
+**Beperkingen.** Zie ronde 144; die gelden ook hier. De robot is niet getest bij een echte broker of op een VPS.
 
 ## Ronde 146: past de tactiek Eigen account bij de hefboom van een echte broker?
 
@@ -315,6 +315,8 @@ Alleen K4 haalde de keuze. De ene controle op 2023–2026: Europa +69,7% tegen +
 | Starts met winst | 46 / 68% | 46 / 69% | 45 / 69% | 48 / 70% | 48 / 71% |
 
 Overal hoogstens 9,7% onder de inleg en 29,5% onder het hoogste saldo. Bij Vantage en Europa stond tot 100% van het vermogen vast als marge; de laagste stand was 91% (bij 50% grijpt de broker in), geen order geweigerd en niets gedwongen gesloten. **Correctie op ronde 145:** "kies een broker met de helft van de rente" klopt alleen voor bitcoin. Op goud rekent FTMO al ongeveer het laagste tarief.
+
+**Vaste tests van TVW-Plus 1.40** (`losse-robot/proef.cjs`): `alles` 78 goed, 0 fout (55 van 1.30, 23 nieuw voor Eigen account), `oud` 4 goed, 0 fout. Alle regels van Challenge halen en Funded houden zijn letterlijk gelijk aan die van 1.30. `checks/hoofd-e2e.cjs`: 6 goed. Echte MetaEditor: 0 fouten, 0 waarschuwingen. De eerste ronde tests (vóór het herstel van de herstart) gaf 75 goed en 1 fout: de herstart.
 
 **Bronnen (gelezen als zoekresultaat, 26 december 2026):** ESMA (maatregelen voor CFD's: 20:1 goud, 2:1 crypto, sluiten bij 50%), vantagemarkets.com/en-au/markets/cryptocurrency (2:1), Finance Magnates en EarnForex (rente op goud), IG en FxPro (rente op bitcoin). De tarieven wisselen; kijk altijd in MT5 zelf.
 
