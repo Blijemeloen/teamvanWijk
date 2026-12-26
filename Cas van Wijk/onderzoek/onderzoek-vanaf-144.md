@@ -399,3 +399,17 @@ Twee dingen volgen hieruit. (1) Op het echte koersverloop van 2018–2026 bleef 
 **Narekenen:** `sim starten … prive=5001 schok=1 [schokgrens=5] [slecht=1] [slip=.0005]`, en voor D `week=1|2` bij de gewone challenge-opties.
 
 **Vervolg E, vastgelegd vóór de uitkomst: hoeveel glijdt een stop op goud echt?** De winst hangt sterk af van het glijden, dus is 0,6 bp eerlijk? Eigen account op echte goudtikken (bied en laat, 2023–2026) naast candles uit dezelfde tikken: zes starts per jaar, hele lots op 10.000 dollar, hefboom 1:20 en 1:2. Op tikken sluit een stop op de eerste koers die er echt was. Gemeten: het verschil per gesloten trade in bp (gemiddeld, slechtste 5%, slechtste) en de eindstand. Geen keuze, alleen meten. Is het gemiddelde glijden op tikken hoger dan 1,2 bp (dubbel), dan moeten de cijfers voor Cas naar beneden. Bitcoin: geen tikken, dus dat blijft een vraag voor de demo.
+
+**Vaste tests na de wijzigingen in de proefbank van ronde 147:** `alles` 78 goed, 0 fout, elke regel gelijk aan ronde 146.
+
+## Ronde 148: een langzame trend als poort voor Eigen account
+
+**Vraag van Cas:** "Ga door met verbeteren van de tactieken". **Waarom dit.** Ronde 147 liet zien dat Eigen account op goud van 2011–2014 vier jaar op rij verloor, en ook 2021, 2022 en 2026 zijn verliesjaren. De robot koopt alleen, ook als een markt al jaren daalt of stilstaat. Een filter op het daggemiddelde is in de begintijd afgewezen, maar alleen voor de challenge van 90 dagen en alleen op 2023–2026. Op 2008–2022 en voor een rekening zonder termijn is het nooit getest.
+
+**Vastgelegd vóór de uitkomsten.**
+
+- **Poort,** elke serverdag per markt berekend uit dagslotkoersen tot en met gisteren: *J* = het slot staat hoger dan 365 dagen eerder; *G* = het slot staat boven het gemiddelde van de laatste 200 slotkoersen. Goud uit onze eigen koersen, bitcoin van vóór 2018 uit de dagkoersen van Coin Metrics. Een dichte poort raakt alleen nieuwe trades; wat open staat loopt gewoon door met zijn stop.
+- **Zeven versies:** V1 = J, dicht is geen nieuwe trades. V2 = J, dicht is half risico. V3 = G, geen nieuwe trades. V4 = G, half risico. V5 = beide open vol, één open half, geen open niets. V6 = V1 alleen op goud. V7 = V3 alleen op goud.
+- **Kiezen op 15 jaar:** goud 2008–2012 en goud 2013–2017 (elk 60 starts, klok 0 en 30, zonder filter) en goud met bitcoin 2018–2022 (120 starts, vier klokken). Zonder lots, zonder margegrens. Eis: de samengestelde eindstand is in alle drie de blokken minstens gelijk aan nu en in minstens twee hoger; de buren (J met 270 en 450 dagen, G met 150 en 250) zijn over de drie blokken samen ook beter dan nu. Bij meer dan één: de hoogste gemiddelde groei over de drie blokken.
+- **Eén controle op 2023–2026** (96 starts): de eindstand minstens gelijk aan nu, en het zwakste startjaar niet meer dan 1 punt lager. Daarna met hele lots op 10.000 dollar bij Europa en Vantage: ook daar niet lager. Gehaald: dan leg ik Cas voor om hem in te bouwen. Niet gehaald: niets.
+- *Verwachting vooraf:* de poort helpt in 2011–2014, maar mist het begin van een nieuwe stijging (goud eind 2018 en eind 2022, bitcoin januari 2023). Dat laatste kan hem de kop kosten.
