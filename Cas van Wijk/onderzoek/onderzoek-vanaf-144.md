@@ -53,7 +53,7 @@ Alleen onderzoek: er wordt niets gebouwd en niets verandert aan kantoor of robot
 | Nacht, terug naar het gemiddelde (74.741 trades) | −20,9 / −26,1 | idem | idem | +0,68 |
 | Alles samen, zonder de nacht | −0,41 / −1,04 | −0,38 / −0,66 | −0,36 / −0,35 | |
 
-Van de 26 buren haalt er ook geen een 0,5 in beide helften; de beste is waarde twee tegen twee zonder opslag: +0,43 / +0,14. Bij de nacht is de winst vóór kosten 0,25 bp per trade, tegen 1,4 bp gewone spread en 4,2 bp 's nachts. **Valuta's vallen dus af, en het ligt niet aan de kosten: ook zonder kosten is er bijna geen voordeel.** Geen blik op 2023–2026.
+Van de 20 buren haalt er ook geen een 0,5 in beide helften; het dichtst bij komen, zonder opslag, renteverschil over veertien munten (+0,15 / +0,28) en waarde twee tegen twee (+0,43 / +0,14). Bij de nacht is de winst vóór kosten 0,25 bp per trade, tegen 1,4 bp gewone spread en 4,2 bp 's nachts. **Valuta's vallen dus af, en het ligt niet aan de kosten: ook zonder kosten is er bijna geen voordeel.** Geen blik op 2023–2026.
 
 **Vervolg A2, vastgelegd vóór de uitkomst.** Eén pad vanaf 2018 zegt te weinig, want de startdag bepaalt daar alles. Daarom zes starts per jaar, een jaar lang, vier klokken (120 starts op 2018–2022), nog steeds zonder lots.
 - *Gewichten:* W (1.3 Plus: 0,875 / 1,0 / 0,625), H (half Azië: 0,875 / 0,5 / 0,75) en Z (zonder Azië: 0,875 / 0 / 0,90). Niet blind: uit ronde 139 weet ik dat zonder Azië op 2018–2022 beter is en op 2023–2026 gelijk, met een zwakker 2026.
@@ -107,4 +107,58 @@ Drie jaar achter elkaar, 10.000 dollar met hele lots: starts in 2018–2019 gemi
 - *S, begonnen op een slecht moment:* starts op 1 januari en 2 juli van 2021 en 2022, doorgerekend tot 1 december 2026 (met het hoogste saldo van vóór 2023 als vloer), zonder lots en met lots op 10.000 dollar, vier klokken. Alleen ter informatie.
 - *M, een tussenvorm:* vloer = het hoogste van 90% van de inleg en p maal het hoogste saldo, p 0,70 / 0,80 / 0,85, K 0,5 / 1. Nooit meer dan 10% van de inleg kwijt, maar van de winst mag meer terug. Kiezen op 2018–2022: hoogste gemiddelde *samengestelde* groei (gemiddelde van de logaritme van de eindstand). Eén controle op 2023–2026: nooit meer dan 10% onder de inleg (dubbel glijden 11%) en meer samengestelde groei dan Z met vloer T. Lukt het in één van beide periodes niet, dan blijft Z met vloer T het advies.
 - *Kosten eigen broker* (spread uit de MT5-export: goud 0,3 bp, bitcoin 2 bp; dat is het laagste per kaars, dus te gunstig): alleen ter informatie, net als vloer I met hele lots op 10.000 dollar.
+
+**Uitkomst A3, de tussenvorm M op 2018–2022** (120 starts, een jaar, geen lots; samengesteld / gewoon gemiddelde, middelste, winst, diepste val vanaf het hoogste saldo; onder de inleg overal hoogstens 9,9%)
+
+| Versie | Samengesteld | Gemiddeld | Middelste | Winst | Val |
+|---|---|---|---|---|---|
+| Vloer T, K 1 | +14,2% | +17,8% | −0,8% | 45% | 10,0% |
+| p 0,85, K 0,5 / 1 | +14,8 / +20,2% | +18,3 / +27,4% | 0,0 / −4,0% | 47 / 44% | 13,3 / 14,9% |
+| p 0,80, K 0,5 / 1 | +18,6 / +25,9% | +24,0 / +37,4% | −0,2 / −5,1% | 46 / 44% | 17,5 / 19,9% |
+| p 0,70, K 0,5 / **1** | +23,9 / **+34,4%** | +32,8 / **+54,9%** | −0,2 / −5,1% | 46 / 42% | 26,2 / 29,7% |
+| Vloer I, K 1 | +48,1% | +102,4% | −6,1% | 38% | 55,2% |
+
+Gekozen volgens de regel: **p 0,70 met K 1**.
+
+**Controle van M op 2023–2026: gehaald**
+
+| Versie | Samengesteld | Gemiddeld | Middelste | Winst | Onder de inleg | Val vanaf hoogste saldo |
+|---|---|---|---|---|---|---|
+| Vloer T, K 1 | +33,0% | +36,3% | +37,7% | 84% | 9,9% | 9,9% |
+| **M** | **+79,4%** | +107,8% | +83,2% | 74% | 9,9% | 29,6% |
+| M, dubbel glijden | +69,1% | +92,9% | +76,6% | 74% | 9,9% | 29,6% |
+| Vloer I, K 1 | +91,0% | +145,4% | +71,5% | 69% | 9,9% | 68,8% |
+
+**Met hele lots op 10.000 dollar, bij de prijs van nu** (gemiddeld na een jaar per startjaar; 2026 is negen maanden)
+
+| Jaar | Rustig (vloer T) | Tussenvorm (M) | Wild (vloer I) |
+|---|---|---|---|
+| 2018 | +26,9% | +75,1% | +83,1% |
+| 2019 | +56,8% | +185,1% | +365,9% |
+| 2020 | +20,5% | +41,0% | +81,8% |
+| 2021 | −7,0% | −8,9% | −8,9% |
+| 2022 | −6,0% | −6,5% | −6,5% |
+| 2023 | +50,9% | +173,9% | +210,7% |
+| 2024 | +28,0% | +96,4% | +166,5% |
+| 2025 | +40,4% | +119,7% | +152,1% |
+| 2026 | −2,0% | −5,0% | −8,1% |
+| Gemiddeld per maand, 2018–2022 / 2023–2026 | 1,4 / 2,2% | 3,8 / 5,8% | 6,1 / 7,2% |
+| Starts met winst, 2018–2022 / 2023–2026 | 45 / 78% | 43 / 68% | 38 / 62% |
+| Middelste start, 2018–2022 / 2023–2026 | −1,3 / +30,5% | −4,6 / +67,1% | −6,1 / +59,4% |
+| Diepste val vanaf hoogste saldo | 9,8% | 29,5% | 67,6% |
+| Laagste onder de inleg | 9,7% | 9,7% | 9,7% |
+| Slechtste dag | 3,7% | 11,3% | 13,0% |
+
+- M op 5.000 dollar: +56% / +82%, op 2.500 dollar +62% / +65% (2023–2026 middelste −5%, 43% winst). Vanaf ongeveer 5.000 dollar werkt het. Met hefboom 1:20 op goud en 1:2 op bitcoin: +60% / +89%, dus dat past.
+- Vloer T met de spread uit de MT5-export: +30,8% tegen +29,3% (2023–2026). De broker maakt weinig uit.
+
+**S, begonnen in 2021 of 2022.** Eind 2022 stond iedereen op −2 tot −9%. Met hele lots op 10.000 dollar kwamen alle 16 starts daarna terug: vloer T tot 1,8 à 2,9 keer de inleg in december 2026, M tot 2,8 à 11 keer. Dat is wel steeds dezelfde goede periode (de bitcoinstijging van januari 2023), dus het telt als één geval. Zonder lots, zoals op een grote rekening, stond vloer T daarna een tot drie jaar bijna stil: de buffer was op 0,01% na weg. Met hele lots stopt hij vanzelf als er nog ongeveer 0,7% buffer over is.
+
+**C. Wat kost 5% per maand?** Gemiddeld 5% per maand kan alleen als je van de *winst* 30% (M, alleen in 2023–2026) tot ruim 65% (vloer I) laat teruglopen. De inleg blijft daarbij op 90% of meer. Met hoogstens 10% verlies vanaf het hoogste saldo is 1,4 tot 2,2% per maand de uitkomst. Een vaste 5% elke maand bestaat niet: 2021, 2022 en 2026 geven bij elke versie verlies.
+
+**Beperkingen.** (1) De goudtrend en het bitcoindeel zijn in eerdere rondes mede op 2023–2026 gekozen, en dat Azië eruit mocht wist ik uit ronde 139. (2) Een grote winst per jaar komt van een paar lange stijgingen van goud en bitcoin; blijven die weg, dan is het een verliesjaar. (3) De grens van 10% hangt aan stops die op tijd worden uitgevoerd; bij een groot gat in de koers kan het meer zijn. (4) Rente per nacht en kosten zijn die van FTMO; een andere broker kan anders rekenen. (5) Belasting en opnames zitten er niet in.
+
+**Niets gebouwd.** De robot blijft op slot voor eigen geld; een eigen account vraagt een apart ja van Cas en eerst een demo.
+
+**Narekenen:** `losse-robot/proef.cjs <map> candles`, daarna `sim starten … funded=5001 firma=FTMO modus=2 eigen=1 gewf=0.875/0/0.9 vloer=1` (rustig), `vloer=3 terug=0.7` (tussenvorm) of `vloer=2` (wild), met `starts=6 dagen=365`; `top=` geeft het hoogste saldo van vóór de start mee. Valuta's: `breed/forex.py`.
 
