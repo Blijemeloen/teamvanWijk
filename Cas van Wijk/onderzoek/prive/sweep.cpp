@@ -1,0 +1,50 @@
+// Ronde 149 A: liquidity sweep met break-even. sweep <koersen.bin> <spread als deel van de prijs> <glijden per kant> <rente per nacht> [houd=<seconden>] [weekend=0] [trades=<versie>]
+// koersen: float64 [t in seconden servertijd (New York + 7), o, h, l, c], kwartierkaarsen. Uitvoer per versie en jaar: aantal, som van R, som van R^2, winnaars.
+// g++ -O3 -march=native -std=c++20 -o sweep sweep.cpp
+#include <bits/stdc++.h>
+using namespace std;
+struct K{double t,o,h,l,c;};
+struct Blok{double t,h,l,c;int eind;}; // eind = eerste kwartier na dit blok
+static vector<K> B;
+vector<Blok> blokken(long s,long schuif=0){vector<Blok>u;for(size_t i=0;i<B.size();i++){const long k=((long)B[i].t+schuif)/s;if(u.empty()||((long)u.back().t+schuif)/s!=k)u.push_back({(double)(k*s-schuif),B[i].h,B[i].l,B[i].c,0});auto&b=u.back();b.h=max(b.h,B[i].h);b.l=min(b.l,B[i].l);b.c=B[i].c;b.eind=i+1;}return u;}
+int jaar(double t){time_t x=(time_t)t;tm g;gmtime_r(&x,&g);return g.tm_year+1900;}
+const double DOEL[5]={1,2,3,5,0},BE[3]={0,.5,1};
+int main(int a,char**v){
+ {FILE*f=fopen(v[1],"rb");K k;while(fread(&k,sizeof k,1,f)==1)B.push_back(k);fclose(f);}
+ const double sp=atof(v[2]),sl=atof(v[3]),nacht=atof(v[4]);const int N=B.size();
+ int los=-1;double houd=86400,stap=1e9;bool weekend=true;for(int i=5;i<a;i++){const string s=v[i];if(s.rfind("houd=",0)==0)houd=atof(v[i]+5);else if(s=="weekend=0")weekend=false;else if(s.rfind("trades=",0)==0)los=atoi(v[i]+7);else return fprintf(stderr,"onbekend: %s\n",v[i]),1;}
+ for(int i=1;i<N;i++)stap=min(stap,B[i].t-B[i-1].t);
+ vector<double>atr(N);double e=B[0].h-B[0].l;for(int i=0;i<N;i++){const double tr=i?max(B[i].h,B[i-1].c)-min(B[i].l,B[i-1].c):B[i].h-B[i].l;e+=(tr-e)/14;atr[i]=e;}
+ auto D=blokken(86400),W=blokken(604800,-3*86400+86400*7),H=blokken(3600),V=blokken(14400); // week begint op zondag of maandag, 1 januari 1970 was een donderdag
+ vector<int>iD(N),iW(N);{size_t d=0,w=0;for(int i=0;i<N;i++){while(i>=D[d].eind)d++;while(i>=W[w].eind)w++;iD[i]=d;iW[i]=w;}}
+ vector<int>trend(D.size(),0);vector<double>dr(D.size(),0);{double s=0,q=0;for(size_t d=0;d<D.size();d++){if(d>50)trend[d]=D[d-1].c>s/50?1:-1;s+=D[d].c;if(d>=50)s-=D[d-50].c;dr[d]=q;q+=((D[d].h-D[d].l)-q)/(d<14?d+1:14);}} // trend en dagbereik tot en met gisteren
+ // Niveaus: elk niveau leeft van kwartier 'van' tot 'tot', en telt alleen de eerste keer dat de prijs erdoor gaat.
+ struct Niv{int soort,kant,van,tot;double p;};vector<Niv>L;
+ for(size_t d=1;d<D.size();d++)for(int k:{1,-1})L.push_back({0,k,D[d-1].eind,D[d].eind,k>0?D[d-1].h:D[d-1].l});
+ for(size_t d=0;d<D.size();d++){const int s=d?D[d-1].eind:0;double h=-1,l=1e18;int e1=s;for(int i=s;i<D[d].eind;i++){const long u=(long)B[i].t%86400;if(u>=3600&&u<32400){h=max(h,B[i].h);l=min(l,B[i].l);}if(u<32400)e1=i+1;}int e2=e1;while(e2<D[d].eind&&(long)B[e2].t%86400<68400)e2++;if(h>0&&e2>e1)for(int k:{1,-1})L.push_back({1,k,e1,e2,k>0?h:l});}
+ for(size_t w=1;w<W.size();w++)for(int k:{1,-1})L.push_back({2,k,W[w-1].eind,W[w].eind,k>0?W[w-1].h:W[w-1].l});
+ auto draai=[&](vector<Blok>&X,int n,int soort,double leeftijd){vector<pair<int,double>>P[2];for(int j=n;j+n<(int)X.size();j++)for(int q=0;q<2;q++){bool ok=true;const double x=q?-X[j].l:X[j].h;for(int m=j-n;m<=j+n&&ok;m++)if(m!=j){const double y=q?-X[m].l:X[m].h;ok=m<j?y<x:y<=x;}if(ok){const int van=X[j+n].eind;P[q].push_back({van,q?-x:x});int tot=van;while(tot<N&&B[tot].t<X[j].t+leeftijd)tot++;L.push_back({soort,q?-1:1,van,tot,q?-x:x});}}return array<vector<pair<int,double>>,2>{P[0],P[1]};};
+ auto PH=draai(H,5,3,5*86400);draai(V,3,4,20*86400);
+ for(int q=0;q<2;q++)for(size_t j=1;j<PH[q].size();j++)for(size_t m=j;m-->0&&j-m<6;){const int van=PH[q][j].first;const double x=PH[q][j].second,y=PH[q][m].second;if(B[van-1].t-B[PH[q][m].first-1].t>10*86400)break;const double mx=q?min(x,y):max(x,y);if(fabs(x-y)>.1*dr[iD[van-1]])continue;bool vrij=true;for(int i=PH[q][m].first;i<van&&vrij;i++)vrij=q?B[i].l>=mx:B[i].h<=mx;if(!vrij)continue;int tot=van;while(tot<N&&B[tot].t<B[van-1].t+5*86400)tot++;L.push_back({5,q?-1:1,van,tot,mx});break;}
+ static double U[1620][24][4];
+ auto tel=[&](int nr,int j,double r){auto&u=U[nr][j-2004];u[0]++;u[1]+=r;u[2]+=r*r;u[3]+=r>0;};
+ for(auto&n:L){int i=n.van;const int k=n.kant;if(i>=N)continue;if(k>0?B[i].o>n.p:B[i].o<n.p)continue; // al voorbij bij de opening: geen sweep
+  while(i<n.tot&&!(k>0?B[i].h>n.p:B[i].l<n.p))i++;
+  if(i>=n.tot||i<200)continue;
+  double top=k>0?B[i].h:B[i].l;double klein=k>0?1e18:-1;for(int m=i-4;m<i;m++)klein=k>0?min(klein,B[m].l):max(klein,B[m].h);
+  int in[3]={-1,-1,-1};double ex[3];int terug=-1;
+  for(int m=i;m<min(N,i+4);m++){top=k>0?max(top,B[m].h):min(top,B[m].l);if(k>0?B[m].c<n.p:B[m].c>n.p){terug=m;break;}}
+  if(terug<0)continue;
+  if(terug==i){in[0]=i;ex[0]=top;}in[1]=terug;ex[1]=top;
+  for(int m=terug;m<min(N,terug+9);m++){top=k>0?max(top,B[m].h):min(top,B[m].l);if(k>0?B[m].c<klein:B[m].c>klein){in[2]=m;ex[2]=top;break;}}
+  for(int c=0;c<3;c++){const int s=in[c];if(s<0||s+1>=N)continue;const int d=-k;const double p=B[s].c;const double af=max(.5*atr[s],fabs(ex[c]-p)+.25*atr[s]);const long u=(long)B[s].t%86400+(long)stap;const bool zone=(u>=36000&&u<46800)||(u>=55800&&u<64800);const int tr=trend[iD[s]];
+   const double kost=p*(sp+2*sl)/af;const int j=jaar(B[s].t);
+   for(int q=0;q<15;q++){const double doel=DOEL[q/3],be=BE[q%3];double st=-1,r=0;bool uit=false;int x=s+1;for(;x<N;x++){
+     if(B[x].t>=B[s].t+houd||(weekend&&B[x].t-B[x-1].t>86400)){r=d*(B[x-1].c-p)/af;uit=true;x--;break;}
+     const double o=d*(B[x].o-p)/af,g=(d>0?B[x].h-p:p-B[x].l)/af,z=(d>0?B[x].l-p:p-B[x].h)/af;
+     if(o<=st){r=o;uit=true;break;}if(z<=st){r=st;uit=true;break;}if(doel>0&&g>=doel){r=max(doel,o);uit=true;break;}
+     if(be>0&&g>=be)st=0;}
+    if(!uit)continue;
+    const long nachten=(long)B[x].t/86400-(long)B[s].t/86400;r-=kost+nachten*nacht*p/af;
+    for(int f=0;f<3;f++){if(f==1&&tr!=d)continue;if(f==2&&tr!=-d)continue;for(int w=0;w<2;w++){if(w&&!zone)continue;const int nr=((((n.soort*3+c)*15+q)*3+f)*2+w);tel(nr,j,r);if(nr==los)printf("T;%ld;%ld;%d;%.6g;%.6g;%.4f\n",(long)(B[s].t+stap),(long)(B[x].t+stap),d,p,af,r);}}}}}
+ if(los<0)for(int nr=0;nr<1620;nr++)for(int j=0;j<24;j++)if(U[nr][j][0]>0)printf("%d;%d;%.0f;%.5f;%.5f;%.0f\n",nr,j+2004,U[nr][j][0],U[nr][j][1],U[nr][j][2],U[nr][j][3]);}
