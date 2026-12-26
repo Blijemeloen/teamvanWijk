@@ -457,3 +457,16 @@ Eis was minstens 20% meer, het is 1%. De proeven met dubbel glijden en de lots v
 **Vervolg B, vastgelegd vóór elke uitkomst ervan en vóór 2023–2026.** Alleen L brengt meer op zonder verloren rekening, maar hij komt te dicht bij de grens. Het gevaar zit onder in: daar neemt hij lots die tot vier keer zwaarder zijn dan bedoeld. Daarom drie versies die dat alleen doen als er ruimte is: **D98** en **D96** (kleinste lot vanaf een kwart, maar alleen bij een saldo vanaf 98 of 96% van de start, `kleinvan=`), en **M** (kleinste lot vanaf 0,35, altijd). Zelfde eisen. Haalt er geen een de grenzen op 2018–2022, dan blijft Funded houden zoals hij is.
 Tegelijk, ter informatie: de versie van nu op 25.000 dollar.
 
+**Uitkomst vervolg B op 2018–2022** (zelfde 620 starts, lots van nu)
+
+| Versie | Kwijt | 8% onder de start | Diepste stand | Slechtste dag | Per maand | 2018/19/20/21/22 | Jaar zonder uitbetaling |
+|---|---|---|---|---|---|---|---|
+| nu (kleinste lot vanaf 0,5) | 0% | 0,3% | −8,1% | −2,7% | 0,67% | 0,40/1,30/1,57/0,09/0,01 | 48% |
+| D98 | 0% | 0,2% | −8,1% | −2,8% | 0,68% | 0,38/1,31/1,61/0,09/0,01 | 47% |
+| D96 | 0% | 0% | −7,4% | −3,0% | 0,68% | 0,33/1,54/1,43/0,08/0,01 | 49% |
+| **M** (vanaf 0,35) | 0% | 4,5% | −9,2% | −3,0% | **0,87%** | 0,32/2,10/1,84/0,08/0,01 | 47% |
+| nu op 25.000 dollar | 0% | 0,3% | −8,2% | −2,8% | 0,73% | 0,30/1,62/1,65/0,09/0,00 | 49% |
+
+**M blijft binnen beide grenzen en brengt het meeste op, dus M gaat door.** De winst komt uit 2019 en 2020; 2018 en 2021 zijn iets lager. Funded blijft in slechte jaren stilstaan, ook met M.
+**Eén controle, vastgelegd vóór 2023–2026:** M naast nu op 2023–2026 met de eisen hierboven. Buren: kleinste lot vanaf 0,30 en 0,40. Dubbel glijden: `slip=0.00012 sluitslip=0.0002`, voor nu en M. Alles op beide perioden en vier klokken.
+
