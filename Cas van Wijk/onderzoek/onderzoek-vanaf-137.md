@@ -281,6 +281,20 @@ Overal 0 kwijt; slechtste dag −4,3 tot −4,5% (nu −3,0 tot −3,1%). **Oord
 
 Dezelfde versies en die van nu ook met dubbel glijden (klok 0 en 45). *Overnemen alleen als* op 2018–2022 én 2023–2026: 0 rekeningen kwijt, 8% onder de start hoogstens 1 punt vaker, opbrengst minstens 10% hoger, slechtste dag niet onder −3,5%, zwakste jaar van 2023–2026 niet lager, en bij dubbel glijden in beide perioden meer opbrengst én meer uitbetaald dan nu. Kiezen op 2018–2022 (hoogste opbrengst binnen de eisen), daarna één blik op 2023–2026 met de gekozen versie en de versies ernaast.
 
+**Uitkomst op 2018–2022** (vier klokken, 620 starts; dubbel glijden twee klokken, 310 starts). Opbrengst per maand, daarachter uitbetaald. 0 rekeningen kwijt bij alles.
+
+| Versie | Gewoon | 2018/19/20/21/22 | Dubbel glijden | Diepste stand | Slechtste dag |
+|---|---|---|---|---|---|
+| nu | 0,74 / 0,70% | 0,38/1,61/1,61/0,07/0,00 | 0,45 / 0,43% | −7,9% | −2,6% |
+| a0 | 0,99 / 0,92% | 0,99/2,70/1,26/0,00/0,01 | 0,88 / 0,82% | −6,5% | −2,8% |
+| a5 | 0,83 / 0,79% | 0,69/1,95/1,48/0,03/0,00 | 0,59 / 0,56% | −6,9% | −2,6% |
+| **a0t** | **1,17 / 1,11%** | 1,29/3,30/1,25/0,00/0,00 | **1,03 / 0,98%** | −6,9% | −3,1% |
+| a5t | 0,96 / 0,92% | 0,76/2,56/1,47/0,03/0,00 | 0,71 / 0,67% | −7,0% | −3,3% |
+| t | 0,85 / 0,82% | 0,45/2,04/1,68/0,08/0,00 | 0,56 / 0,54% | −8,0% | −3,2% |
+| b | 0,93 / 0,89% | 0,66/2,11/1,77/0,10/0,00 | 0,58 / 0,56% | −7,9% | −3,0% |
+
+**Gekozen, vóór het bekijken van 2023–2026: a0t** (zonder Azië, goudtrend 0,525, bitcoin 0,375). De ene blik is met a0t en de versies ernaast, a0 en a5t, ook met dubbel glijden.
+
 ## Ronde 140: Challenge halen, eindsprint en een andere tactiek na een mislukte challenge (Claude, 26 december 2026)
 
 **Vraag van Cas:** "Kijken als je of de challenge beter kan halen of de 1.0 kan verbeteren." De 1.0 is ronde 139, dit is de challenge.
