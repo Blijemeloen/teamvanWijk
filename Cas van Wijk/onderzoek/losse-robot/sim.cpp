@@ -45,7 +45,7 @@ struct Wacht{size_t n=1;std::map<long,double>sl;std::map<long,double>risico;void
  for(auto&p:sim.P){const int k=(int)(p.magic%10);if(k>2)fout("vreemde magic");else if(++a[k]>top[k])fout("te veel trades");if(p.sl<=0)fout("trade zonder stop");auto it=sl.find(p.id);if(it!=sl.end()&&(p.type==0?p.sl<it->second-.011:p.sl>it->second+.011))fout("stop ruimer gezet");sl[p.id]=p.sl;}}};
 struct Uitslag{int res,fase;long t;int n;double laag,dag;double gat=0;int diep=0;}; // gat = langste aantal dagen zonder nieuwe trade, diep = langste aantal nachten achter elkaar 8% of meer onder de start
 long vulling=0;long adviezen=0; // zo vaak zei de robot in alle starts samen: tijd voor een nieuwe challenge
-double margeTop=0;long margeKrap=0,margeStarts=0,margeDruk=0;bool margeNee=false,margeVol=false; // marge over alle starts, ronde 135
+double margeTop=0,margeLaag=1e9;long margeDwang=0,margeKrap=0,margeStarts=0,margeDruk=0;bool margeNee=false,margeVol=false; // marge over alle starts, ronde 135
 double fUit=0,fEind=0;long fNieuws=0,fPauze=0,fWeekend=0;double eTop=0,eSaldo=0,eVal=0,eValS=0,eDag=0,eIn=0;std::vector<double>eMaand; // funded: uitbetaald, stand aan het eind en overtredingen van de laatste start
 Uitslag draai(long t0,long eind,int tweede=0){fUit=fEind=0;fNieuws=fPauze=fWeekend=0;eTop=eSaldo=eVal=eValS=eDag=0;eMaand.clear();eIn=getal("saldo",10000);const bool eigen=o.count("prive")>0;const double maandgeld=getal("stortmaand");double eInleg=eIn;const bool dagpad=getal("dagpad")>0;int eM=-1;long fLaatst=t0;const bool funded=o.count("funded")>0;agendaWerkt=getal("agenda",1);
  const double acc=getal("saldo",10000),spreadM[2]={getal("spreadg",sim.spreadBp[0])*1e-4,getal("spreadb",sim.spreadBp[1])*1e-4};sim=Sim();sim.comBp[0]=getal("comg",sim.comBp[0]);sim.comBp[1]=getal("comb",sim.comBp[1]);for(int d=0;d<2;d++){sim.rente[0][d]*=getal("renteg",1);sim.rente[1][d]*=getal("renteb",1);}sim.slip=getal("slip",.00006);sim.sluitSlip=getal("sluitslip");sim.comUit=getal("comuit");sim.toeslag=getal("toeslag");sim.hef[0]=getal("hefg");sim.hef[1]=getal("hefb");sim.saldo=acc;sim.nu=t0;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,t0-3600,0,0,0,acc,0,0,0,'x'});
@@ -56,7 +56,7 @@ Uitslag draai(long t0,long eind,int tweede=0){fUit=fEind=0;fNieuws=fPauze=fWeeke
  // Eigen account: storten telt bij de inleg en het hoogste saldo, opnemen verkleint ze in verhouding. Hier los van de robot bijgehouden.
  auto boek=[&](double x){if(!eigen)return;const double f=x<0?1+x/sim.saldo:1,bij=std::max(0.,x),v=sim.saldo+sim.open();eIn+=x;eInleg=eInleg*f+bij;eSaldo=eSaldo*f+bij;eTop=eTop*(v+x)/v;if(x>0)eTop=std::max(eTop,v+x);};
  auto tik=[&](int m,double bid,double ask,long t,bool gat){
-  sim.nu=t;sim.q[m]={t,bid,ask};sim.stops(m,gat);
+  sim.nu=t;sim.q[m]={t,bid,ask};sim.stops(m,gat);sim.dwang();
   if(stort!=0&&t-t0>20*86400){boek(stort);sim.saldo+=stort;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,t+sim.klok,0,0,0,stort,0,0,0,'x'});nacht+=stort;stort=0;}
   if(t>=opnieuw){R->OnDeinit(3);delete R;R=nieuw();R->OnInit();opnieuw=t+(long)duur(kans)+1;net=true;} // een herstart weet niets meer uit het geheugen
   if(!eigenFilter){const long sd=(t+sim.klok)/86400;auto p=stand.find(sd);const int s=R->SNEL>0||o["filter"]=="goed"||p==stand.end()?1:p->second;R->vorm=s;R->filter=s==1?1:getal("uitvorm",.5);R->filterDag=sd;}
@@ -122,7 +122,7 @@ Uitslag draai(long t0,long eind,int tweede=0){fUit=fEind=0;fNieuws=fPauze=fWeeke
  if(sim.praat){for(auto&l:sim.log)printf("L;%s\n",l.c_str());printf("P;%s\n",sim.paneel.c_str());}
  if(getal("handel")>0){std::map<long,Deal>in;for(auto&d:sim.D){if(d.type>1)continue;if(d.entry==DEAL_ENTRY_IN){in[d.id]=d;continue;}auto&a=in[d.id];printf("T;%ld;%ld;%d;%d;%ld;%.3f;%.3f;%.2f;%ld;%.3f;%c;%.2f;%.3f\n",t0,d.id,(int)(a.magic%10),a.type?-1:1,a.t,a.price,a.sl,a.lots,d.t,d.price,d.reden,d.profit+d.swap+a.com,w.risico[d.id]);}
   for(auto&p:sim.P){auto&a=in[p.id];printf("T;%ld;%ld;%d;%d;%ld;%.3f;%.3f;%.2f;0;0;o;0;%.3f\n",t0,p.id,(int)(a.magic%10),a.type?-1:1,a.t,a.price,a.sl,a.lots,w.risico[p.id]);}}
- if(sim.hef[0]>0){margeTop=std::max(margeTop,sim.drukst);margeKrap+=sim.krap;margeNee|=sim.krap>0;if(sim.drukst>.8)margeVol=true;}
+ if(sim.hef[0]>0){margeTop=std::max(margeTop,sim.drukst);margeLaag=std::min(margeLaag,sim.niveau);margeDwang+=sim.gedwongen;margeKrap+=sim.krap;margeNee|=sim.krap>0;if(sim.drukst>.8)margeVol=true;}
  if(funded||eigen){fEind=(sim.saldo+sim.open())/acc*100-100;for(auto&d:sim.D)if(d.type<2&&d.m==0){auto p=std::lower_bound(nieuws.begin(),nieuws.end(),d.t-sim.klok-120);fNieuws+=p!=nieuws.end()&&*p<=d.t-sim.klok+120;}}
  delete R;delete R2;return u;}
 // Candles uit tikken (biedprijs), in servertijd.
@@ -163,5 +163,5 @@ int main(int c,char**v){
    if(t<e)w=draai(t,e);
    o=oud;printf("H;%d;%d;%.1f;%d;%.1f;%.2f;%.2f;%d\n",jaar,q,(u.t-d*86400)/86400.,welke,std::max(0L,e-t)/86400.,fUit/getal("saldo",10000)*100,fEind,w.res==-1);}
   margeStarts+=margeNee;margeDruk+=margeVol;n++;ok+=u.res==1;weg+=u.res==-1;laag=std::min(laag,u.laag);dag=std::min(dag,u.dag);trades+=u.n;printf("S;%d;%d;%ld;%d;%d;%.2f;%d;%.2f;%.2f;%.1f;%d;%d\n",jaar,q,d,u.res,u.fase,(u.t-d*86400)/86400.,u.n,u.laag,u.dag,u.gat,u.diep,welke);if(o.count("prive")){printf("E;%d;%d;%ld;%.4f;%.2f;%.2f;%.2f;%.2f;%d;%d;%.4f;%.4f\nN;%d;%d",jaar,q,d,fEind/100+1,eVal,eValS,u.laag,eDag,u.res==-1,u.n,eSaldo/getal("saldo",10000),eIn/getal("saldo",10000),jaar,q);for(double x:eMaand)printf(";%.4f",x/getal("saldo",10000));printf("\n");}else if(funded)printf("F;%d;%d;%d;%.1f;%.2f;%.2f;%ld;%ld;%ld\n",jaar,q,u.res==-1,(u.t-d*86400)/86400.,fUit/getal("saldo",10000)*100,fEind,fNieuws,fPauze,fWeekend);}
- if(getal("hefg")>0)printf("M;%d;%.0f;%ld;%ld;%ld\n",jaar,margeTop*100,margeKrap,margeStarts,margeDruk);
+ if(getal("hefg")>0)printf("M;%d;%.0f;%ld;%ld;%ld;%.0f;%ld\n",jaar,margeTop*100,margeKrap,margeStarts,margeDruk,margeLaag*100,margeDwang);
  printf("J;%d;%d;%d;%d;%.1f;%.2f;%.2f;%d;%d;%d;%ld;%ld\n",jaar,n,ok,weg,(double)trades/n,laag,dag,fouten,dubbel,eersteKwijt,adviezen,vulling);return fouten>0;}

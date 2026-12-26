@@ -22,7 +22,7 @@ const string NAAM[3]={"goudtrend","Azie","bitcointrend"};
 const int UREN[3]={48,0,96},EENHEDEN[3]={4,1,3};
 const double GEWICHT[3]={0.875,1.0,0.625}; // risico per trade in % van het saldo, voor rem en filter, daarna hoogstens 0,90
 const double KLEINER=0.48,UITBUFFER=1.03; // tactiek 1.0 op de funded rekening: dezelfde drie, 0,42 / 0,48 / 0,30%
-const double PRIVE[3]={0.875,0,0.9}; // eigen account (ronde 144): zonder Azie, keer de inzetfactor van Basis()
+const double PRIVE[3]={0.875,0,0.9}; const string KWART="TVW-Plus kwartier"; // eigen account (ronde 144): zonder Azie, keer de inzetfactor van Basis(). KWART: het laatste kwartier met de controle op het open risico, zodat een herstart die niet overslaat
 //+++ ZUIVER: rekenwerk zonder MT5. Tijden zijn servertijd (New York + 7 uur) in seconden, dagen en uren van het Azie-deel zijn UTC.
 struct Kaars{long t;double o,h,l,c,s;}; // s = spread in prijs
 struct Markt{Kaars H[],M[];}; // gesloten uur- en kwartiercandles
@@ -390,6 +390,8 @@ void Open(const int deel,const int d,const MqlTick &q,double stop,double doel,co
   const double lots=NormalizeDouble(MathMin(n*stap,SymbolInfoDouble(s,SYMBOL_VOLUME_MAX)),8);if(n<1||lots<SymbolInfoDouble(s,SYMBOL_VOLUME_MIN)-1e-9)return;
   const string tekst=wat+": "+(d>0?"koop ":"verkoop ")+Getal(lots)+" "+s+" op "+Getal(prijs,cijfers)+", stop "+Getal(stop,cijfers)+", risico "+Getal(lots/stap*per/AccountInfoDouble(ACCOUNT_BALANCE)*100)+"%";
   if(waarom!=""){Print("TVW-Plus (alleen meekijken): ",tekst);gedaan[deel]=K[m].uur;return;}
+  double marge=0;if(Prive()&&OrderCalcMargin(d>0?ORDER_TYPE_BUY:ORDER_TYPE_SELL,s,lots,prijs,marge)&&marge>AccountInfoDouble(ACCOUNT_MARGIN_FREE)){ // past niet bij de hefboom van deze broker: niet versturen
+    mis++;fout[deel]++;pauze[m]=nu+Straks();Print("TVW-Plus: te weinig vrije marge voor ",tekst);return;}
   Klaarzetten(deel,m);
   if(Gelukt(d>0?trade.Buy(lots,s,prijs,stop,doel,"TVW+ "+wat):trade.Sell(lots,s,prijs,stop,doel,"TVW+ "+wat),tekst)){gedaan[deel]=K[m].uur;pauze[m]=nu+2;Meld(tekst);Lees(nu);}else{fout[deel]++;pauze[m]=nu+Straks();}}
 // Goudtrend en bitcointrend: koop als de koers het hoogste punt van N uur raakt, en bij elke ATR48 boven de hoogste instap een eenheid erbij.
@@ -455,7 +457,7 @@ void Ronde(){
   if(waarom==""){
     if(dicht>0)for(int i=0;i<ArraySize(T);i++)if(T[i].open)Sluit(i,dicht,dicht==9?"verliesgrens":"doel gehaald");
     if(dicht==0&&Funded())for(int i=0;i<ArraySize(T);i++)if(T[i].open&&MoetDicht(T[i].deel/2,nu)!="")Sluit(i,T[i].deel,MoetDicht(T[i].deel/2,nu));
-    if(dicht==0){if(nu/900!=kwartier){kwartier=nu/900;Plafond();}Beheer();}}
+    if(dicht==0){if(nu/900!=kwartier){kwartier=nu/900;if(Prive())GlobalVariableSet(KWART,(double)kwartier);Plafond();}Beheer();}}
   if(dicht==0&&stadium==LOOPT&&compleet&&!vreemd&&(vorm>=0||nu-begin>600)){Trend(0,nu);if(!Prive())Azie(nu);Trend(2,nu);}
   if(dicht==0&&stadium==VULT&&compleet&&!vreemd)Vul(nu);
   Paneel(nu);}
@@ -492,6 +494,6 @@ int OnInit(){
   if(Funded()&&(Echt()||DemoRekening>0||TelVanaf>0)){Print("TVW-Plus: bij FundedRekening blijven DemoRekening, ChallengeRekening en TelVanaf leeg (0)");return INIT_PARAMETERS_INCORRECT;}
   K[0].naam=Zoek(GoudNaam,"XAUUSD");K[1].naam=Zoek(BitcoinNaam,"BTCUSD");K[0].uur=0;K[1].uur=0;
   if(K[0].naam==""||K[1].naam==""){Print("TVW-Plus: ",K[0].naam==""?"goud":"bitcoin"," niet gevonden bij deze broker. Vul de naam zelf in.");return INIT_PARAMETERS_INCORRECT;}
-  begin=(long)TimeTradeServer();kwartier=begin/900;if(!EventSetTimer(1))return INIT_FAILED;
+  begin=(long)TimeTradeServer();kwartier=Prive()&&GlobalVariableCheck(KWART)?(long)GlobalVariableGet(KWART):begin/900;if(!EventSetTimer(1))return INIT_FAILED;
   Print("TVW-Plus 1.40: goud = ",K[0].naam,", bitcoin = ",K[1].naam);return INIT_SUCCEEDED;}
 void OnDeinit(const int reden){EventKillTimer();Comment("");} void OnTick(){Ronde();} void OnTimer(){Ronde();}
