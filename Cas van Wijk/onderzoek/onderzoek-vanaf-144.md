@@ -400,7 +400,23 @@ Twee dingen volgen hieruit. (1) Op het echte koersverloop van 2018–2026 bleef 
 
 **Vervolg E, vastgelegd vóór de uitkomst: hoeveel glijdt een stop op goud echt?** De winst hangt sterk af van het glijden, dus is 0,6 bp eerlijk? Eigen account op echte goudtikken (bied en laat, 2023–2026) naast candles uit dezelfde tikken: zes starts per jaar, hele lots op 10.000 dollar, hefboom 1:20 en 1:2. Op tikken sluit een stop op de eerste koers die er echt was. Gemeten: het verschil per gesloten trade in bp (gemiddeld, slechtste 5%, slechtste) en de eindstand. Geen keuze, alleen meten. Is het gemiddelde glijden op tikken hoger dan 1,2 bp (dubbel), dan moeten de cijfers voor Cas naar beneden. Bitcoin: geen tikken, dus dat blijft een vraag voor de demo.
 
-**Vaste tests na de wijzigingen in de proefbank van ronde 147:** `alles` 78 goed, 0 fout, elke regel gelijk aan ronde 146.
+**Uitkomst E: 0,6 bp is eerlijk, de cijfers blijven staan.** 24 starts, waarvan een zonder koersen (na mei 2026 zijn er geen tikken), dus 23 tellen mee.
+
+| Eigen account, 10.000 dollar, hele lots, 1:20 en 1:2 | Op echte tikken | Op candles uit dezelfde tikken |
+|---|---|---|
+| Starts in 2023 | +163% | +127% |
+| Starts in 2024 | +73% | +71% |
+| Starts in 2025 (loopt tot en met mei 2026) | +86% | +97% |
+| Starts in 2026 (5 maanden) | −1% | −2% |
+| Samengesteld over 23 starts | +64,8% | +59,4% |
+| Diepst onder de inleg | −9,4% | −9,5% |
+
+- **Stops op goud:** op tikken gemiddeld 0,53 bp slechter dan het stopniveau (2.133 stops, met dezelfde trade in overlappende starts dubbel), middelste 0,27, slechtste 5% 4,1, slechtste 21,8 bp. De eis was hoogstens 1,2. De test rekent 0,6. Deze tikken-run rekende die 0,6 er nog bovenop en kwam toch niet lager uit.
+- **Elke stop een keer geteld** (727 stops, eerste biedkoers op of onder de stop): gemiddeld 0,76 bp zonder vertraging, 0,51 na 0,2 seconde en 0,43 na 1 seconde. Een order die later aankomt krijgt dus gemiddeld geen slechtere prijs, wel vaker een uitschieter (boven 5 bp: 1,7 / 2,6 / 6,1%).
+- **Instappen** op goud: gemiddeld 0,56 bp boven het niveau (0,80 na 1 seconde). Van 186 instappen was het moment op de tikken niet terug te vinden; die tellen niet mee.
+- **Niet gemeten:** de broker zelf. Dit zijn koersen van een bank-aanbieder, geen echte sluitingen bij Vantage. Bitcoin heeft geen tikken. Daarom de meter in de robot, zie ronde 148.
+
+**Vaste tests na de wijzigingen in de proefbank van ronde 147:** `alles` 78 goed, 0 fout, en `oud` 4 goed, 0 fout, elke regel gelijk aan ronde 146.
 
 ## Ronde 148: een langzame trend als poort voor Eigen account
 
@@ -408,8 +424,27 @@ Twee dingen volgen hieruit. (1) Op het echte koersverloop van 2018–2026 bleef 
 
 **Vastgelegd vóór de uitkomsten.**
 
-- **Poort,** elke serverdag per markt berekend uit dagslotkoersen tot en met gisteren: *J* = het slot staat hoger dan 365 dagen eerder; *G* = het slot staat boven het gemiddelde van de laatste 200 slotkoersen. Goud uit onze eigen koersen, bitcoin van vóór 2018 uit de dagkoersen van Coin Metrics. Een dichte poort raakt alleen nieuwe trades; wat open staat loopt gewoon door met zijn stop.
+- **Poort,** elke serverdag per markt berekend uit dagslotkoersen tot en met gisteren: *J* = het slot staat hoger dan 365 dagen eerder; *G* = het slot staat boven het gemiddelde van de laatste 200 slotkoersen. Goud uit onze eigen koersen, bitcoin van vóór 2023 uit de slotkoersen van Kraken sinds 2013 (ronde 124). Een dichte poort raakt alleen nieuwe trades; wat open staat loopt gewoon door met zijn stop.
 - **Zeven versies:** V1 = J, dicht is geen nieuwe trades. V2 = J, dicht is half risico. V3 = G, geen nieuwe trades. V4 = G, half risico. V5 = beide open vol, één open half, geen open niets. V6 = V1 alleen op goud. V7 = V3 alleen op goud.
 - **Kiezen op 15 jaar:** goud 2008–2012 en goud 2013–2017 (elk 60 starts, klok 0 en 30, zonder filter) en goud met bitcoin 2018–2022 (120 starts, vier klokken). Zonder lots, zonder margegrens. Eis: de samengestelde eindstand is in alle drie de blokken minstens gelijk aan nu en in minstens twee hoger; de buren (J met 270 en 450 dagen, G met 150 en 250) zijn over de drie blokken samen ook beter dan nu. Bij meer dan één: de hoogste gemiddelde groei over de drie blokken.
 - **Eén controle op 2023–2026** (96 starts): de eindstand minstens gelijk aan nu, en het zwakste startjaar niet meer dan 1 punt lager. Daarna met hele lots op 10.000 dollar bij Europa en Vantage: ook daar niet lager. Gehaald: dan leg ik Cas voor om hem in te bouwen. Niet gehaald: niets.
 - *Verwachting vooraf:* de poort helpt in 2011–2014, maar mist het begin van een nieuwe stijging (goud eind 2018 en eind 2022, bitcoin januari 2023). Dat laatste kan hem de kop kosten.
+
+**Uitkomst: alle zeven versies afgewezen, geen controle gedaan.** Samengestelde eindstand na een jaar:
+
+| Versie | Goud 2008–2012 | Goud 2013–2017 | Goud en bitcoin 2018–2022 | Groei, drie blokken |
+|---|---|---|---|---|
+| **Nu, zonder poort** | **+13,2%** | **−1,7%** | +34,5% | 0,1342 |
+| V1 jaar terug, dicht | +8,6% | −2,9% | +33,6% | 0,1144 |
+| V2 jaar terug, half | +12,4% | −2,3% | +39,9% | 0,1432 |
+| V3 200 dagen, dicht | +11,1% | −3,0% | +17,6% | 0,0792 |
+| V4 200 dagen, half | +13,1% | −2,7% | +33,2% | 0,1275 |
+| V5 beide | +12,3% | −3,7% | +35,5% | 0,1275 |
+| V6 jaar terug, alleen goud | +8,6% | −2,9% | +43,4% | 0,1379 |
+| V7 200 dagen, alleen goud | +11,1% | −3,0% | +36,8% | 0,1295 |
+
+In beide goudblokken is elke poort slechter dan geen poort. De slechtste jaren worden iets zachter (2013 van −6 naar −2%, 2014 van −7 naar −2%), maar de poort mist het herstel erna (2009, 2015 en 2016). De vloer van 90% doet dat werk al: een slecht jaar kost hoogstens 10%, en de zeldzame goede stukken betalen alles. Buren zijn niet meer gedraaid, want geen versie haalde de eerste eis. Niet nog eens proberen, ook niet met een andere lengte.
+
+**Narekenen:** `poort.py <uitmap> <kraken M15-csv> <btc 1H.bin> <goud 0H.bin …>` en daarna `sim starten … prive=5001 poort=<bestand>`.
+
+**TVW-Plus 1.41: een meter voor de stops, zelfde trades.** De tikken zeggen dat het glijden klopt, maar niet wat de broker van Cas doet, en daar hangt de winst aan (ronde 147). De robot leest nu bij elke trade die op de stop dichtging het verschil tussen de stop en de sluitprijs uit de geschiedenis van MT5 (`DEAL_REASON_SL`, `DEAL_SL`, `DEAL_PRICE`). In beeld: aantal, gemiddelde in dollar en wat de test rekent (0,006% van de koers), per markt. Vanaf 10 stops en gemiddeld meer dan 0,02% (2 bp) staat er TE VEEL. In het bericht naar de telefoon staat het per trade. Er is geen invloed op de handel. Getest met `sim stopmeter`: long, short, doel, eigen sluiting en trades van iets anders.
