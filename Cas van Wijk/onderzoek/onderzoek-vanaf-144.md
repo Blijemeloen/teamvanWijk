@@ -89,3 +89,22 @@ Gekozen volgens de regel: **Z met vloer T en K 1** (hoogste, en niet lager dan h
 
 **Eis gehaald** (val hoogstens 10%, dubbel glijden hoogstens 11%, elk startjaar gemiddeld winst). Kanttekeningen: 2026 is bijna nul; vanaf de hoogste stand mét open winst is de val 15%; en de goudtrend en het bitcoindeel zijn in eerdere rondes mede op 2023–2026 gekozen, dus dit is geen schone, nooit geziene periode.
 
+**Uitkomst: zoals het echt is** (Z, vloer T, K 1; hele lots bij de prijs van nu, FTMO-kosten; gemiddeld na een jaar, diepste val vanaf het hoogste saldo)
+
+| Rekening | 2018–2022 | 2023–2026 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| zonder lots | +17,8%, −10,0% | +36,3%, −9,9% | +60,7% | +38,6% | +45,0% | +1,0% |
+| 1.000 dollar | +11,6%, −7,0% | +8,0%, −8,3% | +17,5% | +4,3% | +1,9% | +8,2% |
+| 2.500 dollar | +21,7%, −8,2% | +16,9%, −9,3% | +61,0% | +13,0% | −1,8% | −4,5% |
+| 5.000 dollar | +17,1%, −9,1% | +16,5%, −9,7% | +53,5% | +14,4% | +3,1% | −5,0% |
+| **10.000 dollar** | +18,2%, −9,5% | +29,3%, −9,8% | +50,9% | +28,0% | +40,4% | −2,0% |
+| 10.000, hefboom 1:20 goud en 1:2 bitcoin | +18,2%, −9,5% | +29,2%, −9,8% | +51,4% | +27,8% | +39,7% | −2,0% |
+| zonder lots, dicht in weekend en rond nieuws | +17,8%, −9,9% | +29,5%, −9,9% | +58,9% | +35,4% | +26,4% | −2,7% |
+
+Drie jaar achter elkaar, 10.000 dollar met hele lots: starts in 2018–2019 gemiddeld +86% (1,7% per maand, slechtste +7%), starts in 2023 +173% (2,8% per maand, slechtste +33%). Onder 10.000 dollar slaat hij te veel trades over, want het kleinste lot is dan te groot. De hefboom van een Europese broker is genoeg.
+
+**Vervolg A3, vastgelegd vóór de uitkomst**
+- *S, begonnen op een slecht moment:* starts op 1 januari en 2 juli van 2021 en 2022, doorgerekend tot 1 december 2026 (met het hoogste saldo van vóór 2023 als vloer), zonder lots en met lots op 10.000 dollar, vier klokken. Alleen ter informatie.
+- *M, een tussenvorm:* vloer = het hoogste van 90% van de inleg en p maal het hoogste saldo, p 0,70 / 0,80 / 0,85, K 0,5 / 1. Nooit meer dan 10% van de inleg kwijt, maar van de winst mag meer terug. Kiezen op 2018–2022: hoogste gemiddelde *samengestelde* groei (gemiddelde van de logaritme van de eindstand). Eén controle op 2023–2026: nooit meer dan 10% onder de inleg (dubbel glijden 11%) en meer samengestelde groei dan Z met vloer T. Lukt het in één van beide periodes niet, dan blijft Z met vloer T het advies.
+- *Kosten eigen broker* (spread uit de MT5-export: goud 0,3 bp, bitcoin 2 bp; dat is het laagste per kaars, dus te gunstig): alleen ter informatie, net als vloer I met hele lots op 10.000 dollar.
+
