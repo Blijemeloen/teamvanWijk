@@ -261,3 +261,22 @@ Alle eisen gehaald: 0 kwijt, 8% onder de start niet vaker (0 en 1,4%, nu 0 en 1,
 Overal 0 kwijt; slechtste dag −4,3 tot −4,5% (nu −3,0 tot −3,1%). **Oordeel: haalt de vooraf gestelde eisen, maar is niet sterk genoeg om aan te raden.** Bij dubbel glijden is de winst op 2023–2026 weg en wordt er minder uitbetaald. Het zwakste jaar is op deze twee klokken in alle drie de proeven lager; op vier klokken was het gelijk. Daar staat een ruim zwaardere slechtste dag tegenover. Niet gebouwd; robot en kantoor houden de grootte van nu.
 
 **TVW-Plus 1.30** (ja van Cas: "Zet het ook zo in de losse robot"): `Rem()` geeft 1 in fase 2 van de challenge, nieuwe instelling `RemInFase2` (true = zoals 1.20). Vergeleken met 1.20, starts in 2019 en 2025: met `RemInFase2=true` 2.062 en 905 trades precies gelijk, funded 6.307 en 4.907 trades precies gelijk. Vaste proeven 55 en 4 goed, 0 fout. MetaEditor 0 fouten.
+
+## Ronde 139: Funded houden, het risico anders verdelen over goudtrend, Azië en bitcoin (Claude, 26 december 2026)
+
+**Vraag van Cas:** "Ga veder met verbeteren."
+
+**Waarom dit.** Funded heeft geen haast, maar gebruikt nog de verdeling die voor een snelle challenge is gemaakt. Voor de challenge is weglaten van Azië slechter (ronde 133), voor funded is het nooit gemeten. In een proef met funded verloor Azië in 2019 en won het in 2025. Azië heeft een krappe stop en dus veel lots, en betaalt daardoor per risico de meeste kosten. In ronde 138 ging de verbetering juist bij hogere kosten verloren; daarom tellen dubbele kosten nu meteen mee.
+
+**Plan, vastgelegd vóór de uitkomst.** Robot 1.30, funded, een jaar per start, 31 starts per jaar en klok, vier Azië-klokken. Risico per trade voor rem en filter, in % (nu goudtrend 0,42, Azië 0,48, bitcoin 0,30):
+
+| Naam | Goudtrend | Azië | Bitcoin |
+|---|---|---|---|
+| a0 | 0,42 | 0 | 0,30 |
+| a5 | 0,42 | 0,24 | 0,30 |
+| a0t | 0,525 | 0 | 0,375 |
+| a5t | 0,525 | 0,24 | 0,375 |
+| t | 0,525 | 0,48 | 0,375 |
+| b | 0,42 | 0,48 | 0,42 |
+
+Dezelfde versies en die van nu ook met dubbel glijden (klok 0 en 45). *Overnemen alleen als* op 2018–2022 én 2023–2026: 0 rekeningen kwijt, 8% onder de start hoogstens 1 punt vaker, opbrengst minstens 10% hoger, slechtste dag niet onder −3,5%, zwakste jaar van 2023–2026 niet lager, en bij dubbel glijden in beide perioden meer opbrengst én meer uitbetaald dan nu. Kiezen op 2018–2022 (hoogste opbrengst binnen de eisen), daarna één blik op 2023–2026 met de gekozen versie en de versies ernaast.
