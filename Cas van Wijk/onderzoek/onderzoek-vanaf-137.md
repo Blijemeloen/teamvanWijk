@@ -376,5 +376,27 @@ Ook op 2008–2017 raakte Funded houden in geen van de 620 starts de rekening kw
 | 1,75 keer | 0,735% | 0,5% | 18,7% | −10,0% | −3,8% | 0,80% | 0,47/1,84/1,54/0,16/0,02 |
 | 2,08 keer | 0,875% | 5,2% | 37,3% | −10,0% | −4,4% | 0,68% | 0,48/1,30/1,45/0,17/0,02 |
 
-**Gekozen: 1,5 keer.** Nog groter brengt in moeilijke jaren minder op, omdat de rem dan vaker en langer aan staat. Nu één blik op 2023–2026, met 1,25 en 1,75 als buren en 2,08 voor de tabel.
+**Gekozen: 1,5 keer.** Nog groter brengt in moeilijke jaren minder op. Nu één blik op 2023–2026, met 1,25 en 1,75 als buren en 2,08 voor de tabel.
+
+**Uitkomst op 2023–2026: afgewezen. Groter handelen levert niets op.** Vier klokken, 496 dezelfde starts, 0 rekeningen kwijt bij alle maten:
+
+| Grootte | 8% onder de start | Diepste stand | Slechtste dag | Per maand | 2023/24/25/26 |
+|---|---|---|---|---|---|
+| nu | 1,6% | −8,6% | −3,0% | 1,96% | 2,13/1,72/2,79/0,89 |
+| 1,25 keer | 2,0% | −8,9% | −3,2% | 1,91% | 2,24/1,80/2,53/0,73 |
+| **1,5 keer (gekozen)** | 7,9% | −9,4% | −3,7% | **1,98%** | 2,29/1,69/2,65/0,97 |
+| 1,75 keer | 4,8% | −9,1% | −3,9% | 2,12% | 2,13/2,40/2,74/0,84 |
+| 2,08 keer | 17,9% | −9,2% | −4,1% | 2,02% | 2,15/2,01/2,76/0,80 |
+
+Eis was minstens 20% meer, het is 1%. De proeven met dubbel glijden en de lots van nu zijn daarom niet meer gedraaid.
+
+**Waarom niet (nagekeken op 12 starts, klok 0, 2024 en 2025, nu tegen 2,08 keer).** Het echte risico per trade wordt maar 1,4 tot 1,7 keer zo groot: 2% per idee, het dagplafond en de rem houden de rest tegen. En per eenheid risico verdient goud minder (0,48 → 0,38R in 2025, 0,19 → 0,13R in 2024). **Meer risico is dus niet de weg naar 3 tot 4% per maand binnen de regels van FTMO.** Daarvoor moeten de trades zelf beter worden, en dat is in 140 rondes niet gelukt.
+
+**Challenge, meteen nagekeken: helpt een dagplafond daar?** Nee. Van alle starts met H8 raakte 0,2% (2018–2022, 7 van 3.660) en 0% (2023–2026, van 2.928) ooit de daggrens van 5%; 10,6 en 10,0% raakte een rekening kwijt aan de totale grens van 10%. Niet verder getest.
+
+**Narekenen:** `gewf=0.63/0.72/0.45 dagruim=4` (1,5 keer) bij `sim starten … funded=5001`.
+
+**Nagelezen bij FTMO (26 december 2026).** (1) Samen hoogstens 400.000 dollar per persoon of tactiek over alle rekeningen, zonder grens aan het aantal rekeningen (ftmo.com/en/faq/how-many-accounts-can-i-have, bijgewerkt 15 december 2026). Dezelfde handel op meerdere rekeningen noemt FTMO alleen een probleem boven die grens. (2) Reviewsites noemen een 2-Step "Aggressive" met dubbele verliesgrenzen (20% en 10%). Op de eigen 2-Step-pagina (bijgewerkt 23 december 2026) staat die niet, dus er is niets mee gerekend.
+
+**Wat dat betekent voor het doel.** In procenten blijft Funded houden op ongeveer 2% per maand. In geld is 3 tot 4% van 10.000 dollar (300 tot 400 dollar) hetzelfde als ongeveer 2% van 15.000 tot 20.000 dollar. Een rekening van 25.000 dollar (challenge 250 euro in plaats van 89) zou bij 2% ongeveer 500 dollar per maand geven, vóór de verdeling. Cas begint bij 10.000; groter is een keuze voor na het slagen.
 
