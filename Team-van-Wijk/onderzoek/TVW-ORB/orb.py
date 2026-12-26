@@ -21,7 +21,7 @@ def indicators(x):
         c=b.c.resample(str(n)+'h',closed='right',label='right').last().dropna()
         b['trend'+str(n)]=(c-c.ewm(span=50,min_periods=50,adjust=False).mean()).reindex(b.index,method='ffill')
     return b
-def run(extra):
+def run(extra,standard=False):
     x=load();b=indicators(x)
     o,h,l,c=x[['o','h','l','c']].to_numpy().T
     sp=x.sp.clip(lower=8).to_numpy()*.016
@@ -70,8 +70,8 @@ def run(extra):
                 if mode=='trail':stop=d*max(stop*d,good*d-r)
                 if mode=='half' and part==1:part=.5;real=.5*r
     for date in pd.date_range('2023-01-03','2026-12-18',freq='B'):
-        for name,offset,s in starts(date.date(),[0] if extra else [-30,0,30]):
-            end=s+14400
+        for name,offset,s in starts(date.date(),[0] if extra or standard else [-30,0,30]):
+            end=s+({'Tokyo':480,'London':510,'NY':540,'NYSE':390}[name]*60 if standard else 14400)
             f,g=bars.get(s+900),bars.get(s+1800)
             if not f or not g:counts['missing']+=1;continue
             hi=max(f.h,g.h);lo=min(f.l,g.l);w=hi-lo
@@ -105,6 +105,9 @@ def run(extra):
                         add('R1',r,'second');second=True
                     continue
                 first=False;firstdir=d;inside=False
+                if standard:
+                    if sp[i]<=.15*r:add('R1',r,'standard')
+                    continue
                 if not extra:
                     for label,dist in targets(r,w,y.atr).items():add(label,dist,'base')
                     continue
@@ -126,8 +129,8 @@ def run(extra):
                         j=ix[v];ee=(o[j]+(sp[j] if d>0 else 0))*(1+d*.00006)
                         add('R2',2*d*(ee-sl),'retest',j);break
             if first is None:counts['noBreak']+=1
-    src='extras' if extra else 'base'
+    src='standard' if standard else 'extras' if extra else 'base'
     pd.DataFrame(rows).to_csv('local-'+src+'.csv',index=False)
     if events:pd.DataFrame(events).to_csv('local-events.csv',index=False)
     print(src,counts)
-if __name__=='__main__':run(sys.argv[1]=='extras')
+if __name__=='__main__':run(sys.argv[1]=='extras',sys.argv[1]=='standard')

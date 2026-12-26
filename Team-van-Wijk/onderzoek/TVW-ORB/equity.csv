@@ -1,0 +1,9 @@
+session,projected5,trades,skip,net,ddBound,gapTrades
+London,False,934,72,-1324.38,14.912,23
+London,True,164,842,-438.92,4.997,8
+NY,False,802,164,-1003.22,12.715,112
+NY,True,169,797,-328.32,4.9,32
+NYSE,False,680,213,-422.02,8.273,350
+NYSE,True,209,684,-192.51,4.99,133
+Tokyo,False,851,153,-1949.74,19.962,2
+Tokyo,True,80,924,-433.78,4.89,0
