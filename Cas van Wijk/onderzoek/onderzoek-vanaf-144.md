@@ -335,3 +335,16 @@ Overal hoogstens 9,7% onder de inleg en 29,5% onder het hoogste saldo. Bij Vanta
 - **Keuze op 2018–2022:** het aantal uren onder de grens bij S1 moet minstens halveren, en de eindstand (samengesteld) minstens 95% van die van nu zijn, in 2018–2019 en 2020–2022 apart. Daarvan de versie met de minste uren onder de grens. **Eén controle op 2023–2026** met dezelfde twee eisen. Gehaald: dan komt hij in TVW-Plus (alleen Eigen account). Kost het meer dan 5%, dan is het een keuze voor Cas en bouw ik niets.
 - **C. Eigen account op koersen die er nog nooit voor gebruikt zijn: goud 2008–2017** (alleen goud, bitcoin bestond niet of nauwelijks, zonder filter, twee klokken, zes starts per jaar). Eis: nooit meer dan 10,5% onder de inleg, ook in 2008 en 2013. Het gemiddelde resultaat staat erbij, wat het ook is.
 - **D. Challenge halen met alles dicht in het weekend** (vrijdag 22.30 uur tot maandag; buur: alleen goud dicht), beide fases binnen 180 dagen, hoogstens drie challenges, vier klokken. In ronde 107 kostte dat bij 1.3 niets (49% en 49% binnen 90 dagen), en het haalt de weekendgaten weg. Eis op 2018–2022: minstens 2 punten meer geslaagd dan nu; dan één controle op 2023–2026 met minstens gelijk en geen jaar meer dan 2 punten lager. Zo niet, dan blijft Challenge halen zoals hij is.
+
+**Uitkomst A en B op 2018–2022** (120 starts, samengesteld na een jaar; "onder de grens" = deel van de uren met open trades waarin het vermogen na de schok onder 90% van de inleg komt):
+
+| Versie | Eindstand (2018–2019 / 2020–2022) | Onder de grens bij S1 / S2 / S3 | Uren bij S1 | Diepst bij S1 / S2 / S3 | Vrijdag 23 uur, S1 |
+|---|---|---|---|---|---|
+| Nu | +34,5% (+99,8 / +3,2) | 18,1 / 24,2 / 20,6% | 83.628 | −89 / −85 / −146% | 17,2%, diepst −53% |
+| Z1 | +35,4% (+105,1 / +2,7) | 8,5 / 21,4 / 16,2% | 39.626 | −19 / −59 / −80% | 9,3%, −11% |
+| Z2 | +33,5% (+94,2 / +4,0) | 17,6 / 23,7 / 20,0% | 81.645 | −87 / −87 / −146% | 16,8%, −53% |
+| Z3 | +38,2% (+114,6 / +3,1) | 14,1 / 23,9 / 20,6% | 65.402 | −63 / −54 / −92% | 14,2%, −37% |
+| Z4 | +38,3% (+114,8 / +3,2) | 13,4 / 23,9 / 20,4% | 62.248 | −61 / −54 / −92% | 10,8%, −35% |
+| **Z5** | **+34,7% (+102,7 / +2,5)** | **8,0 / 21,5 / 16,3%** | **37.088** | **−18 / −59 / −80%** | **1,7%, −10%** |
+
+Het gevaar is dus echt: zoals 1.40 nu is, kan een sprong die goud (niet als gat, wel binnen een kwartier) al had je ver onder de 10% brengen. Er stond tot 17,6 keer het vermogen aan goud open. Z1 en Z5 halen de eisen, Z5 heeft de minste uren. **Vastgelegd vóór de controle: Z5 krijgt de ene controle op 2023–2026.**
