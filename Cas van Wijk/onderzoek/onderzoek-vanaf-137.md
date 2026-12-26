@@ -429,6 +429,15 @@ Eis was minstens 20% meer, het is 1%. De proeven met dubbel glijden en de lots v
 
 **Vervolg, vastgelegd vóór de uitkomst (ter informatie, geen nieuwe tactiek):** H3 op 25.000 dollar vanaf het begin (`saldo=25000`), met 267 dollar (250 euro) per challenge en verder dezelfde regels, om te laten zien wat de rekeninggrootte in geld doet. Cas begint op 10.000; dat verandert hierdoor niet.
 
+**Uitkomst van het vervolg** (netto dollars na een jaar, zelfde starts)
+
+| Rekening | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 (9 mnd) |
+|---|---|---|---|---|---|---|---|---|---|
+| 10.000 | −200 | +451 | +374 | −428 | −418 | +1.341 | +493 | +1.279 | −135 |
+| 25.000 | −445 | +1.389 | +1.226 | −876 | −848 | +3.354 | +2.355 | +3.910 | −328 |
+
+Op 25.000 dollar is de winst ongeveer drie keer zo groot (2023–2025 gemiddeld +3.206, winst in 81% van de starts), en het verlies in slechte jaren ongeveer twee keer zo groot. Slagen is gelijk (55 / 97 / 88% tegen 56 / 98 / 95%). Geen funded rekening verloren. Dit steunt het bestaande advies: beginnen op 10.000 en pas na een uitbetaling een challenge van 25.000 kopen.
+
 ## Ronde 143: Funded houden staat te lang stil na verlies (Claude, 26 december 2026)
 
 **Wat ik zag (bij het bouwen van ronde 142, op de bestaande uitkomsten van Funded houden).** Van de starts van een jaar kreeg een deel helemaal niets uitbetaald: 2018 54%, 2019 5%, 2020 6%, 2021 83%, 2022 98%, 2023 3%, 2024 15%, 2025 6%, 2026 16% (257 dagen). "2% per maand" komt dus in stukken, niet elke maand.
@@ -470,3 +479,21 @@ Tegelijk, ter informatie: de versie van nu op 25.000 dollar.
 **M blijft binnen beide grenzen en brengt het meeste op, dus M gaat door.** De winst komt uit 2019 en 2020; 2018 en 2021 zijn iets lager. Funded blijft in slechte jaren stilstaan, ook met M.
 **Eén controle, vastgelegd vóór 2023–2026:** M naast nu op 2023–2026 met de eisen hierboven. Buren: kleinste lot vanaf 0,30 en 0,40. Dubbel glijden: `slip=0.00012 sluitslip=0.0002`, voor nu en M. Alles op beide perioden en vier klokken.
 
+**Uitkomst van de controle op 2023–2026** (vier klokken, 496 dezelfde starts, lots van nu)
+
+| Versie | Kwijt | 8% onder de start | Diepste stand | Per maand | 2023/24/25/26 | Jaar zonder uitbetaling | Per jaar zonder uitbetaling |
+|---|---|---|---|---|---|---|---|
+| nu | 0% | 0,4% | −8,1% | 1,90% | 2,20/1,59/2,62/0,88 | 11% | 2/14/7/20% |
+| M | 0% | 1,8% | −8,6% | 2,11% | 2,07/2,00/3,19/**0,81** | **15%** | 10/16/5/30% |
+| nu op 25.000 dollar | 0% | 0% | −7,4% | 2,01% | 2,26/1,84/2,66/1,00 | 11% | 2/8/3/30% |
+
+**M is afgewezen: twee vooraf gezette eisen niet gehaald.** Gemiddeld 11% meer en geen rekening kwijt, maar het zwakste jaar (2026) wordt lager en een jaar zonder uitbetaling komt vaker voor (15 tegen 11%). Dat laatste was juist wat deze ronde moest oplossen. Buren en dubbel glijden zijn daarom niet meer gedraaid. Funded houden blijft zoals hij is.
+
+**Wat het in geld is zodra je funded bent** (gemiddeld per maand over een vol jaar, 80% van de uitbetaling, na 15 dollar VPS; 2026: 257 dagen)
+
+| Rekening | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|---|
+| 10.000 | 15 | 83 | 108 | −8 | −14 | 153 | 104 | 192 | 54 |
+| 25.000 | 41 | 286 | 312 | 2 | −15 | 419 | 332 | 505 | 178 |
+
+**Les:** Funded houden staat in jaren zonder trend stil (2018, 2021, 2022). Dat ligt aan de markt en niet aan de rem of het kleinste lot. Een grotere rekening geeft meer geld zonder meer kans op verlies van de rekening; meer risico op dezelfde rekening doet dat niet (zie ook ronde 141).
