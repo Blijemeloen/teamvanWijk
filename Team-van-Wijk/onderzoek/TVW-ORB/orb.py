@@ -8,7 +8,7 @@ def load():
     x=pd.read_csv(f,sep='\t')
     x.columns='day time o h l c v real sp'.split()
     stamp=pd.to_datetime(x.day+' '+x.time,format='%Y.%m.%d %H:%M:%S')
-    x.index=pd.DatetimeIndex(stamp).tz_localize('Europe/Helsinki').tz_convert('UTC')
+    x.index=(pd.DatetimeIndex(stamp)-pd.Timedelta(hours=7)).tz_localize('America/New_York').tz_convert('UTC')
     assert x.index.is_monotonic_increasing and x.index.is_unique and (x.l<=x[['o','c']].min(axis=1)).all() and (x.h>=x[['o','c']].max(axis=1)).all()
     return x
 def indicators(x):
@@ -21,12 +21,12 @@ def indicators(x):
         c=b.c.resample(str(n)+'h',closed='right',label='right').last().dropna()
         b['trend'+str(n)]=(c-c.ewm(span=50,min_periods=50,adjust=False).mean()).reindex(b.index,method='ffill')
     return b
-def run(extra):
+def run(extra,standard=False):
     x=load();b=indicators(x)
     o,h,l,c=x[['o','h','l','c']].to_numpy().T
     sp=x.sp.clip(lower=8).to_numpy()*.016
     t=x.index.as_unit('s').asi8
-    days=x.index.tz_convert('Europe/Helsinki')
+    days=x.index.tz_convert('America/New_York').tz_localize(None)+pd.Timedelta(hours=7)
     diff=np.diff(days.tz_localize(None).normalize().as_unit('s').asi8)//86400
     swaps=np.cumsum(np.r_[0,(diff+2*((days.weekday[1:]==3)&(diff>0)))*c[:-1]])
     ix=dict(zip(t,range(len(x))))
@@ -70,8 +70,8 @@ def run(extra):
                 if mode=='trail':stop=d*max(stop*d,good*d-r)
                 if mode=='half' and part==1:part=.5;real=.5*r
     for date in pd.date_range('2023-01-03','2026-12-18',freq='B'):
-        for name,offset,s in starts(date.date(),[0] if extra else [-30,0,30]):
-            end=s+14400
+        for name,offset,s in starts(date.date(),[0] if extra or standard else [-30,0,30]):
+            end=s+({'Tokyo':480,'London':510,'NY':540,'NYSE':390}[name]*60 if standard else 14400)
             f,g=bars.get(s+900),bars.get(s+1800)
             if not f or not g:counts['missing']+=1;continue
             hi=max(f.h,g.h);lo=min(f.l,g.l);w=hi-lo
@@ -105,6 +105,9 @@ def run(extra):
                         add('R1',r,'second');second=True
                     continue
                 first=False;firstdir=d;inside=False
+                if standard:
+                    if sp[i]<=.15*r:add('R1',r,'standard')
+                    continue
                 if not extra:
                     for label,dist in targets(r,w,y.atr).items():add(label,dist,'base')
                     continue
@@ -116,7 +119,9 @@ def run(extra):
                     H1=d*y.trend1>0,H4=d*y.trend4>0,be=True,trail=True,half=True,close=True).items():
                     if ok:add('R2',2*r,mode)
                 if news and str(date.date()) not in news:add('R2',2*r,'news')
-                if sp[i]<=.15*r and 2*r-sp[i]>=1.5*(r+sp[i]):add('R2',2*r,'guard')
+                if sp[i]<=.15*r:
+                    add('R2',2*r,'guard')
+                    add('R1',r,'guard1')
                 for v in range(u+900,end,900):
                     p=bars.get(v)
                     if not p or v not in ix or d*(p.c-sl)<=0:break
@@ -124,8 +129,8 @@ def run(extra):
                         j=ix[v];ee=(o[j]+(sp[j] if d>0 else 0))*(1+d*.00006)
                         add('R2',2*d*(ee-sl),'retest',j);break
             if first is None:counts['noBreak']+=1
-    src='extras' if extra else 'base'
+    src='standard' if standard else 'extras' if extra else 'base'
     pd.DataFrame(rows).to_csv('local-'+src+'.csv',index=False)
     if events:pd.DataFrame(events).to_csv('local-events.csv',index=False)
     print(src,counts)
-if __name__=='__main__':run(sys.argv[1]=='extras')
+if __name__=='__main__':run(sys.argv[1]=='extras',sys.argv[1]=='standard')

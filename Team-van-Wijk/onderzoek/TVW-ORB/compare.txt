@@ -1,0 +1,10 @@
+2023 {"f2-tijd":14,"f1-tijd":26}
+2024 {"f1-tijd":26,"f2-tijd":10}
+2025 {"f1-tijd":8,"f2-tijd":7}
+2026 {"f2-tijd":6,"f1-tijd":29}
+through=18 why=true                | 2023 21 | 2024 25 | 2025 46 | 2026 26 | 48% · min 21 · verlies 0.0%
+2023 {"f2-tijd":13,"f1-tijd":28}
+2024 {"f1-tijd":27,"f2-tijd":9}
+2025 {"f2-tijd":7,"f1-tijd":8}
+2026 {"f2-tijd":5,"f1-tijd":31}
+ef=60 eg=0.5 through=18 why=true   | 2023 20 | 2024 25 | 2025 46 | 2026 25 | 48% · min 20 · verlies 0.0%
