@@ -28,3 +28,37 @@ Alleen onderzoek: er wordt niets gebouwd en niets verandert aan kantoor of robot
 - *Eis:* Sharpe na kosten (dubbele spread) minstens 0,5 in 2007–2014 én 2015–2022, en minstens de helft van de buren positief in beide helften. Alleen dan één blik op 2023–2026 en daarna naast A op de rekening.
 
 *C. Wat kost 5% per maand?* Voor A en I aflezen hoe diep de val wordt bij de K die 5% per maand haalt, als die er is.
+
+**Uitkomst A op het doorlopende pad vanaf 1 januari 2018** (geen lots, kosten van FTMO, vier klokken; per maand, diepste val vanaf het hoogste saldo, laagste onder de inleg)
+
+| Vloer | K 0,25 | 0,5 | 0,75 | 1 | 1,5 | 2 | 3 |
+|---|---|---|---|---|---|---|---|
+| T (hoogste saldo) | **+0,25%** | +0,20% | +0,09% | −0,14% | −0,13% | −0,12% | −0,13% |
+| I (inleg) | −0,03% (val −69%) | −0,16% (−84%) | −0,18% (−67%) | −0,18% | −0,18% | −0,18% | −0,18% |
+
+- De vloer werkt: T komt nooit verder dan 10,0% onder het hoogste saldo, I nooit verder dan 10,0% onder de inleg.
+- **Maar meer inzet is op deze jaren slechter.** 2018 was een verliesjaar. Wie dan groot handelt, is zijn buffer meteen kwijt en kan daarna bijna niets meer inzetten. Dat is de prijs van een harde grens van 10%.
+- *Al gezien vóór dit punt:* één proefpad op 2023–2026 (klok 0): T met K 1 maal 1,64 (+1,1% per maand), I met K 1 maal 23 (+6,9% per maand), maar met een val van 76% onderweg.
+
+**Uitkomst B: valuta's, geen enkele regel haalt de eis, ook niet zonder opslag op de rente** (Sharpe na dubbele spread, 2007–2014 / 2015–2022; eis 0,5 / 0,5)
+
+| Regel | FTMO-rente | Goedkope broker | Futures, geen opslag | Zonder spread en opslag, alle jaren |
+|---|---|---|---|---|
+| Dagtrend, 28 paren | −0,03 / −0,75 | +0,05 / −0,63 | +0,12 / −0,52 | +0,01 |
+| Kracht, 12 maanden | −0,16 / −0,44 | −0,02 / −0,27 | +0,09 / −0,13 | 0,00 |
+| Renteverschil | −0,31 / −0,37 | −0,21 / −0,22 | −0,12 / −0,10 | −0,10 |
+| Dollar-rente | −0,65 / −0,13 | −0,57 / −0,04 | −0,50 / +0,04 | −0,22 |
+| Waarde, 5 jaar | −0,13 / −0,26 | +0,05 / −0,09 | +0,19 / +0,04 | +0,12 |
+| Terugval, 5 dagen | −0,59 / −0,51 | −0,45 / −0,36 | −0,32 / −0,22 | −0,05 |
+| Nacht, terug naar het gemiddelde (74.741 trades) | −20,9 / −26,1 | idem | idem | +0,68 |
+| Alles samen, zonder de nacht | −0,41 / −1,04 | −0,38 / −0,66 | −0,36 / −0,35 | |
+
+Van de 26 buren haalt er ook geen een 0,5 in beide helften; de beste is waarde twee tegen twee zonder opslag: +0,43 / +0,14. Bij de nacht is de winst vóór kosten 0,25 bp per trade, tegen 1,4 bp gewone spread en 4,2 bp 's nachts. **Valuta's vallen dus af, en het ligt niet aan de kosten: ook zonder kosten is er bijna geen voordeel.** Geen blik op 2023–2026.
+
+**Vervolg A2, vastgelegd vóór de uitkomst.** Eén pad vanaf 2018 zegt te weinig, want de startdag bepaalt daar alles. Daarom zes starts per jaar, een jaar lang, vier klokken (120 starts op 2018–2022), nog steeds zonder lots.
+- *Gewichten:* W (1.3 Plus: 0,875 / 1,0 / 0,625), H (half Azië: 0,875 / 0,5 / 0,75) en Z (zonder Azië: 0,875 / 0 / 0,90). Niet blind: uit ronde 139 weet ik dat zonder Azië op 2018–2022 beter is en op 2023–2026 gelijk, met een zwakker 2026.
+- *K:* 0,25 / 0,5 / 1 / 2 met vloer T, en 0,5 / 1 met vloer I.
+- *Kiezen op 2018–2022:* de versie met vloer T met het hoogste gemiddelde na een jaar, als hij ook niet slechter is dan zijn twee buren in K samen. Vloer I is een aparte, veel wildere keuze en wordt alleen getoond.
+- *Controle op 2023–2026* van de gekozen versie, W met dezelfde K en vloer I. Eis: nergens meer dan 10% onder het hoogste saldo (dubbel glijden: hoogstens 11%), en gemiddeld winst in elk jaar.
+- *Daarna:* de kosten van de eigen broker (spread uit de MT5-export), hele lots op 1.000, 2.500, 5.000 en 10.000 dollar, en de hefboom van een Europese broker (goud 1:20, bitcoin 1:2).
+
