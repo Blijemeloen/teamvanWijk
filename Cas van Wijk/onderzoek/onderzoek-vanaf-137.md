@@ -308,6 +308,20 @@ Dezelfde versies en die van nu ook met dubbel glijden (klok 0 en 45). *Overnemen
 
 **Vervolg D, vastgelegd vóór de uitkomst: is half Azië ook beter op koersen die nog nooit voor deze robot zijn gebruikt?** Goud van 2008–2017 (5 minuten), alleen goud omdat er nog geen bitcoin was, zonder filter, klok 0 en 30, 31 starts per jaar, een jaar funded: nu, a5t, a0t en a0 (alleen de gewichten van goudtrend en Azië). Niet helemaal blind: ronde 134 vond dat Azië los in 2008–2017 per trade ongeveer −0,03 keer het risico verdient. *Dan leg ik a5t aan Cas voor, met de lagere 2026 erbij, als* hij op 2008–2017 meer oplevert dan nu, niet meer rekeningen kwijtraakt, 8% onder de start hoogstens 1 punt vaker voorkomt en minstens 6 van de 10 jaren niet slechter is. Anders valt de hele verdeling af.
 
+**Uitkomst D: a5t haalt het niet, dus de hele verdeling is afgewezen.** Alleen goud, geen filter, klok 0 en 30, 620 starts per versie, 0 kwijt bij alles:
+
+| Versie | Per maand | Uitbetaald | 8% onder de start | Slechtste dag | 2008 t/m 2017 |
+|---|---|---|---|---|---|
+| nu | **0,48%** | 0,47% | 1,8% | −2,9% | 1,09/0,97/0,29/1,12/0,07/0,18/0,08/0,57/0,42/0,05 |
+| a5t | 0,45% | 0,44% | 0,2% | −3,9% | 1,15/0,90/0,24/0,80/0,08/0,02/0,10/0,65/0,40/0,19 |
+| a0t | 0,43% | 0,39% | 0% | −3,9% | 0,95/0,86/0,18/0,51/0,07/0,00/0,11/0,36/0,80/0,46 |
+| a0 | 0,32% | 0,28% | 0% | −2,9% | 0,77/0,62/0,06/0,42/0,06/0,00/0,09/0,25/0,57/0,35 |
+
+Twee van de vier eisen niet gehaald: de opbrengst is niet hoger en maar 5 van de 10 jaren zijn niet slechter (eis 6). Wel staan minder rekeningen diep onder de start. De winst van minder Azië op 2018–2022 komt dus uit die jaren en is geen vaste eigenschap. **Funded houden verandert niet.**
+Ook op 2008–2017 raakte Funded houden in geen van de 620 starts de rekening kwijt.
+
+**Narekenen:** `gewf=0.525/0.24/0.375` in `sim starten … funded=5001` (zie boven in `sim.cpp`). Voor 2008–2017: goudcandles uit dezelfde 5-minutenkoersen, bitcoin vervangen door een lijn die 0,05% per 96 uur daalt (dan komt er nooit een bitcointrade), `filter=goed agenda=0`.
+
 ## Ronde 140: Challenge halen, eindsprint en een andere tactiek na een mislukte challenge (Claude, 26 december 2026)
 
 **Vraag van Cas:** "Kijken als je of de challenge beter kan halen of de 1.0 kan verbeteren." De 1.0 is ronde 139, dit is de challenge.
