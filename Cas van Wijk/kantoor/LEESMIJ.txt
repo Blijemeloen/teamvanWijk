@@ -1,4 +1,4 @@
-﻿TEAM VAN WIJK V27.53   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.40
+﻿TEAM VAN WIJK V27.53   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
 
 NIEUW · V27.53: TWEE KNOPPEN, CHALLENGE HALEN EN FUNDED HOUDEN (EA 2.23 BLIJFT)
 (geldt voor het kantoor boven alle oudere secties hieronder)
@@ -63,7 +63,21 @@ een dag. In eerdere tests veranderde dat de kans niet zichtbaar.
 Bijwerken vanaf V27.44 of nieuwer: zie BIJWERKEN hieronder. Instellingen en
 trades blijven bewaard en de EA hoef je niet opnieuw te installeren.
 
-NIEUW · TVW-PLUS 1.40: DERDE TACTIEK, EIGEN ACCOUNT (ALLEEN OP EEN DEMO)
+NIEUW · TVW-PLUS 1.41: METER VOOR DE STOPS
+* De robot handelt precies als 1.40. Nieuw zijn twee regels in beeld:
+    Stops goud: 12 keer, gemiddeld 0.31 slechter (test 0.22)
+    Stops bitcoin: nog geen
+  Dat is het verschil in dollar tussen de stop en de prijs waarop hij echt
+  dichtging. Tussen haakjes staat waar de test mee rekent.
+* Staat er TE VEEL achter, dan sluit deze broker na 10 stops of meer ruim drie
+  keer zo slecht als in de test. De winst valt dan veel lager uit: gebruik die
+  broker niet voor Eigen account.
+* In het bericht op je telefoon staat het ook, bij elke trade die op de stop
+  dichtging.
+* BIJWERKEN: zet de nieuwe TVW-Plus.mq5 over de oude, druk in MetaEditor op
+  F7 en sleep hem opnieuw op de grafiek met dezelfde instellingen.
+
+TVW-PLUS 1.40: DERDE TACTIEK, EIGEN ACCOUNT (ALLEEN OP EEN DEMO)
 Voor later, als je op eigen geld handelt zonder regels van FTMO. Nu alleen om
 te oefenen: de robot weigert echt geld, een rekening van FTMO en elk ander
 nummer dan je invult. Challenge halen en Funded houden zijn niet veranderd.
@@ -111,11 +125,12 @@ te groot en slaat hij te veel trades over.
 * VOOR 2018: op alleen goud van 2008 tot en met 2017 was het gemiddeld maar 8%
   per jaar, met vier verliesjaren achter elkaar (2011 tot en met 2014).
 * KIJK OP DE DEMO NAAR DE STOPS. De test rekent dat een stop op goud ongeveer
-  0,22 dollar slechter sluit dan ingesteld en op bitcoin 3 dollar. Bij 0,73 en
+  0,22 dollar slechter sluit dan ingesteld en op bitcoin 3 dollar. Voor goud
+  klopt dat op echte koersen van 2023 tot en met mei 2026 (gemiddeld 0,19 tot
+  0,28), voor bitcoin is het niet te controleren. Bij 0,73 en
   9 dollar blijft er 2,9 en 4,5% per maand over (2018-2022 en 2023-2026), bij
   1,83 en 24 dollar nog 1,5 en 2,7%, en bij 3,66 en 47 dollar bijna niets.
-  Zo zie je het: tabblad Geschiedenis, vergelijk bij een trade die op de stop
-  dichtging de stop (S / L) met de prijs waarop hij sloot.
+  De robot houdt het sinds 1.41 zelf bij, zie hierboven.
 * HEFBOOM: bij een Europese broker mag goud hoogstens 1:20 en bitcoin 1:2, en
   ook Vantage noemt voor bitcoin 1:2. De robot kijkt daarom eerst of een order
   past. Past hij niet, dan verstuurt hij hem niet en staat er "te weinig vrije
@@ -350,7 +365,7 @@ B. DAG EN NACHT OP DE VPS VAN METATRADER
    ongeveer 15 dollar per maand. MT5 pakt zelf een server dicht bij je broker.
 3. Kies Migreren (Migrate) en dan Alles (All).
 4. Kijk bij Toolbox > VPS > Journaal, soort Experts. Daar hoort te staan
-   "TVW-Plus 1.40" en "handelt op deze demo". Je pc mag nu uit.
+   "TVW-Plus 1.41" en "handelt op deze demo". Je pc mag nu uit.
 MT5 zet Algo Trading op je pc daarna zelf uit. Laat dat zo, anders handelen
 je pc en de VPS dubbel. Verander je later iets op je pc, dan geldt dat pas na
 opnieuw migreren.
