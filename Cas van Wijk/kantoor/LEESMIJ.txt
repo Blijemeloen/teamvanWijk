@@ -88,8 +88,13 @@ te groot en slaat hij te veel trades over.
   90% van je inleg of 70% van je hoogste saldo, welke van de twee hoger is.
   Bij de start riskeert hij ongeveer 0,9% per trade. Groeit je winst, dan
   wordt dat hoogstens 2,7%. Dicht bij de vloer zet hij bijna niets meer in.
-* DE GRENS: bij 10% verlies van je inleg sluit hij alles en stopt hij. Bij een
-  groot gat in de koers kan het verlies iets hoger zijn.
+* DE GRENS: bij 10% verlies van je inleg sluit hij alles en stopt hij. In de
+  oude koersen van 2018 tot en met 2026 ging het nooit dieper dan 9,8%, ook niet
+  als elke stop op de slechtste koers van dat moment sloot. MAAR een stop helpt
+  niet als de koers ineens verspringt, zoals bij slecht nieuws in het weekend.
+  Valt goud dan in een keer 3% en bitcoin 15%, dan kan het verlies veel hoger
+  zijn dan 10%, in het ergste geval 45 tot 65% van je inleg. Dat gevaar is het
+  grootst na veel winst, want dan staat er het meeste open.
 * VEEL WINST TERUGGEVEN HOORT ERBIJ: van het hoogste saldo kan bijna 30% weer
   verdwijnen. Je inleg min 10% is de grens, niet je hoogste stand.
 * STORTEN telt bij je inleg en bij je hoogste saldo. OPNEMEN maakt ze in
@@ -103,6 +108,14 @@ te groot en slaat hij te veel trades over.
   stond 46% na een jaar op winst, in 2023-2026 68%. Een vaste 5% per maand
   bestaat dus niet: het zijn een paar heel goede jaren en een paar jaren met
   ongeveer 4 tot 9% verlies.
+* VOOR 2018: op alleen goud van 2008 tot en met 2017 was het gemiddeld maar 8%
+  per jaar, met vier verliesjaren achter elkaar (2011 tot en met 2014).
+* KIJK OP DE DEMO NAAR DE STOPS. De test rekent dat een stop op goud ongeveer
+  0,22 dollar slechter sluit dan ingesteld en op bitcoin 3 dollar. Bij 0,73 en
+  9 dollar blijft er 2,9 en 4,5% per maand over (2018-2022 en 2023-2026), bij
+  1,83 en 24 dollar nog 1,5 en 2,7%, en bij 3,66 en 47 dollar bijna niets.
+  Zo zie je het: tabblad Geschiedenis, vergelijk bij een trade die op de stop
+  dichtging de stop (S / L) met de prijs waarop hij sloot.
 * HEFBOOM: bij een Europese broker mag goud hoogstens 1:20 en bitcoin 1:2, en
   ook Vantage noemt voor bitcoin 1:2. De robot kijkt daarom eerst of een order
   past. Past hij niet, dan verstuurt hij hem niet en staat er "te weinig vrije

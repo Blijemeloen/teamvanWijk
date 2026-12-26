@@ -18,6 +18,7 @@
 //        eplaf= eidee= ecap= (ronde 145, eigen account: plafond op het open risico 4.5, grens per idee 2 en per trade 0.9, in % van de basis) elaag=<uren> (stop van de trend op het laagste punt van zoveel uur, 24)
 //        spreadg= spreadb= comg= comb= (spread en commissie in bp) renteg= renteb= (keer de nachtrente)
 //        schok=1 (ronde 147, eigen account: op elk vol uur met open trades de stand als de koers ineens valt en alles op de nieuwe koers sluit, 1 = goud 3% en bitcoin 15%, 2 = goud 5%, 3 = bitcoin 25%. Regels Z: jaar;start;uren;uren onder 90% van de inleg x3;laagste stand % x3;dezelfde zeven voor vrijdag 23 uur;meeste goud en bitcoin in delen van het vermogen)
+//        slecht=1 (ronde 147: elke stop sluit op de slechtste koers van dat stuk van de candle, goud per 5 en bitcoin per 15 minuten, in plaats van op de stop zelf)
 //        schokgrens=<1..5> week=<1 alles, 2 alleen goud> (ronde 147, zie proef.cjs)
 #include "mt5.hpp"
 #include <map>
@@ -99,7 +100,7 @@ Uitslag draai(long t0,long eind,int tweede=0){schokA=schokV=Schok();schokTop[0]=
    if(q==3)tik(m,b.close,b.close+sp,b.time+898+m,false);};
   // Fijn verloop: elke candle loopt open, bodem, top, slot als hij steeg en open, top, bodem, slot als hij daalde.
   auto pad=[&](const MqlRates&b,double*x){const bool op=(b.close>=b.open)!=omkeer;x[0]=b.open;x[1]=op?b.low:b.high;x[2]=op?b.high:b.low;x[3]=b.close;};
-  auto loop=[&](int m,double van,double naar,double sp,long t,long duurt){for(int i=1;i<=fijn;i++){const double p=van+(naar-van)*i/fijn,vorig=van+(naar-van)*(i-1)/fijn,nv=niveau(2*m);const long u=t+duurt*i/(fijn+1);if(nv>vorig+sp&&nv<=p+sp)tik(m,nv-sp,nv,u,false);tik(m,p,p+sp,u,false);}};
+  const bool slecht=getal("slecht")>0;auto loop=[&](int m,double van,double naar,double sp,long t,long duurt){for(int i=1;i<=fijn;i++){const double p=van+(naar-van)*i/fijn,vorig=van+(naar-van)*(i-1)/fijn,nv=niveau(2*m);const long u=t+duurt*i/(fijn+1);if(nv>vorig+sp&&nv<=p+sp)tik(m,nv-sp,nv,u,false);tik(m,p,p+sp,u,slecht);}};
   if(!tikmap.empty()){double c[4];const bool B=s.i[1]>=0&&s.t-t0>=btcweg*86400;const double sb=B?spreadM[1]*bron[1].M[s.i[1]].close:0;int bk=0;const long uit=(zomer(s.t-7200-3600)?3:2)*3600L,van=(s.t-uit)*1000;
    auto btc=[&](){loop(1,c[bk],c[bk+1],sb,s.t+300*bk+250,48);bk++;};if(B){sim.im[1]=s.i[1];sim.ih[1]=zoek(bron[1].H,s.t/3600*3600+1)-1;pad(bron[1].M[s.i[1]],c);tik(1,c[0],c[0]+sb,s.t+1,true);}
    maand.open(tikmap,van/1000);bool eerste=true;const Tik*z=maand.p+maand.n;for(const Tik*x=std::lower_bound(maand.p,z,van,[](const Tik&k,long v){return k.t<v;});x<z&&x->t<van+900000;x++){const long t=x->t/1000+uit;while(B&&bk<3&&t>=s.t+300*bk+250)btc();
