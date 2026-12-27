@@ -1,13 +1,13 @@
 # Ronde 150 C2: zwak slot op Amerikaanse indexen, per dag met open trades erbij. zwakslot.py <npz van ronde 99: 5-minutenkoersen OANDA> <uit.npz>
-# Elke beursdag om 15.55 uur New York: staat de koers in de onderste 20% van de dag (vanaf 9.30 uur), dan kopen; staat hij in de bovenste 20%, dan verkopen. Geen stop.
+# Elke beursdag vijf minuten voor het slot (Amerika 15.55 uur New York): staat de koers in de onderste 20% van de dag (vanaf 9.30 uur), dan kopen; staat hij in de bovenste 20%, dan verkopen. Geen stop.
 import sys,os,multiprocessing as mp,numpy as np,pandas as pd
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','breed'))
-from markt import laad,kosten,SW
-VS=['US500','US100','US30','US2000'];NY='America/New_York'
-def dagen(map_,n,koop=.2,verkoop=.8,wacht=0,kf=1.,rente=None,nood=None):
-    """per beursdag: dag, rendement van een positie met 1 dagbeweging risico (na kosten en rente), omvang aan het eind van de dag (deel van het saldo per 1% dagbeweging), in de markt ja/nee. wacht = kaarsen van 5 minuten later uitvoeren; nood = noodstop zoveel onder de instapkoers"""
-    d=laad(map_,n);T=pd.to_datetime(d['t'],unit='s',utc=True).tz_convert(NY);m=np.asarray(T.hour*60+T.minute);dg=np.asarray(T.tz_localize(None).normalize().as_unit('s').asi8)//86400;o,h,l=d['o'],d['h'],d['l'];k=kosten(map_,n)*kf;sw=SW[n][0]if rente is None else rente/365
-    i=np.flatnonzero(m==955);i=i[(dg[i]+3)%7<5];i=i[i+wacht<len(o)];S={dg[x]:x for x in np.flatnonzero(m==570)};c=pd.Series(o[i],dg[i]);v=np.log(c).diff().rolling(14).std();v=np.maximum(v,v.rolling(250,min_periods=60).median()/2).shift(1).to_numpy()
+from markt import laad,kosten,SW,SES
+VS=['US500','US100','US30','US2000'];EU=['GER40','UK100','FRA40','EU50'];AZ=['JP225','AUS200','HK50'] # EU en AZ: ronde 152, zie landen.py
+def dagen(map_,n,koop=.2,verkoop=.8,wacht=0,kf=1.,rente=None,nood=None,klok=None):
+    """per beursdag: dag, rendement van een positie met 1 dagbeweging risico (na kosten en rente), omvang aan het eind van de dag (deel van het saldo per 1% dagbeweging), in de markt ja/nee. wacht = kaarsen van 5 minuten later uitvoeren; nood = noodstop zoveel onder de instapkoers; klok = beurstijden van een andere index"""
+    zone,begin,slot=SES[klok or n];d=laad(map_,n);T=pd.to_datetime(d['t'],unit='s',utc=True).tz_convert(zone);m=np.asarray(T.hour*60+T.minute);dg=np.asarray(T.tz_localize(None).normalize().as_unit('s').asi8)//86400;o,h,l=d['o'],d['h'],d['l'];k=kosten(map_,n)*kf;sw=SW[n][0]if rente is None else rente/365
+    i=np.flatnonzero(m==(np.where(dg>=20032,925,895)if n=='JP225'and not klok else slot-5));i=i[(dg[i]+3)%7<5];i=i[i+wacht<len(o)];S={dg[x]:x for x in np.flatnonzero(m==begin)};c=pd.Series(o[i],dg[i]);v=np.log(c).diff().rolling(14).std();v=np.maximum(v,v.rolling(250,min_periods=60).median()/2).shift(1).to_numpy()
     q=0.;vor=ds=0.;uit=np.zeros((len(i),4));trades=[]
     for j,x in enumerate(i):
         g=dg[x];p=o[x+wacht];r=0.
@@ -23,8 +23,8 @@ def dagen(map_,n,koop=.2,verkoop=.8,wacht=0,kf=1.,rente=None,nood=None):
         uit[j]=g,r,q,q>0
     return uit,trades
 def _w(a):return dagen(*a[:2],**a[2])[0]
-def reeks(map_,D0,N,per=False,pool=None,**k):
-    U=(pool.map if pool else map)(_w,[(map_,n,k)for n in VS]);R=[]
+def reeks(map_,D0,N,per=False,pool=None,wie=VS,**k):
+    U=(pool.map if pool else map)(_w,[(map_,n,k)for n in wie]);R=[]
     for u in U:r=np.zeros((N,2));z=(u[:,0]>=D0)&(u[:,0]<D0+N);r[(u[z,0]-D0).astype(int)]=u[z,1:3];R.append(r)
     R=np.stack(R);return R if per else R[:,:,0].mean(0)
 if __name__=='__main__':

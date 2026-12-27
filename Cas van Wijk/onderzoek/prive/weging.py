@@ -122,7 +122,7 @@ def goudlang(s):
 def _prijs():
     L=[];sl=lambda dg,c:pd.Series(np.log(c)).diff().rolling(14).std().to_numpy()
     for n in ZS.VS:
-        d=ZS.laad(S+'npz',n);T=pd.to_datetime(d['t'],unit='s',utc=True).tz_convert(ZS.NY);i=np.flatnonzero(np.asarray(T.hour*60+T.minute)==955);dg=(np.asarray(T.tz_localize(None).normalize().as_unit('s').asi8)//86400)[i];i=i[(dg+3)%7<5];dg=dg[(dg+3)%7<5];p=d['o'][i];L.append((dg,p,np.nan_to_num(sl(dg,p)),ZS.kosten(S+'npz',n),ZS.SW[n][0]))
+        d=ZS.laad(S+'npz',n);T=pd.to_datetime(d['t'],unit='s',utc=True).tz_convert(ZS.SES[n][0]);i=np.flatnonzero(np.asarray(T.hour*60+T.minute)==955);dg=(np.asarray(T.tz_localize(None).normalize().as_unit('s').asi8)//86400)[i];i=i[(dg+3)%7<5];dg=dg[(dg+3)%7<5];p=d['o'][i];L.append((dg,p,np.nan_to_num(sl(dg,p)),ZS.kosten(S+'npz',n),ZS.SW[n][0]))
     a=np.concatenate([np.fromfile(f'{S}{m}/GOUD.bin','<f8').reshape(-1,5)for m in('h1oud','h1')]);a=a[np.argsort(a[:,0],kind='stable')];a=a[np.r_[True,np.diff(a[:,0])>0]];d=(a[:,0]//86400).astype(int);e=np.flatnonzero(np.r_[np.diff(d)>0,True]);z=(d[e]+3)%7<5;e=e[z];return dict(index=L,goud=(d[e],a[e,4],np.nan_to_num(sl(d[e],a[e,4]))))
 PRIJS=bewaard('prijs',_prijs)
 def _los(a):f,s,lo,hi,zaad=a;s=s.copy();s[lo:hi+1]=np.roll(s[lo:hi+1],int(np.random.default_rng(zaad).integers(60,hi-lo-60)));return sharpe(stuk((indexlang if f=='N8'else goudlang)(s),lo,hi))

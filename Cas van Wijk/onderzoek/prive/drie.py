@@ -1,4 +1,4 @@
-# Ronde 150 E: sweep + goudtrend + zwak slot op een rekening. drie.py samen|toets|lots|hard|oud  (TVW_DATA zoals in basis.py; slot.npz eerst maken met: zwakslot.py npz slot.npz)
+# Ronde 150 E: sweep + goudtrend + zwak slot op een rekening. drie.py samen|toets|lots|hard|oud|watals  (TVW_DATA zoals in basis.py; slot.npz eerst maken met: zwakslot.py npz slot.npz)
 import sys
 from basis import *
 from rente import funding
@@ -33,8 +33,21 @@ def oud():
     gr=f*.5*(op(u)/X['goud_uur'].std()+op(d)/X['goud_dag'].std());ir=f*g.std()/R[:,:,0].mean(0).std()*z['R'][:,:n,0].mean(0);L=[('goud',gr),('zwak slot',ir),('goud en zwak slot samen',gr+ir)];p=S+'blind15.npy'
     if os.path.exists(p):b=np.load(p);L+=[('... en de sweep op bitcoin (2015)',gr+ir+.0058*b[:n])]
     for lab,r in L:print(f'{lab:34} Sharpe {sharpe(r[j>=2007]):.2f} diepste val {100*val(r[j>=2007]):.0f}% |',' '.join(f'{y%100:02}:{100*(np.prod(1+r[j==y])-1):+.0f}'for y in range(2007,2016)))
+def zwakker(fs,fg,fi):
+    """dezelfde trades en schommelingen, maar het gemiddelde voordeel van sweep / goud / zwak slot keer fs / fg / fi"""
+    TT={}
+    for n in T:m=np.mean([q[5]for q in T[n]]);TT[n]=[(*q[:5],q[5]-(1-fs)*m,*q[6:])for q in T[n]]
+    X_={**X,**{g:np.where(X[g]!=0,X[g]-(1-fg)*X[g].sum()/(X[g]!=0).sum(),0)for g in('goud_uur','goud_dag')}};r=R.copy()
+    for m in range(4):k=r[m,:,0]!=0;r[m,k,0]-=(1-fi)*r[m,k,0].mean()
+    return TT,X_,r
+def watals(a):
+    lab,fs,fg,fi,slot=a;TT,X_,r=zwakker(fs,fg,fi);w=dict(X_=X_,slot=(r[:,:,0],r[:,:,1],1.))if slot else dict(X_=X_);e=E(TT,.0058,**w);x,y=bijval(TT,**w);m,d,vj,nul=Q.loten(e);return f'{lab:58} {Q.maand(e):5.1f}%/mnd, val {100*val(e):.0f}% | '+' '.join(f'{v:+.0f}'for v in Q.jr(e))+f' | geloot: middelste {np.median(m):.1f}%/mnd, kans op een verliesjaar {100*vj:.0f}%, val in elf jaar {100*np.median(d):.0f}% | bij 30% val {Q.maand(y):.1f}%/mnd'
 if __name__=='__main__':
     w=sys.argv[1]
+    if w=='watals':
+        L=[('zoals in de test',1,1,1,True),('alle drie driekwart van het voordeel',.75,.75,.75,True),('alle drie de helft',.5,.5,.5,True),('alle drie een kwart',.25,.25,.25,True),('alleen de sweep de helft',.5,1,1,True),('alleen zwak slot de helft',1,1,.5,True),('zwak slot helemaal geen voordeel',1,1,0,True),('zonder zwak slot (ronde 149)',1,1,1,False),('zonder zwak slot, sweep en goud de helft',.5,.5,1,False)]
+        with PP(4)as p:
+            for x in p.map(watals,L):print(x)
     if w=='samen':
         s=R[:,:,0].mean(0);g=X['goud_uur']/X['goud_uur'].std()+X['goud_dag']/X['goud_dag'].std();k=np.arange(len(J))//7;c=lambda a,b,m:np.corrcoef(np.bincount(k[m]-k[m][0],a[m]),np.bincount(k[m]-k[m][0],b[m]))[0,1]
         for lab,m in(('2016-2021',OUD),('2022-2026',~OUD)):print(lab,f'samenhang per week van zwak slot met de sweep {c(s,X["crypto"],m):+.2f}, met goud {c(s,g,m):+.2f}')
