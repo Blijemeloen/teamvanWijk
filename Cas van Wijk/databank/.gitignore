@@ -28,3 +28,15 @@ gegevens/**
 !gegevens/goud_maand.csv
 !gegevens/zilver_maand.csv
 !gegevens/olie_maand.csv
+!gegevens/japan_rente_2j.csv
+!gegevens/japan_rente_10j.csv
+!gegevens/termijnpremie_10j.csv
+!gegevens/rentecurve.csv
+!gegevens/inflatie_10j.csv
+!gegevens/banken_staatsleningen.csv
+!gegevens/geldmarktfondsen.csv
+!gegevens/kredietopslag.csv
+!gegevens/usdjpy.csv
+!gegevens/usdcny.csv
+!gegevens/wiki_goud.csv
+!gegevens/wiki_btc.csv

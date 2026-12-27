@@ -8,6 +8,9 @@ function datum(x){
   const s=String(x??'').trim();let m;
   if((m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s)))return geldig(m[0])?m[0]:null;
   if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{4}|\d\d)$/.exec(s))){const j=m[3].length===4?m[3]:(+m[3]<70?'20':'19')+m[3],d=`${j}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;return geldig(d)?d:null;} // maand eerst, zoals Amerikaanse bronnen
+  if((m=/^(\d{4})[/:](\d{1,2})[/:](\d{1,2})$/.exec(s))){const d=`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;return geldig(d)?d:null;}
+  if((m=/^(\d{1,2})-([A-Z][a-z]{2})-(\d{4})$/.exec(s))){const k=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[2])+1,d=`${m[3]}-${String(k).padStart(2,'0')}-${m[1].padStart(2,'0')}`;return geldig(d)?d:null;}
+  if((m=/^(\d{4})-(\d\d)$/.exec(s))&&+m[2]>0&&+m[2]<13)return dag(Date.UTC(+m[1],+m[2],0)); // maandcijfer: de laatste dag van de maand
   if((m=/^(\d{4})M(\d\d)$/.exec(s))){const d=`${m[1]}-${m[2]}-01`;return geldig(d)?d:null;}
   if((m=/^(\d{4})-W(\d\d)$/.exec(s))&&+m[2]>0&&+m[2]<54){const v=Date.UTC(+m[1],0,4);return dag(v+(4-((new Date(v).getUTCDay()||7)-1)+7*(m[2]-1))*864e5);} // week: de vrijdag
   if(/^\d{10}$/.test(s))return dag(+s*1000);if(/^\d{13}$/.test(s))return dag(+s);if(/^\d{16}$/.test(s))return dag(+s/1000);
@@ -71,6 +74,10 @@ const LEZERS={
   zipcsv(b,q){const z=zip(b),n=Object.keys(z)[0];let R=rijen(z[n]().toString('utf8'));if(getal(R[0][0])===null)R=R.slice(1);const uit={};
     for(const r of q.reeksen){const M=new Map();for(const x of R){const d=datum(x[0]),w=getal(x[r.kolom]);if(!d||w===null)continue;if(r.optellen)M.set(d,(M.get(d)||0)+w*(r.maal||1));else M.set(d,w*(r.maal||1));}uit[r.id]=[...M];}return uit;},
   xlsx(b,q){let R=xlsx(b,q.blad);const i=q.kopRij||0,kop=R[i].map(x=>String(x).trim());R=R.slice(i+1);if(q.excelDatum)R=R.map(r=>[/^\d+(\.\d+)?$/.test(r[0])?dag((+r[0]-25569)*864e5):r[0],...r.slice(1)]);return kolommen(kop,R,q.reeksen,0);},
+  // Cboe: tot oktober 2019 een lijst per soort, daarna een bestand per dag met de datum alleen in het adres.
+  putcall(b,q,u){const t=b.toString('utf8'),uit=Object.fromEntries(q.reeksen.map(r=>[r.id,[]]));
+    if(t.trimStart().startsWith('{')){const d=datum(/(\d{4}-\d\d-\d\d)_/.exec(u)?.[1]),R=JSON.parse(t).ratios||[];for(const r of q.reeksen){const w=getal(R.find(x=>x.name===r.kolom)?.value);if(d&&w)uit[r.id].push([d,w]);}return uit;}
+    const r=q.reeksen.find(x=>u.includes(x.oud));if(!r)throw Error('onbekend bestand van Cboe');for(const x of rijen(t)){const d=datum(x[0]),w=getal(x[4]);if(d&&w)uit[r.id].push([d,w]);}return uit;},
   stata(b,q){const D=stata(b),k=D.kop.indexOf(q.datumKolom);for(const r of D.data)r[k]=r[k]===''?'':dag(Date.UTC(1960,0,1)+r[k]*864e5);return kolommen(D.kop,D.data,q.reeksen,q.datumKolom);}
 };
 function agenda(b){return JSON.parse(b).map(x=>({t:new Date(x.date),land:String(x.country||''),zwaar:String(x.impact||''),titel:String(x.title||''),verwacht:String(x.forecast||''),vorig:String(x.previous||'')})).filter(x=>!Number.isNaN(+x.t)&&x.titel).map(x=>[x.t.toISOString().slice(0,16).replace('T',' '),x.land,x.zwaar,x.titel,x.verwacht,x.vorig]);}
