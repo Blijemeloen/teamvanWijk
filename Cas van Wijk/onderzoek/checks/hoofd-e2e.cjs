@@ -1,4 +1,4 @@
-// Ketentest V27.53: de twee hoofdkeuzes Challenge halen en Funded houden in het echte kantoor. DEEL=regels|gelijk|halen|zestig|funded|slot|scherm. Vanuit de map onderzoek:
+// Ketentest V27.53: de twee hoofdkeuzes Challenge halen en Funded houden in het echte kantoor. DEEL=regels|gelijk|halen|zestig|funded|instap|swing|slot|scherm (instap en swing: V27.54). Vanuit de map onderzoek:
 // TACTIEK=plus KLOK=1793779230000 DEEL=halen TVW_PROG="$PWD/../kantoor/Programma" bash checks/fund-run.sh checks/hoofd-e2e.cjs [map voor schermfoto's]
 // Zelfde nagebootste MT5 als plus-e2e.cjs. Regels legt de sluitingstijden naast de functies uit TVW-Plus.mq5 (g++ nodig).
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),os=require('os'),{execFileSync}=require('child_process'),A=require('assert/strict');
@@ -20,12 +20,14 @@ function regels(){
  // sluitingstijden: elke minuut van 2018 tot en met 2027 naast de robot
  const mq=fs.readFileSync(path.join(PROG,'../TVW-Plus.mq5'),'latin1'),stuk=(a,b)=>{const i=mq.indexOf(a),j=mq.indexOf(b,i);A.ok(i>0&&j>i,a);return mq.slice(i,j)},map=fs.mkdtempSync(path.join(os.tmpdir(),'rust-'));
  fs.writeFileSync(map+'/r.cpp','#include <cstdio>\n#include <string>\n#include <cmath>\nusing std::string;int StringFind(const string&a,const char*b){return (int)a.find(b);}int StringFind(const string&a,const string&b){return (int)a.find(b);}\n'+stuk('int Teken(','// Dagen van FTMO').replace(/\bArr</g,'')+
-  '\nint main(){long a=Dagen(2018,1,1)*86400,b=Dagen(2028,1,1)*86400;for(long t=a;t<b;t+=60){long d=t/86400,s=t%86400;int w=Weekdag(t);int g=s>=60*GoudTot(d)?2:Nieuwstijd(t)?1:0,c=(w==0||w==6||(w==5&&s>=84600))?1:0;putchar(48+g*2+c);}for(long u=a;u<b;u+=1800)printf(" %ld",Server(u)-u);}');
+  '\nint main(){long a=Dagen(2018,1,1)*86400,b=Dagen(2028,1,1)*86400;for(long t=a;t<b;t+=60){long d=t/86400,s=t%86400;int w=Weekdag(t);int g=s>=60*GoudTot(d)?2:Nieuwstijd(t)?1:0,c=(w==0||w==6||(w==5&&s>=84600))?1:0;int e=(GoudTot(d)<1440&&s>=60*GoudTot(d)-6000)||Nieuwstijd(t);putchar(48+g*2+c+e*8);}for(long u=a;u<b;u+=1800)printf(" %ld",Server(u)-u);}');
  execFileSync('g++',['-O1','-w','-std=c++17',map+'/r.cpp','-o',map+'/r']);const uit=execFileSync(map+'/r',{maxBuffer:1e9,encoding:'latin1'}),[reeks,...ver]=uit.split(' ');fs.rmSync(map,{recursive:true});
- const a=Date.UTC(2018,0,1);let uren=0,mis=0,per={};for(let i=0;i<ver.length;i++){uren++;if(S.server(a+i*18e5)-(a+i*18e5)!==+ver[i]*1000)mis++}A.equal(mis,0);
+ const a=Date.UTC(2018,0,1);let uren=0,mis=0,dichtbij=0,per={};for(let i=0;i<ver.length;i++){uren++;if(S.server(a+i*18e5)-(a+i*18e5)!==+ver[i]*1000)mis++}A.equal(mis,0);
  // elke 5 minuten via de echte functie dicht(), op echte tijd
- for(let i=0;i<ver.length;i++)for(let q=0;q<30;q+=5){const t=a+i*18e5+q*6e4,st=t+ +ver[i]*1000,x=reeks.charCodeAt((st-a)/6e4)-48;if(!(x>=0))continue;const g=S.dicht('XAUUSD',t),b=S.dicht('BTCUSD',t),wil=x>>1;if((g?/nieuws/.test(g)?1:2:0)!==wil||!!b!==!!(x&1))mis++;per[g||'open']=(per[g||'open']||0)+1}
- console.log(uren,'halve uren, in stappen van 5 minuten:',JSON.stringify(per));A.equal(mis,0);ok('weekend, feestdagen en nieuwstijden van 2018 tot en met 2027 gelijk aan de robot');
+ for(let i=0;i<ver.length;i++)for(let q=0;q<30;q+=5){const t=a+i*18e5+q*6e4,st=t+ +ver[i]*1000,x=reeks.charCodeAt((st-a)/6e4)-48;if(!(x>=0))continue;const g=S.dicht('XAUUSD',t),b=S.dicht('BTCUSD',t),wil=x>>1&3,e=S.geenInstap('XAUUSD',t);if(!!e!==!!(x&8)||S.geenInstap('BTCUSD',t))mis++;if(e&&!g)dichtbij++;if((g?/nieuws/.test(g)?1:2:0)!==wil||!!b!==!!(x&1))mis++;per[g||'open']=(per[g||'open']||0)+1}
+ console.log(uren,'halve uren, in stappen van 5 minuten:',JSON.stringify(per));A.equal(mis,0);A.ok(dichtbij>9000,String(dichtbij));ok('weekend, feestdagen en nieuwstijden van 2018 tot en met 2027 gelijk aan de robot; geen nieuwe goudtrade vanaf twee uur voor de sluiting en rond nieuws gelijk aan de test van ronde 154');
+ const vr=(u,m)=>S.geenInstap('XAUUSD',Date.UTC(2026,10,6,u,m),{at:Date.UTC(2026,10,6,u,m),events:[]});A.deepEqual([vr(19,49),!!vr(19,50),!!vr(21,40)],['',true,true]);A.match(S.geenInstap('XAUUSD',t0,{at:t0,events:[{time:t0+2e5,title:'CPI m/m',country:'USD'}]}),/^er groot dollarnieuws \(CPI m\/m\) is$/);
+ const sw=nieuw({soort:'funded',swing:true});A.deepEqual([sw.swing,S.geldig(sw),f.swing,nieuw({soort:'halen',swing:true}).swing],[true,true,undefined,undefined]);ok('vrijdag vanaf 14.50 uur New York; Swing hoort alleen bij Funded houden');
  const t=Date.UTC(2026,10,10,13,30),ev=(title,country='USD')=>({at:t,events:[{time:t,title,country}]}),d=(e,min)=>S.dicht('XAUUSD',t+min*6e4,e);
  for(const x of ['Non-Farm Employment Change','Unemployment Rate','Average Hourly Earnings m/m','CPI y/y','Core CPI m/m','Advance GDP q/q','Final GDP q/q','Federal Funds Rate','FOMC Statement','FOMC Meeting Minutes'])A.match(d(ev(x),-4),/groot dollarnieuws/,x);
  for(const x of ['ADP Non-Farm Employment Change','Retail Sales m/m','ISM Manufacturing PMI','Unemployment Claims'])A.equal(d(ev(x),0),'',x);A.equal(d(ev('CPI y/y','EUR'),0),'');A.deepEqual([-6,-5,0,2,3].map(x=>!!d(ev('CPI m/m'),x)),[false,true,true,true,false]);A.equal(S.dicht('BTCUSD',t,ev('CPI m/m')),'');
@@ -90,7 +92,7 @@ function regels(){
  }
 
  if(DEEL==='funded'){
-  await kies('funded');await foto('g1-funded');A.equal(await p.locator('[data-vragen] select').count(),0);A.doesNotMatch(await bord(),/Funded: fase/);await start();let r=await tot(ronde,'ronde');A.deepEqual([r.soort,r.start],['funded',1e5]);await minuut();const f=await filter();await koop('XAUUSD',.42*f);await koop('BTCUSD',.3*f);ok('funded: goud '+(.42*f).toFixed(2)+'% en bitcoin '+(.3*f).toFixed(2)+'%');
+  await kies('funded');await foto('g1-funded');A.equal(await p.inputValue('[data-vragen] select'),'standard');A.doesNotMatch(await bord(),/Funded: fase/);await start();let r=await tot(ronde,'ronde');A.deepEqual([r.soort,r.start],['funded',1e5]);await minuut();const f=await filter();await koop('XAUUSD',.42*f);await koop('BTCUSD',.3*f);ok('funded: goud '+(.42*f).toFixed(2)+'% en bitcoin '+(.3*f).toFixed(2)+'%');
   await live();const t=await bord();console.log(t.replace(/\n+/g,' | ').slice(0,700));A.match(t,/Funded houden · rekening 5550001/);A.match(t,/Uitbetalen\s+nog niet/);A.doesNotMatch(t,/undefined|NaN|Infinity|Doel\s/);await foto('g2-loopt');
   // groot nieuws over 4 minuten: goud dicht, bitcoin niet
   await p.evaluate(()=>{tvwCalendar={at:Date.now(),events:[{time:Date.now()+5*6e4,title:'CPI m/m',country:'USD',impact:'High'}]}});await minuut('goud dicht',()=>!rek().positions.some(x=>x.market==='XAUUSD'));A.ok(rek().positions.some(x=>x.market==='BTCUSD'));A.ok(await staat(/sluiten: dicht door groot dollarnieuws \(CPI m\/m\)/));ok('5 minuten voor groot dollarnieuws gaat goud dicht en bitcoin niet');
@@ -98,6 +100,25 @@ function regels(){
   await p.evaluate(()=>{tvwCalendar={at:Date.now(),events:[]}});await vooruit(Date.UTC(2026,10,6,21,26)-nu());if(!rek().positions.length){for(const k in prijs)delete prijs[k];await koop('BTCUSD',.3*await filter())}A.ok(rek().positions.length>0);await vooruit(Date.UTC(2026,10,6,21,30,20)-nu());await minuut('alles dicht',()=>rek().positions.length===0);A.ok(await staat(/sluiten: dicht door het weekend/));
   const v=logEA('ORDER').length,a=await niveau('BTCUSD');stuur({prijs:{BTCUSD:+(a.px+.05*a.atr).toFixed(2)}});await minuut();await vooruit(20*U);const c=await niveau('BTCUSD');stuur({prijs:{BTCUSD:+(c.px+.05*c.atr).toFixed(2)}});await W(1500);await minuut();A.equal(logEA('ORDER').length,v);A.ok(await staat(/BTC\/USD blijft dicht door het weekend/));await live();A.match(await bord(),/Nu dicht\s+Goud door het weekend, Bitcoin door het weekend/);await foto('g3-weekend');ok('vrijdag 16:30 New York alles dicht, ook bitcoin, en in het weekend geen orders');
   stuur({saldo:104000});await tot(()=>rek().bal===104000,'saldo');await W(2500);await live();A.match(await bord(),/Uitbetalen\s+1\.000 USD kan eruit/);A.equal((await ronde()).status,'loopt');ok('uitbetalen: alles boven de start plus 3%');
+ }
+
+ const duw=async m=>{const a=await niveau(m);prijs[m]=+(a.px+.05*a.atr).toFixed(2);stuur({...extra,prijs});await W(1500);const v=logEA('ORDER').length;await minuut();await W(1500);return logEA('ORDER').slice(v).map(x=>x.split(';')[4])};
+ const nieuws=min=>p.evaluate(m=>{tvwCalendar={at:Date.now(),events:m===null?[]:[{time:Date.now()+m*6e4,title:'CPI m/m',country:'USD',impact:'High'}]}},min);
+
+ if(DEEL==='instap'){
+  await kies('halen');await p.selectOption('[data-vragen] select','1');await start();await tot(ronde,'ronde');await minuut();const f=await filter();await koop('XAUUSD',.875*f);
+  await nieuws(5);await minuut();A.deepEqual(await duw('XAUUSD'),[]);A.ok(await staat(/XAU\/USD · (Nora: CPI|.*omdat er groot dollarnieuws)/));A.equal(rek().positions.length,1);ok('rond groot dollarnieuws geen nieuwe goudtrade, de open trade blijft staan');
+  await nieuws(null);await vooruit(Date.UTC(2026,10,6,19,52)-nu());await nieuws(null);const open=rek().positions.length;A.ok(!(await duw('XAUUSD')).includes('XAUUSD'));A.ok(await staat(/omdat goud binnen twee uur dichtgaat/));A.equal(rek().positions.filter(x=>x.market==='XAUUSD').length,open);await live();A.match(await bord(),/Goud\s+nu geen nieuwe trade, omdat goud binnen twee uur dichtgaat/);await foto('i1-instap');
+  const v=logEA('ORDER').length;await koop('BTCUSD',.625*await filter());A.ok(logEA('ORDER').length>v);ok('vrijdag 14.52 uur New York: geen nieuwe goudtrade, bitcoin mag nog wel');
+  await vooruit(Date.UTC(2026,10,6,21,32)-nu());await minuut();A.ok(rek().positions.some(x=>x.market==='BTCUSD'));A.ok(!await staat(/sluiten: dicht door/));ok('in de challenge gaat er niets dicht voor het weekend');
+ }
+
+ if(DEEL==='swing'){
+  await kies('funded');await p.selectOption('[data-vragen] select','swing');await W(300);await live();A.equal(await p.inputValue('[data-vragen] select'),'swing');await foto('w1-keuze');await start();const r=await tot(ronde,'ronde');A.deepEqual([r.soort,r.swing],['funded',true]);await minuut();
+  const f=await filter();await koop('XAUUSD',.42*f);await koop('BTCUSD',.3*f);ok('Swing: zelfde risico als Standard');
+  await nieuws(5);await minuut();A.deepEqual(await duw('XAUUSD'),[]);A.equal(rek().positions.length,2);ok('rond groot dollarnieuws blijft alles open en komt er geen goud bij');
+  await nieuws(null);await vooruit(Date.UTC(2026,10,6,21,26)-nu());if(!rek().positions.some(x=>x.market==='BTCUSD')){delete prijs.BTCUSD;await koop('BTCUSD',.3*await filter())}const n0=rek().positions.length;await vooruit(Date.UTC(2026,10,6,21,33)-nu());await minuut();await W(1500);A.equal(rek().positions.length,n0);A.ok(!await staat(/sluiten: dicht door/));await live();const t=await bord();A.match(t,/Rekeningtype\s+Swing/);A.doesNotMatch(t,/Nu dicht/);await foto('w2-weekend');ok('vrijdag 16.30 uur New York blijft alles open');
+  await p.reload();await p.waitForFunction(()=>typeof tvwRunLive==='function');await haak();await tot(()=>staat(/De sessie loopt weer/),'loopt weer');A.equal((await ronde()).swing,true);ok('na herladen is het nog steeds Swing');
  }
 
  if(DEEL==='slot'){

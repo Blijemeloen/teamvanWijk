@@ -9,6 +9,7 @@ const {claudeStudy}=require('./claude-study.cjs');
 const koersdeel=require('./koers.cjs');
 const hulpdeel=require('./hulp.cjs');
 const orbdeel=require('./orb.cjs');
+const vpsdeel=require('./vps.cjs');
 const port=18764, origin='http://127.0.0.1:'+port, key=crypto.randomBytes(32).toString('hex');
 const appdata=process.env.APPDATA;
 if(!appdata) throw Error('Windows APPDATA is niet beschikbaar.');
@@ -40,7 +41,7 @@ const chatgpt=chatgptStudy({origin,home:process.env.LOCALAPPDATA||appdata});
 const claude=claudeStudy({home:process.env.LOCALAPPDATA||appdata});
 const koers=koersdeel(origin);
 const orb=orbdeel({root,status,optionalRead,writeAtomic});
-const hulp=hulpdeel({root,versie:'V27.53',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
+const hulp=hulpdeel({root,versie:'V27.54',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
   agenda,agendaStand:()=>({at:agendaMemo?.at||0,fout:agendaFout}),sessie:()=>active,
   // Noodstop: haal orders terug die MT5 nog niet heeft opgepakt.
   annuleer:async()=>{let geannuleerd=0,opgepakt=0;for(const id of [...queued.keys()])await cancel(id).then(()=>geannuleerd++,()=>opgepakt++);return {geannuleerd,opgepakt};}});
@@ -528,7 +529,11 @@ function openKantoor(){
   browser.unref()
 }
 const vanzelf=process.platform==='win32'&&process.argv.includes('--open');
+// V27.54: op een VPS een eigen browservenster dat niet wordt afgeremd. TVW_BROWSER en TVW_BROWSER_EXTRA zijn voor de proef zonder Windows.
+const vps=process.argv.includes('--vps')?vpsdeel({origin,browser:process.env.TVW_BROWSER,extra:(process.env.TVW_BROWSER_EXTRA||'').split(' ').filter(Boolean),profiel:path.join(process.env.LOCALAPPDATA||appdata,'TeamMobile','vps-venster')}):null;
 function waak(now){
+  // De pagina kan nog iets vragen terwijl de sessie zelf stilstaat. Dan telt het teken van de sessie.
+  if(vps){vps.waak(now,active?.rolling&&now-active.beat>600000).catch(()=>{});vps.metatrader(now).catch(()=>{});return;}
   if(!active?.rolling||now-active.beat<600000)return;
   // Twee minuten wachten: na de slaapstand van de pc meldt de pagina zich meestal zelf weer.
   if(++active.stil<12||now-heropend<3600000)return;
@@ -574,6 +579,8 @@ const server=http.createServer(async(req,res)=>{
   try{
     if(req.headers.host!=='127.0.0.1:'+port)return send(res,403,{error:'Gebruik '+origin});
     const u=new URL(req.url,origin), route=u.pathname;
+    // Alleen vragen van de pagina zelf tellen als teken van leven.
+    if(vps&&route.startsWith('/tvw')&&req.headers['sec-fetch-site']==='same-origin')vps.teken(Date.now());
     if(req.method==='GET'&&route==='/backtest'){
       const html=(await fs.readFile(path.join(__dirname,'backtest.html'),'utf8')).replace('BT_ACCESS',testKey)
       return send(res,200,html,'text/html; charset=utf-8')
@@ -691,14 +698,17 @@ const server=http.createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)send(res,400,{error:e.message});}
 });
 server.on('error',e=>{
-  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.53 start.':e.message)
-  process.exit(1)
+  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.54 start.':e.message)
+  // 3 = START-VPS.cmd hoeft het niet opnieuw te proberen.
+  process.exit(e.code==='EADDRINUSE'?3:1)
 })
 server.listen(port,'127.0.0.1',()=>{
-  console.log('Team van Wijk V27.53 | '+origin+' | Houd dit venster open.')
+  console.log('Team van Wijk V27.54 | '+origin+' | Houd dit venster open.')
   koers.start()
   orb.start()
-  if(vanzelf)openKantoor()
+  // Na een herstart leeft het oude venster meestal nog en gaat het vanzelf verder. Komt er drie minuten niets, dan opent de waker een nieuw.
+  if(vps){if(process.argv.includes('--herstart'))vps.begin(Date.now()-12e4);else vps.open()}
+  else if(vanzelf)openKantoor()
 })
 setInterval(()=>{
   const now=Date.now();
