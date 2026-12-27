@@ -1,10 +1,12 @@
 # Challenge halen
 
 **Waarvoor:** zo snel mogelijk beide fases van de FTMO 2-Step halen.
-**Stand:** TVW-Plus 1.41 en kantoor V27.53, 26 december 2026. Getest op oude koersen, nog nooit bij een echte broker.
+**Stand:** TVW-Plus 1.41 en kantoor V27.54, 27 december 2026. Getest op oude koersen, nog nooit bij een echte broker.
 
 ## Wat hij doet
 Goudtrend, het Azië-deel op goud en de bitcointrend. Dit is 1.3 Plus, maar zonder rem in fase 2.
+
+Het kantoor opent sinds V27.54 geen goudtrade in de laatste twee uur voordat goud sluit en rond groot dollarnieuws, want dat verbiedt FTMO. Test 2023 tot en met 2026: 88,7% met de regel, 88,1% zonder. **De robot heeft deze regel nog niet.** Voor een echte challenge is het kantoor dus de betere keuze.
 
 ## Zo zet je hem aan
 1. Koop bij FTMO een 2-Step van 10.000 dollar, rekeningtype Standard.

@@ -1,4 +1,56 @@
-﻿TEAM VAN WIJK V27.53   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+﻿TEAM VAN WIJK V27.54   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+
+NIEUW · V27.54: KLAAR VOOR DE VPS (EA 2.23 BLIJFT)
+1. CHALLENGE HALEN HOUDT ZICH AAN DE INSTAPREGEL VAN FTMO. In de laatste twee
+   uur voordat goud sluit komt er geen nieuwe goudtrade: vrijdag vanaf 20.50
+   uur, en ook voor feestdagen. Rond groot nieuws deed het kantoor dat al niet;
+   nu ook als de nieuwskalender ontbreekt. Open trades lopen gewoon door.
+   Test 2023-2026: 88,7% geslaagd met deze regel, 88,1% zonder.
+2. FUNDED HOUDEN VRAAGT JE REKENINGTYPE: Standard of Swing. Standard werkt
+   precies zoals in V27.53. Bij Swing blijft alles open in het weekend, op
+   feestdagen en rond nieuws, en geldt de instapregel van punt 1.
+   Kleinere test, winst per maand:
+                 2023   2024   2025   2026  samen  2018-2022
+     Standard   2,00%  0,96%  2,31%  0,91%  1,60%      0,82%
+     Swing      2,61%  0,80%  3,51%  1,06%  2,07%      1,01%
+   Een challenge op Swing slaagt iets minder vaak: 86% tegen 88%.
+   LET OP: bij kopers uit sommige landen heeft Swing 3% dagverlies en 6% doel
+   in fase 2. Daar is het kantoor niet voor gemaakt. Koop dan Standard.
+3. START-VPS.cmd: HET KANTOOR DAG EN NACHT OP EEN VPS. Zie hieronder.
+4. CONTROLE laat bij Computer zien hoeveel geheugen en schijf er vrij is en
+   sinds wanneer de computer aan staat. Zo zie je of Windows opnieuw startte.
+Alle andere tactieken handelen precies zoals in V27.53.
+
+ZO ZET JE HET OP EEN WINDOWS-VPS
+  1. Log in met Verbinding met extern bureaublad. Installeer MetaTrader 5 van
+     je broker en Node.js 22 of hoger (nodejs.org).
+  2. Pak deze hele map uit op de VPS, bijvoorbeeld in Documenten.
+  3. Zet TeamVanWijk.mq5 in MetaTrader zoals op je pc: AlleenMeekijken op
+     false, AllowLive op false, en Algo Trading aan. Begin met een demo.
+  4. Dubbelklik op START-VPS.cmd. Er opent een eigen venster met het kantoor.
+     Kies je tactiek en klik op Start sessie.
+  5. Kijk bij Controle of alles goed staat.
+  6. Sluit het bureaublad op afstand met het KRUISJE. Kies nooit Afmelden, want
+     dan stopt alles.
+Zet het kantoor op je eigen pc dan uit. Twee kantoren op dezelfde rekening
+plaatsen elke trade dubbel.
+WAT START-VPS DOET
+* Het venster werkt op volle snelheid door als je niet kijkt. In een gewone
+  browser liep zo'n pagina in de proef op een kwart van de snelheid.
+* Geeft de pagina drie minuten geen teken, dan gaat het venster opnieuw open.
+  Stopt het kantoor zelf, dan start het na 15 seconden weer.
+* Staat MetaTrader uit, dan start hij hem (als er precies een op staat).
+* Hij zet de slaapstand uit en start voortaan vanzelf als je inlogt. Wil je dat
+  laatste niet: druk op Windows+R, typ shell:startup en gooi "Team van Wijk
+  VPS" weg.
+* NA EEN HERSTART VAN WINDOWS (vaak door updates) moet je zelf een keer
+  inloggen. Tot dan draait er niets. De stops staan wel bij de broker.
+  Log daarom elke dag even in en kijk bij Controle > Computer.
+* 4 GB geheugen is krap: een MetaTrader, zo min mogelijk grafieken en geen
+  backtests op de VPS.
+NIET GETEST: een echte Windows-VPS. Het venster, de snelheid en het opnieuw
+openen zijn op Linux getest, START-VPS.cmd zelf nog niet. Kijk het eerste uur
+mee, sluit dan het bureaublad en kijk na een uur bij Controle > Stilstand.
 
 NIEUW · V27.53: TWEE KNOPPEN, CHALLENGE HALEN EN FUNDED HOUDEN (EA 2.23 BLIJFT)
 (geldt voor het kantoor boven alle oudere secties hieronder)

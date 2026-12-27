@@ -1,7 +1,7 @@
 'use strict';
 // Noodstop, demo-meter en controle (V27.45), stilstand (V27.46). Leest de MT5-gegevens van de brug en plaatst zelf nooit een order.
 // Alles staat in de TvW-map van MT5 (kantoor-hulp), dus het blijft bewaard bij een nieuwe versie van het kantoor.
-const fs=require('node:fs'), {createHash}=require('node:crypto');
+const fs=require('node:fs'), os=require('node:os'), {createHash}=require('node:crypto');
 const LIJN=require('./meterlijn.json'); // onderzoek/o2/p38.cjs, optie lijn: 244 starts in 2023-2026, hoge kosten. "5" en "10" zijn 1.3 (90 dagen), "r5" en "r10" de rustige trend (180 dagen), "s5" en "s10" de snelle versie en "p5" en "p10" 1.3 Plus (90 dagen)
 const lijnVan=(fase,tactiek)=>LIJN[({rustig:'r',snel:'s',plus:'p'}[tactiek]||'')+(fase===2?5:10)];
 const DAG=864e5, UUR=36e5, map='kantoor-hulp';
@@ -119,6 +119,11 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
     const moment=t=>new Date(t).toLocaleString('nl-NL',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit'});
     const goudDicht=wd===6||(wd===5&&uur>=21)||(wd===0&&uur<23)||(uur>=21&&uur<23);
     zet('Kantoor','goed',versie+' draait op deze pc.');
+    await probeer('Computer',async()=>{
+      const gb=n=>new Intl.NumberFormat('nl-NL',{maximumFractionDigits:1}).format(n/2**30)+' GB',vrij=os.freemem(),schijf=await fs.promises.statfs(root).then(x=>x.bavail*x.bsize),op=nu-os.uptime()*1000,krap=vrij<4e8,vol=schijf<5e9;
+      zet('Computer',krap||vol?'let':'goed',gb(vrij)+' geheugen vrij van '+gb(os.totalmem())+', '+gb(schijf)+' schijf vrij. Aan sinds '+new Date(op).toLocaleString('nl-NL',{timeZone:'Europe/Amsterdam',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.',
+        krap?'Sluit andere programma\'s en grafieken die je niet gebruikt.':vol?'Maak ruimte op de schijf. Als die vol is, kan het kantoor niets bewaren.':'');
+    });
     zet('Noodstop',stop.aan?'let':'goed',stop.aan?'Staat aan. Er gaan geen nieuwe orders uit.':'Staat uit.',stop.aan?'Zet hem bovenaan uit als je weer wilt handelen.':'');
     if(!t.connected&&!t.binding)zet('MetaTrader 5','fout',t.reason||'Geen gegevens van MT5.','Open MetaTrader, zet TeamVanWijk op een grafiek met AlleenMeekijken op false en kijk bij Experts.');
     else{
