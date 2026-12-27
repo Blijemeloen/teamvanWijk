@@ -21,8 +21,10 @@
 //        slecht=1 (ronde 147: elke stop sluit op de slechtste koers van dat stuk van de candle, goud per 5 en bitcoin per 15 minuten, in plaats van op de stop zelf)
 //        poort=<bestand met dag goud bitcoin> (ronde 148, eigen account: deel van het risico voor nieuwe trades per serverdag, zie poort.py)
 //        schokgrens=<1..5> week=<1 alles, 2 alleen goud> (ronde 147, zie proef.cjs)
+//        extra=<bestand van extra.py> exs=<% per trade van de sweep> exz=<% per dagbeweging van zwak slot, vier indexen samen> exkost=1 (ronde 153, funded: trades van andere bronnen op hetzelfde saldo; ze staan los van de robot. Regels X: jaar;start;sweep %;zwak slot %;aantal;overgeslagen)
 #include "mt5.hpp"
 #include <map>
+#include <array>
 #include <cfenv>
 #include <fcntl.h>
 #include <unistd.h>
@@ -35,6 +37,10 @@ long zomer(long utc){static long uur=-1,was=0;if(utc/3600==uur)return was;uur=ut
 struct Slot{long t;long i[2];};std::vector<Slot>slots;std::map<long,int>stand;std::map<long,std::pair<int,double>>keus;std::map<long,std::pair<double,double>>poort;std::map<string,string>o;
 struct Tik{long t;int b,a;};struct Maand{const Tik*p=nullptr;size_t n=0;long id=-1;
  void open(const string&map,long utc){time_t x=utc;tm g;gmtime_r(&x,&g);const long m=g.tm_year*12L+g.tm_mon;if(m==id)return;if(p)munmap((void*)p,n*sizeof(Tik));p=nullptr;n=0;id=m;char b[32];snprintf(b,32,"/%04d-%02d.bin",g.tm_year+1900,g.tm_mon+1);const int f=::open((map+b).c_str(),O_RDONLY);if(f<0)return;struct stat q;fstat(f,&q);n=q.st_size/sizeof(Tik);if(n)p=(const Tik*)mmap(nullptr,n*sizeof(Tik),PROT_READ,MAP_SHARED,f,0);close(f);}}maand;
+struct ETrade{int soort,groep;double t0,t1,p,st,r;std::vector<std::array<double,3>>v;};std::vector<ETrade>extra;std::map<std::pair<int,long>,std::pair<double,double>>schommel;
+struct EOpen{size_t k,i;double geld;};double eSom[2]={0,0};int eN=0,eWeg=0;
+void laadExtra(const string&f){FILE*x=fopen(f.c_str(),"rb");if(!x){fprintf(stderr,"mist %s\n",f.c_str());exit(1);}double h[8],q[3];while(fread(h,8,8,x)==8){ETrade e{(int)h[0],(int)h[7],h[1],h[2],h[3],h[4],h[5],{}};for(int i=0;i<(int)h[6];i++){if(fread(q,8,3,x)!=3)exit(1);e.v.push_back({q[0],q[1],q[2]});}extra.push_back(e);}fclose(x);
+ std::stable_sort(extra.begin(),extra.end(),[](const ETrade&a,const ETrade&b){return a.t0<b.t0;});x=fopen((f+".sd").c_str(),"r");int m;long d;double c,s;while(x&&fscanf(x,"%d %ld %lf %lf",&m,&d,&c,&s)==4)schommel[{m,d}]={c,s};if(x)fclose(x);}
 double getal(const char*n,double anders=0){auto p=o.find(n);return p==o.end()?anders:atof(p->second.c_str());}
 void laad(const string&map){for(int m=0;m<2;m++)for(int k=0;k<2;k++){string f=map+"/"+(m==0&&(o.count("tik")||o.count("tikcandles"))?string("t"):std::to_string(m))+(k?"M":"H")+".bin";FILE*x=fopen(f.c_str(),"rb");if(!x){fprintf(stderr,"mist %s\n",f.c_str());exit(1);}double r[6];auto&B=k?bron[m].M:bron[m].H;while(fread(r,8,6,x)==6)B.push_back({(long)r[0],r[1],r[2],r[3],r[4],1,(int)r[5],0});fclose(x);}
  if(FILE*x=fopen((map+(o.count("tikcandles")?"/tK.bin":"/0K.bin")).c_str(),"rb")){double r[6];while(fread(r,8,6,x)==6)bron[0].K.push_back({(long)r[0],r[1],r[2],r[3],r[4],1,(int)r[5],0});fclose(x);}
@@ -84,13 +90,25 @@ Uitslag draai(long t0,long eind,int tweede=0){schokA=schokV=Schok();schokTop[0]=
   if(R->start<=0)return;
   const double v=sim.saldo+sim.open();if(eigen){eTop=std::max(eTop,v);eSaldo=std::max(eSaldo,sim.saldo);eVal=std::min(eVal,(v/eTop-1)*100);eValS=std::min(eValS,(v/eSaldo-1)*100);eDag=std::min(eDag,(v/nacht-1)*100);}u.laag=std::min(u.laag,(v/R->start-1)*100);const long pd=R->PraagDag(t);if(pd!=praag){praag=pd;nacht=sim.saldo;if(R->stadium==R->LOOPT){diep=v<=R->start*.92?diep+1:0;u.diep=std::max(u.diep,diep);}}u.dag=std::min(u.dag,(v-nacht)/R->start*100);};
  auto niveau=[&](int deel){const int m=deel/2;int n=0;double h=0;for(auto&t:R->T.v)if(t.deel==deel&&t.open){n++;h=std::max(h,t.in);}return n>0?h+R->K[m].atr:R->K[m].hoog;};
+ // Trades van andere bronnen (ronde 153): bedrag vast bij de instap, keer de rem; in de eerste kwartier van elk uur telt de slechtste koers van dat uur
+ std::vector<EOpen>E;size_t eK=std::lower_bound(extra.begin(),extra.end(),(double)t0,[](const ETrade&e,double t){return e.t0<t;})-extra.begin();eSom[0]=eSom[1]=0;eN=eWeg=0;const double exs=getal("exs"),exz=getal("exz"),exS[6]={.01,getal("exeth",.1),getal("exindex",.01),getal("exindex",.01),getal("exindex",.01),getal("exindex",.01)},exP[6]={47158,1317,7080.8,26332.8,49082.1,2649.27};long eDagnr=-1;
+ auto eDicht=[&](size_t j,double r){const auto&e=extra[E[j].k];const double w=E[j].geld*r;sim.saldo+=w;eSom[e.soort>1]+=w;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,sim.nu+sim.klok,0,0,0,w,0,0,0,'x'});E.erase(E.begin()+j);};
+ auto eStand=[&](const EOpen&x,double t,bool laag){const auto&e=extra[x.k];size_t i=std::upper_bound(e.v.begin(),e.v.end(),t,[](double t,const std::array<double,3>&a){return t<a[0];})-e.v.begin();return i==0?0.:e.v[i-1][laag?2:1];};
+ auto eWaarde=[&](double t,bool laag){sim.extra=0;for(auto&x:E)sim.extra+=x.geld*eStand(x,t,laag);};
+ auto eStap=[&](long t){if(extra.empty())return;for(size_t j=0;j<E.size();)if(extra[E[j].k].t1<=t)eDicht(j,extra[E[j].k].r);else j++;eWaarde(t,false);
+  if(t/86400!=eDagnr){eDagnr=t/86400;for(int m=0;m<2;m++){auto z=schommel.find({m,eDagnr-1});if(z==schommel.end())continue;double b=0;for(auto&x:E)if(extra[x.k].soort==m)b+=x.geld/extra[x.k].st*(extra[x.k].p>0?1:-1);const double g=fabs(b)*z->second.first*z->second.second,top=2*exs/100*sim.saldo*std::max(.1,R->start>0?R->Rem():1.);
+    if(g>top)for(auto&x:E)if(extra[x.k].soort==m){const double w=x.geld*(1-top/g),r=eStand(x,t,false)-3e-4*fabs(extra[x.k].p)/extra[x.k].st;sim.saldo+=w*r;eSom[0]+=w*r;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,sim.nu+sim.klok,0,0,0,w*r,0,0,0,'x'});x.geld-=w;}}eWaarde(t,false);}
+  for(;eK<extra.size()&&extra[eK].t0<=t;eK++){const auto&e=extra[eK];const bool slot=e.soort>1;const double pr=(slot?exz/4:exs)/100;if(pr<=0||R->stadium==R->KWIJT)continue;const double rem=R->start>0?R->Rem():1;double g=sim.saldo*pr*rem;
+   const double eq=sim.saldo+sim.open();double open=slot?2*g:g;for(auto&x:E)open+=x.geld*(extra[x.k].soort>1?2:std::max(0.,1+std::min(0.,eStand(x,t,false))));for(auto&p:sim.P)open+=std::max(0.,(p.type==0?1:-1)*(p.in-p.sl)*p.lots*bron[p.m].maat);if(open>.045*eq*rem){eWeg++;continue;}
+   const double lot=g/(e.st/fabs(e.p))/exP[e.soort]/exS[e.soort],heel=lot<1&&lot>=.5?1:floor(lot+1e-9);if(heel<=0){eWeg++;continue;}g*=heel/lot;eN++;E.push_back({eK,0,g});}
+  eWaarde(t,t%3600==0);};
  for(size_t k=std::lower_bound(slots.begin(),slots.end(),t0,[](const Slot&s,long t){return s.t<t;})-slots.begin();k<slots.size()&&slots[k].t<eind;k++){
-  const Slot&s=slots[k];
+  const Slot&s=slots[k];if(sim.nu<s.t)sim.nu=s.t;eStap(s.t);
   if(eigen&&s.t%3600==0&&!sim.P.empty()&&getal("schok")>0){double w[2]={0,0};for(auto&p:sim.P)w[p.m]+=(p.type==0?1:-1)*p.lots*bron[p.m].maat*sim.q[p.m].bid;const double v=sim.saldo+sim.open();const double x[3]={((v-.03*w[0]-.15*w[1])/eInleg-1)*100,((v-.05*w[0])/eInleg-1)*100,((v-.25*w[1])/eInleg-1)*100};schokA.bij(x);if((s.t/86400+4)%7==5&&s.t%86400==82800)schokV.bij(x);for(int m=0;m<2;m++)schokTop[m]=std::max(schokTop[m],w[m]/v);}
   if(eigen&&s.t/86400!=dag){const double v=sim.saldo+sim.open();time_t x=s.t;tm g;gmtime_r(&x,&g);if(g.tm_mon!=eM){if(eM>=0){eMaand.push_back(v);if(maandgeld!=0&&sim.saldo+maandgeld>0){boek(maandgeld);sim.saldo+=maandgeld;nacht+=maandgeld;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,s.t+sim.klok,0,0,0,maandgeld,0,0,0,'x'});}}eM=g.tm_mon;if(R->start>0&&R->compleet&&R->boekingen==(int)sim.D.size()&&!R->T.v.empty()&&fabs(R->start-eInleg)>.01)fout("inleg "+std::to_string(R->start)+" in plaats van "+std::to_string(eInleg));}if(dagpad)printf("D;%ld;%.2f\n",s.t/86400,v);}
   if(funded){
    if(R->start>0&&fabs(R->start-acc)>.01)fout("start verschoven naar "+std::to_string(R->start));
-   if(s.t/86400!=dag&&(s.t/86400+4)%7==6&&s.t-fLaatst>=14*86400-3600&&R->start>0){const double x=std::min(sim.saldo,sim.saldo+sim.open())-R->start*(1+getal("buffer",3)/100);if(x>=.005*R->start){sim.saldo-=x;nacht-=x;fUit+=x;fLaatst=s.t;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,s.t+sim.klok,0,0,0,-x,0,0,0,'x'});}}
+   if(s.t/86400!=dag&&(s.t/86400+4)%7==6&&s.t-fLaatst>=14*86400-3600&&R->start>0&&(E.empty()||std::min(sim.saldo,sim.saldo+sim.open())-R->start*(1+getal("buffer",3)/100)>=.02*R->start)){while(!E.empty())eDicht(0,eStand(E[0],s.t,false));sim.extra=0;const double x=std::min(sim.saldo,sim.saldo+sim.open())-R->start*(1+getal("buffer",3)/100);if(x>=.005*R->start){sim.saldo-=x;nacht-=x;fUit+=x;fLaatst=s.t;sim.D.push_back({0,0,DEAL_ENTRY_IN,DEAL_TYPE_BALANCE,s.t+sim.klok,0,0,0,-x,0,0,0,'x'});}}
    const long i=s.i[0],wd=(s.t/86400+4)%7;for(auto&p:sim.P){if(p.m==1)fWeekend+=wd==0||wd==6;else if(i>0&&bron[0].M[i].time-bron[0].M[i-1].time>8100&&bron[0].M[i].time/86400!=20420)fPauze++; // 20420 = 28 november 2025, storing van de beurs, niet te voorzien
    }}
   if(s.t/86400!=dag){for(auto&p:sim.P){double n=0;for(long d=dag;d<s.t/86400;d++)n+=p.m==1?1:std::vector<double>{1,1,3,1,1,0,0}[(d+3)%7];p.swap-=p.lots*bron[p.m].maat*(p.type==0?sim.q[p.m].bid:sim.q[p.m].ask)*sim.rente[p.m][p.type]*n;}dag=s.t/86400;
@@ -130,6 +148,7 @@ Uitslag draai(long t0,long eind,int tweede=0){schokA=schokV=Schok();schokTop[0]=
  if(getal("handel")>0){std::map<long,Deal>in;for(auto&d:sim.D){if(d.type>1)continue;if(d.entry==DEAL_ENTRY_IN){in[d.id]=d;continue;}auto&a=in[d.id];printf("T;%ld;%ld;%d;%d;%ld;%.3f;%.3f;%.2f;%ld;%.3f;%c;%.2f;%.3f\n",t0,d.id,(int)(a.magic%10),a.type?-1:1,a.t,a.price,a.sl,a.lots,d.t,d.price,d.reden,d.profit+d.swap+a.com,w.risico[d.id]);}
   for(auto&p:sim.P){auto&a=in[p.id];printf("T;%ld;%ld;%d;%d;%ld;%.3f;%.3f;%.2f;0;0;o;0;%.3f\n",t0,p.id,(int)(a.magic%10),a.type?-1:1,a.t,a.price,a.sl,a.lots,w.risico[p.id]);}}
  if(sim.hef[0]>0){margeTop=std::max(margeTop,sim.drukst);margeLaag=std::min(margeLaag,sim.niveau);margeDwang+=sim.gedwongen;margeKrap+=sim.krap;margeNee|=sim.krap>0;if(sim.drukst>.8)margeVol=true;}
+ if(!extra.empty())printf("X;%ld;%.2f;%.2f;%d;%d\n",t0/86400,eSom[0]/acc*100,eSom[1]/acc*100,eN,eWeg);
  if(funded||eigen){fEind=(sim.saldo+sim.open())/acc*100-100;for(auto&d:sim.D)if(d.type<2&&d.m==0){auto p=std::lower_bound(nieuws.begin(),nieuws.end(),d.t-sim.klok-120);fNieuws+=p!=nieuws.end()&&*p<=d.t-sim.klok+120;}}
  delete R;delete R2;return u;}
 // Candles uit tikken (biedprijs), in servertijd.
@@ -155,7 +174,7 @@ int stopmeter(){Robot R{};R.DemoRekening=5001;for(int m=0;m<2;m++)R.K[m].naam=br
 int main(int c,char**v){
  const string wat=v[1];if(wat=="tikcandles")return tikcandles(v[2],v[3]);if(wat=="boekhouding")return boekhouding();if(wat=="stopmeter")return stopmeter();
  feenableexcept(FE_DIVBYZERO|FE_INVALID); // delen door nul zet een robot in MT5 stil, hier stopt het programma
- for(int i=wat=="starten"?4:c;i<c;i++){string s=v[i];auto p=s.find('=');o[s.substr(0,p)]=s.substr(p+1);}laad(v[2]);
+ for(int i=wat=="starten"?4:c;i<c;i++){string s=v[i];auto p=s.find('=');o[s.substr(0,p)]=s.substr(p+1);}laad(v[2]);if(o.count("extra"))laadExtra(o["extra"]);
  if(wat=="lijn"||wat=="keus"){Robot R{};sim.saldo=1;R.K[0].naam=bron[0].naam;R.K[1].naam=bron[1].naam;const long van=atol(v[3]),tot=atol(v[4]),stap=c>5?atol(v[5]):1;
   for(long d=van;d<tot;d+=stap){if(wat=="lijn"){const long t=d*86400;sim.nu=t+1;for(int m=0;m<2;m++){sim.ih[m]=zoek(bron[m].H,t);sim.im[m]=zoek(bron[m].M,t);}Arr<Robot::Markt>L;double a=0,b=0;R.Lang(L,2);const int s=R.Resultaatlijn(L,d,a,b);printf("%ld %d %.6f %.6f\n",d,s,a,b);}
    else{if(!R.Werkdag(d))continue;const long t=R.Server(d*86400+7200);sim.nu=t+1;sim.ih[0]=zoek(bron[0].H,t);sim.im[0]=zoek(bron[0].M,t);Arr<Robot::Markt>L;Arr<Robot::Keus>A;R.Lang(L,1);const int n=ArraySize(L[0].H)<1500||ArraySize(L[0].M)==0?0:R.Keuzes(L[0],A);const bool er=n>0&&A[n-1].d==d;printf("%ld %d %d %.4f %d\n",d,er?A[n-1].doe:0,er?A[n-1].kant:0,er?A[n-1].ver:0,n);}}

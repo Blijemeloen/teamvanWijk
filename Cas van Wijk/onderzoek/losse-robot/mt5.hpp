@@ -33,7 +33,7 @@ struct Sim{long nu=0;MqlTick q[2];long ih[2]={-1,-1},im[2]={-1,-1};double saldo=
  int leeg=0,laat=0,traag=0,grafiek=1,modus=ACCOUNT_TRADE_MODE_DEMO,marge=ACCOUNT_MARGIN_MODE_RETAIL_HEDGING,algo=1,verbonden=1,tester=0,wachtend=0,verberg=0,meld=0;long login=5001,klok=0,geweigerd=0;double weiger=0;std::mt19937 kans{1};int gekozen=-1;std::vector<string>log;bool praat=false;string paneel,firma="Nagebootst";
  // Marge (ronde 135): hef = hefboom per markt, 0 = geen margecontrole. Alle trades tellen op, ook tegengestelde.
  double hef[2]={0,0},drukst=0,niveau=1e9;long krap=0,gedwongen=0;double marge_()const{double x=0;for(auto&p:P)if(hef[p.m]>0)x+=p.lots*bron[p.m].maat*p.in/hef[p.m];return x;}
- double open()const{double x=0;for(auto&p:P)x+=(p.type==0?q[p.m].bid-p.in:p.in-q[p.m].ask)*p.lots*bron[p.m].maat+p.swap;return x;}
+ double extra=0;double open()const{double x=extra;for(auto&p:P)x+=(p.type==0?q[p.m].bid-p.in:p.in-q[p.m].ask)*p.lots*bron[p.m].maat+p.swap;return x;}
  // comUit = deel van de commissie dat de broker pas bij het sluiten rekent, sluitSlip = glijden als de robot zelf sluit, toeslag = deel van winst en verlies dat FTMO rekent op een rekening die niet in dollars is (ronde 137)
  void sluit(size_t i,double prijs,ulong magic,char reden){Positie p=P[i];double w=(p.type==0?prijs-p.in:p.in-prijs)*p.lots*bron[p.m].maat,k=-prijs*comBp[p.m]*1e-4*comUit*p.lots*bron[p.m].maat;w-=fabs(w)*toeslag;saldo+=w+p.swap+k;D.push_back({p.id,p.m,DEAL_ENTRY_OUT,1-p.type,nu+klok,prijs,p.sl,p.lots,w,p.swap,k,magic,reden});P.erase(P.begin()+i);}
  // Stops en doelen bij de broker. gat = de koers sprong (eerste tick van een candle), anders ging hij er rustig doorheen.

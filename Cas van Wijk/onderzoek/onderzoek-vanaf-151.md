@@ -182,3 +182,44 @@ python3 prive/landen.py kies                          # ronde 152 A
 python3 prive/landen.py newyork                       # ronde 152 B
 python3 prive/drie.py watals                          # kleinere voordelen
 ```
+
+## Ronde 153: Funded houden met de twee winstbronnen van het privéaccount (Claude, 27 december 2026)
+
+**Vraag van Cas:** "Ga door met verbeteren van Funded houden." Doel: 3 tot 4% per maand, hoogstens 1% kans om de rekening te verliezen.
+
+**Waarom dit.** Ronde 141 en 143: meer risico, een andere verdeling of een mildere rem helpt niet; funded staat stil in jaren zonder trend in goud en bitcoin. Daar helpt alleen een winstbron die dan wél verdient. Ronde 149 en 150 vonden er twee: de sweep op bitcoin en ether (4 uur, break-even) en zwak slot op vier Amerikaanse indexen. Die zijn nooit op funded gemeten.
+
+**Plan, vastgelegd vóór de uitkomst.** De echte code van TVW-Plus 1.41 handelt zoals altijd; de extra trades lopen op hetzelfde saldo mee, zodat rem, plafond, daggrens en uitbetalen alles samen zien.
+- *Regels van de bronnen:* niets veranderd, behalve wat FTMO vraagt: vrijdag alles dicht (sweep 23 uur servertijd, zwak slot 15.55 uur New York, geen instap op vrijdag bij zwak slot en in het weekend bij de sweep).
+- *Kosten:* bitcoin 7 bp en ether 10 bp heen en terug plus 2 bp glijden per kant, nachtrente 8,3 bp (30% per jaar) zoals bij FTMO; indexen zoals in ronde 150.
+- *Grootte:* bedrag vast bij de instap, keer de rem van de robot. Sweep: s% per trade, dagelijks plafond van 2 keer s per munt. Zwak slot: z% van het saldo per gewone dagbeweging van de vier samen. Hele lots tegen de prijs van nu (0,01 bitcoin, 0,1 ether, 0,01 lot index).
+- *Negen versies:* S1 (s 0,15), S2 (s 0,30), Z1 (z 0,20), Z2 (z 0,40), SZ11, SZ22, en zonder het Azië-deel A0, A0SZ11, A0SZ22.
+- *Kiezen op 2018–2022* (vier klokken, 31 starts per jaar en klok, een jaar per start, 10.000 dollar, lots van nu): hoogste opbrengst met hoogstens 1% kwijt en slechtste dag niet onder −4%.
+- *Overnemen alleen als* de gekozen versie op 2023–2026 hoogstens 1% kwijtraakt, minstens 20% meer opbrengt dan nu, het zwakste jaar niet lager is, een jaar zonder uitbetaling niet vaker voorkomt, en hij met dubbele kosten in beide perioden nog meer opbrengt dan nu.
+- *Niet blind:* de sweep is gekozen op 2016–2021 en gecontroleerd op 2022–2026, zwak slot op 2007–2021 en 2022–2026. De bronnen zelf kennen dus beide perioden; alleen hun werking op funded is nieuw. Een echte bevestiging kan alleen een demo geven.
+
+**Aanpassing, vastgelegd na de losse bronnen en vóór elke uitkomst op een rekening.** Vrijdag sluiten brengt de sweep van gemiddeld +0,47/+0,44R naar +0,11/+0,13R per trade (bitcoin/ether): de grote winnaars lopen weken. Nagelezen: FTMO vraagt sinds 11 oktober 2026 alleen nog om te sluiten voor een pauze van meer dan 2 uur (ftmo.com/en/faq/can-i-hold-positions-overnight-or-over-the-weekend), en BTCUSD en ETHUSD handelen daar ook zaterdag en zondag met een pauze van hoogstens 1 uur en 10 minuten (bestprops.com, proea.app). De sweep blijft daarom in alle negen versies het weekend open. Uitbetalen vraagt dat alles dicht is: staat er een sweep open, dan betaalt hij alleen uit als er minstens 2% te halen is en sluit hij de sweep dan. Zwak slot gaat wel elke vrijdag dicht.
+
+### Ronde 153 B: helpt de nieuwe informatie uit de databank? (plan, vóór de uitkomst)
+
+`../databank/` heeft nu 58 reeksen. Tien daarvan zijn nog nooit als weging getest. Zelfde proef en zelfde eisen als ronde 151 (1,5 / 0,5 keer de inzet; beter in beide helften, beter dan 95% van 500 verschoven momenten, rekening beter; daarna één controle op 2022–2026). Een getal telt pas mee vanaf de dag dat het bekend was. "Hoog" = boven de middelste waarde van een jaar.
+- *Zwak slot:* D1 VVIX hoog = gunstig; D2 aandelen bewegen samen (COR1M) hoog = gunstig; D3 SKEW laag = gunstig; D4 kas van de overheid in 20 beursdagen gedaald = gunstig (er komt geld in de markt).
+- *Goudtrend:* D5 onrust in olie (OVX) hoog = gunstig; D6 bezit van de Fed gegroeid in 13 weken = gunstig; D7 kas van de overheid gedaald = gunstig; D8 laatste veiling van 10 jaar minder gevraagd dan het gemiddelde van de twaalf ervoor = gunstig.
+- *Sweep:* D9 geld in de markt (bezit Fed − kas − reverse repo) gegroeid in 4 weken = gunstig bij koop, ongunstig bij verkoop; D10 VVIX hoog = gunstig.
+
+**Uitkomst (`TVW_DATA=... python3 -B prive/databank.py kies`, daarna `controle D5:0`): alle tien afgewezen.** Sharpe van de bron zonder → met weging:
+
+| Signaal | Eerste helft | Tweede helft | Beter dan toeval | Oordeel |
+|---|---|---|---|---|
+| Zwak slot: VVIX hoog | 0,63 → 0,40 | 0,91 → 0,73 | 7% | nee |
+| Zwak slot: aandelen bewegen samen | 0,63 → 0,66 | 0,91 → 0,90 | 78% | nee |
+| Zwak slot: SKEW laag | 0,63 → 0,39 | 0,91 → 0,84 | 20% | nee |
+| Zwak slot: kas overheid daalt | 0,63 → 0,58 | 0,91 → 0,84 | 51% | nee |
+| Goud: onrust in olie hoog | 0,45 → 0,51 | 0,32 → 0,59 | 97% | door naar de controle |
+| Goud: bezit Fed groeit | 0,45 → 0,26 | 0,32 → 0,25 | 12% | nee |
+| Goud: kas overheid daalt | 0,45 → 0,60 | 0,32 → −0,13 | 40% | nee |
+| Goud: slappe veiling | 0,45 → 0,28 | 0,32 → 0,47 | 54% | nee |
+| Sweep: geld in de markt groeit | 2,40 → 2,39 | 1,62 → 1,55 | 69% | nee |
+| Sweep: VVIX hoog | 2,40 → 2,16 | 1,62 → 1,74 | 58% | nee |
+
+Controle op 2022–2026 van onrust in olie: 1,13 → 0,96, beter dan 43% van de willekeurige momenten. Dus toeval; één op de tien door de eerste eis was te verwachten.
