@@ -1,0 +1,2 @@
+Zet hier je eigen CSV neer: eerste kolom de datum (2026-12-27), tweede kolom het getal, bovenaan een kopregel.
+Hij staat dan vanzelf in de databank onder "Eigen bestanden". Wat hier staat gaat niet naar GitHub.
