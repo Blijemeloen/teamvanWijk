@@ -150,9 +150,11 @@ Na uitkomst A gelezen: [Quantpedia (oktober 2026)](https://quantpedia.com/buy-th
 
 *Proef:* precies dezelfde regel op GER40, UK100, FRA40, EU50, JP225 en AUS200, maar met de dag van New York (9.30 uur, handelen om 15.55 uur). HK50 heeft op dat uur geen koers. Kosten twee keer zo hoog, want de spread is buiten de eigen beurstijd groter. Eén mandje van zes, dezelfde drie eisen als bij A en dezelfde ene controle.
 
+**Uitkomst B: afgewezen.** Sharpe 0,20 (2007–2015) en −0,02 (2016–2021), eis 0,3. Samen met Amerika 0,48 / 0,51 in plaats van 0,63 / 0,91, en de rekening 4,9 in plaats van 6,1% per maand. De samenhang met Amerika is +0,68 per week, dus het spreidt ook nauwelijks. Wel is het op de klok van New York in tien van de twaalf vergelijkingen beter dan op de eigen klok, ondanks dubbele kosten (Duitsland −0,16 → +0,38, Japan 0,13 → 0,49): de uitleg klopt deels, maar er valt niet mee te verdienen. 2022–2026 is niet geopend.
+
 ### Wat blijft er over als de voordelen in het echt kleiner zijn? (`drie.py watals`)
 
-Zelfde trades en zelfde schommelingen, alleen het gemiddelde voordeel kleiner. Bekend uit onderzoek naar 97 gepubliceerde tactieken: buiten de test blijft gemiddeld 74% over, na publicatie 42% ([McLean en Pontiff](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623)). Zonder lots, 0,58% risico:
+Zelfde trades en zelfde schommelingen, alleen het gemiddelde voordeel kleiner. Bekend uit onderzoek naar 97 gepubliceerde tactieken: buiten de test is de winst gemiddeld 26% lager, na publicatie 58% lager ([McLean en Pontiff, samenvatting CFA Institute](https://rpc.cfainstitute.org/research/cfa-digest/2016/06/does-academic-research-destroy-stock-return-predictability-digest-summary)). Zonder lots, 0,58% risico:
 
 | Voordeel | Per maand | Diepste val | Verliesjaren 2016–2026 | Kans op een verliesjaar (geloot) |
 |---|---|---|---|---|
@@ -172,10 +174,11 @@ Zelfde trades en zelfde schommelingen, alleen het gemiddelde voordeel kleiner. B
 
 **Meelopen op papier kan zonder pc, VPS of broker.** De openbare map van Binance heeft elke dag nieuwe koersen van bitcoin en ether (4 uur), goud (XAUUSDT, 5 minuten, sinds 11 december 2025) en de Amerikaanse indexen via SPYUSDT en QQQUSDT (sinds 6 april 2026) en IWMUSDT (sinds 8 juni 2026); US30 ontbreekt. Niets gebouwd: dat wacht op een ja van Cas.
 
-**Conclusie.** Rondes 150 tot en met 152 leveren één verbetering op (zwak slot op Amerikaanse indexen, van 3,7 naar 5,2% per maand bij 30% val in de test). Negentien signalen uit cijfers en nieuws en drie mandjes andere landen vielen af. Oude koersen geven geen nieuw bewijs meer: alleen vooruit testen kan nog laten zien hoeveel van het voordeel echt is.
+**Conclusie.** Rondes 150 tot en met 152 leveren één verbetering op (zwak slot op Amerikaanse indexen, van 3,7 naar 5,2% per maand bij 30% val in de test). Negentien signalen uit cijfers en nieuws en vier mandjes met andere landen vielen af. Oude koersen geven geen nieuw bewijs meer: alleen vooruit testen kan nog laten zien hoeveel van het voordeel echt is.
 
 ```
 python3 prive/zwakslot.py <npz> <TVW_DATA>/slot.npz   # Amerika, ongewijzigd
-python3 prive/landen.py kies                          # ronde 152
+python3 prive/landen.py kies                          # ronde 152 A
+python3 prive/landen.py newyork                       # ronde 152 B
 python3 prive/drie.py watals                          # kleinere voordelen
 ```
