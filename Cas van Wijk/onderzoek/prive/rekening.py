@@ -42,12 +42,16 @@ def stemmen(k=1.,lijnen=(25,50,100,200),nacht=1.):
                 for q in O.trades(n,sp,gl,nt*nacht,v,2,(f'trend={t}',),k):z=(q[0],q[2],v);U[z]=(q,U[z][1]+1/len(lijnen))if z in U else(q,1/len(lijnen))
         uit[n]=sorted((*q,w)for q,w in U.values())
     return uit
-def echt(T,X,R,risico,goud=1.,rem=None,plaf=2.,saldo=None,prijs=None,stap=None,k=1.,dagen=None,vanaf=0,krediet=None):
+def echt(T,X,R,risico,goud=1.,rem=None,plaf=2.,saldo=None,prijs=None,stap=None,k=1.,dagen=None,vanaf=0,krediet=None,slot=None,slotmax=None):
     """Rekening zoals een robot hem draait. T = trades per munt (stemmen), risico = deel van het vermogen per volle sweep-trade.
     Het bedrag op het spel staat vast bij de instap; elke dag plafond per munt (plaf x risico) en rem=(v,c) op nieuwe trades, goud en plafond.
-    saldo + prijs + stap: hele lots alsof de munt nu 'prijs' kost (naar beneden afgerond, onder een halve kleinste lot niet). krediet: hoogstens zoveel keer het vermogen aan munten open (hefboom 1:2 = 2)"""
+    saldo + prijs + stap: hele lots alsof de munt nu 'prijs' kost (naar beneden afgerond, onder een halve kleinste lot niet). krediet: hoogstens zoveel keer het vermogen aan munten open (hefboom 1:2 = 2).
+    slot (ronde 150): zwak slot op indexen = (rendement per index en dag, omvang per index en dag, gewicht tegenover goud); omvang vast bij de instap, bij hele lots met prijs['INDEX'] en stap['INDEX'] (een rij per index); slotmax: alle indexen samen hoogstens zoveel keer het vermogen"""
     GL=bool(prijs)and'GOUD'in prijs;T={**T,'GOUD':LOS['uur']}if GL else T;KO={n:O.koers(n)for n in T};KS={m[0]:(m[1]*k,m[2]*k)for m in O.M};E=saldo or 1.;top=E;uit=[];N_=len(DAG);start={n:[[]for _ in range(N_)]for n in T};op={n:[]for n in T}
     fg=goud*risico*R['crypto'].std()/2;du=.5*fg/R['goud_uur'].std();dd=.5*fg/R['goud_dag'].std();gemist=klein=0;hef=[];n_=0;gem_g=0
+    if slot is not None:
+        sr,so,sg=slot;ds=sg*fg*(.5*(R['goud_uur']/R['goud_uur'].std()+R['goud_dag']/R['goud_dag'].std())).std()/sr.mean(0).std()/len(sr);sb=np.zeros(len(sr));gem_i=0;hi=[]
+    gd=[]
     for n in T:
         for q in T[n]:
             i=int(q[0])//86400-D0
@@ -56,6 +60,13 @@ def echt(T,X,R,risico,goud=1.,rem=None,plaf=2.,saldo=None,prijs=None,stap=None,k
         s=1. if rem is None else float(np.clip((E/top-rem[0])/rem[1],0,1));B=E;w=0.;h=0.
         w+=B*s*(du*X['goud_uur'][i]*(not GL)+dd*X['goud_dag'][i])
         if GL and LOS['dag'][i]>0:x=B*s*dd*LOS['dag'][i]/prijs['GOUD'];w+=B*s*dd*X['goud_dag'][i]*(np.floor(x/stap['GOUD']+.5)*stap['GOUD']/x-1) # dagtrend op hele lots
+        if slot is not None:
+            for m in range(len(sr)):
+                if so[m,i]>0 and(i==vanaf or so[m,i-1]==0): # nieuwe trade vandaag: bedrag vast, eventueel op hele lots
+                    sb[m]=B*s*ds if slotmax is None else min(B*s*ds,slotmax*B/len(sr)/so[m,i])
+                    if prijs:st=prijs['INDEX'][m]*stap['INDEX'][m];x=sb[m]*so[m,i];y=np.floor(x/st+.5)*st;gem_i+=y==0;sb[m]*=y/x
+                w+=sb[m]*sr[m,i]
+            hi.append(sum(sb[m]*so[m,i]for m in range(len(sr)))/B)
         vol=sum(g/q[4]*KO[n][0][i-1]for n in T for g,q,_,_ in op[n]if n!='GOUD')if krediet else 0.
         for n in T:
             C,sd=KO[n];nieuw=[]
@@ -83,9 +94,9 @@ def echt(T,X,R,risico,goud=1.,rem=None,plaf=2.,saldo=None,prijs=None,stap=None,k
                 c=gr/x;f=(1-c)*sum(g/q[4]for g,q,_,_ in blijft)*C[i];dag=i+D0;w-=f*(KS[n][0]*(3 if dag<17532 else .5)+KS[n][1]*(5 if dag<17532 else 1))
                 for t in blijft:t[0]*=c
             h+=abs(sum(g*q[2]/q[4]for g,q,_,_ in blijft))*C[i]
-        E+=w;uit.append(E/B-1);top=max(top,E);hef.append(h/max(E,1e-9))
+        gd.append((sum(g*q[2]/q[4]for g,q,_,_ in op['GOUD'])*KO['GOUD'][0][i]if GL else 0.)/B+s*dd*(LOS['dag'][i]if len(LOS)else 0.));E+=w;uit.append(E/B-1);top=max(top,E);hef.append(h/max(E,1e-9))
         if E<=0:break
-    return np.array(uit),dict(goud_gemist=gem_g,gemist=gemist,klein=klein,trades=n_,hefboom=np.array(hef))
+    return np.array(uit),dict(**({}if slot is None else dict(index_gemist=gem_i,index=np.array(hi))),goud=np.array(gd),goud_gemist=gem_g,gemist=gemist,klein=klein,trades=n_,hefboom=np.array(hef))
 NU=dict(prijs=dict(BTC=59612.76,ETH=1665.49,GOUD=3658.01),stap=dict(BTC=.01,ETH=.1,GOUD=1.)) # munten 30 november, goud 18 december 2026; kleinste lot: 0,01 bitcoin, 0,1 ether (aangenomen), 1 ounce goud (0,01 lot)
 def toon(n,q):print(f'{n:46} {maand(q):4.1f}%/mnd (2016-21 {maand(q[J<=2021]):4.1f}, 2022-26 {maand(q[J>2021]):4.1f}) val {100*val(q):.0f}% |',' '.join(f'{x:+.0f}'for x in jr(q)))
 if __name__=='__main__':
