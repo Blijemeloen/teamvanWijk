@@ -23,12 +23,12 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 
 | Wat | Laatste stand | Vanaf | Wat het zegt | Getest? | Waar |
 |---|---|---|---|---|---|
-| Kas van de Amerikaanse overheid (TGA) | 905,77 miljard dollar (2026-12-23) | 2005 | Beginstand van die dag. Loopt de kas vol, dan gaat er geld uit de markt; loopt hij leeg, dan komt er geld bij. | nog niet getest | [GitHub](gegevens/schatkist.csv), bron [US Treasury (Fiscal Data)](https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/) |
-| Geld geparkeerd bij de Fed (reverse repo) | 0,85 miljard dollar (2026-12-24) | 2013 | Geld dat even niet in de markt zit. Daalt het, dan komt dat geld vrij. | nog niet getest | [GitHub](gegevens/reverse_repo.csv), bron [New York Fed](https://www.newyorkfed.org/markets/desk-operations/reverse-repo) |
-| Leningen in bezit van de Fed (SOMA) | 6.374 miljard dollar (2026-12-23) | 2003 | Per week. Koopt de Fed bij, dan komt er geld in de markt. | nog niet getest | [GitHub](gegevens/fed_bezit.csv), bron [New York Fed](https://www.newyorkfed.org/markets/soma-holdings) |
+| Kas van de Amerikaanse overheid (TGA) | 905,77 miljard dollar (2026-12-23) | 2005 | Beginstand van die dag. Loopt de kas vol, dan gaat er geld uit de markt; loopt hij leeg, dan komt er geld bij. | getest, hielp niet | [GitHub](gegevens/schatkist.csv), bron [US Treasury (Fiscal Data)](https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/) |
+| Geld geparkeerd bij de Fed (reverse repo) | 0,85 miljard dollar (2026-12-24) | 2013 | Geld dat even niet in de markt zit. Daalt het, dan komt dat geld vrij. | getest, hielp niet | [GitHub](gegevens/reverse_repo.csv), bron [New York Fed](https://www.newyorkfed.org/markets/desk-operations/reverse-repo) |
+| Leningen in bezit van de Fed (SOMA) | 6.374 miljard dollar (2026-12-23) | 2003 | Per week. Koopt de Fed bij, dan komt er geld in de markt. | getest, hielp niet | [GitHub](gegevens/fed_bezit.csv), bron [New York Fed](https://www.newyorkfed.org/markets/soma-holdings) |
 | Balans van de ECB | 5.906 miljard euro (2026-12-18) | 1999 | Per week. Hetzelfde idee als bij de Fed, voor de euro. | nog niet getest | [GitHub](gegevens/ecb_balans.csv), bron [ECB](https://data.ecb.europa.eu/) |
 | Staatsschuld VS | 40.834 miljard dollar (2026-12-23) | 1993 | Wordt vaak genoemd als reden om goud te kopen; zegt niets over de dag of week. | nog niet getest | [GitHub](gegevens/staatsschuld.csv), bron [US Treasury (Fiscal Data)](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/) |
-| Veiling 10 jaar VS: vraag tegen aanbod | 2,77 keer (2026-10-07) | 2003 | Hoeveel keer er geboden is op nieuwe staatsleningen. Weinig vraag laat de rente springen. | nog niet getest | [GitHub](gegevens/veiling_10j.csv), bron [US Treasury (Fiscal Data)](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/) |
+| Veiling 10 jaar VS: vraag tegen aanbod | 2,77 keer (2026-10-07) | 2003 | Hoeveel keer er geboden is op nieuwe staatsleningen. Weinig vraag laat de rente springen. | getest, hielp niet | [GitHub](gegevens/veiling_10j.csv), bron [US Treasury (Fiscal Data)](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/) |
 | Veiling 30 jaar VS: vraag tegen aanbod | 2,54 keer (2026-10-08) | 2006 | Zelfde, voor leningen van 30 jaar. | nog niet getest | [GitHub](gegevens/veiling_30j.csv), bron [US Treasury (Fiscal Data)](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/) |
 
 ## Dollar
@@ -48,12 +48,12 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 | GVZ: verwachte schommeling goud | – | 2009 | Hetzelfde voor goud. Helpt om de grootte van bewegingen te schatten, niet de richting. | getest, hielp niet | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
 | VIX9D: verwachte schommeling, 9 dagen | – | 2011 | Staat deze boven de VIX, dan is er acute stress. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
 | VIX3M: verwachte schommeling, 3 maanden | – | 2009 | Staat de VIX hierboven, dan is er paniek. | getest, hielp niet | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
-| OVX: verwachte schommeling olie | – | 2009 | Onrust in olie, vaak door oorlog of besluiten van de OPEC. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| OVX: verwachte schommeling olie | – | 2009 | Onrust in olie, vaak door oorlog of besluiten van de OPEC. | getest, hielp niet | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
 | VXN: verwachte schommeling Nasdaq | – | 2009 | VIX voor de Nasdaq 100. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
 | RVX: verwachte schommeling kleine aandelen | – | 2009 | VIX voor de Russell 2000. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
-| VVIX: schommeling van de VIX | – | 2006 | Hoog = handelaren betalen veel voor bescherming. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
-| SKEW: angst voor een grote klap | – | 1990 | Hoog = veel vraag naar verzekering tegen een grote daling. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
-| COR1M: bewegen aandelen samen | – | 2006 | Hoog = alles beweegt tegelijk, vaak in een paniek. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| VVIX: schommeling van de VIX | – | 2006 | Hoog = handelaren betalen veel voor bescherming. | getest, hielp niet | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| SKEW: angst voor een grote klap | – | 1990 | Hoog = veel vraag naar verzekering tegen een grote daling. | getest, hielp niet | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| COR1M: bewegen aandelen samen | – | 2006 | Hoog = alles beweegt tegelijk, vaak in een paniek. | getest, hielp niet | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
 | DSPX: verschil tussen aandelen | – | 2014 | Hoog = aandelen gaan elk hun eigen weg. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
 
 ## Koers
@@ -77,7 +77,7 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 |---|---|---|---|---|---|
 | Stress op de markten (OFR) | -2,255 punten (2026-12-23) | 2000 | Boven 0 = meer stress dan normaal. Oude cijfers kunnen achteraf iets veranderen. | nog niet getest | [GitHub](gegevens/stress_vs.csv), bron [OFR (US Treasury)](https://www.financialresearch.gov/financial-stress-index/) |
 | Stress in het Amerikaanse geldstelsel (CISS) | 0,017 0 tot 1 (2026-12-18) | 1980 | Meting van de ECB. Hoger = meer stress. | nog niet getest | [GitHub](gegevens/ciss_vs.csv), bron [ECB](https://data.ecb.europa.eu/) |
-| Oorlog en dreiging in de krant (GPR) | – | 1985 | Telt krantenartikelen over oorlog, terreur en dreiging. 100 = normaal. Goud springt soms op zulk nieuws. | nog niet getest | eigen pc, bron [Caldara en Iacoviello](https://www.matteoiacoviello.com/gpr.htm) |
+| Oorlog en dreiging in de krant (GPR) | – | 1985 | Telt krantenartikelen over oorlog, terreur en dreiging. 100 = normaal. Goud springt soms op zulk nieuws. | getest, hielp niet | eigen pc, bron [Caldara en Iacoviello](https://www.matteoiacoviello.com/gpr.htm) |
 | Onzekerheid over beleid in kranten (EPU) | – | 1985 | Telt artikelen over onzekerheid rond de overheid en de economie. | getest, hielp niet | eigen pc, bron [Economic Policy Uncertainty](https://www.policyuncertainty.com/us_monthly.html) |
 | Toon van het economische nieuws | – | 1980 | 24 Amerikaanse kranten. Boven 0 = positief. | getest, hielp niet | eigen pc, bron [San Francisco Fed](https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/) |
 
