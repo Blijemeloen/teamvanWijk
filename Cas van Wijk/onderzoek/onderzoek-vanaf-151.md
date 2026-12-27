@@ -223,3 +223,32 @@ python3 prive/drie.py watals                          # kleinere voordelen
 | Sweep: VVIX hoog | 2,40 → 2,16 | 1,62 → 1,74 | 58% | nee |
 
 Controle op 2022–2026 van onrust in olie: 1,13 → 0,96, beter dan 43% van de willekeurige momenten. Dus toeval; één op de tien door de eerste eis was te verwachten.
+
+### Ronde 153 A: uitkomst van Funded houden met extra bronnen
+
+Vooraf gecontroleerd: met de extra trades op nul is elke uitkomst gelijk aan de robot, en de bijgeboekte winst klopt met een los geschreven berekening (0,61/1,28/0,44% tegen 0,614/1,275/0,438%).
+
+**2018–2022** (620 starts per versie, 0 rekeningen kwijt bij alle versies):
+
+| Versie | Per maand | 2018 / 19 / 20 / 21 / 22 | Slechtste dag | Jaar zonder uitbetaling |
+|---|---|---|---|---|
+| Nu | 0,67% | 0,40 / 1,30 / 1,57 / 0,09 / 0,01 | −2,7% | 48% |
+| S1 sweep 0,15 | 1,05% | 0,99 / 2,01 / 2,14 / 0,10 / 0,01 | −3,5% | 48% |
+| S2 sweep 0,30 | 1,32% | 1,53 / 2,80 / 2,11 / 0,13 / 0,05 | −4,3% (valt af) | 46% |
+| Z1 zwak slot 0,20 | 0,69% | 0,47 / 1,26 / 1,60 / 0,09 / 0,01 | −3,2% | 47% |
+| Z2 zwak slot 0,40 | 0,71% | 0,48 / 1,27 / 1,68 / 0,10 / 0,01 | −3,9% | 46% |
+| SZ11 | 1,07% | 1,01 / 2,00 / 2,24 / 0,10 / 0,01 | −3,3% | 47% |
+| SZ22 | 1,27% | 1,55 / 2,47 / 2,22 / 0,12 / 0,02 | −4,3% (valt af) | 46% |
+| A0 zonder Azië | 1,03% | 1,03 / 2,95 / 1,16 / 0,01 / 0,01 | −2,8% | 47% |
+| A0SZ11 | 1,47% | 1,85 / 3,63 / 1,83 / 0,03 / 0,02 | −3,5% | 44% |
+| **A0SZ22 (gekozen)** | **1,73%** | 2,17 / 4,22 / 2,15 / 0,08 / 0,02 | −3,9% | 41% |
+
+**Controle op 2023–2026: niet gehaald.** A0SZ22: 1,90 → 2,01% per maand (eis +20%), per jaar 2,20/1,59/2,62/0,88 → 4,16/1,63/1,49/0,26, jaar zonder uitbetaling 11 → 29%, slechtste dag −4,6%. Afgewezen. Het weglaten van Azië gaf in ronde 139 al hetzelfde beeld.
+
+**Tweede poging, vastgelegd vóór de uitkomst.** SZ11 is op 2018–2022 de beste geldige versie die Azië houdt. Omdat 2023–2026 nu al een keer bekeken is, geldt een strengere eis: hoogstens 1% kwijt, minstens 20% meer per maand, géén van de vier jaren meer dan 0,05 lager dan nu, jaar zonder uitbetaling niet vaker, slechtste dag niet onder −4%, en met dubbele kosten in beide perioden nog beter dan nu. Haalt hij dit niet, dan stopt deze richting; er komt geen derde versie.
+
+**Uitkomst van de tweede poging (SZ11, 2023–2026): niet gehaald, deze richting stopt.** 0 kwijt, 1,90 → 2,19% per maand (+15%, eis +20%), per jaar 2,20/1,59/2,62/0,88 → 3,07/1,93/2,66/0,66, jaar zonder uitbetaling 11 → 17% (2026: 20 → 40%), slechtste dag −3,2%. Met dubbele kosten op de extra trades (11 van de 16 klok-jaren, daarna gestopt omdat de eis al gemist was) 1,71 → 1,66%.
+
+**Wat er van de extra bronnen op de rekening aankomt** (SZ11, gemiddeld per rekeningjaar, 2018 tot en met 2026): sweep +7,4/+6,7/+7,3/+0,5/−0,5/+3,7/+0,5/+0,4/−0,4%, zwak slot tussen −0,2 en +1,2%. Los verdiende de sweep in 2021 en 2026 wel (+84 en +126 keer het risico, alle zes niveaus en beide munten), maar in 2026 kwam dat bijna allemaal in het derde kwartaal, na twee kwartalen verlies. In 2021 zijn gemiddeld 326 van de 489 extra trades overgeslagen, omdat ze niet meer onder het plafond pasten of te klein waren voor het kleinste lot. Waarschijnlijke oorzaak dus: na verlies houdt de rem alles klein en mist de rekening de winst die daarna komt. Niet los bewezen; een mildere rem hielp in ronde 143 ook niet.
+
+**Reproduceren:** `TVW_DATA=<map> python3 -B losse-robot/extra.py <uit.bin> 1 weekend` (kosten keer 2: `2 weekend`), daarna `sim starten … funded=5001 extra=<uit.bin> exs=0.15 exz=0.20 [gewf=0.42/0/0.30]`.
