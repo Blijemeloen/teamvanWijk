@@ -383,3 +383,30 @@ Gemiddeld meer (+23%), ook met dubbele kosten op de oude jaren (0,47 → 0,67%),
 | C2 Swing, 3% dagverlies | 1,06% (+29%) | 0,67 / 2,26 / 2,13 / 0,22 / 0,00 | 1,80% (+13%) | 2,49 / 0,84 / 2,53 / 1,13 | 16% |
 
 C1 haalt de eis van 10% in beide perioden. Nu nog de tweede helft van de afspraak: de challenge op Swing (S1) mag hoogstens 5 punten minder vaak slagen.
+
+### Uitkomst E en S1: de FTMO-regel kost niets, en de challenge op Swing bijna niets
+
+Geslaagd binnen een half jaar met hoogstens drie challenges, klok 0 en 30, 1.098 starts per versie:
+
+| Versie | 2018 / 19 / 20 / 21 / 22 | Samen | 2023 / 24 / 25 / 26 | Samen | Alles kwijt (oud / nieuw) |
+|---|---|---|---|---|---|
+| Nu | 48 / 77 / 92 / 46 / 2 | 53,0% | 84 / 84 / 100 / 84 | 88,1% | 1,3 / 0,4% |
+| E1 niet vlak voor een pauze | 48 / 79 / 93 / 46 / 2 | 53,4% | 84 / 84 / 100 / 84 | 88,1% | 1,3 / 0,4% |
+| **E2 ook niet rond groot nieuws** | 48 / 78 / 93 / 46 / 2 | 53,3% | 84 / 86 / 100 / 84 | 88,7% | 1,1 / 0,4% |
+| S1 E2 op Swing | 46 / 84 / 97 / 44 / 2 | 54,6% | 78 / 84 / 100 / 82 | 86,1% | 0,7 / 0,6% |
+
+- **E2 haalt de afspraak** (hoogstens 2 punten kosten): +0,3 en +0,6. Voorstel aan Cas om hem in te bouwen.
+- **S1 haalt de afspraak** (hoogstens 5 punten minder): +1,6 en −2,0. Samen met C1 dus een voorstel: Swing kopen in plaats van Standard. Niet gemeten: de strengere Swing-regels voor "bepaalde landen" (3% dagverlies, 6% in fase 2) in de challenge.
+
+### Waar de kosten zitten (klok 0 en 30, opbrengst per maand)
+
+| | 2018–2022 | 2023–2026 |
+|---|---|---|
+| Nu | 0,82% | 1,60% |
+| Zonder spread en commissie op goud | 1,26% | 2,58% |
+| Zonder extra glijden | 0,95% | 2,06% |
+| Zonder spread en commissie op bitcoin | 0,84% | 1,78% |
+
+De goudspread is veruit de grootste. Een rekening met een krappere goudspread is dus meer waard dan een nieuw signaal.
+
+**Reproduceren:** `sim starten … funded=5001` met `openlaten=1..4`, `heropen=1..3`, `daggrens=3`, `ruim=2`, `gewf=…`, `spreadg=0 comg=0`; de challenge zoals ronde 137 met `gap=1` of `2` en voor Swing `hefg=15 hefb=1`.
