@@ -10,7 +10,7 @@ def uurtrend(naam,N,E,plaf,spread,glij,nacht,d=1,lijst=None):
     a=lees(f'{H1}/{naam}.bin');t=a[:,0];o,h,l,c=(a[:,1],a[:,2],a[:,3],a[:,4])if d>0 else(-a[:,1],-a[:,3],-a[:,2],-a[:,4]);n=len(a)
     tr=np.r_[h[0]-l[0],np.maximum(h[1:],c[:-1])-np.minimum(l[1:],c[:-1])];cs=np.r_[0,np.cumsum(tr)];W=np.lib.stride_tricks.sliding_window_view
     hoog=np.r_[np.full(N,np.inf),W(h,N).max(1)[:-1]];laag=np.r_[np.full(24,-np.inf),W(l,24).min(1)[:-1]];atr=np.full(n,np.nan);atr[48:]=(cs[48:n]-cs[:n-48])/48
-    dag=(t//86400).astype(int);R=np.zeros(dag[-1]-dag[0]+1);pos=[];top=0;vast=0.;tel=0;dicht=-1;klaar=(lambda u,t1,R:lijst.append((u[4],t1,1.,u[0],1/u[1],R,0.,1.)))if lijst is not None else(lambda *a:None);cr=naam in('BTC','ETH');sp=np.where(cr&(t<OUD),6.,1.)*spread;gl=np.where(cr&(t<OUD),5.,1.)*glij;T=0
+    dag=(t//86400).astype(int);R=np.zeros(dag[-1]-dag[0]+1);pos=[];top=0;vast=0.;tel=0;dicht=-1;klaar=(lambda u,t1,R:lijst.append((u[4],t1,1.,u[0],1/u[1],R,0.,1.)))if lijst is not None else(lambda *a:None);cr=naam in('BTC','ETH','ETHBTC');sp=np.where(cr&(t<OUD),6.,1.)*spread;gl=np.where(cr&(t<OUD),5.,1.)*glij;T=0
     for i in range(200,n):
         x=dag[i]-dag[0]
         if pos and dag[i]!=dag[i-1]:

@@ -330,3 +330,52 @@ python3 prive/data.py andere <map2> && python3 prive/anders.py <map2> ./sweep   
 
 **E. Hele rekening.** Wat slaagt samen: elk jaar vanaf 1 januari, 10.000 dollar, hele lots. Alleen "beter" als bij dezelfde val van 30% de winst per maand hoger is in 2016–2021 én in 2022–2026, en geen enkel jaar onder nul komt.
 
+### Uitkomst A: de rente per nacht is de grootste rem
+
+Zelfde trades, alleen de rente anders. Inzet steeds zo dat de diepste val 30% is (sweep 2 : goud 1, hefboom 1:2 op munten, zonder afronden op lots).
+
+| Rente per jaar | Per maand 2016–2026 | 2016–2021 | 2022–2026 | 2018 | 2021 | 2022 (zwakste) | 2026 (11 mnd) |
+|---|---|---|---|---|---|---|---|
+| Nu: munten 20% bij koop én verkoop, goud 6% | 3,7% | 4,3% | 3,1% | +20 | +22 | +2 | +23 |
+| Koop 25% betalen, verkoop 5% krijgen (IG) | 4,0% | 4,5% | 3,3% | +24 | +24 | +7 | +27 |
+| Koop 16%, verkoop 4% (ander voorbeeld van IG) | 4,0% | 4,5% | 3,4% | +23 | +25 | +5 | +28 |
+| Echte funding van Binance vanaf 2020 (koop betaalt, verkoop krijgt) | 4,1% | 4,4% | 3,6% | +21 | +20 | +7 | +33 |
+| Munten zonder rente | 4,3% | 4,9% | 3,7% | +25 | +28 | +7 | +33 |
+| **Munten en goud zonder rente** | **4,8%** | 5,4% | 4,1% | +31 | +32 | +10 | +37 |
+
+Een trade staat gemiddeld 8 nachten open. De echte funding was gemiddeld per jaar (bitcoin): 17, 31, 4, 8, 12, 5 en 3% in 2020 tot en met 2026. **Hier is geen geluk voor nodig: elke procent rente minder is winst.** Of zo'n rekening te krijgen is, staat bij de bronnen onderaan deze ronde.
+
+### Uitkomst B op 2016–2021: geen enkele verbetering haalt de eis
+
+Sharpe en maandwinst bij 25% val, tussen haakjes 2016–2018 en 2019–2021. Programma: `prive/verbeter.py`. De controlejaren zijn voor B niet geopend.
+
+| Versie | Sharpe | Maandwinst bij 25% val |
+|---|---|---|
+| **nu (plafond 2R per munt)** | **1,94 (2,40 / 1,62)** | **5,58 (6,31 / 4,99)** |
+| B1 limietorder op doorbroken niveau / halverwege / geveegd niveau | 1,56 / 0,89 / −0,01 | 2,67 / 1,08 / −0,05 |
+| B2 veel volume / koopdruk mee | 1,86 / 1,84 | 4,63 / 4,00 |
+| B3 bitcoin en ether eens | 1,66 (2,23 / 1,27) | 3,03 |
+| B4 één plafond 2,5 / 3 / 3,5R | 2,00 / 1,99 / 1,98 (eerste helft 2,27 / 2,24 / 2,23) | 5,79 / 5,70 / 5,96 |
+| B5 rechte weg 30 / 50 / 100 dagen | 1,75 / 1,40 / 1,70 | 4,73 / 2,02 / 3,94 |
+| B6 vormlijn 25 / 50 / 100 dagen | 1,90 / 1,91 / 1,90 | 5,31 / 5,20 / 5,48 |
+| B7 1 uur en 4 uur samen | 1,76 (2,00 / 1,55) | 5,45 |
+
+- **Wachten op een teruglopende prijs is veel slechter.** De beste trades lopen meteen door en komen nooit terug; die mis je dan, en de verliezers krijg je wel allemaal.
+- Volume, koopdruk, allebei de munten eens, een rechte trend of de eigen vormlijn: elk filter gooit meer winst weg dan verlies.
+- Eén plafond voor beide munten (B4) komt het dichtst bij, maar is in 2016–2018 slechter en over alles maar +0,05. Afgewezen.
+- B7 is zonder de dagkaarsen gemeten: de niveaus "gisteren" en "Azië" bestaan daar niet.
+- Bij 2.800 trades waarvan 5% alle winst maakt, zijn kleine verschillen niet te onderscheiden van geluk. Verder sleutelen aan de sweep heeft dus geen zin.
+
+### Uitkomst C op de oude jaren: beide bronnen halen de eis
+
+| Bron | Sharpe op de oude jaren | Eis |
+|---|---|---|
+| C1 ether tegen bitcoin, sweep 4 uur met break-even (2018–2021) | 0,94 | 0,5 |
+| C1 uurtrend, beide kanten | 1,12 | 0,5 |
+| C1 dagmand, beide kanten | 0,87 | 0,5 |
+| C2 zwak slot, koop onder 0,2 en verkoop boven 0,8 (2007–2015 / 2016–2021) | 0,85 / 1,35 | 0,5 en 0,5 |
+
+C1 met 20% rente per jaar op allebei de kanten; zonder rente 1,36 / 1,58 / 1,44. Vanaf half juli 2017 gerekend 0,88 / 1,04 / 0,77. Samenhang per week met de sweep +0,12 tot +0,25, met goud +0,21 tot +0,24. C2 bij dubbele kosten 0,78 / 1,27.
+
+**Vastgelegd vóór het openen van 2022–2026:** C1 telt als één bron, de drie regels even zwaar (schommeling gemeten op 2018–2021; samen Sharpe 1,19). C2 = precies de regel uit het plan, vier indexen even zwaar. Eis voor elk: Sharpe minstens 0,3 op 2022–2026 na echte kosten.
+
