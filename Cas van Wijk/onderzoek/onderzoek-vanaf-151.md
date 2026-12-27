@@ -364,3 +364,22 @@ Klok 0 en 30, 160 starts per versie, 0 kwijt, opbrengst per maand (tussen haakje
 | F3 zoals F2, zonder Azië | 1,02% (44%) | 1,03% (47%) |
 
 F1 en F2 vallen af. F3 haalt op 10.000 dollar de eerste eisen (op 25.000 niet), maar dat komt van het weglaten van Azië en niet van de stop: in ronde 153 gaf zonder Azië met de stop van nu ook 1,03%, en dat viel in de nieuwe jaren af door 2026. Volgens de afspraak krijgt F3 op 10.000 dollar de dubbele kosten en de ene controle op 2023–2026 (vier klokken). Verwachting vooraf: 2026 wordt het struikelblok.
+
+### Uitkomst F, controle op 2023–2026: afgewezen
+
+| Versie (vier klokken, 496 starts, 0 kwijt) | Per maand | 2023 / 24 / 25 / 26 | Jaar zonder uitbetaling | Slechtste dag |
+|---|---|---|---|---|
+| Nu | 1,90% | 2,20 / 1,59 / 2,62 / 0,88 | 11% | −3,0% |
+| F3 ruime stop, zonder Azië | 2,34% | 2,25 / 2,42 / 3,69 / 0,41 | 20% | −3,1% |
+
+Gemiddeld meer (+23%), ook met dubbele kosten op de oude jaren (0,47 → 0,67%), maar het zwakste jaar halveert en in 2026 krijgt 65% van de starts een jaar geen uitbetaling (nu 20%). Twee eisen gemist, dus F stopt. Zonder Azië is nu in ronde 139, 153 en 154 om dezelfde reden gestrand: **niet opnieuw proberen.**
+
+### Uitkomst C: Swing-rekening geeft meer (klok 0 en 30, 16 starts per jaar, 0 kwijt)
+
+| Versie | 2018–2022 | per jaar | 2023–2026 | per jaar | Jaar zonder uitbetaling (nieuw) |
+|---|---|---|---|---|---|
+| Nu, Standard | 0,82% | 0,67 / 1,46 / 1,80 / 0,15 / 0,01 | 1,60% | 2,00 / 0,96 / 2,31 / 0,91 | 13% |
+| C1 Swing, gewone regels | 1,01% (+23%) | 0,68 / 2,22 / 1,94 / 0,22 / 0,00 | 2,07% (+29%) | 2,61 / 0,80 / 3,51 / 1,06 | 16% |
+| C2 Swing, 3% dagverlies | 1,06% (+29%) | 0,67 / 2,26 / 2,13 / 0,22 / 0,00 | 1,80% (+13%) | 2,49 / 0,84 / 2,53 / 1,13 | 16% |
+
+C1 haalt de eis van 10% in beide perioden. Nu nog de tweede helft van de afspraak: de challenge op Swing (S1) mag hoogstens 5 punten minder vaak slagen.
