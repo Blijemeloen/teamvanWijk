@@ -42,24 +42,28 @@ async function haal(url,pogingen=3){
 }
 const maanden=(van,tot)=>{const uit=[];for(let[j,m]=van.split('-').map(Number);;m===12?(j++,m=1):m++){const s=`${j}-${String(m).padStart(2,'0')}`;if(s>tot)break;uit.push(s);}return uit;};
 async function haalBron(b,op,vandaag){
+  if(b.van){const M=b.van.map(id=>new Map(laatste(op.lees(id))));if(M.some(m=>!m.size))throw Error('eerst nodig: '+b.van.join(' en ')); // zelf berekend uit reeksen die er al zijn
+    return{[b.reeksen[0].id]:[...M[0]].filter(([d])=>M.every(m=>m.has(d))).map(([d])=>[d,b.reken(...M.map(m=>m.get(d)))]).filter(x=>Number.isFinite(x[1]))};}
   const beste=b.reeksen.map(r=>op.lees(r.id)).map(R=>R.length?R[R.length-1][0]:''),vol=beste.every(Boolean),begin=vol?beste.sort()[0]:'';
   let urls;
   if(b.jaren)urls=Array.from({length:+vandaag.slice(0,4)-(vol?+plus(begin,-10).slice(0,4):b.jaren)+1},(_,i)=>b.url((vol?+plus(begin,-10).slice(0,4):b.jaren)+i));
   else if(b.maanden)urls=maanden(vol?plus(begin,1).slice(0,7):b.maanden,plus(vandaag.slice(0,7)+'-01',-1).slice(0,7)).map(b.url);
+  else if(b.werkdagen){urls=vol?[]:b.url();for(let d=vol?plus(begin,1):b.werkdagen;d<vandaag;d=plus(d,1))if(new Date(d).getUTCDay()%6)urls.push(b.perWerkdag(d));}
   else urls=b.url();
   if(b.perDag)for(let d=vol&&begin>=vandaag.slice(0,7)?plus(begin,1):vandaag.slice(0,7)+'-01';d<vandaag;d=plus(d,1))urls.push(b.perDag(d)); // de lopende maand staat er alleen per dag
   const uit=Object.fromEntries(b.reeksen.map(r=>[r.id,[]]));let mist=0;
-  for(let i=0;i<urls.length;i+=6)for(const x of await Promise.all(urls.slice(i,i+6).map(u=>haal(u).catch(e=>{if(b.maanden&&e.status===404){mist++;return null;}if(!b.maanden&&!b.jaren&&u!==urls[0]&&e.status===404)return null;throw e;}))))if(x){const d=L.LEZERS[b.lezer](x,b);for(const id in uit)for(const y of d[id]||[])uit[id].push(y);}
+  for(let i=0;i<urls.length;i+=6)for(const[k,x]of(await Promise.all(urls.slice(i,i+6).map(u=>haal(u).catch(e=>{if(b.maanden&&e.status===404){mist++;return null;}if(b.werkdagen&&[403,404].includes(e.status))return null;if(!b.maanden&&!b.jaren&&u!==urls[0]&&e.status===404)return null;throw e;})))).entries())if(x){const d=L.LEZERS[b.lezer](x,b,urls[i+k]);for(const id in uit)for(const y of d[id]||[])uit[id].push(y);}
   if(!vol)for(const r of b.reeksen)if(!uit[r.id].length)throw Error('de bron gaf geen getallen voor '+r.naam);
   return uit;
 }
 async function bijwerken({op,bronnen,agenda,meld=()=>{},vandaag=L.dag(Date.now()),haalBronF=haalBron,haalF=haal}){
   const stand=op.stand(),uit={goed:0,fout:0,erbij:0,herzien:0,fouten:[]};let i=0,klaar=0;const totaal=bronnen.length+(agenda?1:0);
-  const werk=async()=>{while(i<bronnen.length){const b=bronnen[i++];let fout='';
+  let lijst=bronnen.filter(b=>!b.van);const werk=async()=>{while(i<lijst.length){const b=lijst[i++];let fout='';
     try{const d=await haalBronF(b,op,vandaag);for(const r of b.reeksen){const u=op.bewaar(r.id,d[r.id],vandaag,b.na);uit.erbij+=u.erbij;uit.herzien+=u.herzien;stand[r.id]={opgehaald:vandaag};}uit.goed++;}
     catch(e){fout=String(e.message||e);uit.fout++;uit.fouten.push(b.reeksen[0].naam+': '+fout);for(const r of b.reeksen)stand[r.id]={...stand[r.id],fout,foutOp:vandaag};}
     meld(++klaar,totaal,b.reeksen[0].naam,fout);}};
   await Promise.all([werk(),werk(),werk(),werk()]);
+  i=0;lijst=bronnen.filter(b=>b.van);await werk(); // berekende reeksen pas als hun bronnen binnen zijn
   if(agenda){let fout='';try{uit.agenda=op.bewaarAgenda(L.agenda(await haalF(agenda.url)));stand.agenda={opgehaald:vandaag};uit.goed++;}catch(e){fout=String(e.message||e);uit.fout++;uit.fouten.push('Nieuwsagenda: '+fout);}meld(++klaar,totaal,'Nieuwsagenda',fout);}
   op.bewaarStand(stand);return uit;
 }

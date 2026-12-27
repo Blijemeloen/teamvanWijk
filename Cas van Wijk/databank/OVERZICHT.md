@@ -2,7 +2,7 @@
 
 Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand en gebruik "zoek op pagina".
 
-58 reeksen en de nieuwsagenda. Bij "GitHub" staat het bestand hier; bij "eigen pc" haalt het programma de cijfers op zodra je op Bijwerken drukt, omdat ze van een ander zijn en niet openbaar doorgegeven mogen worden.
+102 reeksen en de nieuwsagenda. Bij "GitHub" staat het bestand hier; bij "eigen pc" haalt het programma de cijfers op zodra je op Bijwerken drukt, omdat ze van een ander zijn en niet openbaar doorgegeven mogen worden.
 
 ## Rente
 
@@ -18,6 +18,12 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 | SOFR (rente op leningen met onderpand) | 4,19 % (2026-12-23) | 2018 | Schiet deze boven de rente van de Fed, dan is er krapte in het geldstelsel. | nog niet getest | [GitHub](gegevens/sofr.csv), bron [New York Fed](https://www.newyorkfed.org/markets/reference-rates/sofr) |
 | Rente van de ECB (depositorente) | 2,75 % (2026-12-27) | 1999 | Verschil met de Amerikaanse rente stuurt EURUSD. | nog niet getest | [GitHub](gegevens/ecb_rente.csv), bron [ECB](https://data.ecb.europa.eu/) |
 | Rente eurozone, 10 jaar | 3,295 % (2026-12-23) | 2004 | Lange rente op de veiligste staatsleningen van de eurozone. | nog niet getest | [GitHub](gegevens/eu_rente_10j.csv), bron [ECB](https://data.ecb.europa.eu/) |
+| Rente Japan, 2 jaar | 1,892 % (2026-12-24) | 1974 | Veel handelaren lenen goedkoop yen. Stijgt deze rente, dan gaat dat geld terug en dalen beurzen en bitcoin soms hard. | nog niet getest | [GitHub](gegevens/japan_rente_2j.csv), bron [Ministerie van Financiën Japan](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/) |
+| Rente Japan, 10 jaar | 2,774 % (2026-12-24) | 1986 | Sinds 2022 sterk gestegen. Trekt wereldwijd rentes mee omhoog. | nog niet getest | [GitHub](gegevens/japan_rente_10j.csv), bron [Ministerie van Financiën Japan](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/) |
+| Extra rente voor lang uitlenen (termijnpremie) | 0,878 % (2026-12-18) | 1990 | Stijgt als beleggers de Amerikaanse staatsschuld minder vertrouwen. Dat kan goud helpen. | nog niet getest | [GitHub](gegevens/termijnpremie_10j.csv), bron [Federal Reserve](https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm) |
+| Rente VS: 10 jaar min 2 jaar | 0,19 % (2026-12-24) | 2003 | Onder 0 kwam er vaak een recessie achteraan. | getest, hielp niet | [GitHub](gegevens/rentecurve.csv), bron [Zelf berekend](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/) |
+| Inflatie die de markt verwacht, 10 jaar | 2,17 % (2026-12-24) | 2003 | Gewone rente min reële rente. Stijgt die, dan zoeken beleggers bescherming, zoals goud. | nog niet getest | [GitHub](gegevens/inflatie_10j.csv), bron [Zelf berekend](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/) |
+| Rentebesluit van de Fed: verrassing | – | 1994 | Hoeveel de rente voor 2 jaar bewoog rond het besluit en de persconferentie. Boven 0 = strenger dan verwacht, meestal slecht voor goud. | nog niet getest | eigen pc, bron [San Francisco Fed](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/) |
 
 ## Geld in de markt
 
@@ -30,6 +36,10 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 | Staatsschuld VS | 40.834 miljard dollar (2026-12-23) | 1993 | Wordt vaak genoemd als reden om goud te kopen; zegt niets over de dag of week. | nog niet getest | [GitHub](gegevens/staatsschuld.csv), bron [US Treasury (Fiscal Data)](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/) |
 | Veiling 10 jaar VS: vraag tegen aanbod | 2,77 keer (2026-10-07) | 2003 | Hoeveel keer er geboden is op nieuwe staatsleningen. Weinig vraag laat de rente springen. | getest, hielp niet | [GitHub](gegevens/veiling_10j.csv), bron [US Treasury (Fiscal Data)](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/) |
 | Veiling 30 jaar VS: vraag tegen aanbod | 2,54 keer (2026-10-08) | 2006 | Zelfde, voor leningen van 30 jaar. | nog niet getest | [GitHub](gegevens/veiling_30j.csv), bron [US Treasury (Fiscal Data)](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/) |
+| Staatsleningen op voorraad bij de grote banken | 474,86 miljard dollar (2026-12-16) | 2013 | Per week. Zitten ze vol, dan kan de markt voor staatsleningen vastlopen. | nog niet getest | [GitHub](gegevens/banken_staatsleningen.csv), bron [New York Fed](https://www.newyorkfed.org/markets/counterparties/primary-dealers-statistics) |
+| Geld aan de kant (geldmarktfondsen VS) | 8.629 miljard dollar (2026-11-30) | 2010 | Per maand. Spaargeld van beleggers dat nog naar de beurs, goud of bitcoin kan. | nog niet getest | [GitHub](gegevens/geldmarktfondsen.csv), bron [OFR (US Treasury)](https://www.financialresearch.gov/money-market-funds/) |
+| Opslag op leningen van bedrijven | 1,085 % (2026-11-01) | 1973 | Per maand sinds 1973. Hoeveel meer rente bedrijven betalen dan de overheid. Hoog = banken zijn bang. | nog niet getest | [GitHub](gegevens/kredietopslag.csv), bron [Federal Reserve](https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html) |
+| Geleend geld op de Amerikaanse beurs | – | 1997 | Per maand sinds 1997. Veel geleend geld maakt een daling harder. | nog niet getest | eigen pc, bron [FINRA](https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics) |
 
 ## Dollar
 
@@ -39,6 +49,8 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 | EURUSD (vaste koers van de ECB) | 1,07 dollar (2026-12-24) | 1999 | Elke werkdag rond 16.00 uur vastgesteld. | in gebruik | [GitHub](gegevens/eurusd.csv), bron [ECB](https://data.ecb.europa.eu/) |
 | EURJPY (vaste koers van de ECB) | 173,21 yen (2026-12-24) | 1999 | Een snel stijgende yen betekent vaak onrust op de beurzen. | nog niet getest | [GitHub](gegevens/eurjpy.csv), bron [ECB](https://data.ecb.europa.eu/) |
 | EURCNY (vaste koers van de ECB) | 7,143 yuan (2026-12-24) | 2000 | China is een grote koper van goud; de yuan telt mee. | nog niet getest | [GitHub](gegevens/eurcny.csv), bron [ECB](https://data.ecb.europa.eu/) |
+| USDJPY (uit de koersen van de ECB) | 161,95 yen (2026-12-24) | 1999 | Daalt deze snel, dan wordt goedkoop geleend yen-geld teruggehaald en is er vaak onrust. | nog niet getest | [GitHub](gegevens/usdjpy.csv), bron [Zelf berekend](https://data.ecb.europa.eu/) |
+| USDCNY (uit de koersen van de ECB) | 6,679 yuan (2026-12-24) | 2000 | Wordt de yuan zwakker, dan kopen Chinezen vaker goud. | nog niet getest | [GitHub](gegevens/usdcny.csv), bron [Zelf berekend](https://data.ecb.europa.eu/) |
 
 ## Schommeling
 
@@ -55,12 +67,23 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 | SKEW: angst voor een grote klap | – | 1990 | Hoog = veel vraag naar verzekering tegen een grote daling. | getest, hielp niet | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
 | COR1M: bewegen aandelen samen | – | 2006 | Hoog = alles beweegt tegelijk, vaak in een paniek. | getest, hielp niet | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
 | DSPX: verschil tussen aandelen | – | 2014 | Hoog = aandelen gaan elk hun eigen weg. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| VIX1D: verwachte schommeling, 1 dag | – | 2022 | Hoog op dagen met groot nieuws, zoals een rentebesluit. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| VIX1Y: verwachte schommeling, 1 jaar | – | 2007 | Rustige langzame versie van de VIX. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| VIX gedeeld door VIX3M | – | 2009 | Boven 1 = paniek nu, en vaak dicht bij een bodem op de beurs. | getest, hielp niet | eigen pc, bron [Zelf berekend](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| VIXEQ: verwachte schommeling losse aandelen | – | 2014 | Hoog terwijl de VIX laag is: onder de motorkap is het onrustig. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| VXTLT: verwachte schommeling lange staatsleningen | – | 2004 | Onrust over rente en staatsschuld. Goud reageert daar vaak op. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| VXSLV: verwachte schommeling zilver | – | 2011 | Zilver beweegt vaak eerder en harder dan goud. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| VXGDX: verwachte schommeling goudmijnen | – | 2011 | Goudmijnen bewegen vaak voor goud uit. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| DVOL: verwachte schommeling bitcoin | – | 2021 | De VIX van bitcoin, sinds maart 2021. Laag en stil gaat vaak vooraf aan een grote beweging. | nog niet getest | eigen pc, bron [Deribit](https://www.deribit.com/statistics/BTC/volatility-index/) |
+| Put/call: gokken op dalen of stijgen, alles | – | 2006 | Opties op dalen gedeeld door opties op stijgen. Heel hoog = iedereen is bang. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/us/options/market_statistics/daily/) |
+| Put/call: alleen losse aandelen | – | 2006 | Laat vooral gewone beleggers zien. Heel laag = te veel vertrouwen. | nog niet getest | eigen pc, bron [Cboe](https://www.cboe.com/us/options/market_statistics/daily/) |
 
 ## Koers
 
 | Wat | Laatste stand | Vanaf | Wat het zegt | Getest? | Waar |
 |---|---|---|---|---|---|
 | S&P 500: slotkoers | – | 1975 | De belangrijkste beurs ter wereld, sinds 1975. | in gebruik | eigen pc, bron [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
+| Goudfonds GLD: slotkoers per dag | – | 2004 | Goud per dag sinds november 2004. Een aandeel is nu ongeveer 0,09 ounce. | om te bekijken | eigen pc, bron [SPDR Gold Shares](https://www.spdrgoldshares.com/usa/historical-data/) |
 | Bitcoin: slotkoers per dag | – | 2017 | Slotkoers om middernacht UTC op Binance. | in gebruik | eigen pc, bron [Binance (openbare bestanden)](https://github.com/binance/binance-public-data) |
 | Bitcoin: omzet per dag | – | 2017 | Handel op Binance. Veel omzet bij een uitbraak betekent meer deelnemers. | volume bij de uitbraak: getest, hielp niet | eigen pc, bron [Binance (openbare bestanden)](https://github.com/binance/binance-public-data) |
 | Ether: slotkoers per dag | – | 2017 | Slotkoers om middernacht UTC op Binance. | in gebruik | eigen pc, bron [Binance (openbare bestanden)](https://github.com/binance/binance-public-data) |
@@ -80,6 +103,13 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 | Oorlog en dreiging in de krant (GPR) | – | 1985 | Telt krantenartikelen over oorlog, terreur en dreiging. 100 = normaal. Goud springt soms op zulk nieuws. | getest, hielp niet | eigen pc, bron [Caldara en Iacoviello](https://www.matteoiacoviello.com/gpr.htm) |
 | Onzekerheid over beleid in kranten (EPU) | – | 1985 | Telt artikelen over onzekerheid rond de overheid en de economie. | getest, hielp niet | eigen pc, bron [Economic Policy Uncertainty](https://www.policyuncertainty.com/us_monthly.html) |
 | Toon van het economische nieuws | – | 1980 | 24 Amerikaanse kranten. Boven 0 = positief. | getest, hielp niet | eigen pc, bron [San Francisco Fed](https://www.frbsf.org/research-and-insights/data-and-indicators/daily-news-sentiment-index/) |
+| Handelsoorlog en importheffingen in de krant (TPU) | – | 2015 | Telt krantenartikelen over heffingen. Goud steeg in 2019 en 2025 mee met deze onrust. | nog niet getest | eigen pc, bron [Caldara en Iacoviello](https://www.matteoiacoviello.com/tpu.htm) |
+| Economie VS per dag (ADS) | – | 1960 | 0 = gewone groei, ver onder 0 = recessie. De bron rekent oude dagen steeds opnieuw uit, dus let op bij testen. | nog niet getest | eigen pc, bron [Philadelphia Fed](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/ads) |
+| Economie VS per week (WEI) | – | 2008 | Schatting van de groei in een jaar, elke week. Ook deze wordt achteraf aangepast. | nog niet getest | eigen pc, bron [Dallas Fed](https://www.dallasfed.org/research/wei) |
+| Olietankers door de Straat van Hormuz | – | 2019 | Normaal gaat ongeveer een vijfde van alle olie hier langs. Valt dit stil, dan springt olie en soms ook goud. | nog niet getest | eigen pc, bron [IMF PortWatch](https://portwatch.imf.org/) |
+| Schepen door het Suezkanaal | – | 2019 | Daalde hard toen schepen in de Rode Zee werden aangevallen. | nog niet getest | eigen pc, bron [IMF PortWatch](https://portwatch.imf.org/) |
+| Hoeveel mensen goud opzoeken op Wikipedia | 1.548 bezoekers per dag (2026-12-26) | 2015 | Veel bezoek komt vaak na een grote stijging, dus laat. | getest, hielp niet | [GitHub](gegevens/wiki_goud.csv), bron [Wikipedia (bezoekcijfers)](https://pageviews.wmcloud.org/) |
+| Hoeveel mensen bitcoin opzoeken op Wikipedia | 3.508 bezoekers per dag (2026-12-26) | 2015 | Piekt rond toppen en grote dalingen. | getest, hielp niet | [GitHub](gegevens/wiki_btc.csv), bron [Wikipedia (bezoekcijfers)](https://pageviews.wmcloud.org/) |
 
 ## Posities
 
@@ -87,6 +117,17 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 |---|---|---|---|---|---|
 | Goud: hoe zitten grote speculanten erin (COT) | – | 1986 | Long min short, op de dag dat het bekend werd. Heel hoog of laag wijst op een volle boot, maar is geen instapmoment. | getest, hielp niet | eigen pc, bron [auriatech.net (cijfers van de CFTC)](https://auriatech.net/research/gold-cot-positioning) |
 | Goud: aantal open contracten | – | 1986 | Meer contracten bij een stijging = nieuw geld in de trend. | nog niet getest | eigen pc, bron [auriatech.net (cijfers van de CFTC)](https://auriatech.net/research/gold-cot-positioning) |
+| Goud: positie van grote fondsen | – | 2006 | Fondsen die trends volgen. Zitten ze vol, dan is er minder over om te kopen. | nog niet getest | eigen pc, bron [FuturesBench (cijfers van de CFTC)](https://futuresbench.com/cot/gold/) |
+| Goud: positie van banken | – | 2006 | Banken staan meestal short, als tegenpartij van klanten. | nog niet getest | eigen pc, bron [FuturesBench (cijfers van de CFTC)](https://futuresbench.com/cot/gold/) |
+| Zilver: positie van grote fondsen | – | 2006 | Zelfde als bij goud. | nog niet getest | eigen pc, bron [FuturesBench (cijfers van de CFTC)](https://futuresbench.com/cot/silver/) |
+| Bitcoin: positie van hedgefondsen | – | 2018 | Meestal short, omdat ze tegelijk echte bitcoin kopen. | nog niet getest | eigen pc, bron [FuturesBench (cijfers van de CFTC)](https://futuresbench.com/cot/bitcoin/) |
+| Bitcoin: positie van vermogensbeheerders | – | 2018 | Grote beleggers die bitcoin voor langere tijd kopen. | nog niet getest | eigen pc, bron [FuturesBench (cijfers van de CFTC)](https://futuresbench.com/cot/bitcoin/) |
+| Euro: positie van hedgefondsen | – | 2006 | Heel hoog of laag wijst op een volle boot. | nog niet getest | eigen pc, bron [FuturesBench (cijfers van de CFTC)](https://futuresbench.com/cot/euro/) |
+| Yen: positie van hedgefondsen | – | 2006 | Zwaar short = veel geleend yen-geld in de markt, dat in paniek terug moet. | nog niet getest | eigen pc, bron [FuturesBench (cijfers van de CFTC)](https://futuresbench.com/cot/japanese-yen/) |
+| S&P 500: positie van vermogensbeheerders | – | 2006 | Laat zien hoe zwaar grote beleggers in aandelen zitten. | nog niet getest | eigen pc, bron [FuturesBench (cijfers van de CFTC)](https://futuresbench.com/cot/sp500-emini/) |
+| Nasdaq: positie van hedgefondsen | – | 2006 | Zelfde voor de Nasdaq 100. | nog niet getest | eigen pc, bron [FuturesBench (cijfers van de CFTC)](https://futuresbench.com/cot/nasdaq-emini/) |
+| Goud in het grootste goudfonds (GLD) | – | 2004 | Stijgt als beleggers goud kopen. Volgt de koers vaker dan andersom. | getest, hielp niet | eigen pc, bron [SPDR Gold Shares](https://www.spdrgoldshares.com/usa/historical-data/) |
+| Omzet in het goudfonds GLD | – | 2004 | Hoe druk er in goud gehandeld wordt in Amerika. | nog niet getest | eigen pc, bron [SPDR Gold Shares](https://www.spdrgoldshares.com/usa/historical-data/) |
 | Funding bitcoin | – | 2020 | Wat kopers met geleend geld per dag aan verkopers betalen. Hoog = veel mensen zitten long; vaak onrustig. | getest, hielp niet | eigen pc, bron [Binance (openbare bestanden)](https://github.com/binance/binance-public-data) |
 | Funding ether | – | 2020 | Wat kopers met geleend geld per dag aan verkopers betalen. Hoog = veel mensen zitten long; vaak onrustig. | getest, hielp niet | eigen pc, bron [Binance (openbare bestanden)](https://github.com/binance/binance-public-data) |
 | Bitcoin-fondsen: geld erin of eruit | – | 2024 | Alle Amerikaanse bitcoin-ETF's samen, per dag. Volgt de koers vaker dan andersom. | getest, hielp niet | eigen pc, bron [Satoshi Secrets](https://secretsatoshis.github.io/Bitcoin-Report-Library/) |
@@ -96,6 +137,9 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 
 | Wat | Laatste stand | Vanaf | Wat het zegt | Getest? | Waar |
 |---|---|---|---|---|---|
+| Ether gedeeld door bitcoin | – | 2017 | Stijgt als handelaren meer risico durven te nemen in crypto. | getest, hielp niet | eigen pc, bron [Zelf berekend](https://github.com/binance/binance-public-data) |
+| Bitcoin: prijs tegen de gemiddelde aankoopprijs (MVRV) | – | 2010 | Onder 1 staat de gemiddelde eigenaar op verlies, vaak rond een bodem. Boven 3,5 waren tot nu toe de toppen. | getest, hielp niet | eigen pc, bron [Coin Metrics](https://docs.coinmetrics.io/api/v4/) |
+| Bitcoin: adressen die vandaag iets deden | – | 2009 | Hoe druk het netwerk gebruikt wordt. | getest, hielp niet | eigen pc, bron [Coin Metrics](https://docs.coinmetrics.io/api/v4/) |
 | Fear & Greed crypto | – | 2018 | 0 = angst, 100 = hebzucht. | getest, hielp niet | eigen pc, bron [alternative.me](https://alternative.me/crypto/fear-and-greed-index/) |
 | Dollarmunten in omloop (stablecoins) | – | 2017 | Geld dat klaarstaat om crypto te kopen. | getest, hielp niet | eigen pc, bron [DefiLlama](https://api-docs.defillama.com/) |
 | Geld in crypto-programma's (DeFi) | – | 2017 | Stijgt mee met de koers van ether; let daarop. | nog niet getest | eigen pc, bron [DefiLlama](https://api-docs.defillama.com/) |
