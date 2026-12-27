@@ -340,3 +340,14 @@ B1 en B2 halen de 10% niet. B3 mist de eis "niet vaker een jaar zonder uitbetali
 - *Regel:* goudtrend en bitcointrend krijgen hun eerste stop op het laagste punt van 24 uur, minstens 2 ATR ver. Past het kleinste lot daar niet bij, dan de stop van nu. De rest blijft gelijk.
 - *Versies:* F1 risico zoals nu (0,42 / 0,48 / 0,30%); F2 trends anderhalf keer (0,63 / 0,48 / 0,45%); F3 zoals F2 zonder Azië. Elk op 10.000 en 25.000 dollar.
 - *Kiezen en controle:* zoals B, per rekeninggrootte tegen nu op dezelfde rekening.
+
+### Uitkomst B, nauwkeurige meting: net niet, B stopt
+
+2018–2022, vier klokken, 620 starts per versie, 0 rekeningen kwijt bij allebei:
+
+| Versie | Per maand | 2018 / 19 / 20 / 21 / 22 | Diepste stand | Slechtste dag | Jaar zonder uitbetaling |
+|---|---|---|---|---|---|
+| Nu | 0,67% | 0,40 / 1,30 / 1,57 / 0,09 / 0,01 | −8,1% | −2,7% | 298 van 620 |
+| B3 goud terugkopen, bitcoin open | 0,88% (+31%) | 0,73 / 1,80 / 1,73 / 0,11 / 0,01 | −8,2% | −2,8% | **300 van 620** |
+
+De opbrengst is duidelijk hoger, maar de eis "niet vaker een jaar zonder uitbetaling" is weer gemist, met twee starts. Vooraf was afgesproken dat B dan stopt. Dat blijft zo: de dubbele kosten zijn niet gemeten en de controle op 2023–2026 is **niet geopend**. Wie dit later toch wil, begint met een antwoord van FTMO over bitcoin tijdens onderhoud, en telt deze twee missers mee.
