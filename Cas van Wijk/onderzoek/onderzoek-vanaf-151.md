@@ -113,7 +113,7 @@ python3 prive/weging.py controle N1tegen:7          # de ene controle
 
 ## Ronde 152: de derde bron (zwak slot) in zeven andere landen (Claude, 27 december 2026)
 
-**Waarom.** Ronde 151 leverde niets op, en meer spreiding is de enige andere weg naar meer winst bij dezelfde val. Zwak slot (kopen vlak voor het slot als de koers onderin de dag staat, verkopen bovenin) werkt op vier Amerikaanse indexen, maar die bewegen bijna gelijk. Dezelfde regel is nog nooit getest op de beurzen van andere landen. Dat is meteen een eerlijke proef op de regel zelf. In de literatuur werkt hij op aandelenfondsen van veel landen ([Pagonidis, The IBS Effect](https://www.naaim.org/wp-content/uploads/2014/04/00V_Alexander_Pagonidis_The-IBS-Effect-Mean-Reversion-in-Equity-ETFs-1.pdf)).
+**Waarom.** Ronde 151 leverde niets op, en meer spreiding is de enige andere weg naar meer winst bij dezelfde val. Zwak slot (kopen vlak voor het slot als de koers onderin de dag staat, verkopen bovenin) werkt op vier Amerikaanse indexen, maar die bewegen bijna gelijk. Dezelfde regel is nog nooit getest op de beurzen van andere landen. Dat is meteen een eerlijke proef op de regel zelf. In de literatuur werkt hij op aandelenfondsen van veel landen ([Pandey en Joshi 2023](https://arxiv.org/abs/2306.12434), [Quantpedia 2026](https://quantpedia.com/buy-the-panic-skip-the-euphoria-the-internal-bar-strength-effect-thirteen-years-later-2013-2026/)).
 
 **De regel** is precies die van `prive/zwakslot.py`: koop onder 0,20, verkoop boven 0,80, vijf minuten voor het slot van de eigen beurs, grootte 1% dagbeweging per index, geen stop. Alleen de tijden zijn anders:
 
@@ -130,3 +130,52 @@ Kosten per index zoals in `breed/markt.py`, rente 5,8% per jaar zoals bij de Ame
 **Drie mandjes, elk even zwaar:** alle zeven, Europa (vier), Azië (drie).
 
 **Eisen, vooraf.** *Kiezen op 2007–2015 en 2016–2021:* (1) Sharpe van het mandje minstens 0,3 in allebei de helften, met open trades elke dag meegeteld; (2) half Amerika en half het nieuwe mandje is in allebei de helften beter dan alleen Amerika; (3) de hele rekening verdient op 2016–2021 bij 30% val meer. Slagen er meer, dan gaat het grootste mandje door. *Eén controle op 2022–2026:* Sharpe van het mandje minstens 0,2, de hele rekening bij 30% val beter, geen verliesjaar. Geen losse landen uitkiezen.
+
+### Uitkomst ronde 152: in andere landen werkt zwak slot niet, afgewezen
+
+| Mandje | Sharpe 2007–2015 | Sharpe 2016–2021 | Samen met Amerika (half om half) | Rekening 2016–2021 bij 30% val |
+|---|---|---|---|---|
+| Amerika (vier, zoals nu) | 0,63 | 0,91 | – | 6,1% per maand |
+| Alle zeven andere | **−0,24** | **−0,34** | 0,31 / 0,43 | 4,8% |
+| Europa (vier) | −0,22 | −0,41 | 0,23 / 0,26 | 4,8% |
+| Azië (drie) | −0,15 | −0,05 | 0,42 / 0,61 | 4,8% |
+
+Eis: 0,3 in allebei de helften en beter dan alleen Amerika. Geen enkel mandje komt in de buurt, dus 2022–2026 is niet geopend. Los heeft alleen Japan een kleine plus (0,21 en 0,13). Amerika is na de aanpassing van `zwakslot.py` precies gelijk gebleven aan ronde 150.
+
+**Wat dit zegt over de derde bron.** Hij werkt alleen in Amerika. Een mogelijke reden is dat daar veel fondsen vlak voor het slot moeten handelen en dat de dag er echt eindigt; in Europa gaat New York nog 4,5 uur door. Dat is een uitleg achteraf. Reken dus met minder zekerheid.
+
+### B (plan, vastgelegd vóór het meten): gaat het om de klok van New York?
+
+Na uitkomst A gelezen: [Quantpedia (oktober 2026)](https://quantpedia.com/buy-the-panic-skip-the-euphoria-the-internal-bar-strength-effect-thirteen-years-later-2013-2026/) deed de regel over op vijftien fondsen van landen, met de jaren na mei 2013 als eerlijke proef. Kopen op een zwak slot bleef werken (Sharpe 1,11, elk fonds in de plus), verkopen op een sterk slot niet meer. Zonder kosten. Die fondsen handelen allemaal in New York en sluiten dus op New Yorkse tijd, ook die van Duitsland en Japan. In A gebruikte ik het slot van elk land zelf.
+
+*Proef:* precies dezelfde regel op GER40, UK100, FRA40, EU50, JP225 en AUS200, maar met de dag van New York (9.30 uur, handelen om 15.55 uur). HK50 heeft op dat uur geen koers. Kosten twee keer zo hoog, want de spread is buiten de eigen beurstijd groter. Eén mandje van zes, dezelfde drie eisen als bij A en dezelfde ene controle.
+
+### Wat blijft er over als de voordelen in het echt kleiner zijn? (`drie.py watals`)
+
+Zelfde trades en zelfde schommelingen, alleen het gemiddelde voordeel kleiner. Bekend uit onderzoek naar 97 gepubliceerde tactieken: buiten de test blijft gemiddeld 74% over, na publicatie 42% ([McLean en Pontiff](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2156623)). Zonder lots, 0,58% risico:
+
+| Voordeel | Per maand | Diepste val | Verliesjaren 2016–2026 | Kans op een verliesjaar (geloot) |
+|---|---|---|---|---|
+| Zoals in de test | 5,2% | −30% | geen | 6% |
+| Driekwart | 3,6% | −40% | 2018 −9, 2022 −13 | 16% |
+| De helft | 2,0% | −59% | 2018, 2021, 2022 en 2024 | 30% |
+| Een kwart | 0,4% | −78% | vijf | 47% |
+| Alleen zwak slot zonder voordeel | 4,3% | −36% | 2018 −4, 2022 −7 | 11% |
+| Zwak slot zo slecht als in andere landen | 3,9% | −39% | 2018 −8, 2022 −12 | 14% |
+| Zonder zwak slot (ronde 149) | 4,3% | −36% | geen (2022 +1) | 10% |
+
+- De derde bron mag erin blijven: werkt hij niet, dan is de rekening ongeveer gelijk aan die zonder.
+- De sweep draagt het meeste: met de helft daarvan 2,9% per maand.
+- **Voorzichtig beginnen helpt meer dan elk filter.** Risico 0,30% geeft in de test 3,0% per maand met 17% val, en met het halve voordeel 1,3% met 33% val in plaats van 59%.
+
+**Afronden op lots.** Zonder afronden is 2022 bij elk risico +5 tot +6% en 2018 +4 tot +5%. Met 10.000 dollar en hele lots schuift 2022 tussen −7% (risico 0,40%), −4% (0,30%), +2% (0,49%) en +12% (0,58%); met 25.000 dollar is het +6 of +7%. "Geen verliesjaar" is op 10.000 dollar dus deels geluk met afronden.
+
+**Meelopen op papier kan zonder pc, VPS of broker.** De openbare map van Binance heeft elke dag nieuwe koersen van bitcoin en ether (4 uur), goud (XAUUSDT, 5 minuten, sinds 11 december 2025) en de Amerikaanse indexen via SPYUSDT en QQQUSDT (sinds 6 april 2026) en IWMUSDT (sinds 8 juni 2026); US30 ontbreekt. Niets gebouwd: dat wacht op een ja van Cas.
+
+**Conclusie.** Rondes 150 tot en met 152 leveren één verbetering op (zwak slot op Amerikaanse indexen, van 3,7 naar 5,2% per maand bij 30% val in de test). Negentien signalen uit cijfers en nieuws en drie mandjes andere landen vielen af. Oude koersen geven geen nieuw bewijs meer: alleen vooruit testen kan nog laten zien hoeveel van het voordeel echt is.
+
+```
+python3 prive/zwakslot.py <npz> <TVW_DATA>/slot.npz   # Amerika, ongewijzigd
+python3 prive/landen.py kies                          # ronde 152
+python3 prive/drie.py watals                          # kleinere voordelen
+```
