@@ -9,6 +9,6 @@ Werkmap van Cas van Wijk.
 | [`tradingbedrijf`](tradingbedrijf/) | AI-tradingbedrijf 0.1.0: 24 medewerkers, eigen onderzoek, risicosysteem en dashboard. Alleen papier en MT5-demo, live zit er niet in. Staat los van tactiek 1.3. Start met `START.bat`; lees eerst `README_NL.md`. |
 | [`forex-geheugen`](forex-geheugen/) | Programma dat van tien valutaparen onthoudt waar de prijs vaak draaide en een melding geeft bij een sterk niveau of vers orderblock. Onder het kopje Koers volg je de koers live, ook op je telefoon. Start met `START.cmd` naast MT5. Plaatst geen orders. |
 | [`onderzoek`](onderzoek/) | Onderzoeksscripts (`o2/`), tests (`checks/`) en het onderzoekslog. Begin met `OVERDRACHT.md`. Rapport van de ORB-strategie: [`onderzoek/orb/RAPPORT.md`](onderzoek/orb/RAPPORT.md). |
-| [`tactieken`](tactieken/) | Oudere tactieken: 1.0 funded en 1.1 challenge |
+| [`tactieken`](tactieken/) | De tactieken van nu: 1 Challenge halen, 2 Funded houden en 3 Privé account. In `Oud` staan 1.0 tot en met 1.3. |
 
 Een AI-assistent (Claude, ChatGPT/Codex) laat je hier verder werken met: *"Lees `Cas van Wijk/onderzoek/OVERDRACHT.md` en ga verder met het onderzoek."*

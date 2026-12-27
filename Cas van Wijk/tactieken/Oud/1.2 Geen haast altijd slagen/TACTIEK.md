@@ -1,6 +1,6 @@
 # Tactiek 1.2: challenge-stand met resultaatlijn-filter (Team van Wijk V27.41, EA 2.23)
 
-Tactiek 1.1 (`../../Cas van Wijk/tactieken/1.1 challenge/`) plus één regel:
+Tactiek 1.1 (`../1.1 challenge/`) plus één regel:
 - Het kantoor rekent het pakket elke dag na op vast risico (r1, plafond 4,5%/0,70, hoge kosten) over de lange MT5-historie (goud H1 7000 / M15 28000, BTC H1 3000 / M15 12000).
 - Ligt het saldo van die resultaatlijn bij de start van gisteren onder het gemiddelde van de 60 dagen ervoor, dan risico × 0,5. Geen of te korte historie: × 0,5.
 - Rekencode = onderzoekscode (`o2/engP`, `stratH`, `stratG`, `stratA`), ongewijzigd ingebed. Pariteit 76/76 datums (`checks/shadow-parity.cjs`).
@@ -32,4 +32,4 @@ Dezelfde regels, zonder aanpassing, op 2018–2022. Aantal geslaagde starts van 
 - De resultaten vanaf 2023 komen dus voor een groot deel door de sterke goudmarkt. Reken er niet op dat ze zo blijven.
 - Accounts gingen er binnen dat jaar niet verloren (0%). De missers haalden het doel niet op tijd.
 - Meer geduld helpt maar deels: binnen 2 jaar slaagt 37%, binnen 3 jaar 50%. Bij 3× kosten gaat dan 10% (2 jaar) tot 24% (3 jaar) van de accounts verloren (ronde 99).
-- Gebruik deze tactiek eerst op een demo. Details: `../../Cas van Wijk/onderzoek/onderzoek-vanaf-96.md`, ronde 97.
+- Gebruik deze tactiek eerst op een demo. Details: `../../../onderzoek/onderzoek-vanaf-96.md`, ronde 97.
