@@ -351,3 +351,16 @@ B1 en B2 halen de 10% niet. B3 mist de eis "niet vaker een jaar zonder uitbetali
 | B3 goud terugkopen, bitcoin open | 0,88% (+31%) | 0,73 / 1,80 / 1,73 / 0,11 / 0,01 | −8,2% | −2,8% | **300 van 620** |
 
 De opbrengst is duidelijk hoger, maar de eis "niet vaker een jaar zonder uitbetaling" is weer gemist, met twee starts. Vooraf was afgesproken dat B dan stopt. Dat blijft zo: de dubbele kosten zijn niet gemeten en de controle op 2023–2026 is **niet geopend**. Wie dit later toch wil, begint met een antwoord van FTMO over bitcoin tijdens onderhoud, en telt deze twee missers mee.
+
+### Uitkomst F, keuze op 2018–2022: de ruimere stop helpt niet
+
+Klok 0 en 30, 160 starts per versie, 0 kwijt, opbrengst per maand (tussen haakjes jaren zonder uitbetaling):
+
+| Versie | 10.000 dollar | 25.000 dollar |
+|---|---|---|
+| Nu | 0,82% (48%) | 0,78% (46%) |
+| F1 ruime stop, zelfde risico | 0,54% (49%) | 0,58% (48%) |
+| F2 ruime stop, trends 1,5 keer | 0,66% (45%) | 0,69% (43%) |
+| F3 zoals F2, zonder Azië | 1,02% (44%) | 1,03% (47%) |
+
+F1 en F2 vallen af. F3 haalt op 10.000 dollar de eerste eisen (op 25.000 niet), maar dat komt van het weglaten van Azië en niet van de stop: in ronde 153 gaf zonder Azië met de stop van nu ook 1,03%, en dat viel in de nieuwe jaren af door 2026. Volgens de afspraak krijgt F3 op 10.000 dollar de dubbele kosten en de ene controle op 2023–2026 (vier klokken). Verwachting vooraf: 2026 wordt het struikelblok.
