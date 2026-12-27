@@ -2,7 +2,7 @@
 
 Lees dit eerst, daarna `Team-van-Wijk-onderzoek.md` (het volledige onderzoekslog, ronde 1–32; vervolg in `onderzoek-vanaf-33.md`, `onderzoek-vanaf-96.md`, `onderzoek-vanaf-100.md`, `onderzoek-vanaf-107.md`, `onderzoek-vanaf-111.md`, `onderzoek-vanaf-116.md`, `onderzoek-vanaf-122.md`, `onderzoek-vanaf-128.md`, `onderzoek-vanaf-131.md`, `onderzoek-vanaf-137.md`, `onderzoek-vanaf-144.md`, `onderzoek-vanaf-149.md` en `onderzoek-vanaf-151.md`).
 
-Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, oudere tactieken), `Beste trade strategie/` (Snel Challenge = 1.3, Geen haast altijd slagen = 1.2), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
+Mappen in deze repo: `Cas van Wijk/` (werkmap: onderzoek, marktdata, tactieken), `Beste trade strategie/` (altijd de beste versie: Challenge halen, Funded houden, Privé account), `Yvo van Wijk/`, `Cas leijenhorst/`. Oudere logregels noemen nog de vroegere map `Team-van-Wijk/`.
 Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (alleen de paginatest gebruikt Playwright).
 
 ## 1. Doel van de gebruiker
@@ -45,8 +45,8 @@ Alles hieronder is te reproduceren met Node.js 18+ zonder extra pakketten (allee
 | `losse-robot/` | Proefbank voor `../kantoor/TVW-Plus.mq5` (1.3 Plus als losse robot): `proef.cjs` vertaalt de echte robotcode naar C++ en laat hem handelen in een nagebootste MT5 (`mt5.hpp`, `sim.cpp`), met 183 starts per jaar, storingen, sloten, oude jaren en echte tikken. `sim starten … tweede=60 hoogstens=3` = steeds een nieuwe challenge, hoogstens drie. `funded=<nummer>` = een jaar op een funded rekening met uitbetalen, nieuws en weekend (ronde 136). `prive=<nummer>` = een jaar met de tactiek Eigen account van de robot zelf, met `stortmaand=` en `stort=` (storten en opnemen), en `eplaf=`, `eidee=`, `ecap=`, `elaag=`, `gewf=` om andere getallen te proberen (ronde 145). `rem1=` en `rem2=` = een andere rem in fase 1 of 2, `goudnu=` en `btcnu=` = alle jaren met de lots van nu (ronde 137). `hellend=`, `top=`, `buffer=` en `dagruim=` = funded met meer risico boven de start en een dagplafond, `gew2=` en `vrij2=` = andere grootte of geen filter in fase 2 (ronde 138). Draai hem na elke wijziging aan de robot en vertaal de robot daarna in MetaEditor |
 | `../kantoor/` | Kantoor V27.52 (eenvoudiger Funded-scherm; 1.3 Plus en Opnieuw beginnen sinds V27.51; overzichtelijker scherm sinds V27.50) met EA 2.23: tactiek 1.3 van `Snel Challenge`, plus Koers (V27.44), Controle (V27.45), live handelen zoals de test (V27.46, ronde 106), ORB (V27.47, ronde 108: `Programma/orb*` en de losse EA `TVW-ORB.mq5`, alleen demo, standaard meekijken), 1.3 Plus als losse robot (`TVW-Plus.mq5` 1.20, 25 december 2026, demo, een ingevulde FTMO-challenge of met tactiek 1.0 een funded rekening; meldt sinds 1.01 op de telefoon wanneer het tijd is voor een nieuwe challenge, de handel is gelijk aan 1.00), de rustige trend R (V27.48, ronde 111, alleen demo) en de snelle versie (V27.49, ronde 107 en 115, alleen demo; de regels van de ronde staan in `Programma/snel.js`) en 1.3 Plus (V27.51, ronde 117 Df, alleen demo, zelfde bestand). `Programma/opnieuw.js` = Opnieuw beginnen: Funded, ronde, demo-meter en geschiedenis (die wordt verborgen, niet gewist). `Programma/koers.cjs` start `../forex-geheugen/` als apart proces; in de zip staat dat programma in `Programma/koers/` |
 | `checks/` | Kantoortests: pariteit kantoor ↔ onderzoek en ketentests pagina → brug → nagebootste EA. Nieuw in ronde 106: `sessie-e2e.cjs` met zeven delen (`DEEL=regels`, `sessie`, `vensters`, `weigering`, `herstart`, `storing` of `signaal`). Ronde 108: `orb-e2e.cjs` (`DEEL=kantoor`, `ea` of `overgang`) en `orb-live.cjs <van> <tot>`. V27.48: `rustig-e2e.cjs` met `TACTIEK=rustig` (`DEEL=gelijk`, `handel`, `slot` of `meter`; `gelijk` vergelijkt ook de trends van 1.0 t/m 1.3 uur voor uur met de motor) en `shadow-parity.cjs <pagina> rustig`. V27.49: `snel-ronde.cjs <jaren>` (de regels van de ronde tegen de motor), `snel-e2e.cjs` met `TACTIEK=snel KLOK=1793779230000` (`DEEL=regels`, `gelijk`, `handel`, `fase2`, `verlies`, `slot` of `meter`) en `naspelen.cjs` (echte koersen door de hele kantoorpagina, naast de test; uitleg bovenaan het bestand) V27.51: `plus-e2e.cjs` met `TACTIEK=plus` (`DEEL=regels`, `gelijk`, `handel`, `verlies`, `slot`, `meter`, `opnieuw`, `scherm` of `weigeren`), `snel-ronde.cjs plus <jaren>` en `naspelen.cjs plus`. |
-| `../tactieken/1.0 funded/`, `../tactieken/1.1 challenge/` | Oudere opgeleverde kantoor + EA per tactiek (met `TACTIEK.md`) |
-| `../../Beste trade strategie/Snel Challenge/` (tactiek 1.3), `../../Beste trade strategie/Geen haast altijd slagen/` (tactiek 1.2) | De beste tactieken: kantoor + EA + `TACTIEK.md` |
+| `../tactieken/1 …`, `2 …`, `3 …` | De tactieken van nu: `TACTIEK.md` en, als die er is, de robot. Gelijk aan `../../Beste trade strategie/` |
+| `../tactieken/Oud/` | 1.0 funded, 1.1 challenge, 1.2 Geen haast altijd slagen, 1.3 Snel Challenge: kantoor + EA + `TACTIEK.md` |
 
 Paden staan in `o2/paden.cjs`: standaard relatief aan deze map. Andere plek? Zet `TVW_DATA` (map `data`) en/of `TVW_MT5` (map met de MT5-csv's).
 
@@ -73,7 +73,7 @@ node o2/p36b.cjs '{"r":0.7,"D":365}'              # 1.1, alleen 2023–2025
 node o2/p36b.cjs '{"r":0.7,"D":365,"y26":true}'    # 1.1 inclusief verkort 2026-rooster
 node o2/p38.cjs '{"ef":60,"eg":0.5,"D":365,"y26":true}' # 1.2 inclusief verkort 2026-rooster
 node o2/p37f.cjs 0.7 high 4.5 365                 # bootstrap (EF/EG via omgeving, bv. EF=60 EG=0.5)
-node checks/shadow-parity.cjs "../../Beste trade strategie/Geen haast altijd slagen/Programma/Team-van-Wijk.html"   # → 76/76 gelijk
+node checks/shadow-parity.cjs "../tactieken/Oud/1.2 Geen haast altijd slagen/Programma/Team-van-Wijk.html"   # → 76/76 gelijk
 bash checks/fund-run.sh checks/fund-e2e4.cjs      # keten-test 1.2 (Playwright nodig) → "fouten []"
 ```
 
@@ -142,7 +142,7 @@ Strenge telling (`strictDays`: vier echte instapdagen per fase), 61 starts per j
 - Bij x3-kosten zakt deze variant naar 14/22/39/23, tegen 16/23/40/24 voor 1.2. Daarom is hij **niet ingevoerd**: tactiek 1.2 blijft de beste robuuste regel.
 - Andere ChatGPT-kandidaten met een minimum van ≥ 20: ronde 34 `verkopen` 21/24/38/20 (x3: 11) en ronde 41 `terug` 20/24/42/20 (x3: 14). Ronde 32–70 (vast budget, alleen goud, vroeg sluiten, herinstap) blijven allemaal onder 1.2. Ronde 70 M15 haalt 1–13 in 2023.
 - ChatGPT-labs 2883–2893 (branch `team-van-wijk/integratie-v27-33`, alleen goud, M5, 0,80%) tellen alleen complete starts: VierLos 16/48, 33/50, 17/61, 50/58. Beste variant "Achter" 16/48, 33/50, 26/61, 50/58. Een sterk 2026, maar 2023 blijft zwak (33%).
-- **Ronde 72 (fase-risico):** fase 1 op r 1,0 en fase 2 op r2 0,8 (max 0,90% per trade) geeft binnen 90 dagen 24/27/49/27 high (39/44/80/44%) en 19/27/47/24 bij x3. Over 1 jaar is het slechter dan 1.2 (2026-starts 29 i.p.v. 61). Gebouwd als tactiek 1.3 (V27.42, map `../../Beste trade strategie/Snel Challenge/`): met dezelfde schaduw als 1.2 25/27/51/26, x3 18/25/49/25. Ronde 73: verder afstellen geeft geen winst boven ruis.
+- **Ronde 72 (fase-risico):** fase 1 op r 1,0 en fase 2 op r2 0,8 (max 0,90% per trade) geeft binnen 90 dagen 24/27/49/27 high (39/44/80/44%) en 19/27/47/24 bij x3. Over 1 jaar is het slechter dan 1.2 (2026-starts 29 i.p.v. 61). Gebouwd als tactiek 1.3 (V27.42, map `../tactieken/Oud/1.3 Snel Challenge/`): met dezelfde schaduw als 1.2 25/27/51/26, x3 18/25/49/25. Ronde 73: verder afstellen geeft geen winst boven ruis.
 
 ## 6. Al geprobeerd en afgewezen (niet herhalen)
 
@@ -262,6 +262,8 @@ Update ronde 24–26. Controleer beschikbaarheid met `node o2/p44.cjs`. De vijf 
 4. Pas daarna inbouwen: het kantoor `Team-van-Wijk.html` (de constanten `tvwChalPack*`, het schaduwblok via `o2/bundle-shadow.cjs`) en de EA `TeamVanWijk.mq5` (`PublishLong`). Bouw een nieuwe tactiek als nieuwe map `tactiek-1.3-…`, laat 1.0–1.2 ongewijzigd en controleer met `shadow-parity.cjs` en de keten-test.
 
 ## 8. Werkregels
+
+- **Vaste regel van Cas (27 december 2026):** "elke keer als ik een beste variant van iets heb dat het in de beste trade strategie komt". Dus zodra iets de eisen en de controle haalt en beter is dan wat er staat: `TACTIEK.md` (en de robot) bijwerken in `../tactieken/` en dezelfde map kopiëren naar `../../Beste trade strategie/`, de tabel in de README daar bijwerken en de vervangen versie naar `../tactieken/Oud/`. Bij een nieuwe `TVW-Plus.mq5` ook de kopieën in beide mappen vervangen. Dit is geen ja om iets te bouwen of met echt geld te handelen.
 
 - Eén vaste regel, geen keuze achteraf per jaar. Controleer op overoptimalisatie (plateau, x3-kosten, bootstrap) en op ontbrekende of ongebruikte prijzen.
 - Werk het onderzoekslog bij met een nieuwe ronde: wat getest is, het commando, de uitkomst per jaar, het oordeel.
