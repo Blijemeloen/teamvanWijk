@@ -379,3 +379,76 @@ C1 met 20% rente per jaar op allebei de kanten; zonder rente 1,36 / 1,58 / 1,44.
 
 **Vastgelegd vóór het openen van 2022–2026:** C1 telt als één bron, de drie regels even zwaar (schommeling gemeten op 2018–2021; samen Sharpe 1,19). C2 = precies de regel uit het plan, vier indexen even zwaar. Eis voor elk: Sharpe minstens 0,3 op 2022–2026 na echte kosten.
 
+### Controle van C op 2022–2026, één keer geopend
+
+| Bron | 2022 | 2023 | 2024 | 2025 | 2026 | Sharpe (eis 0,3) |
+|---|---|---|---|---|---|---|
+| C1 ether tegen bitcoin, drie regels samen | −54 | −60 | −66 | +31 | −86 | **−1,16, afgewezen** (zonder rente −0,25) |
+| C2 zwak slot op vier Amerikaanse indexen | +3 | +6 | +2 | +9 | +7 | **0,70, geslaagd** (dubbele kosten 0,64) |
+
+- C1 is opnieuw een voordeel van de oude jaren dat na 2022 weg is, net als de vijf van ronde 122.
+- C2 was elk jaar van 2022 tot en met 2026 positief. Blind was het niet: de regel zat in het mandje van ronde 122.
+- C2 is zo gemeten dat winst telt op de dag van sluiten; dan lijkt de weg rustiger dan hij is. Met open trades elke dag erbij (`prive/zwakslot.py`) is de Sharpe 0,63 (2007–2015), 0,91 (2016–2021) en 0,52 (2022–2026). Hieronder alleen nog die strengere telling. Verliesjaren over 2007–2026: alleen 2015 en 2018.
+- Een gewone stop maakt de regel kapot (ronde 99). Een noodstop op 5 / 8 / 12% onder de instap: 0,65 / 0,75 / 0,86 op 2016–2021 en 0,41 / 0,30 / 0,48 op 2022–2026. **Een noodstop op 12% kost dus bijna niets** en hoort erbij, want zonder stop is een crash in één nacht het grote risico.
+
+### Uitkomst D: bitcoin in 2015 was verlies
+
+120 trades, som **−20,4R** met de kosten van toen, −9,6R met de kosten van nu, +1,7R zonder kosten. 9% van de trades met winst. Ter vergelijking, bitcoin per jaar 2016–2026: +12, +347, +31, +120, +55, +115, +51, +194, +69, +68, −2R. De koersen zijn slecht (tot oktober staat de helft van de uren stil), maar de uitkomst telt gewoon mee: **2015 was met deze tactiek een verliesjaar.** Met goud (−5%) en zwak slot (−11%) erbij ongeveer −27%.
+
+### Uitkomst E: de hele rekening haalt nu 5% per maand in de test
+
+Sweep 2 : goud 1 : zwak slot 1, rente 20% per jaar op munten, hefboom 1:2 op munten. Zwak slot beweegt los: samenhang per week met de sweep +0,05 en −0,27, met goud −0,15 en +0,11. Sharpe van het geheel 1,64 → 1,83 (2016–2021 1,90 → 2,12, 2022–2026 1,37 → 1,51).
+
+| Bij een diepste val van 30% | Per maand | 2016–2021 | 2022–2026 | Slechtste jaar |
+|---|---|---|---|---|
+| ronde 149 (sweep en goud) | 3,7% | 4,3% | 3,1% | +2% |
+| **met zwak slot** | **5,2%** | **6,1%** | **4,1%** | **+7%** |
+| met zwak slot en echte funding op munten | 5,4% | 6,0% | 4,6% | +9% |
+| met zwak slot en munten zonder rente | 5,9% | 6,8% | 4,9% | +13% |
+
+De eis van E is gehaald: in beide helften beter en geen jaar onder nul. Elk jaar los, start 1 januari met 10.000 dollar en hele lots (index: 0,1 lot van 1 dollar per punt, aangenomen):
+
+| Jaar | Voorheen (ronde 149, 0,49%) | Nieuw 0,49% | Nieuw 0,58% | Verschil (0,58%) |
+|---|---|---|---|---|
+| 2016 | +44 | +59 | +64 | +20 |
+| 2017 | +153 | +204 | +286 | +133 |
+| 2018 (zwakste) | +12 | +2 | +3 | −9 |
+| 2019 | +83 | +106 | +129 | +46 |
+| 2020 | +69 | +118 | +167 | +98 |
+| 2021 | +16 | +25 | +30 | +14 |
+| 2022 | +2 | +2 | +12 | +10 |
+| 2023 | +75 | +87 | +97 | +22 |
+| 2024 | +41 | +44 | +48 | +7 |
+| 2025 | +83 | +109 | +145 | +62 |
+| 2026 (11 mnd) | +39 | +49 | +52 | +13 |
+| Per maand | 3,5% | 4,3% | **5,0%** | +1,5 |
+| Diepste val binnen een jaar / laagst onder de inleg | −28 / −19% | −26 / −24% | −28 / −26% | |
+
+**Geprobeerd te breken** (val steeds 30%, per maand / slechtste jaar):
+- Gewicht van zwak slot half / anderhalf / dubbel: 4,5 / 4,8 / 4,4%, slechtste jaar +5 / +3 / −2%. Grenzen anders (koop onder 0,10 of 0,30, verkoop boven 0,5 of 0,9): 5,0 / 4,2 / 5,7 / 5,1%, geen verliesjaar. Vijf minuten later 5,3%. Vier keer de indexkosten 4,8%. Zonder US100 of US500 4,6 / 5,0%.
+- Index samen hoogstens 2 keer het vermogen (hoogste was 5,2 keer): 5,2%, slechtste jaar +8%. **Dat plafond hoort erbij:** het kost niets en maakt een crash minder erg.
+- **Dubbele kosten en rente: 2,8% per maand, slechtste jaar −6%. Dan is het doel niet gehaald.**
+- **Trend van 25 / 100 / 200 dagen in plaats van 50: 4,4 / 2,7 / 3,3% en verliesjaren van −5 / −8 / −7%.** Vier trendlijnen laten stemmen: 4,0%, slechtste jaar +5%. De 50 dagen zijn dus achteraf de beste.
+- Zonder de 5 / 10 / 20 beste dagen van elf jaar (0,58%): 4,7 / 4,2 / 3,5%, met 2018 op −14% en 2022 op −6%. Zonder 2017: 4,5%.
+- 2007–2015 zonder munten (goud en zwak slot, zelfde inzet): +40 +16 +33 +43 +23 −6 +9 −1 −15%.
+- Elke week een start: na een jaar middelste +90%, slechtste −4%. Winst in 64% van de maanden, middelste maand +3,5%, slechtste −16%, slechtste dag −10% (4 april 2025). Geloot: kans op een verliesjaar 6 tot 10%, val over elf jaar meestal 35 tot 39%, 1 op 10 keer dieper dan 46 tot 51%.
+
+### Conclusie ronde 150
+
+1. **In de test over 2016–2026 is het doel gehaald: 5,0% per maand, geen verliesjaar, val rond 30%.** Dat kwam niet door betere sweeps maar door een derde bron die los beweegt.
+2. **Zekerheid is dat niet.** 2015 (−27%) laat zien dat een verliesjaar gewoon kan. Reken op 3 tot 4% per maand, 10 tot 20% kans op een verliesjaar (de andere trendlengtes hadden er 1 of 2 in elf jaar) en af en toe een val van 35 tot 45%.
+3. **De rente per nacht is de grootste knop.** Een rekening met echte funding of zonder rente op bitcoin en ether is 0,2 tot 0,7% per maand waard; "swapvrij" met een vaste vergoeding per nacht vaak niet.
+4. Niet gebouwd: Cas wil eerst verder verbeteren. Voor een demo: 0,49 tot 0,58% risico, minstens 10.000 dollar, noodstop 12% en plafond 2 keer op de indexen.
+
+**Bronnen over rente per nacht** (opgezocht 27 december 2026): [IG](https://www.ig.com/en/help-and-support/cfds/fees-and-charges/why-is-overnight-funding-charged-and-how-is-it-calculated-), [OANDA](https://www.oanda.com/au-en/trading/financing-fees), [ThinkMarkets swap-free](https://www.thinkmarkets.com/en/swap-free/), [Vantage Perpetual (rekening met funding in plaats van swap)](https://www.vantagemarkets.com/en-au/cfd-trading/accounts/perpetual/), [uitleg rekeningen Vantage door een ander](https://backcom.io/en/vantage-account-types), [ESMA over eeuwige futures](https://www.financemagnates.com/forex/regulation/esma-tells-firms-perpetual-futures-fall-under-eu-cfd-rules/). De pagina's van Vantage weigeren automatisch lezen; of Cas die rekening kan krijgen en wat de hefboom is, moet hij zelf in zijn klantomgeving bekijken.
+
+**Narekenen** (`TVW_DATA` = map met `h4/`, `h1/`, `m15/` uit ronde 149, het programma `sweep`, `npz/` uit ronde 99 en lege mappen `fund/`, `vol/`, `paar/h1`, `paar/h4`, `cache/`):
+
+```
+python3 prive/rente.py haal && python3 prive/rente.py                                  # A
+python3 prive/volume.py <vol> && python3 prive/verbeter.py <h4> <h1> <sweep> <vol> toeval    # B
+python3 prive/derde.py <h4> <h1> <sweep> <m15> <vol> <paar> controle                   # C1
+python3 prive/zwakslot.py <npz> <TVW_DATA>/slot.npz                                    # C2
+python3 prive/blind15.py <Poloniex_BTCUSDT_1h.csv>                                     # D
+python3 prive/drie.py samen|toets|lots|hard|oud                                        # E
+```
