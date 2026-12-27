@@ -301,3 +301,32 @@ python3 prive/rekening.py <map>/h4 <map>/h1 ./sweep <map>/m15             # alle
 python3 prive/omvang.py <map>/h4 <map>/h1 ./sweep 2016 2021               # uitkomst E
 python3 prive/data.py andere <map2> && python3 prive/anders.py <map2> ./sweep   # uitkomst D
 ```
+
+## Ronde 150: verder met het privéaccount, kosten omlaag, betere sweeps en een derde winstbron (Claude, 27 december 2026)
+
+**Vraag van Cas.** Op de vraag of ik de tactiek van ronde 149 als robot zal bouwen: "Nee ga door met verbeteren". Er wordt dus niets gebouwd. Doel blijft: echt 5% per maand, 2016 tot en met 2026, geen verliesjaar, val hoogstens 30%. Nu (0,49% risico): 3,5 tot 3,8% per maand bij −30%.
+
+**Vooraf: wat is er nodig?** De rekening heeft Sharpe 1,64. Voor 5% per maand bij 30% val is 2,0 tot 2,2 nodig. Dat kan op drie manieren: lagere kosten, betere sweeps, of een derde winstbron die los beweegt (Sharpe 1,2, of een paar van 0,6). Al afgevallen en niet opnieuw: een mandje van veel kleine effecten en elke januari kiezen uit 197 bewezen regels (ronde 122, op 2023–2026 rond −0,1).
+
+**A. Kosten.** De test rekent 20% rente per jaar op elke open munttrade, ook bij verkopen. Brokers rekenen koop en verkoop apart. Uitrekenen wat dat scheelt: 25% betalen bij koop en 5% krijgen bij verkoop (staat zo bij IG), 16% en 4% (ander voorbeeld van IG), en geen rente (rekening zonder swap). Ook goud zonder rente. *Ter informatie:* eeuwige futures op een cryptobeurs, met de echte rente uit het archief van Binance sinds 2019.
+
+**B. Betere sweeps** (bitcoin en ether, 4 uur, break-even bij +1, plafond 2R; alleen dit verandert):
+- *B1 instap op een teruglopende prijs:* na de omslag van structuur een limietorder, 6 kaarsen geldig, stop op dezelfde plek. Drie plekken: het doorbroken niveau, halverwege de beweging, of het geveegde niveau zelf. Raakt de kaars van instap ook de stop, dan telt hij als verlies; break-even kan pas vanaf de volgende kaars.
+- *B2 volume:* alleen sweeps op een kaars met meer volume dan het gemiddelde van 30 dagen; of alleen als er van sweep tot omslag meer agressief gekocht dan verkocht is (bij verkoop andersom). Echte beurscijfers, vanaf augustus 2017.
+- *B3 bitcoin en ether eens:* alleen als hun 50-dagentrend dezelfde kant op wijst.
+- *B4 één plafond voor beide munten samen:* 2,5 / 3 / 3,5R per dag in plaats van 2R per munt.
+- *B5 trend of rommel:* alleen als de weg van 50 dagen rechter is dan zijn eigen middelste waarde van het afgelopen jaar (nettobeweging gedeeld door alle dagbewegingen opgeteld). Buren: 30 en 100 dagen.
+- *B6 eigen vormlijn:* half risico zolang het resultaat van de tactiek (altijd doorgerekend op vol risico) onder zijn gemiddelde van 50 dagen staat. Buren: 25 en 100.
+- *B7 drie kaarslengtes:* 1 uur, 4 uur en 1 dag, elk een derde van het risico (hoogstens 5, 20 en 60 dagen vast).
+- *Eis op 2016–2021:* Sharpe en maandwinst bij 25% val allebei beter dan nu in 2016–2018 én in 2019–2021, Sharpe over alle zes jaren minstens 0,10 hoger, de buren (B4, B5, B6) ook beter dan nu, en een filter moet beter zijn dan 95% van 200 willekeurige filters die evenveel tijd overslaan (in blokken van 30 dagen).
+- *Daarna één controle op 2022–2026:* Sharpe minstens 0,10 beter dan nu (0,98) en maandwinst bij 25% val beter dan nu (1,80).
+
+**C. Derde winstbron.**
+- *C1 ether tegen bitcoin:* de verhouding van die twee, dus los van stijgen of dalen van de hele markt. Drie bestaande regels zonder afstellen: de sweep van ronde 149, de uurtrend van de robot (kopen en verkopen) en de dagmand (beide kanten). Kosten van twee trades en rente op allebei. Eis: Sharpe minstens 0,5 op de jaren tot en met 2021, daarna één controle op 2022–2026 van minstens 0,3.
+- *C2 zwak slot op Amerikaanse indexen (IBS):* koop vlak voor het slot als de koers in de onderste 20% van de dag staat, verkoop vlak voor een slot in de bovenste 20%. Vier indexen even zwaar, kosten en rente van MT5. In ronde 99 sterk op 2007–2022, toen afgevallen omdat 2018, 2021 en 2022 samen niets opleverden. *Niet blind:* de regel zat in het mandje van ronde 122 dat op 2023–2026 verloor. Eis: Sharpe minstens 0,5 op 2007–2015 én op 2016–2021, daarna één controle op 2022–2026 van minstens 0,3.
+- Wat slaagt komt met hetzelfde gewicht als goud op de rekening (2 : 1 : 1). Geen gewichten zoeken.
+
+**D. Nieuwe blinde proef voor de tactiek van ronde 149 zelf:** bitcoin in 2015 (uurkoersen van Poloniex vanaf 19 februari 2015, daarna Gemini). Die maanden heb ik voor deze tactiek nog nooit bekeken. Het is kort en de handel was dun, dus dit is geen eis; de uitkomst komt er hoe dan ook in te staan.
+
+**E. Hele rekening.** Wat slaagt samen: elk jaar vanaf 1 januari, 10.000 dollar, hele lots. Alleen "beter" als bij dezelfde val van 30% de winst per maand hoger is in 2016–2021 én in 2022–2026, en geen enkel jaar onder nul komt.
+
