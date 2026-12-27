@@ -410,3 +410,5 @@ Geslaagd binnen een half jaar met hoogstens drie challenges, klok 0 en 30, 1.098
 De goudspread is veruit de grootste. Een rekening met een krappere goudspread is dus meer waard dan een nieuw signaal.
 
 **Reproduceren:** `sim starten … funded=5001` met `openlaten=1..4`, `heropen=1..3`, `daggrens=3`, `ruim=2`, `gewf=…`, `spreadg=0 comg=0`; de challenge zoals ronde 137 met `gap=1` of `2` en voor Swing `hefg=15 hefb=1`.
+
+**Vaste proeven na deze ronde:** `alles` 79 goed, `oud` 4 goed, databank 19 goed, 0 fout. Robot en kantoor zijn niet veranderd.
