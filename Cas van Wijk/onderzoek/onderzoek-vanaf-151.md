@@ -252,3 +252,91 @@ Vooraf gecontroleerd: met de extra trades op nul is elke uitkomst gelijk aan de 
 **Wat er van de extra bronnen op de rekening aankomt** (SZ11, gemiddeld per rekeningjaar, 2018 tot en met 2026): sweep +7,4/+6,7/+7,3/+0,5/−0,5/+3,7/+0,5/+0,4/−0,4%, zwak slot tussen −0,2 en +1,2%. Los verdiende de sweep in 2021 en 2026 wel (+84 en +126 keer het risico, alle zes niveaus en beide munten), maar in 2026 kwam dat bijna allemaal in het derde kwartaal, na twee kwartalen verlies. In 2021 zijn gemiddeld 326 van de 489 extra trades overgeslagen, omdat ze niet meer onder het plafond pasten of te klein waren voor het kleinste lot. Waarschijnlijke oorzaak dus: na verlies houdt de rem alles klein en mist de rekening de winst die daarna komt. Niet los bewezen; een mildere rem hielp in ronde 143 ook niet.
 
 **Reproduceren:** `TVW_DATA=<map> python3 -B losse-robot/extra.py <uit.bin> 1 weekend` (kosten keer 2: `2 weekend`), daarna `sim starten … funded=5001 extra=<uit.bin> exs=0.15 exz=0.20 [gewf=0.42/0/0.30]`.
+
+## Ronde 154: meer bronnen, en waar laat Funded houden geld liggen? (Claude, 27 december 2026)
+
+**Vraag van Cas:** "Zoek nog meer bronnen en verbeter veder." Dus twee sporen: meer gegevens in `../databank/`, en Funded houden beter maken (doel 3 tot 4% per maand, hoogstens 1% kans om de rekening te verliezen).
+
+**A. Waterval, alleen meten, niets kiezen (vastgelegd vóór de uitkomst).** 153 rondes zochten naar betere trades. Nooit gemeten: hoeveel de afzonderlijke beperkingen op funded kosten. Echte code van TVW-Plus 1.41, een jaar per start, 10.000 dollar, lots van nu, klok 0 en 30, 16 starts per jaar, 2018–2026. Steeds één ding uit:
+- *Regels van FTMO:* goud niet dicht voor weekend en feestdagen (`openlaten=1`), bitcoin door in het weekend (`2`), goud niet dicht rond nieuws (leeg nieuwsbestand), alles samen.
+- *Rekening:* 100.000 dollar, dus geen afronding van lots.
+- *Kosten:* geen nachtrente; helemaal geen kosten.
+- *Bescherming:* geen filter; geen rem.
+
+**Wat ermee gebeurt, ook vooraf.** Kost een regel van FTMO minstens 0,15% per maand in beide perioden, dan komt er een versie die netjes sluit en daarna dezelfde trade weer opent als de trend nog loopt (B). Kost een regel minder, dan is daar niets te halen en stopt dat spoor.
+
+**Nagelezen bij FTMO (27 december 2026).** Terugkopen na het weekend mag: verboden is alleen "gap trading", een trade openen in de laatste twee uur voor een pauze van minstens twee uur, of openen terwijl groot nieuws eraan komt. Bitcoin staat niet in de weekendregel zolang hij doorhandelt. Een Swing-rekening kent geen sluitregels, met goud 1:15 en bitcoin 1:1; bij kopers uit "bepaalde landen" geldt daar sinds 17 december 3% dagverlies en 6% in fase 2, en welke landen dat zijn staat alleen in het bestelformulier.
+
+**Tussenstand A (alle jaren binnen voor deze vier; de rest loopt nog).** Opbrengst per maand:
+
+| Versie | 2018–2022 | 2023–2026 |
+|---|---|---|
+| Funded houden nu | 0,82% | 1,60% |
+| Goud open in weekend en feestdagen | 1,02% | 1,97% |
+| Bitcoin open in het weekend | 1,02% | 1,76% |
+| Goud niet dicht rond nieuws | 0,74% | 1,52% |
+
+Dus volgens de afspraak: weekend goud en weekend bitcoin gaan door naar B. Dicht rond nieuws kost niets, dat spoor stopt.
+
+**B. Terugkopen na het weekend (vastgelegd vóór de uitkomst).** Ging een trend alleen dicht omdat FTMO dat wil, koop dan na de pauze dezelfde eenheden terug zolang de koers boven de stop staat die er anders had gestaan (de stop van toen, of het laagste punt van 24 uur als dat hoger ligt). Zelfde lots, ieder als losse trade, hoogstens 0,90% per trade en 2% per idee, spread hoogstens 15% van de stopafstand. Staat de koers op of onder die stop, dan is de trend voorbij en komt er niets terug. Geen nieuwe instap, geen groter risico, geen extra inzet na verlies.
+- *B1:* alleen goud (weekend en feestdagen). *B2:* goud en bitcoin allebei terugkopen. *B3:* goud terugkopen, bitcoin door laten lopen in het weekend.
+- *Kiezen* op 2018–2022, klok 0 en 30, 16 starts per jaar: de hoogste opbrengst van de versies die aan alles voldoen. *Eisen,* in 2018–2022 en daarna in één controle op 2023–2026 (vier klokken): niet meer rekeningen kwijt, slechtste dag niet onder −4%, minstens 10% meer opbrengst, zwakste jaar niet lager, niet vaker een jaar zonder uitbetaling, en ook met dubbele kosten beter dan nu met dubbele kosten.
+- *Waarom 10% en niet meer:* het is geen nieuw signaal maar dezelfde trade zonder gat erin. De meting hierboven laat zien dat er hoogstens ongeveer 25% te halen is, en terugkopen kost spread.
+
+**C. Swing-rekening, alleen meten (vastgelegd vóór de uitkomst).** Alles blijft open, geen nieuwe goudtrade in de laatste twee uur voor een pauze en geen nieuwe rond nieuws (dan is het geen gap trading), hefboom 1:15 en 1:1. *C1:* gewone regels. *C2:* 3% dagverlies, met open risico hoogstens 2,5% per dag. Een voorstel aan Cas komt er alleen als C1 in beide perioden minstens 10% meer geeft dan de beste van nu en B, en de challenge op Swing hoogstens 5 punten minder vaak slaagt.
+
+**D. Alle reeksen in één keer (vastgelegd vóór de uitkomst).** Reeks voor reeks proberen levert altijd wel iets op dat toeval is. Daarom nu alle 102 reeksen uit `../databank/` tegelijk, met één drempel die rekening houdt met het aantal pogingen.
+- *Trades:* goudtrend 48 uur 2007–2021, bitcointrend 96 uur 2016–2021, en de Azië-trades van de robot zelf 2018–2021. Uitslag in R na kosten.
+- *Per reeks twee signalen, alleen met wat die dag al bekend was:* hoog of laag (boven of onder de middelste waarde van het jaar ervoor) en stijgend of dalend (tegen 28 dagen eerder). Minstens drie jaar gegevens en honderd trades.
+- *D1, één reeks:* hoeveel beter gaan trades bij een gunstige stand, als t-waarde. Drempel: de hoogste t-waarde van alle reeksen samen in 1.000 proeven waarbij de trades op een verschoven moment vallen; de echte moet in minstens 95% daarvan hoger zijn, en in beide helften dezelfde kant op.
+- *D2, alles samen:* elk jaar op 1 januari leert een eenvoudig rekenmodel (ridge, vaste rem van 20 keer het aantal trades) uit alle eerdere trades hoe zwaar elk signaal telt; daarna 1,5 of 0,5 keer de inzet. Goud vanaf 2010, bitcoin vanaf 2018, Azië vanaf 2020. Eis: beide helften beter en beter dan 95% van 200 verschoven proeven.
+- *Controle:* alleen wat slaagt, één keer op 2022–2026 (beter, en beter dan 80% van de verschoven momenten). Daarna pas op een funded rekening, met de eisen van B.
+
+### Uitkomst D: 102 reeksen in één keer, niets gevonden
+
+`TVW_DATA=<map> python3 -B prive/databank.py alles <map met de Azië-trades>` (die trades: `sim starten … gewf=0/0.05/0 filter=goed rem1=1/1/1/1/1 handel=1`, regels met `T;`). 2.392 goudtrades, 708 bitcointrades en 900 Azië-trades; 91 van de 102 reeksen gaan ver genoeg terug.
+
+- **D1: geen enkele reeks door.** Drempel t 6,4; bij toeval is de hoogste van alles samen al 4,8. De hoogste echte: onrust in olie bij Azië (−4,2, toeval haalt dat in 89% van de proeven), Europese rente bij bitcoin (−4,0) en vraag bij de 30-jaarsveiling bij goud (+3,6). De drempel is hoog omdat trades in groepjes vallen en reeksen maanden hetzelfde zeggen.
+- **D2: alles samen helpt ook niet.** Goud 2010–2021 +0,005 → +0,022R per eenheid inzet, beter dan 71% van de verschoven proeven (eis 95%); bitcoin 2018–2021 +0,354 → +0,323R (45%); Azië 2020–2021 +0,119 → +0,166R (79%), maar de tweede helft was slechter.
+- **Dus:** 2022–2026 is niet geopend. De databank is goed om terug te zoeken en te begrijpen wat er speelt, niet om trades groter of kleiner te maken. Te kort om te testen (minder dan drie jaar voor 2022): SOFR, VIX1D, DVOL, Hormuz, Suez, funding, bitcoin-ETF's en PAXG.
+
+### Uitkomst A: waar het geld blijft
+
+Klok 0 en 30, 16 starts per jaar, opbrengst per maand. Alle versies 0 rekeningen kwijt, behalve zonder rem.
+
+| | 2018–2022 | 2023–2026 |
+|---|---|---|
+| Nu | 0,82% | 1,60% |
+| Zonder de drie sluitregels van FTMO | 1,04% | 2,03% |
+| Rekening van 100.000 (geen afronding van lots) | 0,83% | 1,99% |
+| Zonder nachtrente | 0,93% | 1,93% |
+| **Zonder alle kosten** | **1,65%** | **3,61%** |
+| Zonder filter | 0,74% | 1,79% |
+| Zonder rem | 1,22%, maar 67% kwijt | 2,80%, maar 43% kwijt |
+
+- **De kosten eten de helft op.** Zonder kosten haalt dezelfde tactiek het doel van 3 tot 4%. Dat is geen rekenfout van ons: de goudspread van FTMO is nagekeken en was 52 cent op 5 augustus en op 3 december 2026, 47 tot 58 cent eind december (27 cent op 13 april), bij een goudprijs van ongeveer 3.670. Wij rekenen 1,45 bp, dus 53 cent.
+- De rem is onmisbaar. Het filter doet in de oude jaren iets goeds en in de nieuwe niets.
+- Op 10.000 dollar kost het afronden van lots in de nieuwe jaren 0,4% per maand.
+
+### Uitkomst B, eerste meting (2018–2022)
+
+| Versie | Per maand | 2018 / 19 / 20 / 21 / 22 | Diepste stand | Slechtste dag | Jaar zonder uitbetaling |
+|---|---|---|---|---|---|
+| Nu | 0,82% | 0,67 / 1,46 / 1,80 / 0,15 / 0,01 | −6,9% | −2,6% | 48,1% |
+| B1 goud terugkopen | 0,88% (+7%) | 0,71 / 1,67 / 1,85 / 0,17 / 0,02 | −6,8% | −2,6% | 44% |
+| B2 goud en bitcoin terugkopen | 0,89% (+9%) | 0,68 / 1,72 / 1,88 / 0,17 / 0,02 | −6,8% | −2,6% | 44% |
+| B3 goud terugkopen, bitcoin open | 1,05% (+28%) | 0,86 / 2,23 / 1,99 / 0,17 / 0,01 | −8,2% | −2,6% | 48,8% |
+
+B1 en B2 halen de 10% niet. B3 mist de eis "niet vaker een jaar zonder uitbetaling" met één start van de 160. Zo'n verschil kun je met 160 starts niet meten. **Daarom, vastgelegd vóór de uitkomst:** B3 één keer nauwkeuriger op dezelfde oude jaren, met vier klokken en 31 starts per jaar (620 starts), dezelfde eisen. Haalt hij het ook daar niet, dan stopt B. Haalt hij het wel, dan de ene controle op 2023–2026.
+
+**Nagezocht over bitcoin in het weekend bij FTMO:** een gewone funded rekening moet dicht zijn voor een pauze van meer dan twee uur. Bitcoin heeft in een gewoon weekend pauzes van 10 en 70 minuten, dus open laten mag. Maar bij onderhoud ligt het platform soms langer stil: op 21 november 2026 van 03.00 tot 18.00 uur, voor alle platforms. Hoe FTMO dat dan ziet, staat nergens. B3 kan dus alleen met een robot die onderhoud herkent, of na een schriftelijk antwoord van FTMO.
+
+**E. Geen "gap trading" in de challenge (vastgelegd vóór de uitkomst).** De verboden praktijken van FTMO gelden ook in de challenge: geen trade openen in de laatste twee uur voor een pauze van minstens twee uur, of terwijl groot nieuws gepland staat. Dat stond nog nergens in onze logboeken. `Challenge halen` kan nu wél op vrijdagavond of rond nieuws instappen in goud. Hoe streng FTMO dit toepast is niet bekend, maar een geslaagde challenge laten afkeuren is duurder dan een trade overslaan.
+- *E1:* geen nieuwe goudtrade in de laatste twee uur (vrijdag vanaf 21.50 uur servertijd, en voor feestdagen). *E2:* ook niet van 5 minuten voor tot 3 minuten na de vaste tijden van groot dollarnieuws. *S1:* E2 op een Swing-rekening (hefboom 1:15 en 1:1), voor C.
+- *Meting:* zoals ronde 137 (H8, hoogstens drie challenges, 180 dagen, lots van nu), klok 0 en 30, 61 starts per jaar, 2018–2026.
+- *Voorstel aan Cas* om E2 in te bouwen als hij hoogstens 2 punten kost in 2018–2022 en in 2023–2026; anders E1; kost ook E1 meer, dan alleen melden. Dit is geen verbetering van de winst maar het naleven van een regel.
+
+**F. Ruimere stop bij de trends op funded (vastgelegd vóór de uitkomst).** Uit A: de kosten zijn de grootste lekkage. Een ruimere stop maakt de positie bij gelijk risico kleiner, dus ook de kosten per trade. Ronde 110 vond op 210 van 210 goudversies dat de stop meteen op de uitstapgrens (laagste punt van 24 uur) beter is dan 3 ATR. Op funded is dat alleen met de oude motor gemeten (2018–2022 0,31 → 0,81% per maand, 2023–2026 ongeveer gelijk; dus **niet blind**), nooit met de echte robotcode, hele lots en de rem van nu.
+- *Regel:* goudtrend en bitcointrend krijgen hun eerste stop op het laagste punt van 24 uur, minstens 2 ATR ver. Past het kleinste lot daar niet bij, dan de stop van nu. De rest blijft gelijk.
+- *Versies:* F1 risico zoals nu (0,42 / 0,48 / 0,30%); F2 trends anderhalf keer (0,63 / 0,48 / 0,45%); F3 zoals F2 zonder Azië. Elk op 10.000 en 25.000 dollar.
+- *Kiezen en controle:* zoals B, per rekeninggrootte tegen nu op dezelfde rekening.
