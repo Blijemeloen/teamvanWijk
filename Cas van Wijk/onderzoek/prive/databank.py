@@ -23,7 +23,7 @@ dv,vv=lees('veiling_10j',1);u=np.zeros(MX);jv=np.searchsorted(dv,ALLE,'right')-1
 for t in range(D1,EIND+1):
     if jv[t]>=12:u[t]=1 if vv[jv[t]]<vv[jv[t]-12:jv[t]].mean()else-1
 SIG.update({'D1:0':hoog('vvix'),'D2:0':hoog('cor1m'),'D3:0':-hoog('skew'),'D4:0':-groei('schatkist',1,20),'D5:0':hoog('ovx'),'D6:0':groei('fed_bezit',2,13),'D7:0':-groei('schatkist',1,20),'D8:0':u,'D9:0':geld(),'D10:0':hoog('vvix')})
-# ---------- Ronde 154 D: alle reeksen tegelijk, een drempel voor alle pogingen samen. databank.py alles <map met T;-regels van de Azie-trades per jaar> [controle <bron> <signaal, of samen>]
+# ---------- Ronde 154 D: alle reeksen tegelijk, een drempel voor alle pogingen samen. databank.py alles <map met T;-regels van de Azie-trades per jaar>
 def reeksen():
     import json,subprocess;return json.loads(subprocess.run(['node','-e',"console.log(JSON.stringify(require('./Programma/bronnen.cjs').REEKSEN.map(r=>[r.id,r.na])))"],cwd=os.path.join(DB,'..'),capture_output=True,text=True,check=True).stdout)
 def signalen():

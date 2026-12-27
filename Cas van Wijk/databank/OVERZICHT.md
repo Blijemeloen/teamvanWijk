@@ -138,7 +138,7 @@ Automatisch gemaakt door het programma. Zoeken op je telefoon: open dit bestand 
 | Wat | Laatste stand | Vanaf | Wat het zegt | Getest? | Waar |
 |---|---|---|---|---|---|
 | Ether gedeeld door bitcoin | – | 2017 | Stijgt als handelaren meer risico durven te nemen in crypto. | getest, hielp niet | eigen pc, bron [Zelf berekend](https://github.com/binance/binance-public-data) |
-| Bitcoin: prijs tegen de gemiddelde aankoopprijs (MVRV) | – | 2010 | Onder 1 staat de gemiddelde eigenaar op verlies, vaak rond een bodem. Boven 3,5 waren tot nu toe de toppen. | getest, hielp niet | eigen pc, bron [Coin Metrics](https://docs.coinmetrics.io/api/v4/) |
+| Bitcoin: prijs tegen de gemiddelde aankoopprijs (MVRV) | – | 2010 | Onder 1 staat de gemiddelde eigenaar op verlies, vaak rond een bodem. Boven 3,5 was duur in 2013, 2017 en 2021; in 2025 kwam hij niet boven 2,6. | getest, hielp niet | eigen pc, bron [Coin Metrics](https://docs.coinmetrics.io/api/v4/) |
 | Bitcoin: adressen die vandaag iets deden | – | 2009 | Hoe druk het netwerk gebruikt wordt. | getest, hielp niet | eigen pc, bron [Coin Metrics](https://docs.coinmetrics.io/api/v4/) |
 | Fear & Greed crypto | – | 2018 | 0 = angst, 100 = hebzucht. | getest, hielp niet | eigen pc, bron [alternative.me](https://alternative.me/crypto/fear-and-greed-index/) |
 | Dollarmunten in omloop (stablecoins) | – | 2017 | Geld dat klaarstaat om crypto te kopen. | getest, hielp niet | eigen pc, bron [DefiLlama](https://api-docs.defillama.com/) |
