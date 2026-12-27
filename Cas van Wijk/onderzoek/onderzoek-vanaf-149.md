@@ -77,3 +77,227 @@ Break-even maakt ook hier bijna niets uit (alles samen op uurkaarsen −0,247 zo
 | 536, dezelfde met break-even bij +1 (niet vooraf gekozen) | +0,74 | +0,40 | 2,9 | +0,15 / +1,31 / +0,16 / −0,01 / +0,22 | gehaald |
 
 Van de 44 geslaagde 4-uursversies blijven er 36 boven nul in 2022–2026 (gemiddeld +0,14 per trade tegen +0,4 tot +1,2 ervoor). De sweep-instap mét de trend mee op bitcoin en ether gaat dus door naar C; de rest van A is afgewezen. Voor goud, valuta, indexen en olie levert liquidity sweep, met of zonder break-even, niets op na kosten.
+
+### Uitkomst B op 2016–2021 (dagrendementen na kosten, 1% risico per trade of 1% schommeling per dag per markt)
+
+Munten: 742 munten uit het openbare archief van Binance, ook de 203 die later stopten, dagkoersen vanaf 17 augustus 2017. Stabiele munten, goudmunten en dubbelgangers eruit. "MT5" = 0,25% per kant en 20% rente per jaar op alles wat openstaat; "beurs" = 0,15% per kant zonder rente. Programma's: `prive/munten.py`, `prive/blokken.py`, `prive/toon.py`.
+
+| Onderdeel | Sharpe | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | Eis (Sharpe 0,5 en één verliesjaar) |
+|---|---|---|---|---|---|---|---|---|
+| Goud uurtrend (robot) | 0,35 | +15 | +4 | −17 | +16 | +68 | −26 | nee |
+| Goud dagmand kopen / beide | 0,20 / −0,16 | +2 / 0 | −1 / −5 | −5 / −4 | +11 / +5 | +9 / +2 | −6 / −9 | nee |
+| Bitcoin uurtrend (robot) | 1,28 | – | +50 | +7 | +118 | +163 | −14 | ja |
+| Bitcoin uurtrend verkopen | −0,36 | – | −13 | +44 | −23 | −17 | −24 | nee |
+| Ether uurtrend | 1,35 | – | +16 | +23 | −3 | +243 | +44 | ja |
+| Ether uurtrend verkopen | 0,30 | – | −20 | +153 | +13 | −30 | −25 | nee |
+| Sweep 4 uur (bitcoin en ether) | 1,27 | – | +17 | +34 | +50 | +287 | +55 | ja |
+| Dagmand indexen kopen / beide | 0,28 / −0,10 | −1 / −6 | +12 / +7 | −6 / −3 | +3 / −4 | +3 / +7 | +1 / −7 | nee |
+| Index-dip (RSI2) | 0,10 | −1 | +7 | −8 | +2 | −2 | +6 | nee |
+| Dagmand top 10 kopen (MT5) | 1,24 | – | +2 | −2 | +5 | +15 | +15 | ja |
+| Dagmand top 20 kopen (MT5) | 1,07 | – | +1 | −2 | +2 | +11 | +12 | ja |
+| Dagmand bitcoin en ether kopen (MT5) | 1,61 | – | +11 | −1 | +14 | +37 | +16 | ja |
+| **Dagmand top 10 beide kanten (MT5)** | 0,79 | – | +2 | +9 | +2 | +3 | +10 | ja, elk jaar winst |
+| Dagmand top 20 beide kanten (MT5) | 0,58 | – | +1 | +7 | 0 | 0 | +9 | ja |
+| **Dagmand bitcoin en ether beide kanten (MT5)** | 1,22 | – | +9 | +14 | +5 | +24 | +12 | ja, elk jaar winst |
+
+Goud haalt op 2016–2021 de eis niet; het zit alleen in de robot omdat het in 2019–2020 en vanaf 2023 zo goed was. Index en goud laat ik ter informatie wel zien, maar ze doen niet mee in C.
+
+**C, vastgelegd vóór het openen van 2022–2026** (alles met MT5-kosten, evenveel schommeling per onderdeel, gemeten op 2016–2021):
+- **C1 = alles wat slaagt:** bitcoin- en etheruurtrend, sweep 4 uur, en de zes dagmanden (top 10, top 20 en bitcoin met ether; kopen en beide kanten).
+- **C2 = eenvoudig, alleen bitcoin en ether:** de twee uurtrends, de sweep en de dagmand van bitcoin en ether met beide kanten.
+- Inzet zo dat de diepste val op 2016–2021 25% is. Controle zoals in het plan: elk jaar 2022–2026 winst, val hoogstens 35%, minstens de helft van de maandwinst.
+
+### Uitkomst C: beide combinaties halen de controle niet
+
+Voor 2016 en begin 2017 zijn echte uurkaarsen van bitcoin (vanaf oktober 2015) en ether (vanaf mei 2016) van de beurs Gemini toegevoegd (cryptodatadownload.com; na de start van Binance 1 bp middelste verschil), en slotkoersen van Kraken voor de andere munten. Toen was crypto veel duurder: voor 2018 rekent alles met 6 keer de spread en 5 keer het glijden, de dagmand met dubbele kosten, en een trade gaat niet door als de spread groter is dan 15% van de stopafstand (zoals in de robot).
+
+| Combinatie (inzet: 25% val op 2016–2021) | 2016–2021 per maand | 2022–2026 per maand | Val nieuw | 2022 | 2023 | 2024 | 2025 | 2026 (11 mnd) |
+|---|---|---|---|---|---|---|---|---|
+| C1 alles | +4,3% | **+0,3%** | −41% | −14 | +29 | +25 | −15 | −1 |
+| C2 eenvoudig | +4,6% | **+0,8%** | −37% | −5 | +39 | +21 | +4 | −2 |
+
+In 2016–2021 was elk jaar winst; daarna houden de trends op munten het niet vol. Eis (elk jaar winst, val ≤ 35%, minstens de helft van de maandwinst): niet gehaald. **C1 en C2 zijn afgewezen.**
+
+Los bekeken (zelfde schaal, dus achteraf): bijna elke trend op munten verliest in 2022 en 2025. Beter in 2022–2026: goud uurtrend (Sharpe 0,92), goud dagmand kopen (1,08), index-dip (0,81), bitcoin uurtrend (0,60) en **de sweep op 4 uur mét break-even bij +1 (0,86, en als enige elk jaar 2016–2026 winst: +20 +90 +13 +24 +58 +20 +7 +82 +7 +0 +5%)**. Zonder break-even was 2025 −6%.
+
+### D (vooraf vastgelegd): dezelfde sweep met break-even op munten die nog niet bekeken zijn
+
+De sweep met break-even (versie 536) was niet vooraf gekozen, dus dat elk jaar winst is kan toeval zijn. Een eerlijke nieuwe toets is er wel: andere munten.
+- *Munten:* op elk moment de tien meest verhandelde munten (middelste dagvolume van 30 dagen) behalve bitcoin en ether, ook verdwenen munten, echte 4-uurskaarsen van Binance, 2018 tot en met november 2026. Een munt mag pas meedoen op dagen dat hij in die tien zit.
+- *Regels, exact zoals ze zijn:* 536 (Azië-niveau, omslag van structuur, 50-dagentrend mee, geen doel, break-even bij +1, hoogstens 20 dagen) en 524 (zonder break-even). Daarnaast het gemiddelde van alle zes niveaus met dezelfde andere instellingen, met en zonder break-even.
+- *Kosten:* spread 0,2%, glijden 0,05% per kant, rente 20% per jaar.
+- *Eis:* gemiddeld per trade boven nul in 2018–2021 én in 2022–2026, t minstens 2 over alles samen (per week samengeteld, want munten bewegen samen), en minstens zes van de negen jaren winst.
+
+### Uitkomst D: op andere munten niet meer sinds 2022, op bitcoin en ether wel stevig
+
+| Toets | 2018–2021 per trade | 2022–2026 per trade | t (per week) | Jaren winst | Oordeel |
+|---|---|---|---|---|---|
+| 536 op 130 andere munten, 4.342 trades | +0,36 | **−0,01** | 1,7 | 7 van 9 | niet gehaald |
+| 524 zonder break-even | +0,40 | +0,04 | 1,9 | 7 van 9 | niet gehaald |
+| alle zes niveaus, break-even bij +1, 10.650 trades | +0,42 | −0,02 | 2,1 | 7 van 9 | niet gehaald |
+| dezelfde zonder kosten | +0,52 | +0,09 | 3,5 | 7 van 9 | er is iets, maar de kosten eten het op |
+
+Andere munten komen er dus niet bij, en break-even is daar niet beter dan zonder. (Aandelen in muntvorm zoals NVDAB tellen niet mee.)
+
+**Bitcoin en ether, dezelfde regel, alle zes niveaus samen, break-even bij +1** (som van keer het risico per jaar; de jaren 2022–2026 waren al open, dus dit is een stevigheidsproef en geen blinde toets):
+
+| Versie | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | Sharpe oud / nieuw |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| zonder break-even | +123 | +473 | +112 | +313 | +246 | +130 | +8 | +185 | +70 | +107 | +108 | 1,48 / 0,63 |
+| **break-even bij +1** | +149 | +369 | +119 | +190 | +183 | +147 | +50 | +243 | +84 | +148 | +117 | 1,47 / **0,95** |
+| kaarsen 1 / 2 / 3 uur verschoven, break-even bij +1 | | | | | | | +23 / +7 / +46 | | | | +82 / +28 / +64 | 1,68 / 0,96 · 1,53 / 0,69 · 1,52 / 0,94 |
+| hoogstens 10 of 40 dagen, break-even bij +1 | | | | | | | +15 / +11 | | | | +74 / +97 | 1,47 / 0,88 · 1,28 / 0,68 |
+
+**Elke versie met break-even bij +1 heeft elk jaar 2016–2026 winst**, bij alle vier de indelingen van de kaarsen en bij 10, 20 en 40 dagen. Alleen bitcoin: 11 van 11 jaren; alleen ether: 10 van 11 (2016 −18). Raak 22%, volle stop 45%, rond nul 31%; de beste 5% van de trades levert alle winst. Middelste stop 4,8% van de koers, 2.818 trades in elf jaar.
+
+*Op alle andere markten* (33, zelfde regel, trend mee) is het gemiddelde op 2016–2021 en 2022–2026 rond nul of negatief; alleen goud +0,01 / +0,25. Het is dus geen "sweep-voordeel" dat overal werkt, maar een goedkope instap in de trends van bitcoin en ether.
+
+**Samen met de rest** (evenveel schommeling per onderdeel, verkenning achteraf): sweep, goudtrend, bitcointrend en index-dip samen geven Sharpe 1,35 (oud) en 1,49 (nieuw). Bij een val van 25% is dat 2,2% per maand. **5% per maand kost een val van 55%.** De sweep alleen: 2,2% bij 25% val, 5% kost 59%.
+
+### E (vooraf vastgelegd): dezelfde sweep met een kleinere val
+
+Het signaal blijft gelijk; alleen sluiten en omvang veranderen. Kiezen op 2016–2021 op winst per maand bij 25% val, beter in béíde helften (2016–2018 en 2019–2021), daarna één controle op 2022–2026 met dezelfde maat.
+- *E1 plafond op de schommeling per munt:* alle open trades van een munt samen mogen per dag hoogstens 1, 2 of 3 keer het risico per trade schommelen (dagkoers, 20 dagen); daarboven alles naar verhouding kleiner.
+- *E2 stop schuift mee:* na break-even naar het laagste (hoogste) punt van de laatste 30, 60 of 90 kaarsen (5, 10, 15 dagen).
+- *E3 winst vastzetten:* vanaf +2, +3 of +5 keer het risico altijd de helft van de beste winst vast.
+- *E4 geen dubbele trades:* meer niveaus op dezelfde kaars telt als één trade.
+- *E5 hoogstens 2, 3 of 5 trades tegelijk per munt met nog risico* (trades op break-even tellen niet).
+
+### Uitkomst E: het plafond op de schommeling helpt, de rest niet
+
+Winst per maand bij een inzet die precies 25% val geeft (`prive/omvang.py`). "Echt" = zoals een robot het doet: aan het eind van de dag alle open trades van die munt evenveel kleiner, nooit weer groter, met kosten.
+
+| Versie | 2016–2021 alles / 1e helft / 2e helft | Sharpe | 2022–2026 | Sharpe |
+|---|---|---|---|---|
+| basis (break-even +1) | 2,64 / 2,96 / 3,76 | 1,47 | 1,71 | 0,95 |
+| zonder break-even | 3,04 / 3,16 / 3,83 | 1,48 | 0,91 | 0,63 |
+| **E1 echt, plafond 2R (gekozen, midden van het plateau)** | **5,58 / 6,31 / 4,99** | **1,94** | **1,80** | **0,98** |
+| E1 echt, plafond 1 / 1,5 / 3 / 4R | 4,69 / 5,21 / 5,58 / 5,69 | 1,92 / 1,97 / 1,87 / 1,86 | 1,90 / 1,87 / 1,60 / 1,53 | 0,98 / 0,99 / 0,90 / 0,87 |
+| E1 2R zonder break-even | 5,51 / 6,43 / 5,17 | 1,96 | 1,22 | 0,74 |
+| E2 stop op 30 / 60 / 90 kaarsen | 2,64 / 2,22 / 2,22 | 1,30–1,43 | 0,81 / 1,68 / 1,72 | 0,67 / 0,95 / 0,96 |
+| E3 helft vast vanaf +2 / +3 / +5 | 2,92 / 2,80 / 2,98 | 1,31–1,42 | 1,28 / 1,17 / 1,11 | 0,73–0,88 |
+| E4 geen dubbele | 2,48 | 1,53 | — | — |
+| E5 hoogstens 2 / 3 / 5 met risico | 3,47 / 3,04 / 2,45 | 1,51–1,72 | 1,66 / — / — | 0,96 |
+
+E1 met plafond 2R is gekozen op de oude jaren en is op de nieuwe jaren iets beter dan de basis (1,80 tegen 1,71): **gehaald, maar het grote voordeel zat vooral in 2016–2021.** Bij 0,67% risico per trade: +60 +278 +44 +108 +86 +50 | +18 +128 +12 +33 +25%, elk jaar winst, 4,3% per maand over alles, 2,8% in 2022–2026, val −39%.
+
+**Controle op de kaarsen:** de test zet break-even pas aan het eind van een 4-uurskaars. Alle sluitingen opnieuw op uur- en kwartierkaarsen (`sweep.cpp fijn=`): +0,636R / +0,635R / +0,635R per trade, elk jaar 2016–2026 gelijk op 0 tot 5R na. Break-even is dus geen gevolg van grove kaarsen.
+
+### E6 en E7 (vooraf vastgelegd): spreiding over instellingen, en de hele rekening met goud
+
+- *E6a:* dezelfde sweep (E1, plafond 2R), het risico verdeeld over de vier indelingen van de 4-uurskaarsen. *E6b:* verdeeld over vier indelingen × 10, 20 en 40 dagen × trend van 25, 50 en 100 dagen. Geen keuze uit losse instellingen. Alleen overnemen als Sharpe én winst per maand bij 25% val in béide perioden beter zijn dan E1; bij klein verschil wint de eenvoudigste.
+- *E7:* sweep en goud op één rekening, 2 : 1 in schommeling. Goud = de twee goudregels die er al waren, elk de helft: de uurtrend van de robot en de rustige dagtrend (alleen kopen). Op 2016–2021 haalde goud de eis los niet; daarom eerst een toets op jaren die in deze ronde niet gebruikt zijn: **2005–2015, eis Sharpe boven 0,4 voor de twee samen**. Haalt goud dat niet, dan blijft de rekening zonder goud.
+- Van de hele rekening: elk kalenderjaar 2016–2026, inzet en val bij 3, 4 en 5% per maand, dubbele kosten, 12-maandsperioden vanaf elke maand, kans op een verliesjaar, hefboom en kleinste lots.
+
+### Uitkomst E6: afgewezen. Uitkomst E7: elk jaar winst, maar de val is groot
+
+| Versie van de sweep | 2016–2021 (bij 25% val) | Sharpe | 2022–2026 | Sharpe |
+|---|---|---|---|---|
+| E1 (één instelling) | 5,58% | 1,94 | 1,80% | 0,98 |
+| E6a vier indelingen van de kaarsen | 6,55% | 1,99 | 1,64% | 0,95 |
+| E6b 36 instellingen | 7,02% | 2,19 | **0,91%** | 0,65 |
+
+E6a en E6b zijn in 2022–2026 slechter: afgewezen. **Waarschuwing die eruit komt:** de trendlengte van 50 dagen (vooraf vastgelegd, nooit gekozen) is in 2022–2026 de beste van vier. Sharpe van de sweep met 25 / 50 / 100 / 200 dagen: 0,60 / 0,95 / 0,21 / 0,39. Reken voor de toekomst dus op minder dan de test.
+
+**Goud op 2005–2015** (niet eerder gebruikt in deze ronde): uurtrend Sharpe 0,29, rustige dagtrend 0,50, samen **0,45 (eis 0,4): gehaald.** Wel vier verliesjaren op rij, 2012–2015.
+
+**Klopt het rekenmodel?** De goud- en bitcointrades per jaar naast de echte robotcode (`losse-robot`, 2018–2026): samenhang 0,93 (goud) en 0,95 (bitcoin), som 181 tegen 229R en 314 tegen 371R. Het model is dus iets voorzichtiger dan de robot.
+
+**E7, hele rekening, sweep 2 : goud 1** (`prive/rekening.py`; kolom nu = robotcode van Eigen account, start op 1 januari):
+
+| Jaar | Nu (tussenvorm) | Nieuw, 5% per maand | Nieuw, vier trendlijnen |
+|---|---|---|---|
+| 2016 | – | +67 | +85 |
+| 2017 | – | +253 | +271 |
+| 2018 | −9 | +28 | +33 |
+| 2019 | +187 | +130 | +103 |
+| 2020 | +151 | +128 | +123 |
+| 2021 | −10 | +29 | +18 |
+| 2022 | −10 | +2 | +4 |
+| 2023 | +48 | +134 | +24 |
+| 2024 | +80 | +58 | +63 |
+| 2025 | +145 | +122 | +105 |
+| 2026 (11 mnd) | +28 | +41 | +13 |
+| Per maand / diepste val | – / −35% | 5,0% / −39% | 4,3% / −39% |
+
+*Harde proeven, zelfde inzet (0,63% risico per sweep-trade):* dubbele kosten 3,4% per maand, val −43%, 2022 −11%. Trend van 25 / 100 / 200 dagen: 4,0 / 4,0 / 3,8% per maand, val −38 / −58 / −53%. Zonder de 5 / 10 / 20 beste dagen: 4,3 / 3,7 / 2,9%. Winst in 57% van de maanden, middelste maand +1,8%, slechtste −16%, beste +83% (januari 2023). Langste tijd zonder nieuw hoogste punt 335 dagen. Elke week een start: na 12 maanden 1% in de min, slechtste −3%. Opnieuw geloot in blokken van 60 dagen: kans op verlies per jaar 10% (uit alle jaren), 15% (uit 2022–2026), 23% (uit 2022–2026 met vier trendlijnen); diepste val in elf jaar meestal 41 tot 48%.
+
+3% per maand kost in de test een val van 24%, 4% kost 32%, 5% kost 39%. Andere mengsels (goud even groot, bitcoinuurtrend of index-dip erbij) komen bij 5% per maand op 37 tot 54% uit: geen enkel mengsel haalt 5% met minder dan 30% val.
+
+### E8 (vooraf vastgelegd): rem op de inzet na verlies
+
+Doel: de val begrenzen, juist als de tactiek slechter wordt dan in de test. Inzet = volle inzet × (stand / hoogste stand − v) / c, tussen 0 en 1. Vier versies: v = 0,60 of 0,65, c = 0,20 of 0,30. Vergelijken met een vaste inzet op dezelfde gelote paden (uit 2016–2026 en uit 2022–2026 met vier trendlijnen): alleen overnemen als bij gelijke middelste winst per maand de slechtste 10% van de vallen kleiner is.
+
+### Uitkomst E8: rem afgewezen
+
+In het dagmodel leek de rem goed (bij 4,5% per maand een slechtste val van 33% in plaats van 48%, geloot). Maar in de rekening zoals een robot hem draait (`rekening.py echt`: bedrag op het spel vast bij de instap, dagelijks plafond) valt het tegen: 4,9 → 3,9% per maand bij val −29%, 2022 wordt −9% en 2023 zakt van +117 naar +18%, omdat de inzet net klein stond toen de grote trend van januari 2023 begon. Geen verliesjaar is een harde eis van Cas. **Geen rem.** Zonder rem in de echte rekening (0,63% risico): 4,9% per maand, val −39%, +66 +243 +25 +126 +125 +28 | +1 +117 +57 +124 +40%. Met vier stemmende trendlijnen: 4,6% per maand, val −39%, 2022 −3%.
+
+### F (vooraf vastgelegd): dips kopen in bitcoin en ether
+
+Trends geven in rommelige maanden winst terug (februari tot augustus 2023: −39%). Een tegenhanger is nog niet getest op munten: precies de regel van de index-dip (dagslot, RSI over 2 dagen onder 10, koers boven het gemiddelde van 200 dagen, eruit boven het gemiddelde van 5 dagen), alle dagen van de week, kosten en rente zoals bij de sweep. Daarnaast dezelfde regel op goud. Eis: Sharpe op 2016–2021 minstens 0,5 na kosten; dan één controle op 2022–2026 boven 0,3. Alleen dan op de rekening, met de helft van het gewicht van goud.
+
+### Uitkomst F: dips kopen afgewezen
+
+| Dip-regel (RSI2 onder 10, boven het 200-daags gemiddelde) | Sharpe 2016–2021 (eis 0,5) | 2022–2026 |
+|---|---|---|
+| bitcoin en ether samen, 186 trades | 0,33 | 0,60 |
+| alleen bitcoin / alleen ether | 0,15 / 0,39 | 0,69 / 0,32 |
+| goud | 0,11 | 0,26 |
+
+De samenhang met de sweep is wel laag (−0,07), maar de eis op de oude jaren is niet gehaald. **Afgewezen.** De cijfers van 2022–2026 tellen daarom niet mee.
+
+### G. Past het op een gewone rekening? Hefboom, hele lots en waar je begint
+
+`rekening.py`, deel C. Het bedrag op het spel staat vast bij de instap, dagelijks plafond van 2 keer het risico per munt, geen rem. Hefboom 1:2 op munten (Vantage, Europa): hoogstens 1,9 keer het vermogen aan munten open; zonder grens was het hoogste 2,9 keer en op 99 van de 100 dagen onder 1,5 keer.
+
+| Risico per trade | Per maand 2016–2026 / 2016–2021 / 2022–2026 | Diepste val van de hoogste stand | Een jaar na elke weekstart: middelste / slechtste | Laagst onder de inleg: middelste / 1 op 10 / slechtste start |
+|---|---|---|---|---|
+| 0,36% | 2,9 / 3,3 / 2,5% | −24% | +43 / −1% | −4 / −13 / −23% |
+| 0,49% | 3,8 / 4,3 / 3,1% | −30% | +59 / −7% | −5 / −17 / −30% |
+| 0,63% | 4,6 / 5,4 / 3,6% | −39% | +73 / −19% | −7 / −22 / −38% |
+| 0,77% | 5,2 / 6,3 / 3,9% | −46% | +88 / −30% | −8 / −27 / −45% |
+
+Goud is het kleinste lot 1 ounce (3.658 dollar op 18 december 2026), bitcoin 0,01 en ether 0,1 (aangenomen; controleren bij de broker). Start op 1 januari met 10.000 dollar, alles op hele lots bij de prijs van nu, goudtrades los nagespeeld:
+
+| Jaar | Nu: Eigen account (robot) | Nieuw 0,49% | Nieuw 0,63% | Nieuw 0,77% |
+|---|---|---|---|---|
+| 2016 | niet gemeten | +44 | +53 | +57 |
+| 2017 | niet gemeten | +153 | +234 | +337 |
+| 2018 | −9 | +12 | +21 | +30 |
+| 2019 | +187 | +83 | +113 | +147 |
+| 2020 | +151 | +69 | +114 | +144 |
+| 2021 | −10 | +16 | +22 | +25 |
+| 2022 | −10 | +2 | +5 | +1 |
+| 2023 | +48 | +75 | +77 | +68 |
+| 2024 | +80 | +41 | +45 | +61 |
+| 2025 | +145 | +83 | +121 | +138 |
+| 2026 (11 mnd) | +28 | +39 | +36 | +53 |
+| Per maand 2016–2026 | – | 3,5% | 4,4% | 5,1% |
+| Per maand 2018–2026 | 3,6% | 3,1% | 3,8% | 4,4% |
+| Diepste val binnen een jaar | −35% | −28% | −37% | −44% |
+| Laagste stand onder de inleg | −10% | −19% | −21% | −24% |
+
+- **Minstens 10.000 dollar.** Met 5.000 dollar wordt 2022 −3 tot −15% omdat 561 tot 813 goudtrades kleiner zijn dan het kleinste lot; met 10.000 dollar is 2022 −5 tot +5%, met 25.000 dollar +1 tot +3%. **2022 is dus rond nul, geen duidelijke winst.**
+- Zonder break-even: 4,5% per maand, val −44%, 2022 −7%. Break-even bij +0,5: 4,0%, val −33%, 2022 −11%. **Break-even bij +1 is de beste van de drie.**
+- Dubbele kosten: 3,1% per maand, 2022 −12%. Rente op munten 5% in plaats van 20% per jaar: 5,0% per maand, 2022 +6%. Een broker met lage nachtrente op bitcoin en ether is dus veel waard.
+- Winst in 55% van de maanden, 42% van de maanden minstens 5%, slechtste maand −16% (juli 2026), langste tijd zonder nieuw hoogste punt 332 dagen (0,63%).
+
+**Kijkt de test in de toekomst?** De koersen zijn op 80 willekeurige momenten afgeknipt en de sweeps opnieuw berekend: 52.897 trades vergeleken, geen enkele andere instap, richting, stop of uitkomst. Alleen de 250 trades die op het knippunt nog openstonden ontbreken, zoals het hoort.
+
+### Conclusie ronde 149
+
+1. **De sweep met break-even werkt alleen op bitcoin en ether, op 4-uurskaarsen, met de trend van 50 dagen mee.** Op valuta, metalen, indexen, energie en 130 andere munten verliest hij na kosten.
+2. **Samen met de goudtrend was er in de test geen verliesjaar in 2016–2026**, met 2022 op ongeveer nul. Dat is de echte verbetering: Eigen account van nu heeft drie verliesjaren (2018, 2021, 2022). Per maand is het over 2018–2026 bij een gelijke val ongeveer even goed, niet beter.
+3. **5% per maand over 2016–2026 lukt in de test alleen met 0,77% risico en een val van −46%.** De eis uit het plan (5% per maand, elk jaar winst én hoogstens 30% val) is dus niet gehaald. Bij hoogstens 30% val is het 3,5 tot 3,8% per maand.
+4. **Verwachting voor de toekomst: 2,5 tot 4% per maand en een kans van 15 tot 25% op een verliesjaar.** De trend van 50 dagen was achteraf de beste van vier, 2017 telt zwaar mee (zonder 2017 4,0% in plaats van 4,6%), de laatste vijf jaar waren zwakker dan de eerste zes, en zonder de 20 beste dagen van elf jaar blijft er 2,9% in plaats van 5,0% per maand over.
+5. **Voorstel: 0,49% risico, minstens 10.000 dollar, eerst op een demo.** Niet gebouwd; dat gebeurt pas na een ja van Cas, en alleen voor een demo.
+
+**Narekenen** (Python met numpy en pandas, g++):
+
+```
+g++ -O2 -o sweep prive/sweep.cpp
+python3 prive/data.py kern <map>                                          # bitcoin en ether; goud (m15, h1) uit de eerdere rondes in dezelfde vorm als GOUD.bin erbij zetten
+python3 prive/rekening.py <map>/h4 <map>/h1 ./sweep <map>/m15             # alle eindcijfers van E7, E8 en G (45 seconden)
+python3 prive/omvang.py <map>/h4 <map>/h1 ./sweep 2016 2021               # uitkomst E
+python3 prive/data.py andere <map2> && python3 prive/anders.py <map2> ./sweep   # uitkomst D
+```
