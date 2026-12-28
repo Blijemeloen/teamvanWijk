@@ -10491,8 +10491,10 @@ function tvwFundTrendSetup(bars,market,at,price,name){
   if(own.length>=p.units)return {state:"NIET",reason:"Alle "+p.units+" eenheden lopen al."};
   const level=own.length?Math.max(...own.map(x=>x.entry))+p.step*atr:Math.max(...h.slice(-p.n).map(b=>b.h));
   const what=own.length?"eenheid "+(own.length+1)+" van "+p.units+" bij "+tvwNumber(level,2)+" (vorige instap + "+tvwNumber(p.step,1)+"× ATR48)":"het hoogste punt van de laatste "+p.n+" uur ("+tvwNumber(level,2)+")";
-  if(!(price>=level))return {state:"KLAARZETTEN",reason:"Wacht tot de koers "+what+" raakt."};
-  if(price>level+atr)return {state:"NIET",reason:"De koers staat al meer dan 1× ATR48 boven "+what+". Niet najagen."};
+  // V27.56: niveau en eenheid gaan mee voor de uitleg op de telefoon (telefoon.js). De beslissing verandert er niet door.
+  const wacht={niveau:level,koers:price,eenheid:own.length+1,van:p.units,uur:p.n};
+  if(!(price>=level))return {state:"KLAARZETTEN",wacht,reason:"Wacht tot de koers "+what+" raakt."};
+  if(price>level+atr)return {state:"NIET",wacht:{...wacht,laat:true},reason:"De koers staat al meer dan 1× ATR48 boven "+what+". Niet najagen."};
   const blocked=tvwFundBlocked(market,name,close);
   if(blocked)return {state:"NIET",reason:blocked};
   const mag=snel?tvwSnelGewicht(market,1,p.weight):{weight:p.weight};
@@ -12010,7 +12012,7 @@ async function tvwStartLive(signalsOnly=false, liveConfirmed=false, reviewedBind
   // Doorlopen kan alleen op een demo- of challenge-rekening. Met echt geld bevestig je elke 24 uur zelf.
   // V27.55: Challenge halen en Funded houden lopen altijd 24/7 door.
   cfg.doorlopend=(!!cfg.doorlopend||!!hoofd)&&cfg.auto&&!cfg.pick&&t.demo;
-  const session={id:crypto.randomUUID().replaceAll("-",""),config:cfg,active:true,account:t?.account||null,server:t?.accountServer||"",broker:t?.broker||"",binding:t?.binding||null,end:Date.now()+cfg.hours*3600000,rounds:0,signals:0,log:[],orders:[],lastOrder:0};
+  const session={id:crypto.randomUUID().replaceAll("-",""),config:cfg,active:true,start:Date.now(),account:t?.account||null,server:t?.accountServer||"",broker:t?.broker||"",binding:t?.binding||null,end:Date.now()+cfg.hours*3600000,rounds:0,signals:0,log:[],orders:[],lastOrder:0};
   if(cfg.auto)await tvwRegister(session,t);
   await tvwTakeSlot();
   await begin?.();

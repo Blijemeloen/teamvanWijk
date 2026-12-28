@@ -34,6 +34,13 @@ li{padding:10px 0;border-top:1px solid var(--lijn)}
 li:first-child{border-top:0;padding-top:0}li:last-child{padding-bottom:0}
 .regel{display:flex;justify-content:space-between;gap:12px}
 .regel b{white-space:nowrap}
+li p{margin-top:4px}
+details{margin-top:6px}
+summary{color:var(--zacht);font-size:.875rem;padding:8px 0;cursor:pointer}
+details p{color:var(--zacht);font-size:.875rem}
+#markten>div{margin-top:12px}
+#markten h3{font-size:1rem;margin:0 0 4px}
+#markten p+p{margin-top:6px}
 </style>
 </head>
 <body>
@@ -43,6 +50,7 @@ li:first-child{border-top:0;padding-top:0}li:last-child{padding-bottom:0}
 <div id="inhoud" hidden style="display:grid;gap:14px">
 <section id="geld"><small>Vermogen</small><div id="vermogen"></div><dl></dl></section>
 <section id="team"><h2></h2><p class="zacht"></p><dl></dl></section>
+<section id="waarom"><h2>Waarom nu wel of geen trade?</h2><p id="nee"></p><div id="markten"></div></section>
 <section><h2>Open trades</h2><ul id="open"></ul></section>
 <section><h2>Laatst gesloten</h2><ul id="dicht"></ul></section>
 <section><h2>Laatste meldingen</h2><ul id="meldingen"></ul></section>

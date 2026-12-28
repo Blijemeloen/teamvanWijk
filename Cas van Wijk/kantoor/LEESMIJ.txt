@@ -1,4 +1,21 @@
-﻿TEAM VAN WIJK V27.55   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+﻿TEAM VAN WIJK V27.56   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+
+NIEUW · V27.56: WAAROM WEL OF GEEN TRADE, OP JE TELEFOON (EA 2.23 BLIJFT)
+Alle tactieken handelen precies zoals in V27.55.
+1. WAAROM NU GEEN TRADE. Per markt zie je waar het team op wacht: bij welke
+   koers het koopt, hoe ver dat nog is, of dat er nieuws is, de markt dicht is
+   of een verliesgrens geldt.
+2. WAAROM EEN TRADE IS GEMAAKT. Bij elke trade staat de reden, en bij gesloten
+   trades ook waarom hij dicht ging. Tik op Meer uitleg voor alle punten.
+3. MELDING BIJ ELKE TRADE. Dat doet MetaTrader zelf:
+   - Installeer de app MetaTrader 5 op je telefoon en sta meldingen toe.
+   - Zoek in de app bij Messages je MetaQuotes ID (iPhone: Settings > Messages).
+   - Open op de VPS in MetaTrader Tools > Options > Notifications. Zet Enable
+     Push Notifications aan en vul je MetaQuotes ID in.
+   - Zet Notifications from the local terminal aan. Klik op Test, dan op OK.
+   De melding zegt dat er een trade is. De reden lees je op je telefoonpagina.
+Heb je de telefoonpagina al? Dan blijft die werken; je hoeft niet opnieuw te
+scannen.
 
 NIEUW · V27.55: TEAM OP JE TELEFOON EN ALTIJD 24/7 (EA 2.23 BLIJFT)
 Alle tactieken handelen precies zoals in V27.54.
