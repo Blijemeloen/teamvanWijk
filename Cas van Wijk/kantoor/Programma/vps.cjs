@@ -25,6 +25,10 @@ function terminals(env=process.env){
   return [...uit];
 }
 
+// Logt Windows na een herstart vanzelf in? Zonder dat start het kantoor pas als iemand inlogt. null = niet te lezen.
+const logtIn=(doe=execFile)=>new Promise(ok=>doe('reg',['query','HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon','/v','AutoAdminLogon'],{windowsHide:true,timeout:8000},
+  (e,uit)=>ok(e?(e.code===1?false:null):/AutoAdminLogon\s+REG_\w+\s+(0x)?1\s*$/m.test(String(uit)))));
+
 module.exports=function vpsdeel({origin,browser,profiel,zeg=console.log,extra=[],start=spawn,lijst,mt5}){
   let kind=null,geopend=0,gezien=0,mt5At=0,gemeld='';
   const draait=()=>!!kind&&kind.exitCode===null&&kind.signalCode===null;
@@ -69,4 +73,4 @@ module.exports=function vpsdeel({origin,browser,profiel,zeg=console.log,extra=[]
   }
   return {open,sluit,waak,metatrader,teken:now=>{gezien=now;},begin:now=>{geopend=now;},draait};
 };
-Object.assign(module.exports,{browsers,vlaggen,terminals});
+Object.assign(module.exports,{browsers,vlaggen,terminals,logtIn});

@@ -10,6 +10,7 @@ const koersdeel=require('./koers.cjs');
 const hulpdeel=require('./hulp.cjs');
 const orbdeel=require('./orb.cjs');
 const vpsdeel=require('./vps.cjs');
+const telefoondeel=require('./telefoon.cjs');
 const port=18764, origin='http://127.0.0.1:'+port, key=crypto.randomBytes(32).toString('hex');
 const appdata=process.env.APPDATA;
 if(!appdata) throw Error('Windows APPDATA is niet beschikbaar.');
@@ -21,6 +22,7 @@ const files={
   '/goudtest':['goudtest.html','text/html; charset=utf-8'],
   '/Team-van-Wijk.html':['Team-van-Wijk.html','text/html; charset=utf-8'],
   '/hulp.js':['hulp.js','text/javascript; charset=utf-8'],
+  '/telefoon.js':['telefoon.js','text/javascript; charset=utf-8'],
   '/opnieuw.js':['opnieuw.js','text/javascript; charset=utf-8'],
   '/snel.js':['snel.js','text/javascript; charset=utf-8'],
   '/orb.js':['orb.js','text/javascript; charset=utf-8'],
@@ -41,10 +43,12 @@ const chatgpt=chatgptStudy({origin,home:process.env.LOCALAPPDATA||appdata});
 const claude=claudeStudy({home:process.env.LOCALAPPDATA||appdata});
 const koers=koersdeel(origin);
 const orb=orbdeel({root,status,optionalRead,writeAtomic});
-const hulp=hulpdeel({root,versie:'V27.54',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
+const hulp=hulpdeel({root,versie:'V27.55',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
   agenda,agendaStand:()=>({at:agendaMemo?.at||0,fout:agendaFout}),sessie:()=>active,
+  inloggen:process.argv.includes('--vps')?vpsdeel.logtIn:null,
   // Noodstop: haal orders terug die MT5 nog niet heeft opgepakt.
   annuleer:async()=>{let geannuleerd=0,opgepakt=0;for(const id of [...queued.keys()])await cancel(id).then(()=>geannuleerd++,()=>opgepakt++);return {geannuleerd,opgepakt};}});
+const telefoon=telefoondeel({status,portfolio,sessie:()=>active,hulp,optionalRead,writeAtomic});
 const tickerId=/^[a-f0-9]{32}$/;
 // V27.48, V27.49, V27.51 en V27.53: deze tactieken zijn alleen voor een demorekening (een FTMO-rekening is dat in MT5 ook). De brug weigert ze op een rekening met echt geld, ook als de pagina dat niet doet.
 const alleenDemo=(namen,t)=>{if(!t.demo)for(const [begin,naam] of [['Rustige trend','De rustige trend'],['Snelle versie','De snelle versie'],['1.3 Plus','1.3 Plus'],['Challenge halen','Challenge halen'],['Funded houden','Funded houden']])if(namen.some(x=>String(x).startsWith(begin)))throw Error(naam+' werkt alleen op een demorekening. Deze rekening is met echt geld.');};
@@ -618,6 +622,7 @@ const server=http.createServer(async(req,res)=>{
       if(route==='/tvw/hulp')return send(res,200,hulp.stand());
       if(route==='/tvw/meter')return send(res,200,await hulp.meter());
       if(route==='/tvw/controle')return send(res,200,await hulp.controle());
+      if(route==='/tvw/telefoon')return send(res,200,await telefoon.stand());
       if(route==='/tvw/koers')return send(res,200,await koers.stand());
       if(route==='/tvw/orb')return send(res,200,await orb.live());
       if(route==='/tvw/orb-brein')return send(res,200,await orb.brein());
@@ -661,6 +666,8 @@ const server=http.createServer(async(req,res)=>{
     if(route==='/tvw/claude-study')return send(res,200,await claude.study(o));
     if(route==='/tvw/claude-disconnect'){await claude.disconnect();return send(res,200,{disconnected:true});}
     if(route==='/tvw/noodstop')return send(res,200,await hulp.noodstop(o,f=>{const p=mutation.then(f);mutation=p.catch(()=>{});return p;}));
+    if(route==='/tvw/telefoon-stand')return send(res,200,telefoon.meld(o));
+    if(route==='/tvw/telefoon-zet')return send(res,200,await telefoon.zet(o));
     if(route==='/tvw/meter-instellen')return send(res,200,await hulp.instellen(o));
     if(route==='/tvw/orb-instellen')return send(res,200,await orb.instellen(o));
     if(route==='/tvw/orb-denk')return send(res,200,{gestart:orb.denk(500)});
@@ -698,13 +705,14 @@ const server=http.createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)send(res,400,{error:e.message});}
 });
 server.on('error',e=>{
-  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.54 start.':e.message)
+  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.55 start.':e.message)
   // 3 = START-VPS.cmd hoeft het niet opnieuw te proberen.
   process.exit(e.code==='EADDRINUSE'?3:1)
 })
 server.listen(port,'127.0.0.1',()=>{
-  console.log('Team van Wijk V27.54 | '+origin+' | Houd dit venster open.')
+  console.log('Team van Wijk V27.55 | '+origin+' | Houd dit venster open.')
   koers.start()
+  telefoon.begin()
   orb.start()
   // Na een herstart leeft het oude venster meestal nog en gaat het vanzelf verder. Komt er drie minuten niets, dan opent de waker een nieuw.
   if(vps){if(process.argv.includes('--herstart'))vps.begin(Date.now()-12e4);else vps.open()}
