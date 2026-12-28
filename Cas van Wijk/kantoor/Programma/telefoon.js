@@ -3,11 +3,69 @@
   "use strict";
   let vak = null, vorige = "", bezig = false;
 
+  // ---- V27.56: waarom er nu wel of geen trade komt ----
+  // Alles komt uit de laatste echte beoordeling (tvwResults) en het logboek. Hier wordt niets opnieuw beslist.
+  const MARKT = { "XAU/USD": "Goud", "BTC/USD": "Bitcoin" }, KWARTIER = 9e5;
+  const g = n => new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(n), klok = t => new Date(t).toLocaleTimeString("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" });
+  const ROUTINE = /geen bevestigde setup met minstens 2 punten/;
+  function trend(x, markt) {
+    const w = x.wacht;
+    if (!w) return x.state === "NU" ? "Het instappunt is geraakt." : /eenheden lopen al/.test(x.reason) ? "Dit deel heeft al het maximum aan trades open." : /volgende uurslot/.test(x.reason) ? "Wacht op het volgende hele uur met koersen." : x.reason;
+    const wat = w.eenheid > 1 ? "voor trade " + w.eenheid + " van " + w.van : "het hoogste punt van de laatste " + w.uur + " uur";
+    if (w.laat) return markt + " is al te ver boven het instappunt van " + g(w.niveau) + ". Te laat om nog in te stappen.";
+    return "Koopt zodra " + markt.toLowerCase() + " " + g(w.niveau) + " raakt (" + wat + "). Nu " + g(w.koers) + ", nog " + g(w.niveau - w.koers) + " (" + g((w.niveau / w.koers - 1) * 100) + "%).";
+  }
+  function azie(naam, s, nu) {
+    const dag = Math.floor(nu / 864e5) * 864e5, open = dag + 72e5, dicht = open + KWARTIER, werkdag = t => ![0, 6].includes(new Date(t).getUTCDay());
+    const venster = "van " + klok(open) + " tot " + klok(dicht) + " uur";
+    if (!werkdag(nu)) return "Handelt alleen op werkdagen, " + venster + ".";
+    if (nu < open) return "Kijkt vandaag " + venster + ". Daarvoor doet dit deel niets.";
+    const order = tvwLearning.find(x => x.strategy === naam && x.at >= open && String(x.account) === String(s?.account || tvwTerminal?.account));
+    if (order) return "Heeft vandaag om " + klok(order.at) + " een order gestuurd. Morgen weer een nieuwe kans.";
+    if (nu < dicht) return "Kijkt nu, tot " + klok(dicht) + " uur.";
+    // Een sessie van voor V27.56 heeft geen starttijd; dan telt de eerste regel van het logboek, als die er nog staat.
+    if ((s.start ?? s.log.find(x => x.line.startsWith("Tactiek: "))?.at ?? 0) > open) return "Vandaag niet gekeken: de sessie begon pas na " + klok(open) + " uur.";
+    // Dezelfde keuze als bij het instappen, op dezelfde koersen.
+    const k = tvwGoldLong?.rows ? tvwFundPick(tvwGoldLong.rows, dag / 864e5) : null, morgen = " Dit deel kijkt alleen " + venster + ".";
+    if (!k) return "De lange goudhistorie ontbreekt nog." + morgen;
+    if (!k.signal?.dir) return "Vandaag was er geen signaal." + morgen;
+    if (!k.pick) return "Vandaag geen trade: niet duidelijk genoeg welke kant de beste was." + morgen;
+    const regel = s.log.find(x => x.at >= open && x.at < dicht && x.line.startsWith("XAU/USD · ") && !/ · (LONG|SHORT) · /.test(x.line) && !ROUTINE.test(x.line));
+    return "Er was vandaag een signaal, maar er kwam geen order. " + (regel ? "Reden: " + regel.line.slice(10) : "De reden staat niet meer in het logboek.") + morgen;
+  }
+  // Redenen die voor alles tegelijk gelden.
+  function algemeen(s, cfg, nu) {
+    if (!s?.active) return "Er loopt geen sessie, dus het team opent niets.";
+    if (!cfg.auto) return "De sessie geeft alleen signalen en plaatst geen orders.";
+    const ronde = tvwFundRonde() && window.tvwSnel ? tvwSnel.mag() : "";
+    if (ronde) return ronde;
+    const vers = s.log.find(x => nu - x.at < Math.max(150, 2.5 * cfg.interval) * 1000 && /dagverlieslimiet bereikt|verliezen in 24 uur|fasedoel gehaald|^MT5-verbinding of account/.test(x.line));
+    return vers ? vers.line : "";
+  }
+  function waarom(s, cfg, nu = Date.now()) {
+    if (!s?.active) return { nee: algemeen(s, cfg, nu), markten: [] };
+    const tactieken = tvwLiveTactics(cfg), alles = algemeen(s, cfg, nu);
+    return { nee: alles, markten: (cfg.markets || []).map(m => {
+      const r = tvwResults[m], naam = MARKT[m] || m, nieuws = tvwMarketNews(m, nu), oud = !r || nu - r.at > Math.max(300, 3 * cfg.interval) * 1000;
+      const nee = alles ? "" : !tvwMarketOpen(m, nu) ? "De markt is nu dicht." : !nieuws.current ? "De nieuwskalender is te oud. Het team wacht tot die weer klopt." : nieuws.block ? "Groot nieuws om " + klok(nieuws.block.time) + " uur: " + nieuws.block.title + ". Het team wacht tot een kwartier erna." :
+        tvwFundRonde() && window.tvwSnel?.pauze(m) ? "Blijft dicht door " + tvwSnel.pauze(m) + "." : oud ? "Het team heeft hier nog niet naar gekeken, of de koers is te oud." : "";
+      const delen = oud ? [] : r.strategies.filter(x => tactieken.includes(x.name)).map(x => {
+        const p = tvwFundPlan[x.name], a = x.name in tvwAzieGewicht;
+        // Onderdelen voor een andere markt horen hier niet bij.
+        if (p && p.market !== m || a && m !== "XAU/USD") return null;
+        return { naam: p ? "Trend" : a ? "Azië" : x.name, tekst: p ? trend(x, naam) : a ? azie(x.name, s, nu) : x.reason };
+      }).filter(Boolean);
+      // Signaal geraakt maar toch geen order: de reden van de laatste ronde.
+      const fout = !oud && !nee && !alles && r.direction !== "WACHTEN" && s?.log.find(x => nu - x.at < 15e4 && x.line.startsWith(m + " · ") && !/ · (LONG|SHORT) · /.test(x.line) && !ROUTINE.test(x.line));
+      return { naam, at: r?.at || 0, nee: nee || (fout ? "Er was een signaal, maar geen order: " + fout.line.slice(m.length + 3) : ""), delen };
+    }) };
+  }
+
   // ---- Wat de telefoon van het kantoorvenster krijgt ----
   function verslag() {
     const s = tvwLive.session, loopt = !!(s?.active || s?.wacht), cfg = (loopt ? s : tvwLive).config || {}, namen = cfg.strategies || [], account = String(s?.account || tvwTerminal?.account || "");
     const zonder = x => { const t = String(x ?? ""); return account.length > 3 ? t.replaceAll(account, "van MT5") : t; };
-    const uit = { tactiek: namen.length === 1 ? tvwKeuzes.find(k => k.goed.strategies[0] === namen[0])?.naam || namen[0] : namen.length ? namen.length + " tactieken" : "", fase: "", uitleg: "", signalen: loopt && !cfg.auto, regels: [],
+    const uit = { tactiek: namen.length === 1 ? tvwKeuzes.find(k => k.goed.strategies[0] === namen[0])?.naam || namen[0] : namen.length ? namen.length + " tactieken" : "", fase: "", uitleg: "", signalen: loopt && !cfg.auto, waarom: null, regels: [],
       meldingen: (s?.log || []).slice(0, 15).map(x => ({ at: x.at, tekst: zonder(x.line), n: x.n || 1 })) };
     // Dezelfde regels als de tegel bij Overzicht > Live, dus de telefoon rekent zelf niets uit.
     const eigen = namen.length === 1 && [tvwIsHaal, tvwIsHoud, tvwIsPlus, tvwIsSnel].some(f => f(namen[0])), tegel = eigen ? window.tvwSnel?.tegel() : null;
@@ -17,6 +75,7 @@
       uit.uitleg = zonder([...tegel.children].find(x => x.tagName === "P" && !x.className)?.textContent);
       uit.regels = [...tegel.querySelectorAll(".tvw-grid>div")].map(d => [d.children[0]?.textContent || "", zonder(d.children[1]?.textContent)]);
     }
+    try { uit.waarom = JSON.parse(zonder(JSON.stringify(waarom(s, cfg)))); } catch (e) { console.error("Telefoon: " + e.message); }
     return uit;
   }
   async function stuur() {
@@ -44,7 +103,10 @@
       x.aan && x.muur === false ? node("p", { class: "let" }, "De firewall van Windows kon niet worden aangepast. Opent de pagina niet op je telefoon? Zet de telefoon hier uit, sluit het zwarte venster, start START-VPS.cmd met rechtsklik > Als administrator uitvoeren en zet hem weer aan.") : null,
       !a ? node("ol", { class: "small" }, ...["Installeer Tailscale op deze computer (tailscale.com/download) en log in.", "Installeer Tailscale op je telefoon en log in met hetzelfde account.", x.aan ? "Wacht een halve minuut. De code verschijnt hier vanzelf." : "Klik hieronder op Telefoon aanzetten en scan de code."].map(t => node("li", {}, t))) : null,
       node("div", { class: "rij" }, x.aan ? knop("Telefoon uitzetten", false, "secondary") : knop("Telefoon aanzetten", true, "primary")),
-      x.aan ? node("p", { class: "small" }, "Uitzetten maakt de code ongeldig. Zet je hem weer aan, dan scan je een nieuwe.") : null].filter(Boolean));
+      x.aan ? node("p", { class: "small" }, "Uitzetten maakt de code ongeldig. Zet je hem weer aan, dan scan je een nieuwe.") : null,
+      node("details", {}, node("summary", {}, "Melding bij elke trade"), node("p", { class: "small" }, "Die stuurt MetaTrader zelf naar de MetaTrader 5-app op je telefoon."),
+        node("ol", { class: "small" }, ...["Installeer de app MetaTrader 5 op je telefoon en sta meldingen toe.", "Zoek in de app bij Messages (iPhone: Settings > Messages) je MetaQuotes ID.", "Open hier in MetaTrader Tools > Options > Notifications. Zet Enable Push Notifications aan en vul je MetaQuotes ID in.", "Zet Notifications from the local terminal aan, klik op Test en daarna op OK."].map(t => node("li", {}, t))),
+        node("p", { class: "small" }, "Waarom een trade is gemaakt, lees je daarna op je telefoonpagina."))].filter(Boolean));
   }
   const mis = e => teken({ aan: false, adressen: [], fout: "Geen contact met het kantoor: " + e.message });
   async function ververs() {
@@ -58,6 +120,6 @@
     try { teken(await tvwBridge("telefoon-zet", { aan })); toast(aan ? "De telefoonpagina staat aan." : "De telefoonpagina staat uit."); } catch (e) { toast(e.message); }
     bezig = false;
   }
-  window.tvwTelefoon = { toon(plek) { vak = plek; ververs(); }, verslag };
+  window.tvwTelefoon = { toon(plek) { vak = plek; ververs(); }, verslag, waarom };
   setInterval(stuur, 15000); setTimeout(stuur, 4000); setInterval(ververs, 10000);
 })();

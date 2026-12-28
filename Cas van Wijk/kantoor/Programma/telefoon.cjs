@@ -10,8 +10,24 @@ const KOP={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','C
 // Wat het kantoorvenster over zichzelf vertelt. Alles wordt hier begrensd; de telefoon zet het als gewone tekst neer.
 const tekst=(x,n)=>typeof x==='string'?x.replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,n):'';
 const rij=(x,n)=>Array.isArray(x)?x.slice(0,n):[];
+function redenen(w){
+  if(!w||typeof w!=='object')return null;
+  return {nee:tekst(w.nee,400),markten:rij(w.markten,8).map(m=>({naam:tekst(m?.naam,30),at:Number.isFinite(m?.at)?m.at:0,nee:tekst(m?.nee,400),
+    delen:rij(m?.delen,8).map(d=>({naam:tekst(d?.naam,80),tekst:tekst(d?.tekst,400)})).filter(d=>d.naam&&d.tekst)})).filter(m=>m.naam)};
+}
+// Waarom een trade is gemaakt en gesloten, in gewone woorden. De bron is wat het kantoor bij de order bewaarde; zonder bewaarde reden zeggen we dat.
+function waaromTrade(x){
+  const r=typeof x.reason==='string'?x.reason:'',trend=/^Koers raakt (.+?)\. Alleen long\./.exec(r),azie=/^Azië-signaal (omhoog|omlaag), (mee|tegen)\b/.exec(r),eenheid=trend&&/^eenheid (\d+) van (\d+) bij ([\d.,]+)/.exec(trend[1]);
+  const kort=eenheid?'Bijgekocht omdat de koers verder steeg, tot '+eenheid[3]+'. Dit is trade '+eenheid[1]+' van hoogstens '+eenheid[2]+' in deze stijging.':trend?'Gekocht omdat de koers '+trend[1]+' raakte.':
+    azie?'De koers in Azië wees '+azie[1]+'. Het team ging '+(azie[2]==='mee'?'daarin mee':'daar tegenin')+', want dat werkte de laatste tijd het best.':
+    r||'Geen reden bewaard. Deze trade kwam waarschijnlijk niet van het kantoor.';
+  const mooi=kort===r?kort:kort.replace(/\b\d+\.\d{2}\b/g,q=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:2}).format(+q));
+  return {waarom:tekst(mooi,500),meer:kort===r||!r?[]:[r,...rij(x.audit?.conditions,8)].map(q=>tekst(q,900)).filter(Boolean)};
+}
+const DICHT={'Stop-loss':'De stop is geraakt.','Take-profit':'Het doel is geraakt.','Stop-out':'De broker sloot de trade omdat er te weinig geld vrij was.','Via kantoor':'Het kantoor sloot de trade.',EA:'De robot sloot de trade.',Handmatig:'Zelf met de hand gesloten.'};
+const waaromDicht=x=>!x.exitReason?'':(Object.hasOwn(DICHT,x.exitReason)?DICHT[x.exitReason]:'Gesloten via '+tekst(x.exitReason,40)+'.')+(x.exitReason==='Stop-loss'&&x.pnl>0?' Die was al opgeschoven, dus met winst.':'');
 function netjes(o){
-  return {tactiek:tekst(o?.tactiek,60),fase:tekst(o?.fase,60),uitleg:tekst(o?.uitleg,600),signalen:o?.signalen===true,
+  return {tactiek:tekst(o?.tactiek,60),fase:tekst(o?.fase,60),uitleg:tekst(o?.uitleg,600),signalen:o?.signalen===true,waarom:redenen(o?.waarom),
     regels:rij(o?.regels,20).map(r=>[tekst(r?.[0],60),tekst(r?.[1],200)]).filter(r=>r[0]&&r[1]),
     meldingen:rij(o?.meldingen,15).map(m=>({at:Number.isFinite(m?.at)?m.at:0,tekst:tekst(m?.tekst,300),n:Number.isInteger(m?.n)&&m.n>1?m.n:1})).filter(m=>m.at>0&&m.tekst)};
 }
@@ -57,8 +73,8 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
       loopt:!!s&&s.end>nu,altijd:!!s&&s.end>nu&&s.rolling===true,gekeken:s?.beat||0,stil:stil.gemeten?Math.round(stil.uren*60):null,
       soort:t.connected?(t.demo?'demo of challenge':'echt geld'):'',
       geld:p?{valuta:p.currency,saldo:p.balance,vermogen:p.equity,vandaag:t.connected&&Number.isFinite(t.dayPnl)?t.dayPnl:null,at:p.at,vers:p.live}:null,
-      open:(p?.positions||[]).slice(0,40).map(x=>({...trade(x),van:x.opened,instap:x.entry,koers:x.price,stop:x.sl,winst:x.pnl+(+x.swap||0)})),
-      dicht:(p?.closed||[]).slice(0,10).map(x=>({...trade(x),tot:x.closed,winst:x.pnl})),
+      open:(p?.positions||[]).slice(0,40).map(x=>({...trade(x),van:x.opened,instap:x.entry,koers:x.price,stop:x.sl,winst:x.pnl+(+x.swap||0),...waaromTrade(x)})),
+      dicht:(p?.closed||[]).slice(0,10).map(x=>({...trade(x),tot:x.closed,winst:x.pnl,...waaromTrade(x),sluit:waaromDicht(x)})),
       team:verslag};
   }
   async function bedien(req,res,{host,mag}){
@@ -90,4 +106,4 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
     }
   };
 };
-Object.assign(module.exports,{netjes,oordeel,firewall,POORT});
+Object.assign(module.exports,{netjes,waaromTrade,waaromDicht,oordeel,firewall,POORT});

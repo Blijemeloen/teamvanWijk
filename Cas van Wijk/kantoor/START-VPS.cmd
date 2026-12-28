@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Team van Wijk V27.55 - Kantoor op de VPS
+title Team van Wijk V27.56 - Kantoor op de VPS
 pushd "%~dp0" || exit /b 1
 if not exist "Programma\vps.cjs" goto ontbreekt
 if not exist "TeamVanWijk.mq5" goto ontbreekt
@@ -9,7 +9,7 @@ if errorlevel 1 (
  echo Installeer Node.js 22 of hoger via https://nodejs.org/
  goto einde
 )
-echo Team van Wijk V27.55 op een VPS
+echo Team van Wijk V27.56 op een VPS
 echo Houd dit venster open. Sluit het bureaublad op afstand met het kruisje. Kies nooit Afmelden.
 powercfg /change standby-timeout-ac 0 >nul 2>nul
 set "AUTO=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\Team van Wijk VPS.cmd"

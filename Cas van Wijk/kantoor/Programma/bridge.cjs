@@ -43,7 +43,7 @@ const chatgpt=chatgptStudy({origin,home:process.env.LOCALAPPDATA||appdata});
 const claude=claudeStudy({home:process.env.LOCALAPPDATA||appdata});
 const koers=koersdeel(origin);
 const orb=orbdeel({root,status,optionalRead,writeAtomic});
-const hulp=hulpdeel({root,versie:'V27.55',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
+const hulp=hulpdeel({root,versie:'V27.56',status,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
   agenda,agendaStand:()=>({at:agendaMemo?.at||0,fout:agendaFout}),sessie:()=>active,
   inloggen:process.argv.includes('--vps')?vpsdeel.logtIn:null,
   // Noodstop: haal orders terug die MT5 nog niet heeft opgepakt.
@@ -705,12 +705,12 @@ const server=http.createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)send(res,400,{error:e.message});}
 });
 server.on('error',e=>{
-  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.55 start.':e.message)
+  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.56 start.':e.message)
   // 3 = START-VPS.cmd hoeft het niet opnieuw te proberen.
   process.exit(e.code==='EADDRINUSE'?3:1)
 })
 server.listen(port,'127.0.0.1',()=>{
-  console.log('Team van Wijk V27.55 | '+origin+' | Houd dit venster open.')
+  console.log('Team van Wijk V27.56 | '+origin+' | Houd dit venster open.')
   koers.start()
   telefoon.begin()
   orb.start()
