@@ -1,0 +1,13 @@
+M5 281338 M15 93765 {('Tokyo', 1): 197, ('London', 1): 204, ('NY', -1): 222, ('NYSE', 1): 216, ('Tokyo', -1): 229, ('London', -1): 236, ('NYSE', -1): 230, ('NY', 1): 211} distinct 909
+high main control { gold: 93792, shielded: 14139, attempts: 1391, distinct: 157 }
+x3 main control { gold: 93792, shielded: 14139, attempts: 1431, distinct: 152 }
+high shift control { gold: 93792, shielded: 14139, attempts: 1356, distinct: 154 }
+x3 shift control { gold: 93792, shielded: 14139, attempts: 1431, distinct: 152 }
+x3 keep control { gold: 93792, shielded: 14139, attempts: 2259, distinct: 100 }
+high keep control { gold: 93792, shielded: 14139, attempts: 3209, distinct: 103 }
+x3 main block { gold: 93792, shielded: 14139, attempts: 2538, distinct: 281 }
+high main block { gold: 93792, shielded: 14139, attempts: 2514, distinct: 274 }
+x3 shift block { gold: 93792, shielded: 14139, attempts: 2515, distinct: 283 }
+high shift block { gold: 93792, shielded: 14139, attempts: 2484, distinct: 287 }
+x3 keep block { gold: 93792, shielded: 14139, attempts: 4305, distinct: 180 }
+high keep block { gold: 93792, shielded: 14139, attempts: 5239, distinct: 182 }
