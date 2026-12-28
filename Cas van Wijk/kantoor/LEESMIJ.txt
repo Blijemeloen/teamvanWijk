@@ -1,4 +1,24 @@
-﻿TEAM VAN WIJK V27.56   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+﻿TEAM VAN WIJK V27.57   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+
+NIEUW · V27.57: MELDING OP JE TELEFOON BIJ ELKE TRADE (EA 2.23 BLIJFT)
+Alle tactieken handelen precies zoals in V27.56. Je krijgt een melding als er
+een trade is gemaakt (met de reden) en als hij dicht is (met winst of verlies).
+Dit gaat via je eigen telefoonpagina. MetaTrader op je telefoon hoeft niet.
+Je hebt nodig: Tailscale op je VPS en op je telefoon, en op een iPhone iOS 16.4
+of nieuwer.
+  1. Kantoor: Controle > Team op je telefoon. Staat hij uit, klik dan eerst op
+     Telefoon aanzetten.
+  2. Klik op Meldingen mogelijk maken. Vraagt hij om Tailscale? Open de link,
+     zet HTTPS aan en klik nog een keer op Meldingen mogelijk maken.
+  3. Haal het oude icoon van je beginscherm, scan de NIEUWE code en zet die
+     pagina op je beginscherm.
+  4. Open de pagina via dat icoon, tik op Meldingen aanzetten en sta het toe.
+  5. Tik op Stuur een proef. De melding komt binnen een paar tellen.
+De melding is versleuteld en gaat via Apple of Google naar je telefoon. Hij kan
+op je vergrendelde scherm staan, dus ook met je winst of verlies. De naam van je
+VPS bij Tailscale komt in een openbare lijst van beveiligde adressen. De pagina
+zelf kan nog steeds alleen jij openen.
+Staat het kantoor of de VPS uit, dan komen er geen meldingen.
 
 NIEUW · V27.56: WAAROM WEL OF GEEN TRADE, OP JE TELEFOON (EA 2.23 BLIJFT)
 Alle tactieken handelen precies zoals in V27.55.
@@ -7,13 +27,6 @@ Alle tactieken handelen precies zoals in V27.55.
    of een verliesgrens geldt.
 2. WAAROM EEN TRADE IS GEMAAKT. Bij elke trade staat de reden, en bij gesloten
    trades ook waarom hij dicht ging. Tik op Meer uitleg voor alle punten.
-3. MELDING BIJ ELKE TRADE. Dat doet MetaTrader zelf:
-   - Installeer de app MetaTrader 5 op je telefoon en sta meldingen toe.
-   - Zoek in de app bij Messages je MetaQuotes ID (iPhone: Settings > Messages).
-   - Open op de VPS in MetaTrader Tools > Options > Notifications. Zet Enable
-     Push Notifications aan en vul je MetaQuotes ID in.
-   - Zet Notifications from the local terminal aan. Klik op Test, dan op OK.
-   De melding zegt dat er een trade is. De reden lees je op je telefoonpagina.
 Heb je de telefoonpagina al? Dan blijft die werken; je hoeft niet opnieuw te
 scannen.
 

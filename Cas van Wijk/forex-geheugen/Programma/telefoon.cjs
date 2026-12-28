@@ -13,32 +13,36 @@ async function zoekAdressen(){
   const a=huis.find(x=>x.ip===weg)||huis[0],b=lijst.find(x=>tail(x.ip)&&/tailscale/i.test(x.naam));
   return[a&&{soort:'thuis',ip:a.ip},b&&{soort:'tailscale',ip:b.ip}].filter(Boolean);
 }
-const plaatje=tekst=>{const q=new QR(5,0);q.addData(tekst);q.make();return q.modules.flatMap((r,y)=>r.map((aan,x)=>aan?`M${x} ${y}h1v1h-1z`:'')).join('');};
+const plaatje=tekst=>{const q=new QR(tekst.length>84?-1:5,0);q.addData(tekst);q.make();return q.modules.flatMap((r,y)=>r.map((aan,x)=>aan?`M${x} ${y}h1v1h-1z`:'')).join('');};
 
 // bedien(req,res,{host,mag}) beantwoordt een aanvraag, bewaar(naam,data) en lees(naam) gaan over de eigen opslag.
+// lokaal={poort,host()} opent dezelfde pagina ook op 127.0.0.1, voor het beveiligde https-adres van Tailscale (V27.57, voor meldingen).
 // Het kantoor (V27.55) gebruikt dit ook voor de pagina Team op je telefoon: eigen poort, en met alleen='tailscale' nooit via wifi.
-module.exports=function({bedien,bewaar,lees,poort:POORT=POORT_KOERS,alleen=''}){
+module.exports=function({bedien,bewaar,lees,poort:POORT=POORT_KOERS,alleen='',lokaal=null}){
   let s={aan:false,sleutel:''},fout='',rij=Promise.resolve([]);const open=new Map;
   const mag=req=>{const a=Buffer.from(String(req.headers.authorization||'')),b=Buffer.from('Bearer '+s.sleutel);return s.aan&&a.length===b.length&&crypto.timingSafeEqual(a,b);};
-  const luister=ip=>new Promise(ok=>{
-    const host=ip+':'+POORT,srv=http.createServer((req,res)=>{
+  const luister=(ip,poort=POORT,host=ip+':'+poort,naam=ip)=>new Promise(ok=>{
+    const srv=http.createServer((req,res)=>{
       const van=(req.socket.remoteAddress||'').replace(/^::ffff:/,'');
       if(!thuis(van)&&!tail(van)&&!van.startsWith('127.'))return res.writeHead(403).end();
       bedien(req,res,{host,mag});
     });
-    srv.on('error',e=>{fout=e.code==='EADDRINUSE'?`Poort ${POORT} is bezet. Sluit een eerder START-venster.`:'De telefoonverbinding opent niet ('+e.code+').';open.delete(ip);ok();});
-    srv.listen(POORT,ip,()=>{open.set(ip,srv);ok();});
+    srv.on('error',e=>{fout=e.code==='EADDRINUSE'?`Poort ${poort} is bezet. Sluit een eerder START-venster.`:'De telefoonverbinding opent niet ('+e.code+').';open.delete(naam);ok();});
+    srv.listen(poort,ip,()=>{open.set(naam,srv);ok();});
   });
   async function werk(){
     const a=s.aan?(await zoekAdressen()).filter(x=>!alleen||x.soort===alleen||process.env.FOREX_TESTADRES):[];fout='';
-    for(const[ip,srv]of open)if(!a.some(x=>x.ip===ip)){open.delete(ip);srv.close();srv.closeAllConnections();}
+    const veilig=s.aan&&lokaal?.host()||'',extra=veilig&&'https '+veilig;
+    for(const[ip,srv]of open)if(ip!==extra&&!a.some(x=>x.ip===ip)){open.delete(ip);srv.close();srv.closeAllConnections();}
     for(const x of a)if(!open.has(x.ip))await luister(x.ip);
+    if(extra&&!open.has(extra))await luister('127.0.0.1',lokaal.poort,veilig,extra);
     return a.filter(x=>open.has(x.ip));
   }
   const ververs=()=>rij=rij.then(werk,werk); // nooit twee tegelijk
   async function stand(){
     const a=await ververs();
-    return{aan:s.aan,fout,adressen:a.map(x=>{const url=`http://${x.ip}:${POORT}/#sleutel=${s.sleutel}`;return{soort:x.soort,url,qr:plaatje(url)};})};
+    const h=lokaal?.host()||'',v=s.aan&&h&&open.has('https '+h)?`https://${h}/#sleutel=${s.sleutel}`:'';
+    return{aan:s.aan,fout,...(v&&{veilig:{url:v,qr:plaatje(v)}}),adressen:a.map(x=>{const url=`http://${x.ip}:${POORT}/#sleutel=${s.sleutel}`;return{soort:x.soort,url,qr:plaatje(url)};})};
   }
   // uitzetten gooit de sleutel weg: een oude code werkt daarna nooit meer
   async function zet(aan){s=aan?{aan,sleutel:s.sleutel||crypto.randomBytes(24).toString('base64url')}:{aan:false,sleutel:''};await bewaar('telefoon.json',s);return stand();}

@@ -1,7 +1,7 @@
 // V27.55: het deel Team op je telefoon bij Controle, en elke 15 seconden een korte stand voor de telefoonpagina (telefoon.cjs). Leest alleen.
 (() => {
   "use strict";
-  let vak = null, vorige = "", bezig = false;
+  let vak = null, vorige = "", bezig = false, hulp = null;
 
   // ---- V27.56: waarom er nu wel of geen trade komt ----
   // Alles komt uit de laatste echte beoordeling (tvwResults) en het logboek. Hier wordt niets opnieuw beslist.
@@ -86,7 +86,7 @@
 
   // ---- Het deel bij Controle ----
   const plaatje = (pad, naam) => {
-    const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path"), n = 45;
+    const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path"), n = Math.max(...pad.match(/M\d+/g).map(q => +q.slice(1))) + 9;
     for (const [a, v] of Object.entries({ viewBox: `-4 -4 ${n} ${n}`, width: 230, height: 230, role: "img", "aria-label": naam, style: "background:#fff;border-radius:8px;max-width:100%", "shape-rendering": "crispEdges" })) s.setAttribute(a, v);
     p.setAttribute("d", pad); p.setAttribute("fill", "#000"); s.append(p); return s;
   };
@@ -94,30 +94,30 @@
     const nieuw = JSON.stringify(x);
     if (nieuw === vorige) return;
     vorige = nieuw;
-    const a = x.adressen?.[0], knop = (naam, aan, klas) => node("button", { type: "button", class: klas, onclick: () => zet(aan) }, naam);
+    const a = x.veilig || x.adressen?.[0], knop = (naam, aan, klas) => node("button", { type: "button", class: klas, onclick: () => zet({ aan }) }, naam);
     vak.replaceChildren(...[node("h2", {}, "Team op je telefoon"),
       node("p", {}, node("span", { class: "merk " + (a ? "goed" : "let") }, a ? "● AAN" : x.aan ? "● WACHT" : "● UIT"), a ? "Scan de code met de camera van je telefoon." : x.aan ? "Tailscale draait nog niet op deze computer." : "Je tactiek, saldo, trades en meldingen op je telefoon. Alleen kijken."),
       x.fout ? node("p", { class: "fout" }, x.fout) : null,
       a ? plaatje(a.qr, "QR-code voor je telefoon") : null,
       a ? node("p", { class: "small" }, "Zet de pagina daarna op je beginscherm. Op iPhone via Delen, op Android via het menu met de puntjes. Deel deze code met niemand: wie hem heeft en in jouw Tailscale zit, kan meekijken.") : null,
+      a && !x.veilig ? node("div", {}, node("h3", {}, "Melding bij elke trade"), node("p", { class: "small" }, "Je telefoon staat meldingen alleen toe via een beveiligd adres. Tailscale maakt dat voor je. Daarna scan je een nieuwe code. De naam van deze computer bij Tailscale komt dan in een openbare lijst van beveiligde adressen; openen kan nog steeds alleen jij."),
+        x.hulp ? node("p", { class: "let" }, x.hulp.fout, " ", x.hulp.link ? node("a", { href: x.hulp.link, target: "_blank", rel: "noopener noreferrer" }, "Open Tailscale") : "") : null, node("button", { type: "button", class: "primary", onclick: () => zet({ meldingen: true }) }, "Meldingen mogelijk maken")) : null,
+      a && x.veilig ? node("p", {}, x.telefoons ? "Meldingen bij elke trade gaan naar " + x.telefoons + (x.telefoons === 1 ? " telefoon." : " telefoons.") : "Dit is de code voor de pagina met meldingen. Scan hem, zet de pagina op je beginscherm, open hem daar en tik op Meldingen aanzetten. De eerste keer kan openen een halve minuut duren.") : null,
       x.aan && x.muur === false ? node("p", { class: "let" }, "De firewall van Windows kon niet worden aangepast. Opent de pagina niet op je telefoon? Zet de telefoon hier uit, sluit het zwarte venster, start START-VPS.cmd met rechtsklik > Als administrator uitvoeren en zet hem weer aan.") : null,
       !a ? node("ol", { class: "small" }, ...["Installeer Tailscale op deze computer (tailscale.com/download) en log in.", "Installeer Tailscale op je telefoon en log in met hetzelfde account.", x.aan ? "Wacht een halve minuut. De code verschijnt hier vanzelf." : "Klik hieronder op Telefoon aanzetten en scan de code."].map(t => node("li", {}, t))) : null,
       node("div", { class: "rij" }, x.aan ? knop("Telefoon uitzetten", false, "secondary") : knop("Telefoon aanzetten", true, "primary")),
-      x.aan ? node("p", { class: "small" }, "Uitzetten maakt de code ongeldig. Zet je hem weer aan, dan scan je een nieuwe.") : null,
-      node("details", {}, node("summary", {}, "Melding bij elke trade"), node("p", { class: "small" }, "Die stuurt MetaTrader zelf naar de MetaTrader 5-app op je telefoon."),
-        node("ol", { class: "small" }, ...["Installeer de app MetaTrader 5 op je telefoon en sta meldingen toe.", "Zoek in de app bij Messages (iPhone: Settings > Messages) je MetaQuotes ID.", "Open hier in MetaTrader Tools > Options > Notifications. Zet Enable Push Notifications aan en vul je MetaQuotes ID in.", "Zet Notifications from the local terminal aan, klik op Test en daarna op OK."].map(t => node("li", {}, t))),
-        node("p", { class: "small" }, "Waarom een trade is gemaakt, lees je daarna op je telefoonpagina."))].filter(Boolean));
+      x.aan ? node("p", { class: "small" }, "Uitzetten maakt de code ongeldig. Zet je hem weer aan, dan scan je een nieuwe.") : null].filter(Boolean));
   }
   const mis = e => teken({ aan: false, adressen: [], fout: "Geen contact met het kantoor: " + e.message });
   async function ververs() {
     if (!vak || bezig || view.page !== "hulp") return;
     if (!tvwLocal) return teken({ aan: false, adressen: [], fout: "Dit werkt in het kantoor op je pc of VPS." });
-    try { const x = await tvwBridge("telefoon"); if (!bezig) teken(x); } catch (e) { mis(e); }
+    try { const x = await tvwBridge("telefoon"); if (!bezig) teken({ ...x, hulp: x.veilig || !x.aan ? null : hulp }); } catch (e) { mis(e); }
   }
-  async function zet(aan) {
+  async function zet(o) {
     if (bezig) return;
     bezig = true;
-    try { teken(await tvwBridge("telefoon-zet", { aan })); toast(aan ? "De telefoonpagina staat aan." : "De telefoonpagina staat uit."); } catch (e) { toast(e.message); }
+    try { const x = await tvwBridge("telefoon-zet", o, { signal: AbortSignal.timeout(75000) }); hulp = x.hulp || null; teken(x); toast(o.meldingen ? x.veilig ? "Scan nu de nieuwe code." : "Er is nog een stap nodig." : o.aan ? "De telefoonpagina staat aan." : "De telefoonpagina staat uit."); } catch (e) { toast(e.message); }
     bezig = false;
   }
   window.tvwTelefoon = { toon(plek) { vak = plek; ververs(); }, verslag, waarom };

@@ -1,9 +1,11 @@
 'use strict';
-// V27.55: Team van Wijk op je telefoon. Een aparte pagina die alleen laat zien, nooit bedient: elke vraag anders dan GET wordt geweigerd
+// V27.55: Team van Wijk op je telefoon. Een aparte pagina die alleen laat zien, nooit bedient: elke vraag anders dan GET wordt geweigerd,
+// behalve /melding (V27.57): daarmee zet een telefoon met de sleutel zijn eigen meldingen aan of uit (melding.cjs).
 // en er is geen weg naar orders, sessies of instellingen. Alleen bereikbaar via Tailscale en met de sleutel uit de QR-code. Staat uit tot je hem aanzet bij Controle.
 const fs=require('node:fs'), path=require('node:path'), {execFile}=require('node:child_process');
-const POORT=+process.env.TVW_TELEFOONPOORT||18773, MIN=6e4, map='kantoor-hulp', REGEL='Team van Wijk telefoon';
-const PAGINA={'/':['telefoon.html','text/html'],'/telefoon-pagina.js':['telefoon-pagina.js','text/javascript'],'/icon.svg':['icon.svg','image/svg+xml']};
+const meldingdeel=require('./melding.cjs');
+const POORT=+process.env.TVW_TELEFOONPOORT||18773, MIN=6e4, map='kantoor-hulp', LOKAAL=+process.env.TVW_TELEFOONLOKAAL||18774, REGEL='Team van Wijk telefoon';
+const PAGINA={'/':['telefoon.html','text/html'],'/telefoon-pagina.js':['telefoon-pagina.js','text/javascript'],'/telefoon-sw.js':['telefoon-sw.js','text/javascript'],'/icon.svg':['icon.svg','image/svg+xml']};
 const KOP={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store',
   'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"};
 
@@ -26,6 +28,12 @@ function waaromTrade(x){
 }
 const DICHT={'Stop-loss':'De stop is geraakt.','Take-profit':'Het doel is geraakt.','Stop-out':'De broker sloot de trade omdat er te weinig geld vrij was.','Via kantoor':'Het kantoor sloot de trade.',EA:'De robot sloot de trade.',Handmatig:'Zelf met de hand gesloten.'};
 const waaromDicht=x=>!x.exitReason?'':(Object.hasOwn(DICHT,x.exitReason)?DICHT[x.exitReason]:'Gesloten via '+tekst(x.exitReason,40)+'.')+(x.exitReason==='Stop-loss'&&x.pnl>0?' Die was al opgeschoven, dus met winst.':'');
+// De tekst van een melding op het beginscherm van je telefoon.
+function omschrijf(x,dicht,valuta){
+  const nl=n=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n),markt=/^XAU/.test(x.market)?'Goud':/^BTC/.test(x.market)?'Bitcoin':x.market,kop=markt+(x.side==='LONG'?' koop':' verkoop')+' · '+nl(x.volume)+' lot',w=waaromTrade(x).waarom;
+  return dicht?{titel:'Trade gesloten: '+(x.pnl>0?'+':'')+nl(x.pnl)+' '+valuta,tekst:tekst(kop+' op '+nl(x.exit)+'. '+waaromDicht(x),400).trim(),merk:'dicht'+x.id}:
+    {titel:'Nieuwe trade: '+kop,tekst:tekst('In op '+nl(x.entry)+(x.sl>0?', stop '+nl(x.sl):', geen stop')+'. '+w,400),merk:'open'+x.id};
+}
 function netjes(o){
   return {tactiek:tekst(o?.tactiek,60),fase:tekst(o?.fase,60),uitleg:tekst(o?.uitleg,600),signalen:o?.signalen===true,waarom:redenen(o?.waarom),
     regels:rij(o?.regels,20).map(r=>[tekst(r?.[0],60),tekst(r?.[1],200)]).filter(r=>r[0]&&r[1]),
@@ -54,9 +62,11 @@ function firewall(aan,doe=execFile){
   return vraag(['delete','rule','name='+REGEL]).then(()=>!aan||vraag(['add','rule','name='+REGEL,'dir=in','action=allow','protocol=TCP','localport='+POORT,'remoteip=100.64.0.0/10']));
 }
 
-module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,windows=process.platform==='win32',netsh}){
+module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,windows=process.platform==='win32',netsh,haal,tailscale}){
   // in de zip staat Koers in Programma\koers, in GitHub naast de map van het kantoor
   const deel=['koers','../../forex-geheugen/Programma'].map(p=>path.join(__dirname,p,'telefoon.cjs')).find(f=>fs.existsSync(f));
+  const bewaar=(naam,x)=>writeAtomic(map,naam,JSON.stringify(x)),lees=async naam=>{const r=await optionalRead(map,naam);try{return r?JSON.parse(r):null;}catch{return null;}};
+  const melding=meldingdeel({portfolio,bewaar,lees,omschrijf,poort:LOKAAL,haal});
   let verslag=null,muur=true;
   function meld(o){verslag={...netjes(o),at:Date.now()};return {ok:true};}
 
@@ -75,12 +85,18 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
       geld:p?{valuta:p.currency,saldo:p.balance,vermogen:p.equity,vandaag:t.connected&&Number.isFinite(t.dayPnl)?t.dayPnl:null,at:p.at,vers:p.live}:null,
       open:(p?.positions||[]).slice(0,40).map(x=>({...trade(x),van:x.opened,instap:x.entry,koers:x.price,stop:x.sl,winst:x.pnl+(+x.swap||0),...waaromTrade(x)})),
       dicht:(p?.closed||[]).slice(0,10).map(x=>({...trade(x),tot:x.closed,winst:x.pnl,...waaromTrade(x),sluit:waaromDicht(x)})),
-      team:verslag};
+      melding:melding.publiek(),team:verslag};
   }
   async function bedien(req,res,{host,mag}){
     const stuur=(code,type,data)=>{res.writeHead(code,{...KOP,'Content-Type':type+(type.startsWith('image')?'':'; charset=utf-8')});res.end(data);};
     try{
       if(req.headers.host!==host)return stuur(403,'text/plain','Gebruik http://'+host);
+      if(req.method==='POST'&&req.url==='/melding'){
+        if(!mag(req))return stuur(401,'text/plain','Scan de QR-code in het kantoor opnieuw.');
+        if(!/^application\/json\b/.test(req.headers['content-type']||'')||![undefined,'https://'+host,'http://'+host].includes(req.headers.origin))return stuur(403,'text/plain','Niet toegestaan.');
+        let t='';for await(const d of req){t+=d;if(t.length>4096)return stuur(413,'text/plain','Te lang.');}
+        try{return stuur(200,'application/json',JSON.stringify(await melding.vraag(JSON.parse(t))));}catch(e){return stuur(400,'text/plain',e instanceof SyntaxError?'Ongeldige vraag.':e.message);}
+      }
       if(req.method!=='GET')return stuur(405,'text/plain','Alleen kijken.');
       const route=new URL(req.url,'http://'+host).pathname,f=Object.hasOwn(PAGINA,route)&&PAGINA[route];
       if(f)return stuur(200,f[1],await fs.promises.readFile(path.join(__dirname,f[0])));
@@ -89,21 +105,24 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
       stuur(404,'text/plain','Onbekende pagina.');
     }catch(e){if(!res.headersSent)stuur(500,'text/plain','Er ging iets mis.');else res.end();console.error('Telefoon: '+e.message);}
   }
-  const lijn=deel&&require(deel)({bedien,poort:POORT,alleen:'tailscale',
-    bewaar:(naam,x)=>writeAtomic(map,naam,JSON.stringify(x)),
-    lees:async naam=>{const r=await optionalRead(map,naam);try{return r?JSON.parse(r):null;}catch{return null;}}});
+  const lijn=deel&&require(deel)({bedien,poort:POORT,alleen:'tailscale',lokaal:{poort:LOKAAL,host:melding.host},bewaar,lees});
   const weg={aan:false,adressen:[],fout:'Het onderdeel Koers ontbreekt. Pak de hele zip uit in een nieuwe map.'};
-  const klaar=async()=>({...await lijn.stand(),muur});
+  const klaar=async()=>({...await lijn.stand(),muur,telefoons:melding.aantal()});
   return {
     meld,oordeel,
-    begin:()=>lijn?lijn.start().then(a=>{if(a.length)console.log('Je telefoon kan het team volgen via '+a.join(' en ')+'.');}).catch(e=>console.error('Telefoon: '+e.message)):null,
+    begin:()=>lijn?melding.begin().then(()=>lijn.start()).then(a=>{if(a.length)console.log('Je telefoon kan het team volgen via '+a.join(' en ')+'.');}).catch(e=>console.error('Telefoon: '+e.message)):null,
     stand:async()=>lijn?klaar():weg,
     async zet(o){
+      if(o?.meldingen===true){
+        if(!lijn||!(await lijn.stand()).aan)throw Error('Zet eerst de telefoon aan.');
+        const r=await melding.maakVeilig(tailscale);return {...await klaar(),hulp:r.host?null:{fout:r.fout,link:r.link||''}};
+      }
       if(typeof o?.aan!=='boolean')throw Error('Kies aan of uit.');
       if(!lijn)throw Error(weg.fout);
       if(windows)muur=await firewall(o.aan,netsh);
+      if(!o.aan)await melding.leeg(tailscale);
       await lijn.zet(o.aan);return klaar();
     }
   };
 };
-Object.assign(module.exports,{netjes,waaromTrade,waaromDicht,oordeel,firewall,POORT});
+Object.assign(module.exports,{netjes,waaromTrade,waaromDicht,omschrijf,oordeel,firewall,POORT});

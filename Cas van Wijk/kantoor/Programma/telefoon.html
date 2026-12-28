@@ -34,6 +34,10 @@ li{padding:10px 0;border-top:1px solid var(--lijn)}
 li:first-child{border-top:0;padding-top:0}li:last-child{padding-bottom:0}
 .regel{display:flex;justify-content:space-between;gap:12px}
 .regel b{white-space:nowrap}
+.knoppen{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:1px solid var(--lijn);border-radius:10px;background:var(--bg);color:var(--tekst);cursor:pointer}
+#aan{background:#17704a;border-color:#17704a;color:#fff}
+button:disabled{opacity:.6}
 li p{margin-top:4px}
 details{margin-top:6px}
 summary{color:var(--zacht);font-size:.875rem;padding:8px 0;cursor:pointer}
@@ -46,6 +50,7 @@ details p{color:var(--zacht);font-size:.875rem}
 <body>
 <main>
 <header><h1>Team van Wijk</h1><small id="tijd"></small></header>
+<section id="melding" hidden><h2>Melding bij elke trade</h2><p></p><div class="knoppen"><button id="aan">Meldingen aanzetten</button><button id="proef">Stuur een proef</button><button id="uit">Uitzetten</button></div></section>
 <section id="licht" role="status"><strong>Laden…</strong><p></p></section>
 <div id="inhoud" hidden style="display:grid;gap:14px">
 <section id="geld"><small>Vermogen</small><div id="vermogen"></div><dl></dl></section>
