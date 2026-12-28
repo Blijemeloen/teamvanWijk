@@ -1,6 +1,52 @@
-﻿TEAM VAN WIJK V27.54   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+﻿TEAM VAN WIJK V27.55   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
 
-NIEUW · V27.54: KLAAR VOOR DE VPS (EA 2.23 BLIJFT)
+NIEUW · V27.55: TEAM OP JE TELEFOON EN ALTIJD 24/7 (EA 2.23 BLIJFT)
+Alle tactieken handelen precies zoals in V27.54.
+1. TEAM OP JE TELEFOON. Je ziet of alles werkt, je tactiek en fase, je saldo,
+   hoe ver het doel is, je trades met winst of verlies en de laatste meldingen.
+   Hij ververst elke 10 seconden. Je kunt er alleen kijken: handelen, stoppen
+   en instellen kan niet. Je rekeningnummer staat er niet op.
+2. CHALLENGE HALEN EN FUNDED HOUDEN LOPEN ALTIJD 24/7 DOOR tot jij op Stop
+   sessie klikt. Je kunt dat niet meer per ongeluk uitzetten. Is de fase
+   gehaald of de rekening verloren, dan opent hij niets meer.
+   Een rekening met ECHT GELD (niet FTMO) blijft hooguit 24 uur per keer
+   lopen. Deze twee tactieken starten daar niet.
+3. CONTROLE zegt op een VPS of Windows na een herstart vanzelf inlogt.
+4. KOERS IS TERUG. In de zip van V27.54 ontbrak dat onderdeel per ongeluk. Het
+   handelen had daar geen last van.
+
+BIJWERKEN OP JE VPS (je sessie, instellingen en trades blijven bewaard)
+  1. Pak de nieuwe zip uit in een nieuwe map.
+  2. Sluit het zwarte venster van het oude kantoor en daarna het
+     kantoorvenster. Open trades houden hun stop bij de broker.
+  3. Dubbelklik in de nieuwe map op START-VPS.cmd. De sessie gaat vanzelf
+     verder. Kijk bij Overzicht > Live of er "Actief, 24/7" staat.
+
+ZO ZET JE HET OP JE TELEFOON (een keer)
+  1. Installeer op de VPS Tailscale van tailscale.com/download en log in.
+     Het is gratis voor eigen gebruik.
+  2. Klik rechtsonder op het Tailscale-icoon > Preferences en zet Run
+     unattended aan. Dan blijft het ook na een herstart verbonden.
+  3. Installeer Tailscale op je telefoon, log in met HETZELFDE account en zet
+     hem aan.
+  4. In het kantoor: Controle > Team op je telefoon > Telefoon aanzetten.
+  5. Scan de QR-code met de camera en zet de pagina op je beginscherm.
+De pagina is alleen te openen via jouw Tailscale en met de code. Hij staat niet
+open op het internet; zet dus ook geen poort open bij STRATO. Deel de QR-code
+met niemand. Telefoon kwijt? Klik op Telefoon uitzetten: de code werkt dan niet
+meer. Tailscale vraagt na een half jaar opnieuw om in te loggen. Zet je bij
+login.tailscale.com > Machines bij de VPS op Disable key expiry, dan niet.
+
+AUTOMATISCH INLOGGEN (hoeft niet, wel nodig voor echt 24/7)
+Start Windows op de VPS opnieuw op, dan staat het kantoor stil tot jij inlogt.
+Met Autologon van Microsoft (zoek op "Sysinternals Autologon") logt Windows
+zelf in en start het kantoor vanzelf. Vul je wachtwoord alleen in dat programma
+in. Nadeel: je wachtwoord staat dan versleuteld op de VPS, en wie daar
+beheerder is, kan het lezen. Zet er dus geen andere mensen op.
+NIET GETEST: Tailscale, de firewall van Windows en Autologon op een echte VPS.
+De telefoonpagina zelf is op Linux met een echte browser getest.
+
+V27.54: KLAAR VOOR DE VPS
 1. CHALLENGE HALEN HOUDT ZICH AAN DE INSTAPREGEL VAN FTMO. In de laatste twee
    uur voordat goud sluit komt er geen nieuwe goudtrade: vrijdag vanaf 20.50
    uur, en ook voor feestdagen. Rond groot nieuws deed het kantoor dat al niet;
@@ -48,9 +94,8 @@ WAT START-VPS DOET
   Log daarom elke dag even in en kijk bij Controle > Computer.
 * 4 GB geheugen is krap: een MetaTrader, zo min mogelijk grafieken en geen
   backtests op de VPS.
-NIET GETEST: een echte Windows-VPS. Het venster, de snelheid en het opnieuw
-openen zijn op Linux getest, START-VPS.cmd zelf nog niet. Kijk het eerste uur
-mee, sluit dan het bureaublad en kijk na een uur bij Controle > Stilstand.
+Draait sinds 28 december 2026 op een VPS van STRATO. Hoe het dagen achter
+elkaar gaat, moet nog blijken: kijk bij Controle > Stilstand.
 
 NIEUW · V27.53: TWEE KNOPPEN, CHALLENGE HALEN EN FUNDED HOUDEN (EA 2.23 BLIJFT)
 (geldt voor het kantoor boven alle oudere secties hieronder)

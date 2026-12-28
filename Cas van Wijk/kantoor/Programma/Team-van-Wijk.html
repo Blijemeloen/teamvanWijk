@@ -12008,7 +12008,8 @@ async function tvwStartLive(signalsOnly=false, liveConfirmed=false, reviewedBind
     if(snel||plus||hoofd)begin=await tvwSnel.start(t,haal?"halen":houd?"funded":plus?"plus":"snel");
   }
   // Doorlopen kan alleen op een demo- of challenge-rekening. Met echt geld bevestig je elke 24 uur zelf.
-  cfg.doorlopend=!!cfg.doorlopend&&cfg.auto&&!cfg.pick&&t.demo;
+  // V27.55: Challenge halen en Funded houden lopen altijd 24/7 door.
+  cfg.doorlopend=(!!cfg.doorlopend||!!hoofd)&&cfg.auto&&!cfg.pick&&t.demo;
   const session={id:crypto.randomUUID().replaceAll("-",""),config:cfg,active:true,account:t?.account||null,server:t?.accountServer||"",broker:t?.broker||"",binding:t?.binding||null,end:Date.now()+cfg.hours*3600000,rounds:0,signals:0,log:[],orders:[],lastOrder:0};
   if(cfg.auto)await tvwRegister(session,t);
   await tvwTakeSlot();
@@ -12066,10 +12067,12 @@ function tvwLivePanel() {
   const reviewedBinding=tvwTerminal?.ready?tvwTerminal.binding:null;
   const cfg=tvwLive.config, session=tvwLive.session, active=!!session?.active||!!session?.wacht||tvwElders;
   const saveConfig=(key,value)=>{cfg[key]=value;tvwDoc("live",tvwLive);};
-  const num=(key,label,min,max,step=1)=>field(label,node("input",{type:"number",min,max,step,value:cfg[key],disabled:active||!!cfg.pick&&key==="open"||key==="hours"&&cfg.doorlopend&&cfg.auto&&!cfg.pick&&tvwTerminal?.demo!==false,onchange:e=>{
+  const num=(key,label,min,max,step=1)=>field(label,node("input",{type:"number",min,max,step,value:cfg[key],disabled:active||!!cfg.pick&&key==="open"||key==="hours"&&(cfg.doorlopend||altijd)&&cfg.auto&&!cfg.pick&&tvwTerminal?.demo!==false,onchange:e=>{
     const parsed=Math.min(max,Math.max(min,+e.target.value||min));e.target.value=parsed;saveConfig(key,parsed);
   }}));
-  const choose=(key,label)=>node("label",{class:"check"},node("input",{type:"checkbox",checked:cfg[key],disabled:active||!!cfg.pick?.example&&key==="auto"||!!cfg.pick&&key==="doorlopend",onchange:e=>{saveConfig(key,e.target.checked);if(key!=="repeat")tvwRefresh("live");}}),label);
+  // Challenge halen en Funded houden lopen altijd door. Met echt geld starten ze niet, dus daar verandert niets.
+  const altijd=cfg.auto&&!cfg.pick&&cfg.strategies.length===1&&(tvwIsHaal(cfg.strategies[0])||tvwIsHoud(cfg.strategies[0]));
+  const choose=(key,label)=>node("label",{class:"check"},node("input",{type:"checkbox",checked:cfg[key]||key==="doorlopend"&&altijd,disabled:active||!!cfg.pick?.example&&key==="auto"||!!cfg.pick&&key==="doorlopend"||key==="doorlopend"&&altijd,onchange:e=>{saveConfig(key,e.target.checked);if(key!=="repeat")tvwRefresh("live");}}),label);
   const picks=(key,values,label=m=>m)=>node("div",{class:"tvw-grid"},...values.map(m=>node("label",{class:"check"},
     node("input",{type:"checkbox",checked:cfg[key].includes(m),disabled:active||!!cfg.pick,onchange:e=>saveConfig(key,e.target.checked?[...cfg[key],m]:cfg[key].filter(x=>x!==m))}),label(m))));
   const confirm=node("input",{type:"checkbox"});
@@ -12105,10 +12108,10 @@ function tvwLivePanel() {
     !active&&node("strong",{},tvwLocal?"2. Start":"Start"),
     !active&&!demo&&node("label",{class:"check"},confirm,"Toestemming voor automatische orders op een live-account"),
     !active&&tvwButton("Start sessie",()=>tvwStartLive(false,confirm.checked,reviewedBinding),"primary live-start"),
-    !active&&node("p",{class:"small"},cfg.auto?"Plaatst automatisch orders"+(cfg.doorlopend&&!cfg.pick&&tvwTerminal?.demo!==false?" en loopt door tot jij stopt. Laat je pc en MT5 aan.":" en stopt na "+tvwNumber(cfg.hours,cfg.hours%1?2:0)+" uur."):"Automatisch traden staat uit: je krijgt alleen signalen."),
+    !active&&node("p",{class:"small"},cfg.auto?"Plaatst automatisch orders"+((cfg.doorlopend||altijd)&&!cfg.pick&&tvwTerminal?.demo!==false?" en loopt 24/7 door tot jij stopt. Laat je pc of VPS en MT5 aan.":" en stopt na "+tvwNumber(cfg.hours,cfg.hours%1?2:0)+" uur."):"Automatisch traden staat uit: je krijgt alleen signalen."),
     !active&&window.tvwSnel?.tegel(),
     !active&&!tvwTerminal?.ready&&tvwButton("Opnieuw controleren",async()=>{await tvwReadTerminal();tvwRefresh("live");}),
-    session&&node("section",{class:"tvw-tile"},node("strong",{},(tvwElders?"Loopt in een ander venster":session.wacht?"Wacht op MT5 om verder te gaan":!active?"Gestopt":tvwRolling(session)?"Actief, loopt door tot jij stopt":"Actief tot "+tvwFormat(session.end))+" · max "+session.config.open+" tegelijk, "+session.config.total+(tvwRolling(session)?" per 24 uur":" totaal")),
+    session&&node("section",{class:"tvw-tile"},node("strong",{},(tvwElders?"Loopt in een ander venster":session.wacht?"Wacht op MT5 om verder te gaan":!active?"Gestopt":tvwRolling(session)?"Actief, 24/7: loopt door tot jij stopt":"Actief tot "+tvwFormat(session.end))+" · max "+session.config.open+" tegelijk, "+session.config.total+(tvwRolling(session)?" nieuwe per dag":" totaal")),
       node("p",{},session.rounds+" rondes · "+session.signals+" signalen · "+session.orders.length+" orders"),
       session.orders.length>0&&node("h4",{},"Trades deze sessie"),...session.orders.slice(0,25).map(o=>node("p",{class:"small"},o.market+" · "+(o.state==="queued"?"naar MT5 gestuurd":o.state)+(o.detail?" · "+o.detail:""))),
       session.log[0]&&node("p",{class:"small"},"Laatste melding: "+tvwFormat(session.log[0].at)+" · "+session.log[0].line),
@@ -12131,8 +12134,8 @@ function tvwLivePanel() {
       picks("strategies",[tvwHaalPack,tvwHoudPack,tvwChalPack13,tvwPlusPack,tvwChalPack12,tvwChalPack,tvwFundPack,tvwRustPack,tvwSnelPack,tvwLivePack,...tvwStrategies.filter(x=>!tvwRustParts.includes(x)&&!tvwRondeParts.includes(x))],m=>tvwProvenTactics.includes(m)?"✓ "+m:m)),
     tvwLearnPanel(),
     tvwNewsPanel(),
-    node("div",{class:"tvw-toolbar"},choose("auto","Automatisch traden"),choose("doorlopend","Doorlopend, tot ik stop"),choose("repeat","Meerdere trades per markt")),
-    cfg.doorlopend&&cfg.auto&&!cfg.pick&&node("p",{class:"small"},"Doorlopend: de sessie stopt niet na 24 uur en gaat na herladen of een herstart van MT5 vanzelf verder op dezelfde demo- of challenge-rekening. ‘Max. trades totaal’ en ‘Stop na verliezende trades’ gelden dan per 24 uur. Laat je pc en MT5 dag en nacht aan en zet de slaapstand uit. Op een rekening met echt geld loopt een sessie hooguit 24 uur en start je hem daarna zelf opnieuw."),
+    node("div",{class:"tvw-toolbar"},choose("auto","Automatisch traden"),choose("doorlopend","24/7 door, tot ik stop"),choose("repeat","Meerdere trades per markt")),
+    (cfg.doorlopend||altijd)&&cfg.auto&&!cfg.pick&&node("p",{class:"small"},"24/7: de sessie heeft geen eindtijd en gaat na herladen of een herstart van MT5 vanzelf verder op dezelfde demo- of challenge-rekening. ‘Max. trades totaal’ en ‘Stop na verliezende trades’ gelden dan per 24 uur. Laat je pc en MT5 dag en nacht aan en zet de slaapstand uit. Op een rekening met echt geld loopt een sessie hooguit 24 uur en start je hem daarna zelf opnieuw."),
     !active&&node("div",{class:"tvw-toolbar"},tvwButton("Start alleen met signalen",()=>tvwStartLive(true)),tvwTerminal?.ready&&tvwButton("Opnieuw controleren",async()=>{await tvwReadTerminal();tvwRefresh("live");})))));
 }
 async function tvwBackup() {
@@ -13936,6 +13939,7 @@ if(tvwLocal&&tvwRequestedTab==="verbinding"){
 }
 boot();</script>
 <script src="./hulp.js"></script>
+<script src="./telefoon.js"></script>
 <script src="./orb.js"></script>
 <script src="./orb-onderzoek.js"></script>
 

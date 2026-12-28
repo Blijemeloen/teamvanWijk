@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1a17">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Team van Wijk">
+<title>Team van Wijk</title>
+<link rel="icon" href="/icon.svg">
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f2;--vak:#fff;--tekst:#17211d;--zacht:#5a6762;--lijn:#dde3de;--goed:#17704a;--let:#865400;--fout:#a3242b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a17;--vak:#182622;--tekst:#eef4f0;--zacht:#a1b1aa;--lijn:#2b3b36;--goed:#66cf9d;--let:#e8c176;--fout:#ff9a9d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tekst);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));display:grid;gap:14px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h1{font-size:1.15rem;margin:0}
+h2{font-size:1rem;margin:0 0 8px}
+p{margin:0}
+small,.zacht{color:var(--zacht);font-size:.875rem}
+section{background:var(--vak);border:1px solid var(--lijn);border-radius:12px;padding:16px;min-width:0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#licht strong{display:block;font-size:1.25rem}
+#licht p{margin-top:4px}
+.groen{color:var(--goed)}.oranje{color:var(--let)}.rood{color:var(--fout)}
+#vermogen{font-size:2rem;font-weight:700;line-height:1.15}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0 0}
+dt{color:var(--zacht)}dd{margin:0;text-align:right}
+ul{list-style:none;margin:0;padding:0}
+li{padding:10px 0;border-top:1px solid var(--lijn)}
+li:first-child{border-top:0;padding-top:0}li:last-child{padding-bottom:0}
+.regel{display:flex;justify-content:space-between;gap:12px}
+.regel b{white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Team van Wijk</h1><small id="tijd"></small></header>
+<section id="licht" role="status"><strong>Laden…</strong><p></p></section>
+<div id="inhoud" hidden style="display:grid;gap:14px">
+<section id="geld"><small>Vermogen</small><div id="vermogen"></div><dl></dl></section>
+<section id="team"><h2></h2><p class="zacht"></p><dl></dl></section>
+<section><h2>Open trades</h2><ul id="open"></ul></section>
+<section><h2>Laatst gesloten</h2><ul id="dicht"></ul></section>
+<section><h2>Laatste meldingen</h2><ul id="meldingen"></ul></section>
+</div>
+<p class="zacht">Alleen kijken. Handelen of stoppen doe je in het kantoor zelf.</p>
+</main>
+<script src="/telefoon-pagina.js"></script>
+</body>
+</html>

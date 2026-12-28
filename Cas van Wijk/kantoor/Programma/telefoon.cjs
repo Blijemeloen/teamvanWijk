@@ -1,0 +1,93 @@
+'use strict';
+// V27.55: Team van Wijk op je telefoon. Een aparte pagina die alleen laat zien, nooit bedient: elke vraag anders dan GET wordt geweigerd
+// en er is geen weg naar orders, sessies of instellingen. Alleen bereikbaar via Tailscale en met de sleutel uit de QR-code. Staat uit tot je hem aanzet bij Controle.
+const fs=require('node:fs'), path=require('node:path'), {execFile}=require('node:child_process');
+const POORT=+process.env.TVW_TELEFOONPOORT||18773, MIN=6e4, map='kantoor-hulp', REGEL='Team van Wijk telefoon';
+const PAGINA={'/':['telefoon.html','text/html'],'/telefoon-pagina.js':['telefoon-pagina.js','text/javascript'],'/icon.svg':['icon.svg','image/svg+xml']};
+const KOP={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store',
+  'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"};
+
+// Wat het kantoorvenster over zichzelf vertelt. Alles wordt hier begrensd; de telefoon zet het als gewone tekst neer.
+const tekst=(x,n)=>typeof x==='string'?x.replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,n):'';
+const rij=(x,n)=>Array.isArray(x)?x.slice(0,n):[];
+function netjes(o){
+  return {tactiek:tekst(o?.tactiek,60),fase:tekst(o?.fase,60),uitleg:tekst(o?.uitleg,600),signalen:o?.signalen===true,
+    regels:rij(o?.regels,20).map(r=>[tekst(r?.[0],60),tekst(r?.[1],200)]).filter(r=>r[0]&&r[1]),
+    meldingen:rij(o?.meldingen,15).map(m=>({at:Number.isFinite(m?.at)?m.at:0,tekst:tekst(m?.tekst,300),n:Number.isInteger(m?.n)&&m.n>1?m.n:1})).filter(m=>m.at>0&&m.tekst)};
+}
+
+// Werkt alles? Uit de metingen van de brug zelf, dus ook als het kantoorvenster vastloopt.
+function oordeel({nu,t,s,noodstop,verslag,portfolio}){
+  const fout=[],let_=[],min=x=>Math.round((nu-x)/MIN)+' minuten';
+  const loopt=!!s&&s.end>nu;
+  if(!t.connected)fout.push('MetaTrader geeft geen gegevens. '+(t.reason||''));
+  else if(!t.ready)fout.push(t.reason||'MetaTrader mag nu niet handelen.');
+  if(!loopt)fout.push(verslag?.signalen&&nu-verslag.at<3*MIN?'De sessie geeft alleen signalen en plaatst geen orders.':'Er loopt geen sessie. Er komen geen nieuwe trades en stops schuiven niet op.');
+  else if(nu-s.beat>5*MIN)fout.push('Het team kijkt al '+min(s.beat)+' niet meer naar de markt.');
+  if(noodstop?.aan)fout.push('De noodstop staat aan. Er gaan geen nieuwe orders uit.');
+  if(t.connected&&!portfolio?.live)let_.push('Saldo en trades zijn nu niet vers.');
+  if(loopt&&!s.rolling)let_.push('Deze sessie stopt vanzelf en loopt niet 24/7 door.');
+  const btc=t.quotes?.BTCUSD;
+  if(t.connected&&btc&&nu-btc.time>15*MIN)let_.push('De koers van bitcoin is '+min(btc.time)+' oud.');
+  return {kleur:fout.length?'rood':let_.length?'oranje':'groen',redenen:[...fout,...let_]};
+}
+
+function firewall(aan,doe=execFile){
+  const vraag=x=>new Promise(ok=>doe('netsh',['advfirewall','firewall',...x],{windowsHide:true,timeout:15000},e=>ok(!e)));
+  // Eerst de oude regel weg, anders komt hij er steeds een keer bij. Alleen adressen van Tailscale mogen naar binnen.
+  return vraag(['delete','rule','name='+REGEL]).then(()=>!aan||vraag(['add','rule','name='+REGEL,'dir=in','action=allow','protocol=TCP','localport='+POORT,'remoteip=100.64.0.0/10']));
+}
+
+module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,windows=process.platform==='win32',netsh}){
+  // in de zip staat Koers in Programma\koers, in GitHub naast de map van het kantoor
+  const deel=['koers','../../forex-geheugen/Programma'].map(p=>path.join(__dirname,p,'telefoon.cjs')).find(f=>fs.existsSync(f));
+  let verslag=null,muur=true;
+  function meld(o){verslag={...netjes(o),at:Date.now()};return {ok:true};}
+
+  let memo=null;
+  function stand(){
+    // Meerdere telefoons of een ongeduldige: hoogstens een keer per 2 seconden lezen, zodat de handel er niets van merkt.
+    if(!memo||Date.now()-memo.at>2000){memo={at:Date.now(),p:maak()};memo.p.catch(()=>{memo=null;});}
+    return memo.p;
+  }
+  async function maak(){
+    const [t,p]=await Promise.all([status(false),portfolio().catch(()=>null)]),nu=Date.now(),s=sessie(),noodstop=hulp.stand().noodstop;
+    const stil=hulp.stilstand(nu,1),trade=x=>({markt:x.market,kant:x.side,lots:x.volume,deel:x.strategy||''});
+    return {nu,...oordeel({nu,t,s,noodstop,verslag,portfolio:p}),
+      loopt:!!s&&s.end>nu,altijd:!!s&&s.end>nu&&s.rolling===true,gekeken:s?.beat||0,stil:stil.gemeten?Math.round(stil.uren*60):null,
+      soort:t.connected?(t.demo?'demo of challenge':'echt geld'):'',
+      geld:p?{valuta:p.currency,saldo:p.balance,vermogen:p.equity,vandaag:t.connected&&Number.isFinite(t.dayPnl)?t.dayPnl:null,at:p.at,vers:p.live}:null,
+      open:(p?.positions||[]).slice(0,40).map(x=>({...trade(x),van:x.opened,instap:x.entry,koers:x.price,stop:x.sl,winst:x.pnl+(+x.swap||0)})),
+      dicht:(p?.closed||[]).slice(0,10).map(x=>({...trade(x),tot:x.closed,winst:x.pnl})),
+      team:verslag};
+  }
+  async function bedien(req,res,{host,mag}){
+    const stuur=(code,type,data)=>{res.writeHead(code,{...KOP,'Content-Type':type+(type.startsWith('image')?'':'; charset=utf-8')});res.end(data);};
+    try{
+      if(req.headers.host!==host)return stuur(403,'text/plain','Gebruik http://'+host);
+      if(req.method!=='GET')return stuur(405,'text/plain','Alleen kijken.');
+      const route=new URL(req.url,'http://'+host).pathname,f=Object.hasOwn(PAGINA,route)&&PAGINA[route];
+      if(f)return stuur(200,f[1],await fs.promises.readFile(path.join(__dirname,f[0])));
+      if(!mag(req))return stuur(401,'text/plain','Scan de QR-code in het kantoor opnieuw.');
+      if(route==='/stand')return stuur(200,'application/json',JSON.stringify(await stand()));
+      stuur(404,'text/plain','Onbekende pagina.');
+    }catch(e){if(!res.headersSent)stuur(500,'text/plain','Er ging iets mis.');else res.end();console.error('Telefoon: '+e.message);}
+  }
+  const lijn=deel&&require(deel)({bedien,poort:POORT,alleen:'tailscale',
+    bewaar:(naam,x)=>writeAtomic(map,naam,JSON.stringify(x)),
+    lees:async naam=>{const r=await optionalRead(map,naam);try{return r?JSON.parse(r):null;}catch{return null;}}});
+  const weg={aan:false,adressen:[],fout:'Het onderdeel Koers ontbreekt. Pak de hele zip uit in een nieuwe map.'};
+  const klaar=async()=>({...await lijn.stand(),muur});
+  return {
+    meld,oordeel,
+    begin:()=>lijn?lijn.start().then(a=>{if(a.length)console.log('Je telefoon kan het team volgen via '+a.join(' en ')+'.');}).catch(e=>console.error('Telefoon: '+e.message)):null,
+    stand:async()=>lijn?klaar():weg,
+    async zet(o){
+      if(typeof o?.aan!=='boolean')throw Error('Kies aan of uit.');
+      if(!lijn)throw Error(weg.fout);
+      if(windows)muur=await firewall(o.aan,netsh);
+      await lijn.zet(o.aan);return klaar();
+    }
+  };
+};
+Object.assign(module.exports,{netjes,oordeel,firewall,POORT});

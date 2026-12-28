@@ -8,7 +8,7 @@ const DAG=864e5, UUR=36e5, map='kantoor-hulp';
 const amsterdam=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'});
 const dag=t=>amsterdam.format(t);
 
-module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agendaStand,longGold,longBtc,koers,eva,orb,sessie,annuleer}){
+module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agendaStand,longGold,longBtc,koers,eva,orb,sessie,annuleer,inloggen}){
   // Een onleesbaar bestand telt als aan: bij twijfel geen nieuwe orders.
   let stop={aan:false};
   try{
@@ -124,6 +124,11 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
       zet('Computer',krap||vol?'let':'goed',gb(vrij)+' geheugen vrij van '+gb(os.totalmem())+', '+gb(schijf)+' schijf vrij. Aan sinds '+new Date(op).toLocaleString('nl-NL',{timeZone:'Europe/Amsterdam',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.',
         krap?'Sluit andere programma\'s en grafieken die je niet gebruikt.':vol?'Maak ruimte op de schijf. Als die vol is, kan het kantoor niets bewaren.':'');
     });
+    // Alleen op een VPS: komt het kantoor na een herstart van Windows vanzelf terug? null = niet te meten.
+    if(inloggen)await probeer('Na een herstart',async()=>{
+      const x=await inloggen();
+      if(x!==null)zet('Na een herstart',x?'goed':'let',x?'Windows logt vanzelf in. Daarna start het kantoor.':'Start Windows opnieuw op, dan staat alles stil tot jij inlogt.',x?'':'Voor echt 24/7: zie AUTOMATISCH INLOGGEN in LEESMIJ.txt.');
+    });
     zet('Noodstop',stop.aan?'let':'goed',stop.aan?'Staat aan. Er gaan geen nieuwe orders uit.':'Staat uit.',stop.aan?'Zet hem bovenaan uit als je weer wilt handelen.':'');
     if(!t.connected&&!t.binding)zet('MetaTrader 5','fout',t.reason||'Geen gegevens van MT5.','Open MetaTrader, zet TeamVanWijk op een grafiek met AlleenMeekijken op false en kijk bij Experts.');
     else{
@@ -158,7 +163,7 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
     await probeer('Live sessie',async()=>{
       const s=sessie(),aan=s&&s.end>nu;
       if(aan&&nu-s.beat>6e5)zet('Live sessie','fout','De sessie geeft sinds '+moment(s.beat)+' geen teken meer.','Laat het kantoor open staan in je browser en zet de slaapstand van je pc uit.');
-      else zet('Live sessie',aan?'goed':'let',aan?s.rolling?'Loopt door tot jij stopt.':'Loopt tot '+moment(s.end)+'.':'Er loopt geen automatische sessie. Er komen geen nieuwe trades en het kantoor schuift geen stops op.',aan?'':'Start hem bij Overzicht > Live.');
+      else zet('Live sessie',aan?'goed':'let',aan?s.rolling?'Loopt 24/7 door tot jij stopt.':'Loopt tot '+moment(s.end)+'.':'Er loopt geen automatische sessie. Er komen geen nieuwe trades en het kantoor schuift geen stops op.',aan?'':'Start hem bij Overzicht > Live.');
     });
     await probeer('Stilstand',async()=>{
       const {gemeten,uren,langst}=stilstand(nu);

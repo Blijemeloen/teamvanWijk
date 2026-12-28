@@ -247,12 +247,12 @@
   function pagina() {
     clearTimeout(klok);
     if (!delen.vak) {
-      for (const k of ["meter", "stop", "agenda", "controle"]) delen[k] = node("section", { class: "panel" + (["meter", "controle"].includes(k) ? " breed" : ""), "data-deel": k });
-      delen.vak = node("div", { class: "hulp" }, delen.meter, delen.stop, delen.agenda, delen.controle);
+      for (const k of ["meter", "stop", "telefoon", "agenda", "controle"]) delen[k] = node("section", { class: "panel" + (["meter", "controle"].includes(k) ? " breed" : ""), "data-deel": k });
+      delen.vak = node("div", { class: "hulp" }, delen.meter, delen.stop, delen.telefoon, delen.agenda, delen.controle);
       controleDeel(null);
     }
     if (delen.vak.parentNode !== id("fullview")) id("fullview").replaceChildren(delen.vak);
-    stopDeel(); vernieuw(true);
+    stopDeel(); window.tvwTelefoon?.toon(delen.telefoon); vernieuw(true);
   }
   function vernieuw(eerste) {
     clearTimeout(klok);

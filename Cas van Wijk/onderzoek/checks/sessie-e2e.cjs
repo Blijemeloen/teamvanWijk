@@ -77,13 +77,13 @@ const tot=async(f,wat,s=30)=>{for(let i=0;i<s*4;i++){const x=await f();if(x)retu
  if(DEEL==='sessie'){
   const p=await open();await fonds(p);await begin(p);await foto(p,'1-live');let l=await live(p);
   A.deepEqual([l.cfg.interval,l.cfg.open,l.cfg.markets.join(),l.cfg.doorlopend,l.s.rol],[60,10,'XAU/USD,BTC/USD',true,true]);A.ok(l.s.over>23.9);const id=l.s.id;ok('knop zet alles goed en de sessie loopt door');
-  A.match(await p.innerText('.tvw-board'),/Actief, loopt door tot jij stopt/);
+  A.match(await p.innerText('.tvw-board'),/Actief, 24\/7: loopt door tot jij stopt/);
   await tot(()=>orders().length>0,'order van het Azië-signaal');ok('order verstuurd: '+orders()[0].split(' ORDER ')[1].slice(0,0)+orders()[0].match(/lots=.*/)[0]);
   await snel(p);await tot(async()=>(await live(p)).s.rondes>4,'rondes');const voor=orders().length;
   await p.reload();await logt(p,/De sessie loopt weer/,15);l=await live(p);A.equal(l.s.id,id);A.ok(l.s.active);A.equal(l.s.orders.length,1);await W(2500);A.equal(orders().length,voor);ok('na herladen loopt dezelfde sessie door, zonder dubbele order');
   // zonder doorlopend: zoals vroeger
-  await paneel(p);await p.click('button:has-text("Stop sessie")');await tot(async()=>!(await live(p)).s.active,'gestopt');await p.click('.meerlive>summary');await p.click('label:has-text("Doorlopend, tot ik stop") input');await W(300);await p.click('button:has-text("Start sessie")');await tot(async()=>(await live(p)).s?.active,'nieuwe sessie');A.equal((await live(p)).s.rol,false);
-  await p.reload();await W(4500);l=await live(p);A.equal(l.s.active,false);A.ok(l.log.some(x=>/Start een nieuwe sessie/.test(x)));ok('zonder Doorlopend stopt de sessie na herladen, zoals eerst');
+  await paneel(p);await p.click('button:has-text("Stop sessie")');await tot(async()=>!(await live(p)).s.active,'gestopt');await p.click('.meerlive>summary');await p.click('label:has-text("24/7 door, tot ik stop") input');await W(300);await p.click('button:has-text("Start sessie")');await tot(async()=>(await live(p)).s?.active,'nieuwe sessie');A.equal((await live(p)).s.rol,false);
+  await p.reload();await W(4500);l=await live(p);A.equal(l.s.active,false);A.ok(l.log.some(x=>/Start een nieuwe sessie/.test(x)));ok('zonder 24/7 stopt de sessie na herladen, zoals eerst');
  }
 
  if(DEEL==='vensters'){
@@ -128,7 +128,7 @@ const tot=async(f,wat,s=30)=>{for(let i=0;i<s*4;i++){const x=await f();if(x)retu
   await W(1500);const c=await rij(p);console.log(c.join('\n'));await foto(p,'3-controle');
   A.ok(c.some(x=>/Let op Nieuwsagenda Vernieuwen lukt nu niet .*gebruikt de lijst van/.test(x)));ok('agenda: bij een storing telt de laatste goede lijst van deze week');
   A.ok(c.some(x=>/Let op Stilstand .* 8 uur stil/.test(x)));ok('controle laat zien dat de sessie 8 uur stilstond');
-  A.ok(c.some(x=>/Goed Live sessie Loopt door tot jij stopt/.test(x))&&c.some(x=>/Goed Leren van trades/.test(x))&&c.some(x=>/Goed Kleinste lot Goud/.test(x))&&!c.some(x=>/Grootste lot/.test(x)));
+  A.ok(c.some(x=>/Goed Live sessie Loopt 24\/7 door tot jij stopt/.test(x))&&c.some(x=>/Goed Leren van trades/.test(x))&&c.some(x=>/Goed Kleinste lot Goud/.test(x))&&!c.some(x=>/Grootste lot/.test(x)));
   stuur({equity:400000});await tot(()=>p.evaluate(()=>tvwReadTerminal().then(t=>t.equity===400000)),'grote rekening',10);const g=await rij(p);
   A.ok(g.some(x=>/Let op Grootste lot De Azië-trade wil op deze rekening tot \d+,\d lot/.test(x))&&g.some(x=>/Let op Startsaldo en MT5 .*100\.000, maar MT5 heeft nu 400\.000/.test(x)));ok('controle: te lage lotgrens en verkeerd startsaldo vallen op');stuur({});
   // lijst van vorige week telt niet
