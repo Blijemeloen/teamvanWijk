@@ -221,3 +221,21 @@ Ook als goud altijd 64 cent kost, blijven de tactieken overeind. Bij de andere f
 | J96: vanaf 96% | 869 | 2.285 | 0 | 0% | −7,5% | 60% |
 
 Alle drie halen de grenzen en zijn beter dan nu; J95 geeft na twee jaar het meest (+17%, na een jaar +10%). Nu één keer 2023–2026 open: vier klokken, J95 tegen nu, met de eisen uit plan D.
+
+### Uitkomst D2, de ene controle op 2023–2026: gehaald
+
+Vier klokken, 252 starts per versie (128 over twee jaar), dollar op 10.000, zelfde maat als hierboven:
+
+| Startjaar | Nu, na 1 jaar | J95, na 1 jaar | Verschil | Nu, na 2 jaar | J95, na 2 jaar | Verschil |
+|---|---|---|---|---|---|---|
+| **2023** | 2.381 | 2.280 | **−101** | 3.416 | 4.643 | +1.227 |
+| 2024 | 1.334 | 2.238 | +904 | 2.834 | 5.114 | +2.280 |
+| 2025 | 2.671 | 3.397 | +726 | – | – | – |
+| 2026 (zwakste) | 509 | 803 | +294 | – | – | – |
+| Samen | 1.724 | 2.180 | +26% | 3.125 | 4.879 | +56% |
+
+- Kwijt: 0 tegen 0. Ooit 8% onder de start: 0,8 tegen 1,2%. Diepste stand −9,2 tegen −9,1%, slechtste dag −3,1 tegen −2,9%.
+- Ooit een jaar niets uitbetaald (over twee jaar): 13 tegen 38%. Eerste jaar niets: 3 tegen 8%.
+- Per klok: na twee jaar op alle vier beter in het gemiddelde van beide jaren (klok 0 / 15 / 30 / 45), na een jaar ook op alle vier in het gemiddelde van de vier jaren.
+
+**Breektoets (vastgelegd vóór de uitkomst, geen nieuwe keuze):** (1) dubbel glijden uit plan D; (2) goud op 5.500 dollar in plaats van 3.658, zodat het kleinste lot nog zwaarder weegt; (3) goudspread van 64 cent. Bij elk moet J95 na een en na twee jaar minstens gelijk zijn aan nu onder dezelfde omstandigheden, met hoogstens 1% kwijt.
