@@ -101,3 +101,23 @@ Over twee jaar (een rekening die doorloopt, start 2018, 2019, 2020, 2023 en 2024
 A en B afgewezen, C is een advies. `Challenge halen`, `Funded houden` en `Privé account` handelen precies zoals ze deden.
 
 *Controle na het aanpassen van de proefbank:* `proef.cjs` gewoon en met `alles` elk 79 goed, 0 fout; `oud` 4 goed, 0 fout. De robot zelf (`TVW-Plus.mq5`) en het kantoor zijn niet aangeraakt.
+
+## Ronde 156: wanneer uitbetalen, welke tweede rekening, en de echte goudspread bij FTMO (Claude, 29 december 2026)
+
+**Vraag van Cas:** "Ga door met verbeteren van de tactieken." De demo op de VPS blijft ongewijzigd. Nieuwe signalen zijn in 155 rondes bijna altijd na 2022 verdwenen; wat wel hielp waren de regels van FTMO zelf. Daarom drie dingen die nog nooit zijn gemeten.
+
+### Plan (vastgelegd vóór elke uitkomst)
+
+**A. Funded houden: wanneer vraag je een uitbetaling aan, en hoeveel laat je staan?** Nu: elke 14 dagen alles boven 3%. Die 3% komt uit ronde 15, met een oudere tactiek en een rekening die doorliep. Sindsdien bekend: na elke uitbetaling een nieuwe rekening, het groeiplan (ronde 155), en **Prime**: na vier uitbetaalrondes met elk minstens 4% winst (niet per se achter elkaar, meegenomen geld telt niet mee) krijg je 90% in plaats van 80% ([FTMO](https://ftmo.com/en/faq/how-do-i-qualify-for-the-prime-status), gelezen 29 december 2026).
+- *Versies:* laten staan 0, 1, 3 (nu), 5 of 8%; aanvragen elke 14 dagen (nu) of pas bij minstens 4% winst in die ronde. Zonder 8% met 4% zijn dat negen versies, met nu erbij. Trades en risico blijven gelijk.
+- *Meten:* echte robotcode, nieuwe rekening na elke uitbetaling, FTMO-kosten, lots van nu. Geld voor Cas na een jaar: alles wat is uitbetaald na de winstdeling, met groeiplan en Prime, plus wat er op dat moment nog uit te halen is. Zo wint laten staan of opnemen niet vanzelf.
+- *Kiezen* op 2018–2022 (klok 0 en 30, 16 starts per jaar): meeste geld na een jaar, 0 rekeningen kwijt, en na twee jaar (starts 2018–2020) ook meer dan nu.
+- *Overnemen alleen als* die ene versie op 2023–2026 (vier klokken) minstens 5% meer geld geeft na een jaar en na twee jaar (starts 2023 en 2024), geen jaar meer dan 3% lager, 0 rekeningen kwijt en hoogstens 1 punt vaker 8% onder de start.
+
+**B. Welke tweede challenge koop je van het uitbetaalde geld?** Het advies zegt "later 25.000". Dat is nooit vergeleken. De prijs per dollar rekening daalt snel: 10.000 kost 89 euro, 25.000 kost 250, 50.000 kost 345 en 100.000 kost 540.
+- *Plan van de eerste rekening blijft:* 10.000 dollar, Challenge halen, hoogstens drie challenges, dan Funded houden met groeiplan.
+- *Versies:* nooit een tweede; of een tweede van 10.000, 25.000, 50.000 of 100.000 zodra er genoeg is **uitbetaald**, dus nooit extra eigen geld. Mislukt die, dan pas een nieuwe als er weer genoeg is uitbetaald. Hoogstens twee rekeningen. *N* = naast elkaar, *W* = wisselen: de eerste rekening stopt als de tweede gekocht wordt (het kantoor kan er maar één tegelijk).
+- *Meten:* netto geld na twee jaar (starts 2018–2020 en 2023–2024, klok 0 en 30), met alle challenges en de VPS (15 dollar per maand, bij N 30) eraf; hoe vaak eindigt Cas met verlies; en de slechtste 10%.
+- *Advies verandert alleen als* een versie in beide perioden gemiddeld meer oplevert dan 25.000 en Cas niet meer dan 2 punten vaker met verlies eindigt dan zonder tweede rekening. Er wordt niets gebouwd.
+
+**C. De echte goudspread bij FTMO.** De test rekent met 1,45 honderdste procent, dus 53 cent bij een goudprijs van 3.658 dollar. Een site die de spread bij FTMO doorlopend meet ([Prop Spread](https://www.propspread.com/providers/ftmo), 28 en 29 december 2026, tussen 23.00 en 04.30 UTC) laat 50 tot 65 cent zien, gemiddeld rond 60, met 5 dollar commissie per lot. Dat zijn net de uren waarin Azië handelt. Alleen meten, geen keuze: wat blijft er over van `Challenge halen` en `Funded houden` als goud altijd 64 cent kost (`spreadg=1.75`)? En ter informatie met 28 cent (0,77), wat andere firma's nu rekenen.
