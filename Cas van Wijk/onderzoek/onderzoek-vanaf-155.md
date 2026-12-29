@@ -172,3 +172,52 @@ Een goudtrend bestaat uit hoogstens vier eenheden. Nu wordt elke eenheid los afg
 Beide halen de grenzen voor veiligheid niet (hoogstens 1% kwijt, hoogstens 10% ooit 8% onder de start). De controle blijft dicht.
 
 **Vervolg D2, vastgelegd vóór elke uitkomst ervan en vóór 2023–2026.** De schade ontstaat onderin: onder 94% van de start staat de rem op 0,1 en is er nog maar een paar kleinste lots ruimte. Daarom I1 alleen zolang het saldo hoog genoeg is: vanaf **94%** (de laatste trede van de rem), **95%** of **96%** van de start; daaronder zoals nu. Zelfde eisen, zelfde keuze op de oude jaren, daarna hoogstens één controle. Haalt geen van de drie de grenzen, dan blijft `Funded houden` zoals hij is.
+
+### Uitkomst B: een grotere tweede rekening geeft gemiddeld meer, maar de eis is niet gehaald
+
+Het hele plan over **twee jaar**: eerste challenge 10.000 (hoogstens drie keer), dan funded met groeiplan, tweede challenge alleen van uitbetaald geld. Netto dollars na alle kosten, 138 starts (2018–2020) en 92 starts (2023–2024):
+
+| Tweede rekening | 2018–2020 gemiddeld / middelste | Eindigt met verlies | 2023–2024 gemiddeld / middelste | Eindigt met verlies |
+|---|---|---|---|---|
+| Geen | 868 / 286 | 45% | 1.206 / 1.219 | 38% |
+| 10.000, naast elkaar | 979 / −359 | 57% | 1.611 / 1.522 | 35% |
+| **25.000, naast elkaar (advies nu)** | 1.908 / −264 | 56% | 2.914 / 2.580 | 33% |
+| 50.000, naast elkaar | 2.722 / −386 | 60% | 4.484 / 2.479 | 36% |
+| 100.000, naast elkaar | 4.223 / −256 | 59% | 6.272 / 1.008 | 40% |
+| 25.000, eerste stopt | 1.092 / −192 | 55% | 2.051 / 1.434 | 37% |
+| 50.000, eerste stopt | 1.956 / −333 | 61% | 3.657 / 2.080 | 41% |
+| 100.000, eerste stopt | 3.526 / −185 | 62% | 5.675 / 188 | 48% |
+| V: 10.000 pas na 60 dagen onder de start, naast elkaar | 921 / −455 | 56% | 1.558 / 1.342 | 37% |
+| V: 10.000, eerste stopt | 483 / −378 | 65% | 932 / 758 | 37% |
+| V: 100.000, eerste stopt | 2.898 / −185 | 62% | 4.222 / −25 | 51% |
+
+- De slechtste 10% is in alle versies ongeveer hetzelfde (−550 tot −709 dollar), omdat de tweede nooit van eigen geld komt.
+- Het gemiddelde stijgt door een paar grote winnaars. In 2018–2020 wordt de middelste start juist slechter: de kleine winst van de eerste rekening gaat dan op aan een nieuwe challenge.
+- **Oordeel volgens de vooraf gezette regel: het advies blijft 25.000.** Geen enkele versie houdt de kans op verlies in 2018–2020 binnen 2 punten van "geen tweede". 25.000 haalt dat zelf ook niet; in 2023–2024 is het wel de rustigste keuze (33% verlies, hoogste middelste start).
+- **Naast elkaar is steeds beter dan wisselen**, maar het kantoor kan maar één rekening tegelijk. Daarvoor zou een tweede MetaTrader met de losse robot nodig zijn (vraag aan Cas, niet gebouwd).
+- **Eerlijk over het hele plan:** na twee jaar eindigt 38 tot 45% van de starts met verlies (hoogstens ongeveer 650 dollar), ook met alleen de eerste rekening. Dat was nog nooit over twee jaar gemeten.
+
+### Uitkomst C: de hogere goudspread kost weinig
+
+2023 / 24 / 25 / 26, klok 0 en 30; 122 challenges en 32 funded rekeningen per jaar:
+
+| Goudspread | Challenge halen | Samen | Funded houden, per maand | Samen |
+|---|---|---|---|---|
+| 53 cent (test) | 84 / 86 / 100 / 84% | 88,7% | 2,02 / 0,84 / 2,20 / 0,80 | 1,46% |
+| **64 cent (de duurste uren bij FTMO nu)** | 84 / 85 / 100 / 83% | **87,9%** | 1,94 / 0,86 / 2,13 / 0,65 | **1,40%** |
+| 28 cent (andere firma's) | 85 / 90 / 100 / 84% | 90,0% | 2,43 / 1,35 / 2,63 / 0,87 | 1,82% |
+
+Ook als goud altijd 64 cent kost, blijven de tactieken overeind. Bij de andere firma's in de laatste rij gelden andere regels; dat is geen advies. De spreadmeting is een momentopname uit de week na kerst, uit de nacht en de vroege ochtend; de uren van Londen en New York ontbreken.
+
+### Uitkomst D2, keuze op 2018–2022
+
+144 starts per versie (96 daarvan over twee jaar), klok 0 en 30, dollar op 10.000:
+
+| Versie | Na 1 jaar | Na 2 jaar | Kwijt | 8% onder de start | Diepste stand | Ooit een jaar niets (over twee jaar) |
+|---|---|---|---|---|---|---|
+| nu | 814 | 2.141 | 0 | 0% | −7,3% | 68% |
+| J94: I1 vanaf 94% van de start | 909 | 2.399 | 0 | 2,1% | −8,2% | 59% |
+| **J95: vanaf 95% (gekozen)** | **896** | **2.507** | 0 | 1,4% | −8,3% | 56% |
+| J96: vanaf 96% | 869 | 2.285 | 0 | 0% | −7,5% | 60% |
+
+Alle drie halen de grenzen en zijn beter dan nu; J95 geeft na twee jaar het meest (+17%, na een jaar +10%). Nu één keer 2023–2026 open: vier klokken, J95 tegen nu, met de eisen uit plan D.
