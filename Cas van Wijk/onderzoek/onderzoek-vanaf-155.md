@@ -118,6 +118,45 @@ A en B afgewezen, C is een advies. `Challenge halen`, `Funded houden` en `Privé
 - *Plan van de eerste rekening blijft:* 10.000 dollar, Challenge halen, hoogstens drie challenges, dan Funded houden met groeiplan.
 - *Versies:* nooit een tweede; of een tweede van 10.000, 25.000, 50.000 of 100.000 zodra er genoeg is **uitbetaald**, dus nooit extra eigen geld. Mislukt die, dan pas een nieuwe als er weer genoeg is uitbetaald. Hoogstens twee rekeningen. *N* = naast elkaar, *W* = wisselen: de eerste rekening stopt als de tweede gekocht wordt (het kantoor kan er maar één tegelijk).
 - *Meten:* netto geld na twee jaar (starts 2018–2020 en 2023–2024, klok 0 en 30), met alle challenges en de VPS (15 dollar per maand, bij N 30) eraf; hoe vaak eindigt Cas met verlies; en de slechtste 10%.
+- *Extra versie, vastgelegd na het bekijken van één pad (start januari 2024, om het programma te controleren) en vóór elke telling:* in dat pad kwam er na de tweede uitbetaling bijna anderhalf jaar niets meer uit, omdat de rekening onder de start stond en de rem hem dan klein laat handelen. Daarom ook *V*: een nieuwe challenge van 10.000 (of 100.000) kopen zodra de funded rekening 60 dagen achter elkaar onder de start staat, uit het geld dat al is uitbetaald.
 - *Advies verandert alleen als* een versie in beide perioden gemiddeld meer oplevert dan 25.000 en Cas niet meer dan 2 punten vaker met verlies eindigt dan zonder tweede rekening. Er wordt niets gebouwd.
 
 **C. De echte goudspread bij FTMO.** De test rekent met 1,45 honderdste procent, dus 53 cent bij een goudprijs van 3.658 dollar. Een site die de spread bij FTMO doorlopend meet ([Prop Spread](https://www.propspread.com/providers/ftmo), 28 en 29 december 2026, tussen 23.00 en 04.30 UTC) laat 50 tot 65 cent zien, gemiddeld rond 60, met 5 dollar commissie per lot. Dat zijn net de uren waarin Azië handelt. Alleen meten, geen keuze: wat blijft er over van `Challenge halen` en `Funded houden` als goud altijd 64 cent kost (`spreadg=1.75`)? En ter informatie met 28 cent (0,77), wat andere firma's nu rekenen.
+
+### Uitkomst A: zoals het nu gaat is het beste
+
+Geld voor Cas na een jaar, dollar op 10.000 (uitbetaald plus wat er nog uit te halen is, met groeiplan en Prime), 144 starts per versie, 0 rekeningen kwijt:
+
+| Laten staan | Aanvragen | 2018 / 19 / 20 / 21 / 22 | Samen |
+|---|---|---|---|
+| 0% | elke 14 dagen | 688 / 921 / 1.639 / 195 / 75 | 704 |
+| 0% | bij 4% winst | 633 / 1.321 / 1.816 / 176 / 25 | 794 |
+| 1% | elke 14 dagen | 532 / 897 / 1.678 / 159 / 38 | 661 |
+| 1% | bij 4% winst | 585 / 1.332 / 1.709 / 164 / 19 | 762 |
+| **3% (nu)** | **elke 14 dagen** | 594 / 1.487 / 1.871 / 105 / 14 | **814** |
+| 3% | bij 4% winst | 572 / 1.501 / 1.737 / 115 / 6 | 786 |
+| 5% | elke 14 dagen | 531 / 1.277 / 1.772 / 75 / 0 | 731 |
+| 5% | bij 4% winst | 533 / 1.243 / 1.652 / 66 / 0 | 699 |
+| 8% | elke 14 dagen | 460 / 1.362 / 1.815 / 61 / 0 | 740 |
+
+Geen versie geeft na een jaar meer dan nu. De controle op 2023–2026 is niet geopend. Prime haalt nu 13% binnen een jaar en 36% binnen twee jaar; er speciaal op wachten kost meer dan het oplevert.
+
+### Gevonden tijdens het rekenen: een rekening van 10.000 blijft na een dip te lang stilstaan
+
+In ronde 143 stond: "stilstaan ligt aan de markt en niet aan de rem of het kleinste lot". Dat klopte voor één jaar, met steeds een verse rekening. **Over twee jaar klopt het niet.** Zelfde code, zelfde dagen, starts 2023–2024, alleen rekeningen die geslaagd zijn en daarna minstens 540 dagen liepen:
+
+| Funded rekening | Uitbetaald per half jaar (1e / 2e / 3e) | Eerst onder 96%, daarna terug op de start | Ooit een jaar niets uitbetaald |
+|---|---|---|---|
+| 10.000 dollar (72 stuks) | 8,0 / 6,1 / 1,6% | 64% | 61% |
+| 50.000 dollar (65 stuks) | 9,6 / 11,1 / 7,1% | 100% | 28% |
+
+Op 2018–2022 is het verschil klein (6,3 / 3,9 / 3,1 tegen 6,0 / 6,1 / 3,3%). De oorzaak bij 10.000: onder 98% van de start wil de robot ongeveer 0,17% per goudtrade, maar het kleinste lot kost ongeveer 0,5%. Dan neemt hij **geen enkele** goudtrend meer, ook niet in een topjaar. Tussen 98 en 99,5% neemt hij juist vier keer het kleinste lot, dus meer dan bedoeld.
+
+### Plan D: het kleinste lot over het hele idee verdelen (vastgelegd vóór elke uitkomst)
+
+Een goudtrend bestaat uit hoogstens vier eenheden. Nu wordt elke eenheid los afgerond. Nieuw: afronden op het hele idee. Wil de robot vier keer 0,17%, dan is dat samen 0,68% en neemt hij één keer het kleinste lot in plaats van niets. Het risico per idee blijft dus zoals bedoeld. Dat is iets anders dan de versies L en M uit ronde 143: die namen alle vier de eenheden met het kleinste lot en dus tot vier keer te veel risico.
+- *I1:* alleen als een eenheid onder de helft van het kleinste lot valt (nu: geen trade). *I2:* altijd als een eenheid kleiner is dan het kleinste lot, dus ook minder eenheden als nu te veel wordt genomen. Alleen goudtrend op funded; bitcoin heeft kleine lots en Azië is één trade.
+- *Meten:* zoals A (nieuwe rekening na elke uitbetaling), nu met **twee jaar** als hoofdmaat. Een rekening die kwijt is brengt daarna niets meer op.
+- *Kiezen* op 2018–2020 na twee jaar en 2018–2022 na een jaar (klok 0 en 30): meeste geld na twee jaar, hoogstens 1% kwijt binnen twee jaar, hoogstens 10% van de starts ooit 8% onder de start, na een jaar niet minder dan nu.
+- *Overnemen alleen als* die versie op 2023–2026 (vier klokken) na twee jaar minstens 10% meer geld geeft, na een jaar gemiddeld en in 2026 niet minder, hoogstens 1% kwijt, hoogstens 10% ooit 8% onder de start, en met dubbel glijden nog steeds minstens gelijk aan nu met dubbel glijden.
+- *Niet blind:* de jaren 2023–2024 van de versie van nu zijn hierboven bekeken; van I1 en I2 is nog niets bekend.
