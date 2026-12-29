@@ -47,8 +47,8 @@ void Trend(const int deel,const long nu){`);vervang('Open(deel,1,q,niveau-3*K[m]
  vervang('T[k].tot=t;const double sl=HistoryDealGetDouble(q,DEAL_SL);','T[k].tot=t;const double sl=HistoryDealGetDouble(q,DEAL_SL);if(nummer==4){T[k].dwang=1;T[k].slot=sl;}');
  // Ronde 155: winst van een andere bron op dezelfde challenge (nummer 77, zie extra= in sim.cpp) telt mee voor doel en grens.
  vervang('if(k<0)continue;\n    T[k].vast+=geld;if(in){','if(k<0&&nummer!=77)continue;\n    if(k<0){}else{T[k].vast+=geld;}if(k<0){}else if(in){');
- // Ronde 156, IDEELOT: het kleinste lot over het hele idee afronden (1 = alleen als een eenheid onder de helft van het kleinste lot valt, 2 = altijd onder een heel lot). Alleen trends op funded, en alleen vanaf IDEEVAN procent van de start.
- vervang('n=1;\n  if(Prive()&&SCHOKW>0)','n=1;\n  if(IDEELOT>0&&AccountInfoDouble(ACCOUNT_BALANCE)>=start*IDEEVAN/100&&Funded()&&EENHEDEN[deel]>1&&per<=top&&wil<(IDEELOT>1?1:0.5)*per)n=eenheid<=MathFloor(wens/per*EENHEDEN[deel]+0.5)?1:0;\n  if(Prive()&&SCHOKW>0)');
+ // Ronde 156, IDEELOT: het kleinste lot over het hele idee afronden (1 = alleen als er nu geen trade komt: een eenheid onder de helft van het kleinste lot op funded, onder een kwart in de challenge; 2 = altijd onder een heel lot). Alleen de trends, en alleen vanaf IDEEVAN procent van de start.
+ vervang('n=1;\n  if(Prive()&&SCHOKW>0)','n=1;\n  if(!Prive()&&IDEELOT>0&&AccountInfoDouble(ACCOUNT_BALANCE)>=start*IDEEVAN/100&&EENHEDEN[deel]>1&&per<=top&&wil<(IDEELOT>1?1:ZonderDoel()?0.5:0.25)*per)n=eenheid<=MathFloor(wens/per*EENHEDEN[deel]+0.5)?1:0;\n  if(Prive()&&SCHOKW>0)');
  vervang('  Open(deel,1,q,Wijd(','  eenheid=n+1;Open(deel,1,q,Wijd(');vervang('double Wijd(const int deel,','int IDEELOT=0,eenheid=1;double IDEEVAN=0;double Wijd(const int deel,');
  vervang('Sluit(i,T[i].deel,MoetDicht(T[i].deel/2,nu))','Sluit(i,T[i].deel!=1&&(HEROPEN&(1+T[i].deel/2))>0&&StringFind(MoetDicht(T[i].deel/2,nu),"nieuws")<0?4:T[i].deel,MoetDicht(T[i].deel/2,nu))');
  vervang('{Trend(0,nu);if(!Prive())Azie(nu);Trend(2,nu);}','{Terug(0,nu);Trend(0,nu);if(!Prive())Azie(nu);Terug(2,nu);Trend(2,nu);}');
