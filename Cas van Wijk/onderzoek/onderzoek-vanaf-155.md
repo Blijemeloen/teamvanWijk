@@ -239,3 +239,13 @@ Vier klokken, 252 starts per versie (128 over twee jaar), dollar op 10.000, zelf
 - Per klok: na twee jaar op alle vier beter in het gemiddelde van beide jaren (klok 0 / 15 / 30 / 45), na een jaar ook op alle vier in het gemiddelde van de vier jaren.
 
 **Breektoets (vastgelegd vóór de uitkomst, geen nieuwe keuze):** (1) dubbel glijden uit plan D; (2) goud op 5.500 dollar in plaats van 3.658, zodat het kleinste lot nog zwaarder weegt; (3) goudspread van 64 cent. Bij elk moet J95 na een en na twee jaar minstens gelijk zijn aan nu onder dezelfde omstandigheden, met hoogstens 1% kwijt.
+
+## Ronde 157: het idee-lot in Challenge halen (Claude, 29 december 2026)
+
+### Plan (vastgelegd vóór elke uitkomst)
+
+In ronde 137 (plan C) stond "afronden over de hele stapel van een trend" al als idee, maar dat is toen nooit getest. In de challenge mag het kleinste lot nu al vanaf een kwart van het gewenste risico. Tussen 94 en 98% van de start neemt de robot daardoor per goudidee tot twee keer te veel, en onder 94% helemaal geen goud meer.
+- *C1:* alleen als er nu geen trade komt (een eenheid onder een kwart van het kleinste lot, dus onder ongeveer 94%): afronden over het hele idee. *C2:* altijd als een eenheid kleiner is dan het kleinste lot, dus ook minder eenheden tussen 94 en 98%.
+- *Basis:* `Challenge halen` zoals in het kantoor (ronde 155 A): 180 dagen, hoogstens drie challenges, 10.000 dollar, goud op 3.658 dollar.
+- *Kiezen* op 2018–2022 (klok 0 en 30, 610 starts): hoogste kans op slagen, minstens 1 punt meer dan nu, hoogstens 0,5 punt vaker alles kwijt.
+- *Overnemen alleen als* die versie op 2023–2026 (vier klokken) minstens 2 punten beter is, geen enkel jaar meer dan 2 punten slechter, 2026 niet slechter, en alles kwijt hoogstens 0,5 punt vaker.
