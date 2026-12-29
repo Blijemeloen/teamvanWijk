@@ -1,0 +1,43 @@
+{'m5': 281338, 'm15': 93765, 'missing': 53, 'signals': 909, 'duration': {1: 280, 2: 133, 3: 59, 4: 36, 5: 32, 6: 18, 7: 10, 8: 23, 9: 17, 10: 14, 11: 17, 12: 10, 13: 8, 14: 10, 15: 9, 16: 241}, 'reclaimed': 676}
+x3 main resume {
+  gold: 93792,
+  shielded: 6159,
+  attempts: 178,
+  distinct: 25,
+  released: 139
+}
+high main resume {
+  gold: 93792,
+  shielded: 6159,
+  attempts: 182,
+  distinct: 23,
+  released: 141
+}
+x3 shift resume {
+  gold: 93792,
+  shielded: 6159,
+  attempts: 182,
+  distinct: 28,
+  released: 136
+}
+high shift resume {
+  gold: 93792,
+  shielded: 6159,
+  attempts: 179,
+  distinct: 26,
+  released: 140
+}
+x3 keep resume {
+  gold: 93792,
+  shielded: 6159,
+  attempts: 191,
+  distinct: 11,
+  released: 94
+}
+high keep resume {
+  gold: 93792,
+  shielded: 6159,
+  attempts: 297,
+  distinct: 12,
+  released: 93
+}
