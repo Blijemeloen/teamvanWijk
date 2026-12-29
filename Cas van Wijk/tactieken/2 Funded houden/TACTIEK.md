@@ -61,6 +61,8 @@ Binnen een jaar lukt het in 46% van de gevallen (2023–2026). De tactiek zelf v
 
 - Van 1.116 nagespeelde rekeningen ging er binnen een jaar geen een kwijt. De diepste stand was 8,6% onder de start; bij 10% ben je hem kwijt.
 - Het doel van 3 tot 4% per maand haalt hij niet.
+- **Stilstaan na een dip:** zakt een rekening van 10.000 onder 98% van de start, dan is het kleinste goudlot te groot en neemt hij geen goudtrades meer. Over twee jaar had 38% van de rekeningen (2023–2024) een jaar of langer geen uitbetaling. Ook dan ging er geen rekening kwijt.
+- Er is een betere versie getest die dit oplost (ronde 156, 29 december 2026). Hij zit nog **niet** in de robot of het kantoor.
 
 ## Swing-rekening (alleen in het kantoor)
 Heb je bij FTMO een Swing-rekening, kies die dan in het kantoor bij Funded houden. Alles blijft dan open in het weekend en rond nieuws. Kleinere test, winst per maand:
