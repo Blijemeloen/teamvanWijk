@@ -255,6 +255,15 @@ Dollar op 10.000, nu tegen J95 onder dezelfde omstandigheden:
 - Per start vergeleken is J95 na twee jaar beter in 72% (2023) en 89% (2024) van de starts en in 50 tot 59% op 2018–2020. Zonder de beste 10% blijft het voordeel in 2023 en 2024 staan (+849 en +1.833), op 2018–2020 bijna niet (+12, +294 en −36). Het voordeel is dus vooral groot in jaren met een sterke goudtrend.
 - Uitbetaald per maand in het eerste jaar, 2023 / 24 / 25 / 26: nu 2,24 / 1,29 / 2,51 / 0,80 (samen 1,71%), J95 2,11 / 2,05 / 3,06 / 1,13 (**samen 2,09%**). Op 2018–2022: 0,75 → 0,83%.
 
+**Het hele plan van twee jaar met J95** (eerste challenge 10.000, hoogstens drie keer, daarna funded, geen tweede rekening; netto dollars na alle kosten, klok 0 en 30, zelfde starts):
+
+| | Nu, gemiddeld / middelste | J95, gemiddeld / middelste | Eindigt met verlies, nu → J95 |
+|---|---|---|---|
+| 2018–2020 (138 starts) | 868 / 286 | **1.247 / 727** | 45 → **35%** |
+| 2023–2024 (92 starts) | 1.206 / 1.219 | **2.353 / 2.312** | 38 → **26%** |
+
+De slechtste 10% blijft in 2018–2020 gelijk (−645) en wordt in 2023–2024 iets beter (−550 → −455): dat zijn vooral starts waarin geen enkele challenge slaagt. Zwakste startjaar blijft 2018 (961 dollar gemiddeld, 57% eindigt met verlies).
+
 **Oordeel: gehaald. J95 is de nieuwe beste versie van `Funded houden`.** De regel in gewone woorden: *kost het kleinste goudlot meer dan twee keer zoveel als de robot wil riskeren, dan neemt hij niet niets, maar één of twee eenheden van de vier, zolang het saldo boven 95% van de start staat.* Alles eronder blijft zoals het is. Bouwen in het kantoor en de losse robot pas na een ja van Cas.
 
 ## Ronde 157: het idee-lot in Challenge halen (Claude, 29 december 2026)
