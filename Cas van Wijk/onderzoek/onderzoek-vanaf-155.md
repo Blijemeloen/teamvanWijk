@@ -160,3 +160,15 @@ Een goudtrend bestaat uit hoogstens vier eenheden. Nu wordt elke eenheid los afg
 - *Kiezen* op 2018–2020 na twee jaar en 2018–2022 na een jaar (klok 0 en 30): meeste geld na twee jaar, hoogstens 1% kwijt binnen twee jaar, hoogstens 10% van de starts ooit 8% onder de start, na een jaar niet minder dan nu.
 - *Overnemen alleen als* die versie op 2023–2026 (vier klokken) na twee jaar minstens 10% meer geld geeft, na een jaar gemiddeld en in 2026 niet minder, hoogstens 1% kwijt, hoogstens 10% ooit 8% onder de start, en met dubbel glijden nog steeds minstens gelijk aan nu met dubbel glijden.
 - *Niet blind:* de jaren 2023–2024 van de versie van nu zijn hierboven bekeken; van I1 en I2 is nog niets bekend.
+
+### Uitkomst D op 2018–2022: meer geld, maar niet veilig genoeg
+
+| Versie | Geld na 1 jaar (2018 / 19 / 20 / 21 / 22) | Samen | Na 2 jaar (2018 / 19 / 20) | Samen | Kwijt | 8% onder de start | Eerste jaar niets |
+|---|---|---|---|---|---|---|---|
+| nu | 594 / 1.487 / 1.871 / 105 / 14 | 814 | 1.514 / 3.047 / 1.862 | 2.141 | 0 van 144 | 0% | 23% |
+| I1 | 645 / 1.704 / 2.081 / 109 / 15 | 911 | 1.812 / 3.885 / 2.267 | 2.654 | 2 van 144 | 23% | 15% |
+| I2 | 487 / 1.681 / 2.273 / 112 / 2 | 911 | 1.181 / 3.820 / 2.510 | 2.503 | 3 van 144 | 23% | 14% |
+
+Beide halen de grenzen voor veiligheid niet (hoogstens 1% kwijt, hoogstens 10% ooit 8% onder de start). De controle blijft dicht.
+
+**Vervolg D2, vastgelegd vóór elke uitkomst ervan en vóór 2023–2026.** De schade ontstaat onderin: onder 94% van de start staat de rem op 0,1 en is er nog maar een paar kleinste lots ruimte. Daarom I1 alleen zolang het saldo hoog genoeg is: vanaf **94%** (de laatste trede van de rem), **95%** of **96%** van de start; daaronder zoals nu. Zelfde eisen, zelfde keuze op de oude jaren, daarna hoogstens één controle. Haalt geen van de drie de grenzen, dan blijft `Funded houden` zoals hij is.
