@@ -177,7 +177,10 @@ een kwijt; de diepste stand was 8,6% onder de start.
 * GROOT DOLLARNIEUWS: goud is dicht van 5 minuten voor tot 3 minuten erna.
   Zonder nieuwskalender sluit hij op de vaste tijden waarop dat nieuws komt.
 * UITBETALEN: op het scherm staat hoeveel eruit kan. Laat 3% boven de start
-  staan en doe het in het weekend.
+  staan (Rollover) en doe het in het weekend. FTMO geeft je daarna een nieuwe
+  rekening. Log daar in, laat bij Startsaldo de grootte staan (10000, niet
+  10300) en start de sessie. Na 4 maanden met 10% winst en 2 uitbetalingen kun
+  je bij een uitbetaling vragen om 25% meer: zie Beste trade strategie, map 2.
 Staat je pc op zo'n moment uit, dan gaat er niets dicht. De stops staan wel in
 MetaTrader.
 
@@ -297,7 +300,7 @@ EXACT ZO MOET HIJ STAAN (tabblad Invoer):
   ChallengeRekening   nummer fase 1   nummer fase 2   0
   FundedRekening      0               0               nummer funded
   BeginFase           1               2               1
-  StartSaldo          0               0               0
+  StartSaldo          0               0               grootte (10000)
   TelVanaf            0               0               0
   GoudNaam            leeg            leeg            leeg
   BitcoinNaam         leeg            leeg            leeg
@@ -323,7 +326,7 @@ EXACT ZO MOET HIJ STAAN (tabblad Invoer), na het halen van fase 2:
   ChallengeRekening   0
   FundedRekening      nummer van je funded rekening
   BeginFase           1      (doet hier niets)
-  StartSaldo          0
+  StartSaldo          10000  (de grootte van je rekening)
   TelVanaf            0
   GoudNaam            leeg
   BitcoinNaam         leeg
@@ -350,8 +353,10 @@ EXACT ZO MOET HIJ STAAN (tabblad Invoer), na het halen van fase 2:
   mist heel soms een datum (6 van de 444 sinds 2018).
 * UITBETALEN: op zaterdagochtend zegt hij UITBETALEN KAN, vanaf 14 dagen na de
   eerste trade of de vorige keer, met het bedrag dat boven de start plus 3%
-  staat. Alles is dan dicht, zoals FTMO wil. Vraag het dat weekend aan. Krijg
-  je daarna een ander rekeningnummer, vul dat dan in en migreer opnieuw.
+  staat. Alles is dan dicht, zoals FTMO wil. Vraag het dat weekend aan. FTMO
+  geeft je daarna een nieuwe rekening: vul dat nummer in en migreer opnieuw.
+  Zet StartSaldo op de grootte van je rekening (10000) en nooit op 0. Dan
+  neemt hij 10300 als start en betaalt hij maar half zoveel uit.
 * EERST OEFENEN: vul bij FundedRekening het nummer van een nieuwe demo in. Dan
   handelt hij daar precies zo.
 * SLOTEN: alleen dat ene nummer, alleen bij FTMO of op een demo, nooit met echt

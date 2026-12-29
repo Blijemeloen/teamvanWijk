@@ -23,3 +23,81 @@
 - *Data:* dagkoersen per contract van de beurs zelf (Cboe, 2006 tot nu), VIX uit `../databank/`. Alleen zelf gebruiken, niet in de repo.
 
 **C. Het groeiplan van FTMO, alleen meten.** FTMO maakt een funded rekening elke vier maanden 25% groter en geeft 90% in plaats van 80% van de winst als er in die vier maanden minstens 10% winst is gemaakt en minstens twee keer is uitbetaald, en de rekening niet onder de start staat ([FTMO](https://ftmo.com/en/scaling-plan/), gelezen 29 december 2026). Dat zat in geen enkele berekening. Meten: hoe vaak haalt `Funded houden` dat binnen een jaar, en wat scheelt het in geld? Er wordt niets aan de tactiek veranderd.
+
+### Uitkomst B: de VIX-premie is na 2015 weg, afgewezen
+
+Dagkoersen van 261 contracten (5.176 handelsdagen). Berekening gecontroleerd met een bekend fonds: altijd verkocht zijn geeft hier 2011 −44%, 2012 +154%, 2017 +201%, 2018 −89%; het fonds XIV deed −46, +154, +188 en −92%.
+
+| Versie (hoogstens 10% van de rekening) | Sharpe 2007–2015 | Sharpe 2016–2021 (eis 0,5) | Winst per jaar 2016 / 17 / 18 / 19 / 20 / 21 |
+|---|---|---|---|
+| **V1 verkoop bij meer dan 0,10 zakking per dag** | 1,12 | **−0,01** | +6 / +3 / −2 / −2 / −2 / −3 |
+| V2 ook kopen bij het omgekeerde | 1,06 | −0,03 | +4 / +3 / −6 / −3 / +8 / −7 |
+| buur: grens 0,05 | 0,61 | 0,21 | +8 / +4 / −2 / −1 / −0 / −3 |
+| buur: grens 0,15 | 1,03 | 0,65 | +3 / +5 / −2 / +1 / +2 / +1 |
+| buur: een contract later | 1,19 | 0,20 | +3 / +6 / −0 / −0 / −1 / −4 |
+| dubbele kosten / zonder kosten | 0,76 / 1,47 | −0,38 / 0,36 | |
+
+De regel was sterk in en vlak na het onderzoek waar hij uit komt en leverde daarna niets meer op, ook zonder kosten te weinig. De buur met grens 0,15 haalt de eis wel, maar dat is er één van de zes, met 6 trades per jaar; die achteraf kiezen is precies hoe je toeval vindt. **Afgewezen, 2022–2026 is niet geopend.** Op 5 februari 2018 en vanaf 24 februari 2020 stond de regel al aan de kant.
+
+### Uitkomst A, keuze op 2018–2022
+
+Vooraf gecontroleerd: met de extra trades op nul zijn alle 122 vergeleken starts gelijk aan de robot, en de eigen controles van de proefbank geven 0 fouten. Klok 0 en 30, 610 starts per versie, geslaagd binnen een half jaar met hoogstens drie challenges:
+
+| Versie | 2018 / 19 / 20 / 21 / 22 | Samen | Alles kwijt (hoogstens 1,6%) |
+|---|---|---|---|
+| Nu | 48 / 78 / 93 / 46 / 2 | 53,3% | 1,1% |
+| Z1 zwak slot 0,40 | 46 / 80 / 93 / 46 / 2 | 53,4% | 1,5% |
+| Z2 zwak slot 0,80 | 47 / 76 / 93 / 48 / 2 | 53,4% | 2,6% (valt af) |
+| S1 sweep 0,30 | 47 / 89 / 94 / 48 / 2 | 55,9% | 2,1% (valt af) |
+| SZ11 sweep 0,30 en zwak slot 0,40 | 43 / 89 / 95 / 51 / 2 | 56,2% | 2,1% (valt af) |
+| SZ12 sweep 0,30 en zwak slot 0,80 | 41 / 88 / 94 / 48 / 2 | 54,6% | 3,0% (valt af) |
+| **H1 sweep 0,15 en zwak slot 0,40 (gekozen)** | 48 / 87 / 96 / 48 / 2 | **56,2%** | 1,5% |
+| H2 sweep 0,15 en zwak slot 0,80 | 48 / 80 / 93 / 49 / 2 | 54,4% | 3,6% (valt af) |
+
+Zwak slot alleen doet niets; de winst komt van de sweep in 2019. Keuze volgens de regel vooraf: H1. Nu één keer 2023–2026 open, vier klokken.
+
+### Uitkomst A, controle op 2023–2026: afgewezen
+
+Vier klokken, 976 starts per versie, 0 fouten in de eigen controles:
+
+| Versie | 2023 / 24 / 25 / 26 | Samen | Alles kwijt |
+|---|---|---|---|
+| Nu (`Challenge halen` met E2) | 86 / 91 / 98 / 79 | **88,5%** | 0,3% |
+| H1 sweep 0,15 en zwak slot 0,40 | 86 / 90 / 97 / 75 | 86,9% | 0,9% |
+
+De eis was 2 punten beter en 2026 niet slechter; het is 1,6 punt slechter en 2026 zakt 4 punten. De dubbele kosten zijn niet meer gemeten. **De extra bronnen van het privéaccount helpen dus op geen enkele FTMO-rekening** (funded: ronde 153, challenge: deze ronde). Niet opnieuw proberen met een andere grootte. Bijvangst: `Challenge halen` zoals hij nu in het kantoor zit is voor het eerst op alle vier de klokken gemeten en houdt stand: 88,5% (2026: 79%).
+
+### Uitkomst C: het groeiplan levert ongeveer 10% meer geld op, zonder andere trades
+
+**Regels van FTMO, nagelezen op 29 december 2026.** Groeiplan: minstens 4 maanden sinds het begin of de vorige stap, in die 4 maanden 10% nettowinst en 2 afgeronde uitbetalingen, saldo boven de start. Dan 25% van de eerste grootte erbij en 90% in plaats van 80% van de winst. Aanvragen kan **alleen tijdens een uitbetaling**. Niet voor Instant.
+
+**Nieuw en belangrijk:** na elke uitbetaling krijg je een **nieuwe rekening** ("After you pass a phase or receive a reward, you get a new account"). Geld laten staan heet Rollover: de winstdeling gaat er eerst af, later haal je het er voor 100% uit. Onze test liet één rekening doorlopen. Daarom eerst nagemeten met `wissel=4` (vier dagen niets, dan een nieuwe rekening met 3% extra en een lege geschiedenis). Zelfde 288 starts, klok 0 en 30, 0 rekeningen kwijt:
+
+| Winst per maand | 2018 / 19 / 20 / 21 / 22 | Samen | 2023 / 24 / 25 / 26 | Samen |
+|---|---|---|---|---|
+| Een rekening die doorloopt (oude test) | 0,67 / 1,46 / 1,80 / 0,15 / 0,01 | 0,82 | 2,00 / 0,96 / 2,31 / 0,91 | 1,60 |
+| **Nieuwe rekening, startsaldo 10.000 ingevuld** | 0,57 / 1,43 / 1,81 / 0,13 / 0,01 | 0,79 | 2,11 / 0,88 / 2,26 / 0,88 | **1,58** |
+| Losse robot met `StartSaldo=0` | niet vergeleken | | 1,45 / 0,54 / 1,25 / 0,87 | 1,04 |
+
+De oude cijfers kloppen dus. Maar de losse robot nam met `StartSaldo=0` het eerste saldo (10.300) als start: uitbetaald 0,79 in plaats van 1,52% per maand en vaker diep (4,7 tegen 0,8% van de starts 8% onder 10.000). **Uitleg aangepast: StartSaldo is de grootte van de rekening.** Het kantoor doet dit al goed (`maatVan` maakt van 10.300 weer 10.000); na een vergroting naar 12.500 moet Cas het startsaldo zelf invullen.
+
+Naar Cas uitbetaald in een jaar, dollar op 10.000, met een nieuwe rekening na elke uitbetaling (`groei.py <map> nieuw`):
+
+| Jaar | Zonder groeiplan | Met groeiplan | Minstens een stap |
+|---|---|---|---|
+| 2018 / 19 / 20 / 21 / 22 | 510 / 1.280 / 1.683 / 120 / 9 | 596 / 1.466 / 1.884 / 120 / 9 | 25 / 50 / 50 / 0 / 0% |
+| 2023 | 1.945 | 2.169 | 72% |
+| 2024 | 807 | 877 | 16% |
+| 2025 | 2.110 | 2.371 | 72% |
+| **2026** | **538** | **538** | 25% (te laat voor nog een uitbetaling) |
+| 2018–2022 / 2023–2026 samen | 721 / 1.350 | 815 / 1.489 | 25 / 46% |
+
+Over twee jaar (een rekening die doorloopt, start 2018, 2019, 2020, 2023 en 2024) is het 1.952 → 2.505 en 1.877 → 2.138 dollar. Telt de 3% die blijft staan niet mee als winst (eis 13%), dan verandert het weinig: 754 → 840 en 1.373 → 1.489 op de doorlopende rekening. **Dit gaat als advies in `TACTIEK.md` van Funded houden; aan de trades verandert niets.** De eerste uitbetaling is 0,6% van de start lager door de Rollover, dat zit niet in de tabel.
+
+*Beperkt:* wat FTMO precies "saldo boven de start" noemt en of 10% over de eerste of de nieuwe grootte telt, staat niet op de site. Hier telt het over de nieuwe grootte. Vier dagen wachten is een aanname (FTMO noemt 1 tot 2 werkdagen).
+
+### Conclusie ronde 155
+
+A en B afgewezen, C is een advies. `Challenge halen`, `Funded houden` en `Privé account` handelen precies zoals ze deden.
+
+*Controle na het aanpassen van de proefbank:* `proef.cjs` gewoon en met `alles` elk 79 goed, 0 fout; `oud` 4 goed, 0 fout. De robot zelf (`TVW-Plus.mq5`) en het kantoor zijn niet aangeraakt.
