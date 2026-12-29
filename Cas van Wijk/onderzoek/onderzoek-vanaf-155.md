@@ -240,6 +240,23 @@ Vier klokken, 252 starts per versie (128 over twee jaar), dollar op 10.000, zelf
 
 **Breektoets (vastgelegd vóór de uitkomst, geen nieuwe keuze):** (1) dubbel glijden uit plan D; (2) goud op 5.500 dollar in plaats van 3.658, zodat het kleinste lot nog zwaarder weegt; (3) goudspread van 64 cent. Bij elk moet J95 na een en na twee jaar minstens gelijk zijn aan nu onder dezelfde omstandigheden, met hoogstens 1% kwijt.
 
+### Uitkomst van de breektoets: J95 blijft overal ruim beter
+
+Dollar op 10.000, nu tegen J95 onder dezelfde omstandigheden:
+
+| Proef | Na 1 jaar | Na 2 jaar | Kwijt (nu / J95) | 8% onder de start (nu / J95) |
+|---|---|---|---|---|
+| Gewoon (vier klokken, 2023–2026) | 1.724 → 2.180 | 3.125 → 4.879 | 0 / 0 van 252 | 1,2 / 0,8% |
+| Dubbel glijden (vier klokken) | 1.244 → 1.765 | 1.708 → 3.256 | 0 / **2** van 252 | 2,8 / 4,0% |
+| Goud op 5.500 dollar (2019, 2020, 2023, 2024, 2026) | 1.087 → 1.320 | 1.718 → 2.158 | 0 / 0 van 158 | 0 / 0% |
+| Goudspread 64 cent (2023, 2024, 2026) | 990 → 1.527 | 1.714 → 3.696 | 0 / 0 van 94 | 4,3 / 2,1% |
+
+- **Zwakke plek:** met dubbel glijden gaan twee rekeningen kwijt, allebei gestart begin 2023 op klok 30, na 616 en 663 dagen, zonder ooit een uitbetaling. Op klok 0 en 30 is dat 1,6% (boven de grens van 1%), op alle vier de klokken 0,8% (eronder). Welke klokken telden, stond niet in de toets; daarom staan beide hier. Binnen het eerste jaar ging er in geen enkele proef een rekening kwijt.
+- Per start vergeleken is J95 na twee jaar beter in 72% (2023) en 89% (2024) van de starts en in 50 tot 59% op 2018–2020. Zonder de beste 10% blijft het voordeel in 2023 en 2024 staan (+849 en +1.833), op 2018–2020 bijna niet (+12, +294 en −36). Het voordeel is dus vooral groot in jaren met een sterke goudtrend.
+- Uitbetaald per maand in het eerste jaar, 2023 / 24 / 25 / 26: nu 2,24 / 1,29 / 2,51 / 0,80 (samen 1,71%), J95 2,11 / 2,05 / 3,06 / 1,13 (**samen 2,09%**). Op 2018–2022: 0,75 → 0,83%.
+
+**Oordeel: gehaald. J95 is de nieuwe beste versie van `Funded houden`.** De regel in gewone woorden: *kost het kleinste goudlot meer dan twee keer zoveel als de robot wil riskeren, dan neemt hij niet niets, maar één of twee eenheden van de vier, zolang het saldo boven 95% van de start staat.* Alles eronder blijft zoals het is. Bouwen in het kantoor en de losse robot pas na een ja van Cas.
+
 ## Ronde 157: het idee-lot in Challenge halen (Claude, 29 december 2026)
 
 ### Plan (vastgelegd vóór elke uitkomst)
@@ -249,3 +266,13 @@ In ronde 137 (plan C) stond "afronden over de hele stapel van een trend" al als 
 - *Basis:* `Challenge halen` zoals in het kantoor (ronde 155 A): 180 dagen, hoogstens drie challenges, 10.000 dollar, goud op 3.658 dollar.
 - *Kiezen* op 2018–2022 (klok 0 en 30, 610 starts): hoogste kans op slagen, minstens 1 punt meer dan nu, hoogstens 0,5 punt vaker alles kwijt.
 - *Overnemen alleen als* die versie op 2023–2026 (vier klokken) minstens 2 punten beter is, geen enkel jaar meer dan 2 punten slechter, 2026 niet slechter, en alles kwijt hoogstens 0,5 punt vaker.
+
+### Uitkomst: afgewezen, de controle blijft dicht
+
+| Versie | 2018 / 19 / 20 / 21 / 22 | Samen | Alles kwijt |
+|---|---|---|---|
+| Nu | 48 / 78 / 93 / 46 / 2 | **53,3%** | 1,1% |
+| C1 | 48 / 78 / 93 / 46 / 2 | 53,3% | 1,1% |
+| C2 | 47 / 77 / 89 / 47 / 1 | 52,1% | 1,1% |
+
+C1 verandert bijna niets: onder 94% van de start wacht er na 60 dagen toch al een nieuwe challenge. C2 is iets slechter, vermoedelijk omdat hij tussen 94 en 98% minder eenheden neemt en daardoor langzamer terugkomt. **Niet opnieuw proberen.** `Challenge halen` blijft zoals hij is.
