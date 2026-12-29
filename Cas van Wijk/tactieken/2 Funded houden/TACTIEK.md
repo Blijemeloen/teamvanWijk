@@ -1,7 +1,7 @@
 # Funded houden
 
 **Waarvoor:** je funded rekening bij FTMO houden en laten groeien, nadat je beide fases hebt gehaald.
-**Stand:** TVW-Plus 1.41 en kantoor V27.54, 27 december 2026. Getest op oude koersen, nog nooit bij een echte broker.
+**Stand:** TVW-Plus 1.41 en kantoor V27.57, 29 december 2026. Getest op oude koersen, nog nooit bij een echte broker.
 
 ## Wat hij doet
 Dezelfde drie onderdelen als Challenge halen, op ongeveer de helft van de grootte: goudtrend 0,42%, Azië 0,48% en bitcoin 0,30% risico per trade. Alles gaat dicht in het weekend. Goud gaat ook dicht op feestdagen en rond groot dollarnieuws.
@@ -13,12 +13,40 @@ Dezelfde drie onderdelen als Challenge halen, op ongeveer de helft van de groott
 | Instelling | Waarde |
 |---|---|
 | FundedRekening | nummer van je funded rekening |
+| StartSaldo | de grootte van je rekening, bijvoorbeeld 10000 |
 | DemoRekening, ChallengeRekening, EigenRekening | 0 |
 
 3. MetaTrader moet dag en nacht aan staan, dus zet hem op een VPS.
-4. Uitbetalen: laat 3% boven de start staan en vraag het in het weekend aan.
+4. Uitbetalen: laat 3% boven de start staan (bij FTMO heet dat Rollover) en vraag het in het weekend aan.
 
 In het kantoor (map `Cas van Wijk/kantoor`) zit dezelfde tactiek onder de knop Funded houden. Gebruik de robot of het kantoor, nooit allebei op een rekening.
+
+## Na elke uitbetaling
+FTMO geeft je dan een nieuwe rekening met een nieuw nummer. De 3% die je liet staan gaat mee. De eerste keer krijg je daardoor 60 dollar minder (op 10.000), want de winstdeling gaat er dan al af. Dat geld krijg je terug als je stopt.
+1. Log in MetaTrader in op de nieuwe rekening.
+2. Kantoor: kies Funded houden, laat bij Startsaldo de grootte staan (10000, niet 10300) en klik op Start sessie.
+3. Robot: vul het nieuwe nummer in bij FundedRekening en laat StartSaldo op de grootte staan. **Nooit 0:** dan rekent hij met 10300 als start en betaalt hij maar half zoveel uit.
+
+## Rekening groter laten maken
+FTMO maakt je rekening 25% groter en geeft je daarna 90% van de winst in plaats van 80%. Dat gaat niet vanzelf: je vraagt het aan bij een uitbetaling. Het kan als dit klopt:
+- minstens 4 maanden gehandeld sinds het begin of de vorige vergroting;
+- in die 4 maanden 10% winst en al 2 uitbetalingen gehad;
+- je saldo staat boven de start.
+
+Kijk er dus bij elke uitbetaling naar. Daarna is je Startsaldo 12500 in plaats van 10000. Vul dat zelf in.
+
+Naar jou uitbetaald in een jaar, op 10.000 dollar:
+
+| Jaar | Zonder vergroten | Met vergroten | Verschil |
+|---|---|---|---|
+| 2018 tot en met 2022 | 720 | 810 | +90 |
+| 2023 | 1.950 | 2.170 | +220 |
+| 2024 | 810 | 880 | +70 |
+| 2025 | 2.110 | 2.370 | +260 |
+| **2026 (zwakste sinds 2023)** | **540** | **540** | 0 |
+| 2023 tot en met 2026 samen | 1.350 | 1.490 | +140 |
+
+Binnen een jaar lukt het in 46% van de gevallen (2023–2026). De tactiek zelf verandert niet.
 
 ## Cijfers uit de test
 

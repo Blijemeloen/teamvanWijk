@@ -45,6 +45,8 @@ void Trend(const int deel,const long nu){`);vervang('Open(deel,1,q,niveau-3*K[m]
  // HEROPEN (1 = goud, 2 = bitcoin, 3 = allebei): ging een trend alleen dicht voor een weekend of feestdag, dan na de pauze dezelfde eenheden terugkopen zolang de koers boven de stop staat die er anders had gestaan. Alles komt uit de rekening zelf: sluiten met nummer 4 en de stop van dat moment.
  vervang('net,week;bool open;};','net,week,slot;int dwang;bool open;};');vervang('T[k].open=false;return k;}','T[k].open=false;T[k].slot=0;T[k].dwang=0;return k;}');
  vervang('T[k].tot=t;const double sl=HistoryDealGetDouble(q,DEAL_SL);','T[k].tot=t;const double sl=HistoryDealGetDouble(q,DEAL_SL);if(nummer==4){T[k].dwang=1;T[k].slot=sl;}');
+ // Ronde 155: winst van een andere bron op dezelfde challenge (nummer 77, zie extra= in sim.cpp) telt mee voor doel en grens.
+ vervang('if(k<0)continue;\n    T[k].vast+=geld;if(in){','if(k<0&&nummer!=77)continue;\n    if(k<0){}else{T[k].vast+=geld;}if(k<0){}else if(in){');
  vervang('Sluit(i,T[i].deel,MoetDicht(T[i].deel/2,nu))','Sluit(i,T[i].deel!=1&&(HEROPEN&(1+T[i].deel/2))>0&&StringFind(MoetDicht(T[i].deel/2,nu),"nieuws")<0?4:T[i].deel,MoetDicht(T[i].deel/2,nu))');
  vervang('{Trend(0,nu);if(!Prive())Azie(nu);Trend(2,nu);}','{Terug(0,nu);Trend(0,nu);if(!Prive())Azie(nu);Terug(2,nu);Trend(2,nu);}');
  vervang('// Goudtrend en bitcointrend: koop als',`void Terug(const int deel,const long nu){

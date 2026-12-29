@@ -1,8 +1,8 @@
-# Ronde 153: trades van de sweep (bitcoin, ether) en van zwak slot (vier Amerikaanse indexen) met hun verloop per uur, voor `extra=` in sim.cpp. extra.py <uit.bin> [kostenfactor] [weekend]
-# Vrijdag gaat alles dicht (sweep 23 uur servertijd, zwak slot 15.55 uur New York); met 'weekend' loopt de sweep door. Omgeving TVW_DATA zoals in prive/basis.py.
+# Ronde 153: trades van de sweep (bitcoin, ether) en van zwak slot (vier Amerikaanse indexen) met hun verloop per uur, voor `extra=` in sim.cpp. extra.py <uit.bin> [kostenfactor] [weekend] [door]
+# Vrijdag gaat alles dicht (sweep 23 uur servertijd, zwak slot 15.55 uur New York); met 'weekend' loopt de sweep door, met 'door' (ronde 155, challenge) houdt ook zwak slot over het weekend vast en koopt hij alleen vrijdag niet nieuw. Omgeving TVW_DATA zoals in prive/basis.py.
 import sys,os,numpy as np,pandas as pd
 H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[os.path.join(H,'..','prive'),os.path.join(H,'..','breed')]
-UIT=sys.argv[1];K=float(sys.argv[2])if len(sys.argv)>2 else 1.;WE='weekend'in sys.argv
+UIT=sys.argv[1];K=float(sys.argv[2])if len(sys.argv)>2 else 1.;WE='weekend'in sys.argv;DOOR='door'in sys.argv
 from basis import S,O
 from markt import kosten,SW,laad
 DG=86400;wd=lambda t:(int(t)//DG+3)%7 # maandag = 0
@@ -35,7 +35,7 @@ for m,n in enumerate(('US500','US100','US30','US2000')):
         a=st.get(dg[x]);z=.5
         if a is not None and x-a>=40:H_,L_=h[a:x].max(),l[a:x].min();z=(o[x]-L_)/(H_-L_)if H_>L_ else .5
         vr=(dg[x]+3)%7==4 or j+1>=len(i)or(dg[i[j+1]]+3)%7<(dg[x]+3)%7 # laatste beursdag van de week
-        if op is not None and(z>=.8 or vr):
+        if op is not None and(z>=.8 or(vr and not DOOR)):
             y=op;nach=lambda s:(srv[s]//DG-srv[y]//DG)*sw/w;f=lambda pr,s:(pr/o[y]-1)/w-k/w-nach(s);pad=[]
             U=srv[y:x]//3600;g=np.flatnonzero(np.r_[True,np.diff(U)>0]);g=np.r_[g,len(U)]
             for b,e in zip(g[:-1],g[1:]):pad.append((U[b]*3600.,f(d['c'][y+e-1],y+b),f(l[y+b:y+e].min(),y+b)))
