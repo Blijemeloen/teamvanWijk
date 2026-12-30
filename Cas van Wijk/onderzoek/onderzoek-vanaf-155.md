@@ -301,3 +301,72 @@ C1 verandert bijna niets: onder 94% van de start wacht er na 60 dagen toch al ee
 - *Niet blind:* in ronde 156 gaf wisselen na 60 dagen onder de start (100%), betaald van uitbetaald geld, minder dan niets doen. Wisselen op een diepere stand en van eigen geld is nieuw.
 
 **B. Hoe groot moet de eerste rekening zijn, gemeten over twee jaar?** Ronde 142 keek één jaar ver. Op 25.000 en 50.000 is het kleinste goudlot 2,5 en 5 keer minder zwaar. Alleen meten: kans op slagen, netto na twee jaar, hoe vaak verlies, het ergste geval, en winst per betaalde dollar. Cas wil met 10.000 beginnen; dat blijft zo tot hij iets anders zegt.
+
+**C. Privéaccount: inzet naar de drukte van de hele rekening (vastgelegd op 30 december 2026, vóór de uitkomst).** In ronde 149 hielp een plafond op de schommeling per munt flink. Voor de hele rekening (sweep, goud en zwak slot samen) is dat nooit getest. In de literatuur helpt minder inzet in drukke tijden vooral bij trends (Moreira en Muir 2017; Harvey en anderen 2018). Het hangt niet af van winst of verlies, dus het is geen verdubbelen na verlies en ook geen rem.
+- *Regel:* de drukte is de schommeling van de rekening over de laatste L dagen, gemeten op een schaduwrekening met vaste inzet, tot en met gisteren. Nieuwe trades krijgen inzet × (gewone drukte van het afgelopen jaar / drukte nu), binnen grenzen.
+- *Zes versies:* L = 20 of 60 dagen, met grenzen 0,5 tot 1,5 (V1, V2) of 0,25 tot 1, dus alleen kleiner (V3, V4). V5 en V6: hetzelfde als V1 en V2, maar elke bron op zijn eigen drukte.
+- *Kiezen op 2016–2021,* bij een inzet die daar precies 30% val geeft: winst per maand hoger dan nu in 2016–2018 én in 2019–2021, Sharpe minstens 0,10 hoger, geen verliesjaar, en de versie met de andere L ook beter dan nu.
+- *Eén controle op 2022–2026:* winst per maand bij 30% val en Sharpe allebei hoger dan nu en geen slechter slechtste jaar.
+
+**D. Een FTMO-rekening zonder rente per nacht, met de tactieken van nu (ter informatie, vastgelegd vóór de uitkomst).** Ronde 131 mat dit voor de oude tactiek: 3 tot 7 punten. Op 30 december 2026 opnieuw nagezocht: op de pagina's van FTMO zelf staat er niets over, één vergelijkingssite zegt "op verzoek via de klantenservice", drie andere vonden niets of zeggen dat het niet bestaat. Meten: Challenge halen en Funded houden met `renteg=0 renteb=0`, klok 0 en 30, 2018–2026. Er wordt niets gekozen; het zegt alleen of een berichtje aan de klantenservice de moeite waard is.
+
+### Uitkomst A: een vastzittende funded rekening vervangen levert niets op, afgewezen
+
+Netto dollars na twee jaar, 138 starts (2018–2020, klok 0 en 30):
+
+| Versie | Gemiddeld | Middelste | Slechtste 10% | Eindigt met verlies | Wissels |
+|---|---|---|---|---|---|
+| **Nu: gewoon laten staan** | **868** | 286 | −645 | 45% | 0 |
+| Onder 97%, 30 / 60 / 120 dagen | 660 / 837 / 698 | 75 / 390 / 220 | −751 / −751 / −930 | 46 / 36 / 46% | 1,4 / 1,0 / 0,7 |
+| Onder 95%, 30 / 60 / 120 dagen | 767 / 862 / 830 | 360 / 315 / 286 | −835 / −645 / −645 | 45 / 40 / 45% | 0,6 / 0,4 / 0,2 |
+| 180 dagen geen uitbetaling | 810 | 435 | −835 | 33% | 1,2 |
+
+- Geen enkele versie heeft een hoger gemiddelde dan nu, dus er is niets gekozen en 2023–2024 is niet geopend. De nieuwe challenge kost tijd en geld, en een deel van de oude rekeningen komt vanzelf terug.
+- Vaker klein winnen kan wel (33% verlies in plaats van 45%), maar dan zijn de grote winnaars kleiner. Het advies blijft: laat een funded rekening staan.
+
+### Uitkomst C: inzet naar drukte is op het privéaccount slechter, afgewezen
+
+`prive/drukte.py keuze` (15 seconden), inzet steeds zo dat de diepste val op 2016–2021 precies 30% is:
+
+| Versie | Per maand 2016–2021 | 2016–2018 | 2019–2021 | Sharpe | 2018 (zwakste) |
+|---|---|---|---|---|---|
+| **Nu: vaste inzet** | **6,07%** | 5,79 | 6,36 | **2,12** | +9% |
+| V1 / V2: 20 / 60 dagen, 0,5 tot 1,5 keer | 5,24 / 5,79 | 4,24 / 5,25 | 6,25 / 6,33 | 2,00 / 2,03 | −4 / +6% |
+| V3 / V4: alleen kleiner | 5,23 / 5,84 | 4,47 / 5,43 | 6,00 / 6,25 | 2,04 / 2,09 | −5 / +7% |
+| V5 / V6: elke bron apart | 5,43 / 6,03 | 4,42 / 5,68 | 6,44 / 6,38 | 2,02 / 2,02 | −10 / +10% |
+
+Alle zes zijn slechter dan de vaste inzet, dus de controle is niet geopend. De bronnen verdienen juist in drukke tijden, en het plafond per munt uit ronde 149 vangt het ergste al op. Niet opnieuw proberen.
+
+### Uitkomst B: de grootte van de eerste rekening maakt over twee jaar veel uit
+
+Precies dezelfde tactieken, hoogstens drie challenges, daarna funded met groeiplan, netto na inschrijfgeld (89, 250 en 345 euro per keer) en VPS. 138 starts (2018–2020) en 92 starts (2023–2024), klok 0 en 30:
+
+| Eerste rekening | Fases gehaald | Netto gemiddeld | Netto middelste start | Slechtste 10% | Eindigt met verlies |
+|---|---|---|---|---|---|
+| 10.000, 2018–2020 | 93% | 868 | 286 | −645 | 45% |
+| 25.000, 2018–2020 | 86% | 2.658 | 620 | −1.161 | 46% |
+| 50.000, 2018–2020 | 91% | 6.720 | 3.240 | −1.464 | 34% |
+| 10.000, 2023–2024 | 98% | 1.206 | 1.219 | −550 | 38% |
+| 25.000, 2023–2024 | 98% | 5.725 | 5.844 | +2.058 | 4% |
+| 50.000, 2023–2024 | 97% | 15.475 | 17.078 | +232 | 8% |
+
+- Slagen gaat ongeveer even vaak. Het verschil komt uit twee dingen. *Vaste kosten:* VPS en inschrijfgeld zijn op 10.000 samen ruim 5% van de rekening en op 50.000 ruim 2%. *Het kleinste goudlot:* vóór kosten is de opbrengst op 2018–2020 bijna gelijk (14, 14 en 16% van de rekening in twee jaar), maar op 2023–2024 is het 17, 26 en 33%. Een rekening van 10.000 die iets zakt neemt daar geen goud meer: een jaar of langer zonder uitbetaling bij 57, 41 en 27%.
+- *De prijs:* gaat alles mis, dan kost 50.000 ongeveer 1.464 dollar in plaats van 645 (drie keer inschrijven plus een jaar of twee VPS).
+- *Beperking:* dit is een meting, geen keuze met een blinde controle, en de tactiek heeft nog nooit bij een echte broker gehandeld. Zwakste startjaar op 50.000: 2018, 54% eindigt met verlies.
+
+### Uitkomst D: zonder rente per nacht verdient Funded houden een kwart meer (2023–2026)
+
+Klok 0 en 30, zelfde starts, `renteg=0 renteb=0`. Funded is de opbrengst voor Cas in dollars op 10.000, een jaar vanaf een verse rekening, met groeiplan:
+
+| Jaar | Challenge halen nu | Zonder rente | Funded nu | Zonder rente | Verschil funded |
+|---|---|---|---|---|---|
+| 2018–2022 | 53,3% | 54,9% | 814 | 875 | +7% |
+| 2023 | 84% | 88% | 2.108 | 2.532 | +20% |
+| 2024 | 86% | 89% | 825 | 1.219 | +48% |
+| 2025 | 100% | 100% | 2.318 | 2.863 | +24% |
+| 2026 (zwakste, 11 maanden) | 84% | 84% | 534 | 607 | +14% |
+| 2023–2026 | 88,7% | 90,3% | 1.446 | 1.805 | +25% |
+
+- Hier is geen geluk of afstelling voor nodig: het zijn dezelfde regels met minder kosten.
+- Twee klokken in plaats van vier, daarom wijken de cijfers van nu iets af van 86/91/98/79.
+- **Of het bestaat is niet zeker.** Op de pagina's van FTMO zelf staat niets (gezocht op 30 december 2026). [FundedTrading](https://fundedtrading.com/best-swap-free-prop-firms) schrijft "op verzoek via support, prijs niet gepubliceerd"; [PropFundHub](https://propfundhub.com/swap-free-prop-firms) vond op 19 december niets en raadt aan het schriftelijk te vragen; [PropTradingStat](https://proptradingstat.com/ftmo-rules-payouts) zegt dat het er niet is. Dus: een berichtje aan FTMO is het waard, maar reken er niet op. Vraag ook naar de prijs, een hogere spread of een vaste vergoeding per nacht, want die kunnen het voordeel opeten.
