@@ -1,0 +1,66 @@
+high main control [24, 25, 47, 22] 118 new/lost 0 0 {'fase2-tijd': 40, 'fase1-tijd': 86, 'ok': 118}
+plan/stop/day/total 0.8 0.83453 4 7.56959
+disjoint 90d 15 8
+annual [19.04757, 42.83237, 93.893, 25.18934]
+days/buffer 90 0 unique/nonoverlap/failed/paid 42 9 0 35 months/avg/red/5+ 25 2.3493 11 6
+days/buffer 90 2 unique/nonoverlap/failed/paid 42 9 0 31 months/avg/red/5+ 25 2.3728 11 7
+days/buffer 90 None unique/nonoverlap/failed/paid 42 9 0 0 months/avg/red/5+ 25 2.338 11 7
+days/buffer 365 0 unique/nonoverlap/failed/paid 33 2 0 33 months/avg/red/5+ 42 1.9054 20 9
+monthly {'2023-05': -0.6983, '2023-06': -0.3195, '2023-07': -0.8705, '2023-08': -0.53, '2023-09': -0.7735, '2023-10': 0.6627, '2023-11': -0.1824, '2023-12': 2.6346, '2024-01': -0.7967, '2024-02': 0.7448, '2024-03': 13.2955, '2024-04': 0.2712, '2024-05': -0.5034, '2024-06': -1.2453, '2024-07': 0.9034, '2024-08': -0.5719, '2024-09': -0.2115, '2024-10': 1.0833, '2024-11': 11.5656, '2024-12': -3.6665, '2025-01': 0.5168, '2025-02': -0.7301, '2025-03': 2.7806, '2025-04': 8.0612, '2025-05': 0.9308, '2025-06': -1.6592, '2025-07': 3.9663, '2025-08': -2.3854, '2025-09': 5.248, '2025-10': 14.4362, '2025-11': 7.2342, '2025-12': 5.0955, '2026-01': 12.4695, '2026-02': -0.3867, '2026-03': -2.3096, '2026-04': -1.7802, '2026-05': 0.2, '2026-06': -0.9433, '2026-07': 0.1001, '2026-08': 6.2565, '2026-09': 4.2063, '2026-10': -2.0738}
+days/buffer 365 2 unique/nonoverlap/failed/paid 33 2 0 33 months/avg/red/5+ 42 2.0357 20 11
+days/buffer 365 None unique/nonoverlap/failed/paid 33 2 0 0 months/avg/red/5+ 42 2.7034 19 11
+feed [{'name': 'XAU', 'observed': 23468, 'absent': 0, 'incomplete': 39, 'early': 33, 'mismatch': 0, 'overlap': 0}, {'name': 'BTC5', 'observed': 33900, 'absent': 24, 'incomplete': 27, 'early': 13, 'mismatch': 0, 'overlap': 0}] {'change': 1705991400000, 'dropped': 1, 'merged': 0, 'single': 0}
+shorter/same/longer vs control {-1: 15, 0: 49, 1: 36}
+high main cap [28, 25, 34, 21] 108 new/lost 8 18 {'fase2-tijd': 45, 'ok': 108, 'fase1-tijd': 91}
+plan/stop/day/total 0.8 0.87263 3.76389 7.59851
+disjoint 90d 15 7
+annual [49.32155, 36.28867, 74.39614, 12.78503]
+days/buffer 90 0 unique/nonoverlap/failed/paid 38 8 0 32 months/avg/red/5+ 24 1.624 13 3
+days/buffer 90 2 unique/nonoverlap/failed/paid 38 8 0 26 months/avg/red/5+ 24 1.5382 14 5
+days/buffer 90 None unique/nonoverlap/failed/paid 38 8 0 0 months/avg/red/5+ 24 1.4764 14 5
+matched years 17 losses old/new 0 0
+matched months 41 mean delta pp -0.49413
+days/buffer 365 0 unique/nonoverlap/failed/paid 28 3 0 28 months/avg/red/5+ 42 1.5892 22 6
+monthly {'2023-04': 3.7495, '2023-05': -0.6903, '2023-06': -0.3462, '2023-07': -1.2021, '2023-08': -0.6098, '2023-09': -0.775, '2023-10': 2.1482, '2023-11': -0.3135, '2023-12': 3.0786, '2024-01': -0.5331, '2024-02': 0.5952, '2024-03': 14.5718, '2024-04': -0.0138, '2024-05': -0.5532, '2024-06': -1.0922, '2024-07': 0.8478, '2024-08': -0.2672, '2024-09': -0.5018, '2024-10': 0.7091, '2024-11': 10.6998, '2024-12': -3.7529, '2025-01': 0.2906, '2025-02': -0.5879, '2025-03': 1.4021, '2025-04': 5.0944, '2025-05': -0.6619, '2025-06': -1.6596, '2025-07': 3.4956, '2025-08': -2.1921, '2025-09': 3.0136, '2025-10': 10.9955, '2025-11': 5.9213, '2025-12': 2.8559, '2026-01': 9.5889, '2026-02': -1.1122, '2026-03': -1.9395, '2026-04': -1.326, '2026-05': 0.1745, '2026-06': -0.8625, '2026-07': -0.411, '2026-08': 4.9204, '2026-09': 3.9992}
+days/buffer 365 2 unique/nonoverlap/failed/paid 28 3 0 28 months/avg/red/5+ 42 1.8977 22 8
+days/buffer 365 None unique/nonoverlap/failed/paid 28 3 0 0 months/avg/red/5+ 42 2.4914 22 11
+high shift control [28, 24, 47, 21] 120 new/lost 0 0 {'fase2-tijd': 37, 'fase1-tijd': 87, 'ok': 120}
+plan/stop/day/total 0.8 0.83936 4 7.55854
+disjoint 90d 15 8
+shorter/same/longer vs control {0: 57, 1: 30, -1: 18}
+high shift cap [30, 24, 37, 20] 111 new/lost 6 15 {'ok': 111, 'fase1-tijd': 94, 'fase2-tijd': 39}
+plan/stop/day/total 0.8 0.86021 3.97723 7.63743
+disjoint 90d 15 8
+x3 main control [16, 24, 42, 19] 101 new/lost 0 0 {'fase2-tijd': 45, 'fase1-tijd': 98, 'ok': 101}
+plan/stop/day/total 0.8 0.83979 3.64281 7.65199
+disjoint 90d 15 7
+annual [7.3105, 32.01442, 82.31463, 3.2291]
+days/buffer 90 0 unique/nonoverlap/failed/paid 33 8 0 27 months/avg/red/5+ 22 1.5608 11 3
+days/buffer 90 2 unique/nonoverlap/failed/paid 33 8 0 22 months/avg/red/5+ 22 1.5628 10 5
+days/buffer 90 None unique/nonoverlap/failed/paid 33 8 0 0 months/avg/red/5+ 22 1.5172 10 5
+days/buffer 365 0 unique/nonoverlap/failed/paid 24 2 0 24 months/avg/red/5+ 42 1.3011 23 6
+monthly {'2023-05': -0.6484, '2023-06': -0.2879, '2023-07': -0.8713, '2023-08': -0.5849, '2023-09': -0.9132, '2023-10': 2.1683, '2023-11': -0.6792, '2023-12': 1.7441, '2024-01': -1.2765, '2024-02': 0.8046, '2024-03': 10.6784, '2024-04': -0.1289, '2024-05': -0.3705, '2024-06': -1.196, '2024-07': -0.0736, '2024-08': -0.5675, '2024-09': -0.2019, '2024-10': 0.7134, '2024-11': 8.6955, '2024-12': -3.6497, '2025-01': 0.3239, '2025-02': -0.7585, '2025-03': 2.3986, '2025-04': 6.8286, '2025-05': 0.7829, '2025-06': -1.7204, '2025-07': 3.1239, '2025-08': -2.5492, '2025-09': 2.1907, '2025-10': 11.5948, '2025-11': 6.8491, '2025-12': 4.6636, '2026-01': 11.474, '2026-02': -0.6986, '2026-03': -2.5386, '2026-04': -1.6614, '2026-05': 0.16, '2026-06': -0.7813, '2026-07': -0.2467, '2026-08': 1.7159, '2026-09': 1.7871, '2026-10': -1.6452}
+days/buffer 365 2 unique/nonoverlap/failed/paid 24 2 0 24 months/avg/red/5+ 42 1.471 21 9
+days/buffer 365 None unique/nonoverlap/failed/paid 24 2 0 0 months/avg/red/5+ 42 1.9978 19 11
+feed [{'name': 'XAU', 'observed': 23468, 'absent': 0, 'incomplete': 39, 'early': 33, 'mismatch': 0, 'overlap': 0}, {'name': 'BTC5', 'observed': 33900, 'absent': 24, 'incomplete': 27, 'early': 13, 'mismatch': 0, 'overlap': 0}] {'change': 1705991400000, 'dropped': 1, 'merged': 0, 'single': 0}
+shorter/same/longer vs control {0: 42, 1: 34, -1: 8}
+x3 main cap [15, 22, 30, 19] 86 new/lost 2 17 {'fase2-tijd': 65, 'ok': 86, 'fase1-tijd': 93}
+plan/stop/day/total 0.8 0.86993 3.97747 7.60081
+disjoint 90d 15 6
+annual [42.94179, 28.12337, 51.28388, 10.04809]
+days/buffer 90 0 unique/nonoverlap/failed/paid 29 8 0 21 months/avg/red/5+ 21 0.185 13 1
+days/buffer 90 2 unique/nonoverlap/failed/paid 29 8 0 17 months/avg/red/5+ 21 0.1377 13 2
+days/buffer 90 None unique/nonoverlap/failed/paid 29 8 0 0 months/avg/red/5+ 21 0.0813 13 2
+matched years 15 losses old/new 0 0
+matched months 41 mean delta pp -0.36821
+days/buffer 365 0 unique/nonoverlap/failed/paid 21 3 0 21 months/avg/red/5+ 44 0.97 25 5
+monthly {'2023-02': -0.2251, '2023-03': 1.4135, '2023-04': 2.4488, '2023-05': -0.44, '2023-06': -0.274, '2023-07': -1.0349, '2023-08': -0.6618, '2023-09': -0.8692, '2023-10': 1.4928, '2023-11': -0.2915, '2023-12': 1.6613, '2024-01': -0.8491, '2024-02': 0.6977, '2024-03': 10.2733, '2024-04': -0.3401, '2024-05': -0.4844, '2024-06': -1.144, '2024-07': -0.2271, '2024-08': -0.3967, '2024-09': -0.3048, '2024-10': 0.5359, '2024-11': 6.7294, '2024-12': -3.7266, '2025-01': 0.1101, '2025-02': -0.7411, '2025-03': 1.4852, '2025-04': 3.4732, '2025-05': -0.7533, '2025-06': -1.7054, '2025-07': 2.6602, '2025-08': -2.0877, '2025-09': 1.5937, '2025-10': 9.5968, '2025-11': 5.6556, '2025-12': 2.1906, '2026-01': 9.1718, '2026-02': -1.3294, '2026-03': -1.91, '2026-04': -1.3649, '2026-05': -0.7018, '2026-06': -0.0894, '2026-07': -0.2618, '2026-08': 1.9217, '2026-09': 1.7817}
+days/buffer 365 2 unique/nonoverlap/failed/paid 21 3 0 21 months/avg/red/5+ 44 1.1873 24 5
+days/buffer 365 None unique/nonoverlap/failed/paid 21 3 0 0 months/avg/red/5+ 44 1.651 23 8
+x3 shift control [19, 23, 45, 20] 107 new/lost 0 0 {'fase2-tijd': 38, 'fase1-tijd': 99, 'ok': 107}
+plan/stop/day/total 0.8 0.84075 3.97747 7.59559
+disjoint 90d 15 7
+shorter/same/longer vs control {1: 31, 0: 51, -1: 5}
+x3 shift cap [18, 24, 30, 18] 90 new/lost 3 20 {'ok': 90, 'fase1-tijd': 100, 'fase2-tijd': 54}
+plan/stop/day/total 0.8 0.85937 3.97747 7.79768
+disjoint 90d 15 7
