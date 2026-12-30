@@ -261,7 +261,7 @@ Ronde 157: **het idee-lot in Challenge halen: afgewezen** (53,3 → 53,3 en 52,1
 
 ## 7. Volgende stap (open)
 
-**Open sinds ronde 156, alleen na een ja van Cas:** J95 inbouwen in het kantoor (`tvwLotRisk` in `Team-van-Wijk.html`, alleen `Funded houden`) en in de losse robot (`Open()`), en daarna een 25.000-rekening en Swing met J95 meten.
+**J95 (ronde 156) niet inbouwen: Cas zei op 30 december 2026 nee.** Niet in het kantoor en niet in de losse robot. Niet opnieuw voorstellen, tenzij Cas er zelf over begint. De uitkomst en de opties in de proefbank blijven staan.
 
 **Open sinds ronde 155, alleen na een ja van Cas:** de losse robot zelf het startsaldo laten afronden op de rekeninggrootte, en in het kantoor een melding als het groeiplan van FTMO kan (en 12.500 en 15.000 als bekende grootte in `MATEN`).
 
