@@ -285,3 +285,19 @@ In ronde 137 (plan C) stond "afronden over de hele stapel van een trend" al als 
 | C2 | 47 / 77 / 89 / 47 / 1 | 52,1% | 1,1% |
 
 C1 verandert bijna niets: onder 94% van de start wacht er na 60 dagen toch al een nieuwe challenge. C2 is iets slechter, vermoedelijk omdat hij tussen 94 en 98% minder eenheden neemt en daardoor langzamer terugkomt. **Niet opnieuw proberen.** `Challenge halen` blijft zoals hij is.
+
+## Ronde 158: het plan slimmer, zonder iets aan het kantoor te veranderen (Claude, 30 december 2026)
+
+**Vraag van Cas:** "Ga door met verbeteren van de tactieken." J95 bouwen we niet in (nee van Cas, 30 december 2026). De demo loopt door. Deze ronde zoekt dus verbeteringen die Cas met de hand kan doen, met de tactieken precies zoals ze nu zijn.
+
+### Plan (vastgelegd vóór elke uitkomst)
+
+**A. Een funded rekening die vastzit, vervangen door een nieuwe challenge van 95 dollar.** In de challenge gaf "na 60 dagen onder de start een nieuwe" 15 punten extra (ronde 130). Een funded rekening van 10.000 die diep gezakt is staat vaak een jaar stil (ronde 156) en is dan niets waard: er valt niets uit te betalen.
+- *Regel:* staat het saldo W dagen achter elkaar onder T% van de start, dan stopt die rekening en begint Cas opnieuw met `Challenge halen` (hoogstens drie challenges, daarna weer funded). Van eigen geld. De regel geldt daarna ook voor de nieuwe rekening.
+- *Zeven versies:* T = 97 of 95, W = 30, 60 of 120 dagen, en S: 180 dagen geen uitbetaling en onder de start.
+- *Meten:* netto dollars na twee jaar vanaf de eerste challenge, met inschrijfgeld, VPS en groeiplan, zoals ronde 156 B. Eén rekening tegelijk, dus het kantoor kan dit.
+- *Kiezen* op starts van 2018–2020 (klok 0 en 30): hoogste gemiddelde, met niet vaker verlies aan het eind dan nu en de slechtste 10% hoogstens 100 dollar lager.
+- *Advies aanpassen alleen als* die versie op starts van 2023–2024 (vier klokken) gemiddeld minstens 10% meer geeft, in geen van beide jaren minder, niet vaker met verlies eindigt en de slechtste 10% hoogstens 100 dollar lager is.
+- *Niet blind:* in ronde 156 gaf wisselen na 60 dagen onder de start (100%), betaald van uitbetaald geld, minder dan niets doen. Wisselen op een diepere stand en van eigen geld is nieuw.
+
+**B. Hoe groot moet de eerste rekening zijn, gemeten over twee jaar?** Ronde 142 keek één jaar ver. Op 25.000 en 50.000 is het kleinste goudlot 2,5 en 5 keer minder zwaar. Alleen meten: kans op slagen, netto na twee jaar, hoe vaak verlies, het ergste geval, en winst per betaalde dollar. Cas wil met 10.000 beginnen; dat blijft zo tot hij iets anders zegt.
