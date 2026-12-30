@@ -339,20 +339,32 @@ Alle zes zijn slechter dan de vaste inzet, dus de controle is niet geopend. De b
 
 ### Uitkomst B: de grootte van de eerste rekening maakt over twee jaar veel uit
 
-Precies dezelfde tactieken, hoogstens drie challenges, daarna funded met groeiplan, netto na inschrijfgeld (89, 250 en 345 euro per keer) en VPS. 138 starts (2018–2020) en 92 starts (2023–2024), klok 0 en 30:
+Precies dezelfde tactieken, hoogstens drie challenges, daarna funded met groeiplan, netto na inschrijfgeld (89, 250 en 345 euro per keer) en VPS. 10.000 en 50.000 op vier klokken (276 en 184 starts), 25.000 alleen op klok 0 en 30:
 
 | Eerste rekening | Fases gehaald | Netto gemiddeld | Netto middelste start | Slechtste 10% | Eindigt met verlies |
 |---|---|---|---|---|---|
-| 10.000, 2018–2020 | 93% | 868 | 286 | −645 | 45% |
-| 25.000, 2018–2020 | 86% | 2.658 | 620 | −1.161 | 46% |
-| 50.000, 2018–2020 | 91% | 6.720 | 3.240 | −1.464 | 34% |
-| 10.000, 2023–2024 | 98% | 1.206 | 1.219 | −550 | 38% |
-| 25.000, 2023–2024 | 98% | 5.725 | 5.844 | +2.058 | 4% |
-| 50.000, 2023–2024 | 97% | 15.475 | 17.078 | +232 | 8% |
+| 10.000, 2018–2020 | 91% | 501 | −5 | −645 | 50% |
+| 25.000, 2018–2020 | 86% | 2.658 | 559 | −1.161 | 46% |
+| 50.000, 2018–2020 | 89% | 6.547 | 4.329 | −1.464 | 33% |
+| 10.000, 2023–2024 | 97% | 1.385 | 1.313 | −550 | 26% |
+| 25.000, 2023–2024 | 98% | 5.725 | 5.770 | +2.058 | 4% |
+| 50.000, 2023–2024 | 97% | 17.192 | 17.558 | +4.880 | 5% |
 
-- Slagen gaat ongeveer even vaak. Het verschil komt uit twee dingen. *Vaste kosten:* VPS en inschrijfgeld zijn op 10.000 samen ruim 5% van de rekening en op 50.000 ruim 2%. *Het kleinste goudlot:* vóór kosten is de opbrengst op 2018–2020 bijna gelijk (14, 14 en 16% van de rekening in twee jaar), maar op 2023–2024 is het 17, 26 en 33%. Een rekening van 10.000 die iets zakt neemt daar geen goud meer: een jaar of langer zonder uitbetaling bij 57, 41 en 27%.
-- *De prijs:* gaat alles mis, dan kost 50.000 ongeveer 1.464 dollar in plaats van 645 (drie keer inschrijven plus een jaar of twee VPS).
-- *Beperking:* dit is een meting, geen keuze met een blinde controle, en de tactiek heeft nog nooit bij een echte broker gehandeld. Zwakste startjaar op 50.000: 2018, 54% eindigt met verlies.
+Per startjaar (netto gemiddeld, tussen haakjes hoe vaak verlies):
+
+| Startjaar | 10.000 | 50.000 |
+|---|---|---|
+| 2018 (zwakste) | 306 (64%) | 4.455 (43%) |
+| 2019 | 934 (37%) | 11.464 (15%) |
+| 2020 | 262 (49%) | 3.722 (39%) |
+| 2023 | 1.924 (14%) | 16.377 (8%) |
+| 2024 | 846 (37%) | 18.008 (3%) |
+
+- **De klok (geluk) telt zwaar mee.** 10.000 geeft op 2018–2020 per klok −46 / 242 / 1.782 / 25 dollar en op 2023–2024 2.298 / 1.234 / 115 / 1.895. Daarom zijn de twee andere klokken er na de eerste uitkomst bij gemeten. 50.000 is op alle vier de klokken beter: 2.134 / 6.620 / 11.306 / 6.129 en 19.479 / 15.088 / 11.471 / 22.731. Van dezelfde startdagen eindigt 50.000 in 71% en 94% hoger. De cijfers van 868 en 1.206 dollar (ronde 156 B en A hierboven) zijn van twee klokken.
+- Slagen gaat ongeveer even vaak. Het verschil komt uit twee dingen. *Vaste kosten:* VPS en inschrijfgeld zijn op 10.000 samen ruim 5% van de rekening en op 50.000 ruim 2%. *Het kleinste goudlot:* een rekening van 10.000 die iets zakt neemt geen goud meer. In 2023–2024 (klok 0 en 30) staat daardoor 57, 41 en 27% van de rekeningen een jaar of langer stil bij 10.000, 25.000 en 50.000. In 2018–2020 scheelt dat niets.
+- *Dubbel glijden, klok 0:* 10.000 gaat van −46 naar −253 en van 2.298 naar 1.369 dollar, 50.000 van 2.134 naar 545 en van 19.479 naar 12.434.
+- *De prijs:* gaat alles mis, dan kost 50.000 ongeveer 1.464 dollar in plaats van 645 (drie keer inschrijven plus twee jaar VPS).
+- *Beperking:* dit is een meting, geen keuze met een blinde controle, en de tactiek heeft nog nooit bij een echte broker gehandeld. Het verandert niets aan het kantoor of de robot; hoe groot Cas begint is zijn keuze.
 
 ### Uitkomst D: zonder rente per nacht verdient Funded houden een kwart meer (2023–2026)
 
