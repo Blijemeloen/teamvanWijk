@@ -1,0 +1,6 @@
+{"stage":"main","cost":"high","plans":266016,"adds":75136,"rejected":45863,"dates":5068}
+{"stage":"main","cost":"x3","plans":275306,"adds":78866,"rejected":48229,"dates":5104}
+{"stage":"shift","cost":"x3","plans":271898,"adds":77394,"rejected":47440,"dates":5047}
+{"stage":"shift","cost":"high","plans":262607,"adds":73561,"rejected":45112,"dates":5032}
+{"stage":"keep","cost":"x3","plans":434788,"adds":124753,"rejected":77919,"dates":4063}
+{"stage":"keep","cost":"high","plans":580297,"adds":166593,"rejected":104280,"dates":3950}
