@@ -23,3 +23,87 @@ Vervolg op `onderzoek-vanaf-155.md`. Zelfde afspraken: plan en eisen vóór de u
 **Trap 2, bevestigen op 2018–2020 en 2021–2022.** Sharpe over alles beter, en in geen van beide meer dan 0,10 lager.
 **Trap 3, als hele rekening op 2018–2022** (echte robotcode, vier klokken): Challenge halen minstens 2 punten meer geslaagd of Funded houden minstens 10% meer per maand; de andere hoogstens 1 punt of 5% minder; geen extra verloren funded rekening. Hoogstens drie versies.
 **Trap 4, één controle op 2023–2026** (vier klokken): Challenge halen en Funded houden allebei minstens gelijk, zwakste jaar hoogstens 1 punt lager, geen verloren funded rekening.
+
+**Aanpassing na de controle van de koersen, vóór de eerste uitkomst van een versie.**
+- Bitstamp heeft in 2011 in 96% en in 2012 in 33 tot 87% van de uren geen beweging. De uurbeweging is dan bijna nul en de trades worden onzin. Ik gebruik alleen kwartalen met hoogstens 5% stille uren: vanaf april 2013.
+- Onze eigen reeks is in 2016 ook te dun (10 tot 21% stille uren, van Gemini) en geeft daar +418R tegen +89R op Bitstamp. Trap 1 loopt daarom helemaal op Bitstamp (2017 erbij gehaald, zelfde openbare bron).
+- De drie blokken worden even lang: april 2013–oktober 2014, november 2014–mei 2016 en juni 2016–december 2017. De eisen blijven gelijk.
+
+### Trap 1: zes versies halen de eis op 2013–2017
+
+Programma: `prive/btctrend.cpp` (nagespeeld naast de trend van `prive/blokken.py`: elk jaar 2016–2022 precies gelijk), uitdraai `prive/btctrend.py`. Sharpe per blok en samen, met de kosten van nu (tussen haakjes het verschil met nu, ook met meegegroeide kosten).
+
+| Versie | Blok 1 | Blok 2 | Blok 3 | Samen | R per jaar |
+|---|---|---|---|---|---|
+| **Nu** | 2,02 | 1,75 | 2,73 | 2,16 | 98 |
+| Uitstap op het laagste punt van 12 uur | 2,75 | 1,79 | 3,19 | 2,61 (+0,45 / +0,48) | 102 |
+| Stop 6 uurbewegingen | 2,24 | 1,98 | 2,75 | 2,33 (+0,16 / +0,13) | 58 |
+| Stop 5 uurbewegingen | 2,16 | 1,97 | 2,75 | 2,28 (+0,12 / +0,12) | 67 |
+| Eén eenheid | 2,14 | 1,95 | 3,03 | 2,39 (+0,22 / +0,22) | 46 |
+| Twee eenheden | 2,15 | 1,88 | 2,89 | 2,32 (+0,16 / +0,15) | 85 |
+| Stop schuift mee, 8 uurbewegingen onder de top | 2,23 | 1,72 | 2,90 | 2,31 (+0,14 / +0,15) | 107 |
+
+Beste combinatie van twee: uitstap 12 uur met één eenheid (+0,63 / +0,65). De andere 37 versies halen de eis niet: andere trendlengtes, latere uitstap, krappere stop, meer eenheden, andere afstand, tijdregels, 's nachts dicht, stop naar de instapprijs, rustig of druk, boven een daggemiddelde, en naar beneden.
+
+### Trap 2: op 2018–2022 vallen de mooiste af
+
+| Versie | 2018–2020 | 2021–2022 | Samen (verschil, ook met meegegroeide kosten) | Oordeel |
+|---|---|---|---|---|
+| **Nu** | 1,39 | −0,62 | 0,88 | |
+| Uitstap 12 uur | 1,16 | −0,58 | 0,75 (−0,13 / −0,09) | **afgewezen** |
+| Eén eenheid | 1,34 | −0,53 | 0,82 (−0,06 / −0,06) | afgewezen |
+| Twee eenheden | 1,39 | −0,54 | 0,88 (−0,00 / +0,01) | afgewezen |
+| Uitstap 12 uur met één eenheid | 1,07 | −0,52 | 0,63 (−0,24 / −0,23) | **afgewezen** |
+| Stop 6 | 1,44 | −0,42 | 0,94 (+0,07 / +0,08) | door |
+| Stop 5 (zelfde groep, buur van 6) | 1,41 | −0,37 | 0,93 (+0,05 / +0,06) | door via stop 6 |
+| Meeschuivend 8 | 1,59 | −0,68 | 0,96 (+0,08 / +0,08) | door |
+
+De snelle uitstap leek op 2013–2017 de grote winst: een vlak plateau (8 tot en met 20 uur allemaal beter), in elk blok. Toch is hij op 2018–2020 slechter. Zonder deze tweede stap was hij ingebouwd.
+
+### Trap 3: op de hele rekening scheelt het niets
+
+Echte robotcode in de proefbank, alleen de bitcointrend anders (`bstop=6` en `btrail=8` in `losse-robot/sim.cpp`; met beide uit zijn 15 oude uitkomsten tot op de regel gelijk). 2018–2022, vier klokken, zelfde starts.
+
+| Versie | Challenge halen, geslaagd 2018 / 2019 / 2020 / 2021 / 2022 | Samen | Alles kwijt | Funded houden per maand | Oordeel |
+|---|---|---|---|---|---|
+| **Nu** | 39 / 81 / 95 / 31 / 1% | 49,2% | 2,0% | 0,68% | |
+| Meeschuivend 8 | 39 / 81 / 93 / 31 / 1% | 48,9% | 1,9% | 0,68% | **afgewezen** (−0,3 punt, funded gelijk) |
+| Stop 6 (17 van de 20 klok-jaren) | 26 / 74 / 95 / 43 / 1% | 47,7% (nu 50,7%) | 1,5% (nu 2,2%) | gestopt | **afgewezen** (−3,0 punt) |
+
+Eis was 2 punten meer of 10% meer per maand. Stop 6 is na 17 klok-jaren gestopt: hoogstens 1 punt minder was niet meer haalbaar. **Trap 4 (2023–2026) is niet geopend.**
+
+*Waarom het verdampt:* bitcoin is een derde van het risico, en een Sharpe van 0,08 meer op dat deel is op de hele rekening minder dan het afronden op lots. Een ruimere stop maakt de winst per trade kleiner, terwijl de inzet per trade vastligt; daardoor duurt het doel van 10% langer.
+
+*Let op bij oude tabellen:* Challenge halen op 2018–2022 is over vier klokken 49%, niet 53 of 54% (dat was gemeten op een of twee klokken).
+
+### Bijvangst: het privéaccount stond in 2016 en 2017 te hoog
+
+De dunne koersen van Gemini (2016 tot augustus 2017: bitcoin 15%, ether 40% stille uren in 2016) zitten ook in de cijfers van het privéaccount. Opnieuw gedraaid met Bitstamp (bitcoin) en Bitfinex (ether) voor die tijd (`prive/dun.py`); vanaf augustus 2017 is alles gelijk. De sweep op bitcoin alleen: 2016 van +125 naar −2R en 2017 van +234 naar +171R (met de duurdere kosten van toen).
+
+| Jaar (0,58% risico, 10.000 dollar, hele lots) | Voorheen | Verbeterd | Verschil |
+|---|---|---|---|
+| 2016 | +64% | +34% | −30 |
+| 2017 | +286% | +214% | −72 |
+| 2018 (zwakste) | +3% | +3% | 0 |
+| 2019 / 2020 / 2021 / 2022 | +129 / +167 / +30 / +12% | +130 / +164 / +30 / +12% | klein (afronden op lots) |
+| 2023 / 2024 / 2025 / 2026 | +97 / +48 / +145 / +52% | +95 / +48 / +145 / +52% | klein |
+| **Per maand** | 5,0% | **4,7%** | −0,3 |
+| Grootste val binnen een jaar | −28% | −28% | 0 |
+
+Met 0,30% risico 2,5 in plaats van 2,7% per maand. De keuzes blijven staan: bij 30% val geeft trend 50 dagen met break-even bij +1 nu 4,8% per maand, tegen 4,2 / 2,5 / 3,1% voor 25, 100 en 200 dagen, 3,8% voor vier lijnen samen, 4,3% zonder break-even en 4,6% met break-even bij +0,5. De regels veranderen niet; `TACTIEK.md` is aangepast. "Elk jaar winst voor de sweep op alleen bitcoin" (ronde 149) klopt niet meer voor 2016 (rond nul).
+
+**Ook bij ronde 159:** de uitkomsten van 2011 en 2012 (trend −29 / −18R, sweep +16 / +75R) zeggen bijna niets, omdat Bitstamp toen in 33 tot 97% van de uren stilstond. 2013, 2014 en 2015 zijn wel goed gemeten en in alle drie wint zowel de trend als de sweep. De conclusie van die ronde blijft dus staan, met één jaar minder bewijs.
+
+### Conclusie van ronde 160
+
+**De bitcointrend blijft zoals hij is.** 43 andere instellingen en één combinatie: zes slagen op 2013–2017, drie daarvan (stop 5, stop 6, meeschuivend 8) ook op 2018–2022, en geen enkele helpt de hele rekening. **Niet opnieuw proberen**, vooral de snelle uitstap (12 uur) niet: die lijkt op 2013–2017 prachtig en faalt daarna.
+
+**Narekenen** (Bitstamp-uren maken met `blind12.py`, zelfde openbare bron, 2016 en 2017 erbij; werkmap van de proefbank met `TVW_KLOK` en `candles`):
+
+```
+g++ -O3 -march=native -std=c++20 -o btctrend prive/btctrend.cpp
+python3 prive/btctrend.py ./btctrend <Bitstamp BTC.bin> kies                          # trap 1
+python3 prive/btctrend.py ./btctrend <eigen BTC.bin tot eind 2022> bevestig K=6 tr=8  # trap 2
+sim starten <werkmap> <jaar> ... btrail=8   (of bstop=6)                              # trap 3, opdracht als in rondes 154 en 157
+python3 prive/dun.py haal eth.csv && python3 prive/dun.py maak <TVW_DATA> <nieuw> <BTC.bin> eth.csv && TVW_DATA=<nieuw> python3 prive/drie.py lots
+```

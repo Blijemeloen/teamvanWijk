@@ -6,7 +6,7 @@ Hier staat altijd de beste versie van dit moment. Wordt er iets beters gevonden,
 |---|---|---|---|
 | [`1 Challenge halen`](1%20Challenge%20halen/) | je de FTMO 2-Step wilt halen | 78% binnen een half jaar (2026), met hoogstens drie challenges | Robot zit erbij |
 | [`2 Funded houden`](2%20Funded%20houden/) | je geslaagd bent | 0,9% per maand (2026), 0 rekeningen kwijt | Robot zit erbij |
-| [`3 Privé account`](3%20Priv%C3%A9%20account/) | je later eigen geld wilt handelen | +3% in het jaar 2018, gemiddeld 5,0% per maand | Nog niet: alleen regels en cijfers |
+| [`3 Privé account`](3%20Priv%C3%A9%20account/) | je later eigen geld wilt handelen | +3% in het jaar 2018, gemiddeld 4,7% per maand | Nog niet: alleen regels en cijfers |
 
 Zwakste jaar: bij 1 en 2 over 2023 tot en met 2026, bij 3 over 2016 tot en met 2026. In 2018 tot en met 2022 deden 1 en 2 het veel minder.
 
