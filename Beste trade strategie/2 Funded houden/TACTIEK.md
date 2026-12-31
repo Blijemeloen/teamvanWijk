@@ -76,6 +76,7 @@ Bij het kopen van een challenge kies je Standard of Swing. **Kies Standard.** Op
 | Geld na twee jaar, begonnen in 2018 tot en met 2020 | 501 dollar | 512 dollar | +11 |
 | Geld na twee jaar, begonnen in 2023 of 2024 | 1.385 dollar | 2.429 dollar | +1.044 |
 
+- Op een rekening van 50.000 is het hetzelfde: 86% tegen 82%, en in 2026 75% tegen 64%.
 - In sommige landen heeft Swing 3% dagverlies en 6% doel in fase 2. Dan slaagt hij in 80%, en in 2026 in 60%.
 - Van Standard kun je later geen Swing maken. Andersom kan wel.
 - Heb je al Swing met 5% dagverlies? Het kantoor kan ermee werken, de robot niet. Uitbetalen: stop op vrijdag voor 22.30 uur de sessie, sluit alles en vraag het dan pas aan. FTMO betaalt alleen uit als alles dicht is.

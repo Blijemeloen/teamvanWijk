@@ -39,7 +39,7 @@ Beide fases binnen een half jaar, met hoogstens drie challenges:
 
 - Binnen 30, 60 en 90 dagen: 20, 39 en 56%.
 - Met maar een challenge: 72% geslaagd, 15% kwijt.
-- In 2018 tot en met 2022 was het veel lager: ongeveer 54%.
+- In 2018 tot en met 2022 was het veel lager: ongeveer 49% (gemiddelde van vier klokken).
 - Per 100 keer beginnen raak je onderweg 11 rekeningen kwijt.
 
 ## Let op
