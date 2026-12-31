@@ -366,6 +366,8 @@ Halen er meer: T1 omdat die het eenvoudigst is, tenzij een andere nog 10% meer g
 
 **Toegevoegd na de eerste meting, vóór de tweede.** De eerste meting van T2 en T3 gebruikte per ongeluk nog de oude uitbetaling met bitcoin open; de reparatie stond wel in de uitleg maar niet in het programma. Die meting telt niet en wordt overgedaan. Welke helft van de weekenden dicht gaat, was bovendien willekeurig gekozen. Daarom wordt ook de andere helft gemeten (`onderhoudv=1`) en **telt het gemiddelde van de twee helften**. De eisen blijven gelijk.
 
+**Toegevoegd na stap 1, vóór de uitkomst van stap 2.** T2 haalt stap 1 (gemiddelde van de twee helften), T1 en T3 niet. Er komt één strengere eis bij. Bitcoin kan in het weekend ineens hard vallen (in het weekend van 8 mei 2020 13% in een kwartier), en ook in een gewoon weekend ligt MT5 een keer 10 en een keer 70 minuten stil. Daarom *stap 2b, harde val*: elke stop sluit op de slechtste koers van dat kwartier in plaats van op de stop zelf (`slecht=1`, 2013–2022, klok 0 en 30). T2 mag dan niet meer rekeningen kwijtraken dan nu met dezelfde instelling, en moet nog steeds meer opleveren.
+
 **Stap 2, dubbele kosten** (spread en commissie van goud en bitcoin, klok 0 en 30): nog steeds beter dan nu met dubbele kosten, in allebei de perioden.
 **Stap 3, één controle op 2023–2026** (vier klokken): minstens 5% meer, zwakste jaar niet lager, zonder het beste jaar niet slechter dan nu, en eis 2, 3 en 4. *Niet helemaal blind:* uit ronde 154 is bekend dat alles openlaten daar 10 tot 23% meer gaf.
 **Stap 4, geld:** de hele weg over twee jaar (challenge en funded) moet in allebei de perioden minstens gelijk zijn aan nu.
