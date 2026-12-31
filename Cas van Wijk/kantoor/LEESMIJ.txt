@@ -127,11 +127,14 @@ V27.54: KLAAR VOOR DE VPS
 2. FUNDED HOUDEN VRAAGT JE REKENINGTYPE: Standard of Swing. Standard werkt
    precies zoals in V27.53. Bij Swing blijft alles open in het weekend, op
    feestdagen en rond nieuws, en geldt de instapregel van punt 1.
-   Kleinere test, winst per maand:
+   KOOP STANDARD. Opnieuw gemeten op 31 december 2026, winst per maand:
                  2023   2024   2025   2026  samen  2018-2022
-     Standard   2,00%  0,96%  2,31%  0,91%  1,60%      0,82%
-     Swing      2,61%  0,80%  3,51%  1,06%  2,07%      1,01%
-   Een challenge op Swing slaagt iets minder vaak: 86% tegen 88%.
+     Standard   2,33%  1,60%  2,56%  0,91%  1,93%      0,68%
+     Swing      2,79%  1,46%  3,37%  1,01%  2,25%      0,81%
+   Een challenge op Swing slaagt minder vaak: 85% tegen 88%, en in 2026 70%
+   tegen 79%. Eerst stond hier meer winst voor Swing. Dat was te mooi.
+   UITBETALEN OP SWING: stop op vrijdag voor 22.30 uur de sessie, sluit alles
+   en vraag het dan pas aan. FTMO betaalt alleen uit als alles dicht is.
    LET OP: bij kopers uit sommige landen heeft Swing 3% dagverlies en 6% doel
    in fase 2. Daar is het kantoor niet voor gemaakt. Koop dan Standard.
 3. START-VPS.cmd: HET KANTOOR DAG EN NACHT OP EEN VPS. Zie hieronder.
@@ -1351,6 +1354,7 @@ Eerlijk over de grenzen:
   kantoor blijven de eerste stop en het doel in MT5 staan.
 
 INSTELLEN
+   (31 december 2026: punt 1 was voor de tactiek van toen. Koop nu Standard.)
 1. Koop de FTMO 2-Step als accounttype Swing. Dat kan alleen bij de
    aankoop. Op een gewoon (Standard) FTMO Account moet je na de
    challenge alles sluiten voor het weekend en voor pauzes langer dan
