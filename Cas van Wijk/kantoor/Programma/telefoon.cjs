@@ -1,11 +1,11 @@
 'use strict';
 // V27.55: Team van Wijk op je telefoon. Een aparte pagina die alleen laat zien, nooit bedient: elke vraag anders dan GET wordt geweigerd,
 // behalve /melding (V27.57): daarmee zet een telefoon met de sleutel zijn eigen meldingen aan of uit (melding.cjs).
-// en er is geen weg naar orders, sessies of instellingen. Alleen bereikbaar via Tailscale en met de sleutel uit de QR-code. Staat uit tot je hem aanzet bij Controle.
+// V27.59: de grafieken en de geschiedenis van je trades (telefoon-boek.cjs). Er is geen weg naar orders, sessies of instellingen. Alleen bereikbaar via Tailscale en met de sleutel uit de QR-code. Staat uit tot je hem aanzet bij Controle.
 const fs=require('node:fs'), path=require('node:path'), {execFile}=require('node:child_process');
-const meldingdeel=require('./melding.cjs');
+const meldingdeel=require('./melding.cjs'),boekdeel=require('./telefoon-boek.cjs');
 const POORT=+process.env.TVW_TELEFOONPOORT||18773, MIN=6e4, map='kantoor-hulp', LOKAAL=+process.env.TVW_TELEFOONLOKAAL||18774, REGEL='Team van Wijk telefoon';
-const PAGINA={'/':['telefoon.html','text/html'],'/telefoon-pagina.js':['telefoon-pagina.js','text/javascript'],'/telefoon-sw.js':['telefoon-sw.js','text/javascript'],'/icon.svg':['icon.svg','image/svg+xml']};
+const PAGINA={'/':['telefoon.html','text/html'],'/telefoon-pagina.js':['telefoon-pagina.js','text/javascript'],'/telefoon-grafiek.js':['telefoon-grafiek.js','text/javascript'],'/telefoon-sw.js':['telefoon-sw.js','text/javascript'],'/icon.svg':['icon.svg','image/svg+xml']};
 const KOP={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store',
   'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"};
 
@@ -15,7 +15,8 @@ const rij=(x,n)=>Array.isArray(x)?x.slice(0,n):[];
 function redenen(w){
   if(!w||typeof w!=='object')return null;
   return {nee:tekst(w.nee,400),markten:rij(w.markten,8).map(m=>({naam:tekst(m?.naam,30),at:Number.isFinite(m?.at)?m.at:0,nee:tekst(m?.nee,400),
-    delen:rij(m?.delen,8).map(d=>({naam:tekst(d?.naam,80),tekst:tekst(d?.tekst,400)})).filter(d=>d.naam&&d.tekst)})).filter(m=>m.naam)};
+    ...(typeof m?.code==='string'&&/^[A-Z0-9]{3,12}$/.test(m.code)?{code:m.code}:{}),
+    delen:rij(m?.delen,8).map(d=>({naam:tekst(d?.naam,80),tekst:tekst(d?.tekst,400),...(Number.isFinite(d?.niveau)&&d.niveau>0?{niveau:d.niveau}:{})})).filter(d=>d.naam&&d.tekst)})).filter(m=>m.naam)};
 }
 // Waarom een trade is gemaakt en gesloten, in gewone woorden. De bron is wat het kantoor bij de order bewaarde; zonder bewaarde reden zeggen we dat.
 function waaromTrade(x){
@@ -46,7 +47,7 @@ const metRonde=['halen','funded','plus','snel'], KLEUR={goed:'groen',let:'oranje
 const meterKort=m=>!m?.instelling||!metRonde.includes(m.tactiek)?null:{kleur:KLEUR[m.kleur],titel:m.titel,uitleg:m.uitleg,dag:m.n,stand:m.stand,doel:m.doel,laag:m.norm.p10,hoog:m.norm.p90,laatste:m.laatste,
   lijn:m.lijn.map(r=>[r[0],r[2],r[4]]),punten:m.punten.slice(-400).map(([n,v])=>[n,Math.round(v*100)/100])};
 function netjes(o){
-  return {tactiek:tekst(o?.tactiek,60),fase:tekst(o?.fase,60),uitleg:tekst(o?.uitleg,600),signalen:o?.signalen===true,waarom:redenen(o?.waarom),
+  return {tactiek:tekst(o?.tactiek,60),fase:tekst(o?.fase,60),uitleg:tekst(o?.uitleg,600),signalen:o?.signalen===true,vanaf:Number.isFinite(o?.vanaf)?o.vanaf:0,waarom:redenen(o?.waarom),
     regels:rij(o?.regels,20).map(r=>[tekst(r?.[0],60),tekst(r?.[1],200)]).filter(r=>r[0]&&r[1]),
     meldingen:rij(o?.meldingen,15).map(m=>({at:Number.isFinite(m?.at)?m.at:0,tekst:tekst(m?.tekst,300),n:Number.isInteger(m?.n)&&m.n>1?m.n:1})).filter(m=>m.at>0&&m.tekst)};
 }
@@ -73,13 +74,14 @@ function firewall(aan,doe=execFile){
   return vraag(['delete','rule','name='+REGEL]).then(()=>!aan||vraag(['add','rule','name='+REGEL,'dir=in','action=allow','protocol=TCP','localport='+POORT,'remoteip=100.64.0.0/10']));
 }
 
-module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,windows=process.platform==='win32',netsh,haal,tailscale}){
+module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,candles=async()=>({}),lang=async()=>null,windows=process.platform==='win32',netsh,haal,tailscale}){
   // in de zip staat Koers in Programma\koers, in GitHub naast de map van het kantoor
   const deel=['koers','../../forex-geheugen/Programma'].map(p=>path.join(__dirname,p,'telefoon.cjs')).find(f=>fs.existsSync(f));
   const bewaar=(naam,x)=>writeAtomic(map,naam,JSON.stringify(x)),lees=async naam=>{const r=await optionalRead(map,naam);try{return r?JSON.parse(r):null;}catch{return null;}};
   const meter=async()=>hulp.meter?await hulp.meter().catch(()=>null):null;
   const melding=meldingdeel({portfolio,bewaar,lees,omschrijf,poort:LOKAAL,haal,hart:hulp.hart,reden:async()=>{const [t,p]=await Promise.all([status(false),portfolio().catch(()=>null)]);return oordeel({nu:Date.now(),t,s:sessie(),noodstop:hulp.stand().noodstop,verslag,portfolio:p}).redenen[0]||'';},
     dagtekst:async(p,dag)=>dagtekst(p,await status(false),await meter(),dag,x=>meldingdeel.nl(x).dag)});
+  const boek=boekdeel({portfolio,lees,bewaar,candles,lang,waaromTrade,waaromDicht});
   let verslag=null,muur=true;
   function meld(o){verslag={...netjes(o),at:Date.now()};return {ok:true};}
 
@@ -91,14 +93,32 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
   }
   async function maak(){
     const [t,p,m]=await Promise.all([status(false),portfolio().catch(()=>null),meter()]),nu=Date.now(),s=sessie(),noodstop=hulp.stand().noodstop;
-    const stil=hulp.stilstand(nu,1),trade=x=>({markt:x.market,kant:x.side,lots:x.volume,deel:x.strategy||''});
+    await boek.bij(p).catch(()=>{});
+    const stil=hulp.stilstand(nu,1),trade=x=>({markt:x.market,kant:x.side,lots:x.volume,deel:x.strategy||'',cijfers:Math.min(5,t.quotes?.[x.market]?.digits??2)});
     return {nu,...oordeel({nu,t,s,noodstop,verslag,portfolio:p}),
       loopt:!!s&&s.end>nu,altijd:!!s&&s.end>nu&&s.rolling===true,gekeken:s?.beat||0,stil:stil.gemeten?Math.round(stil.uren*60):null,
       soort:t.connected?(t.demo?'demo of challenge':'echt geld'):'',
       geld:p?{valuta:p.currency,saldo:p.balance,vermogen:p.equity,vandaag:t.connected&&Number.isFinite(t.dayPnl)?t.dayPnl:null,at:p.at,vers:p.live}:null,
-      open:(p?.positions||[]).slice(0,40).map(x=>({...trade(x),van:x.opened,instap:x.entry,koers:x.price,stop:x.sl,winst:x.pnl+(+x.swap||0),...waaromTrade(x)})),
-      dicht:(p?.closed||[]).slice(0,10).map(x=>({...trade(x),tot:x.closed,winst:x.pnl,...waaromTrade(x),sluit:waaromDicht(x)})),
-      melding:melding.publiek(),dagbericht:melding.dagbericht(),meter:meterKort(m),team:verslag};
+      open:(p?.positions||[]).slice(0,40).map(x=>({...trade(x),id:x.id,van:x.opened,instap:x.entry,koers:x.price,stop:x.sl,doel:x.tp,rente:+x.swap||0,bijStop:x.slMoney,winst:x.pnl+(+x.swap||0),trend:/^Koers raakt /.test(x.reason||''),...waaromTrade(x)})),
+      boek:boek.merk(vanaf()),
+      grafiek:markten(t,p),melding:melding.publiek(),dagbericht:melding.dagbericht(),meter:meterKort(m),team:verslag};
+  }
+  // Welke markten een grafiek hebben: die van de tactiek en die met een open trade.
+  const markten=(t,p)=>[...new Set([...(verslag?.waarom?.markten||[]).map(m=>m.code).filter(Boolean),...(p?.positions||[]).map(x=>x.market)])].concat(verslag?.waarom?.markten?.length?[]:['XAUUSD','BTCUSD']).filter((m,i,a)=>Object.hasOwn(t.quotes||{},m)&&a.indexOf(m)===i);
+  const vanaf=()=>verslag?.vanaf||0;
+  async function plaat(markt,tijd,n){
+    const [t,p]=await Promise.all([status(false),portfolio().catch(()=>null)]);
+    if(!markten(t,p).includes(markt))return null;
+    // Het instappunt alleen als het verslag vers is en er niets is dat instappen nu tegenhoudt.
+    const w=verslag&&Date.now()-verslag.at<3*MIN?verslag.waarom?.markten.find(m=>m.code===markt):null;
+    return boek.grafiek({markt,tijd,n,p,quote:t.quotes[markt],koopt:w&&!w.nee?w.delen.find(d=>d.niveau)?.niveau:null,vanaf:vanaf()});
+  }
+  // Elke vraag hoogstens een keer per 2 seconden uitrekenen, ook met meer telefoons.
+  const platen=new Map();
+  function een(naam,doe){
+    const oud=platen.get(naam);if(oud&&Date.now()-oud.at<2000)return oud.p;
+    if(platen.size>60)platen.clear();
+    const p=doe();platen.set(naam,{at:Date.now(),p});p.catch(()=>platen.delete(naam));return p;
   }
   async function bedien(req,res,{host,mag}){
     const stuur=(code,type,data)=>{res.writeHead(code,{...KOP,'Content-Type':type+(type.startsWith('image')?'':'; charset=utf-8')});res.end(data);};
@@ -111,10 +131,21 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
         try{return stuur(200,'application/json',JSON.stringify(await melding.vraag(JSON.parse(t))));}catch(e){return stuur(400,'text/plain',e instanceof SyntaxError?'Ongeldige vraag.':e.message);}
       }
       if(req.method!=='GET')return stuur(405,'text/plain','Alleen kijken.');
-      const route=new URL(req.url,'http://'+host).pathname,f=Object.hasOwn(PAGINA,route)&&PAGINA[route];
+      const adres=new URL(req.url,'http://'+host),route=adres.pathname,f=Object.hasOwn(PAGINA,route)&&PAGINA[route];
       if(f)return stuur(200,f[1],await fs.promises.readFile(path.join(__dirname,f[0])));
       if(!mag(req))return stuur(401,'text/plain','Scan de QR-code in het kantoor opnieuw.');
       if(route==='/stand')return stuur(200,'application/json',JSON.stringify(await stand()));
+      const json=(x,leeg)=>x?stuur(200,'application/json',JSON.stringify(x)):stuur(404,'text/plain',leeg),q=k=>adres.searchParams.get(k)||'';
+      if(route==='/grafiek'){
+        const markt=q('markt'),tijd=q('tijd'),n=+q('n')||0;
+        if(!/^[A-Z0-9]{3,12}$/.test(markt)||!Object.hasOwn(boekdeel.TIJDEN,tijd)||!Number.isInteger(n)||n<0)return stuur(400,'text/plain','Ongeldige markt of periode.');
+        return json(await een(markt+tijd+n,()=>plaat(markt,tijd,n)),'Geen koersen van deze markt.');
+      }
+      if(route==='/geschiedenis')return json(await een('boek',async()=>boek.lijst(vanaf(),(await status(false)).quotes)),'');
+      if(route==='/trade'){
+        const id=q('id');if(!/^\d{1,20}$/.test(id))return stuur(400,'text/plain','Ongeldige trade.');
+        return json(await een('t'+id,async()=>{const [t,p]=await Promise.all([status(false),portfolio().catch(()=>null)]);return boek.trade(id,p,t.quotes);}),'Deze trade is niet bewaard.');
+      }
       stuur(404,'text/plain','Onbekende pagina.');
     }catch(e){if(!res.headersSent)stuur(500,'text/plain','Er ging iets mis.');else res.end();console.error('Telefoon: '+e.message);}
   }
@@ -123,7 +154,7 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
   const klaar=async()=>({...await lijn.stand(),muur,telefoons:melding.aantal()});
   return {
     meld,oordeel,
-    begin:()=>lijn?melding.begin().then(()=>lijn.start()).then(a=>{if(a.length)console.log('Je telefoon kan het team volgen via '+a.join(' en ')+'.');}).catch(e=>console.error('Telefoon: '+e.message)):null,
+    begin:()=>{setInterval(()=>boek.bij().catch(()=>{}),5*MIN).unref();return lijn?melding.begin().then(()=>lijn.start()).then(a=>{if(a.length)console.log('Je telefoon kan het team volgen via '+a.join(' en ')+'.');}).catch(e=>console.error('Telefoon: '+e.message)):null;},
     stand:async()=>lijn?klaar():weg,
     async zet(o){
       if(o?.meldingen===true){

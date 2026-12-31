@@ -53,11 +53,12 @@
         const p = tvwFundPlan[x.name], a = x.name in tvwAzieGewicht;
         // Onderdelen voor een andere markt horen hier niet bij.
         if (p && p.market !== m || a && m !== "XAU/USD") return null;
-        return { naam: p ? "Trend" : a ? "Azië" : x.name, tekst: p ? trend(x, naam) : a ? azie(x.name, s, nu) : x.reason };
+        // V27.59: het instappunt gaat ook als getal mee, voor de lijn in de grafiek. Niet als het te laat is of het maximum al loopt.
+        return { naam: p ? "Trend" : a ? "Azië" : x.name, tekst: p ? trend(x, naam) : a ? azie(x.name, s, nu) : x.reason, ...(p && x.wacht && !x.wacht.laat ? { niveau: x.wacht.niveau } : {}) };
       }).filter(Boolean);
       // Signaal geraakt maar toch geen order: de reden van de laatste ronde.
       const fout = !oud && !nee && !alles && r.direction !== "WACHTEN" && s?.log.find(x => nu - x.at < 15e4 && x.line.startsWith(m + " · ") && !/ · (LONG|SHORT) · /.test(x.line) && !ROUTINE.test(x.line));
-      return { naam, at: r?.at || 0, nee: nee || (fout ? "Er was een signaal, maar geen order: " + fout.line.slice(m.length + 3) : ""), delen };
+      return { naam, code: m.replace("/", ""), at: r?.at || 0, nee: nee || (fout ? "Er was een signaal, maar geen order: " + fout.line.slice(m.length + 3) : ""), delen };
     }) };
   }
 
@@ -65,7 +66,7 @@
   function verslag() {
     const s = tvwLive.session, loopt = !!(s?.active || s?.wacht), cfg = (loopt ? s : tvwLive).config || {}, namen = cfg.strategies || [], account = String(s?.account || tvwTerminal?.account || "");
     const zonder = x => { const t = String(x ?? ""); return account.length > 3 ? t.replaceAll(account, "van MT5") : t; };
-    const uit = { tactiek: namen.length === 1 ? tvwKeuzes.find(k => k.goed.strategies[0] === namen[0])?.naam || namen[0] : namen.length ? namen.length + " tactieken" : "", fase: "", uitleg: "", signalen: loopt && !cfg.auto, waarom: null, regels: [],
+    const uit = { tactiek: namen.length === 1 ? tvwKeuzes.find(k => k.goed.strategies[0] === namen[0])?.naam || namen[0] : namen.length ? namen.length + " tactieken" : "", fase: "", uitleg: "", signalen: loopt && !cfg.auto, vanaf: tvwOpnieuw.vanaf, waarom: null, regels: [],
       meldingen: (s?.log || []).slice(0, 15).map(x => ({ at: x.at, tekst: zonder(x.line), n: x.n || 1 })) };
     // Dezelfde regels als de tegel bij Overzicht > Live, dus de telefoon rekent zelf niets uit.
     const eigen = namen.length === 1 && [tvwIsHaal, tvwIsHoud, tvwIsPlus, tvwIsSnel].some(f => f(namen[0])), tegel = eigen ? window.tvwSnel?.tegel() : null;

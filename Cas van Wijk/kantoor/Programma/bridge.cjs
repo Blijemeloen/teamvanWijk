@@ -43,12 +43,12 @@ const chatgpt=chatgptStudy({origin,home:process.env.LOCALAPPDATA||appdata});
 const claude=claudeStudy({home:process.env.LOCALAPPDATA||appdata});
 const koers=koersdeel(origin);
 const orb=orbdeel({root,status,optionalRead,writeAtomic});
-const hulp=hulpdeel({root,versie:'V27.58',status,portfolio,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
+const hulp=hulpdeel({root,versie:'V27.59',status,portfolio,optionalRead,writeAtomic,longGold,longBtc,koers,eva,orb,
   agenda,agendaStand:()=>({at:agendaMemo?.at||0,fout:agendaFout}),sessie:()=>active,
   inloggen:process.argv.includes('--vps')?vpsdeel.logtIn:null,
   // Noodstop: haal orders terug die MT5 nog niet heeft opgepakt.
   annuleer:async()=>{let geannuleerd=0,opgepakt=0;for(const id of [...queued.keys()])await cancel(id).then(()=>geannuleerd++,()=>opgepakt++);return {geannuleerd,opgepakt};}});
-const telefoon=telefoondeel({status,portfolio,sessie:()=>active,hulp,optionalRead,writeAtomic});
+const telefoon=telefoondeel({status,portfolio,sessie:()=>active,hulp,optionalRead,writeAtomic,candles:async m=>readBars(await optionalRead('candles',m+'.txt')),lang:async m=>m==='XAUUSD'?longGold():m==='BTCUSD'?longBtc():null});
 const tickerId=/^[a-f0-9]{32}$/;
 // V27.48, V27.49, V27.51 en V27.53: deze tactieken zijn alleen voor een demorekening (een FTMO-rekening is dat in MT5 ook). De brug weigert ze op een rekening met echt geld, ook als de pagina dat niet doet.
 const alleenDemo=(namen,t)=>{if(!t.demo)for(const [begin,naam] of [['Rustige trend','De rustige trend'],['Snelle versie','De snelle versie'],['1.3 Plus','1.3 Plus'],['Challenge halen','Challenge halen'],['Funded houden','Funded houden']])if(namen.some(x=>String(x).startsWith(begin)))throw Error(naam+' werkt alleen op een demorekening. Deze rekening is met echt geld.');};
@@ -705,12 +705,12 @@ const server=http.createServer(async(req,res)=>{
   }catch(e){if(!res.headersSent)send(res,400,{error:e.message});}
 });
 server.on('error',e=>{
-  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.58 start.':e.message)
+  console.error(e.code==='EADDRINUSE'?'Kantoor draait al. Sluit de vorige versie voordat je V27.59 start.':e.message)
   // 3 = START-VPS.cmd hoeft het niet opnieuw te proberen.
   process.exit(e.code==='EADDRINUSE'?3:1)
 })
 server.listen(port,'127.0.0.1',()=>{
-  console.log('Team van Wijk V27.58 | '+origin+' | Houd dit venster open.')
+  console.log('Team van Wijk V27.59 | '+origin+' | Houd dit venster open.')
   koers.start()
   telefoon.begin()
   orb.start()

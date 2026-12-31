@@ -4,69 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f1a17">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Team van Wijk">
 <title>Team van Wijk</title>
 <link rel="icon" href="/icon.svg">
 <style>
-:root{color-scheme:light dark;--bg:#f3f5f2;--vak:#fff;--tekst:#17211d;--zacht:#5a6762;--lijn:#dde3de;--goed:#17704a;--let:#865400;--fout:#a3242b}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1a17;--vak:#182622;--tekst:#eef4f0;--zacht:#a1b1aa;--lijn:#2b3b36;--goed:#66cf9d;--let:#e8c176;--fout:#ff9a9d}}
+:root{color-scheme:dark;--bg:#000;--balk:#26282a;--tekst:#fff;--zacht:#a3a9b2;--lijn:#33363a;--blauw:#4d9bff;--rood:#ff6059;--goed:#66cf9d;--let:#f0b35a;--op:#26a69a;--neer:#ef5350;--smal:"Roboto Condensed","sans-serif-condensed",system-ui,sans-serif;--voet:calc(64px + env(safe-area-inset-bottom))}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tekst);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));display:grid;gap:14px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-h1{font-size:1.15rem;margin:0}
-h2{font-size:1rem;margin:0 0 8px}
+[hidden]{display:none!important}
+header,main,nav>div{max-width:680px;margin:0 auto}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;min-height:60px;padding:max(8px,env(safe-area-inset-top)) 16px 8px;background:var(--bg)}
+header>div{flex:1;min-width:0}
+h1{font:500 1rem/1.25 var(--smal);margin:0}
+#onder{font:400 1.25rem/1.25 var(--smal);color:var(--zacht);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onder.winst{color:var(--blauw)}#onder.verlies{color:var(--rood)}
+h2{font-size:.95rem;font-weight:600;margin:0;padding:8px 16px;background:var(--balk);color:#c6cbd1}
+h3{font-size:1rem;margin:0 0 4px}
 p{margin:0}
 small,.zacht{color:var(--zacht);font-size:.875rem}
-section{background:var(--vak);border:1px solid var(--lijn);border-radius:12px;padding:16px;min-width:0;overflow-wrap:anywhere}
-[hidden]{display:none!important}
-#licht strong{display:block;font-size:1.25rem}
-#licht p{margin-top:4px}
-.groen{color:var(--goed)}.oranje{color:var(--let)}.rood{color:var(--fout)}
-#vermogen{font-size:2rem;font-weight:700;line-height:1.15}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0 0}
-dt{color:var(--zacht)}dd{margin:0;text-align:right}
+main{padding-bottom:calc(var(--voet) + 16px);overflow-x:clip}
+section{min-width:0;overflow-wrap:anywhere}
+.in{padding:12px 16px 16px}
+.groen{color:var(--goed)}.oranje{color:var(--let)}.rood{color:var(--rood)}
+.winst,.koop{color:var(--blauw)}.verlies,.verkoop{color:var(--rood)}
+#licht{padding:8px 16px 14px}
+#licht strong,#meter strong{display:block;font-size:1.15rem}
+#licht p,#meter p{margin-top:4px}
+dl{margin:0;padding:8px 16px 14px}
+dl div{display:flex;align-items:baseline;gap:10px;padding:4px 0}
+dt{flex:1;display:flex;align-items:baseline;gap:10px;font-weight:600;white-space:nowrap}
+dt::after{content:"";flex:1;min-width:12px;border-bottom:2px dotted #3d4045}
+dd{margin:0;text-align:right;font-weight:600;max-width:68%}
 ul{list-style:none;margin:0;padding:0}
-li{padding:10px 0;border-top:1px solid var(--lijn)}
-li:first-child{border-top:0;padding-top:0}li:last-child{padding-bottom:0}
-.regel{display:flex;justify-content:space-between;gap:12px}
-.regel b{white-space:nowrap}
-.knoppen{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:1px solid var(--lijn);border-radius:10px;background:var(--bg);color:var(--tekst);cursor:pointer}
-#aan{background:#17704a;border-color:#17704a;color:#fff}
-button:disabled{opacity:.6}
-li p{margin-top:4px}
-details{margin-top:6px}
-summary{color:var(--zacht);font-size:.875rem;padding:8px 0;cursor:pointer}
-details p{color:var(--zacht);font-size:.875rem}
-#meter strong{display:block;font-size:1.1rem}#meter p{margin-top:4px}
-#meter svg{display:block;width:100%;height:auto;margin-top:10px}#meter text{font-size:12px;fill:var(--zacht)}
+li{border-bottom:1px solid var(--lijn)}
+li.los{padding:12px 16px}
+li.stop{box-shadow:inset 4px 0 #ff8a1f}li.doel{box-shadow:inset 4px 0 var(--goed)}
+.rij{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:9px 16px;border:0;border-radius:0;background:none;color:inherit;text-align:left;font:400 1.15rem/1.3 var(--smal);cursor:pointer;list-style:none}
+.rij::-webkit-details-marker{display:none}
+.rij b{font-weight:600}
+.rij>span:last-child{text-align:right;white-space:nowrap}
+.rij small{display:block;font-size:1.05rem}
+.rij .toen{font-size:.95rem}
+.rij strong{font-weight:600}
+details .in{padding-top:2px}
+details dl{padding:0 0 10px}
+details dl div{padding:2px 0}
+details.meer{margin-top:4px}
+.meer summary{color:var(--zacht);font-size:.875rem;padding:10px 0;cursor:pointer}
+.meer p{color:var(--zacht);font-size:.875rem;margin-bottom:6px}
+.knoppen{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:1px solid var(--lijn);border-radius:10px;background:#17191b;color:var(--tekst);cursor:pointer}
+button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--blauw);outline-offset:-2px}
+#aan{background:#1f6fd6;border-color:#1f6fd6}
+#terug,#staat{border:0;background:none;padding:0;min-width:44px}
+#terug{margin-left:-10px;font-size:1.5rem}
+#staat{font-size:.875rem;line-height:1.3;text-align:right}
+#staat small{display:block;font-weight:400}
+.kies{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--lijn)}
+.kies button{flex:1 0 auto;padding:8px 10px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--zacht);white-space:nowrap}
+.kies button[aria-pressed=true]{color:var(--tekst);border-color:var(--blauw)}
+.kies .klein{flex:0 0 auto;min-width:44px}
+#boven{display:flex}#boven .kies{flex:1 1 auto}#boven .kies+.kies{border-left:1px solid var(--lijn)}
+.plaat svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:0}
+.plaat svg:focus-visible{outline:2px solid var(--blauw);outline-offset:-2px}
+.plaat{display:flex;flex-direction:column;height:max(280px,calc(100dvh - 60px - 45px - 53px - var(--voet) - 34px))}
+.plaat>svg{flex:1;min-height:0}
+#toen{height:max(260px,min(52dvh,440px))}
+.cijfers{padding:5px 16px;font:400 .82rem/1.4 var(--smal);color:var(--zacht)}.cijfers span{margin-right:8px;white-space:nowrap}.cijfers span:first-child{display:block;color:#c6cbd1}
+.plaat text{font-size:12px;fill:var(--zacht)}
+.raster{stroke:#1d2023}.raster.streep{stroke:#3d4045;stroke-dasharray:3 4}.scheiding{stroke:#4a4e54}
+.op{fill:var(--op)}.neer{fill:var(--neer)}
+.lijn{stroke-dasharray:6 5}.lijn.koop,.lijn.in.koop{stroke:var(--blauw)}.lijn.verkoop{stroke:var(--rood)}.lijn.stop,.lijn.doel,.lijn.uit{stroke:#8d939b}.lijn.koopt{stroke:var(--let);stroke-dasharray:2 4}
+.plaat text.naam{paint-order:stroke;stroke:#000;stroke-width:4px;fill:#c6cbd1}.plaat text.koop{fill:var(--blauw)}.plaat text.verkoop{fill:var(--rood)}.plaat text.koopt{fill:var(--let)}
+.nu{stroke:#8d939b;stroke-width:.7}.nuvak{fill:#e8eaed}.plaat text.nutekst{fill:#000;font-weight:600}
+.pijl{stroke:#000}.pijl.koop{fill:var(--blauw)}.pijl.verkoop{fill:var(--rood)}
+.trade{stroke-width:1.6;stroke-dasharray:3 3}.trade.winst,circle.winst{stroke:var(--blauw)}.trade.verlies,circle.verlies{stroke:var(--rood)}circle.uit{fill:#000;stroke-width:2}
+.rsi{fill:none;stroke:#b48cff;stroke-width:1.6}.kruis{stroke:#c6cbd1;stroke-dasharray:2 3}
+.onderschrift{padding:8px 16px}
+#meter div svg{display:block;width:100%;height:auto;margin-top:10px}#meter text{font-size:12px;fill:var(--zacht)}
 #meter .band{fill:var(--zacht);opacity:.22}#meter .as{stroke:var(--lijn)}#meter .grens{stroke:var(--zacht);stroke-dasharray:4 4}
-#meter .eigen{stroke:var(--goed);stroke-width:2;fill:none}#meter .stip{fill:var(--goed);stroke:var(--vak);stroke-width:2}
-#markten>div{margin-top:12px}
-#markten h3{font-size:1rem;margin:0 0 4px}
-#markten p+p{margin-top:6px}
+#meter .eigen{stroke:var(--goed);stroke-width:2;fill:none}#meter .stip{fill:var(--goed);stroke:var(--bg);stroke-width:2}
+#markten>div+div{margin-top:14px}#markten p+p{margin-top:6px}#nee:not([hidden])+#markten>div:first-child{margin-top:12px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--lijn);padding-bottom:env(safe-area-inset-bottom)}
+nav>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:63px}
+nav button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;padding:0;border:0;border-radius:0;background:none;color:#d7dade;font-size:.75rem}
+nav button[aria-current]{color:var(--blauw)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+nav .pil{padding:0 8px;border-radius:9px;background:#12283f}nav .pil.verlies{background:#3a1513}
+@media(max-width:360px){.rij{font-size:1.02rem}.rij small{font-size:.94rem}.rij .toen{font-size:.82rem}}
+/* Telefoon gedraaid: de grafiek krijgt het hele scherm, de knoppen staan eronder. */
+@media(max-height:500px){header,main,nav>div{max-width:none}header{min-height:44px;padding-top:4px;padding-bottom:4px}h1:not(:only-child){display:none}#staat small{display:none}.plaat,#toen{height:max(190px,calc(100dvh - 53px - 46px - var(--voet)))}}
 </style>
 </head>
 <body>
+<header><button id="terug" aria-label="Terug naar geschiedenis" hidden>←</button><div><h1 id="kop">Team van Wijk</h1><p id="onder"></p></div><button id="staat"><span>Laden…</span><small id="tijd"></small></button></header>
 <main>
-<header><h1>Team van Wijk</h1><small id="tijd"></small></header>
-<section id="melding" hidden><h2>Melding bij elke trade</h2><p></p><div class="knoppen"><button id="aan">Meldingen aanzetten</button><button id="proef">Stuur een proef</button><button id="dag"></button><button id="uit">Uitzetten</button></div></section>
 <section id="licht" role="status"><strong>Laden…</strong><p></p></section>
-<div id="inhoud" hidden style="display:grid;gap:14px">
-<section id="geld"><small>Vermogen</small><div id="vermogen"></div><dl></dl></section>
-<section id="team"><h2></h2><p class="zacht"></p><dl></dl></section>
-<section id="meter"><h2>Loopt het zoals de test?</h2><strong></strong><p class="uitleg"></p><p class="zacht"></p><div></div></section>
-<section id="waarom"><h2>Waarom nu wel of geen trade?</h2><p id="nee"></p><div id="markten"></div></section>
-<section><h2>Open trades</h2><ul id="open"></ul></section>
-<section><h2>Laatst gesloten</h2><ul id="dicht"></ul></section>
-<section><h2>Laatste meldingen</h2><ul id="meldingen"></ul></section>
+<div id="inhoud" hidden>
+<div data-blad="team" hidden>
+<section id="team"><h2></h2><p class="zacht in"></p><dl></dl></section>
+<section id="waarom"><h2>Waarom nu wel of geen trade?</h2><div class="in"><p id="nee"></p><div id="markten"></div></div></section>
+<section id="meter"><h2>Loopt het zoals de test?</h2><div class="in"><strong></strong><p class="uitleg"></p><p class="zacht"></p><div class="tekening"></div></div></section>
+<p class="zacht in">Alleen kijken. Handelen of stoppen doe je in het kantoor zelf.</p>
 </div>
-<p class="zacht">Alleen kijken. Handelen of stoppen doe je in het kantoor zelf.</p>
+<div data-blad="grafiek" hidden>
+<div id="boven"><div class="kies" id="markt" role="group" aria-label="Markt"></div><div class="kies" id="periode" role="group" aria-label="Periode"></div></div>
+<div class="plaat" id="nu"></div>
+<div class="kies" id="bediening"><button class="klein" id="kleiner" aria-label="Meer candles in beeld">−</button><button class="klein" id="groter" aria-label="Minder candles in beeld">+</button><button id="rsi" aria-pressed="true">RSI</button><button id="naarnu" disabled>Naar nu</button></div>
+<p class="zacht onderschrift" id="buiten" hidden></p>
+</div>
+<div data-blad="handel" hidden>
+<section id="geld"><dl></dl></section>
+<section><h2>Posities</h2><ul id="open"></ul></section>
+</div>
+<div data-blad="geschiedenis" hidden>
+<div class="kies" id="sinds" role="group" aria-label="Hoe ver terug"></div>
+<section><dl id="som"></dl><ul id="dicht" style="border-top:1px solid var(--lijn)"></ul></section>
+<p class="zacht in">Tik op een trade voor de grafiek van toen. Tijden zijn Nederlandse tijd; MetaTrader toont de tijd van de broker.</p>
+</div>
+<div data-blad="trade" hidden>
+<div class="plaat" id="toen"></div>
+<section><dl id="feiten"></dl><div class="in" id="uitleg"></div></section>
+<div class="in knoppen" style="margin:0"><button id="ouder">‹ Ouder</button><button id="nieuwer">Nieuwer ›</button></div>
+</div>
+<div data-blad="berichten" hidden>
+<section id="melding" hidden><h2>Melding bij elke trade</h2><div class="in"><p></p><div class="knoppen"><button id="aan">Meldingen aanzetten</button><button id="proef">Stuur een proef</button><button id="dag"></button><button id="uit">Uitzetten</button></div></div></section>
+<section><h2>Laatste meldingen van het team</h2><ul id="meldingen"></ul></section>
+</div>
+</div>
 </main>
+<nav hidden><div>
+<button data-naar="team"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l3-8 4 14 3-6h4"/></svg><span>Team</span></button>
+<button data-naar="grafiek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3M8 18v3M5.5 6h5v12h-5zM16 3v4M16 15v6M13.5 7h5v8h-5z"/></svg><span>Grafiek</span></button>
+<button data-naar="handel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-7 5 4 6-9"/><circle cx="4" cy="18" r="1.6"/><circle cx="9" cy="11" r="1.6"/><circle cx="14" cy="15" r="1.6"/><circle cx="20" cy="6" r="1.6"/></svg><span>Handel</span></button>
+<button data-naar="geschiedenis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v5h5M3.6 9A9 9 0 1 1 3 13M12 7.5V12l3 2"/></svg><span>Geschiedenis</span></button>
+<button data-naar="berichten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg><span>Berichten</span></button>
+</div></nav>
+<script src="/telefoon-grafiek.js"></script>
 <script src="/telefoon-pagina.js"></script>
 </body>
 </html>
