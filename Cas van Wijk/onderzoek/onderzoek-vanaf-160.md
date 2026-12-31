@@ -256,3 +256,116 @@ Alle grenzen blijven: hoogstens 0,90% per trade, 2% per idee, 4,5% open, en de r
 **Los daarvan: het pakket van nu blind op 2013–2017.** Goudtrend, Azië en bitcointrend samen zijn nooit op die jaren gemeten. Zo'n derde periode laat zien wat je eerlijk kunt verwachten, en kan later twijfelgevallen beslissen. Goud: eigen oude koersen. Bitcoin: kwartieren van Bitstamp (openbaar). Starts vanaf juli 2013, want eerder stond bitcoin daar te vaak stil. Geen eis, alleen melden.
 
 Aan het kantoor en de robot verandert niets zonder een ja van Cas.
+
+### Uitkomst
+
+**Stap 1, los** (R per jaar bij de kosten van FTMO; tussen haakjes als de kosten meegroeien met de beweging van bitcoin):
+
+| Jaar | K altijd | B alleen onder gemiddelde 50 dagen | Trend omhoog (nu) |
+|---|---|---|---|
+| 2013 (vanaf april) | +4 (−1) | −2 (−4) | +134 |
+| 2014 | +50 (+40) | +33 (+24) | +34 |
+| 2015 | +41 (+37) | +38 (+35) | +57 |
+| 2016 | −6 (−4) | +12 (+12) | +89 |
+| 2017 | +5 (−2) | +2 (+1) | +149 |
+| 2018 | +40 (+30) | +38 (+30) | +8 |
+| 2019 | −24 (−27) | −2 (−4) | +91 |
+| 2020 | −17 (−22) | −0 (−2) | +107 |
+| 2021 | −27 (−34) | +5 (+1) | −13 |
+| 2022 | +18 (+10) | +13 (+5) | −14 |
+
+- **K valt af** (vier versies): t 0,96 en 2018–2022 onder nul. Altijd verkopen op een nieuw laagste punt kost geld in 2019, 2020 en 2021.
+- **B gaat door:** t 1,81 (1,27 met groeiende kosten), 14 R per jaar, op 2018–2022 +11 R per jaar. De eis stond per "wanneer", omdat risico en filter de los gemeten R niet veranderen.
+- Hij vult de trend omhoog aan: samenhang per maand −0,20. In de 53 maanden dat de trend omhoog verloor verdiende B gemiddeld +2,1 R, in de andere maanden −0,4 R.
+
+**De robotcode voor verkopen** (`omlaag=`, `omlaagv=1`, `omlaagdag=1` in `sim.cpp`) is los nagerekend met de candles: 129 trades in 2018, 2020 en 2022, niveau, stop, dag en aantal eenheden 0 keer fout. Zonder de optie is alles byte voor byte gelijk aan ronde 161.
+
+**Stap 2, kiezen op 2018–2022.** Klok 0 en 30:
+
+| Versie | Challenge halen 2018 / 19 / 20 / 21 / 22 | Samen | Alles kwijt | Funded houden per maand | Samen |
+|---|---|---|---|---|---|
+| **N nu** | 48 / 78 / 93 / 46 / 2 | 53,3% | 1,1% | 0,57 / 1,43 / 1,81 / 0,13 / 0,01 | 0,79% |
+| B1f | 41 / 82 / 98 / 48 / 2 | 54,3% | 1,8% | 0,81 / 1,63 / 1,71 / 0,13 / 0,00 | 0,86% |
+| **B1v** | 43 / 80 / 98 / 49 / 9 | 55,9% | 2,6% | 1,03 / 1,51 / 1,69 / 0,12 / 0,02 | 0,87% |
+| B2f | 43 / 84 / 98 / 45 / 1 | 54,3% | 0,8% | 0,73 / 1,45 / 1,79 / 0,12 / 0,01 | 0,82% |
+| B2v | 45 / 84 / 98 / 45 / 2 | 54,8% | 0,8% | 0,74 / 1,49 / 1,72 / 0,13 / 0,00 | 0,82% |
+
+B1v is bij allebei de beste en gaat naar vier klokken:
+
+| Vier klokken | 2018 / 19 / 20 / 21 / 22 | Samen | Alles kwijt | Zonder 2018 |
+|---|---|---|---|---|
+| Challenge halen, nu | 39 / 81 / 95 / 31 / 1 | 49,2% | 2,0% | 51,8% |
+| Challenge halen, B1v | 38 / 78 / 99 / 40 / 5 | 52,0% (+2,8) | **3,8%** | 55,4% |
+| Funded houden, nu | 0,33 / 1,36 / 1,60 / 0,10 / 0,01 | 0,68% | 0 rekeningen | 0,77% |
+| Funded houden, B1v | 0,79 / 1,41 / 1,58 / 0,11 / 0,02 | 0,78% (+15%) | 0 rekeningen | 0,78% |
+
+- **Challenge halen: afgewezen.** Hij slaagt vaker, maar raakt bijna twee keer zo vaak alle drie de challenges kwijt (+1,8 punt, de grens was 0,5).
+- **Funded houden: haalt stap 2 op de letter**, maar de winst komt helemaal uit 2018, het jaar dat vooraf bekend was. Zonder 2018 is het +1%.
+- *Keuze, gemaakt vóór stap 3:* de twee tactieken zijn los van elkaar in te stellen. B1v gaat daarom alleen voor Funded houden verder. Challenge halen blijft precies zoals nu.
+
+**Stap 3 en de blinde proef, 2013–2017** (vier klokken; 2013 alleen starts vanaf juli):
+
+| | 2013 / 14 / 15 / 16 / 17 | Samen | Kwijt |
+|---|---|---|---|
+| Challenge halen, nu (1.100 starts) | 83 / 60 / 88 / 81 / 98 | **81,9%** | 0,9% alles kwijt |
+| Funded houden per maand, nu (288 starts) | 0,69 / 0,17 / 1,76 / 1,66 / 0,90 | **1,08%** | 0 rekeningen |
+| Funded houden per maand, B1v | 0,77 / 0,62 / 1,71 / 1,67 / 1,03 | 1,20% (+11%) | 0 rekeningen |
+
+- **Het pakket van nu haalt op jaren die nooit zijn gebruikt om het als geheel te kiezen 82%,** tegen 49% op 2018–2022 en 88% op 2023–2026. Kanttekening: de trend van bitcoin zelf is in ronde 160 al op 2011–2017 nagekeken, en bitcoin steeg toen in vier van de vijf jaar hard.
+- **B1v haalt stap 3** (minstens gelijk): klok 0 / 15 / 30 / 45 0,96 / 1,58 / 0,81 / 1,28 tegen 1,00 / 1,30 / 0,79 / 1,07. De winst zit in 2014, weer een jaar waarin bitcoin daalde.
+
+**Stap 4, de ene controle op 2023–2026** (Funded houden, vier klokken, 256 starts per versie, 0 rekeningen kwijt):
+
+| | 2023 / 24 / 25 / 26 | Samen | Zonder 2026 |
+|---|---|---|---|
+| Nu | 2,33 / 1,60 / 2,56 / 0,91 | 1,93% | 2,16% |
+| B1v | 1,91 / 1,49 / 2,28 / 1,63 | **1,84%** (−5%) | 1,89% (−12%) |
+
+Eis: minstens 5% meer, en zonder 2026 hoogstens 5% minder. **Allebei gemist. Afgewezen.** Stap 5 (dubbele kosten) is daarom niet gedraaid.
+
+**Wat we ervan leren.** Verkopen maakt de jaren gelijker: 2014 0,17 → 0,62, 2018 0,33 → 0,79 en 2026 0,91 → 1,63% per maand, maar 2023, 2024 en 2025 leveren samen meer in dan 2026 erbij krijgt. Over alle veertien jaren is het gemiddelde 1,14 → 1,21% en de spreiding 0,79 → 0,65. Dat is een verzekering tegen een dalende bitcoin die in de nieuwste jaren net niet gratis is.
+
+### Conclusie van ronde 162
+
+**Bitcoin verkopen komt er niet in, ook niet half, ook niet alleen onder het gemiddelde van 50 dagen.** Aan de tactieken, het kantoor en de robot verandert niets. *Niet opnieuw proberen,* ook niet alleen op Funded houden.
+
+**Wel nieuw en goed nieuws: de derde periode.** Het pakket van nu over veertien jaren (vier klokken):
+
+| | 2013 / 14 / 15 / 16 / 17 | 2018 / 19 / 20 / 21 / 22 | 2023 / 24 / 25 / 26 |
+|---|---|---|---|
+| Challenge halen | 83 / 60 / 88 / 81 / 98 = **82%** | 39 / 81 / 95 / 31 / 1 = **49%** | 87 / 91 / 98 / 79 = **88%** |
+| Funded houden, per maand | 0,69 / 0,17 / 1,76 / 1,66 / 0,90 = **1,08%** | 0,33 / 1,36 / 1,60 / 0,10 / 0,01 = **0,68%** | 2,33 / 1,60 / 2,56 / 0,91 = **1,93%** |
+
+2018–2022 was dus de slechtste van de drie perioden, niet de normale. De zwakke jaren (2014, 2018, 2021, 2022) zijn jaren waarin goud geen richting had en bitcoin daalde of heen en weer ging.
+
+**Narekenen.** `oud/blind13.py` maakt de werkmappen voor 2013–2018, daarna `sim starten` met de opties van ronde 161 (N). Versies: `omlaag=0.625` (1) of `omlaag=0.3125` (2), `omlaagdag=1` (B), `omlaagv=1` (v). In 2013 `eerste=91` voor de challenge en `eerste=31` voor funded; op funded vóór 2018 `agenda=0`, want de nieuwsagenda begint pas later. Vaste test na de wijzigingen (`proef.cjs`): 79 goed, 0 fout.
+
+## Ronde 163: Funded houden over het weekend, met de nieuwe regel van FTMO (Claude, 31 december 2026)
+
+### Plan (vastgelegd vóór elke uitkomst van deze ronde)
+
+**Waarom dit opnieuw mag.** In ronde 154 viel "na het weekend terugkopen" nét af: goud terugkopen met bitcoin open gaf op 2018–2022 31% meer per maand, maar 300 in plaats van 298 van de 620 starts hadden een jaar zonder uitbetaling. Afspraak was: alleen opnieuw met een antwoord van FTMO over bitcoin in het weekend, en de twee missers tellen mee. Nieuw is nu:
+- **De regel zelf.** De [pagina van FTMO](https://ftmo.com/en/faq/can-i-hold-positions-overnight-or-over-the-weekend/) is op 11 oktober 2026 herschreven. Verboden is alleen nog een trade openhouden over een pauze van **meer dan twee uur**. "Sluit voor het weekend" staat er niet meer. Bitcoin pauzeert in een gewoon weekend 10 en 70 minuten en mag dus open blijven, goud niet.
+- **Onderhoud.** Tijdens onderhoud ligt MT5 stil, en FTMO kondigt dat elke week aan ([voorbeeld](https://ftmo.com/en/blog/trading-updates/trading-update-30-dec-2026/)). Nageteld voor de weekenden van 8 augustus 2026 tot en met 2 januari 2027: MT5 lag in 12 van de 20 bekende weekenden langer dan twee uur stil (twee weekenden niet kunnen lezen). Bitcoin mag dus ruwweg **één op de twee weekenden** open blijven. "Altijd open", zoals in ronde 154, bestaat niet.
+- **Een nieuwe periode.** 2013–2017 is hier nooit voor gebruikt.
+
+**Fout in ronde 154 hersteld.** De test liet FTMO uitbetalen terwijl bitcoin nog open stond, en die trade liep daarna door op de nieuwe rekening. Dat kan niet. Vanaf nu gaat ook met bitcoin open op vrijdag om 22 uur alles dicht als er genoeg is om uit te betalen, zoals ronde 161 dat voor Swing deed. De +31% van toen was dus te mooi. Zonder deze opties verandert er niets.
+
+**Versies (alleen Funded houden):**
+- *T1:* alles dicht voor het weekend zoals nu, daarna goud én bitcoin terugkopen zolang de koers boven de stop staat die er anders had gestaan. Heeft geen berichten van FTMO nodig.
+- *T2:* zoals T1, maar bitcoin blijft open in de helft van de weekenden (die zonder lang onderhoud).
+- *T3:* alleen bitcoin open in de helft van de weekenden. Verder alles zoals nu, niets terugkopen.
+Zelfde lots als ervoor, ieder als losse trade met een stop, hoogstens 0,90% per trade en 2% per idee. Geen groter risico en geen extra inzet na verlies.
+
+**Stap 1, kiezen op 2013–2022** (vier klokken, 608 starts per versie). Eisen, bijna gelijk aan ronde 154:
+1. Over de tien jaren samen minstens 10% meer per maand, en in elk van de twee perioden minstens 5% meer.
+2. Geen extra verloren rekening, slechtste dag niet onder −4%, zwakste jaar niet lager.
+3. Niet vaker een jaar zonder uitbetaling (tien jaren samen).
+4. Beter op minstens drie van de vier klokken.
+Halen er meer: T1 omdat die het eenvoudigst is, tenzij een andere nog 10% meer geeft dan T1.
+
+**Stap 2, dubbele kosten** (spread en commissie van goud en bitcoin, klok 0 en 30): nog steeds beter dan nu met dubbele kosten, in allebei de perioden.
+**Stap 3, één controle op 2023–2026** (vier klokken): minstens 5% meer, zwakste jaar niet lager, zonder het beste jaar niet slechter dan nu, en eis 2, 3 en 4. *Niet helemaal blind:* uit ronde 154 is bekend dat alles openlaten daar 10 tot 23% meer gaf.
+**Stap 4, geld:** de hele weg over twee jaar (challenge en funded) moet in allebei de perioden minstens gelijk zijn aan nu.
+
+Aan het kantoor en de robot verandert niets zonder een ja van Cas.
