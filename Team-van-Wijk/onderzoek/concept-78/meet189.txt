@@ -1,0 +1,6 @@
+{"stage":"main","cost":"x3","triggers":289,"cancelled":4290,"days":77,"times":649}
+{"stage":"main","cost":"high","triggers":313,"cancelled":4627,"days":78,"times":678}
+{"stage":"shift","cost":"x3","triggers":301,"cancelled":4689,"days":81,"times":741}
+{"stage":"shift","cost":"high","triggers":299,"cancelled":4661,"days":82,"times":756}
+{"stage":"keep","cost":"x3","triggers":182,"cancelled":2402,"days":10,"times":54}
+{"stage":"keep","cost":"high","triggers":262,"cancelled":3508,"days":10,"times":67}
