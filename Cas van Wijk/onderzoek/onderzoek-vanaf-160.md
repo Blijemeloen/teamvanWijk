@@ -142,4 +142,10 @@ Voor S3 gelden dezelfde eisen. Haalt S5 ze wel en S3 niet, dan is het advies: st
 
 **B. Alleen als S5 in de challenge in een van de perioden 2 punten of meer verliest.** De oorzaak is dan de hefboom van 1:1 op bitcoin: MT5 weigert orders die niet passen. *M:* is er te weinig vrije marge, koop dan zoveel lots als wel past, nooit meer dan gepland. Eis: in allebei de perioden minstens de helft van het verlies terug en geen jaar meer dan 2 punten lager dan S5. Anders blijft het zoals het is.
 
+**Fout in de testbank gevonden en hersteld, vóór elke uitkomst.** FTMO betaalt pas uit als alle trades dicht zijn, ook op Swing ([FTMO](https://ftmo.com/en/faq/how-do-i-withdraw-my-profits)), en daarna krijg je een nieuwe rekening. De testbank liet de trades op Swing bij een uitbetaling gewoon doorlopen. **De Swing-cijfers van ronde 154 (+23% en +29%) waren dus te mooi.** Hersteld: is er genoeg om uit te betalen, dan gaat op Swing vrijdag om 22 uur (servertijd) alles dicht, zaterdag is de uitbetaling en woensdag begint de nieuwe rekening, net als bij Standard. Is goud die vrijdag eerder dicht, dan schuift de uitbetaling een week op. Meting 2 loopt daarom voor alle versies met een nieuwe rekening na elke uitbetaling.
+
+**Versie U4, vooraf erbij gezet.** Sluiten voor een uitbetaling kost op Swing meer dan op Standard, dus misschien loont het om minder vaak uit te betalen: *U4* = S5 met pas een uitbetaling als die ronde minstens 4% winst gaf. Kiezen op 2018–2020 (hoogste netto van S5 en U4), daarna geldt alleen de gekozen versie op 2023–2024.
+
+**Hefboom nagezocht.** FTMO geeft op Swing zelf goud 1:15 sinds 1 februari 2026, daarvoor 1:9 ([FTMO](https://ftmo.com/en/blog/trading-updates/trading-update-2-feb-2026)). Bitcoin 1:1 en dezelfde prijs voor Standard en Swing staan bij [propfirmcorner](https://propfirmcorner.com/guides/ftmo-swing-account).
+
 Aan het kantoor en de robot verandert niets zonder een ja van Cas.
