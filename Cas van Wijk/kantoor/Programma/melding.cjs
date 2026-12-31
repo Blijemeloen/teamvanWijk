@@ -2,8 +2,11 @@
 // V27.57: een melding op je telefoon bij elke trade, zonder extra app en zonder MetaTrader. Het kantoor kijkt elke 10 seconden welke trades nieuw of dicht zijn
 // en stuurt dat naar de meldingendienst van je eigen telefoon (Apple, Google, Mozilla of Microsoft). De inhoud is versleuteld: alleen jouw telefoon kan hem lezen
 // (RFC 8291 en RFC 8292). Dit deel leest alleen het rekeningoverzicht en kan niets handelen.
+// V27.58: ook een melding als het team stilstaat (en als het weer draait), en elke dag om 20.00 uur een kort dagbericht.
 const crypto=require('node:crypto'), fs=require('node:fs'), path=require('node:path'), {execFile}=require('node:child_process');
-const b64=x=>Buffer.from(x).toString('base64url'), uit64=x=>Buffer.from(String(x),'base64url'), BESTAND='telefoon-melding.json', MAX=5;
+const b64=x=>Buffer.from(x).toString('base64url'), uit64=x=>Buffer.from(String(x),'base64url'), BESTAND='telefoon-melding.json', MAX=5, STIL=6e5, DAGUUR=20;
+const nederland=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const nl=t=>{const [dag,tijd]=nederland.format(t).split(' ');return {dag,tijd:tijd.replace(':','.'),uur:+tijd.slice(0,2)};};
 // Alleen echte meldingendiensten. Zo kan niemand het kantoor naar een ander adres laten sturen.
 const DIENST=/^(fcm\.googleapis\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)*notify\.windows\.com)$/;
 
@@ -62,8 +65,8 @@ async function beveilig(poort,doe=tailscale){
   return {host};
 }
 
-module.exports=function({portfolio,lees,bewaar,omschrijf,poort,haal=(...a)=>fetch(...a),rust=[5000,30000]}){
-  let s={vapid:null,telefoons:[],gezien:null,host:''},bezig=false,laatsteProef=0;
+module.exports=function({portfolio,lees,bewaar,omschrijf,poort,hart=()=>({laatst:0,stil:null}),reden=async()=>'',dagtekst=async()=>null,haal=(...a)=>fetch(...a),rust=[5000,30000]}){
+  let s={vapid:null,telefoons:[],gezien:null,host:'',dag:true,dagOp:'',stilVan:0,stilTot:0},bezig=false,laatsteProef=0,begon=0;
   const opslaan=()=>bewaar(BESTAND,s),wacht=ms=>new Promise(ok=>setTimeout(ok,ms));
   async function stuurEen(t,bericht){
     let fout='';
@@ -82,10 +85,32 @@ module.exports=function({portfolio,lees,bewaar,omschrijf,poort,haal=(...a)=>fetc
     console.error('Melding: '+fout);return fout;
   }
   const stuur=b=>Promise.all(s.telefoons.map(t=>stuurEen(t,b)));
-  async function ronde(){
+  // hart.laatst = wanneer het team voor het laatst alles kon doen (0 = zelf gestopt). Staat de hele computer uit, dan kan niemand een melding sturen; daarna hoor je hoe lang het stil stond.
+  async function waak(nu){
+    const h=hart(),gat=h.stil;
+    begon||=nu;
+    if(!s.stilTot){s.stilTot=nu;await opslaan();}
+    if(h.laatst&&nu-Math.max(h.laatst,begon)>=STIL&&s.stilVan!==h.laatst){
+      s.stilVan=h.laatst;await opslaan();
+      await stuur({titel:'Het team staat stil',tekst:('Sinds '+nl(h.laatst).tijd+' uur. '+await reden().catch(()=>'')+' Kijk op je computer of VPS.').replace(/ +/g,' ').slice(0,400),merk:'stil'});
+    }
+    if(gat&&gat[1]>s.stilTot){
+      s.stilTot=gat[1];await opslaan();
+      if(h.laatst&&gat[1]-gat[0]>=STIL)await stuur({titel:'Het team draait weer',tekst:'Het stond stil van '+nl(gat[0]).tijd+' tot '+nl(gat[1]).tijd+' uur.',merk:'stil'});
+    }
+  }
+  async function dagelijks(p,nu){
+    const {dag,uur}=nl(nu);
+    if(!s.dag||uur<DAGUUR||s.dagOp===dag||!hart().laatst)return;
+    s.dagOp=dag;await opslaan();
+    const b=await dagtekst(p,dag);
+    if(b)await stuur({...b,merk:'dag'});
+  }
+  async function ronde(nu=Date.now()){
     if(bezig||!s.telefoons.length)return;
     bezig=true;
     try{
+      await waak(nu);
       const p=await portfolio();
       if(!p?.live||!Array.isArray(p.positions))return;
       const v=vergelijk(s.gezien,p),oud=JSON.stringify(s.gezien);s.gezien=v.gezien;
@@ -94,16 +119,17 @@ module.exports=function({portfolio,lees,bewaar,omschrijf,poort,haal=(...a)=>fetc
       const alles=[...v.klaar.map(x=>omschrijf(x,true,p.currency)),...v.nieuw.map(x=>omschrijf(x,false,p.currency))];
       for(const b of alles.slice(0,MAX))await stuur(b);
       if(alles.length>MAX)await stuur({titel:'En nog '+(alles.length-MAX)+' trades',tekst:'Kijk op je telefoonpagina voor alles.',merk:'meer'});
+      await dagelijks(p,nu);
     }catch(e){console.error('Melding: '+e.message);}finally{bezig=false;}
   }
   return {
-    host:()=>s.host,publiek:()=>s.vapid?.publiek||'',aantal:()=>s.telefoons.length,ronde,
+    host:()=>s.host,publiek:()=>s.vapid?.publiek||'',aantal:()=>s.telefoons.length,dagbericht:()=>s.dag,ronde,
     async begin(){
       const q=await lees(BESTAND);
       if(q&&typeof q==='object')s={vapid:q.vapid?.publiek&&q.vapid?.geheim?q.vapid:null,telefoons:(Array.isArray(q.telefoons)?q.telefoons:[]).flatMap(t=>{try{return [keur(t)];}catch{return [];}}).slice(-MAX),
-        gezien:Array.isArray(q.gezien?.open)?q.gezien:null,host:typeof q.host==='string'?q.host:''};
+        gezien:Array.isArray(q.gezien?.open)?q.gezien:null,host:typeof q.host==='string'?q.host:'',dag:q.dag!==false,dagOp:typeof q.dagOp==='string'?q.dagOp:'',stilVan:q.stilVan>0?q.stilVan:0,stilTot:q.stilTot>0?q.stilTot:0};
       if(!s.vapid){s.vapid=nieuweSleutel();await opslaan();}
-      setInterval(ronde,10000).unref();
+      setInterval(()=>ronde(),10000).unref();
     },
     async maakVeilig(doe){const r=await beveilig(poort,doe);if(r.host){s.host=r.host;await opslaan();}return r;},
     // Telefoon uitgezet: alle aanmeldingen en het beveiligde adres weg.
@@ -115,6 +141,10 @@ module.exports=function({portfolio,lees,bewaar,omschrijf,poort,haal=(...a)=>fetc
         return {ok:true};
       }
       if(o?.wat==='uit'){s.telefoons=s.telefoons.filter(x=>x.endpoint!==o.endpoint);await opslaan();return {ok:true};}
+      if(o?.wat==='dag'){
+        if(typeof o.aan!=='boolean'||!s.telefoons.some(x=>x.endpoint===o.endpoint))throw Error('Zet meldingen eerst aan.');
+        s.dag=o.aan;await opslaan();return {ok:true};
+      }
       if(o?.wat==='proef'){
         const t=s.telefoons.find(x=>x.endpoint===o.endpoint);
         if(!t)throw Error('Zet meldingen eerst aan.');
@@ -128,4 +158,4 @@ module.exports=function({portfolio,lees,bewaar,omschrijf,poort,haal=(...a)=>fetc
     }
   };
 };
-Object.assign(module.exports,{versleutel,bewijs,nieuweSleutel,keur,vergelijk,beveilig});
+Object.assign(module.exports,{versleutel,bewijs,nieuweSleutel,keur,vergelijk,beveilig,nl});

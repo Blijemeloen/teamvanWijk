@@ -283,8 +283,7 @@
       storing = "";
       if (r) return;
       const nieuw = begin({ account: t.account, nu: Date.now(), saldo: k ? k.start : p.balance, dag: +t.dayPnl || 0, soort, fase: k && soort === "halen" ? k.fase : 1, swing: !!k?.swing });
-      // De demo-meter kent de twee nieuwe tactieken niet.
-      if (!zelf && await meterMee(nieuw)) nieuw.meter = nieuw.vanaf;
+      if (await meterMee(nieuw)) nieuw.meter = nieuw.vanaf;
       await bewaar(t.account, { ...v, ronde: nieuw });
     };
   }
@@ -295,7 +294,7 @@
     try {
       const posities = p.positions || [], uit = stap(oud, { nu: Date.now(), saldo: +p.balance, vermogen: +p.equity, dag: +terminal.dayPnl, open: posities.filter(x => deelVan(soortVan(oud), x.strategy)).length, posities, gesloten: p.closed || [] });
       const r = uit.ronde;
-      if (!vanSoort(r).zelf && r.status === "loopt" && r.meter !== r.vanaf && await meterMee(r)) r.meter = r.vanaf;
+      if (r.status === "loopt" && r.meter !== r.vanaf && await meterMee(r)) r.meter = r.vanaf;
       if (JSON.stringify(r) !== JSON.stringify(oud)) await bewaar(session.account, { ...v, ronde: r });
       for (const x of uit.regels) tvwLog(session, vanSoort(r).naam + " · " + x);
       if (tijdVoorNieuw(r, +p.equity, Date.now()) && session.nieuwGemeld !== nederland.dag(Date.now())) { session.nieuwGemeld = nederland.dag(Date.now()); tvwLog(session, "Challenge halen · " + nieuwTekst(r)); }
