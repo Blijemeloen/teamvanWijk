@@ -427,3 +427,18 @@ Som van de trades in R (1 R = de inzet van één trade), met de kosten van nu. `
 ### Uitkomst C: onze test rekent voor goud niet te weinig spread
 
 Open meting op een Standard-rekening van Exness ([Tech Kick, 2026](https://doi.org/10.5281/zenodo.21973215), CC-BY 4.0): de goudspread is in elk uur meestal 16 cent en 1 op de 10 keer 28 cent of meer. In het eerste uur na de dagelijkse pauze is dat 24 en 36 cent. Onze test rekent 53 cent en bij FTMO is eerder 50 tot 65 cent gemeten (ronde 156 C). Dus: de test is hier niet te mooi, en een broker met een kleinere spread houdt iets meer over. De sprong over het weekend is meestal 7,60 dollar. Sinds V27.58 meet het kantoor de spread bij de broker van Cas zelf.
+
+### Uitkomst B: handelaren met geleend geld helpen de sweep niet genoeg
+
+Openbare data: 88.702 uren met posities (november 2016 tot en met december 2026, geen gat langer dan een dag) en de leenrente per dag. `prive/geleend.py`, zelfde meetlat en eisen als ronde 151. Sharpe van de sweep zonder → met weging, op de jaren waarop gekozen wordt.
+
+| Signaal (90 dagen) | 2017–2018 | 2019–2021 | Beter dan toeval (eis 95%) | Rekening per maand bij 30% val | Oordeel |
+|---|---|---|---|---|---|
+| L1 leenrente laag = koop | 2,70 → 2,64 | 1,62 → 1,71 | 82% | 6,4 → 6,3% | afgewezen |
+| L2 weinig kopers = koop | 2,70 → 2,71 | 1,62 → 1,66 | 94,6% | 6,4 → 6,6% | afgewezen, net niet |
+| L3 weinig schuld | 2,70 → 2,81 | 1,62 → 1,47 | 51% | 6,4 → 6,0% | afgewezen |
+
+- **Geen van de drie haalt de eisen, dus de controle op 2022–2026 is niet geopend.** L2 zit er vlak onder, maar de winst zou ook dan klein zijn (0,2% per maand). De eis achteraf verlagen of een buur kiezen mag niet.
+- *Buren van L2, alleen om te zien:* 45 dagen 1,99 → 2,10 (98%, rekening 7,0%), 180 dagen 1,99 → 2,02 (97%, rekening 6,3%, tweede helft slechter). Dat wisselt te veel om op te bouwen.
+
+**Samen, ronde 159:** aan de tactieken verandert niets. De bitcointrend en de sweep krijgen meer vertrouwen (A), de goudspread in de test is niet te mooi (C), en geleend geld op Bitfinex voegt te weinig toe (B).
