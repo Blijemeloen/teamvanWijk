@@ -226,3 +226,33 @@ S3            S5 plus daggrens=3 dagruim=2.5, challenge en hele weg ook dagch=1 
 U4, M5        S5 plus winstmin=4, S5 plus margepas=1
 op 50.000     challenge met saldo=50000
 ```
+
+## Ronde 162: bitcoin ook verkopen als hij daalt, en het hele pakket blind op 2013–2017 (Claude, 31 december 2026)
+
+**Vraag van Cas:** "Ga door met verbeteren van de tactieken."
+
+### Plan (vastgelegd vóór elke uitkomst van deze ronde)
+
+**Waarom dit opnieuw mag.** Bitcoin verkopen is afgewezen in rondes 19, 74, 99, 107, 111 en 160. Telkens voor 90 dagen met één challenge, of als vervanger van de trend omhoog. Nieuw is nu:
+- In ronde 160 verdiende het spiegelbeeld van de trend (verkoop op het laagste punt van 96 uur, stop op het hoogste van 24 uur) op 2013–2017 in alle drie de blokken iets: Sharpe 1,13 / 0,80 / 0,11. Die jaren zijn nooit gebruikt om hem te kiezen.
+- De opzet van nu (half jaar, hoogstens drie challenges, geen rem in fase 2) is er nooit mee gemeten, en Funded houden helemaal niet.
+- De rente voor verkopen was nooit nagezocht. Volgens een [review van oktober 2026](https://cryptopropfirms.io/reviews/ftmo) rekent FTMO 30% per jaar voor kopen én verkopen, dus 8,3 bp per nacht. Daar rekent deze ronde mee.
+- Nu verdienen beide trends alleen bij een stijging. De zwakste jaren (2018, 2022, 2026) zijn jaren waarin bitcoin daalt.
+
+**Eerlijk vooraf: dit is geen blinde proef.** Uit ronde 99 is bekend dat een regel die hierop lijkt vooral in 2018 (+14%) en 2026 (+13%) verdiende en in de andere jaren rond nul zat. Daarom geldt elke eis ook zonder die twee jaren.
+
+**Versies (8), een vierde onderdeel naast de drie van nu:** drie eenheden met 1 uurbeweging ertussen, eerste stop 3 uurbewegingen, alles precies het spiegelbeeld van de trend omhoog.
+- *Wanneer:* altijd (K), of alleen als bitcoin gisteren onder zijn gemiddelde van 50 dagen sloot (B, zoals in ronde 99).
+- *Risico:* hetzelfde als de trend omhoog (1) of de helft (2).
+- *Filter:* halveert ook dit onderdeel als het pakket uit vorm is (f), of niet (v).
+Alle grenzen blijven: hoogstens 0,90% per trade, 2% per idee, 4,5% open, en de rem.
+
+**Stap 1, los.** Spiegelbeeld per dag in R, 2013–2022. Eis: t-waarde minstens 1,5 en 2018–2022 boven nul.
+**Stap 2, kiezen op 2018–2022** (echte robotcode, zelfde starts als ronde 161). Eerst alle acht op klok 0 en 30, dan de beste voor Challenge halen en de beste voor Funded houden op vier klokken. Eis: Challenge halen minstens 2 punten meer of Funded houden minstens 10% meer per maand; de andere hoogstens 1 punt of 5% minder; geen extra verloren funded rekening, alles kwijt hoogstens 0,5 punt meer; zonder 2018 hoogstens 1 punt of 5% minder.
+**Stap 3, de hele rekening op 2013–2017** (goud en bitcoin van toen, kosten van nu). De gekozen versie minstens gelijk aan nu.
+**Stap 4, één controle op 2023–2026** (vier klokken). Challenge halen minstens 1 punt of Funded houden minstens 5% beter, de andere hoogstens 1 punt of 5% minder, zwakste jaar niet lager, geen jaar meer dan 2 punten lager, geen extra verloren rekening, zonder 2026 hoogstens 1 punt of 5% minder.
+**Stap 5, dubbele kosten op bitcoin** (spread, commissie en rente, klok 0 en 30): in beide perioden nog steeds beter dan nu.
+
+**Los daarvan: het pakket van nu blind op 2013–2017.** Goudtrend, Azië en bitcointrend samen zijn nooit op die jaren gemeten. Zo'n derde periode laat zien wat je eerlijk kunt verwachten, en kan later twijfelgevallen beslissen. Goud: eigen oude koersen. Bitcoin: kwartieren van Bitstamp (openbaar). Starts vanaf juli 2013, want eerder stond bitcoin daar te vaak stil. Geen eis, alleen melden.
+
+Aan het kantoor en de robot verandert niets zonder een ja van Cas.
