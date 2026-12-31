@@ -382,3 +382,23 @@ Klok 0 en 30, zelfde starts, `renteg=0 renteb=0`. Funded is de opbrengst voor Ca
 - Hier is geen geluk of afstelling voor nodig: het zijn dezelfde regels met minder kosten.
 - Twee klokken in plaats van vier, daarom wijken de cijfers van nu iets af van 86/91/98/79.
 - **Of het bestaat is niet zeker.** Op de pagina's van FTMO zelf staat niets (gezocht op 30 december 2026). [FundedTrading](https://fundedtrading.com/best-swap-free-prop-firms) schrijft "op verzoek via support, prijs niet gepubliceerd"; [PropFundHub](https://propfundhub.com/swap-free-prop-firms) vond op 19 december niets en raadt aan het schriftelijk te vragen; [PropTradingStat](https://proptradingstat.com/ftmo-rules-payouts) zegt dat het er niet is. Dus: een berichtje aan FTMO is het waard, maar reken er niet op. Vraag ook naar de prijs, een hogere spread of een vaste vergoeding per nacht, want die kunnen het voordeel opeten.
+
+## Ronde 159: veel meer data (Claude, 31 december 2026)
+
+**Vraag van Cas:** "Verzin nog betere dingen voor in het kantoor en zoek nog veel meer data." Dit is het deel over data. Aan de tactieken verandert niets zonder een ja van Cas.
+
+### Plan (vastgelegd vóór elke uitkomst)
+
+**A. Bitcoin per uur van augustus 2011 tot en met december 2015 (Bitstamp, openbare API): jaren die nog nooit bekeken zijn.** Alle bitcointactieken zijn gemaakt op 2016 en later; alleen de sweep is één keer op 2015 bekeken (ronde 150 D). Dit is een blinde proef, geen keuze: er wordt niets op afgesteld.
+- *A1 bitcointrend van Challenge halen en Funded houden* (96 uur, 3 eenheden, stop 3 keer de uurbeweging, daarna het laagste punt van 24 uur), en *A2 de sweep met break-even van het privéaccount* (4 uur, trend van 50 dagen).
+- Twee keer kosten: die van nu, en die van toen (zes keer de spread, vijf keer het glijden).
+- *Oordeel vooraf:* boven nul met de kosten van nu, en in minstens drie van de vier jaren 2012–2015 winst = de tactiek krijgt meer vertrouwen. Zo niet, dan komt dat als waarschuwing bij de tactiek te staan.
+- *Beperking:* bitcoin was toen klein, dun verhandeld en soms gemanipuleerd.
+
+**B. Handelaren met geleend geld op Bitfinex (openbare API), nieuw voor ons:** de rente die ze voor dollars betalen (sinds juli 2016) en hun koop- en verkoopposities (sinds november 2016). Als weging van de sweep, precies zoals ronde 151 (1,5 / 1 / 0,5 keer de inzet).
+- *L1 leenrente:* gemiddelde van 7 dagen onder de middelste waarde van 90 dagen = gunstig voor koop, erboven gunstig voor verkoop.
+- *L2 menigte:* kopers als deel van alles onder het gemiddelde van 90 dagen = gunstig voor koop, erboven voor verkoop.
+- *L3 schuld:* alle posities samen onder het gemiddelde van 90 dagen = gunstig voor allebei.
+- *Buren:* 45 en 180 dagen, alleen om te zien. *Kiezen* op 2017–2018 en 2019–2021, *één controle* op 2022–2026, eisen van ronde 151.
+
+**C. Echte goudspread per uur bij een andere MT5-broker** (openbare meting van 70.546 kaarsen, augustus 2025 tot en met juli 2026, CC-BY 4.0) naast de spread in onze eigen test. Alleen vergelijken.
