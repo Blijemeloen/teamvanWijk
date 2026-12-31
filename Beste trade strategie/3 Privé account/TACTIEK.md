@@ -28,26 +28,27 @@ De precieze code staat in `Cas van Wijk/onderzoek/prive` (`drie.py`), de uitleg 
 
 ## Cijfers uit de test
 10.000 dollar, hele lots, met kosten. Risico per trade voorheen 0,49%, nieuw 0,58%.
+Verbeterd op 31 december 2026: 2016 en 2017 stonden te hoog (+64% en +286%), omdat de oude koersen van die jaren te dun waren. Nu met koersen van Bitstamp en Bitfinex; de regels zijn niet veranderd.
 
 | Jaar | Voorheen (zonder zwak slot) | Nieuw | Verschil |
 |---|---|---|---|
-| 2016 | +44% | +64% | +20 |
-| 2017 | +153% | +286% | +133 |
-| **2018 (zwakste)** | +12% | **+3%** | −9 |
-| 2019 | +83% | +129% | +46 |
-| 2020 | +69% | +167% | +98 |
-| 2021 | +16% | +30% | +14 |
-| 2022 | +2% | +12% | +10 |
-| 2023 | +75% | +97% | +22 |
+| 2016 | +14% | +34% | +20 |
+| 2017 | +114% | +214% | +100 |
+| **2018 (zwakste)** | +11% | **+3%** | −8 |
+| 2019 | +83% | +130% | +47 |
+| 2020 | +69% | +164% | +95 |
+| 2021 | +18% | +30% | +12 |
+| 2022 | +3% | +12% | +9 |
+| 2023 | +75% | +95% | +20 |
 | 2024 | +41% | +48% | +7 |
 | 2025 | +83% | +145% | +62 |
 | 2026 (11 maanden) | +39% | +52% | +13 |
-| **Per maand** | 3,5% | **5,0%** | +1,5 |
+| **Per maand** | 3,2% | **4,7%** | +1,5 |
 | Grootste val binnen een jaar | −28% | −28% | 0 |
 
 ## Let op
 - Reken in het echt op minder: 3 tot 4% per maand en 10 tot 20% kans op een verliesjaar. Blijft driekwart van het voordeel over, dan is het 3,6% per maand met een val van 40%.
 - 2018 en 2022 zijn kantje boord. Met 0,30 of 0,40% risico werd 2022 −4 en −7%, door het afronden op lots.
 - 2015, buiten de testjaren, was ongeveer −27%.
-- Begin later met 0,30% risico: in de test zonder afronden op lots 3,0% per maand met 17% val, met hele lots op 10.000 dollar iets minder.
+- Begin later met 0,30% risico: in de test zonder afronden op lots 3,0% per maand met 17% val, met hele lots op 10.000 dollar en de betere koersen 2,5%.
 - Minstens 10.000 dollar, en let op de rente per nacht op bitcoin en ether.
