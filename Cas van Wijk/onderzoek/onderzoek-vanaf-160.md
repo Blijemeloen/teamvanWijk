@@ -214,7 +214,7 @@ S5 is 4,0 punten lager en in 2026 10,3 punten. **"Koop Standard" geldt dus ook o
 
 **Koop Standard. Aan de tactieken, het kantoor en de robot verandert niets.** Swing geeft na het slagen iets meer winst per maand en voor starts in 2023 en 2024 duidelijk meer geld, maar je slaagt minder vaak (2026: 70 in plaats van 79%) en op de oude jaren levert de hele weg niets extra op. Bij de strenge Swing zakt 2026 naar 60%. Op 50.000 is het verschil even groot. **Niet opnieuw proberen** zolang FTMO de hefboom op bitcoin niet verandert.
 
-**Narekenen** (proefbank zoals in rondes 154 tot en met 158, `sim starten <werkmap> <jaar>` op vier klokken; nieuws en filter per klok zoals toen):
+**Narekenen** (proefbank zoals in rondes 154 tot en met 158, `sim starten <werkmap> <jaar>` op vier klokken; nieuws en filter per klok zoals toen). Vaste test na de wijzigingen (`proef.cjs`): 79 goed, 0 fout. Zonder de nieuwe opties zijn de uitkomsten byte voor byte gelijk aan ronde 158.
 
 ```
 alles         saldo=10000 fijn=1 sluitslip=0.0001 comuit=0.5 omkeer=1 firma=FTMO goudnu=3658 btcnu=47158 hefg=50 hefb=3.33
