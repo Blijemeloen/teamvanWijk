@@ -201,11 +201,18 @@ Dubbel glijden (4) en de buur met goud 1:9 (6) zijn niet meer gedraaid: S5 en S3
 
 **Geldt het ook op 50.000? (vastgelegd vóór de uitkomst)** Cas kiest pas na de demo tussen een start met 10.000 en 50.000. De oorzaak, de hefboom, hangt niet van de grootte af, maar het kleinste goudlot wel. Meten: Challenge halen op 50.000, N en S5, 2023–2026, vier klokken. Slaagt S5 daar ook meer dan 3 punten minder vaak, of is het zwakste jaar meer dan 4 punten lager, dan geldt "koop Standard" ook op 50.000. Anders volgt daar de rest van de meting.
 
-*De controle met open trades aan het eind van de twee jaar en die op 50.000 lopen nog.*
+| Challenge halen op 50.000 (976 starts per versie) | 2023 / 24 / 25 / 26 | Samen | Alles kwijt |
+|---|---|---|---|
+| N Standard | 83 / 91 / 95 / 75 | 85,8% | 0,6% |
+| S5 Swing | 78 / 91 / 93 / 64 | 81,8% | 0,8% |
+
+S5 is 4,0 punten lager en in 2026 10,3 punten. **"Koop Standard" geldt dus ook op 50.000.**
+
+**Open trades aan het eind van de twee jaar** (dezelfde starts, `dagstand=2`): het geld in tabel 3 telt het saldo. Tellen de trades mee die dan nog open staan, na kosten, dan verandert er bijna niets: N 501 → 499 en 1.385 → 1.387 dollar, S5 512 → 512 en 2.429 → 2.451, S3 631 → 629 en 1.869 → 1.872. Het deel met verlies blijft gelijk.
 
 ### Conclusie van ronde 161
 
-**Koop Standard. Aan de tactieken, het kantoor en de robot verandert niets.** Swing geeft na het slagen iets meer winst per maand en voor starts in 2023 en 2024 duidelijk meer geld, maar je slaagt minder vaak (2026: 70 in plaats van 79%) en op de oude jaren levert de hele weg niets extra op. Bij de strenge Swing zakt 2026 naar 60%. **Niet opnieuw proberen** zolang FTMO de hefboom op bitcoin niet verandert.
+**Koop Standard. Aan de tactieken, het kantoor en de robot verandert niets.** Swing geeft na het slagen iets meer winst per maand en voor starts in 2023 en 2024 duidelijk meer geld, maar je slaagt minder vaak (2026: 70 in plaats van 79%) en op de oude jaren levert de hele weg niets extra op. Bij de strenge Swing zakt 2026 naar 60%. Op 50.000 is het verschil even groot. **Niet opnieuw proberen** zolang FTMO de hefboom op bitcoin niet verandert.
 
 **Narekenen** (proefbank zoals in rondes 154 tot en met 158, `sim starten <werkmap> <jaar>` op vier klokken; nieuws en filter per klok zoals toen):
 
@@ -217,4 +224,5 @@ hele weg      challenge met dagen=730 starts=183 elke=8, plus nieuws=<bestand> d
 S5            hefg=15 hefb=1, funded ook openlaten=4 gap=2 sprong=<bestand>, hele weg ook swing=1
 S3            S5 plus daggrens=3 dagruim=2.5, challenge en hele weg ook dagch=1 doel2=6
 U4, M5        S5 plus winstmin=4, S5 plus margepas=1
+op 50.000     challenge met saldo=50000
 ```
