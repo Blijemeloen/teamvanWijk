@@ -1,4 +1,27 @@
-﻿TEAM VAN WIJK V27.58   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+﻿TEAM VAN WIJK V27.59   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+
+NIEUW · V27.59: JE TELEFOONPAGINA ZOALS METATRADER (EA 2.23 BLIJFT)
+Alle tactieken handelen precies zoals in V27.58. Onderaan de pagina staan nu
+vijf knoppen:
+1. TEAM. Werkt alles, welke tactiek, waarom er wel of geen trade is, en de
+   demo-meter.
+2. GRAFIEK. De koers van goud of bitcoin met de candles uit MetaTrader (M15,
+   H1, H4 en D1). Je instap, je stop en je winst staan erin, en ook bij welke
+   koers het team weer koopt. Schuif met een vinger om terug te kijken, met
+   twee vingers maak je hem groter of kleiner, en tik op een candle voor de
+   cijfers. Draai je telefoon voor een breed beeld. De RSI staat eronder omdat
+   MetaTrader hem ook toont. Het team gebruikt hem niet; je kunt hem uitzetten.
+3. HANDEL. Je balans en je open trades. Tik op een trade voor de stop, het doel,
+   de rente en waarom hij is gemaakt. Je ziet ook hoeveel het kost als alle
+   stops geraakt worden.
+4. GESCHIEDENIS. Al je gesloten trades met de som erboven. Tik op een trade en
+   je ziet de grafiek van toen, met waar hij in en uit ging.
+5. BERICHTEN. Meldingen aan of uit, en wat het team het laatst deed.
+MetaTrader geeft alleen de laatste 25 gesloten trades door. Het kantoor bewaart
+ze vanaf nu zelf, dus de lijst groeit mee. Tijden zijn Nederlandse tijd;
+MetaTrader toont de tijd van de broker.
+Bijwerken: je code en je icoon op de telefoon blijven werken. Alleen de pagina
+een keer sluiten en opnieuw openen.
 
 NIEUW · V27.58: LOOPT HET ZOALS DE TEST? (EA 2.23 BLIJFT)
 Alle tactieken handelen precies zoals in V27.57.
