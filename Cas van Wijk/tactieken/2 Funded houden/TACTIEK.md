@@ -64,20 +64,22 @@ Binnen een jaar lukt het in 46% van de gevallen (2023–2026). De tactiek zelf v
 - **Stilstaan na een dip:** zakt een rekening van 10.000 onder 98% van de start, dan is het kleinste goudlot te groot en neemt hij geen goudtrades meer. Over twee jaar had 38% van de rekeningen (2023–2024) een jaar of langer geen uitbetaling. Ook dan ging er geen rekening kwijt.
 - Er is een betere versie getest die dit oplost (ronde 156, 29 december 2026). Hij zit nog **niet** in de robot of het kantoor.
 
-## Swing-rekening (alleen in het kantoor)
-Heb je bij FTMO een Swing-rekening, kies die dan in het kantoor bij Funded houden. Alles blijft dan open in het weekend en rond nieuws. Kleinere test, winst per maand:
+## Swing-rekening: niet kopen
+Bij het kopen van een challenge kies je Standard of Swing. **Kies Standard.** Op Swing mag alles in het weekend open blijven, en dat geeft na het slagen iets meer winst. Maar je slaagt minder vaak, want op Swing kun je minder groot handelen (lagere hefboom). Gemeten op vier klokken:
 
-| Jaar | Standard | Swing | Verschil |
+| | Standard | Swing | Verschil |
 |---|---|---|---|
-| 2023 | 2,00% | 2,61% | +0,61 |
-| **2024 (zwakste op Swing)** | 0,96% | **0,80%** | −0,16 |
-| 2025 | 2,31% | 3,51% | +1,20 |
-| 2026 | 0,91% | 1,06% | +0,15 |
-| Samen | 1,60% | 2,07% | +0,47 |
+| Challenge gehaald binnen een half jaar, 2023 tot en met 2026 | 88,5% | 84,6% | −3,9 |
+| **Zwakste jaar (2026)** | **78,7%** | **70,1%** | −8,6 |
+| Winst per maand na het slagen, 2018 tot en met 2022 | 0,68% | 0,81% | +0,13 |
+| Winst per maand na het slagen, 2023 tot en met 2026 | 1,93% | 2,25% | +0,32 |
+| Geld na twee jaar, begonnen in 2018 tot en met 2020 | 501 dollar | 512 dollar | +11 |
+| Geld na twee jaar, begonnen in 2023 of 2024 | 1.385 dollar | 2.429 dollar | +1.044 |
 
-- Geen rekening kwijt in deze test. Een challenge op Swing slaagt iets minder vaak: 86% tegen 88%.
-- Geldt bij jouw Swing een dagverlies van 3%? Koop dan Standard. Het kantoor rekent met 5%.
-- De robot kan geen Swing en sluit altijd voor het weekend.
+- In sommige landen heeft Swing 3% dagverlies en 6% doel in fase 2. Dan slaagt hij in 80%, en in 2026 in 60%.
+- Van Standard kun je later geen Swing maken. Andersom kan wel.
+- Heb je al Swing met 5% dagverlies? Het kantoor kan ermee werken, de robot niet. Uitbetalen: stop op vrijdag voor 22.30 uur de sessie, sluit alles en vraag het dan pas aan. FTMO betaalt alleen uit als alles dicht is.
+- Tot 31 december 2026 stond hier 2,07% per maand voor Swing. Dat was te mooi: in die test liepen de trades bij een uitbetaling gewoon door.
 
 ## Let op
 Oefenen kan: vul bij FundedRekening het nummer van een demo in.

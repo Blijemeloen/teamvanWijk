@@ -149,3 +149,52 @@ Voor S3 gelden dezelfde eisen. Haalt S5 ze wel en S3 niet, dan is het advies: st
 **Hefboom nagezocht.** FTMO geeft op Swing zelf goud 1:15 sinds 1 februari 2026, daarvoor 1:9 ([FTMO](https://ftmo.com/en/blog/trading-updates/trading-update-2-feb-2026)). Bitcoin 1:1 en dezelfde prijs voor Standard en Swing staan bij [propfirmcorner](https://propfirmcorner.com/guides/ftmo-swing-account).
 
 Aan het kantoor en de robot verandert niets zonder een ja van Cas.
+
+### Uitkomst: koop Standard
+
+**1. Challenge halen** (2.196 starts per versie, hoogstens drie challenges, een half jaar):
+
+| Versie | 2018 / 19 / 20 / 21 / 22 | Samen | 2023 / 24 / 25 / 26 | Samen | Alles kwijt (oud / nieuw) |
+|---|---|---|---|---|---|
+| **N Standard** | 39 / 81 / 95 / 31 / 1 | 49,2% | 86 / 91 / 98 / 79 | **88,5%** | 2,0 / 0,3% |
+| S5 Swing | 34 / 85 / 97 / 30 / 1 | 49,3% | 81 / 90 / 98 / 70 | 84,6% | 1,6 / 0,4% |
+| S3 strenge Swing | 39 / 75 / 91 / 29 / 0 | 46,8% | 81 / 82 / 97 / 60 | 80,0% | 2,3 / 0,1% |
+| M5, Swing met kleinere order (B) | 32 / 82 / 97 / 30 / 0 | 48,2% | 84 / 91 / 98 / 76 | 87,2% | 2,0 / 0,3% |
+
+De oorzaak is de hefboom: op Swing weigerde MT5 orders in 854 van de 976 starts op 2023–2026, op Standard in 2.
+
+**2. Funded houden** (576 starts per versie, een jaar, nieuwe rekening na elke uitbetaling, 0 rekeningen kwijt), procent per maand:
+
+| Versie | 2018 / 19 / 20 / 21 / 22 | Samen | 2023 / 24 / 25 / 26 | Samen |
+|---|---|---|---|---|
+| **N Standard** | 0,33 / 1,36 / 1,60 / 0,10 / 0,01 | 0,68% | 2,33 / 1,60 / 2,56 / 0,91 | 1,93% |
+| S5 Swing | 0,39 / 1,77 / 1,70 / 0,17 / 0,01 | 0,81% (+19%) | 2,79 / 1,46 / 3,37 / 1,01 | 2,25% (+17%) |
+| S3 strenge Swing | 0,40 / 1,79 / 1,70 / 0,16 / 0,01 | 0,81% (+19%) | 2,54 / 1,51 / 2,39 / 1,04 | 1,94% (+1%) |
+
+Dit vervangt de tabel van ronde 154. Op funded is Swing dus wel iets beter, maar minder dan toen gemeld (+23% en +29%).
+
+**3. De hele weg in geld,** netto dollar na twee jaar op 10.000, tussen haakjes het deel dat met verlies eindigt:
+
+| Versie | 2018 / 2019 / 2020 | Samen | 2023 / 2024 | Samen | Klok beter dan N (oud / nieuw) |
+|---|---|---|---|---|---|
+| **N Standard** | 306 / 934 / 262 | 501 (50%) | 1.924 / 846 | 1.385 (26%) | |
+| S5 Swing | 69 / 1.153 / 315 | 512 (44%) | 2.651 / 2.207 | 2.429 (23%) | 2 van 4 / 4 van 4 |
+| S3 strenge Swing | 399 / 1.195 / 299 | 631 (43%) | 2.332 / 1.406 | 1.869 (20%) | 2 van 4 / 3 van 4 |
+| U4, pas uitbetalen bij 4% winst | −11 / 987 / 260 | 412 (47%) | niet geopend | | |
+
+0 funded rekeningen kwijt bij alle versies. U4 is op de oude jaren minder dan S5 en valt dus af.
+
+**5. Weekendsprong:** goud stond op Swing 20 tot 34 pauzes per jaar open. De kans dat een echte sprong van sinds 2008 de rekening over een grens duwt is 0,2% (2018–2022) en 0,5% per jaar (2023–2026) bij S5, en 1,0 en 0,9% bij S3. Dat haalt de eis.
+
+| Eis voor "koop Swing" (in allebei de perioden) | S5 | S3 |
+|---|---|---|
+| Netto minstens 10% hoger | **nee** (+2 en +75%) | ja (+26 en +35%) |
+| Hoger op minstens drie van de vier klokken | **nee** (2 en 4) | **nee** (2 en 3) |
+| Hoogstens 2 punten vaker verlies | ja | ja |
+| Beide fases hoogstens 3 punten minder vaak | **nee** (+0,1 en −3,9) | **nee** (−2,4 en −8,5) |
+| Zwakste jaar hoogstens 4 punten lager | **nee** (2026: −8,6) | **nee** (2026: −18,5) |
+| Funded kwijt, weekendsprong | ja | ja |
+
+**B, de kleinere order: afgewezen.** M5 haalt op 2023–2026 twee derde van het verlies terug (84,6 → 87,2%), maar 2019 is 2,8 punten lager dan S5 en de grens was 2. Op Standard verandert hij niets, want daar past elke order.
+
+Dubbel glijden (4) en de buur met goud 1:9 (6) zijn niet meer gedraaid: S5 en S3 vielen al op drie of vier eisen af.
