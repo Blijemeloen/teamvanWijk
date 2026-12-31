@@ -373,3 +373,101 @@ Halen er meer: T1 omdat die het eenvoudigst is, tenzij een andere nog 10% meer g
 **Stap 4, geld:** de hele weg over twee jaar (challenge en funded) moet in allebei de perioden minstens gelijk zijn aan nu.
 
 Aan het kantoor en de robot verandert niets zonder een ja van Cas.
+
+### Uitkomst stap 1 (2013–2022, vier klokken, 608 starts per versie, 0 kwijt)
+
+| Versie | 2013–2017 | 2018–2022 | Tien jaar | Jaar zonder uitbetaling | Klokken beter |
+|---|---|---|---|---|---|
+| Nu | 0,69 / 0,17 / 1,76 / 1,66 / 0,90 = 1,08% | 0,33 / 1,36 / 1,60 / 0,10 / 0,01 = 0,68% | 0,87% | 216 | – |
+| T1 alles terugkopen | 1,10% (+2%) | 0,70% (+3%) | 0,89% (+2%) | 218 | 4 |
+| T2 eerste helft | 1,12% (+4%) | 0,68% (0%) | 0,89% (+2%) | 205 | 3 |
+| T2 andere helft | 1,24% (+16%) | 0,85% (+25%) | 1,04% (+19%) | 209 | 4 |
+| **T2 gemiddeld** | 0,94 / 0,18 / 1,88 / 1,71 / 1,08 = **1,18% (+10%)** | 0,55 / 1,52 / 1,62 / 0,12 / 0,02 = **0,77% (+12%)** | **0,96% (+11%)** | 207 | 4 |
+| T3 gemiddeld | 1,15% (+7%) | 0,74% (+9%) | 0,94% (+8%) | 206 | 4 |
+
+Diepste stand −8,2% en slechtste dag −3,1% bij alle versies, net als nu. T1 en T3 halen de 10% niet. **T2 haalt alle eisen en gaat door.**
+- *Het hangt aan weinig weekenden.* De ene helft geeft +2%, de andere +19%. Los van de robot nagemeten: staat de bitcointrend op vrijdag om 23.30 uur open, dan stijgt bitcoin tot maandag gemiddeld 0,60% (201 weekenden, t 2,1), maar vijf weekenden maken twee derde van die winst.
+- *Hoe het nu gaat, wist ik al half:* in diezelfde meting staan ook 2023–2026, en daar is het nog maar 0,08% per weekend (t 0,3), minder dan drie nachten rente. De controle in stap 3 is dus niet blind.
+- *De fout uit ronde 154 telde echt mee:* "bitcoin altijd open" gaf op 2018–2022 met de oude uitbetaling +35% en met de goede +23%.
+
+### Uitkomst stap 2 (dubbele kosten, 2013–2022, klok 0 en 30, 304 starts per versie)
+
+| | 2013–2017 | 2018–2022 | Tien jaar | Jaar zonder uitbetaling | Diepste stand |
+|---|---|---|---|---|---|
+| Nu | 0,54% | 0,63% | 0,59% | 145 | −7,9% |
+| T2 eerste helft | 0,60% | 0,70% | 0,65% | 135 | −9,2% |
+| T2 andere helft | 0,75% | 0,79% | 0,77% | 142 | −7,8% |
+| **T2 gemiddeld** | **0,68% (+26%)** | **0,74% (+17%)** | **0,71% (+21%)** | 139 | |
+
+0 rekeningen kwijt. **Gehaald.** Wel kwam één rekening met dubbele kosten tot −9,2%, dicht bij de grens van 10%.
+
+### Uitkomst stap 2b, harde val: T2 valt af
+
+Elke stop sluit op de slechtste koers van dat kwartier (2013–2022, klok 0 en 30):
+
+| | Rekeningen kwijt | Slechtste dag | Per maand, tien jaar |
+|---|---|---|---|
+| **Nu** | **0 van 304** | −4,4% | 0,15% |
+| T2 eerste helft | 16 van 304 | −7,5% | 0,15% |
+| T2 andere helft | 12 van 304 | −7,5% | 0,28% |
+| **T2 samen** | **28 van 608 (4,6%)** | −7,5% | 0,21% |
+
+De eis was: niet meer rekeningen kwijt dan nu. **Niet gehaald, T2 is afgewezen.** De controle op 2023–2026 en stap 4 zijn niet geopend.
+- *Waar het misgaat:* 27 van de 28 verliezen vallen op één dag, maandag 26 juni 2017. Goud zakte toen om 11 uur in een kwartier van 1.254 naar 1.236 dollar, een bekende flitscrash. T2 had het goud van vrijdag op maandagochtend teruggekocht. De tactiek van nu was dicht.
+- *Bevestigd met een mildere proef.* Sluiten alleen de stops tijdens een flitscrash slecht (`flits=5`, hieronder), dan raakt T2 in de starts van 2016 en 2017 73 van de 256 rekeningen kwijt, en de tactiek van nu 0 van 128.
+- *Dit is geen toeval van één dag.* De drie hardste kwartieren in goud van de afgelopen 14 jaar vielen alle drie op een maandagochtend: 20 juli 2015 (−5,4%), 9 augustus 2021 (−4,3%) en 26 juni 2017 (−1,4%), 12 tot 28 keer de gewone beweging van een uur. Van de 9 hardste klappen (minstens 7 keer de uurbeweging) vielen er 3 op maandagochtend, 4 bij groot dollarnieuws (banencijfers en rentebesluit) en 2 op een gewoon moment (6 januari 2014 en 25 augustus 2017). Dicht voor het weekend, op maandag niet meteen terugkopen en dicht rond nieuws beschermt dus bij 7 van de 9.
+
+### Alleen gemeten: een flitscrash bij de tactieken van nu
+
+Stap 2b riep een vraag op: hoe kwetsbaar zijn Challenge halen en Funded houden zelf? Zo'n proef was alleen op Eigen account gedaan (ronde 147). Nieuw in de proefbank is `flits=5`: beweegt de koers in één stuk van een candle minstens vijf keer de gemiddelde uurbeweging, dan sluit elke stop op het slechtste punt van dat stuk. Vier klokken, 2013–2026.
+
+| | | Gewoon | Met flitscrash |
+|---|---|---|---|
+| Challenge halen, half jaar | 2013–2017 | 81,9% (alles kwijt 0,9%) | 78,3% (2,6%) |
+| | 2018–2022 | 49,2% (2,0%) | 44,8% (3,8%) |
+| | 2023–2026 | 88,5% (0,3%) | 87,7% (0,5%) |
+| Funded houden, per maand | 2013–2017 | 1,08%, 0 kwijt | 0,85%, 0 kwijt |
+| | 2018–2022 | 0,68%, 0 kwijt | 0,60%, 0 kwijt |
+| | 2023–2026 | 1,93%, 0 kwijt | 1,80%, 5 van 256 kwijt |
+
+- *Challenge:* in 110 van de 3.296 starts (3,3%) kost een flitscrash de kans om te slagen; 9 starts slagen er juist door.
+- *Funded:* alle vijf verloren rekeningen gaan op hetzelfde moment stuk. In de nacht van 6 december 2024 viel bitcoin 7,6% in een kwartier, en de dag kwam op −5,09% bij een grens van −5%. Samen is dat 5 van 864 (0,6%).
+- **Dit is een bovengrens, geen verwachting.** Op echte goudtikken (mei 2021 tot en met mei 2026) zijn er 35 kwartieren met een val van minstens vier uurbewegingen. Een stop sloot daar gemiddeld 4,9 bp slechter dan ingesteld, in 95% hoogstens 27 bp en in het ergste geval 73 bp. Met een seconde vertraging was dat 7,7, 43 en 132 bp. Ook op 9 augustus 2021, toen goud 4,3% viel in een kwartier, was het gemiddeld maar 7,6 bp. Van bitcoin hebben we geen tikken, dus daar is dit niet nagegaan.
+- *Geen plafond op de totale positie getest.* Zo'n plafond kost winst in rustige markten, en bij goud is het gevaar in het echt klein. Bij Eigen account viel zo'n grens in ronde 147 ook af.
+
+### Kosten en regels nagekeken bij FTMO zelf (31 december 2026)
+
+| | FTMO nu | Onze test |
+|---|---|---|
+| Goud, spread | 0,51 dollar (1,44 bp) | 1,45 bp |
+| Goud, commissie heen en terug | 0,0014% | 0,0014% |
+| Goud, rente per nacht kopen / verkopen | 75 / 42 dollar per lot (2,11 / 1,18 bp) | 1,7 / 0,5 bp |
+| Bitcoin, spread | 1 dollar (0,2 bp) | 0,5 bp |
+| Bitcoin, commissie heen en terug | 0,065% | 0,065% |
+| Bitcoin, rente per nacht | 30% per jaar, kopen en verkopen (8,3 bp) | 8,3 bp |
+
+Bron: [symbolenpagina](https://ftmo.com/en/symbols/) en [uitleg met rekenvoorbeelden](https://ftmo.com/en/blog/trading-crypto-and-indices-examples-explained/) (bijgewerkt 21 december 2026: 0,0325% bij openen en 0,0325% bij sluiten). Alleen de nachtrente op goud is hoger dan waar wij mee rekenden.
+
+Wat dat scheelt (klok 0 en 30, alleen gemeten):
+
+| | | Nu in de test | Nachtrente goud van nu | Rekening in euro's |
+|---|---|---|---|---|
+| Challenge halen, half jaar | 2018–2022 | 53,3% | 52,1% | |
+| | 2023–2026 | 88,7% | 88,1% | 87,7% |
+| Funded houden, per maand | 2018–2022 | 0,79% | 0,75% | |
+| | 2023–2026 | 1,58% | 1,58% | 1,53% |
+
+- *Rekening in euro's:* FTMO rekent 0,7% van elke winst en elk verlies als de trade in een andere munt loopt dan de rekening ([bericht van 28 juli 2026](https://ftmo.com/en/blog/trading-updates/trading-update-28-jul-2026/)). Goud en bitcoin lopen in dollars. **Kies dus een rekening in dollars.**
+- Geen extra rekeningen kwijt op funded. De tactieken veranderen hier niet door.
+
+### Conclusie van ronde 163
+
+**Funded houden blijft zoals het is: alles dicht voor het weekend en op maandag niet meteen terugkopen.** Terugkopen en bitcoin half open geeft op 2013–2022 11% meer per maand, ook met dubbele kosten, maar de rekening kan dan stuk op een flitscrash waar de tactiek van nu niets van merkt. Cas wil 0 tot 1% kans om de rekening te verliezen, en dat gaat voor.
+- *Niet opnieuw proberen:* goud of bitcoin terugkopen na het weekend, bitcoin (deels) open in het weekend. Ook niet na een antwoord van FTMO over onderhoud. Dit telt samen met de twee missers van ronde 154.
+- *Weekenden met onderhoud:* 12 van de 22 (8 augustus 2026 tot en met 2 januari 2027); de twee die in het plan nog onbekend waren (15 augustus en 14 november) hadden geen storing.
+- *Eerlijk over de extra eis:* stap 2b stond niet in het eerste plan. Hij is erbij gezet na stap 1 en vóór de uitkomst van stap 2 en 2b (vastgelegd in GitHub). Zonder die eis was T2 door naar de controle op 2023–2026 gegaan.
+- *De harde val is strenger dan het echte leven* (zie de tikken hierboven). Toch blijft het oordeel staan: de eis lag vooraf vast, en in 2023–2026 levert een weekend bitcoin open houden bijna niets meer op (0,08%, t 0,3).
+
+**Regels nagelezen.** De voorwaarden van FTMO van 1 november 2026 zijn zin voor zin naast die van 12 oktober gelegd: voor het handelen is niets veranderd, alleen de bedrijfsnaam.
+
+**Narekenen.** `sim starten` met de opties van ronde 161 (N), en: T1 `heropen=3`; T2 `heropen=3 openlaten=2 onderhoud=2` (andere helft `onderhoudv=1`); T3 zonder `heropen`; dubbele kosten `spreadg=2.9 comg=0.28 spreadb=1.0 comb=13`; harde val `slecht=1`; flitscrash `flits=5`; nachtrente van nu `renteg=1.2414 rentegs=1.9040`; euro-rekening `toeslag=0.007`. Zonder opties geeft het programma byte voor byte dezelfde uitkomst als ronde 161 en 162. Vaste test van de proefbank: 79 goed, 0 fout. `oud/blind13.py signaal` geeft voor 2013–2017 byte voor byte dezelfde Azië-keuze en hetzelfde filter als in ronde 162.
