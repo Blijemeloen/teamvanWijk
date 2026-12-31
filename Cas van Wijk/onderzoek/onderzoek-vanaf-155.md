@@ -402,3 +402,28 @@ Klok 0 en 30, zelfde starts, `renteg=0 renteb=0`. Funded is de opbrengst voor Ca
 - *Buren:* 45 en 180 dagen, alleen om te zien. *Kiezen* op 2017–2018 en 2019–2021, *één controle* op 2022–2026, eisen van ronde 151.
 
 **C. Echte goudspread per uur bij een andere MT5-broker** (openbare meting van 70.546 kaarsen, augustus 2025 tot en met juli 2026, CC-BY 4.0) naast de spread in onze eigen test. Alleen vergelijken.
+
+### Uitkomst A: allebei de tactieken verdienen ook op jaren die nooit bekeken zijn
+
+Som van de trades in R (1 R = de inzet van één trade), met de kosten van nu. `prive/blind12.py`, uren van drie beurzen. Bitstamp telt voor het oordeel, de andere twee zijn een extra controle.
+
+| Jaar | Trend, Bitstamp | Trend, Bitfinex | Sweep, Bitstamp | Sweep, Bitfinex |
+|---|---|---|---|---|
+| 2011 (5 maanden) | −29 | | +16 | |
+| 2012 | −18 | | +75 | |
+| 2013 | +293 | +89 | +288 | +247 |
+| 2014 | +35 | +30 | +86 | +92 |
+| 2015 | +58 | +58 | +216 | +40 |
+
+| Bitstamp, met de kosten van toen | 2011 | 2012 | 2013 | 2014 | 2015 |
+|---|---|---|---|---|---|
+| Trend | −27 | −12 | +189 | +18 | −4 |
+| Sweep | +15 | +55 | +278 | +77 | +203 |
+
+- **Oordeel volgens het plan: allebei gehaald.** De trend staat boven nul en wint in drie van de vier jaren (gemiddeld +0,57R per trade, t 2,0; zonder de vijf beste +0,13R). De sweep wint in alle vier (gemiddeld +1,44R). Ze krijgen dus meer vertrouwen; aan de regels en de inzet verandert niets.
+- *Niet te mooi lezen:* (1) Het meeste komt uit 2013, toen bitcoin ruim vijftig keer zo duur werd. (2) De t-waarde van de sweep is geflatteerd, want zes varianten handelen hetzelfde idee. Per idee is hij −0,1 / 3,5 / 1,8 / 3,0 voor 2012 tot en met 2015. (3) In 2015 hangt de sweep sterk af van de beurs: +216 op Bitstamp, +40 op Bitfinex, +131 op Coinbase (vanaf juli) en −10 op Poloniex en Gemini in ronde 150 D. (4) De markt was klein en dun; de spread van toen is een aanname, geen meting.
+- *Controle van de koersen:* 11.696 uren zitten ook in onze eigen reeks, het slot verschilt daar meestal 0,27%.
+
+### Uitkomst C: onze test rekent voor goud niet te weinig spread
+
+Open meting op een Standard-rekening van Exness ([Tech Kick, 2026](https://doi.org/10.5281/zenodo.21973215), CC-BY 4.0): de goudspread is in elk uur meestal 16 cent en 1 op de 10 keer 28 cent of meer. In het eerste uur na de dagelijkse pauze is dat 24 en 36 cent. Onze test rekent 53 cent en bij FTMO is eerder 50 tot 65 cent gemeten (ronde 156 C). Dus: de test is hier niet te mooi, en een broker met een kleinere spread houdt iets meer over. De sprong over het weekend is meestal 7,60 dollar. Sinds V27.58 meet het kantoor de spread bij de broker van Cas zelf.
