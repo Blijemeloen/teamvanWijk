@@ -376,6 +376,8 @@ Gemiddeld meer (+23%), ook met dubbele kosten op de oude jaren (0,47 → 0,67%),
 
 ### Uitkomst C: Swing-rekening geeft meer (klok 0 en 30, 16 starts per jaar, 0 kwijt)
 
+**Verbeterd in ronde 161 (31 december 2026): deze Swing-cijfers zijn te mooi en het advies is Standard.** In deze test liepen de trades bij een uitbetaling door, terwijl FTMO pas betaalt als alles dicht is. Zie `onderzoek-vanaf-160.md`.
+
 | Versie | 2018–2022 | per jaar | 2023–2026 | per jaar | Jaar zonder uitbetaling (nieuw) |
 |---|---|---|---|---|---|
 | Nu, Standard | 0,82% | 0,67 / 1,46 / 1,80 / 0,15 / 0,01 | 1,60% | 2,00 / 0,96 / 2,31 / 0,91 | 13% |

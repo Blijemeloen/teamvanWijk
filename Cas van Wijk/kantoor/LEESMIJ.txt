@@ -127,7 +127,8 @@ V27.54: KLAAR VOOR DE VPS
 2. FUNDED HOUDEN VRAAGT JE REKENINGTYPE: Standard of Swing. Standard werkt
    precies zoals in V27.53. Bij Swing blijft alles open in het weekend, op
    feestdagen en rond nieuws, en geldt de instapregel van punt 1.
-   KOOP STANDARD. Opnieuw gemeten op 31 december 2026, winst per maand:
+   KOOP STANDARD. Opnieuw gemeten op 31 december 2026, met een nieuwe
+   rekening na elke uitbetaling zoals bij FTMO. Winst per maand:
                  2023   2024   2025   2026  samen  2018-2022
      Standard   2,33%  1,60%  2,56%  0,91%  1,93%      0,68%
      Swing      2,79%  1,46%  3,37%  1,01%  2,25%      0,81%
