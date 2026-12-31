@@ -52,6 +52,7 @@ Binnen een jaar lukt het in 46% van de gevallen (2023–2026). De tactiek zelf v
 
 | Jaar | Winst per maand |
 |---|---|
+| 2013 tot en met 2017 (nooit gebruikt om te kiezen) | 1,1% |
 | 2018 tot en met 2022 | 0,7% |
 | 2023 | 2,1% |
 | 2024 | 1,6% |

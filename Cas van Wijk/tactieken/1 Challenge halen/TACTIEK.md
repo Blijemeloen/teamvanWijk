@@ -9,7 +9,7 @@ Goudtrend, het Azië-deel op goud en de bitcointrend. Dit is 1.3 Plus, maar zond
 Het kantoor opent sinds V27.54 geen goudtrade in de laatste twee uur voordat goud sluit en rond groot dollarnieuws, want dat verbiedt FTMO. Test 2023 tot en met 2026: 88,7% met de regel, 88,1% zonder. **De robot heeft deze regel nog niet.** Voor een echte challenge is het kantoor dus de betere keuze.
 
 ## Zo zet je hem aan
-1. Koop bij FTMO een 2-Step van 10.000 dollar, rekeningtype Standard.
+1. Koop bij FTMO een 2-Step van 10.000 dollar, rekeningtype Standard. Kies een rekening in **dollars**, niet in euro's. Goud en bitcoin rekenen in dollars, en bij een euro-rekening haalt FTMO van elke winst 0,7% af en telt 0,7% op bij elk verlies (regel van 28 juli 2026).
 2. Zet `TVW-Plus.mq5` uit deze map in MetaTrader 5, druk in MetaEditor op F7 en sleep hem op de grafiek van goud.
 3. Zet deze instellingen goed. De rest laat je staan.
 
@@ -40,6 +40,7 @@ Beide fases binnen een half jaar, met hoogstens drie challenges:
 - Binnen 30, 60 en 90 dagen: 20, 39 en 56%.
 - Met maar een challenge: 72% geslaagd, 15% kwijt.
 - In 2018 tot en met 2022 was het veel lager: ongeveer 49% (gemiddelde van vier klokken).
+- In 2013 tot en met 2017 was het 82%. Die jaren zijn nooit gebruikt om iets te kiezen (ronde 162).
 - Per 100 keer beginnen raak je onderweg 11 rekeningen kwijt.
 
 ## Let op
