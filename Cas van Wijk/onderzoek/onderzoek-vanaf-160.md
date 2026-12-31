@@ -364,6 +364,8 @@ Zelfde lots als ervoor, ieder als losse trade met een stop, hoogstens 0,90% per 
 4. Beter op minstens drie van de vier klokken.
 Halen er meer: T1 omdat die het eenvoudigst is, tenzij een andere nog 10% meer geeft dan T1.
 
+**Toegevoegd na de eerste meting, vóór de tweede.** De eerste meting van T2 en T3 gebruikte per ongeluk nog de oude uitbetaling met bitcoin open; de reparatie stond wel in de uitleg maar niet in het programma. Die meting telt niet en wordt overgedaan. Welke helft van de weekenden dicht gaat, was bovendien willekeurig gekozen. Daarom wordt ook de andere helft gemeten (`onderhoudv=1`) en **telt het gemiddelde van de twee helften**. De eisen blijven gelijk.
+
 **Stap 2, dubbele kosten** (spread en commissie van goud en bitcoin, klok 0 en 30): nog steeds beter dan nu met dubbele kosten, in allebei de perioden.
 **Stap 3, één controle op 2023–2026** (vier klokken): minstens 5% meer, zwakste jaar niet lager, zonder het beste jaar niet slechter dan nu, en eis 2, 3 en 4. *Niet helemaal blind:* uit ronde 154 is bekend dat alles openlaten daar 10 tot 23% meer gaf.
 **Stap 4, geld:** de hele weg over twee jaar (challenge en funded) moet in allebei de perioden minstens gelijk zijn aan nu.
