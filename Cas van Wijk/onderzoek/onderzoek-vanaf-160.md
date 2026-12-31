@@ -107,3 +107,39 @@ python3 prive/btctrend.py ./btctrend <eigen BTC.bin tot eind 2022> bevestig K=6 
 sim starten <werkmap> <jaar> ... btrail=8   (of bstop=6)                              # trap 3, opdracht als in rondes 154 en 157
 python3 prive/dun.py haal eth.csv && python3 prive/dun.py maak <TVW_DATA> <nieuw> <BTC.bin> eth.csv && TVW_DATA=<nieuw> python3 prive/drie.py lots
 ```
+
+## Ronde 161: Standard of Swing, de hele weg gemeten (Claude, 31 december 2026)
+
+**Vraag van Cas:** "Ga door met verbeteren van de tactieken."
+
+### Plan (vastgelegd vóór elke uitkomst van deze ronde)
+
+**Waarom dit.** Betere trades zijn na zestig rondes bijna niet meer te vinden. Eén ding was in ronde 154 wel duidelijk beter: Funded houden op een Swing-rekening van FTMO, waar alles open mag blijven in het weekend, op feestdagen en rond nieuws: +23% op 2018–2022 en +29% op 2023–2026. Dat was op twee klokken met 16 starts per jaar en alleen het funded deel. Nog nooit gemeten: de hele weg in geld, op vier klokken, en de strenge Swing (sinds 17 december 2026 voor kopers uit "bepaalde landen": 3% dagverlies en 6% in fase 2; welke landen dat zijn staat alleen in het bestelformulier). FTMO schrijft dat Standard later nooit Swing kan worden en Swing wel Standard, bij elke nieuwe rekening ([FTMO](https://ftmo.com/en/faq/can-i-modify-my-platform-or-account-type), gelezen op 31 december 2026). Cas moet dit dus weten vóór hij koopt.
+
+**Eerlijk vooraf.** Van het funded deel is de uitkomst op twee klokken al bekend. Dit is een meting voor een keuze, geen blinde proef.
+
+**Versies** (echte robotcode, vier klokken, 10.000 dollar, kosten en lots van nu):
+- *N, nu:* Standard, Challenge halen met de instapregel (E2) en daarna Funded houden.
+- *S5, gewone Swing:* 5% dagverlies en 5% in fase 2, hefboom goud 1:15 en bitcoin 1:1. Challenge halen hetzelfde. Funded laat alles open, maar opent geen goudtrade in de laatste twee uur voor een pauze of rond groot nieuws.
+- *S3, strenge Swing:* zoals S5 met 3% dagverlies en 6% in fase 2. Open risico plus het verlies van vandaag is dan hoogstens 2,5% van de start, in de challenge en op funded.
+
+**Meten**
+1. *Challenge halen:* 61 starts per jaar en klok, 180 dagen, hoogstens drie challenges, 2018–2026.
+2. *Funded houden:* 16 starts per jaar en klok, een jaar lang, 2018–2026.
+3. *De hele weg in geld:* kopen, slagen, funded met groeiplan, samen twee jaar, na inschrijfgeld en VPS. Starts in 2018–2020 en 2023–2024, 23 per jaar en klok.
+4. *Hetzelfde met dubbel glijden,* klok 0 en 30.
+5. *Weekendsprong:* op Swing staat goud open terwijl de markt dicht is. Voor elke pauze waarin goud open stond: hoe vaak gaat de rekening over de dag- of 10%-grens als goud opent met elk van de sprongen die sinds 2008 echt zijn voorgekomen? Opgeteld is dat de kans per jaar.
+6. *Buur, alleen om te zien:* goud 1:9 in plaats van 1:15 (klok 0), want FTMO noemt de hefboom per markt niet op de gelezen pagina's.
+
+**Het advies wordt "koop Swing" alleen als S5 in allebei de perioden aan alles voldoet:**
+- netto na twee jaar minstens 10% hoger dan N, op minstens drie van de vier klokken hoger, en ook met dubbel glijden hoger;
+- hoogstens 2 punten vaker een eindstand met verlies;
+- beide fases binnen een half jaar hoogstens 3 punten minder vaak, en het zwakste jaar hoogstens 4 punten lager;
+- niet meer verloren funded rekeningen dan N;
+- weekendsprong hoogstens 1% kans per jaar op een verloren rekening.
+
+Voor S3 gelden dezelfde eisen. Haalt S5 ze wel en S3 niet, dan is het advies: staat er 5% in het bestelformulier, koop Swing; staat er 3%, koop Standard.
+
+**B. Alleen als S5 in de challenge in een van de perioden 2 punten of meer verliest.** De oorzaak is dan de hefboom van 1:1 op bitcoin: MT5 weigert orders die niet passen. *M:* is er te weinig vrije marge, koop dan zoveel lots als wel past, nooit meer dan gepland. Eis: in allebei de perioden minstens de helft van het verlies terug en geen jaar meer dan 2 punten lager dan S5. Anders blijft het zoals het is.
+
+Aan het kantoor en de robot verandert niets zonder een ja van Cas.
