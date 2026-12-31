@@ -27,13 +27,13 @@ function omzetten(){
  vervang('ruimte=(Prive()?saldo:start)*0.02+','ruimte=(Prive()?saldo*EIDEE:start*0.02)+');vervang('wens=MathMin(0.9,','wens=MathMin(Prive()?ECAP:0.9,');vervang('top=MathMin(0.009*saldo,ruimte)','top=MathMin((Prive()?ECAP:0.9)/100*saldo,ruimte)');
  vervang('UREN[2*m],K[m].hoog,K[m].laag,K[m].atr);','UREN[2*m],K[m].hoog,K[m].laag,K[m].atr);if(ELAAG!=24)for(int j=n-1;j>n-1-ELAAG&&j>=0;j--)K[m].laag=MathMin(K[m].laag,K[m].H[j].l);');
  // Ronde 147, alleen in de proefbank. SCHOK: een nieuwe trade van Eigen account mag alleen zo groot zijn dat het vermogen na een schok (deel van de prijs per markt) op 90% van de inleg blijft; SCHOKW 1 = beide markten tegelijk, 2 = elk los; SCHOKVR = vrijdag vanaf 22.30 uur de nieuwste trades dicht tot het past. WEEK: challenge dicht in het weekend, 1 = alles, 2 = alleen goud.
- vervang('double Rem(){','double SCHOK[2]={0,0};int SCHOKW=0,WEEK=0,OPENLATEN=0,HEROPEN=0,GAP=0,RUIM=0;long klaarmee[3]={0,0,0};double DAGGRENS=0.05;bool SCHOKVR=false;double Schokwaarde(int i){const int m=T[i].deel/2;MqlTick q;return T[i].open&&T[i].d>0&&SymbolInfoTick(K[m].naam,q)?Waarde(m,1,T[i].lots,q.bid*(1-SCHOK[m]),q.bid):0;}'+
+ vervang('double Rem(){','double SCHOK[2]={0,0};int SCHOKW=0,WEEK=0,OPENLATEN=0,ONDERHOUD=0,HEROPEN=0,GAP=0,RUIM=0;long klaarmee[3]={0,0,0};double DAGGRENS=0.05;bool SCHOKVR=false;double Schokwaarde(int i){const int m=T[i].deel/2;MqlTick q;return T[i].open&&T[i].d>0&&SymbolInfoTick(K[m].naam,q)?Waarde(m,1,T[i].lots,q.bid*(1-SCHOK[m]),q.bid):0;}'+
   'double Schokruim(int m){double x=AccountInfoDouble(ACCOUNT_EQUITY)-0.9*start;for(int i=0;i<ArraySize(T);i++)if(SCHOKW==1||T[i].deel/2==m)x-=Schokwaarde(i);return x;}'+
   'void Vrijdag(long nu){if(!SCHOKVR||Weekdag(nu)!=5||nu%86400<81000)return;std::vector<bool>weg(ArraySize(T));for(int m=0;m<(SCHOKW==1?1:2);m++)for(double r=Schokruim(m);r<0;){int k=-1;for(int i=0;i<ArraySize(T);i++)if(T[i].open&&!weg[i]&&(SCHOKW==1||T[i].deel/2==m)&&(k<0||T[i].van>=T[k].van))k=i;if(k<0)break;weg[k]=true;r+=Schokwaarde(k);Sluit(k,T[k].deel,"schokgrens voor het weekend");}}double Rem(){');
  vervang('n=1;\n  const double lots=','n=1;\n  if(Prive()&&SCHOKW>0)n=MathMin(n,MathFloor(MathMax(0,Schokruim(m))/Waarde(m,1,stap,prijs*(1-SCHOK[m]),prijs)+1e-9));\n  const double lots=');
  vervang('(double)kwartier);Plafond();}','(double)kwartier);Plafond();Vrijdag(nu);}');
- // Ronde 154: OPENLATEN (alleen om te meten wat de regels van FTMO kosten): 1 = goud niet dicht voor weekend en feestdagen, 2 = bitcoin niet dicht in het weekend, 3 = allebei, 4 = Swing-rekening: niets dicht, geen nieuwe goudtrade in de laatste twee uur voor een pauze of rond nieuws. GAP (challenge): 1 = geen nieuwe goudtrade in de laatste twee uur voor een pauze, 2 = ook niet rond groot dollarnieuws (vaste tijden).
- vervang('if(m==1)return w==0||w==6||(w==5&&s>=84600)?"weekend":"";','if(m==1)return OPENLATEN<2&&(w==0||w==6||(w==5&&s>=84600))?"weekend":"";');vervang('if(s>=60*GoudTot(d))return','if(OPENLATEN%2==0&&s>=60*GoudTot(d))return');
+ // Ronde 154: OPENLATEN (alleen om te meten wat de regels van FTMO kosten): 1 = goud niet dicht voor weekend en feestdagen, 2 = bitcoin niet dicht in het weekend, 3 = allebei, 4 = Swing-rekening: niets dicht, geen nieuwe goudtrade in de laatste twee uur voor een pauze of rond nieuws. ONDERHOUD (ronde 163) = met bitcoin open: elk zoveelste weekend toch dicht, omdat MT5 dan langer dan twee uur stil ligt. GAP (challenge): 1 = geen nieuwe goudtrade in de laatste twee uur voor een pauze, 2 = ook niet rond groot dollarnieuws (vaste tijden).
+ vervang('if(m==1)return w==0||w==6||(w==5&&s>=84600)?"weekend":"";','if(m==1)return (OPENLATEN<2||(ONDERHOUD>0&&(nu/86400+6)/7%ONDERHOUD==0))&&(w==0||w==6||(w==5&&s>=84600))?"weekend":"";');vervang('if(s>=60*GoudTot(d))return','if(OPENLATEN%2==0&&s>=60*GoudTot(d))return');
  vervang('if(!Funded())return "";','if(!Funded())return WEEK>0&&!Prive()&&(m==0||WEEK==1)&&(w==0||w==6||(w==5&&s>=81000))?"weekend":"";');vervang('if(dicht==0&&Funded())for','if(dicht==0&&OPENLATEN!=4&&(Funded()||WEEK>0))for');
  vervang('if(MoetDicht(m,nu)!=""||nu<pauze[m]||fout[deel]>=3','if(MoetDicht(m,nu)!=""||((OPENLATEN==4||GAP>0)&&m==0&&((GoudTot(nu/86400)<1440&&nu%86400>=60*GoudTot(nu/86400)-6000)||(GAP>1&&Nieuwstijd(nu))))||nu<pauze[m]||fout[deel]>=3');
  vervang('vandaag<=-start*0.05','vandaag<=-start*DAGGRENS');vervang('vandaag+vermogen-saldo<=-start*0.05','vandaag+vermogen-saldo<=-start*DAGGRENS');
@@ -74,6 +74,21 @@ void Trend(const int deel,const long nu){`);vervang('Open(deel,1,q,niveau-3*K[m]
   if(n<1||lots<SymbolInfoDouble(s,SYMBOL_VOLUME_MIN)-1e-9){klaarmee[deel]=laatst;return;}
   Klaarzetten(deel,m);
   if(Gelukt(trade.Buy(lots,s,q.ask,stop,0,"TVW+ terug"),"terugkopen")){pauze[m]=nu+2;Lees(nu);}else{fout[deel]++;pauze[m]=nu+Straks();}}
+// Goudtrend en bitcointrend: koop als`);
+ // Ronde 162, KORT = risico per trade in % van een vierde onderdeel (0 = uit): bitcoin verkopen, het spiegelbeeld van de bitcointrend. Verkoop op het laagste punt van 96 uur, 3 eenheden met 1 uurbeweging ertussen, eerste stop 3 uurbewegingen, daarna het hoogste punt van 24 uur. KORTVORM = ook halveren als het filter uit staat, KORTMAG = vandaag verkopen toegestaan.
+ vervang('NAAM[3]={"goudtrend","Azie","bitcointrend"}','NAAM[4]={"goudtrend","Azie","bitcointrend","bitcoin omlaag"}');vervang('EENHEDEN[3]={4,1,3}','EENHEDEN[4]={4,1,3,3}');vervang('fout[3]={0,0,0}','fout[4]={0,0,0,0}');vervang('gedaan[3]={0,0,0}','gedaan[4]={0,0,0,0}');
+ vervang('nummer>=0&&nummer<3&&','nummer>=0&&nummer<(KORT>0?4:3)&&');vervang('nummer<0||nummer>2||','nummer<0||nummer>(KORT>0?3:2)||');vervang('double Rem(){','double KORT=0,dal96=0,top24=0;bool KORTVORM=true,KORTMAG=true;double Rem(){');
+ vervang('q<2+m;q++)fout[q]=0;}','q<2+m;q++)fout[q]=0;if(m==1&&KORT>0){fout[3]=0;dal96=K[1].H[n-1].l;top24=K[1].H[n-1].h;for(int j=n-1;j>n-97&&j>=0;j--){dal96=MathMin(dal96,K[1].H[j].l);if(j>n-25)top24=MathMax(top24,K[1].H[j].h);}}}');
+ vervang('wens=MathMin(Prive()?ECAP:0.9,','wens=deel==3?MathMin(0.9,KORT*Rem()*(KORTVORM?filter:1)*(Funded()?KLEINER*Opbouw():1))/100*saldo:MathMin(Prive()?ECAP:0.9,');
+ vervang('if(T[i].deel!=1){Schuif(i,','if(T[i].deel==3){Schuif(i,top24,"hoogste punt van 24 uur");continue;}if(T[i].deel!=1){Schuif(i,');vervang('Trend(2,nu);}','Trend(2,nu);if(KORT>0)Daal(nu);}');
+ vervang('// Goudtrend en bitcointrend: koop als',`void Daal(const long nu){
+  int n=0,open=0;double laagste=DBL_MAX;MqlTick q;if(!KORTMAG||gedaan[3]>=K[1].uur||nu-K[1].uur>=3600||!Vers(1,q))return;
+  for(int i=0;i<ArraySize(T);i++){ if(T[i].deel!=3)continue;
+    if(T[i].van>=K[1].uur)return;
+    if(T[i].open||T[i].tot>=K[1].uur){n++;laagste=MathMin(laagste,T[i].in);if(T[i].open)open++;}}
+  const double niveau=n>0?laagste-K[1].atr:dal96;
+  if(n>=EENHEDEN[3]||(n>0&&open==0)||q.bid>niveau)return;
+  Open(3,-1,q,niveau+3*K[1].atr,0,NAAM[3]+" "+IntegerToString(n+1)+" van "+IntegerToString(EENHEDEN[3]),nu);}
 // Goudtrend en bitcointrend: koop als`);
  s=s.replace(new RegExp('(const )?\\b('+T+') &(\\w+)\\[\\]','g'),(_,c,t,n)=>(c||'')+'Arr<'+t+'> &'+n);
  return s.replace(new RegExp('((?:^|(?<=[;{(\\n]))\\s*)('+T+') ([^;()=]*\\w\\[\\][^;()]*|[^;()]*,\\w+\\[\\][^;()]*);','g'),(_,wit,t,rest)=>{const d=[];let diep=0,cur='';for(const c of rest){if('({['.includes(c))diep++;if(')}]'.includes(c))diep--;if(c===','&&!diep){d.push(cur);cur=''}else cur+=c}d.push(cur);
