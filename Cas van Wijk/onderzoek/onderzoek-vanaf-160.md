@@ -198,3 +198,23 @@ Dit vervangt de tabel van ronde 154. Op funded is Swing dus wel iets beter, maar
 **B, de kleinere order: afgewezen.** M5 haalt op 2023–2026 twee derde van het verlies terug (84,6 → 87,2%), maar 2019 is 2,8 punten lager dan S5 en de grens was 2. Op Standard verandert hij niets, want daar past elke order.
 
 Dubbel glijden (4) en de buur met goud 1:9 (6) zijn niet meer gedraaid: S5 en S3 vielen al op drie of vier eisen af.
+
+**Geldt het ook op 50.000? (vastgelegd vóór de uitkomst)** Cas kiest pas na de demo tussen een start met 10.000 en 50.000. De oorzaak, de hefboom, hangt niet van de grootte af, maar het kleinste goudlot wel. Meten: Challenge halen op 50.000, N en S5, 2023–2026, vier klokken. Slaagt S5 daar ook meer dan 3 punten minder vaak, of is het zwakste jaar meer dan 4 punten lager, dan geldt "koop Standard" ook op 50.000. Anders volgt daar de rest van de meting.
+
+*De controle met open trades aan het eind van de twee jaar en die op 50.000 lopen nog.*
+
+### Conclusie van ronde 161
+
+**Koop Standard. Aan de tactieken, het kantoor en de robot verandert niets.** Swing geeft na het slagen iets meer winst per maand en voor starts in 2023 en 2024 duidelijk meer geld, maar je slaagt minder vaak (2026: 70 in plaats van 79%) en op de oude jaren levert de hele weg niets extra op. Bij de strenge Swing zakt 2026 naar 60%. **Niet opnieuw proberen** zolang FTMO de hefboom op bitcoin niet verandert.
+
+**Narekenen** (proefbank zoals in rondes 154 tot en met 158, `sim starten <werkmap> <jaar>` op vier klokken; nieuws en filter per klok zoals toen):
+
+```
+alles         saldo=10000 fijn=1 sluitslip=0.0001 comuit=0.5 omkeer=1 firma=FTMO goudnu=3658 btcnu=47158 hefg=50 hefb=3.33
+challenge     dagen=180 elke=3 apart=1 echt=5001 tweede=60 hoogstens=3 rem2=1/1/1/1/1 gap=2
+funded        dagen=365 starts=61 elke=4 funded=5001 modus=2 nieuws=<bestand> dagstand=1 wissel=4 startsaldo=10000
+hele weg      challenge met dagen=730 starts=183 elke=8, plus nieuws=<bestand> daarna=7 dagstand=1 wissel=4 startsaldo=10000
+S5            hefg=15 hefb=1, funded ook openlaten=4 gap=2 sprong=<bestand>, hele weg ook swing=1
+S3            S5 plus daggrens=3 dagruim=2.5, challenge en hele weg ook dagch=1 doel2=6
+U4, M5        S5 plus winstmin=4, S5 plus margepas=1
+```
