@@ -1,14 +1,30 @@
 'use strict';
-// Noodstop, demo-meter en controle (V27.45), stilstand (V27.46). Leest de MT5-gegevens van de brug en plaatst zelf nooit een order.
+// Noodstop, demo-meter en controle (V27.45), stilstand (V27.46), meter voor Challenge halen en Funded houden en kosten (V27.58). Leest de MT5-gegevens van de brug en plaatst zelf nooit een order.
 // Alles staat in de TvW-map van MT5 (kantoor-hulp), dus het blijft bewaard bij een nieuwe versie van het kantoor.
 const fs=require('node:fs'), os=require('node:os'), {createHash}=require('node:crypto');
+const kostendeel=require('./kosten.cjs');
+// "h10" is Challenge halen fase 1 (976 starts, 180 dagen), "h5" fase 2 (de 789 starts die fase 1 haalden, 120 dagen) en "f" Funded houden (976 starts, een jaar). 2023-2026, echte robotcode met FTMO-kosten (onderzoek ronde 159)
 const LIJN=require('./meterlijn.json'); // onderzoek/o2/p38.cjs, optie lijn: 244 starts in 2023-2026, hoge kosten. "5" en "10" zijn 1.3 (90 dagen), "r5" en "r10" de rustige trend (180 dagen), "s5" en "s10" de snelle versie en "p5" en "p10" 1.3 Plus (90 dagen)
-const lijnVan=(fase,tactiek)=>LIJN[({rustig:'r',snel:'s',plus:'p'}[tactiek]||'')+(fase===2?5:10)];
+const lijnVan=(fase,tactiek)=>tactiek==='funded'?LIJN.f:LIJN[({rustig:'r',snel:'s',plus:'p',halen:'h'}[tactiek]||'')+(fase===2?5:10)];
+// Het oordeel van de meter in gewone woorden, voor het kantoor en de telefoon: kleur, kop, uitleg.
+const OORDEEL={
+  normaal:['goed','Normaal','Je demo loopt zoals de test. Laat hem lopen.'],
+  laag:['let','Laag, maar komt voor','In de test stond 1 op de 10 starts op deze dag zo laag of lager. Nog geen reden om te stoppen.'],
+  ongewoon:['fout','Ongewoon laag','Maar 1 op de 50 starts stond op deze dag zo laag. Controleer de spread, gemiste trades en of er geen andere tactiek op deze rekening draait.'],
+  kort:['goed','Te vroeg om te oordelen','Kijk na ongeveer een week nog eens.'],
+  doel:['goed','Doel gehaald','Voor de volgende fase: open een nieuwe demo of vul hieronder een nieuw startsaldo en fase 2 in.'],
+  kwijt:['fout','Onder de verliesgrens','Bij FTMO zou deze rekening nu gesloten zijn (min 10%).'],
+};
+// De snelle versie en 1.3 Plus regelen de volgende fase of challenge zelf. De meter gaat dan vanzelf mee.
+const VERDER='Het kantoor sluit alles en gaat zelf verder met de volgende fase. De meter gaat mee.';
+const ANDERS={snel:{doel:VERDER,kwijt:'Deze challenge is verloren. Is er nog een tweede, dan begint die morgen vanzelf en gaat de meter mee.'},plus:{doel:VERDER,kwijt:'Deze challenge is verloren. Opnieuw beginnen kan bij Funded.'},
+  halen:{doel:'Deze fase is klaar. Het kantoor sluit alles en opent niets nieuws. Begin de volgende fase op de nieuwe rekening van FTMO.',kwijt:'Deze challenge is verloren. Klik bij Overzicht > Live op Nieuwe ronde beginnen voor een nieuwe.'},funded:{kwijt:'Deze rekening is verloren. Bij FTMO begin je dan weer met een challenge.'}};
+const zeg=(tactiek,o)=>{const [kleur,titel,uitleg]=OORDEEL[o];return {kleur,titel,uitleg:ANDERS[tactiek]?.[o]||uitleg};};
 const DAG=864e5, UUR=36e5, map='kantoor-hulp';
 const amsterdam=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'});
 const dag=t=>amsterdam.format(t);
 
-module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agendaStand,longGold,longBtc,koers,eva,orb,sessie,annuleer,inloggen}){
+module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agendaStand,longGold,longBtc,koers,eva,orb,sessie,annuleer,inloggen,portfolio}){
   // Een onleesbaar bestand telt als aan: bij twijfel geen nieuwe orders.
   let stop={aan:false};
   try{
@@ -84,7 +100,7 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
     if(!datum.test(o.start)||!Number.isFinite(Date.parse(o.start))||o.start>dag(Date.now())||o.start<'2020-01-01')throw Error('Kies een startdatum tot en met vandaag.');
     if(typeof o.saldo!=='number'||!(o.saldo>=1)||o.saldo>1e9)throw Error('Vul het startsaldo in.');
     if(![1,2].includes(o.fase))throw Error('Kies fase 1 of fase 2.');
-    if(![undefined,'1.3','rustig','snel','plus'].includes(o.tactiek))throw Error('Kies de tactiek: 1.3, 1.3 Plus, de rustige trend of de snelle versie.');
+    if(![undefined,'1.3','rustig','snel','plus','halen','funded'].includes(o.tactiek))throw Error('Kies de tactiek: Challenge halen, Funded houden, 1.3, 1.3 Plus, de rustige trend of de snelle versie.');
     const d=await lees(k);
     d.instelling={start:o.start,saldo:o.saldo,fase:o.fase,tactiek:o.tactiek||'1.3'};
     await writeAtomic(map,'meter-'+k+'.json',JSON.stringify(d));
@@ -102,10 +118,10 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
     if(!k)return {verbonden:false,reden:t.reason||'MT5 is niet verbonden.'};
     const d=await inRij(()=>lees(k)),basis={verbonden:true,account:String(t.account),demo:t.demo,valuta:t.currency,vermogen:t.equity,vandaag:dag(Date.now())};
     if(!d.instelling)return {...basis,eerste:d.punten[0]||null};
-    const {start,saldo,fase}=d.instelling,tactiek=d.instelling.tactiek||'1.3',lijn=lijnVan(fase,tactiek),laatste=lijn.at(-1)[0],doel=fase===2?105:110,dagen=x=>Math.round((Date.parse(x)-Date.parse(start))/DAG);
+    const {start,saldo,fase}=d.instelling,tactiek=d.instelling.tactiek||'1.3',lijn=lijnVan(fase,tactiek),laatste=lijn.at(-1)[0],doel=tactiek==='funded'?null:fase===2?105:110,dagen=x=>Math.round((Date.parse(x)-Date.parse(start))/DAG);
     const n=dagen(basis.vandaag),stand=t.equity/saldo*100,[p2,p10,p50,p90,onder,weinig,midden]=norm(fase,n,tactiek);
-    const oordeel=stand>=doel?'doel':stand<=90?'kwijt':n<3?'kort':stand<p2?'ongewoon':stand<p10?'laag':'normaal';
-    return {...basis,instelling:d.instelling,tactiek,n,stand,doel,oordeel,norm:{p2,p10,p50,p90,onder,weinig,midden},laatste,buiten:n>laatste,lijn,
+    const oordeel=doel&&stand>=doel?'doel':stand<=90?'kwijt':n<3?'kort':stand<p2?'ongewoon':stand<p10?'laag':'normaal';
+    return {...basis,instelling:d.instelling,tactiek,n,stand,doel,oordeel,...zeg(tactiek,oordeel),norm:{p2,p10,p50,p90,onder,weinig,midden},laatste,buiten:n>laatste,lijn,
       punten:[...d.punten.filter(p=>p[0]>=start&&p[0]!==basis.vandaag).map(p=>[dagen(p[0]),p[1]/saldo*100]),[n,stand]]};
   }
 
@@ -143,6 +159,7 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
         else zet(naam,m==='XAUUSD'&&goudDicht?'goed':'let','Laatste koers is '+(oud<5400?Math.round(oud/60)+' minuten':Math.round(oud/3600)+' uur')+' oud.'+(m==='XAUUSD'&&goudDicht?' De goudmarkt is nu dicht.':''),m==='XAUUSD'&&goudDicht?'':'Bij een feestdag of pauze is dit normaal. Anders: controleer de verbinding.');
       }
     }
+    for(const x of kosten?.regels(t)||[])R.push(x);
     for(const [naam,f,H,M] of [['Historie goud',longGold,5000,20000],['Historie bitcoin',longBtc,2500,9000]])await probeer(naam,async()=>{
       const L=await f();
       if(!L.H1.length)return zet(naam,'fout','Ontbreekt. Daardoor kunnen 1.3, 1.3 Plus, de rustige trend en de snelle versie niet goed rekenen.','Zet TeamVanWijk 2.23 op de grafiek en open de markt een keer op H1 en M15.');
@@ -181,7 +198,10 @@ module.exports=function({root,versie,status,optionalRead,writeAtomic,agenda,agen
     await probeer('Koers',async()=>{const k=await koers.stand();zet('Koers',k.aan?'goed':'let',k.aan?'Het geheugen draait.':k.fout||'Het geheugen start nog op.','');});
     return {at:nu,regels:R};
   }
+  const kosten=portfolio?kostendeel({status,portfolio,sleutel,optionalRead,writeAtomic,map}):null;
+  if(kosten)setInterval(()=>kosten.meet().catch(()=>{}),15e3).unref();
   const klok=setInterval(()=>meet().catch(()=>{}),6e5);klok.unref();
   setTimeout(()=>meet().catch(()=>{}),8000).unref();
-  return {bewaken,hartslag,stilstand,noodstop,stand:()=>({noodstop:stop}),meter,instellen,meet,controle,norm};
+  // laatst = wanneer het team voor het laatst alles kon doen (0 = zelf gestopt), stil = het laatste gat van meer dan 5 minuten.
+  return {bewaken,hartslag,stilstand,hart:()=>({laatst:hart.laatst,stil:hart.stil.at(-1)||null}),kosten,noodstop,stand:()=>({noodstop:stop}),meter,instellen,meet,controle,norm};
 };

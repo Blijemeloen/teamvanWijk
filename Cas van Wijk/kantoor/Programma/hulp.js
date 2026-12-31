@@ -79,34 +79,27 @@
   }
 
   // ---- Demo-meter ----
-  // V27.51: de meter kent vier tactieken. Oude instellingen zonder tactiek horen bij 1.3.
+  // V27.58: de meter kent zes tactieken. Oude instellingen zonder tactiek horen bij 1.3. starts = hoeveel starts de test had, rood = hoe vaak een gewone start ergens in het rode gebied kwam (een lijst = fase 1 en fase 2).
   const tactieken = {
     "1.3": { naam: "1.3", kop: "Demo-meter voor 1.3", pak: tvwChalPack13, delen: tvwFundParts, tekst: "In 2018 tot en met 2022 deed 1.3 het veel slechter dan in deze jaren." },
     rustig: { naam: "de rustige trend", kop: "Demo-meter voor de rustige trend", pak: tvwRustPack, delen: tvwRustParts, tekst: "In 2018 tot en met 2022 haalde de rustige trend maar 42% van de starts binnen een jaar, in 2023 tot en met 2026 82%." },
     snel: { naam: "de snelle versie", kop: "Demo-meter voor de snelle versie", pak: tvwSnelPack, delen: tvwSnelParts, rood: "Een verloren challenge hoort bij deze tactiek: in fase 1 ging in de test 1 op de 3 verloren en in fase 2 1 op de 4. Daarom zijn er twee.", tekst: "In 2018 tot en met 2022 haalde de snelle versie met hoogstens 2 challenges 41% van de starts binnen 90 dagen, in 2023 tot en met 2026 73%." },
   };
   tactieken.plus = { naam: "1.3 Plus", kop: "Demo-meter voor 1.3 Plus", pak: tvwPlusPack, delen: tvwPlusParts, tekst: "In 2018 tot en met 2022 haalde 1.3 Plus maar 20% van de starts binnen 90 dagen, in 2023 tot en met 2026 47%." };
-  // De snelle versie en 1.3 Plus regelen de volgende fase of challenge zelf. De meter gaat dan vanzelf mee.
-  const metRonde = t => ["snel", "plus"].includes(t), verder = "Het kantoor sluit alles en gaat zelf verder met de volgende fase. De meter gaat mee.";
-  const vanzelf = { snel: { doel: verder, kwijt: "Deze challenge is verloren. Is er nog een tweede, dan begint die morgen vanzelf en gaat de meter mee." }, plus: { doel: verder, kwijt: "Deze challenge is verloren. Opnieuw beginnen kan bij Funded." } };
-  const uitslag = {
-    normaal: ["goed", "Normaal", "Je demo loopt zoals de test. Laat hem lopen."],
-    laag: ["let", "Laag, maar komt voor", "In de test stond 1 op de 10 starts op deze dag zo laag of lager. Nog geen reden om te stoppen."],
-    ongewoon: ["fout", "Ongewoon laag", "Maar 1 op de 50 starts stond op deze dag zo laag. Controleer de spread, gemiste trades en of er geen andere tactiek op deze rekening draait."],
-    kort: ["goed", "Te vroeg om te oordelen", "Kijk na ongeveer een week nog eens."],
-    doel: ["goed", "Doel gehaald", "Voor de volgende fase: open een nieuwe demo of vul hieronder een nieuw startsaldo en fase 2 in."],
-    kwijt: ["fout", "Onder de verliesgrens", "Bij FTMO zou deze rekening nu gesloten zijn (min 10%)."],
-  };
+  tactieken.halen = { naam: "Challenge halen", kop: "Demo-meter voor Challenge halen", pak: tvwHaalPack, delen: tvwHaalParts, starts: [976, 789], rood: ["Met één challenge haalde 81 van de 100 starts fase 1 binnen 180 dagen en gingen er 10 verloren. Ook een gewone start kwam wel eens in het rode gebied: 1 op de 11.", "Van de starts die fase 1 haalden, haalde 85 van de 100 ook fase 2 en gingen er 12 verloren. In het rode gebied kwam 1 op de 20."], tekst: "In 2018 tot en met 2022 haalde Challenge halen met hoogstens drie challenges 54% van de starts binnen een half jaar, in 2023 tot en met 2026 88%." };
+  tactieken.funded = { naam: "Funded houden", kop: "Demo-meter voor Funded houden", pak: tvwHoudPack, delen: tvwHoudParts, starts: 976, rood: "Geen van deze starts verloor de rekening binnen een jaar, maar 7 van de 10 stonden na een jaar wel onder de start: de winst was toen al uitbetaald. In de test werd elke twee weken uitbetaald vanaf 3% winst. Ook een gewone start kwam wel eens in het rode gebied: 1 op de 7.", tekst: "In 2018 tot en met 2022 verdiende Funded houden 0,7% per maand, in 2023 tot en met 2026 1,9%." };
+  // Deze tactieken hebben een ronde. Daar komen startdatum, saldo en fase vandaan.
+  const metRonde = t => ["snel", "plus", "halen", "funded"].includes(t);
   const NS = "http://www.w3.org/2000/svg";
   const svg = (tag, at, ...k) => { const n = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(at)) n.setAttribute(a, v); n.append(...k); return n; };
   function grafiek(m) {
-    const B = Math.max(280, Math.min(1100, delen.meter.clientWidth - 38)), H = B < 600 ? 210 : 250, L = 36, R = 6, T = 16, O = 30, hoog = m.doel, nMax = Math.max(m.laatste, m.n);
-    const laag = Math.floor(Math.min(90, ...m.punten.map(p => p[1])) - .5), top = Math.ceil(Math.max(hoog, ...m.punten.map(p => p[1])) + .5);
+    const B = Math.max(280, Math.min(1100, delen.meter.clientWidth - 38)), H = B < 600 ? 210 : 250, L = 36, R = 6, T = 16, O = 30, hoog = m.doel || 105, nMax = Math.max(m.laatste, m.n);
+    const laag = Math.floor(Math.min(90, ...m.punten.map(p => p[1])) - .5), top = Math.ceil(Math.max(hoog, ...m.punten.map(p => p[1]), ...m.lijn.map(p => p[4])) + .5);
     const x = n => L + n / nMax * (B - L - R), y = v => T + (top - v) / (top - laag) * (H - T - O);
     const rij = [[0, 100, 100, 100, 100], ...m.lijn], pad = p => p.map((q, i) => (i ? "L" : "M") + x(q[0]).toFixed(1) + " " + y(q[1]).toFixed(1)).join("");
     const eigen = m.punten[0][0] > 0 ? [[0, 100], ...m.punten] : m.punten;
     const s = svg("svg", { viewBox: `0 0 ${B} ${H}`, width: B, height: H, role: "img", "aria-label": "Stand van je demo tegenover de test, dag 0 tot " + nMax });
-    for (const [v, naam] of [[hoog, "doel"], [100, "start"], [90, "grens"]]) s.append(svg("line", { x1: L, x2: B - R, y1: y(v), y2: y(v), class: v === 100 ? "as" : "grens" }), svg("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, String(v)), svg("text", { x: B - R, y: y(v) - 5, "text-anchor": "end" }, naam));
+    for (const [v, naam] of [...(m.doel ? [[hoog, "doel"]] : []), [100, "start"], [90, "grens"]]) s.append(svg("line", { x1: L, x2: B - R, y1: y(v), y2: y(v), class: v === 100 ? "as" : "grens" }), svg("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, String(v)), svg("text", { x: B - R, y: y(v) - 5, "text-anchor": "end" }, naam));
     s.append(svg("path", { class: "band", d: pad(rij.map(r => [r[0], r[4]])) + pad([...rij].reverse().map(r => [r[0], r[2]])).replace("M", "L") + "Z" }));
     const stap = (B < 600 ? 30 : 15) * (m.laatste > 90 ? 2 : 1);
     for (let d = 0; d <= m.laatste; d += stap) s.append(svg("text", { x: x(d), y: H - 8, "text-anchor": d === nMax ? "end" : "middle" }, d ? "dag " + d : "0"));
@@ -130,9 +123,9 @@
     const saldo = node("input", { type: "number", min: 1, step: "any", value: oud?.saldo || (p.start > 0 ? p.start : "") });
     const fase = node("select", {}, option("1", "Fase 1 (doel 10%)"), option("2", "Fase 2 (doel 5%)"));
     fase.value = String(oud?.fase || (p.stage === "phase2" ? 2 : 1));
-    const tactiek = node("select", {}, option("1.3", "1.3"), option("plus", "1.3 Plus"), option("rustig", "Rustige trend"), option("snel", "Snelle versie"));
+    const tactiek = node("select", {}, option("halen", "Challenge halen"), option("funded", "Funded houden"), option("1.3", "1.3"), option("plus", "1.3 Plus"), option("rustig", "Rustige trend"), option("snel", "Snelle versie"));
     const nu = tvwLive.config?.strategies || [];
-    tactiek.value = oud ? m.tactiek : nu.some(tvwIsRust) ? "rustig" : nu.some(tvwIsSnel) ? "snel" : nu.some(tvwIsPlus) ? "plus" : "1.3";
+    tactiek.value = oud ? m.tactiek : nu.some(tvwIsHaal) ? "halen" : nu.some(tvwIsHoud) ? "funded" : nu.some(tvwIsRust) ? "rustig" : nu.some(tvwIsSnel) ? "snel" : nu.some(tvwIsPlus) ? "plus" : "1.3";
     return node("div", {}, node("div", { class: "rij" }, field("Tactiek", tactiek), field("Gestart op", start), field("Startsaldo (" + m.valuta + ")", saldo), field("Fase", fase),
       node("button", { type: "button", class: "primary", onclick: async () => {
         try { await tvwBridge("meter-instellen", { account: m.account, start: start.value, saldo: +saldo.value, fase: +fase.value, tactiek: tactiek.value }); toast("Demo-meter ingesteld."); await meterDeel(true); }
@@ -145,16 +138,16 @@
     if (!verplicht && (vak.querySelector("details[open]") || vak.contains(document.activeElement))) return;
     let m;
     try { m = tvwLocal ? await tvwBridge("meter") : { reden: alleen }; } catch (e) { m = { reden: "Geen contact met het kantoor: " + e.message }; }
-    const T = tactieken[m.tactiek] || tactieken["1.3"], kop = node("h2", {}, m.instelling ? T.kop : "Demo-meter");
+    const T = tactieken[m.tactiek] || tactieken["1.3"], per = v => Array.isArray(v) ? v[m.instelling.fase - 1] : v, kop = node("h2", {}, m.instelling ? T.kop : "Demo-meter");
     if (!m.verbonden) return zet(vak, kop, node("p", {}, m.reden));
     if (!m.instelling) return zet(vak, kop, node("p", {}, "Vul een keer in met welke tactiek je bent begonnen, wanneer en met welk saldo. Daarna zie je hier elke dag of je demo loopt zoals de test."), instelForm(m));
-    const [kleur, titel, tekst] = uitslag[m.oordeel], uitleg = vanzelf[m.tactiek]?.[m.oordeel] || tekst, w = m.instelling, winst = m.vermogen - w.saldo;
+    const { kleur, titel, uitleg } = m, w = m.instelling, winst = m.vermogen - w.saldo;
     const begin = Math.max(Date.parse(w.start) - 36e5 * 2, tvwOpnieuw.vanaf), trades = tvwLearning.filter(t => String(t.account) === m.account && T.delen.includes(t.strategy) && t.position && t.at >= begin).length;
     const stil = m.n >= 7 && trades < m.norm.weinig / 2 && !["doel", "kwijt"].includes(m.oordeel);
     const pakket = tvwLive.config?.strategies || [];
     zet(vak, kop,
       node("h3", { class: kleur }, titel), node("p", {}, uitleg),
-      node("p", {}, "Dag " + m.n + " · " + (m.demo ? "demo" : "LIVE") + " · vermogen " + nl(m.vermogen, 2) + " " + m.valuta + " (" + (winst >= 0 ? "+" : "") + nl(m.stand - 100, 2) + "%) · doel " + nl(w.saldo * m.doel / 100, 0) + " " + m.valuta),
+      node("p", {}, "Dag " + m.n + " · " + (m.demo ? "demo" : "LIVE") + " · vermogen " + nl(m.vermogen, 2) + " " + m.valuta + " (" + (winst >= 0 ? "+" : "") + nl(m.stand - 100, 2) + "%)" + (m.doel ? " · doel " + nl(w.saldo * m.doel / 100, 0) + " " + m.valuta : "")),
       m.n > 0 ? node("p", { class: "small" }, "In de test stonden op die dag " + Math.round(m.norm.onder) + " van de 100 starts onder het startsaldo." + (m.buiten ? " De test loopt tot dag " + m.laatste + "; daarna vergelijkt de meter met dag " + m.laatste + "." : "")) : null,
       m.n >= 3 && m.norm.midden != null && !m.buiten && !["doel", "kwijt"].includes(m.oordeel) ? node("p", { class: stil ? "let" : "small" }, "Trades van " + T.naam + " in dit kantoor: " + trades + ". In de test meestal " + Math.round(m.norm.midden) + ", zelden minder dan " + Math.round(m.norm.weinig) + "." + (stil ? " Dat is erg weinig. Klik hieronder op Controleer nu en kijk of er iets niet werkt, of dat de sessie heeft stilgestaan." : "")) : null,
       pakket.length && !pakket.includes(T.pak) ? node("p", { class: "let" }, "Bij je live sessie staat " + (T.naam === "1.3" ? "tactiek 1.3" : T.naam) + " niet aangevinkt. De meter klopt alleen voor " + T.naam + ". Wissel je van tactiek, vul hieronder dan een nieuwe start in.") : null,
@@ -163,7 +156,7 @@
       node("details", {}, node("summary", {}, "Cijfers en uitleg"),
         node("table", {}, node("thead", {}, node("tr", {}, ...["Dag", "Ongewoon laag onder", "Laag onder", "Midden", "Onder start"].map(t => node("th", {}, t)))),
           node("tbody", {}, ...m.lijn.filter(r => r[0] % (m.laatste > 90 ? 30 : 15) === 0).map(r => node("tr", {}, ...[r[0], nl(r[1]), nl(r[2]), nl(r[3]), r[5] + "%"].map(t => node("td", {}, t)))))),
-        node("p", { class: "small" }, "Vergeleken met 244 starts van " + T.naam + " in 2023 tot en met 2026, met hoge kosten. " + (T.rood || "Ook een normale start zakte in de test wel eens weg: ongeveer 1 op de 7 kwam ergens in de " + m.laatste + " dagen in het rode gebied.")),
+        node("p", { class: "small" }, "Vergeleken met " + (per(T.starts) || 244) + " starts van " + T.naam + " in 2023 tot en met 2026, met " + (T.starts ? "de kosten van FTMO. " : "hoge kosten. ") + (per(T.rood) || "Ook een normale start zakte in de test wel eens weg: ongeveer 1 op de 7 kwam ergens in de " + m.laatste + " dagen in het rode gebied.")),
         node("p", { class: "small" }, "Dit zegt of je demo op de test lijkt, niet of " + T.naam + " blijft verdienen. " + T.tekst + " Stort je geld bij of handel je zelf op deze rekening, dan klopt de meter niet meer.")),
       metRonde(m.tactiek) ? node("p", { class: "small" }, "Startdatum, saldo en fase komen uit de ronde bij Overzicht > Live en gaan vanzelf mee.") : null,
       node("details", {}, node("summary", {}, "Tactiek, startdatum, saldo of fase wijzigen"), instelForm(m)));

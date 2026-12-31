@@ -34,6 +34,17 @@ function omschrijf(x,dicht,valuta){
   return dicht?{titel:'Trade gesloten: '+(x.pnl>0?'+':'')+nl(x.pnl)+' '+valuta,tekst:tekst(kop+' op '+nl(x.exit)+'. '+waaromDicht(x),400).trim(),merk:'dicht'+x.id}:
     {titel:'Nieuwe trade: '+kop,tekst:tekst('In op '+nl(x.entry)+(x.sl>0?', stop '+nl(x.sl):', geen stop')+'. '+w,400),merk:'open'+x.id};
 }
+// Het dagbericht: wat er vandaag gebeurde en of het loopt zoals de test. dag = vandaag in Nederland.
+function dagtekst(p,t,m,dag,dagVan){
+  const nl=n=>new Intl.NumberFormat('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n),een=(n,wat)=>(n||'geen')+' '+wat+(n===1?'':'s'),op=x=>dagVan(x)===dag;
+  const gemaakt=[...p.positions,...p.closed].filter(x=>op(x.opened)).length,dicht=p.closed.filter(x=>op(x.closed)).length,v=t?.connected&&Number.isFinite(t.dayPnl)?t.dayPnl:null,w=m?.instelling?m.stand-100:null;
+  return {titel:v===null?'Je dag bij Team van Wijk':'Vandaag '+(v>0?'+':'')+nl(v)+' '+p.currency,
+    tekst:tekst('Vermogen '+nl(p.equity)+' '+p.currency+(w===null?'':Math.abs(w)<.005?', gelijk aan de start':', '+nl(Math.abs(w))+'% '+(w<0?'onder':'boven')+' de start')+'. Vandaag '+een(gemaakt,'trade')+' gemaakt en '+(dicht||'geen')+' gesloten. Nu '+(p.positions.length||'niets')+' open.'+(m?.instelling?' Meter op dag '+m.n+': '+m.titel.toLowerCase()+'.':''),400)};
+}
+// De demo-meter voor de telefoon, alleen bij tactieken met een ronde: daar gaan start, saldo en fase vanzelf mee.
+const metRonde=['halen','funded','plus','snel'], KLEUR={goed:'groen',let:'oranje',fout:'rood'};
+const meterKort=m=>!m?.instelling||!metRonde.includes(m.tactiek)?null:{kleur:KLEUR[m.kleur],titel:m.titel,uitleg:m.uitleg,dag:m.n,stand:m.stand,doel:m.doel,laag:m.norm.p10,hoog:m.norm.p90,laatste:m.laatste,
+  lijn:m.lijn.map(r=>[r[0],r[2],r[4]]),punten:m.punten.slice(-400).map(([n,v])=>[n,Math.round(v*100)/100])};
 function netjes(o){
   return {tactiek:tekst(o?.tactiek,60),fase:tekst(o?.fase,60),uitleg:tekst(o?.uitleg,600),signalen:o?.signalen===true,waarom:redenen(o?.waarom),
     regels:rij(o?.regels,20).map(r=>[tekst(r?.[0],60),tekst(r?.[1],200)]).filter(r=>r[0]&&r[1]),
@@ -66,7 +77,9 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
   // in de zip staat Koers in Programma\koers, in GitHub naast de map van het kantoor
   const deel=['koers','../../forex-geheugen/Programma'].map(p=>path.join(__dirname,p,'telefoon.cjs')).find(f=>fs.existsSync(f));
   const bewaar=(naam,x)=>writeAtomic(map,naam,JSON.stringify(x)),lees=async naam=>{const r=await optionalRead(map,naam);try{return r?JSON.parse(r):null;}catch{return null;}};
-  const melding=meldingdeel({portfolio,bewaar,lees,omschrijf,poort:LOKAAL,haal});
+  const meter=async()=>hulp.meter?await hulp.meter().catch(()=>null):null;
+  const melding=meldingdeel({portfolio,bewaar,lees,omschrijf,poort:LOKAAL,haal,hart:hulp.hart,reden:async()=>{const [t,p]=await Promise.all([status(false),portfolio().catch(()=>null)]);return oordeel({nu:Date.now(),t,s:sessie(),noodstop:hulp.stand().noodstop,verslag,portfolio:p}).redenen[0]||'';},
+    dagtekst:async(p,dag)=>dagtekst(p,await status(false),await meter(),dag,x=>meldingdeel.nl(x).dag)});
   let verslag=null,muur=true;
   function meld(o){verslag={...netjes(o),at:Date.now()};return {ok:true};}
 
@@ -77,7 +90,7 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
     return memo.p;
   }
   async function maak(){
-    const [t,p]=await Promise.all([status(false),portfolio().catch(()=>null)]),nu=Date.now(),s=sessie(),noodstop=hulp.stand().noodstop;
+    const [t,p,m]=await Promise.all([status(false),portfolio().catch(()=>null),meter()]),nu=Date.now(),s=sessie(),noodstop=hulp.stand().noodstop;
     const stil=hulp.stilstand(nu,1),trade=x=>({markt:x.market,kant:x.side,lots:x.volume,deel:x.strategy||''});
     return {nu,...oordeel({nu,t,s,noodstop,verslag,portfolio:p}),
       loopt:!!s&&s.end>nu,altijd:!!s&&s.end>nu&&s.rolling===true,gekeken:s?.beat||0,stil:stil.gemeten?Math.round(stil.uren*60):null,
@@ -85,7 +98,7 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
       geld:p?{valuta:p.currency,saldo:p.balance,vermogen:p.equity,vandaag:t.connected&&Number.isFinite(t.dayPnl)?t.dayPnl:null,at:p.at,vers:p.live}:null,
       open:(p?.positions||[]).slice(0,40).map(x=>({...trade(x),van:x.opened,instap:x.entry,koers:x.price,stop:x.sl,winst:x.pnl+(+x.swap||0),...waaromTrade(x)})),
       dicht:(p?.closed||[]).slice(0,10).map(x=>({...trade(x),tot:x.closed,winst:x.pnl,...waaromTrade(x),sluit:waaromDicht(x)})),
-      melding:melding.publiek(),team:verslag};
+      melding:melding.publiek(),dagbericht:melding.dagbericht(),meter:meterKort(m),team:verslag};
   }
   async function bedien(req,res,{host,mag}){
     const stuur=(code,type,data)=>{res.writeHead(code,{...KOP,'Content-Type':type+(type.startsWith('image')?'':'; charset=utf-8')});res.end(data);};
@@ -125,4 +138,4 @@ module.exports=function({status,portfolio,sessie,hulp,optionalRead,writeAtomic,w
     }
   };
 };
-Object.assign(module.exports,{netjes,waaromTrade,waaromDicht,omschrijf,oordeel,firewall,POORT});
+Object.assign(module.exports,{netjes,dagtekst,meterKort,waaromTrade,waaromDicht,omschrijf,oordeel,firewall,POORT});

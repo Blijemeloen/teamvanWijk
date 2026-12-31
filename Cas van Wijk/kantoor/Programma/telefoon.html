@@ -42,6 +42,10 @@ li p{margin-top:4px}
 details{margin-top:6px}
 summary{color:var(--zacht);font-size:.875rem;padding:8px 0;cursor:pointer}
 details p{color:var(--zacht);font-size:.875rem}
+#meter strong{display:block;font-size:1.1rem}#meter p{margin-top:4px}
+#meter svg{display:block;width:100%;height:auto;margin-top:10px}#meter text{font-size:12px;fill:var(--zacht)}
+#meter .band{fill:var(--zacht);opacity:.22}#meter .as{stroke:var(--lijn)}#meter .grens{stroke:var(--zacht);stroke-dasharray:4 4}
+#meter .eigen{stroke:var(--goed);stroke-width:2;fill:none}#meter .stip{fill:var(--goed);stroke:var(--vak);stroke-width:2}
 #markten>div{margin-top:12px}
 #markten h3{font-size:1rem;margin:0 0 4px}
 #markten p+p{margin-top:6px}
@@ -50,11 +54,12 @@ details p{color:var(--zacht);font-size:.875rem}
 <body>
 <main>
 <header><h1>Team van Wijk</h1><small id="tijd"></small></header>
-<section id="melding" hidden><h2>Melding bij elke trade</h2><p></p><div class="knoppen"><button id="aan">Meldingen aanzetten</button><button id="proef">Stuur een proef</button><button id="uit">Uitzetten</button></div></section>
+<section id="melding" hidden><h2>Melding bij elke trade</h2><p></p><div class="knoppen"><button id="aan">Meldingen aanzetten</button><button id="proef">Stuur een proef</button><button id="dag"></button><button id="uit">Uitzetten</button></div></section>
 <section id="licht" role="status"><strong>Laden…</strong><p></p></section>
 <div id="inhoud" hidden style="display:grid;gap:14px">
 <section id="geld"><small>Vermogen</small><div id="vermogen"></div><dl></dl></section>
 <section id="team"><h2></h2><p class="zacht"></p><dl></dl></section>
+<section id="meter"><h2>Loopt het zoals de test?</h2><strong></strong><p class="uitleg"></p><p class="zacht"></p><div></div></section>
 <section id="waarom"><h2>Waarom nu wel of geen trade?</h2><p id="nee"></p><div id="markten"></div></section>
 <section><h2>Open trades</h2><ul id="open"></ul></section>
 <section><h2>Laatst gesloten</h2><ul id="dicht"></ul></section>

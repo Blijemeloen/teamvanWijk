@@ -1,4 +1,23 @@
-﻿TEAM VAN WIJK V27.57   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+﻿TEAM VAN WIJK V27.58   |   01 Computer   |   EA 2.23   |   TVW-ORB 1.00   |   TVW-PLUS 1.41
+
+NIEUW · V27.58: LOOPT HET ZOALS DE TEST? (EA 2.23 BLIJFT)
+Alle tactieken handelen precies zoals in V27.57.
+1. DEMO-METER VOOR CHALLENGE HALEN EN FUNDED HOUDEN. Je ziet elke dag of je
+   rekening loopt zoals in de test: normaal, laag of ongewoon laag. Hij stelt
+   zichzelf in, ook voor de ronde die nu al loopt. Hij staat bij Controle en op
+   je telefoon, met een grafiek.
+2. MELDING ALS HET TEAM STILSTAAT. Kan het team langer dan 10 minuten niet
+   werken, dan krijg je een melding met de reden, en later een melding als het
+   weer draait. Staat de hele VPS uit, dan kan hij niets sturen. Je hoort dan
+   pas na het opstarten hoe lang het stilstond. Zelf op Stop klikken geeft geen
+   melding.
+3. DAGBERICHT OM 20.00 UUR. Winst of verlies van vandaag, je vermogen, hoeveel
+   trades en wat de meter zegt. Uitzetten kan op je telefoonpagina.
+4. WAT HANDELEN ECHT KOST. Het kantoor meet de spread bij jouw broker, hoeveel
+   slechter een stop sluit dan ingesteld en hoe ver de trend naast het
+   instappunt begint. Na een half uur staat het bij Controle > Controleer nu,
+   naast wat de test ervoor rekende.
+Stonden meldingen al aan? Dan hoef je niets opnieuw te doen.
 
 NIEUW · V27.57: MELDING OP JE TELEFOON BIJ ELKE TRADE (EA 2.23 BLIJFT)
 Alle tactieken handelen precies zoals in V27.56. Je krijgt een melding als er

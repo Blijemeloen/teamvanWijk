@@ -24,7 +24,7 @@
   }
   const naamVan = p => { const r = tvwFundedRules(p); return (r.program ? r.program.firm + " " + r.program.name + ", " : "") + (r.phase || "eigen regels"); };
   const meterFase = p => +tvwFundedRules(p).target === 5 ? 2 : 1;
-  const tactiekNu = () => { const s = tvwLive.config?.strategies || []; return s.includes(tvwChalPack13) ? "1.3" : s.some(tvwIsPlus) ? "plus" : s.some(tvwIsRust) ? "rustig" : s.some(tvwIsSnel) ? "snel" : ""; };
+  const tactiekNu = () => { const s = tvwLive.config?.strategies || []; return s.some(tvwIsHaal) ? "halen" : s.some(tvwIsHoud) ? "funded" : s.includes(tvwChalPack13) ? "1.3" : s.some(tvwIsPlus) ? "plus" : s.some(tvwIsRust) ? "rustig" : s.some(tvwIsSnel) ? "snel" : ""; };
 
   async function begin({ account, start, alles }) {
     if (!(start >= 1 && start <= 1e9)) throw Error("Vul het startsaldo in.");
