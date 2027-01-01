@@ -222,6 +222,7 @@ def poort(s):
         zet_geld(s, wie, 0)
     for t in (1, 2):
         s.c(f"scoreboard players set #t{t}.f1 wt.timer 1")
+    time.sleep(20)                           # eerst de banden vol laten lopen
     s.c("tick freeze")
     v = [munten(s, w) for w in ("Anna", "Bram")]
     n = s.score("#tik", "sys")
@@ -248,7 +249,7 @@ def poort(s):
     a = kies(s, "Anna", 1)
     rest = s.score("#dubbel", "sys")
     s.c(f"tick sprint {rest + 40}")
-    for _ in range(300):
+    for _ in range(900):                     # een uur speeltijd versneld; op een drukke computer duurt dat even
         if s.score("#dubbel", "sys") == 0:
             break
         time.sleep(.2)

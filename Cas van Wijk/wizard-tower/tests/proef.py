@@ -203,7 +203,7 @@ def verzamelen(s, bots):
     time.sleep(19)
     weg_ = meet(s, b.naam, 16)
     eis("zelfde inkomen dichtbij en ver weg", abs(dicht - 1) < .2 and abs(weg_ - 1) < .2, f"{dicht:.2f} en {weg_:.2f} munten/s, verwacht 1")
-    eis("zonder kijkers geen losse items", "failed" in s.c("execute if entity @e[tag=wt.p3]"))
+    eis("ook zonder kijkers ligt de band gewoon vol", int(s.c("execute if entity @e[tag=wt.p3]").split("Count: ")[1]) >= 8)
 
 
 def sterren(s, b):

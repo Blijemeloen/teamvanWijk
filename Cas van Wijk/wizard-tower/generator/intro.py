@@ -50,7 +50,7 @@ def voorbeeldtoren(p):
     plein.TORENS.append((W.TX, W.TZ, 0))
     try:
         torens.bouwdelen(p, NR, KL)
-        torens.lopende_band(p, NR, 0)
+        torens.lopende_band(p, NR, 0, altijd_mooi=True)
         p.zet(f"t{NR}/verkocht", ["particle wax_on ~ ~.6 ~ .3 .2 .3 0 3 normal", "kill @s"])
         L = lambda f, m: f"#t{NR}.f{f}.m{m}"
         F = lambda f: f"#t{NR}.f{f}"

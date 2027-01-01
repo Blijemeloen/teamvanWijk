@@ -2,7 +2,7 @@
 
 Gebruik: python3 tests/proef_etages.py <werkmap> <server.jar> <java> <poort> kopen <toren> <van> <tot>
          python3 tests/proef_etages.py <werkmap> <server.jar> <java> <poort> bijwerken <oud datapack.zip>
-         python3 tests/proef_etages.py <werkmap> <server.jar> <java> <poort> snelheid
+         python3 tests/proef_etages.py <werkmap> <server.jar> <java> <poort> snelheid|doorlopen
 """
 import re
 import shutil
@@ -55,12 +55,15 @@ def inkomen(s, naam, tikken=72_000):
     return (b - a) * 20 / (tb - ta)
 
 
-def zonder_familiars(s):
+def zonder_familiars(s, regenboog=True):
     """Een gevonden familiar geeft tot 10% extra; voor het meten van het inkomen moet dat uit. Aanroepen voor het starten."""
     d = s.map / "world" / "datapacks" / "zonder_familiars"
     (d / "data/wt/function/dier").mkdir(parents=True)
     (d / "pack.mcmeta").write_text('{"pack":{"description":"proef","min_format":121,"max_format":121}}')
     (d / "data/wt/function/dier/minuut.mcfunction").write_text("# uit tijdens deze proef\n")
+    if not regenboog:                        # anders hangt het bedrag in een korte meting van geluk af
+        (d / "data/wt/function/item").mkdir()
+        (d / "data/wt/function/item/regenboog.mcfunction").write_text("# uit tijdens deze proef\n")
 
 
 def kopen(s, t, van, tot):
@@ -168,6 +171,68 @@ def bijwerken(s, oud):
     b.weg()
 
 
+def producten(s, t):
+    """Alle producten van een toren: (etage, stap op de band, x, z)."""
+    s.c("tick freeze")
+    uit = []
+    for f in range(1, 9):
+        for p in range(85):
+            r = s.c(f"execute as @e[type=item_display,tag=wt.p{t},scores={{wt.f={f},wt.p={p}}}] run data get entity @s Pos")
+            uit += [(f, p, float(x), float(z)) for x, _, z in re.findall(r"\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]", r)]
+        if f >= s.score(f"#t{t}", "etages"):
+            break
+    s.c("tick unfreeze")
+    return uit
+
+
+def op_de_band(t, p):
+    """Waar een product op stap p hoort te liggen; het schuift om de stap een heel blok."""
+    w = (p + 1) // 2
+    return pos(t, *((-7, 7 - w) if w <= 14 else (w - 21, -7) if w <= 28 else (7, w - 35)))
+
+
+def doorlopen(s):
+    print("De banden draaien altijd door, waar je ook bent")
+    b = [kies(s, n, t) for n, t in zip(NAMEN, (1, 3, 5, 7))]       # alle vier de draairichtingen
+    for t in (1, 3, 5, 7):
+        zet_etages(s, t, 3)
+        for m in range(6):
+            s.c(f"scoreboard players set #t{t}.f3.m{m} wt.lvl 5")
+        s.c(f"function wt:t{t}/f3/reken")
+    time.sleep(22)
+    fout = [(t, q, op_de_band(t, q[1])) for t in (1, 3, 5, 7) for q in producten(s, t) if max(abs(a - b_) for a, b_ in zip(q[2:], op_de_band(t, q[1]))) > .05]
+    vol = [sum(q[0] == f for q in producten(s, 1)) for f in (1, 2, 3)]
+    eis("elk product ligt precies op zijn plek op de band, in alle vier de draairichtingen", not fout, fout[:3])
+    eis("alle drie de banden liggen vol", min(vol) >= 13, vol)
+    x, z = pos(1, 0, 0)
+    plekken = [("in de kelder", f"{x} 60 {z}"), ("op etage 2", f"{x} {pak.vloer_y(2) + 1} {z}"), ("op het plein", "0.5 64 19.5"), ("ver weg in de hoek", "60.5 64 60.5"), ("in de Toversteeg", "0.5 64 -70.5"),
+               ("in de Leegte", "leegte"), ("terug in de kelder", f"{x} 60 {z}"), ("op etage 3", f"{x} {pak.vloer_y(3) + 1} {z}"), ("weer op het plein", "0.5 64 19.5"), ("en weer thuis", f"{x} 60 {z}")]
+    s.c("execute as @e[type=item_display,tag=wt.p1,scores={wt.p=..6}] run tag @s add wt.merk")
+    merk = lambda: [int(q) for q in re.findall(r"has (\d+) \[", "".join(s.c(f"execute as @e[tag=wt.merk,scores={{wt.f={f}}},limit=1] run scoreboard players get @s wt.p") for f in (1, 2, 3)))]
+    eerst, stil, begin, tik = merk(), [], munten(s, "Anna", "t"), s.score("#tik", "sys")
+    for naam, waar in plekken:
+        s.c("execute in wt:leegte run tp Anna 0.5 81 27.5" if waar == "leegte" else f"execute in minecraft:overworld run tp Anna {waar}")
+        for _ in range(3):                   # op elke plek drie keer: komt er geld binnen?
+            voor = munten(s, "Anna", "t")
+            time.sleep(2)
+            if munten(s, "Anna", "t") <= voor:
+                stil.append(naam)
+        if naam == "op etage 2":
+            eis("dezelfde producten liggen er nog en zijn gewoon verder geschoven", len(merk()) == len(eerst) > 0 and all(0 < q - p < 84 for p, q in zip(eerst, merk())), (eerst, merk()))
+        nu = [sum(q[0] == f for q in producten(s, 1)) for f in (1, 2, 3)]
+        if min(nu) < min(vol) - 1:
+            stil.append((naam, nu))
+    eis("op tien plekken: de banden blijven vol en er komt steeds geld binnen", not stil, stil)
+    a, duur_ = munten(s, "Anna", "t") - begin, (s.score("#tik", "sys") - tik) / 20
+    w = sum(eco.waarde(e, [5] * 6) * 20 / e["bron_ticks"][4] for e in E[:3])
+    eis("en in totaal precies het goede bedrag", abs(a / duur_ / w - 1) < .04, f"{eco.toon(int(a / duur_))} per seconde, verwacht {eco.toon(int(w))}")
+    b[0].weg()
+    time.sleep(1.5)
+    eis("ga je van de server, dan is ook de band leeg", "failed" in s.c("execute if entity @e[type=item_display,tag=wt.p1]"))
+    for q in b[1:]:
+        q.weg()
+
+
 def snelheid(s):
     print("Belasting: 8 spelers in 8 volle torens, alle 64 etages op niveau 5, alle torenstijlen en dubbel geld")
     s.c("function wt:poort/vol")
@@ -206,8 +271,8 @@ def main():
     s = Server(map_, jar, java, poort, nieuw=True)
     if deel == "bijwerken":
         shutil.copy(sys.argv[6], s.map / "world" / "datapacks" / "Wizard_Tower_datapack.zip")
-    if deel == "kopen":
-        zonder_familiars(s)
+    if deel in ("kopen", "doorlopen"):
+        zonder_familiars(s, deel == "kopen")
     s.start()
     try:
         s.installeer()
@@ -215,6 +280,8 @@ def main():
             kopen(s, *map(int, sys.argv[6:9]))
         elif deel == "bijwerken":
             bijwerken(s, sys.argv[6])
+        elif deel == "doorlopen":
+            doorlopen(s)
         else:
             snelheid(s)
         log = (s.map / "uit.log").read_text("utf-8", "replace")

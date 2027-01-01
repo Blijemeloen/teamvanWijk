@@ -168,9 +168,8 @@ def machine(s):
     eis("nu mag iedereen in de Leegte kijken", in_leegte(s, "Casper") and in_leegte(s, "Daan"))
     eis("er zijn geen knoppen meer", "passed" not in s.c(f"execute in wt:leegte if block 0 {LOOP} 20 light_weighted_pressure_plate"))
     s.c("scoreboard players set #t4.f1 wt.timer 1")
-    zet_geld(s, "Anna", 100)
-    time.sleep(6)
-    eis("daarna gaat de fabriek gewoon door", munten(s, "Anna") > 100, munten(s, "Anna"))
+    zet_geld(s, "Anna", 100)                 # het product gaat echt over de band: dat duurt zo'n 17 seconden
+    eis("daarna gaat de fabriek gewoon door", wacht(lambda: munten(s, "Anna") > 100, 30), munten(s, "Anna"))
     for q in (a, b, c, daan):
         q.weg()
 

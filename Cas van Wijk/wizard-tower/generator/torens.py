@@ -93,11 +93,13 @@ def gedeeld(p):
             prijzen(p, f, m, {(a, n): eco.prijs(ETAGES[f - 1]["machines"][m], n, a) for a in range(len(ASC)) for n in niv[:-1]})
             if m:
                 tek = M.MACHINES[f][m]()
-                r = [f"item replace entity @s contents with {voorwerp(f, m)}"] + tek.langs
+                mooi = [q for q in tek.langs if q.split()[0] in ("particle", "playsound")]
+                r = [f"item replace entity @s contents with {voorwerp(f, m)}"] + [q for q in tek.langs if q not in mooi]
                 if m == 5:
                     r += [f"execute store result score #k {TMP} run random value 1..100",
                           f"execute if score #k {TMP} matches ..{eco.ALG['regenboog_kans']} run function wt:item/regenboog"]
                 p.zet(f"langs/f{f}_m{m}", r)
+                p.zet(f"langs/f{f}_m{m}_mooi", mooi)          # deeltjes en geluid, alleen als er iemand bij is
                 if tek.slag:                 # bewegend deel: omlaag vlak voor het product er is, daarna terug
                     rust, uitslag, heen, terug = tek.slag
                     for naam, waar, duur in (("neer", uitslag, heen), ("op", rust, terug)):
@@ -109,6 +111,11 @@ def gedeeld(p):
                 {"text": "Zweefsteen", "color": "light_purple", "bold": True},
                 {"text": f"\nOpent etage {f + 1}: {ETAGES[f]['naam']}\n", "color": "aqua", "bold": False},
                 {"text": f"Kopen: {eco.toon(eco.prijs_etage(f + 1, a))} {T['munten']}", "color": "gold", "bold": False}]) for a in range(len(ASC))])
+    p.zet("item/verkocht", [
+        "particle wax_on ~ ~.6 ~ .3 .2 .3 0 3 normal",
+        "execute if entity @s[tag=wt.rb] run particle totem_of_undying ~ ~.6 ~ .2 .3 .2 .25 25 normal",
+        "execute if entity @s[tag=wt.rb] run playsound entity.player.levelup block @a[distance=..14] ~ ~ ~ .4 1.6",
+        "playsound entity.experience_orb.pickup block @a[distance=..9] ~ ~ ~ .06 1.3"])
     p.zet("item/regenboog", """
         tag @s add wt.rb
         data merge entity @s {item:{id:"minecraft:end_crystal",components:{"minecraft:custom_model_data":{strings:["wt_regenboog"]}}},Glowing:1b,glow_color_override:16738047,transformation:{translation:[0f,.1f,0f],scale:[.9f,.9f,.9f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}
@@ -145,22 +152,36 @@ def bouwdelen(p, t, kl):
     p.zet(f"bouw/t{t}/dak", lucht(-12, 0, -12, 12, toren.DAK_HOOG + 3, 12) + toren.dak(kl["blok"], kl["accent"]).gedraaid(r).commandos() + torenstijl.roep(t, r, "dak"))
 
 
-def lopende_band(p, t, r):
-    """Elke vier tikken, uitgevoerd als en bij elk product."""
+def lopende_band(p, t, r, altijd_mooi=False):
+    """Elke vier tikken, uitgevoerd als en bij elk product. Alle banden lopen altijd door, dus dit moet zuinig:
+    een product schuift om de beurt een heel blok op, in acht tikken. Dat ziet er hetzelfde uit als elke vier tikken een half
+    blok, maar scheelt de helft van de berichten naar de spelers, en die kosten de meeste tijd.
+    Verder kijkt het alleen naar wat er op zijn eigen rechte stuk gebeurt."""
     L = lambda f, m: f"#t{t}.f{f}.m{m}"
+    kijkt = lambda f: "" if altijd_mooi else f"if score #t{t}.f{f} wt.zicht matches 1 "
     yaw = (180 + 90 * r) % 360
-    rs = ["scoreboard players add @s wt.p 1",
-          f"execute if score @s wt.p matches {M.EINDE}.. run return run function wt:t{t}/verkocht", "tp @s ^ ^ ^.5"]
+    grens = [0, *M.HOEKEN, M.EINDE]
+    stuk = lambda q: next(i for i in (1, 2, 3) if q <= grens[i])
+    assert all(q % 2 == 0 for q in (*M.HOEKEN, M.EINDE, *M.STAPPEN))        # hoeken en machines liggen op hele blokken
+    delen = {i: [f"execute if score #k {TMP} matches 1 run tp @s ^ ^ ^1"] for i in (1, 2, 3)}
     for i, hoek in enumerate(M.HOEKEN, 1):
-        rs.append(f"execute if score @s wt.p matches {hoek} run rotate @s {(yaw + 90 * i) % 360} 0")
+        delen[i].append(f"execute if score @s wt.p matches {hoek} run rotate @s {(yaw + 90 * i) % 360} 0")
     for m in range(1, 6):
+        rs = []
         rs.append(f"execute if score @s wt.p matches {M.STAPPEN[m]} at @s run function wt:t{t}/langs{m}")
-        p.zet(f"t{t}/langs{m}", [f"execute if score @s wt.f matches {f} if score {L(f, m)} wt.lvl matches 1.. run function wt:langs/f{f}_m{m}" for f in KLAAR])
+        p.zet(f"t{t}/langs{m}", [f"execute if score @s wt.f matches {f} {extra}if score {L(f, m)} wt.lvl matches 1.. run function wt:langs/f{f}_m{m}{naam}"
+                                 for f in KLAAR for naam, extra in (("", ""), ("_mooi", kijkt(f)))])
         slaat = [f for f in KLAAR if M.MACHINES[f][m]().slag]
         for stap, naam in ((-1, "neer"), (1, "op")) if slaat else ():
             rs.append(f"execute if score @s wt.p matches {M.STAPPEN[m] + stap} run function wt:t{t}/slag{m}_{naam}")
-            p.zet(f"t{t}/slag{m}_{naam}", [f"execute if score @s wt.f matches {f} if score {L(f, m)} wt.lvl matches 1.. run function wt:langs/f{f}_m{m}_{naam}" for f in slaat])
-    p.zet(f"t{t}/band", rs)
+            p.zet(f"t{t}/slag{m}_{naam}", [f"execute if score @s wt.f matches {f} {kijkt(f)}if score {L(f, m)} wt.lvl matches 1.. run function wt:langs/f{f}_m{m}_{naam}" for f in slaat])
+        assert stuk(M.STAPPEN[m] - 1) == stuk(M.STAPPEN[m] + 1)
+        p.zet(f"t{t}/bij{m}", rs)
+        delen[stuk(M.STAPPEN[m])].append(f"execute if score @s wt.p matches {M.STAPPEN[m] - 1}..{M.STAPPEN[m] + 1} run function wt:t{t}/bij{m}")
+    for i, regels in delen.items():
+        p.zet(f"t{t}/band{i}", regels)
+    p.zet(f"t{t}/band", ["scoreboard players add @s wt.p 1", f"{O} #k {TMP} = @s wt.p", f"{O} #k {TMP} %= #2 wt.sys", *[f"execute if score @s wt.p matches ..{grens[i]} run return run function wt:t{t}/band{i}" for i in (1, 2)],
+                         f"execute if score @s wt.p matches ..{M.EINDE - 1} run return run function wt:t{t}/band3", f"function wt:t{t}/verkocht"])
 
 
 def per_toren(p, t):
@@ -253,13 +274,10 @@ def per_toren(p, t):
     p.zet(f"t{t}/tik", rs)
 
     lopende_band(p, t, r)
-    p.zet(f"t{t}/verkocht", [
-        *[f"execute if score @s wt.f matches {f} if entity @s[tag=!wt.rb] run function wt:t{t}/f{f}/geld" for f in KLAAR],
-        *[f"execute if score @s wt.f matches {f} if entity @s[tag=wt.rb] run function wt:t{t}/f{f}/geld_rb" for f in KLAAR],
-        "particle wax_on ~ ~.6 ~ .3 .2 .3 0 3 normal",
-        "execute if entity @s[tag=wt.rb] run particle totem_of_undying ~ ~.6 ~ .2 .3 .2 .25 25 normal",
-        "execute if entity @s[tag=wt.rb] run playsound entity.player.levelup block @a[distance=..14] ~ ~ ~ .4 1.6",
-        "playsound entity.experience_orb.pickup block @a[distance=..9] ~ ~ ~ .06 1.3", "kill @s"])
+    p.zet(f"t{t}/verkocht", [f"execute if score @s wt.f matches {f} run function wt:t{t}/f{f}/verkocht" for f in KLAAR] + ["kill @s"])
+    for f in KLAAR:
+        p.zet(f"t{t}/f{f}/verkocht", [f"execute if entity @s[tag=!wt.rb] run function wt:t{t}/f{f}/geld", f"execute if entity @s[tag=wt.rb] run function wt:t{t}/f{f}/geld_rb",
+                                      f"execute if score {F(f)} wt.zicht matches 1 run function wt:item/verkocht"])
 
     # ── kijken welke etages zichtbaar zijn, kleuren en sfeer ──
     rs = []
@@ -304,7 +322,7 @@ def zweef(t, x, z, y, r, toon):
 def nieuw_product(t, f, r):
     """Maak van een lege item_display een product vooraan op de band."""
     return [
-        f'data merge entity @s {{Tags:["wt.p{t}"],billboard:"center",teleport_duration:4,view_range:.5f,'
+        f'data merge entity @s {{Tags:["wt.p{t}"],billboard:"center",teleport_duration:8,view_range:.5f,'
         'brightness:{sky:15,block:15},transformation:{translation:[0f,.1f,0f],scale:[.9f,.9f,.9f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}',
         f"item replace entity @s contents with {voorwerp(f, 0)}",
         f"rotate @s {(180 + 90 * r) % 360} 0", "scoreboard players set @s wt.p 0", f"scoreboard players set @s wt.f {f}",
@@ -334,14 +352,8 @@ def per_etage(p, t, f, r, hier, L, F):
           + [f"execute if score {L(f, 0)} wt.lvl matches {n} run scoreboard players set {F(f)} wt.per {tk}" for n, tk in enumerate(e["bron_ticks"], 1)]
           + [f"{O} #h {TMP} = #wh {TMP}", f"{O} #l {TMP} = #wl {TMP}", "function wt:getal/toon",
              f"data modify storage wt:sys waarde.t{t}f{f} set from storage wt:f uit"])
-    # product maken
-    c = f"execute if score {F(f)} wt.zicht matches 1 "
-    p.zet(pre + "maak", [
-        f"{O} {F(f)} wt.timer += {F(f)} wt.per",
-        c + f"positioned {plek(t, -7, y + 2.3, 7)} summon item_display run return run function wt:{pre}nieuw",
-        f"execute if score {L(f, 5)} wt.lvl matches 1.. store result score #k {TMP} run random value 1..100",
-        f"execute if score {L(f, 5)} wt.lvl matches 1.. if score #k {TMP} matches ..{eco.ALG['regenboog_kans']} run return run function wt:{pre}geld_rb",
-        f"function wt:{pre}geld"])
+    # product maken: altijd echt op de band, ook als er niemand kijkt, zodat de fabriek nooit opnieuw hoeft te beginnen
+    p.zet(pre + "maak", [f"{O} {F(f)} wt.timer += {F(f)} wt.per", f"execute positioned {plek(t, -7, y + 2.3, 7)} summon item_display run function wt:{pre}nieuw"])
     p.zet(pre + "nieuw", nieuw_product(t, f, r))
     for naam, h, l in (("geld", "wt.vh", "wt.vl"), ("geld_rb", "wt.rh", "wt.rl")):
         p.zet(pre + naam, [f"{O} #ih {TMP} += {F(f)} {h}", f"{O} #il {TMP} += {F(f)} {l}", f"execute if score #il {TMP} matches 1000000000.. run function wt:getal/over"])

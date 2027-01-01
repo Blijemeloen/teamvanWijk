@@ -25,7 +25,7 @@ Je toren hoort bij jou, niet bij een kleur.
 - **Ga je weg**, dan is je toren meteen helemaal weg: etages, machines, versiering, familiar en je regel op de ranglijst. De plek is weer vrij en een ander mag hem kiezen.
 - **Kom je terug**, dan kies je een vrije toren, welke kleur je maar wilt. Alles wat je had staat daar meteen weer.
 - Zijn alle acht de torens bezet, dan mag je rondkijken tot er een vrijkomt. Alles wat je had blijft bewaard.
-- Als je weg bent verdien je niets, net als voorheen.
+- Zolang je op de server bent draaien al je banden door en verdien je, waar je ook loopt. Ben je van de server af, dan verdien je niets.
 
 ## Nieuw: de Toversteeg
 
