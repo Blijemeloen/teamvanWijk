@@ -48,46 +48,75 @@ def per_seconde(etage, niveaus):
     return w * 20 / etage["bron_ticks"][niveaus[0] - 1]
 
 
-def simuleer(etage, volgende_prijs, strategie="normaal", start=0.0, extra=0.0, band=17):
-    """Speelt een etage uit. Geeft (seconden, langste wachttijd, lijst aankopen)."""
-    n, geld, t = [1, 0, 0, 0, 0, 0], start, float(band)
-    langste, lijst, vorige = 0, [], 0.0
+def simuleer(etages=None, strategie="normaal", bonus=1.0, band=17):
+    """Speelt de hele toren uit, van kelder tot en met de laatste etage die klaar is.
+
+    Normale speler: koopt steeds de goedkoopste upgrade als die minder kost dan de helft van de
+    volgende machine, en anders de volgende machine. Geeft een lijst van aankopen als
+    (seconde, wachttijd, etage, machine, nieuw niveau, prijs, inkomen per seconde).
+    Machine 6 is de Zweefsteen naar de volgende etage. Andere speelstijl: "zuinig".
+    """
+    etages = etages or [e for e in ETAGES if e["klaar"]]
+    n = [[1, 0, 0, 0, 0, 0]]
+    geld, t, lijst = float(ALG["startmunten"]), float(band), []
     while True:
-        open_ = next((i for i in range(1, 6) if not n[i]), None)
-        doel = (prijs(etage["machines"][open_], 0), open_) if open_ else (volgende_prijs, 6)
-        ups = [(prijs(etage["machines"][i], n[i]), i) for i in range(6) if 0 < n[i] < 5]
-        inkomen = per_seconde(etage, n) + extra
+        f = len(n) - 1
+        e = etages[f]
+        vrij = next((i for i in range(1, 6) if not n[f][i]), None)
+        doel = None
+        if vrij:
+            doel = (prijs(e["machines"][vrij], 0), f, vrij)
+        elif f + 1 < len(ETAGES):
+            doel = (ETAGES[f + 1]["prijs"], f, 6)
+        ups = [(prijs(etages[g]["machines"][i], n[g][i]), g, i) for g in range(f + 1) for i in range(6) if 0 < n[g][i] < 5]
+        inkomen = bonus * sum(per_seconde(etages[g], n[g]) for g in range(f + 1))
         keuze = doel
         if strategie == "normaal":
-            if ups and min(ups)[0] < doel[0] / 2:
+            if ups and (not doel or min(ups)[0] < doel[0] / 2):
                 keuze = min(ups)
-        else:  # perfect: koop een upgrade zodra die het doel eerder bereikbaar maakt
-            beste = max(0, doel[0] - geld) / inkomen
-            for p, i in ups:
-                m = n[:]
-                m[i] += 1
-                w = max(0, p - geld) / inkomen
-                over = geld + w * inkomen - p
-                tot = w + max(0, doel[0] - over) / (per_seconde(etage, m) + extra)
-                if tot < beste:
-                    beste, keuze = tot, (p, i)
-        wacht = max(0, keuze[0] - geld) / inkomen
+        elif strategie == "zuinig":          # koopt altijd het goedkoopste wat er ligt
+            keuze = min(ups + ([doel] if doel else []), default=None)
+        if keuze is None:
+            return lijst
+        p, g, i = keuze
+        wacht = max(0.0, p - geld) / inkomen
         t += wacht
-        geld += wacht * inkomen - keuze[0]
-        langste = max(langste, t - vorige)
-        vorige = t
-        lijst.append((t, keuze[1]))
-        if keuze[1] == 6:
-            return t, langste, lijst
-        n[keuze[1]] += 1
+        geld += wacht * inkomen - p
+        niveau = n[g][i] + 1 if i < 6 else 1
+        lijst.append((t, wacht, g + 1, i, niveau, p, inkomen))
+        if i < 6:
+            n[g][i] = niveau
+        elif f + 1 < len(etages):
+            n.append([1, 0, 0, 0, 0, 0])
+        else:
+            return lijst
+
+
+def per_etage(lijst):
+    """Verdeelt de aankopen over de etages: een etage duurt tot de volgende gekocht is."""
+    uit, begin, f, groep = [], 0.0, 1, []
+    for r in lijst:
+        groep.append(r)
+        if r[3] == 6:
+            uit.append((f, r[0] - begin, groep))
+            begin, f, groep = r[0], f + 1, []
+    if groep:
+        uit.append((f, groep[-1][0] - begin, groep))
+    return uit
+
+
+def verslag():
+    for s in ("normaal", "zuinig"):
+        lijst = simuleer(strategie=s)
+        print(f"\nSpeelstijl: {s}, eerste aankoop na {lijst[0][0]:.0f} s")
+        print("etage              duur   streef  verschil  langste wacht  aankopen  duurste prijs  inkomen per seconde")
+        for f, duur, groep in per_etage(lijst):
+            e = ETAGES[f - 1]
+            st = e["streeftijd_minuten"]
+            print(f"{f} {e['naam']:<15} {duur / 3600:5.2f} u {st / 60:5.2f} u  {100 * (duur / 60 / st - 1):+6.1f}%  {max(r[1] for r in groep) / 60:8.1f} min"
+                  f"  {len(groep):8}  {toon(max(r[5] for r in groep)):>13}  {toon(int(groep[-1][6])):>13}")
+        print(f"samen {lijst[-1][0] / 3600:.1f} uur")
 
 
 if __name__ == "__main__":
-    for nr, e in enumerate(ETAGES, 1):
-        if not e["klaar"]:
-            continue
-        doel = ETAGES[nr]["prijs"]
-        for s in ("normaal", "perfect"):
-            t, langste, lijst = simuleer(e, doel, s)
-            print(f"Etage {nr} {e['naam']:<12} {s:<8} {t / 60:5.1f} min (streef {e['streeftijd_minuten']}), "
-                  f"langste wacht {langste / 60:.1f} min, eerste aankoop na {lijst[0][0]:.0f} s, {len(lijst)} aankopen")
+    verslag()

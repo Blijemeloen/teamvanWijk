@@ -1,47 +1,52 @@
-"""Speelt de kelder echt uit met een testspeler, versneld, en meet de speeltijd in het spel.
+"""Speelt de hele toren uit op een echte server, versneld, en meet de speeltijd per etage in speltikken.
 
-Gebruik: python3 tests/speelronde.py <werkmap> <server.jar> <java> [poort] [versnelling]
+De testspeler koopt steeds zoals de normale speler uit de simulator. Het lopen naar de knoppen zit in proef_etages.py.
+Gebruik: python3 tests/speelronde.py <werkmap> <server.jar> <java> <poort> [laatste etage] [eerste etage]
+Met een eerste etage worden de etages daaronder meteen gekocht; zo kunnen stukken naast elkaar draaien.
 """
 import sys
 import time
 
-from proef import E1, Bot, Server, eco, munten, naar, pak, pos, torens
+from proef import Server, eco, munten, zet_geld
+from proef_etages import kies
 
 
 def main():
-    poort, snel = int(sys.argv[4]), int(sys.argv[5]) if len(sys.argv) > 5 else 25
+    poort, tot = int(sys.argv[4]), int(sys.argv[5]) if len(sys.argv) > 5 else len(eco.ETAGES)
+    van = int(sys.argv[6]) if len(sys.argv) > 6 else 1
     s = Server(*sys.argv[1:4], poort, nieuw=True).start()
     try:
         s.installeer()
-        b = Bot("Anna", poort)
-        x, z = pos(1, 0, 16)
-        s.c(f"tp Anna {x} 64 {z}")
-        b.wacht_op(x, z)
-        b.loop(pos(1, 0, 13))
-        time.sleep(.3)
-        begin = s.score("#tik", "sys")
-        tijd = lambda: (s.score("#tik", "sys") - begin) / 1200
-        s.c(f"tick rate {20 * snel}")
-        n, doel, vorige, langste = [1, 0, 0, 0, 0, 0], eco.ETAGES[1]["prijs"], 0, 0
-        while True:
-            vrij = next((i for i in range(1, 6) if not n[i]), 6)
-            p = eco.prijs(E1["machines"][vrij], 0) if vrij < 6 else doel
-            ups = [(eco.prijs(E1["machines"][i], n[i]), i) for i in range(6) if 0 < n[i] < 5]
-            kies = min(ups) if ups and min(ups)[0] < p / 2 else (p, vrij)
-            while munten(s, "Anna") < kies[0]:
-                time.sleep(.01)
-            naar(s, b, 1, *(torens.knop_xz(kies[1]) if kies[1] < 6 else pak.OP))
-            s.c("execute as Anna at @s run function wt:speler/tik")
-            nu = tijd()
+        kies(s, "Anna", 1)
+        begin = vorige = etage_begin = s.score("#tik", "sys")
+        s.c("tp Anna 0.5 64 19.5")
+        langste = 0
+        for _, _, f, m, niveau, prijs, inkomen in eco.simuleer():
+            if f < van:
+                zet_geld(s, "Anna", prijs)
+            while (tekort := prijs - munten(s, "Anna")) > 0:           # vooruitspoelen tot er genoeg is
+                tik = s.score("#tik", "sys")
+                n = max(20, min(20_000, int(tekort / inkomen * 20 * .97)))
+                s.c(f"tick sprint {n}")
+                while s.score("#tik", "sys") < tik + n:
+                    time.sleep(.02)
+            s.c(f"execute as Anna at @s run function wt:toren/koop {{t:1,f:{f},m:{m}}}")
+            nu = s.score("#tik", "sys")
+            assert s.score(f"#t1.f{f}.m{m}", "lvl") == niveau, (f, m, niveau)
             langste, vorige = max(langste, nu - vorige), nu
-            print(f"{nu:6.1f} min  {E1['machines'][kies[1]]['naam'] if kies[1] < 6 else 'Zweefsteen'} "
-                  f"niveau {n[kies[1]] + 1 if kies[1] < 6 else ''}", flush=True)
-            if kies[1] == 6:
-                break
-            n[kies[1]] += 1
-            assert s.score(f"#t1.f1.m{kies[1]}", "lvl") == n[kies[1]]
-            b.loop(pos(1, 0, 0), stap=2)
-        print(f"Kelder uitgespeeld in {nu:.1f} minuten, langste wachttijd {langste:.1f} min, etages: {s.score('#t1', 'etages')}")
+            if f < van:
+                begin = vorige = etage_begin = nu
+                langste = 0
+                continue
+            if m == 6 or (f == len(eco.ETAGES) and niveau == 5 and all(s.score(f"#t1.f{f}.m{i}", "lvl") == 5 for i in range(6))):
+                e = eco.ETAGES[f - 1]
+                duur = (nu - etage_begin) / 1200
+                print(f"etage {f} {e['naam']:<16} {duur / 60:5.2f} uur  streef {e['streeftijd_minuten'] / 60:5.2f}  ({100 * (duur / e['streeftijd_minuten'] - 1):+.1f}%)"
+                      f"  langste wachttijd {langste / 1200:4.1f} min", flush=True)
+                etage_begin, langste = nu, 0
+                if f == tot:
+                    break
+        print(f"samen {(nu - begin) / 72000:.1f} uur")
     finally:
         s.stop()
 

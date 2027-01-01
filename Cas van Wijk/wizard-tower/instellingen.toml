@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 
 [algemeen]
-versie = 1                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
+versie = 2                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
 startmunten = 15              # zo komt de eerste aankoop binnen een minuut
 upgrade_procent = 25          # elk niveau telt zoveel % van de basiswaarde erbij
 regenboog_kans = 2            # procent kans op een regenboogproduct bij de laatste machine
@@ -65,9 +65,10 @@ tekstkleur = "light_purple"
 
 # ── Etages ──────────────────────────────────────────────────
 # waarde     = basiswaarde: munten bij de bron, "keer" bij een machine
-# prijs      = eerste aankoop
+# prijs      = eerste aankoop (bij een etage: de Zweefsteen ernaartoe)
 # upgrades   = prijs naar niveau 2, 3, 4 en 5
 # item       = zo ziet het product eruit na deze machine
+# De prijzen van etage 2 en hoger komen uit generator/afstellen.py. Controleren: python3 generator/eco.py
 
 [[etages]]
 naam = "Kelder"
@@ -118,12 +119,320 @@ naam = "Alchemielab"
 prijs = 75_000_000            # prijs van de Zweefsteen hiernaartoe
 product = "Drankjes"
 enkel = "drankje"
-klaar = false                 # komt in deel 2
+klaar = true
 streeftijd_minuten = 90
+bron_ticks = [40, 36, 32, 28, 24]
+[[etages.machines]]
+naam = "Flessenvuller"
+waarde = 980
+prijs = 0
+upgrades = [24_000_000, 99_000_000, 170_000_000, 400_000_000]
+item = "glass_bottle"
+[[etages.machines]]
+naam = "Kruidenstrooier"
+waarde = 2
+prijs = 34_000_000
+upgrades = [30_000_000, 120_000_000, 180_000_000, 330_000_000]
+item = "potion[potion_contents={custom_color:5030474}]"
+[[etages.machines]]
+naam = "Borrelketel"
+waarde = 2
+prijs = 40_000_000
+upgrades = [36_000_000, 140_000_000, 220_000_000, 450_000_000]
+item = "potion[potion_contents={custom_color:16747039}]"
+[[etages.machines]]
+naam = "Kleurmenger"
+waarde = 2
+prijs = 52_000_000
+upgrades = [110_000_000, 160_000_000, 270_000_000, 500_000_000]
+item = "splash_potion[potion_contents={custom_color:14695624}]"
+[[etages.machines]]
+naam = "Geestenfilter"
+waarde = 3
+prijs = 65_000_000
+upgrades = [130_000_000, 200_000_000, 290_000_000, 560_000_000]
+item = "lingering_potion[potion_contents={custom_color:5828848}]"
+[[etages.machines]]
+naam = "Gouden Kurk"
+waarde = 4
+prijs = 79_000_000
+upgrades = [150_000_000, 240_000_000, 360_000_000, 620_000_000]
+item = "lingering_potion[potion_contents={custom_color:16765471},enchantment_glint_override=true]"
+
+[[etages]]
+naam = "Magische kas"
+prijs = 1_300_000_000
+product = "Magische planten"
+enkel = "plant"
+klaar = true
+streeftijd_minuten = 150
+bron_ticks = [40, 36, 32, 28, 24]
+[[etages.machines]]
+naam = "Zaadbed"
+waarde = 7_100
+prijs = 0
+upgrades = [290_000_000, 1_200_000_000, 2_100_000_000, 4_900_000_000]
+item = "beetroot_seeds"
+[[etages.machines]]
+naam = "Feeënregen"
+waarde = 2
+prijs = 410_000_000
+upgrades = [480_000_000, 1_500_000_000, 2_200_000_000, 3_900_000_000]
+item = "oak_sapling"
+[[etages.machines]]
+naam = "Zonnelamp"
+waarde = 2
+prijs = 490_000_000
+upgrades = [790_000_000, 1_700_000_000, 2_600_000_000, 5_000_000_000]
+item = "sunflower"
+[[etages.machines]]
+naam = "Groeispreuk"
+waarde = 2
+prijs = 630_000_000
+upgrades = [1_300_000_000, 1_900_000_000, 3_200_000_000, 5_200_000_000]
+item = "flowering_azalea"
+[[etages.machines]]
+naam = "Maanbloesem"
+waarde = 3
+prijs = 1_000_000_000
+upgrades = [1_600_000_000, 2_400_000_000, 3_600_000_000, 5_300_000_000]
+item = "open_eyeblossom"
+[[etages.machines]]
+naam = "Levensboom"
+waarde = 4
+prijs = 1_700_000_000
+upgrades = [1_800_000_000, 2_900_000_000, 4_300_000_000, 5_500_000_000]
+item = "torchflower[enchantment_glint_override=true]"
+
+[[etages]]
+naam = "Runensmederij"
+prijs = 12_000_000_000
+product = "Toverstaffen"
+enkel = "staf"
+klaar = true
+streeftijd_minuten = 210
+bron_ticks = [40, 36, 32, 28, 24]
+[[etages.machines]]
+naam = "Houtsnijder"
+waarde = 52_000
+prijs = 0
+upgrades = [4_500_000_000, 15_000_000_000, 23_000_000_000, 39_000_000_000]
+item = "stick"
+[[etages.machines]]
+naam = "Staafbuiger"
+waarde = 2
+prijs = 4_200_000_000
+upgrades = [5_300_000_000, 17_000_000_000, 25_000_000_000, 37_000_000_000]
+item = "bone"
+[[etages.machines]]
+naam = "Runengraveur"
+waarde = 2
+prijs = 4_900_000_000
+upgrades = [6_300_000_000, 19_000_000_000, 29_000_000_000, 40_000_000_000]
+item = "breeze_rod"
+[[etages.machines]]
+naam = "Edelsteenzetter"
+waarde = 2
+prijs = 9_900_000_000
+upgrades = [16_000_000_000, 22_000_000_000, 35_000_000_000, 41_000_000_000]
+item = "blaze_rod"
+[[etages.machines]]
+naam = "Bliksemlader"
+waarde = 3
+prijs = 12_000_000_000
+upgrades = [18_000_000_000, 27_000_000_000, 36_000_000_000, 43_000_000_000]
+item = "end_rod"
+[[etages.machines]]
+naam = "Meesterzegel"
+waarde = 4
+prijs = 14_000_000_000
+upgrades = [20_000_000_000, 32_000_000_000, 38_000_000_000, 44_000_000_000]
+item = "golden_spear[enchantment_glint_override=true]"
+
+[[etages]]
+naam = "Golemwerkplaats"
+prijs = 96_000_000_000
+product = "Golems"
+enkel = "golem"
+klaar = true
+streeftijd_minuten = 270
+bron_ticks = [40, 36, 32, 28, 24]
+[[etages.machines]]
+naam = "Kleipers"
+waarde = 380_000
+prijs = 0
+upgrades = [42_000_000_000, 140_000_000_000, 210_000_000_000, 360_000_000_000]
+item = "clay_ball"
+[[etages.machines]]
+naam = "Steenbakker"
+waarde = 2
+prijs = 64_000_000_000
+upgrades = [49_000_000_000, 150_000_000_000, 230_000_000_000, 340_000_000_000]
+item = "brick"
+[[etages.machines]]
+naam = "Armenzetter"
+waarde = 2
+prijs = 77_000_000_000
+upgrades = [58_000_000_000, 170_000_000_000, 270_000_000_000, 370_000_000_000]
+item = "armor_stand"
+[[etages.machines]]
+naam = "Oogvonk"
+waarde = 2
+prijs = 91_000_000_000
+upgrades = [150_000_000_000, 200_000_000_000, 320_000_000_000, 380_000_000_000]
+item = "carved_pumpkin"
+[[etages.machines]]
+naam = "Zielgever"
+waarde = 3
+prijs = 110_000_000_000
+upgrades = [160_000_000_000, 240_000_000_000, 330_000_000_000, 390_000_000_000]
+item = "copper_golem_statue"
+[[etages.machines]]
+naam = "Gouden Hart"
+waarde = 4
+prijs = 130_000_000_000
+upgrades = [180_000_000_000, 290_000_000_000, 350_000_000_000, 400_000_000_000]
+item = "totem_of_undying"
+
+[[etages]]
+naam = "Drakenzaal"
+prijs = 880_000_000_000
+product = "Drakeneieren"
+enkel = "drakenei"
+klaar = true
+streeftijd_minuten = 300
+bron_ticks = [40, 36, 32, 28, 24]
+[[etages.machines]]
+naam = "Nest"
+waarde = 2_800_000
+prijs = 0
+upgrades = [340_000_000_000, 1_200_000_000_000, 1_700_000_000_000, 2_900_000_000_000]
+item = "egg"
+[[etages.machines]]
+naam = "Warmtesteen"
+waarde = 2
+prijs = 460_000_000_000
+upgrades = [400_000_000_000, 1_300_000_000_000, 1_900_000_000_000, 2_800_000_000_000]
+item = "brown_egg"
+[[etages.machines]]
+naam = "Schubbenpoets"
+waarde = 2
+prijs = 630_000_000_000
+upgrades = [470_000_000_000, 1_400_000_000_000, 2_200_000_000_000, 3_000_000_000_000]
+item = "turtle_egg"
+[[etages.machines]]
+naam = "Vuuradem"
+waarde = 2
+prijs = 740_000_000_000
+upgrades = [1_200_000_000_000, 1_600_000_000_000, 2_600_000_000_000, 3_100_000_000_000]
+item = "sniffer_egg"
+[[etages.machines]]
+naam = "Drakenzang"
+waarde = 3
+prijs = 870_000_000_000
+upgrades = [1_300_000_000_000, 2_000_000_000_000, 2_700_000_000_000, 3_200_000_000_000]
+item = "dragon_egg"
+[[etages.machines]]
+naam = "Oerdraak"
+waarde = 4
+prijs = 1_000_000_000_000
+upgrades = [1_500_000_000_000, 2_400_000_000_000, 2_900_000_000_000, 3_300_000_000_000]
+item = "dragon_egg[enchantment_glint_override=true]"
+
+[[etages]]
+naam = "Tijdkamer"
+prijs = 7_200_000_000_000
+product = "Zandlopers"
+enkel = "zandloper"
+klaar = true
+streeftijd_minuten = 360
+bron_ticks = [40, 36, 32, 28, 24]
+[[etages.machines]]
+naam = "Glasblazer"
+waarde = 20_000_000
+prijs = 0
+upgrades = [3_000_000_000_000, 10_000_000_000_000, 15_000_000_000_000, 25_000_000_000_000]
+item = "glass_bottle"
+[[etages.machines]]
+naam = "Zandvuller"
+waarde = 2
+prijs = 3_600_000_000_000
+upgrades = [3_500_000_000_000, 11_000_000_000_000, 16_000_000_000_000, 24_000_000_000_000]
+item = "potion[potion_contents={custom_color:15257482}]"
+[[etages.machines]]
+naam = "Tandwielklok"
+waarde = 2
+prijs = 5_600_000_000_000
+upgrades = [4_200_000_000_000, 12_000_000_000_000, 19_000_000_000_000, 26_000_000_000_000]
+item = "clock"
+[[etages.machines]]
+naam = "Tijdspoel"
+waarde = 2
+prijs = 6_600_000_000_000
+upgrades = [11_000_000_000_000, 14_000_000_000_000, 23_000_000_000_000, 27_000_000_000_000]
+item = "recovery_compass"
+[[etages.machines]]
+naam = "Eeuwenslinger"
+waarde = 3
+prijs = 7_700_000_000_000
+upgrades = [12_000_000_000_000, 17_000_000_000_000, 23_000_000_000_000, 28_000_000_000_000]
+item = "nautilus_shell"
+[[etages.machines]]
+naam = "Oneindigheid"
+waarde = 4
+prijs = 9_000_000_000_000
+upgrades = [13_000_000_000_000, 21_000_000_000_000, 25_000_000_000_000, 29_000_000_000_000]
+item = "ender_eye[enchantment_glint_override=true]"
+
+[[etages]]
+naam = "Sterrenkamer"
+prijs = 62_000_000_000_000
+product = "Gevangen sterren"
+enkel = "ster"
+klaar = true
+streeftijd_minuten = 375
+bron_ticks = [40, 36, 32, 28, 24]
+[[etages.machines]]
+naam = "Sterrennet"
+waarde = 150_000_000
+prijs = 0
+upgrades = [21_000_000_000_000, 73_000_000_000_000, 110_000_000_000_000, 260_000_000_000_000]
+item = "firework_star"
+[[etages.machines]]
+naam = "Maanspiegel"
+waarde = 2
+prijs = 23_000_000_000_000
+upgrades = [25_000_000_000_000, 79_000_000_000_000, 120_000_000_000_000, 210_000_000_000_000]
+item = "snowball"
+[[etages.machines]]
+naam = "Kometenvuur"
+waarde = 2
+prijs = 39_000_000_000_000
+upgrades = [29_000_000_000_000, 88_000_000_000_000, 140_000_000_000_000, 290_000_000_000_000]
+item = "fire_charge"
+[[etages.machines]]
+naam = "Nevelwever"
+waarde = 2
+prijs = 46_000_000_000_000
+upgrades = [76_000_000_000_000, 100_000_000_000_000, 170_000_000_000_000, 330_000_000_000_000]
+item = "ender_pearl"
+[[etages.machines]]
+naam = "Zonnekroon"
+waarde = 3
+prijs = 54_000_000_000_000
+upgrades = [83_000_000_000_000, 130_000_000_000_000, 190_000_000_000_000, 360_000_000_000_000]
+item = "magma_cream"
+[[etages.machines]]
+naam = "Heelal"
+waarde = 4
+prijs = 64_000_000_000_000
+upgrades = [94_000_000_000_000, 150_000_000_000_000, 230_000_000_000_000, 410_000_000_000_000]
+item = "nether_star[enchantment_glint_override=true]"
 
 # ── Teksten ─────────────────────────────────────────────────
 [teksten]
 titel = "Wizard Tower Tycoon"
+texturepack = "Magische plaatjes voor Wizard Tower Tycoon"
 munten = "munten"
 welkom = [
   "✦ Welkom bij Wizard Tower Tycoon! ✦",
@@ -147,6 +456,8 @@ sterren_vallen = "✦ Er vallen sterren op het plein! Loop erlangs om ze op te r
 ster_gepakt = "✦ Ster! +"
 etage_open = "Nieuwe etage open: "
 etage_leeg = "Hier komt in het volgende deel een nieuwe fabriek."
+toren_klaar = "✦ Alle machines gekocht! ✦"
+toren_klaar_onder = "Ascensie komt in het volgende deel"
 omhoog = "▲ Zweefsteen omhoog"
 omlaag = "▼ Zweefsteen omlaag"
 verkoopkist = "Verkoopkist"

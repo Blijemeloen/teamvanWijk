@@ -7,7 +7,8 @@ import re
 
 RICHTING = ["north", "east", "south", "west"]
 HECHT = re.compile(r"(lantern|torch|carpet|pressure_plate|dragon_head|wall_banner|vine|ladder|cluster|bud\b"
-                   r"|chain|candle|flower|azalea|fern|short_grass|petals|moss_carpet|end_rod|campfire|tulip|orchid|allium|bluet|poppy|lily|mushroom\b)")
+                   r"|chain|candle|flower|azalea|fern|short_grass|petals|moss_carpet|end_rod|campfire|tulip|orchid|allium|bluet|poppy|lily|mushroom\b"
+                   r"|fire\b|hanging_moss|bush|blossom|sapling|_bell|\bbell|dripleaf|roots\b|sugar_cane|egg\b|flower_pot|potted|tripwire|lever)")
 
 
 def draai_xz(x, z, k):

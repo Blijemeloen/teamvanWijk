@@ -1,4 +1,4 @@
-"""Volledige proef van deel 1 op een echte server met acht testspelers.
+"""Proef van het plein, de torens, de kelder en het samenspelen op een echte server met acht testspelers.
 
 Gebruik: python3 tests/proef.py <werkmap> <server.jar> <java> [poort] [alles|kopen|samen|snelheid]
 """
@@ -70,15 +70,16 @@ def getallen(s):
             fout.append((n, r, eco.toon(n)))
     eis("bedragen tonen tot 2 x 10^18", not fout, fout)
     fout = []
-    for niv in ([1, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0], [3, 2, 2, 0, 0, 0], [2, 4, 3, 2, 0, 0], [5, 5, 4, 3, 2, 1], [5, 5, 5, 5, 5, 5]):
-        for m in range(6):
-            s.c(f"scoreboard players set #t8.f1.m{m} wt.lvl {niv[m]}")
-        s.c("function wt:t8/f1/reken")
-        w, rb = munten_f(s, "#t8.f1", "v"), munten_f(s, "#t8.f1", "r")
-        if w != eco.waarde(E1, niv) or rb != w * 10 or s.score("#t8.f1", "per") != E1["bron_ticks"][niv[0] - 1]:
-            fout.append((niv, w, eco.waarde(E1, niv), rb))
+    for f, e in enumerate(eco.ETAGES, 1):
+        for niv in ([1, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0], [3, 2, 2, 0, 0, 0], [2, 4, 3, 2, 0, 0], [5, 5, 4, 3, 2, 1], [5, 5, 5, 5, 5, 5]):
+            for m in range(6):
+                s.c(f"scoreboard players set #t8.f{f}.m{m} wt.lvl {niv[m]}")
+            s.c(f"function wt:t8/f{f}/reken")
+            w, rb = munten_f(s, f"#t8.f{f}", "v"), munten_f(s, f"#t8.f{f}", "r")
+            if w != eco.waarde(e, niv) or rb != w * 10 or s.score(f"#t8.f{f}", "per") != e["bron_ticks"][niv[0] - 1]:
+                fout.append((f, niv, w, eco.waarde(e, niv), rb))
     s.c("function wt:t8/leegmaken")
-    eis("kristalwaarde klopt met de rekentabel", not fout, fout)
+    eis("productwaarde op alle etages klopt met de rekentabel", not fout, fout)
 
 
 def munten_f(s, wie, o):
@@ -164,7 +165,9 @@ def zweven(s, b):
     zet_geld(s, b.naam, 10**9)
     naar(s, b, 1, *pak.OP)
     time.sleep(.3)
-    eis("etage 2 gekocht voor 75 miljoen", s.score("#t1", "etages") == 2 and munten(s, b.naam) == 925_000_000)
+    over, kristal = munten(s, b.naam) - 925_000_000, eco.waarde(E1, [5] * 6)      # de fabriek loopt door: hele kristallen mogen erbij
+    eis("etage 2 gekocht voor 75 miljoen", s.score("#t1", "etages") == 2 and 0 <= over <= 3 * kristal and over % kristal in (0, eco.waarde(eco.ETAGES[1], [1, 0, 0, 0, 0, 0])), over)
+    eis("nieuwe etage begint zonder achterstand", 0 <= s.score("#t1.f2", "timer") <= 40 and s.score("#t1.f8", "timer") == 20, s.score("#t1.f2", "timer"))
     eis("niet meteen omhoog", abs(b.pos[1] - 60) < .1)
     eraf(b, 1)
     b.loop(pos(1, *pak.OP))

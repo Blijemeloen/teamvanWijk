@@ -6,11 +6,11 @@ De ingang ligt aan de zuidkant (z = +10). Andere kanten ontstaan door draaien.
 import math
 
 from bouwen import Tekening
+from stijlen import STIJL, aankleden
 
 HOOG = 9            # hoogte van een etage, inclusief vloer
 DAK_HOOG = 27
 STEEN = ["stone_bricks"] * 7 + ["andesite", "cracked_stone_bricks", "mossy_stone_bricks"]
-VLOER = ["polished_andesite"] * 3 + ["stone_bricks"]
 
 
 def raam(t, as_, midden, vlak, onder, boven, kleur, accent):
@@ -30,12 +30,13 @@ def raam(t, as_, midden, vlak, onder, boven, kleur, accent):
 def etage(nr, kleur, accent, met_band=True):
     """Muren, vloer en licht van etage nr (1 = kelder). Zonder machines."""
     t = Tekening(nr * 7)
-    t.vul(-9, 0, -9, 9, 0, 9, VLOER)
+    s = STIJL[nr]
+    t.vul(-9, 0, -9, 9, 0, 9, s["vloer"])
     for i in range(-3, 4):
         for p in ((i, -3), (i, 3), (-3, i), (3, i)):
-            t.zet(p[0], 0, p[1], "polished_deepslate")
+            t.zet(p[0], 0, p[1], s["lijn"])
     for p in ((-3, -3), (3, -3), (-3, 3), (3, 3)):
-        t.zet(p[0], 0, p[1], "chiseled_deepslate")
+        t.zet(p[0], 0, p[1], s["hoek"])
     # muren
     for y in range(0, HOOG):
         for i in range(-10, 11):
@@ -60,15 +61,16 @@ def etage(nr, kleur, accent, met_band=True):
             raam(t, "z", m, vlak, onder, boven, kleur, accent)
     # balken met lantaarns
     for z in (-5, 0, 5):
-        t.vul(-9, HOOG - 1, z, 9, HOOG - 1, z, "stripped_dark_oak_log[axis=x]")
+        t.vul(-9, HOOG - 1, z, 9, HOOG - 1, z, s["balk"] + "[axis=x]")
     for x in (-3, 3):
         for z in (-5, 5):
-            t.zet(x, HOOG - 2, z, "iron_chain[axis=y]")
-            t.zet(x, HOOG - 3, z, "lantern[hanging=true]")
+            t.zet(x, HOOG - 2, z, s["lamp"][0])
+            t.zet(x, HOOG - 3, z, s["lamp"][1])
     for x, z in ((-9, -9), (9, -9), (-9, 9), (9, 9)):
-        t.vul(x, 1, z, x, 6, z, "polished_deepslate")
-        t.zet(x, 7, z, "shroomlight")
-        t.zet(x, 8, z, "polished_deepslate")
+        t.vul(x, 1, z, x, 6, z, s["pilaar"])
+        t.zet(x, 7, z, s["licht"])
+        t.zet(x, 8, z, s["pilaar"])
+    aankleden(t, nr)
     # onzichtbaar licht, zodat de etage helder en gezellig is
     for x in range(-9, 10, 3):
         for z in range(-9, 10, 3):
@@ -80,7 +82,7 @@ def etage(nr, kleur, accent, met_band=True):
     if nr == 1:
         trap(t, kleur)
     else:
-        for z in range(-2, 9):
+        for z in range(3, 9):
             t.zet(0, 1, z, f"{kleur}_carpet")
         rand(t)
     return t

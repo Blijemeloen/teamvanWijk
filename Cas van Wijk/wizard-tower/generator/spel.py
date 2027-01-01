@@ -255,7 +255,7 @@ def sterren(p):
                        ((17, 4, plein.BAKKEN), (23.5, 2, plein.PALEN)) for a in hoeken):
                     break
             r.append(f"execute if score #k {TMP} matches {k} run summon item_display {num(round(x, 1) + .5)} 94 {num(round(z, 1) + .5)} "
-                     '{Tags:["wt.ster"],item:{id:"minecraft:nether_star"},billboard:"center",Glowing:1b,glow_color_override:16777045,teleport_duration:40,view_range:3f,'
+                     '{Tags:["wt.ster"],item:{id:"minecraft:nether_star",components:{"minecraft:custom_model_data":{strings:["wt_ster"]},"minecraft:enchantment_glint_override":false}},billboard:"center",Glowing:1b,glow_color_override:16777045,teleport_duration:40,view_range:3f,'
                      "brightness:{sky:15,block:15},transformation:{translation:[0f,0f,0f],scale:[1.1f,1.1f,1.1f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}")
     r += [zeg("@a", T["sterren_vallen"], "yellow"), "execute as @a at @s run playsound block.amethyst_block.resonate player @s ~ ~ ~ 1 1.5"]
     p.zet("admin/sterren_nu", ["execute unless data storage wt:sys {klaar:1b} run return 0"] + r)
@@ -273,9 +273,14 @@ def sterren(p):
         "particle firework ~ ~ ~ .1 .1 .1 .15 20 normal", "kill @s"])
     r = [f"scoreboard players set #vh {TMP} 0", f"scoreboard players set #vl {TMP} 0"]
     for t in TORENS:
-        for f in KLAAR:                      # het product van de hoogste etage telt
-            c = f"execute if score @s wt.toren matches {t}" + (f" if score #t{t} wt.etages matches {f}.." if f > 1 else "")
-            r += [f"{c} run {O} #vh {TMP} = #t{t}.f{f} wt.vh", f"{c} run {O} #vl {TMP} = #t{t}.f{f} wt.vl"]
+        r.append(f"execute if score @s wt.toren matches {t} run function wt:t{t}/beste")
+        b = []
+        for f in KLAAR:                      # het meest waardevolle product van de toren telt
+            c = "execute " + (f"if score #t{t} wt.etages matches {f}.. " if f > 1 else "") + f"if score #t{t}.f{f} wt.v"
+            gelijk = f"{c}h = #vh {TMP} if score #t{t}.f{f} wt.vl > #vl {TMP}"
+            b += [f"{gelijk} run {O} #vl {TMP} = #t{t}.f{f} wt.vl",
+                  f"{c}h > #vh {TMP} run {O} #vl {TMP} = #t{t}.f{f} wt.vl", f"{c}h > #vh {TMP} run {O} #vh {TMP} = #t{t}.f{f} wt.vh"]
+        p.zet(f"t{t}/beste", b)
     r += [f"scoreboard players set #ih {TMP} 0", f"scoreboard players set #il {TMP} 0"]
     r += [f"{O} #ih {TMP} += #vh {TMP}", f"{O} #il {TMP} += #vl {TMP}", f"execute if score #il {TMP} matches 1000000000.. run function wt:getal/over"] * STER["keer_laatste_kristal"]
     r += [f"execute if score #ih {TMP} matches 0 if score #il {TMP} matches ..{STER['minimaal']} run scoreboard players set #il {TMP} {STER['minimaal']}",

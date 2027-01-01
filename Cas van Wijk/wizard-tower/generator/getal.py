@@ -29,10 +29,9 @@ def maak(p):
     # waarde van een product: verwacht #l1..#l5 (niveaus)
     for f in KLAAR:
         ms = ETAGES[f - 1]["machines"]
-        r = [f"scoreboard players set #L{i} {TMP} 0" for i in range(1, N)]
-        b = factor(ms[0], 1)
-        r += [f"scoreboard players set #L0 {TMP} 1", f"scoreboard players set #d {TMP} {b.denominator}",
-              f"scoreboard players set #n {TMP} {b.numerator}", "function wt:getal/maal"]
+        b = factor(ms[0], 1)                 # basiswaarde direct in groepjes: kan groter zijn dan een scorebord aankan
+        r = [f"scoreboard players set #L{i} {TMP} {b.numerator // 1000**i % 1000}" for i in range(N)]
+        r.append(f"scoreboard players set #d {TMP} {b.denominator}")
         for m in range(1, 6):
             for n in range(1, 6):
                 q = factor(ms[m], n)

@@ -1,6 +1,12 @@
-# Wizard Tower Tycoon – uitleg (deel 1)
+# Wizard Tower Tycoon – uitleg (deel 1 en 2)
 
 Voor Minecraft Java **26.3**. De server draait op **Java 25**. Vrienden joinen met een gewone client.
+
+## Al bezig met een vorige versie? Zo werk je bij
+
+1. Zet de server uit en maak een kopie van de map `world`.
+2. Vervang alleen `world/datapacks/Wizard_Tower_datapack.zip` door de nieuwe. Upload **niet** de nieuwe wereld, want dan ben je alles kwijt.
+3. Start de server. Na een paar seconden zijn de torens bijgewerkt. Geld, niveaus en torens blijven staan.
 
 ## Uploaden en starten (kant-en-klare wereld)
 
@@ -13,6 +19,13 @@ Voor Minecraft Java **26.3**. De server draait op **Java 25**. Vrienden joinen m
 ## Jezelf admin maken
 
 Typ in de **console** van je host (zonder schuine streep): `op JouwNaam`
+
+## Het texture pack (leuk, maar niet nodig)
+
+`oplevering/Wizard_Tower_texturepack.zip` geeft eigen magische plaatjes: alle producten, een bewegende band, runenknoppen, sterlampen en een magische zon en maan. Zonder dit pack werkt het spel precies hetzelfde, met gewone Minecraft-voorwerpen. Kies zelf hoe je het deelt:
+
+- **Iedereen zelf:** zet de zip in je map `resourcepacks` (in het spel: Opties → Pakketten → Map openen) en zet hem aan.
+- **Via de server:** zet de zip ergens online met een directe downloadlink en vul die in `server.properties` in bij `resource-pack=`. Laat `require-resource-pack=false` staan. Spelers krijgen dan bij het joinen de vraag of ze het pack willen. Verander je het pack later, geef de zip dan een nieuwe naam, anders houden spelers het oude.
 
 ## Zelf bouwen in een nieuwe wereld
 
@@ -39,7 +52,9 @@ De torens tellen met de klok mee: 1 paars, 2 blauw, 3 turquoise, 4 groen, 5 geel
 
 1. Open `instellingen.toml` en verander prijzen, tijden, namen of teksten.
 2. Verhoog `versie` bovenin met 1. Dan werken de torens hun teksten en knoppen vanzelf bij.
-3. Draai `python3 generator/genereer.py` (Python 3.11 of nieuwer). Met `python3 generator/eco.py` zie je hoe lang een etage duurt.
+3. Draai `python3 generator/genereer.py` (Python 3.11 of nieuwer). Met `python3 generator/eco.py` zie je hoe lang elke etage duurt.
+   Wil je alle prijzen opnieuw laten uitrekenen na een andere streeftijd? `python3 generator/afstellen.py` drukt ze af (eerst `pip install scipy`).
+   Andere producten of plaatjes? `python3 generator/texturepack.py` maakt het texture pack opnieuw (eerst `pip install pillow numpy`).
 4. Vervang de zip in `world/datapacks/` en herstart de server. Geld, niveaus en torens blijven bewaard.
 
 Maak voor elke update een kopie van de map `world`.
