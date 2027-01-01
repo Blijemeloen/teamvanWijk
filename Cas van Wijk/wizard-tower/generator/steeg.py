@@ -1,0 +1,106 @@
+"""De Toversteeg neerzetten: stukken land laden, bomen weg, huizen bouwen en daarna alles wat zweeft of leeft."""
+import intro
+import steegontwerp as D
+import waren
+from bezemmodel import DRAGER, gewoon
+from eco import S
+from pak import DONKER, T, j, num
+
+G = D.G
+ST = S["steeg"]
+# noordkant van de kaart; hier is normaal alleen iets geladen als er iemand in de buurt is
+LADEN = "-64 -112 63 -49"
+LOS = "-64 -112 63 -65"                      # het stuk vanaf -64 hoort bij het vaste gebied rond het plein
+SOORT = {"stok": "stok", "boek": "spreuk", "snoep": "snoep", "hoed": "hoed", "gewaad": "gewaad", "bezem": "bezem"}     # winkel -> menu
+DRAAI = ",left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]"
+
+
+def ding(tags, pos, item, schaal, yaw=0, draai="[0f,0f,0f,1f]"):
+    return (f'summon item_display {pos} {{Tags:[{",".join(j(t) for t in tags)}],item:{item},item_display:"fixed",Rotation:[{yaw}f,0f],brightness:{{sky:15,block:15}},view_range:.8f,'
+            f"transformation:{{translation:[0f,0f,0f],scale:[{schaal}f,{schaal}f,{schaal}f],left_rotation:{draai},right_rotation:[0f,0f,0f,1f]}}}}")
+
+
+def item(tekst):
+    """Van geef-notatie (naam[a=b]) naar de notatie in een wezen; alleen voor simpele voorwerpen."""
+    return f'{{id:"minecraft:{tekst}",count:1}}'
+
+
+def merk(soort, i):
+    d = waren.SOORTEN[soort][0][i - 1]
+    return f'{{id:"minecraft:{d["voorwerp"]}",count:1,components:{{"minecraft:custom_model_data":{{strings:["wt_{soort}{i}"]}}}}}}'
+
+
+def leerstuk(stuk, kleur):
+    return f'{{id:"minecraft:leather_{stuk}",count:1,components:{{"minecraft:dyed_color":{kleur}}}}}'
+
+
+def bewoners(p):
+    """Winkeliers, uithangborden en wat er in de winkels ligt."""
+    from torens import tekstblok
+    r = ["kill @e[tag=wt.steeg]"]
+    naar = lambda naam, x, y, z: (lambda q: (f"{num(q[0])} {num(G + y)} {num(q[1])}", q[2]))(D.waar(naam, x, z))
+    for i, w in enumerate(ST["winkels"]):
+        n = w["id"]
+        pos, yaw = naar(n, 0, 1, -6)
+        r += [f"summon mannequin {pos} " + intro.zonder_id(intro.tovenaar(i, ["wt.steeg", "wt.wink"])), f"execute positioned {pos} as @e[tag=wt.wink,distance=..3] run rotate @s {yaw} 0"]
+        pos, _ = naar(n, 0, 3.55, -6)
+        r.append(tekstblok(["wt.steeg"], j({"text": w["winkelier"], "color": "yellow"}), pos, DONKER, schaal=.6, zicht=.15))
+        pos, _ = naar(n, 0, 6.05, 3.1)       # uithangbord: draait met je mee
+        r.append(tekstblok(["wt.steeg"], j([{"text": w["naam"], "color": "gold", "bold": True}, {"text": "\n" + w["onder"], "color": "white", "bold": False}]), pos, DONKER, schaal=.72, zicht=.6, breed=130))
+        pos, _ = naar(n, 1, 2.1, -3)
+        r.append(tekstblok(["wt.steeg"], j({"text": "Stap hier om te kijken", "color": "aqua"}), pos, DONKER, schaal=.5, zicht=.12))
+        pos, yaw = naar(n, 2.9, 7.4, 2.9)
+        bord = {"stok": merk("stok", 2), "boek": item("enchanted_book"), "snoep": item("cookie"), "hoed": merk("hoed", 3), "gewaad": leerstuk("chestplate", 0x3F5BE0)}
+        if n in bord:
+            for k in (0, 180):
+                r.append(ding(["wt.steeg"], pos, bord[n], 1.6, (yaw + 90 + k) % 360))
+        else:
+            r.append(f'summon item_display {pos} {{Tags:["wt.steeg","wt.sbz"],brightness:{{sky:15,block:13}},{DRAGER},Passengers:[{",".join(gewoon()).replace("wt.bz", "wt.steeg")}]}}')
+            r += ["execute as @e[tag=wt.sbz] run rotate @s 0 -20", "execute as @e[tag=wt.sbz] on passengers run rotate @s 0 -20", "tag @e[tag=wt.sbz] remove wt.sbz"]
+    # koopwaar op de toonbank en aan de muur
+    for i, x in ((1, -3), (3, -1.2), (4, 1)):
+        pos, yaw = naar("stok", x, 2.12, -5)
+        r.append(ding(["wt.steeg"], pos, merk("stok", i), .7, yaw, "[-.707f,0f,0f,.707f]"))
+    for i, x, y, z in ((1, -3, 2.45, -1), (2, -3, 2.45, -2), (4, -3, 2.45, -3), (3, -2, 4.35, -6.9), (7, 0, 4.35, -6.9), (8, 2, 4.35, -6.9), (6, -1.5, 2.3, -5), (5, -2.8, 2.3, -5)):
+        pos, yaw = naar("hoed", x, y, z)
+        r.append(ding(["wt.steeg"], pos, merk("hoed", i), 1.2, yaw))
+    for i, x in ((1, -3), (3, -1.5), (4, 0), (5, 1.5), (8, 3)):
+        k = S["gewaden"][i - 1]["kleur"]
+        pos, yaw = naar("gewaad", x, 3.5 if x % 3 else 3.4, -6.4)
+        r.append(ding(["wt.steeg"], pos, leerstuk("chestplate", k[0]), .9, yaw))
+    for y, x in ((2.7, -3), (3.5, 0)):
+        pos, yaw = naar("bezem", x, y, -6.7)
+        r.append(f'summon item_display {pos} {{Tags:["wt.steeg","wt.sbz"],brightness:{{sky:15,block:13}},{DRAGER},Passengers:[{",".join(gewoon()).replace("wt.bz", "wt.steeg")}]}}')
+        r += [f"execute as @e[tag=wt.sbz] run rotate @s {(yaw + 90) % 360} 0", f"execute as @e[tag=wt.sbz] on passengers run rotate @s {(yaw + 90) % 360} 0", "tag @e[tag=wt.sbz] remove wt.sbz"]
+    r.append(tekstblok(["wt.steeg"], j([{"text": "✦ " + ST["naam"] + " ✦", "color": "gold", "bold": True}, {"text": "\n" + ST["onder"], "color": "white", "bold": False}]), f"0.5 {G + 7.2} -27.4", DONKER, schaal=1.5, zicht=1))
+    r.append(tekstblok(["wt.steeg"], j({"text": ST["naam"], "color": "gold", "bold": True}), f"0.5 {G + 9.2} -54.5", DONKER, schaal=1.6, zicht=.8))
+    p.zet("steeg/bewoners", r)
+    p.zet("steeg/kijk", ["execute unless entity @p[distance=..8] run return 0", "rotate @s facing entity @p eyes", "execute at @s on passengers run rotate @s ~ 0"])
+
+
+def maak(p, tekeningen=(), extra=()):
+    """tekeningen = geheime kamers die meegebouwd worden; extra = functies voor wat er daarna nog in komt."""
+    bewoners(p)
+    bomen, _ = D.kap()
+    stappen = [bomen.commandos(rel=False)]
+    for t in (D.steeg(), *tekeningen):
+        cmd = t.commandos(rel=False)
+        stappen += [cmd[i:i + 2500] for i in range(0, len(cmd), 2500)]
+    stappen += [[f"function wt:{f}"] for f in ("steeg/bewoners", *extra)]
+    wacht = [f"execute unless loaded {x} 64 {z} run return run schedule function wt:steeg/bouw0 10t" for x in range(-64, 64, 16) for z in range(-112, -49, 16)]
+    p.zet("steeg/maak", ["scoreboard players set #steeg_klaar wt.sys 0", f"forceload add {LADEN}", "schedule function wt:steeg/bouw0 10t"])
+    stappen.append([f"forceload remove {LOS}", "scoreboard players set #steeg_klaar wt.sys 1"])
+    for i, r in enumerate([wacht, *stappen]):
+        # na het laden een seconde wachten: wezens komen iets later binnen dan de blokken
+        p.zet(f"steeg/bouw{i}", r + ([f"schedule function wt:steeg/bouw{i + 1} {20 if i == 0 else 3}t"] if i < len(stappen) else []))
+    x, z = 0.5, -52.5
+    p.zet("menu/naar_steeg", ["execute if score @s wt.baan matches 1.. run function wt:baan/gestopt", f"execute in minecraft:overworld run tp @s {x} {G + 1} {z} 180 0", "execute at @s run playsound entity.enderman.teleport player @s ~ ~ ~ .5 1.4", "execute at @s run particle portal ~ ~1 ~ .4 .8 .4 .4 40 normal"])
+    p.zet("menu/naar_plein", ["execute if score @s wt.baan matches 1.. run function wt:baan/gestopt", f"execute in minecraft:overworld run tp @s 0.5 {G + 1} 19.5 180 0", "execute at @s run playsound entity.enderman.teleport player @s ~ ~ ~ .5 1.4", "execute at @s run particle portal ~ ~1 ~ .4 .8 .4 .4 40 normal"])
+
+
+def knop_regels():
+    uit = []
+    for n, soort in SOORT.items():
+        x, z, _ = D.waar(n, 1, -3)
+        uit.append(f"execute if entity @s[x={num(x)},y={G + 1},z={num(z)},distance=..1] run return run function wt:winkel/{soort}")
+    return uit

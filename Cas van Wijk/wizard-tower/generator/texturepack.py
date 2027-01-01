@@ -14,6 +14,7 @@ import numpy as np
 from PIL import Image
 
 import bezemmodel
+import hoedmodel
 import plaatjes_1_4 as p1
 import plaatjes_5_8 as p5
 from doek import N, X, Y, Doek, cirkel, ellips, hex_, kromme, lijn, ster, strook, veelhoek
@@ -163,14 +164,16 @@ def maak(doel):
         png(f"assets/wt/textures/item/{naam}.png", [teken(i).beeld() for i in range(8)], 3)
         per.setdefault(voorwerp, []).append(naam)
     gewoon = json.loads((MAP / "generator" / "minecraft_items.json").read_text("utf-8"))
+    gevallen = {}                            # voorwerp -> [(merkje, model)]
     for voorwerp, namen in per.items():
-        js(f"assets/minecraft/items/{voorwerp}.json", {**gewoon[voorwerp], "model": {
-            "type": "minecraft:select", "property": "minecraft:custom_model_data",
-            "cases": [{"when": f"wt_{n}", "model": {"type": "minecraft:model", "model": f"wt:item/{n}"}} for n in namen], "fallback": gewoon[voorwerp]["model"]}})
         for n in namen:
             js(f"assets/wt/models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"wt:item/{n}"}})
-
-    bezemmodel.pak(js, png, gewoon)
+            gevallen.setdefault(voorwerp, []).append((f"wt_{n}", {"type": "minecraft:model", "model": f"wt:item/{n}"}))
+    bezemmodel.pak(js, png, gevallen)
+    hoedmodel.pak(js, png, gevallen, S)
+    for voorwerp, rij in gevallen.items():
+        js(f"assets/minecraft/items/{voorwerp}.json", {**gewoon[voorwerp], "model": {"type": "minecraft:select", "property": "minecraft:custom_model_data",
+                                                                                     "cases": [{"when": merk, "model": model} for merk, model in rij], "fallback": gewoon[voorwerp]["model"]}})
 
     # blokken
     acht = range(8)

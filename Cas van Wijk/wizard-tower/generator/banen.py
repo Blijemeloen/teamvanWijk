@@ -58,9 +58,9 @@ def gedeeld(p):
     p.zet("baan/tik", ["execute if entity @a[scores={wt.baan=3..}] as @e[type=item_display,tag=wt.bezem] at @s run function wt:baan/bezem",
                        "execute as @a[scores={wt.baan=1..}] at @s run function wt:baan/speler",
                        "execute if score #fase40 wt.sys matches 21 unless entity @a[scores={wt.baan=3..}] run kill @e[tag=wt.bz]"])
-    p.zet("baan/speler", ["scoreboard players add @s wt.klok 1", "scoreboard players set @s wt.meld 3"] + [f"execute if score @s wt.baan matches {b} run return run function wt:baan/tik{b}" for b in NR])
+    p.zet("baan/speler", ["scoreboard players add @s wt.klok 1", "scoreboard players set @s wt.meld 3"] + [f"execute if score @s wt.baan matches {b} run return run function wt:baan/tik{b}" for b in [*NR, 5]])
     # stoppen: door te vallen voor het eerste punt, af te stappen, weg te gaan of via het Toverboek
-    p.zet("baan/weg", ["scoreboard players set @s wt.baan 0", "scoreboard players set @s wt.klok 0", "ride @s dismount", "execute at @s run kill @e[tag=wt.bz,distance=..4]"])
+    p.zet("baan/weg", ["scoreboard players set @s wt.baan 0", "scoreboard players set @s wt.klok 0", "ride @s dismount", "function wt:spreuk/stop", "execute at @s run kill @e[tag=wt.bz,distance=..4]"])
     p.zet("baan/gestopt", ["function wt:baan/weg", "title @s actionbar " + j({"text": T["baan_gestopt"], "color": "yellow"}), "scoreboard players set @s wt.meld 10", "playsound block.note_block.bass player @s ~ ~ ~ .5 .9"])
     p.zet("baan/punt", ["scoreboard players add @s wt.punt 1", "playsound entity.experience_orb.pickup player @s ~ ~ ~ .8 1.4", "particle totem_of_undying ~ ~1 ~ .6 .6 .6 .2 12 force @s"])
     # tijd in tikken (#t) naar tekst: 83,45 s
@@ -76,9 +76,12 @@ def gedeeld(p):
                           "data modify storage wt:tmp rij.naam set from entity @e[type=text_display,tag=wt.naam,limit=1] text.insertion", "kill @e[type=text_display,tag=wt.naam]", "tag @s remove wt.kiest"])
 
     # de bezem zelf
-    p.zet("baan/bezem_maak", [
-        'summon item_display ~ ~ ~ {Tags:["wt.bezem","wt.bz","wt.bzn"],teleport_duration:2,brightness:{sky:15,block:13},' + bezemmodel.DRAGER + ",Passengers:[" + ",".join(bezemmodel.gewoon()) + "]}",
+    nr = range(1, len(bezemmodel.SOORTEN) + 1)
+    assert len(S["bezems"]) == len(nr)
+    p.zet("baan/bezem_maak", [f"execute unless score @s wt.bezemk matches 2.. run function wt:baan/bezem_maak1"] + [f"execute if score @s wt.bezemk matches {k} run function wt:baan/bezem_maak{k}" for k in nr[1:]] + [
         "execute rotated as @s run tp @e[type=item_display,tag=wt.bzn,limit=1] ~ ~ ~ ~ ~", "ride @s mount @e[type=item_display,tag=wt.bzn,limit=1]", "scoreboard players set @e[type=item_display,tag=wt.bzn] wt.v 0", "tag @e[tag=wt.bzn] remove wt.bzn"])
+    for k in nr:
+        p.zet(f"baan/bezem_maak{k}", ['summon item_display ~ ~ ~ {Tags:["wt.bezem","wt.bz","wt.bzn"],teleport_duration:2,brightness:{sky:15,block:13},' + bezemmodel.drager(k) + ",Passengers:[" + ",".join(bezemmodel.gewoon(k)) + "]}"])
     bl = f"execute unless score #rem {TMP} matches 1 run tp @s "
     p.zet("baan/bezem", [
         "tag @a[tag=wt.rijdt] remove wt.rijdt", "execute on passengers if entity @s[type=player] run tag @s add wt.rijdt", "execute unless entity @a[tag=wt.rijdt] run return run function wt:baan/bezem_weg",
@@ -101,7 +104,7 @@ def parkour(p, b):
     volgende = lambda q: sta(pl[min(pl.index(q) + 1, len(pl) - 1)])
     zet = [f"tp @s {' '.join(num(v) for v in sta(q))} {yaw(sta(q), volgende(q))} 10" for q in punten[:-1]]
     n = len(punten) - 1
-    p.zet(f"baan/start{b}", ["execute if score @s wt.baan matches 1.. run function wt:baan/weg", f"scoreboard players set @s wt.baan {b}", "scoreboard players set @s wt.punt 1", "scoreboard players set @s wt.klok 0", "scoreboard players set @s wt.op 0", zet[0],
+    p.zet(f"baan/start{b}", ["execute if score @s wt.baan matches 1.. run function wt:baan/weg", "function wt:spreuk/stop", f"scoreboard players set @s wt.baan {b}", "scoreboard players set @s wt.punt 1", "scoreboard players set @s wt.klok 0", "scoreboard players set @s wt.op 0", zet[0],
                              "title @s times 2 15 8", 'title @s subtitle ""', "title @s title " + j({"text": T["baan_start"], "color": "gold"}), "playsound block.note_block.pling player @s ~ ~ ~ 1 1.6"])
     sx, sz = B.HOEKEN[b - 1]
     r = [f"execute unless entity @s[{doos(sx * B.MIDDEN - 15, 0, sz * B.MIDDEN - 15, 30, 200, 30)}] run return run function wt:baan/gestopt"]
@@ -129,7 +132,7 @@ def bezem(p, b):
     ringen = B.route(b)
     st, n = B.start_bezem(b), len(ringen)
     hart = [(x + .5, y + .5, z + .5) for x, y, z in ringen]
-    p.zet(f"baan/start{b}", ["execute if score @s wt.baan matches 1.. run function wt:baan/weg", f"scoreboard players set @s wt.baan {b}", "scoreboard players set @s wt.punt 1", f"scoreboard players set @s wt.klok -{AFTELLEN}", "scoreboard players set @s wt.op 0",
+    p.zet(f"baan/start{b}", ["execute if score @s wt.baan matches 1.. run function wt:baan/weg", "function wt:spreuk/stop", f"scoreboard players set @s wt.baan {b}", "scoreboard players set @s wt.punt 1", f"scoreboard players set @s wt.klok -{AFTELLEN}", "scoreboard players set @s wt.op 0",
                              f"tp @s {' '.join(num(v) for v in st)} {yaw(st, hart[0])} 0", "execute at @s run function wt:baan/bezem_maak", "tellraw @s " + j({"text": T["bezem_uitleg"], "color": "aqua"}),
                              "playsound entity.allay.item_given player @s ~ ~ ~ 1 1"])
     r = [f"scoreboard players set #k {TMP} 0", f"execute on vehicle if entity @s[tag=wt.bezem] run scoreboard players set #k {TMP} 1", f"execute if score #k {TMP} matches 0 if score @s wt.klok matches -{AFTELLEN - 8}.. run return run function wt:baan/afgestapt{b}",

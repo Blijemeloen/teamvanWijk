@@ -188,6 +188,14 @@ class Bot:
     def toetsen(self, vooruit=False, achteruit=False, sluip=False):
         self.stuur(43, bytes([vooruit + 2 * achteruit + 32 * sluip]))
 
+    def tover(self, yaw=None, pitch=0.0):
+        """Rechtermuisknop met wat er in de hand zit, kijkend naar (yaw, pitch)."""
+        self.klikken = getattr(self, "klikken", 0) + 1
+        if yaw is not None:
+            self.richting = (yaw, pitch)
+            self.kijk(yaw, pitch)
+        self.stuur(67, varint(0) + varint(self.klikken) + struct.pack(">ff", *getattr(self, "richting", (0.0, 0.0))))
+
     def typ(self, commando):
         """Commando zoals een gewone speler zonder rechten het intypt."""
         self.stuur(7, tekst(commando))

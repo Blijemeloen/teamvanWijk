@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 
 [algemeen]
-versie = 5                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
+versie = 6                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
 startmunten = 15              # zo komt de eerste aankoop binnen een minuut
 upgrade_procent = 25          # elk niveau telt zoveel % van de basiswaarde erbij
 regenboog_kans = 2            # procent kans op een regenboogproduct bij de laatste machine
@@ -851,6 +851,385 @@ naam = "Hoeder van de Leegte"
 uitleg = "Maak samen de eindmachine af"
 icoon = "end_crystal"
 beloning = "krans"
+[[prestaties]]
+id = "stok"
+naam = "Stokdrager"
+uitleg = "Haal je eigen toverstok in de Toversteeg"
+icoon = "stick"
+[[prestaties]]
+id = "spreuken"
+naam = "Spreukenmeester"
+uitleg = "Ken alle spreuken"
+icoon = "enchanted_book"
+[[prestaties]]
+id = "kamer1"
+naam = "Fluisteraar"
+uitleg = "Vind de eerste geheime kamer"
+icoon = "painting"
+[[prestaties]]
+id = "geheim"
+naam = "Geheimvinder"
+uitleg = "Vind alle vier de geheime kamers"
+icoon = "trial_key"
+[[prestaties]]
+id = "glim1"
+naam = "Glimvanger"
+uitleg = "Vang de Glimmer"
+icoon = "glowstone_dust"
+[[prestaties]]
+id = "glim50"
+naam = "Kampioen Glimvangst"
+uitleg = "Vang de Glimmer 50 keer"
+icoon = "golden_apple"
+
+# ── De Toversteeg: het winkelstraatje achter de paarse en de blauwe toren ─
+# prijs 0 = gratis bij je eerste toverstok; prijs -1 = niet te koop, maar te vinden in een geheime kamer
+[steeg]
+naam = "Toversteeg"
+onder = "Loop maar door, het gat is breder dan het lijkt"
+[[steeg.winkels]]
+id = "stok"
+naam = "De Kromme Tak"
+onder = "Toverstokken"
+winkelier = "Meester Knoest"
+groet = "Elke stok is anders, net als elke tovenaar. Wat zoek je vandaag?"
+[[steeg.winkels]]
+id = "boek"
+naam = "Bladgefluister"
+onder = "Spreuken en boeken"
+winkelier = "Juffrouw Inkt"
+groet = "Ssst, de boeken slapen. Welke spreuk wil je leren? En kijk gerust eens goed naar mijn boekenkast..."
+[[steeg.winkels]]
+id = "snoep"
+naam = "Zoete Toverij"
+onder = "Snoep met een verrassing"
+winkelier = "Opa Zuurtje"
+groet = "Alles werkt een klein poosje. En let niet op dat muizenhol, hoor!"
+[[steeg.winkels]]
+id = "hoed"
+naam = "Hoog op de Bol"
+onder = "Hoeden"
+winkelier = "Madame Pluim"
+groet = "Een tovenaar zonder hoed is maar een half verhaal."
+[[steeg.winkels]]
+id = "gewaad"
+naam = "Mantel en Maan"
+onder = "Gewaden"
+winkelier = "Kleermaker Draad"
+groet = "Maanlicht erin geweven, en vlekken gaan er zo weer uit."
+[[steeg.winkels]]
+id = "bezem"
+naam = "De Vlugge Veer"
+onder = "Bezems"
+winkelier = "Kapitein Zwiep"
+groet = "Ze vliegen allemaal even hard. Maar die van jou is straks de mooiste!"
+
+# voorwerp = zo ziet hij eruit zonder texture pack
+[[stokken]]
+naam = "Eik met sterrenstof"
+prijs = 1_000_000
+voorwerp = "stick"
+[[stokken]]
+naam = "Wilg met maanlicht"
+prijs = 1_000_000
+voorwerp = "breeze_rod"
+[[stokken]]
+naam = "Kers met regenboogdraad"
+prijs = 1_000_000
+voorwerp = "blaze_rod"
+[[stokken]]
+naam = "Zwarthout met drakenschub"
+prijs = 1_000_000
+voorwerp = "bone"
+[[stokken]]
+naam = "Berk met ijskristal"
+prijs = 1_000_000
+voorwerp = "stick"
+[[stokken]]
+naam = "Hulst met vuurvonk"
+prijs = 1_000_000
+voorwerp = "blaze_rod"
+
+# wacht = seconden tot de volgende spreuk; duur = zo lang werkt hij (seconden)
+[[spreuken]]
+id = "lamp"
+naam = "Lichtbol"
+prijs = 0
+wacht = 1
+duur = 45
+uitleg = "Een lichtje vliegt met je mee. Het laat ook dingen zien die verborgen zijn."
+[[spreuken]]
+id = "vonken"
+naam = "Vonkenregen"
+prijs = 0
+wacht = 2
+duur = 0
+uitleg = "Vuurwerk uit je stok."
+[[spreuken]]
+id = "sleutel"
+naam = "Sleutelspreuk"
+prijs = 5_000
+wacht = 1
+duur = 0
+uitleg = "Opent geheime deuren. Gebruik hem waar iets glinstert."
+[[spreuken]]
+id = "bloei"
+naam = "Bloeispreuk"
+prijs = 25_000
+wacht = 3
+duur = 8
+uitleg = "Om je heen schieten bloemen uit de grond."
+[[spreuken]]
+id = "haas"
+naam = "Hazensprong"
+prijs = 100_000
+wacht = 2
+duur = 12
+uitleg = "Even heel snel rennen en hoog springen."
+[[spreuken]]
+id = "zweef"
+naam = "Zweefspreuk"
+prijs = 500_000
+wacht = 3
+duur = 10
+uitleg = "Je zweeft omhoog en daalt zachtjes weer neer."
+[[spreuken]]
+id = "hoed"
+naam = "Gekke hoed"
+prijs = 2_000_000
+wacht = 2
+duur = 30
+uitleg = "Kijk naar iemand en diegene krijgt een mal hoofddeksel. Niemand in de buurt? Dan krijg jij er een."
+[[spreuken]]
+id = "klein"
+naam = "Krimpspreuk"
+prijs = 10_000_000
+wacht = 2
+duur = 40
+uitleg = "Je wordt zo klein als een muis. Nog een keer: weer gewoon."
+[[spreuken]]
+id = "reus"
+naam = "Reuzenspreuk"
+prijs = 250_000_000
+wacht = 2
+duur = 30
+uitleg = "Je wordt een reus. Nog een keer: weer gewoon."
+[[spreuken]]
+id = "spoor"
+naam = "Regenboogspoor"
+prijs = -1
+wacht = 1
+duur = 40
+uitleg = "Je laat een regenboog achter je."
+[[spreuken]]
+id = "dier"
+naam = "Sterrendier"
+prijs = -1
+wacht = 8
+duur = 10
+uitleg = "Een dier van sterrenlicht rent om je heen. Welk dier het is, hangt van jou af."
+
+[[hoeden]]
+id = "leerling"
+naam = "Leerlinghoed"
+prijs = 10_000
+voorwerp = "blue_wool"
+[[hoeden]]
+id = "bloemen"
+naam = "Bloemenkrans"
+prijs = 75_000
+voorwerp = "flowering_azalea_leaves"
+[[hoeden]]
+id = "heks"
+naam = "Kromme punthoed"
+prijs = 500_000
+voorwerp = "purple_wool"
+[[hoeden]]
+id = "zwam"
+naam = "Zwammenhoed"
+prijs = 5_000_000
+voorwerp = "red_mushroom_block"
+[[hoeden]]
+id = "draak"
+naam = "Drakenkop"
+prijs = 100_000_000
+voorwerp = "dragon_head"
+[[hoeden]]
+id = "uil"
+naam = "Uilenmuts"
+prijs = 5_000_000_000
+voorwerp = "brown_wool"
+[[hoeden]]
+id = "kristal"
+naam = "Kristalkroon"
+prijs = 500_000_000_000
+voorwerp = "amethyst_block"
+[[hoeden]]
+id = "goud"
+naam = "Gouden punthoed"
+prijs = 25_000_000_000_000
+voorwerp = "gold_block"
+[[hoeden]]
+id = "sterren"
+naam = "Sterrenkroon"
+prijs = -1
+voorwerp = "sea_lantern"
+
+# kleur = bovenstuk, broek en laarzen; rand = patroon en materiaal van de versiering
+[[gewaden]]
+naam = "Leerlinggewaad"
+prijs = 20_000
+kleur = [0x2B2F77, 0x23265E, 0x1B1D45]
+rand = ["sentry", "gold"]
+[[gewaden]]
+naam = "Bosgewaad"
+prijs = 150_000
+kleur = [0x2F6B33, 0x6B4A2A, 0x4A331C]
+rand = ["wild", "copper"]
+[[gewaden]]
+naam = "Zeegewaad"
+prijs = 1_500_000
+kleur = [0x1E8C9C, 0x14606E, 0x0E3F4A]
+rand = ["tide", "diamond"]
+[[gewaden]]
+naam = "Vuurgewaad"
+prijs = 20_000_000
+kleur = [0xC8401E, 0x7E1F16, 0x3A1410]
+rand = ["flow", "gold"]
+[[gewaden]]
+naam = "Roze wolkengewaad"
+prijs = 250_000_000
+kleur = [0xF29AC8, 0xFFFFFF, 0xF29AC8]
+rand = ["spire", "quartz"]
+[[gewaden]]
+naam = "Nachtgewaad"
+prijs = 10_000_000_000
+kleur = [0x191428, 0x191428, 0x0C0A14]
+rand = ["silence", "amethyst"]
+[[gewaden]]
+naam = "Smaragdgewaad"
+prijs = 750_000_000_000
+kleur = [0x0F5A3A, 0x0A3D28, 0xC9A227]
+rand = ["ward", "emerald"]
+[[gewaden]]
+naam = "Aartstovenaar"
+prijs = 50_000_000_000_000
+kleur = [0xF4F1E6, 0xF4F1E6, 0xD9B23C]
+rand = ["silence", "gold"]
+
+# allemaal even snel; de eerste heeft iedereen al
+[[bezems]]
+id = "zwaluw"
+naam = "Nachtzwaluw"
+prijs = 0
+[[bezems]]
+id = "vuur"
+naam = "Vuurvalk"
+prijs = 50_000_000
+[[bezems]]
+id = "ijs"
+naam = "IJsvogel"
+prijs = 50_000_000_000
+[[bezems]]
+id = "goud"
+naam = "Goudgriffioen"
+prijs = 10_000_000_000_000
+
+[[snoep]]
+id = "boon"
+naam = "Verrassingsboon"
+prijs = 100
+uitleg = "Je weet nooit wat je krijgt"
+[[snoep]]
+id = "kikker"
+naam = "Kikkerdrop"
+prijs = 250
+uitleg = "Springen als een kikker"
+[[snoep]]
+id = "veer"
+naam = "Veerzuurtje"
+prijs = 250
+uitleg = "Zo licht als een veertje"
+[[snoep]]
+id = "gloei"
+naam = "Gloeigum"
+prijs = 500
+uitleg = "Iedereen ziet je gloeien, zelfs door muren"
+[[snoep]]
+id = "peper"
+naam = "Drakenpeper"
+prijs = 1_000
+uitleg = "Vuur uit je mond!"
+[[snoep]]
+id = "dieren"
+naam = "Dierenlolly"
+prijs = 1_000
+uitleg = "Je kunt alleen nog dierengeluiden maken"
+
+# ── Geheime kamers onder de Toversteeg ───────────────────────────────────
+[geheim]
+knop = "Geheimen"
+uitleg = "Er zijn vier geheime kamers. Elke kamer bewaart een zegel. Houd je muis op een zegel voor een hint."
+gevonden = "✦ Zegel gevonden: "
+al = "Dit zegel heb je al."
+deur_dicht = "De deur wil drie zegels zien. Jij hebt er "
+uit = "Naar buiten"
+uil = "De stenen uil kijkt je aan. Zet de vier cijfers in de goede volgorde."
+uil_knop = "Fluister de code"
+uil_goed = "De uil knipoogt... en de grond onder je verdwijnt!"
+uil_fout = "De uil schudt zijn kop. Dat is niet de goede code."
+rune = "✦ Rune {nr}: "
+raadsel_goed = "Goed geraden!"
+raadsel_fout = "Mis! Denk er nog eens over na."
+schilder = "Het levende schilderij"
+schilder_klaar = "Jij bent slim! Hier is mijn zegel. En nu een geheim: op de vier hoeken, waar gesprongen en gevlogen wordt, staat een oude steen. Alleen bij toverlicht lees je welk cijfer erop staat. De stenen uil in het tuintje wil ze alle vier horen."
+praat = ["Psst... ben je daar?", "Ik hang hier al driehonderd jaar. Gezellig hoor, bezoek!", "Niet met je vingers aan mijn lijst komen!", "Ik kende een muis die taart at. Een héél grote taart.", "Vroeger was ik een landschap. Dat was pas saai."]
+[[geheim.kamers]]
+naam = "De Fluistergalerij"
+zegel = "Zegel van de Fluistering"
+hint = "Juffrouw Inkt houdt van boeken. Maar achter één kast zit geen muur. Probeer de Sleutelspreuk."
+[[geheim.kamers]]
+naam = "De Schatkamer"
+zegel = "Zegel van de Uil"
+hint = "Tussen de hoeden en de gewaden loopt een smal paadje. Wie daar zit, wil vier cijfers horen."
+[[geheim.kamers]]
+naam = "De Reuzenkeuken"
+zegel = "Zegel van de Muis"
+hint = "Bij Opa Zuurtje zit een muizenhol in de muur. Was je maar wat kleiner..."
+[[geheim.kamers]]
+naam = "De Sterrenkoepel"
+zegel = "Zegel van de Sterren"
+hint = "Met de drie andere zegels en de Sleutelspreuk gaat de deur van de sterrentoren open."
+[[raadsels]]
+vraag = "Ik heb geen vleugels, maar ik vlieg. Ik heb geen ogen, maar ik huil. Waar ik kom, wordt het donker. Wat ben ik?"
+antwoorden = ["Een uil", "Een wolk", "Een bezem"]
+goed = 2
+[[raadsels]]
+vraag = "Hoe meer je van mij afhaalt, hoe groter ik word. Wat ben ik?"
+antwoorden = ["Een taart", "Een berg munten", "Een gat"]
+goed = 3
+[[raadsels]]
+vraag = "Ik heb bladeren, maar ik ben geen boom. Ik heb een rug, maar ik kan niet lopen. Ik vertel verhalen, maar ik heb geen mond. Wat ben ik?"
+antwoorden = ["Een boek", "Een draak", "Een schilderij"]
+goed = 1
+
+# ── Glimvangst: samen op de bezem achter de gouden Glimmer aan ───────────
+# Meedoen is nooit verplicht: je doet alleen mee als je zelf op de knop klikt.
+[glimvangst]
+naam = "Glimvangst"
+elke_minuten = 30            # zo vaak komt er een uitnodiging in de chat (0 = nooit)
+duur_seconden = 180
+prijs_winnaar = 5            # zoveel vallende sterren is winnen waard
+knop = "Glimvangst"
+knop_uitleg = "Vlieg op je bezem achter de gouden Glimmer aan. Meedoen mag, maar hoeft niet!"
+uitnodiging = "✦ De Glimmer vliegt boven het plein! Wie vangt hem? "
+begonnen = " speelt Glimvangst! "
+doe_mee = "[Doe mee]"
+uitleg = "Je vliegt waar je kijkt. Vooruit = sneller, achteruit = langzamer. Volg de gouden stipjes en raak de Glimmer aan. Stoppen = sluipen."
+gevangen = " ving de Glimmer!"
+winnaar = "✦ {naam} wint Glimvangst met "
+niemand = "✦ Glimvangst is voorbij. De Glimmer was deze keer te snel!"
+einde = "Glimvangst is voorbij."
 
 # ── Intro: de korte film als je voor het eerst op de server komt ─
 [intro]
@@ -968,3 +1347,21 @@ baan_knop = "Stap op om te starten"
 baan_besten = "Snelste tovenaars"
 baan_leeg = "Nog niemand"
 bezem_uitleg = "Dit is de Nachtzwaluw! Kijk waar je heen wilt. Vooruit = sneller, achteruit = remmen, sluipen = afstappen."
+waar_gekocht = "✦ Gekocht: "
+waar_tekoop = "Te koop in de Toversteeg voor {prijs}"
+waar_geheim = "Niet te koop. Zoek in de geheime kamers."
+waar_ver = "Dat kun je alleen in de Toversteeg kopen."
+waar_geen = "Niets"
+prijs = "Prijs: {prijs} munten"
+eerste_stok = "Meester Knoest kijkt je lang aan en pakt dan een doosje. \"Deze past bij jou.\""
+eerste_stok_titel = "Je eigen toverstok"
+stok_uitleg = "Rechtermuisknop = toveren. Sluipen + rechtermuisknop = andere spreuk."
+stok_nodig = "Haal eerst een toverstok bij De Kromme Tak in de Toversteeg."
+spreuk_geleerd = "✦ Nieuwe spreuk geleerd: "
+spreuk_baan = "Die spreuk werkt niet tijdens parkour of vliegen."
+sleutel_niets = "Er gebeurt niets. Zoek een plek die glinstert."
+kleedkamer = "Kleedkamer"
+kleedkamer_uitleg = "Alles wat je in de Toversteeg kocht, kun je hier aan- en uitdoen."
+naar_steeg = "Naar de Toversteeg"
+naar_plein = "Naar het plein"
+steeg_nieuw = "✦ Nieuw: de Toversteeg! Loop tussen de paarse en de blauwe toren door, of druk op G. Je eerste toverstok is gratis."

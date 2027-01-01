@@ -81,7 +81,7 @@ class Server:
         while time.time() < einde:
             if "forceloaded" not in self.c("forceload query -112 -112") and self.score("#t8", "etages") \
                     and (self.score("#leegte", "sys") is None or self.score("#leegte_klaar", "sys") == 1) \
-                    and self.score("#show_klaar", "sys") in (None, 1):      # oude versies hebben geen Leegte en geen voorbeeldtoren
+                    and self.score("#show_klaar", "sys") in (None, 1) and self.score("#steeg_klaar", "sys") in (None, 1):      # oude versies hebben geen Leegte en geen voorbeeldtoren
                 self.c(f"scoreboard players set #intro_uit wt.sys {0 if intro else 1}")      # proefspelers hoeven de film niet te zien
                 time.sleep(1)
                 return
