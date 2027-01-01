@@ -1,0 +1,7 @@
+{"stage":"main","cost":"high","mode":"base","reduced":[0,0]}
+{"stage":"main","cost":"high","mode":"half","reduced":[13310,189211]}
+{"stage":"main","cost":"x3","mode":"half","reduced":[12710,198113]}
+{"stage":"shift","cost":"x3","mode":"half","reduced":[13439,194630]}
+{"stage":"shift","cost":"high","mode":"half","reduced":[13853,185955]}
+{"stage":"keep","cost":"x3","mode":"half","reduced":[8745,487327]}
+{"stage":"keep","cost":"high","mode":"half","reduced":[11667,650792]}

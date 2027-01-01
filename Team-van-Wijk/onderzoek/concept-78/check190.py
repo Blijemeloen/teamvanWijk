@@ -72,3 +72,19 @@ for cost in ['high','x3']:
                 vals=list(means.values())
                 print('days/buffer',n,follow['buffer'],'unique/nonoverlap/failed/paid',len(starts),distinct,follow['failed'],follow['withdrawals'],'months/avg/red/5+',len(vals),round(mean(vals),4),sum(v<0 for v in vals),sum(v>=5 for v in vals))
                 if n==365 and follow['buffer']==0:print('monthly', {m:round(v,4) for m,v in means.items()})
+
+from statistics import median
+for mode,cost in [('base','high'),('half','high'),('half','x3')]:
+    gaps=json.loads(Path(f'gaps190-{mode}-{cost}.json').read_text())
+    rows190=[r for line in rows('main','control' if mode=='base' else mode) for r in line['rows']]
+    expected=[]
+    for r in rows190:
+        expected.append((10,'first' in r))
+        if 'first' in r and r['first']<90:
+            expected.append((5,r['status']=='ok'))
+    assert expected==[(t,w) for t,w,*_ in gaps]
+    for target,ok in sorted(set(expected)):
+        a=[(n,d,g) for t,w,n,d,g in gaps if (t,w)==(target,ok)]
+        assert all(0<=g<=n-d and (not ok or d>=4) for n,d,g in a)
+        print(mode,cost,target,ok,len(a),'median span/active/longest',*[median(x) for x in zip(*a)],
+              'under4',sum(d<4 for n,d,g in a),'week gap',sum(g>=7 for n,d,g in a))
