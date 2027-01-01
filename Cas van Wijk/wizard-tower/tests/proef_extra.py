@@ -34,6 +34,7 @@ def dier(s):
     eis("zonder familiar geen bonus", not s.score("Anna", "dbonus"))
     # bonus tot op de munt, ook kleine restjes en heel grote bedragen
     fout = []
+    s.c("tick freeze")                       # het spel gebruikt dezelfde hulpgetallen, dus even stilzetten
     for bonus in (1, 7, 10):
         s.c("scoreboard players set Anna wt.drest 0")
         s.c(f"scoreboard players set Anna wt.dbonus {bonus}")
@@ -46,6 +47,7 @@ def dier(s):
             rest, verwacht = t % 100, verwacht + n + t // 100
             if munten(s, "Anna") != verwacht:
                 fout.append((bonus, n, munten(s, "Anna"), verwacht))
+    s.c("tick unfreeze")
     eis("bonus klopt tot op de munt, kleine restjes tellen mee", not fout, fout[:3])
     s.c("scoreboard players set Anna wt.dbonus 0")
     # kansen

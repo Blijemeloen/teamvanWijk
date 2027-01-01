@@ -53,6 +53,14 @@ def inkomen(s, naam, tikken=72_000):
     return (b - a) * 20 / (tb - ta)
 
 
+def zonder_familiars(s):
+    """Een gevonden familiar geeft tot 10% extra; voor het meten van het inkomen moet dat uit. Aanroepen voor het starten."""
+    d = s.map / "world" / "datapacks" / "zonder_familiars"
+    (d / "data/wt/function/dier").mkdir(parents=True)
+    (d / "pack.mcmeta").write_text('{"pack":{"description":"proef","min_format":121,"max_format":121}}')
+    (d / "data/wt/function/dier/minuut.mcfunction").write_text("# uit tijdens deze proef\n")
+
+
 def kopen(s, t, van, tot):
     b = kies(s, "Anna", t)
     if van > 1:
@@ -191,6 +199,8 @@ def main():
     s = Server(map_, jar, java, poort, nieuw=True)
     if deel == "bijwerken":
         shutil.copy(sys.argv[6], s.map / "world" / "datapacks" / "Wizard_Tower_datapack.zip")
+    if deel == "kopen":
+        zonder_familiars(s)
     s.start()
     try:
         s.installeer()
