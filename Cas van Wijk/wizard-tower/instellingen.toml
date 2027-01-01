@@ -1,0 +1,154 @@
+# ─────────────────────────────────────────────────────────────
+#  Wizard Tower Tycoon - instellingen
+#  Pas hier prijzen, tijden, namen en teksten aan en draai daarna:
+#      python3 generator/genereer.py
+#  Getallen mogen onderstrepingstekens hebben: 1_500_000
+#  Tijden zijn in ticks (20 ticks = 1 seconde) tenzij er iets anders staat.
+# ─────────────────────────────────────────────────────────────
+
+[algemeen]
+versie = 1                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
+startmunten = 15              # zo komt de eerste aankoop binnen een minuut
+upgrade_procent = 25          # elk niveau telt zoveel % van de basiswaarde erbij
+regenboog_kans = 2            # procent kans op een regenboogproduct bij de laatste machine
+regenboog_keer = 10           # zoveel keer meer waard
+tijd = 12900                  # vaste tijd van de dag (schemering)
+wereldgrens = 196             # breedte van het speelgebied in blokken
+
+[sterren]
+elke_seconden = 300
+aantal = 10                   # hoogstens 10
+verdwijnen_na_seconden = 90
+keer_laatste_kristal = 5
+minimaal = 25
+
+[[torens]]
+naam = "paars"
+blok = "purple"
+accent = "magenta"
+tekstkleur = "light_purple"
+[[torens]]
+naam = "blauw"
+blok = "blue"
+accent = "light_blue"
+tekstkleur = "blue"
+[[torens]]
+naam = "turquoise"
+blok = "cyan"
+accent = "light_blue"
+tekstkleur = "dark_aqua"
+[[torens]]
+naam = "groen"
+blok = "lime"
+accent = "green"
+tekstkleur = "green"
+[[torens]]
+naam = "geel"
+blok = "yellow"
+accent = "white"
+tekstkleur = "yellow"
+[[torens]]
+naam = "oranje"
+blok = "orange"
+accent = "yellow"
+tekstkleur = "gold"
+[[torens]]
+naam = "rood"
+blok = "red"
+accent = "orange"
+tekstkleur = "red"
+[[torens]]
+naam = "roze"
+blok = "pink"
+accent = "white"
+tekstkleur = "light_purple"
+
+# ── Etages ──────────────────────────────────────────────────
+# waarde     = basiswaarde: munten bij de bron, "keer" bij een machine
+# prijs      = eerste aankoop
+# upgrades   = prijs naar niveau 2, 3, 4 en 5
+# item       = zo ziet het product eruit na deze machine
+
+[[etages]]
+naam = "Kelder"
+product = "Manakristallen"
+enkel = "kristal"
+klaar = true
+streeftijd_minuten = 45
+bron_ticks = [40, 36, 32, 28, 24]
+[[etages.machines]]
+naam = "Kristalbron"
+waarde = 2
+prijs = 0
+upgrades = [60, 1_000, 12_000, 200_000]
+item = "amethyst_shard"
+[[etages.machines]]
+naam = "Maanwasser"
+waarde = 2
+prijs = 50
+upgrades = [75, 250, 2_500, 25_000]
+item = "prismarine_crystals"
+[[etages.machines]]
+naam = "Drakenoven"
+waarde = 3
+prijs = 500
+upgrades = [300, 1_000, 5_000, 40_000]
+item = "blaze_powder"
+[[etages.machines]]
+naam = "Runenhamer"
+waarde = 5
+prijs = 5_000
+upgrades = [4_000, 10_000, 30_000, 100_000]
+item = "echo_shard"
+[[etages.machines]]
+naam = "Zielenketel"
+waarde = 10
+prijs = 75_000
+upgrades = [60_000, 150_000, 400_000, 1_000_000]
+item = "heart_of_the_sea"
+[[etages.machines]]
+naam = "Sterrenpoort"
+waarde = 25
+prijs = 1_500_000
+upgrades = [2_500_000, 6_000_000, 15_000_000, 30_000_000]
+item = "nether_star"
+
+[[etages]]
+naam = "Alchemielab"
+prijs = 75_000_000            # prijs van de Zweefsteen hiernaartoe
+product = "Drankjes"
+enkel = "drankje"
+klaar = false                 # komt in deel 2
+streeftijd_minuten = 90
+
+# ── Teksten ─────────────────────────────────────────────────
+[teksten]
+titel = "Wizard Tower Tycoon"
+munten = "munten"
+welkom = [
+  "✦ Welkom bij Wizard Tower Tycoon! ✦",
+  "Kies een vrije toren: stap op de knop voor de ingang.",
+  "Kristallen rollen over de band en worden vanzelf munten.",
+  "Stap op een knop om een machine of upgrade te kopen.",
+]
+vrije_toren = "Vrije toren"
+kies_toren = "Stap op de knop om hem te kiezen"
+toren_van = "Toren van "
+gekozen = "Deze toren is nu van jou. Loop de trap af naar je kelder!"
+al_een_toren = "Je hebt al een toren."
+toren_kwijt = "Je toren is vrijgegeven. Je mag een nieuwe kiezen; je munten houd je."
+niet_van_jou = "Dit is niet jouw toren. Rondkijken mag wel!"
+tekort_voor = "Nog "
+tekort_na = " munten nodig"
+maximaal = "Maximaal niveau"
+maximaal_melding = "Deze machine is al op zijn best."
+ranglijst = "✦ Rijkste tovenaars ✦"
+sterren_vallen = "✦ Er vallen sterren op het plein! Loop erlangs om ze op te rapen."
+ster_gepakt = "✦ Ster! +"
+etage_open = "Nieuwe etage open: "
+etage_leeg = "Hier komt in het volgende deel een nieuwe fabriek."
+omhoog = "▲ Zweefsteen omhoog"
+omlaag = "▼ Zweefsteen omlaag"
+verkoopkist = "Verkoopkist"
+poort = "De Grote Poort"
+poort_onder = "Hij is kapot... voorlopig."
