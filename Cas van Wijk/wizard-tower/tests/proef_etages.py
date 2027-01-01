@@ -10,7 +10,7 @@ import sys
 import time
 
 import proef
-from proef import NAMEN, Bot, Server, eco, eis, munten, munten_f, naar, pak, pos, torens, zet_geld
+from proef import NAMEN, Bot, Server, eco, eis, kiest, munten, munten_f, naar, pak, pos, torens, zet_geld
 
 E = eco.ETAGES
 
@@ -18,10 +18,7 @@ E = eco.ETAGES
 def kies(s, naam, t):
     b = Bot(naam, s.poort)
     time.sleep(.5)
-    x, z = pos(t, 0, 16)
-    s.c(f"tp {naam} {x} 64 {z}")
-    b.wacht_op(x, z)
-    b.loop(pos(t, 0, 13))
+    kiest(s, b, t)
     time.sleep(.4)
     assert s.score(naam, "toren") == t
     return b
@@ -36,6 +33,11 @@ def zet_etages(s, t, f, niveau=5):
     s.c(f"scoreboard players set #t{t} wt.etages {f}")
     s.c(f"function wt:t{t}/herbouw")
     time.sleep(.5)
+
+
+def niveaus(s, t):
+    """Alles wat er in een toren gekocht is."""
+    return s.score(f"#t{t}", "etages"), [[s.score(f"#t{t}.f{f}.m{m}", "lvl") or 0 for m in range(7)] for f in range(1, 9)]
 
 
 def inkomen(s, naam, tikken=72_000):
@@ -137,17 +139,22 @@ def bijwerken(s, oud):
     for x in b:
         x.weg()
     time.sleep(.5)
-    lees = lambda: ([(munten(s, n), munten(s, n, "t"), s.score(n, "toren")) for n in NAMEN[:3]],
-                    [s.score(f"#t{t}.f1.m{m}", "lvl") or 0 for t in (1, 2, 3) for m in range(7)], [s.score(f"#t{t}", "etages") for t in range(1, 9)])
-    voor = lees()
+    lees = lambda: [(munten(s, n), munten(s, n, "t")) for n in NAMEN[:3]]
+    eerste = lambda t: [s.score(f"#t{t}", "etages")] + [s.score(f"#t{t}.f1.m{m}", "lvl") or 0 for m in range(7)]
+    voor, torens_ = lees(), [eerste(t) for t in (1, 2, 3)]
     s.stop()
     s.pak()                                  # het nieuwe pack
     s.start()
-    time.sleep(7)
-    eis("na de update kloppen geld, niveaus en torens", lees() == voor, voor[0])
+    time.sleep(9)
+    eis("na de update klopt het geld, en zijn de torens vrij", lees() == voor and [s.score(f"#t{t}", "bezet") for t in (1, 2, 3)] == [0] * 3, voor[0])
     eis("versie is bijgewerkt", s.score("#versie", "sys") == eco.ALG["versie"])
-    b = Bot("Anna", s.poort)
+    for n, t in (("Casper", 1), ("Bram", 3)):
+        b = kies(s, n, t)
+        eis(f"{n} heeft alles weer, op een andere kleur", eerste(t) == torens_[NAMEN.index(n)], eerste(t))
+        b.weg()
     time.sleep(1)
+    b = kies(s, "Anna", 1)
+    eis("en Anna ook", eerste(1) == torens_[0], eerste(1))
     y = pak.vloer_y(2) + 1
     x, z = pos(1, 0, 0)
     s.c(f"tp Anna {x} {y} {z}")

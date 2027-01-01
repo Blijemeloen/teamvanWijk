@@ -72,7 +72,7 @@ def maak(p):
     for t in TORENS:
         tx, tz, r = plein.TORENS[t - 1]
         hoog = vloer_y(NF + 1) + 32 - plein.GROND + 4
-        p.zet(f"t{t}/naar_buiten", [f"tp @a[x={tx - 11},y={plein.GROND - 4},z={tz - 11},dx=22,dy={hoog},dz=22] {plek(t, 0, plein.GROND + 1, 20)} {(180 + 90 * r) % 360} -20"])
+        p.zet(f"t{t}/naar_buiten", [f"execute as @a[x={tx - 11},y={plein.GROND - 4},z={tz - 11},dx=22,dy={hoog},dz=22,gamemode=!spectator] unless score @s wt.baan matches 1.. run tp @s {plek(t, 0, plein.GROND + 1, 20)} {(180 + 90 * r) % 360} -20"])
         p.zet(f"t{t}/knal", [f"particle explosion_emitter {plek(t, 0, plein.GROND + 12, 0)} 6 6 6 0 6 force", f"particle end_rod {plek(t, 0, plein.GROND + 14, 0)} 8 9 8 .15 400 force",
                              f"particle totem_of_undying {plek(t, 0, plein.GROND + 20, 0)} 6 6 6 .6 300 force"]
               + [vuurwerk(plek(t, x, plein.GROND + 20, z), k) for x, z, k in ((-9, 9, 0), (9, 9, 1), (0, 12, 2))])

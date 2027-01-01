@@ -15,7 +15,7 @@ import proef                                 # zet ook het pad naar de generator
 import plein
 import poort as gp
 from proef import Bot, Server, eco, eis, munten, munten_f, naar, pak, pos, torens, zet_geld
-from proef_etages import E, kies, zet_etages
+from proef_etages import E, kies, niveaus, zet_etages
 
 LAATST = len(eco.ASC) - 1
 
@@ -161,6 +161,7 @@ def ascensie(s, t):
     eis("alle prijzen en waarden kloppen in alle vijf rondes", "[0, 1, 2, 3, 4]" in r and "fout" not in r, r[:300])
     # een admin geeft de toren vrij: de Ascensies blijven van de speler
     s.c(f"scoreboard players set #t{t} wt.asc {LAATST}")
+    gekocht, waarde = niveaus(s, t), munten_f(s, f"#t{t}.f1", "v")
     s.c(f"function wt:admin/geef_toren_vrij {{toren:{t}}}")
     time.sleep(.6)
     eis("vrijgegeven toren is weer een gewone toren", s.score(f"#t{t}", "asc") == 0 and telt(s, t, "obsidian") == 0 and telt(s, t, "deepslate_bricks") > 200 and s.score("Anna", "asc") == LAATST)
@@ -170,7 +171,7 @@ def ascensie(s, t):
     b.wacht_op(x, z)
     b.loop(pos(u, 0, 13))
     time.sleep(.5)
-    eis("in de nieuwe toren houdt de speler stijl en bonus", s.score(f"#t{u}", "asc") == LAATST and telt(s, u, "obsidian") > 100 and munten_f(s, f"#t{u}.f1", "v") == eco.waarde(E[0], [1, 0, 0, 0, 0, 0], LAATST))
+    eis("in de nieuwe toren houdt de speler stijl, bonus en alle machines", s.score(f"#t{u}", "asc") == LAATST and telt(s, u, "obsidian") > 100 and niveaus(s, u) == gekocht and munten_f(s, f"#t{u}.f1", "v") == waarde)
     b.weg(), gast.weg()
 
 
@@ -244,8 +245,7 @@ def poort(s):
     s.start()
     time.sleep(3)
     eis("na een herstart staan spaargeld, doel en tijd er nog", lees() == voor[0] and voor[1] - 400 < s.score("#dubbel", "sys") <= voor[1], (lees(), s.score("#dubbel", "sys")))
-    a = Bot("Anna", s.poort)
-    time.sleep(1)
+    a = kies(s, "Anna", 1)
     rest = s.score("#dubbel", "sys")
     s.c(f"tick sprint {rest + 40}")
     for _ in range(300):
@@ -277,20 +277,19 @@ def bijwerken(s, oud):
     zet_geld(s, "Anna", 3 * 10**15 + 7)
     b.weg()
     time.sleep(.5)
-    lees = lambda: (munten(s, "Anna"), munten(s, "Anna", "t"), s.score("Anna", "toren"), [s.score(f"#t1.f{f}.m{m}", "lvl") for f in range(1, 9) for m in range(6)], [s.score(f"#t{t}", "etages") for t in range(1, 9)])
-    voor = lees()
+    lees = lambda: (munten(s, "Anna"), munten(s, "Anna", "t"))
+    voor, toren = lees(), niveaus(s, 1)
     r = s.c("execute if entity @e[type=block_display,tag=]")
     los = int(r.split("Count: ")[1]) if "Count: " in r else 0
     s.stop()
     s.pak()
     s.start()
-    time.sleep(8)
+    time.sleep(9)
     eis("losse kisten uit deel 2 zijn opgeruimd", los > 0 and "passed" not in s.c("execute if entity @e[type=block_display,tag=]"), los)
-    eis("geld, niveaus en torens blijven", lees() == voor, voor[:3])
+    b = kies(s, "Anna", 1)
+    eis("geld, niveaus en etages blijven", lees()[0] >= voor[0] and lees()[1] >= voor[1] and niveaus(s, 1) == toren, voor)
     eis("de poort staat klaar", munten_f(s, "#poort_doel", "v") == eco.poortdoelen()[0] and "passed" in s.c("execute if block 3 64 9 light_weighted_pressure_plate"))
     eis("de Ascensie-knop staat klaar", "Vuur" in s.c("data get entity @e[tag=wt.k.1.8.6,limit=1] text"))
-    b = Bot("Anna", s.poort)
-    time.sleep(1)
     for _ in range(2):
         naar_knop(s, b, 1)
         ervan(b, 1)

@@ -26,16 +26,24 @@ def maak(p):
         p.zet(f"eind/deel{i}", ver.commandos(rel=False) + levend(i))
 
     p.zet("eind/laad", ["scoreboard players add #eind_deel wt.sys 0", "scoreboard players add #eind_af wt.sys 0", "scoreboard players add #leegte wt.sys 0", "scoreboard players add #eind wt.vh 0", "scoreboard players add #eind wt.vl 0",
-                        "scoreboard players add #eind_n wt.sys 0", "bossbar add wt:eind " + j({"text": T["machine"]}), "bossbar set wt:eind color pink", "bossbar set wt:eind style notched_10"]
-          + [f"scoreboard players add #t{t} wt.mee 0" for t in TORENS])
+                        "scoreboard players add #eind_n wt.sys 0", "execute unless score #eind_ronde wt.sys matches 0.. run function wt:eind/overzetten", "bossbar add wt:eind " + j({"text": T["machine"]}), "bossbar set wt:eind color pink", "bossbar set wt:eind style notched_10"]
+)
+    # tot en met versie 6 hoorde het meetellen bij een toren; nu bij een speler, want torens komen en gaan
+    p.zet("eind/overzetten", [f"{O} #eind_ronde wt.sys = #eind_deel wt.sys", "scoreboard players set #eind_bij wt.sys 0"]
+          + [f"execute if score #t{t} wt.bezet matches 1 if score #t{t} wt.asc matches 4.. if data storage wt:sys torens.t{t}.naam run function wt:eind/overzetten2 with storage wt:sys torens.t{t}" for t in TORENS]
+          + ["execute if data storage wt:sys eind_namen unless data storage wt:sys eind_lijst run function wt:eind/namen_oud"])
+    p.zet("eind/overzetten2", ["${0} $(naam) wt.mee = #t$(t) wt.mee".replace("{0}", O), f"$execute if score #t$(t) wt.mee >= #eind_ronde wt.sys run scoreboard players add #eind_bij wt.sys 1"])
     p.zet("eind/begin", ["execute if score #eind_deel wt.sys matches 1.. run return 0", "scoreboard players set #eind_deel wt.sys 1"]
-          + [f"execute if entity @a[scores={{wt.toren={t},wt.asc=4..}}] run scoreboard players set #t{t} wt.mee 1" for t in TORENS] + ["function wt:eind/doel", "function wt:eind/stand"])
+          + ["function wt:eind/tel", "function wt:eind/doel", "function wt:eind/stand"])
     # de prijs groeit mee: iedereen die erbij kan en sinds het vorige onderdeel nog online was, telt als bouwer
-    r = [f"{O} #k {TMP} = #eind_deel wt.sys", f"scoreboard players remove #k {TMP} 1", f"execute if score #k {TMP} matches ..0 run scoreboard players set #k {TMP} 1", "scoreboard players set #eind_n wt.sys 0"]
-    r += [f"execute if score #t{t} wt.bezet matches 1 if score #t{t} wt.asc matches 4.. if score #t{t} wt.mee >= #k {TMP} run scoreboard players add #eind_n wt.sys 1" for t in TORENS]
-    r += ["execute if score #eind_n wt.sys matches ..0 run scoreboard players set #eind_n wt.sys 1", "scoreboard players set #eind_doel wt.vl 0"]
+    r = ["execute if score #eind_n wt.sys matches ..0 run scoreboard players set #eind_n wt.sys 1", "execute if score #eind_n wt.sys matches 9.. run scoreboard players set #eind_n wt.sys 8", "scoreboard players set #eind_doel wt.vl 0"]
     r += [f"execute if score #eind_deel wt.sys matches {i} run scoreboard players set #eind_doel wt.vh {d['prijs'] // MLD}" for i, d in enumerate(DELEN, 1)]
     p.zet("eind/doel", r + [f"{O} #eind_doel wt.vh *= #eind_n wt.sys"])
+    # meetellen: wie erbij kan en online komt, telt een keer per ronde; een ronde duurt tot het onderdeel klaar is
+    p.zet("eind/meedoen", ["execute as @a[scores={wt.asc=4..}] unless score @s wt.mee = #eind_ronde wt.sys run function wt:eind/bij"])
+    p.zet("eind/bij", [f"{O} @s wt.mee = #eind_ronde wt.sys", "scoreboard players add #eind_bij wt.sys 1"])
+    p.zet("eind/ronde", ["scoreboard players add #eind_ronde wt.sys 1", "scoreboard players set #eind_bij wt.sys 0"])
+    p.zet("eind/tel", ["function wt:eind/ronde", "function wt:eind/meedoen", f"{O} #eind_n wt.sys = #eind_bij wt.sys"])      # alleen wie er nu is
 
     # geven
     spaarpot(p, "eind", "#eind", T["machine_gegeven"], (10, 2, 1), [
@@ -50,15 +58,14 @@ def maak(p):
               f"execute if score #eind_deel wt.sys matches {i} run title @a subtitle " + j({"text": T["machine_deel_klaar"].format(naam=d["naam"]), "color": "light_purple"}),
               f"execute if score #eind_deel wt.sys matches {i} run tellraw @a " + j({"text": T["machine_deel_klaar"].format(naam=d["naam"]) + f" ({i} van {len(DELEN)})", "color": "light_purple"})]
     p.zet("eind/vol", r + ["title @a times 10 50 20", "title @a title " + j({"text": T["machine"], "color": "gold"}), "scoreboard players set #eind wt.vh 0", "scoreboard players set #eind wt.vl 0",
-          "scoreboard players add #eind_deel wt.sys 1", "execute in wt:leegte run function wt:eind/knal",
+          "scoreboard players add #eind_deel wt.sys 1", "function wt:eind/meedoen", f"{O} #eind_n wt.sys = #eind_bij wt.sys", "function wt:eind/ronde", "execute in wt:leegte run function wt:eind/knal",
           "execute as @a at @s run playsound block.beacon.activate player @s ~ ~ ~ 1 .8", "execute as @a at @s run playsound ui.toast.challenge_complete player @s ~ ~ ~ .6 1",
           f"execute if score #eind_deel wt.sys matches {len(DELEN) + 1}.. run return run function wt:eind/af", "function wt:eind/doel", "function wt:eind/stand"])
     p.zet("eind/knal", [f"particle explosion_emitter 0.5 {LOOP + 10} 0.5 7 6 7 0 12 force", f"particle end_rod 0.5 {LOOP + 12} 0.5 9 9 9 .2 400 force",
           *[vuurwerk(f"{x + .5} {LOOP + 14} {z + .5}", i, 16 + 3 * i) for i, (x, z) in enumerate(((-17, 0), (17, 0), (0, 17), (0, -17)))]])
     # als een vriend stopt: reken de prijs opnieuw uit voor wie er nu is
     p.zet("admin/machine_herbereken", ["execute unless score #eind_deel wt.sys matches 1..10 run return run tellraw @s " + j({"text": "Er wordt nu niet aan de machine gebouwd.", "color": "red"})]
-          + [f"execute unless entity @a[scores={{wt.toren={t},wt.asc=4..}}] run scoreboard players set #t{t} wt.mee 0" for t in TORENS]
-          + ["function wt:eind/meedoen", "function wt:eind/doel", f"execute if score #eind wt.vh >= #eind_doel wt.vh run function wt:eind/vol", "function wt:eind/stand", "tellraw @s " + j({"text": "De prijs is opnieuw uitgerekend voor wie er nu online is.", "color": "green"})])
+          + ["function wt:eind/tel", "function wt:eind/doel", f"execute if score #eind wt.vh >= #eind_doel wt.vh run function wt:eind/vol", "function wt:eind/stand", "tellraw @s " + j({"text": "De prijs is opnieuw uitgerekend voor wie er nu online is.", "color": "green"})])
 
     # bord en balk
     balk(p, "eind", "#eind", "wt:eind")
@@ -87,7 +94,6 @@ def maak(p):
     slot(p)
 
     # elke tik
-    p.zet("eind/meedoen", [f"execute if entity @a[scores={{wt.toren={t},wt.asc=4..}}] run {O} #t{t} wt.mee = #eind_deel wt.sys" for t in TORENS])
     p.zet("eind/tik", ["execute if score #eind_deel wt.sys matches 1..10 if score #fase40 wt.sys matches 5 run function wt:eind/meedoen", "execute if score #eind_deel wt.sys matches 1.. if score #fase40 wt.sys matches 25 run function wt:eind/bord",
                        "execute if score #leegte wt.sys matches 1 unless score #eind_af wt.sys matches 1 if score #fase10 wt.sys matches 6 in wt:leegte run bossbar set wt:eind players @a[distance=0..,gamemode=!spectator]","execute if score #leegte wt.sys matches 0 if entity @a[scores={wt.asc=4..}] run function wt:leegte/open",
                        "execute if score #leegte wt.sys matches 1 if score #fase10 wt.sys matches 6 in wt:leegte if entity @a[distance=0..] run function wt:eind/sfeer",
@@ -124,13 +130,16 @@ def slot(p):
     from torens import tekstblok
     t = machinedelen.Tekening()
     t.plak(machinedelen.standbeeld(), 1, BEELD[0], plein.GROND + 1, BEELD[1])
-    namen = []
-    for n in TORENS:
-        namen += [{"storage": "wt:sys", "nbt": f"eind_namen.t{n}.regel", "interpret": True, "color": S["torens"][n - 1]["tekstkleur"], "bold": False}]
+    namen = [{"storage": "wt:sys", "nbt": "eind_lijst[].regel", "interpret": True, "separator": "\n", "color": "white", "bold": False}]
     p.zet("eind/beeld", ["execute unless score #eind_af wt.sys matches 1 run return 0", *t.commandos(rel=False), "kill @e[tag=wt.beeld]",
                          tekstblok(["wt.beeld"], j([{"text": T["standbeeld"] + "\n", "color": "gold", "bold": True}] + namen), f"{BEELD[0] - 2.6} {plein.GROND + 1.3} {BEELD[1] + .5}", kleur_int(0xA0101018), schaal=1.2, zicht=1.5, breed=220)])
-    p.zet("eind/namen", ["data remove storage wt:sys eind_namen"] + [f"execute if data storage wt:sys torens.t{n}.naam run function wt:eind/naam with storage wt:sys torens.t{n}" for n in TORENS])
-    p.zet("eind/naam", '$data modify storage wt:sys eind_namen.t$(t).regel set value "$(naam)\\n"')
+    # iedereen die ooit een toren had, ook wie er nu niet is
+    p.zet("eind/namen", [f"execute if data storage wt:sys torens.t{n}.naam run function wt:toren/inschrijven {{t:{n}}}" for n in TORENS] + ["data modify storage wt:sys eind_lijst set from storage wt:sys spelers"])
+    r = []
+    for n in TORENS:                         # een beeld van voor versie 7 houdt zijn namen
+        als = f"execute if data storage wt:sys eind_namen.t{n}.regel run data modify storage wt:sys eind_lijst"
+        r += [als + f' append value {{regel:{{text:"",color:"{S["torens"][n - 1]["tekstkleur"]}"}}}}', als + f"[-1].regel.text set string storage wt:sys eind_namen.t{n}.regel 0 -1"]
+    p.zet("eind/namen_oud", r)
     p.zet("eind/af", ["scoreboard players set #eind_af wt.sys 1", "function wt:eind/namen", "execute in minecraft:overworld run function wt:eind/beeld", "function wt:eind/stand",
                       f"scoreboard players set #eind_show wt.sys {SHOW}", "title @a times 20 120 40", "title @a subtitle " + j({"text": T["machine_af_onder"], "color": "white"}), "title @a title " + j({"text": T["machine_af"], "color": "gold"}),
                       "tellraw @a " + j({"text": T["machine_af_melding"], "color": "gold", "bold": True})])

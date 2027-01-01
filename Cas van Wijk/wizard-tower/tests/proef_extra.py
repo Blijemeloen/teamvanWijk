@@ -88,8 +88,8 @@ def dier(s):
     eis("ook in de Leegte", in_leegte(s, "Anna") and wacht(lambda: dicht() and tel(s, "wt.dw1") == 1, 4), tel(s, "wt.dw1"))
     a.weg()
     eis("weg als je uitlogt", wacht(lambda: tel(s, "wt.d1") == 0, 5), tel(s, "wt.d1"))
-    a = Bot("Anna", s.poort)
-    eis("en weer terug als je inlogt", wacht(lambda: tel(s, "wt.dw1") == 1 and dicht(), 5))
+    a = kies(s, "Anna", 1)
+    eis("en weer terug als je inlogt en een toren kiest", wacht(lambda: tel(s, "wt.dw1") == 1 and dicht(), 5))
     s.c("execute in minecraft:overworld run tp Anna 0.5 64 19.5")
     time.sleep(.5)
     s.c("scoreboard players set Anna wt.asc 1")
@@ -108,9 +108,10 @@ def dier(s):
     for o, w in (("toren", 6), ("mh", 5), ("ml", 6), ("asc", 2), ("dier", 3), ("dieren", 4), ("dtel", 1), ("dbonus", 1), ("b1", 777), ("titel", 2), ("ster", 9), ("gezien", 1), ("gen", s.score("#t6", "gen") or 0)):
         s.c(f"scoreboard players set Oudenaam wt.{o} {w}")
     s.c("scoreboard players set #t6 wt.bezet 1")
+    time.sleep(1)                            # de toren van Oudenaam, die er niet is, komt eerst vrij
     nieuw = Bot("Nieuwenaam", s.poort)
     time.sleep(1)
-    eis("andere spelersnaam: toren, dieren, tijden en titel verhuizen mee", [s.score("Nieuwenaam", o) for o in ("toren", "mh", "asc", "dier", "b1", "titel", "ster")] == [6, 5, 2, 3, 777, 2, 9])
+    eis("andere spelersnaam: geld, dieren, tijden en titel verhuizen mee", [s.score("Nieuwenaam", o) for o in ("toren", "mh", "asc", "dier", "b1", "titel", "ster", "e1")] == [0, 5, 2, 3, 777, 2, 9, 1], [s.score("Nieuwenaam", o) for o in ("toren", "mh", "asc", "dier", "b1", "titel", "ster", "e1")])
     a.weg(), nieuw.weg()
 
 
@@ -233,8 +234,7 @@ def bezem(s):
     a.weg()
     time.sleep(2.5)
     eis("uitloggen onderweg laat geen bezem achter", tel(s, "wt.bz") == 0, tel(s, "wt.bz"))
-    a = Bot("Anna", s.poort)
-    time.sleep(1)
+    a = kies(s, "Anna", 1)
     eis("en na inloggen sta je gewoon los", s.score("Anna", "baan") == 0 and "passed" not in s.c("execute as Anna on vehicle if entity @s") and tel(s, "wt.bz") == 0)
     # tegen een toren aan: stoppen, niet erdoorheen
     knop_op(s, a, 3)
@@ -300,12 +300,12 @@ def prestatie(s):
         time.sleep(.5)
     eis("alle vier de menu's gaan open", a.menus - voor == 4, a.menus - voor)
     a.weg()
-    time.sleep(.5)
-    eis("versiering blijft hangen als je weg bent", tel(s, "wt.v1") == n)
+    time.sleep(1)
+    eis("versiering verdwijnt mee als je weggaat", tel(s, "wt.v1") == 0)
     s.stop(), s.start()
     time.sleep(2)
-    a = Bot("Anna", s.poort)
-    time.sleep(1)
+    a = kies(s, "Anna", 1)
+    time.sleep(.5)
     eis("na een herstart is alles er nog", tel(s, "wt.v1") == n and heeft(s, "Anna", "leegte") and s.score("Anna", "titel") == 1)
     for k in (320, 321, 322, 200):
         a.typ(f"trigger wt.menu set {k}")

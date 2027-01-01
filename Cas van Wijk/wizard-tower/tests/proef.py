@@ -54,6 +54,14 @@ def eraf(b, t):
     b.loop(pos(t, 1.5, 0))
 
 
+def kiest(s, b, t):
+    """Laat een speler die al op de server is toren t kiezen."""
+    x, z = pos(t, 0, 16)
+    s.c(f"tp {b.naam} {x} 64 {z}")
+    b.wacht_op(x, z)
+    b.loop(pos(t, 0, 13))
+
+
 def getallen(s):
     print("Getallen")
     fout = []
@@ -90,10 +98,7 @@ def kiezen(s, bots):
     print("Toren kiezen (8 spelers, 4 draairichtingen)")
     eis("uitleg van hoogstens 4 regels", len(eco.S["teksten"]["welkom"]) <= 4 and bots[0].zag("Kies een vrije toren", 0))
     for t, b in enumerate(bots, 1):
-        x, z = pos(t, 0, 16)
-        s.c(f"tp {b.naam} {x} 64 {z}")
-        b.wacht_op(x, z)
-        b.loop(pos(t, 0, 13))
+        kiest(s, b, t)
     time.sleep(.5)
     eis("iedereen heeft zijn eigen toren", [s.score(b.naam, "toren") for b in bots] == list(range(1, 9)))
     for t, b in enumerate(bots, 1):
@@ -231,52 +236,54 @@ def uitloggen(s, bots):
     eis("uitloggen stopt de fabriek", munten(s, b.naam) == a)
     bots[3] = b = Bot(b.naam, s.poort)
     time.sleep(1)
-    eis("opnieuw inloggen: toren en geld terug", s.score(b.naam, "toren") == 4 and munten(s, b.naam) >= a)
-    time.sleep(6)
-    eis("fabriek loopt weer", munten(s, b.naam) > a)
+    eis("opnieuw inloggen: geld is er nog, en je mag een toren kiezen", s.score(b.naam, "toren") == 0 and munten(s, b.naam) == a and s.score("#t4", "bezet") == 0)
+    kiest(s, b, 4)
+    time.sleep(.4)
+    eis("toren terug", s.score(b.naam, "toren") == 4)
+    for _ in range(40):                      # de band begint leeg, dus het eerste kristal is even onderweg
+        if munten(s, b.naam) > a:
+            break
+        time.sleep(1)
+    eis("fabriek loopt weer", munten(s, b.naam) > a, f"{_} s")
+    lees = lambda: ([s.score(n, "toren") for n in NAMEN], [s.score(f"#t{t}.f1.m{m}", "lvl") for t in range(1, 9) for m in range(7)], s.score("#t1", "etages"))
+    geld = lambda: [(munten(s, n), munten(s, n, "t")) for n in NAMEN]
+    voor = lees()
     for b in bots:
         b.weg()
-    time.sleep(.5)
-    lees = lambda: ([(munten(s, n), munten(s, n, "t"), s.score(n, "toren")) for n in NAMEN],
-                    [s.score(f"#t{t}.f1.m{m}", "lvl") for t in range(1, 9) for m in range(7)], s.score("#t1", "etages"))
-    voor = lees()
+    time.sleep(1.5)
+    saldo = geld()
     s.stop()
     s.start()
     time.sleep(2)
-    eis("na een herstart klopt alles", lees() == voor)
+    eis("na een herstart heeft iedereen zijn munten nog, en zijn de torens vrij", geld() == saldo and lees()[0] == [0] * 8)
+    bots[:] = [Bot(n, s.poort) for n in NAMEN]
+    time.sleep(1)
+    for t, b in enumerate(bots, 1):
+        kiest(s, b, t)
+    time.sleep(.5)
+    eis("en na het kiezen klopt alles", lees() == voor)
     s.c("scoreboard players set #versie wt.sys 0")
     s.c("reload")
     time.sleep(6)
-    eis("na een update van het pack klopt alles", lees() == voor and s.score("#versie", "sys") == eco.ALG["versie"])
+    eis("na een update van het pack klopt alles", lees() == voor and all(munten(s, n) >= q[0] for n, q in zip(NAMEN, saldo)) and s.score("#versie", "sys") == eco.ALG["versie"])
     eis("borden en knoppen terug", all(NAMEN[t - 1] in s.c(f"data get entity @e[tag=wt.naambord.{t},limit=1] text") for t in range(1, 9))
         and all("passed" in s.c(f"execute if entity @e[type=text_display,tag=wt.k.1.1.{m}]") for m in range(2)))
-    bots[:] = [Bot(n, s.poort) for n in NAMEN]
 
 
 def vrijgeven(s, bots):
     print("Toren vrijgeven")
+    b = bots[7]
     s.c("tp Hanna 0.5 64 19.5")
-    bots[7].wacht_op(.5, 19.5)
-    bots[7].weg()
-    time.sleep(1.5)
+    b.wacht_op(.5, 19.5)
     geld = munten(s, "Hanna")
     s.c("function wt:admin/geef_toren_vrij {toren:8}")
     time.sleep(1)
-    bots[7] = b = Bot("Hanna", s.poort)
-    time.sleep(1)
-    eis("eigenaar die offline was heeft geen toren meer", s.score("Hanna", "toren") == 0 and munten(s, "Hanna") == geld, (geld, munten(s, "Hanna"), s.score("Hanna", "toren")))
-    x, z = pos(8, 0, 16)
-    s.c(f"tp Hanna {x} 64 {z}")
-    b.wacht_op(x, z)
-    b.loop(pos(8, 0, 13))
+    eis("de eigenaar heeft geen toren meer, wel haar munten", s.score("Hanna", "toren") == 0 and munten(s, "Hanna") >= geld, (geld, munten(s, "Hanna"), s.score("Hanna", "toren")))
+    s.c("function wt:admin/geef_toren_vrij {toren:8}")
+    eis("een lege toren nog eens vrijgeven doet geen kwaad", s.score("#t8", "bezet") == 0 and s.score("#t8", "etages") == 1)
+    kiest(s, b, 8)
     time.sleep(.5)
     eis("en mag opnieuw kiezen", s.score("Hanna", "toren") == 8)
-    s.c("data modify storage wt:sys torens.t7.uuid set from entity Hanna UUID")   # doet alsof Gijs nu Hanna heet
-    a = munten(s, "Gijs")
-    bots[6].weg()
-    s.c("scoreboard players reset Hanna")
-    time.sleep(1)
-    eis("nieuwe spelersnaam houdt toren en geld", s.score("Hanna", "toren") == 7 and munten(s, "Hanna") >= a)
 
 
 def snelheid(s, bots):

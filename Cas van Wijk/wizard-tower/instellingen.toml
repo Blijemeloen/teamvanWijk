@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 
 [algemeen]
-versie = 6                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
+versie = 7                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
 startmunten = 15              # zo komt de eerste aankoop binnen een minuut
 upgrade_procent = 25          # elk niveau telt zoveel % van de basiswaarde erbij
 regenboog_kans = 2            # procent kans op een regenboogproduct bij de laatste machine
@@ -1261,7 +1261,12 @@ kies_toren = "Stap op de knop om hem te kiezen"
 toren_van = "Toren van "
 gekozen = "Deze toren is nu van jou. Loop de trap af naar je kelder!"
 al_een_toren = "Je hebt al een toren."
-toren_kwijt = "Je toren is vrijgegeven. Je mag een nieuwe kiezen; je munten houd je."
+toren_kwijt = "Je toren is vrijgemaakt. Kies gerust een andere: alles wat je had komt mee."
+weer = "Welkom terug!"
+weer_onder = "Kies een vrije toren"
+weer_uitleg = "Kies een vrije toren, welke kleur je maar wilt. Alles wat je had komt mee."
+weer_thuis = "Deze toren is nu van jou, en alles wat je had staat er weer!"
+bezet_bewaard = "Alles wat je had is goed bewaard. Zodra er een toren vrijkomt, kun je verder."
 niet_van_jou = "Dit is niet jouw toren. Rondkijken mag wel!"
 tekort_voor = "Nog "
 tekort_na = " munten nodig"

@@ -6,7 +6,7 @@ Voor Minecraft Java **26.3**. De server draait op **Java 25**. Vrienden joinen m
 
 1. Zet de server uit en maak een kopie van de map `world`.
 2. Vervang alleen `world/datapacks/Wizard_Tower_datapack.zip` door de nieuwe. Upload **niet** de nieuwe wereld, want dan ben je alles kwijt.
-3. Start de server. Na ongeveer een halve minuut zijn de torens bijgewerkt en is de Toversteeg gebouwd. Geld, niveaus en torens blijven staan.
+3. Start de server. Na ongeveer een halve minuut zijn de torens bijgewerkt en is de Toversteeg gebouwd. Niemand raakt iets kwijt: geld, machines en etages blijven bewaard.
 
 Doe dit echt met uit- en aanzetten. Met alleen `/reload` kent Minecraft de nieuwe menu's nog niet.
 
@@ -17,6 +17,15 @@ Doe dit echt met uit- en aanzetten. Met alleen `/reload` kent Minecraft de nieuw
 3. Upload die map naar de hoofdmap van de server. Staat er al een map `world`, geef die dan eerst een andere naam.
 4. Zet in `server.properties`: `level-name=world`, `gamemode=adventure`, `difficulty=peaceful`, `spawn-protection=0`, `allow-flight=true` en `command-spam-threshold-seconds=60`. Dat laatste voorkomt dat je wordt gekickt als je heel snel achter elkaar iets kiest in het Toverboek.
 5. Start de server. Alles staat er al; je hoeft niets te installeren.
+
+## Weggaan en terugkomen
+
+Je toren hoort bij jou, niet bij een kleur.
+
+- **Ga je weg**, dan is je toren meteen helemaal weg: etages, machines, versiering, familiar en je regel op de ranglijst. De plek is weer vrij en een ander mag hem kiezen.
+- **Kom je terug**, dan kies je een vrije toren, welke kleur je maar wilt. Alles wat je had staat daar meteen weer.
+- Zijn alle acht de torens bezet, dan mag je rondkijken tot er een vrijkomt. Alles wat je had blijft bewaard.
+- Als je weg bent verdien je niets, net als voorheen.
 
 ## Nieuw: de Toversteeg
 
@@ -42,7 +51,7 @@ De voorbeeldtoren staat ver weg in de Leegte en is van niemand. Teksten, muziek 
 - **Toverboek:** druk op `G`, of stap op de knop bij de lessenaar op het plein. Hier kies je je familiar, titel en torenversiering.
 - **Familiars:** 30 huisdieren die je af en toe vindt. Eentje zweeft met je mee en geeft 1 tot 10% extra geld.
 - **Banen:** op de hoeken van het plein liggen twee parkours en twee bezemraces, elk met een eigen top 5.
-- **Meer dan 8 spelers:** wie geen toren heeft, mag rondkijken en de banen doen, en krijgt bericht zodra er een toren vrijkomt.
+- **Meer dan 8 spelers:** wie geen toren heeft, mag rondkijken en de banen doen, en krijgt bericht zodra er een toren vrijkomt. Dat gebeurt ook als iemand van de server gaat.
 
 ## Uit deel 3
 
@@ -73,7 +82,7 @@ Dit kan ook, in plaats van de kant-en-klare wereld:
 | Commando | Wat het doet |
 |---|---|
 | `/function wt:installeer` | Bouwt alles. Nog een keer uitvoeren mag: geld en niveaus blijven staan. |
-| `/function wt:admin/geef_toren_vrij {toren:1}` | Maakt een toren leeg en vrij. De eigenaar raakt de machines en etages van die toren kwijt, maar houdt munten, Ascensies, familiars, titels en versieringen en mag opnieuw kiezen. |
+| `/function wt:admin/geef_toren_vrij {toren:1}` | Maakt een toren leeg en vrij. De eigenaar raakt niets kwijt: na het kiezen van een andere toren staat daar alles weer. |
 | `/function wt:admin/geef_geld {speler:"Naam",miljard:0,munten:5000}` | Geeft geld, voor het testen. Telt niet mee voor de ranglijst. |
 | `/function wt:admin/sterren_nu` | Laat meteen sterren vallen. |
 | `/function wt:admin/ascensie {toren:1}` | Laat een toren meteen opnieuw beginnen, om de stijlen te bekijken. Let op: de eigenaar moet online zijn en raakt munten, machines en etages kwijt, net als bij een echte Ascensie. Dit kun je niet terugdraaien. |
@@ -94,6 +103,6 @@ De torens tellen met de klok mee: 1 paars, 2 blauw, 3 turquoise, 4 groen, 5 geel
 3. Draai `python3 generator/genereer.py` (Python 3.11 of nieuwer). Met `python3 generator/eco.py` zie je hoe lang elke etage en elke Ascensie duurt.
    Wil je alle prijzen opnieuw laten uitrekenen na een andere streeftijd? `python3 generator/afstellen.py` drukt ze af (eerst `pip install scipy`).
    Andere producten of plaatjes? `python3 generator/texturepack.py` maakt het texture pack opnieuw (eerst `pip install pillow numpy`).
-4. Vervang de zip in `world/datapacks/` en herstart de server. Geld, niveaus en torens blijven bewaard.
+4. Vervang de zip in `world/datapacks/` en herstart de server. Geld, machines en etages blijven bewaard.
 
 Maak voor elke update een kopie van de map `world`.

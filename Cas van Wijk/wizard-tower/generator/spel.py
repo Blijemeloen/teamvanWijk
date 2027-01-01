@@ -5,6 +5,7 @@ import random
 import ascensie
 import balspel
 import banen
+import bewaren
 import dieren
 import eindmachine
 import leegte
@@ -32,8 +33,8 @@ EXTRA = ["ster", "gaf", "bouw", "dier", "dbonus", "dieren", "dtel", "b1", "b2", 
 FILM = ["intro", "cam"]       # sinds versie 5: hoe ver iemand in de intro is, en welke camera erbij hoort
 # sinds versie 6: wat je in de Toversteeg kocht, zegels en raadsels, gevangen Glimmers, en tellers van spreuken
 TOVER = waren.SCORES + ["zegels", "raad", "glim", "sdier"]
-OBJ += EXTRA + FILM + TOVER + [q for q in spreuken.SCORES if q not in TOVER] + ["kamer"]
-SPELER = ["toren", "gen", "mh", "ml", "th", "tl", "gezien", "start", "asc"] + EXTRA + TOVER
+OBJ += EXTRA + FILM + TOVER + [q for q in spreuken.SCORES if q not in TOVER] + ["kamer"] + bewaren.VAKKEN
+SPELER = ["toren", "gen", "mh", "ml", "th", "tl", "gezien", "start", "asc", "etages", "mee"] + EXTRA + TOVER + bewaren.VAKKEN
 VOL = 2_000_000_000          # miljarden: hierboven past het niet meer in een scorebord
 STER = S["sterren"]
 SPAWN = "0 64 19"
@@ -61,6 +62,7 @@ def maak(p):
     kamers.maak(p)
     steeg.maak(p, [kamerontwerp.kamers()], ["kamer/inrichting"])
     balspel.maak(p)
+    bewaren.maak(p, SPELER)
 
 
 # wat er in versie 4 bij kwam op en rond het plein; ook voor bestaande werelden
@@ -131,7 +133,7 @@ def laden(p):
     r = [f"scoreboard objectives add wt.{o} dummy" for o in OBJ]
     r += ["scoreboard objectives add wt.menu trigger", "scoreboard objectives add wt.weg minecraft.custom:minecraft.leave_game", "scoreboard players enable @a wt.menu",
           "scoreboard objectives add wt.code trigger", "scoreboard players enable @a wt.code", "scoreboard objectives add wt.klik minecraft.used:minecraft.warped_fungus_on_a_stick"]
-    r += [f"scoreboard players set #{n} wt.sys {n}" for n in (2, 10, 100, 1000, 10**4, 10**6, 10**7, 10**9)]
+    r += [f"scoreboard players set #{n} wt.sys {n}" for n in (2, 6, 10, 100, 1000, 10**4, 10**6, 10**7, 10**9)]
     r += ["scoreboard objectives modify wt.top displayname " + j({"text": T["ranglijst"], "color": "gold", "bold": True}),
           "scoreboard objectives setdisplay sidebar wt.top"]
     for t in TORENS:
@@ -146,7 +148,7 @@ def laden(p):
           # de Leegte is een nieuwe wereld en bestaat pas na een herstart; tot die tijd proberen we het bij elke start opnieuw
           f"execute if data storage wt:sys {{klaar:1b}} if score #versie wt.sys matches {ALG['versie']} unless score #show_klaar wt.sys matches 1 run schedule function wt:leegte/maak 5s",
           f"execute if data storage wt:sys {{klaar:1b}} if score #versie wt.sys matches {ALG['versie']} unless score #steeg_klaar wt.sys matches 1 run schedule function wt:steeg/maak 7s",
-          f"scoreboard players set #versie wt.sys {ALG['versie']}"]
+          f"scoreboard players set #versie wt.sys {ALG['versie']}", f"scoreboard players set #rust wt.sys {bewaren.RUST}"]
     p.zet("laad_echt", r)
     # na een nieuwe versie: torens stuk voor stuk opnieuw opbouwen vanuit de bewaarde niveaus
     for t in TORENS:
@@ -158,6 +160,7 @@ def laden(p):
     r = ["scoreboard players add #tik wt.sys 1"]
     for n in (4, 5, 8, 10, 40, 1200):
         r += [f"{O} #fase{n} wt.sys = #tik wt.sys", f"scoreboard players set #k {TMP} {n}", f"{O} #fase{n} wt.sys %= #k {TMP}"]
+    r += bewaren.tik_regels()
     r += [f"execute as @a[scores={{wt.toren={t}}}] run function wt:t{t}/tik" for t in TORENS]
     r += ["execute as @a at @s run function wt:speler/tik",
           "execute if score #sterren wt.sys matches 1.. run function wt:ster/tik",
@@ -171,8 +174,8 @@ def laden(p):
 
 def spelers(p):
     p.zet("speler/tik", """
-        execute if score @s wt.weg matches 1.. run function wt:speler/terug
-        execute unless score @s wt.gezien matches 1.. run function wt:speler/nieuw
+        execute if score @s wt.weg matches 1.. run return run function wt:speler/terug
+        execute unless score @s wt.gezien matches 1.. run return run function wt:speler/nieuw
         execute if score @s wt.intro matches 1.. run return run function wt:intro/tik
         execute if score @s wt.menu matches 1.. run function wt:menu/doe
         execute if score @s wt.klik matches 1.. run function wt:spreuk/klik
@@ -191,7 +194,9 @@ def spelers(p):
         r += [f"execute if score @s wt.toren matches 1.. run return 0" if t == 1 else "",
               f"data modify storage wt:tmp u set from storage wt:sys torens.t{t}.uuid",
               f"execute if data storage wt:sys torens.t{t}.uuid store success score #k {TMP} run data modify storage wt:tmp u set from entity @s UUID",
+              f"execute if data storage wt:sys torens.t{t}.uuid if score #k {TMP} matches 0 store success score #k {TMP} run function wt:speler/is_zelf with storage wt:sys torens.t{t}",
               f"execute if data storage wt:sys torens.t{t}.uuid if score #k {TMP} matches 0 run return run function wt:speler/hernoemd with storage wt:sys torens.t{t}"]
+    r += bewaren.nieuw_regels()
     r += ["gamemode adventure @s", f"tp @s {SPAWN.replace('0 64 19', '0.5 64 19.5')} 180 0"]
     p.zet("speler/nieuw", r + ["execute if score #intro_uit wt.sys matches 1 run return run function wt:speler/welkom", "function wt:intro/begin"])
     r = ["function wt:speler/vol", f"execute if score #k {TMP} matches {len(TORENS)} run return run function wt:bezoeker/welkom"]
@@ -199,9 +204,6 @@ def spelers(p):
     r += ["title @s times 10 60 20", "title @s subtitle " + j({"text": "Kies een toren", "color": "white"}),
           "title @s title " + j({"text": T["titel"], "color": "gold"}), "playsound block.amethyst_block.resonate player @s ~ ~ ~ 1 1"]
     p.zet("speler/welkom", r)
-    p.zet("speler/hernoemd", [f"${O} @s wt.{o} = $(naam) wt.{o}" for o in SPELER]
-          + ["$scoreboard players reset $(naam)", "$team leave $(naam)", "$team join wt.t$(t) @s", "$function wt:toren/onthoud {t:$(t)}", "$function wt:t$(t)/herbouw", "function wt:speler/titel"])
-    p.zet("speler/toren_kwijt", ["scoreboard players set @s wt.toren 0", "team leave @s",  zeg("@s", T["toren_kwijt"], "yellow")])
     p.zet("speler/verdien", [
         "execute if score #dubbel wt.sys matches 1.. run function wt:speler/verdien2", "execute if score @s wt.dbonus matches 1.. run function wt:speler/verdien3",
         f"{O} @s wt.mh += #ih {TMP}", f"{O} @s wt.ml += #il {TMP}", f"{O} @s wt.th += #ih {TMP}", f"{O} @s wt.tl += #il {TMP}",
@@ -211,7 +213,7 @@ def spelers(p):
         p.zet(f"speler/over_{a}", [f"scoreboard players remove @s wt.{a}l 1000000000", f"scoreboard players add @s wt.{a}h 1"])
     p.zet("getal/over", [f"scoreboard players remove #il {TMP} 1000000000", f"scoreboard players add #ih {TMP} 1"])
     # ranglijst: een oplopend getal om op te sorteren, met de echte waarde als tekst. Elke toren heeft zijn eigen regel
-    # (wt-toren-1 t/m 8), zodat de titel voor je naam de lijst niet breed maakt en ook wie offline is blijft staan
+    # (wt-toren-1 t/m 8), zodat de titel voor je naam de lijst niet breed maakt
     p.zet("toren/rang", f"""
         $execute unless score $(naam) wt.th matches 0.. run return 0
         ${O} #rh {TMP} = $(naam) wt.th
@@ -249,13 +251,15 @@ def kopen(p):
         {"$" + O} #t$(t) wt.asc = @s wt.asc
         $team join wt.t$(t) @s
         $function wt:t$(t)/leegmaken
+        $execute if score @s wt.e1 matches 1.. run function wt:t$(t)/pak_uit
         $function wt:toren/onthoud {{t:$(t)}}
         $function wt:t$(t)/herbouw
         function wt:speler/versier
         function wt:speler/titel
         execute unless score @s wt.start matches 1.. run scoreboard players add @s wt.ml {ALG['startmunten']}
         scoreboard players set @s wt.start 1
-        {zeg("@s", T["gekozen"], "green")}
+        execute unless score @s wt.e1 matches 1.. run {zeg("@s", T["gekozen"], "green")}
+        execute if score @s wt.e1 matches 1.. run {zeg("@s", T["weer_thuis"], "green")}
         playsound ui.toast.challenge_complete player @s ~ ~ ~ .8 1
         particle end_rod ~ ~2 ~ 1.5 2 1.5 .08 120 force
         function wt:bezoeker/laatste
@@ -266,7 +270,7 @@ def kopen(p):
         "tag @s add wt.kiest", "summon text_display 0 64 0 {Tags:[\"wt.naam\"]}",
         'data modify entity @e[type=text_display,tag=wt.naam,limit=1] text set value {"selector":"@a[tag=wt.kiest,limit=1]"}',
         "$data modify storage wt:sys torens.t$(t).naam set from entity @e[type=text_display,tag=wt.naam,limit=1] text.insertion",
-        "kill @e[type=text_display,tag=wt.naam]", "tag @s remove wt.kiest"])
+        "kill @e[type=text_display,tag=wt.naam]", "tag @s remove wt.kiest", "$function wt:toren/inschrijven {t:$(t)}"])
     p.zet("toren/naambord", ["$data modify storage wt:const t$(t).naam set value \"$(naam)\"", "$function wt:toren/naambord2 with storage wt:const t$(t)", "$function wt:toren/rang_naam with storage wt:const t$(t)"])
     p.zet("toren/naambord2", "$" + tekstblok(["wt.t$(t)", "wt.naambord.$(t)"], '[{"text":"' + T["toren_van"] + '","color":"white","bold":true},{"text":"$(naam)","color":"$(kleur)"}]',
                                              "$(pos)", kleur_int(0xC0101018), rot="$(yaw)", schaal=2.2, zicht=2, breed=170))
@@ -359,9 +363,7 @@ def sterren(p):
 def beheer(p):
     kiezer = "$execute unless data storage wt:const t$(toren) run return run " + zeg("@s", "Kies een toren van 1 tot en met 8.", "red")
     p.zet("admin/geef_toren_vrij", [
-        kiezer, "$scoreboard players add #t$(toren) wt.gen 1", "$scoreboard players set #t$(toren) wt.bezet 0", "$scoreboard players set #t$(toren) wt.asc 0",
-        *[f"$scoreboard players set #t$(toren) wt.{o} 0" for o in ("mee", "vlag", "licht", "deel")], '$team modify wt.t$(toren) prefix ""',
-        "$data remove storage wt:sys torens.t$(toren)", "$scoreboard players reset wt-toren-$(toren) wt.top", "$function wt:t$(toren)/leegmaken", "$function wt:t$(toren)/herbouw", "$function wt:bezoeker/vrij$(toren)",
+        kiezer, "$execute if data storage wt:sys torens.t$(toren).naam run function wt:toren/vertrek with storage wt:sys torens.t$(toren)", "$execute if score #t$(toren) wt.bezet matches 1 run function wt:toren/vrij {t:$(toren)}",
         "$tellraw @s " + j({"text": "Toren $(toren) is weer vrij.", "color": "green"})])
     p.zet("admin/geef_geld", [
         "$execute unless score $(speler) wt.gezien matches 1.. run return run " + zeg("@s", "Die speler is hier nog nooit geweest.", "red"),

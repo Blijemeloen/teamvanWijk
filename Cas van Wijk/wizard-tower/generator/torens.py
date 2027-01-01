@@ -190,6 +190,8 @@ def per_toren(p, t):
     p.zet(f"t{t}/herbouw", [f"function wt:t{t}/versier"] + regels)   # eerst: bij een vrije toren stopt herbouw halverwege
     p.zet(f"t{t}/vrij_bord", [
         f"setblock {blok(t, kx, plein.GROND + 1, kz)} light_weighted_pressure_plate",
+        # wie hier toevallig al staat kiest hem niet vanzelf: eerst van de knop af stappen
+        f"execute as @a[{punt(t, kx, kz, plein.GROND + 1)}] run scoreboard players set @s wt.op 1",
         tekstblok([f"wt.t{t}"], j([{"text": T["vrije_toren"], "color": kl["tekstkleur"], "bold": True},
                                    {"text": "\n" + T["kies_toren"], "color": "white", "bold": False}]), bord, DONKER, zicht=.8)])
     boven = lucht(tx - 12, vloer_y(2), tz - 12, tx + 12, vloer_y(NF + 1) + toren.DAK_HOOG + 3, tz + 12, rel=False)

@@ -44,7 +44,7 @@ def maak(p):
     assert {q["id"] for q in P} == set(eis) and set(OUDER) == set(eis) - {"leerling"}
     assert all(q.get("beloning") in (None, *V) for q in P) and {q.get("beloning") for q in P} >= set(V)
     heeft = lambda q: f"entity @s[advancements={{wt:p/{q['id']}=true}}]"
-    r = [f"scoreboard players set #e {TMP} 0"] + [f"execute if score @s wt.toren matches {t} run {O} #e {TMP} = #t{t} wt.etages" for t in TORENS] + [f"execute if score @s wt.asc matches 1.. run scoreboard players set #e {TMP} 8"]
+    r = ["scoreboard players add @s wt.etages 0", f"{O} #e {TMP} = @s wt.etages"] + [f"execute if score @s wt.toren matches {t} run {O} #e {TMP} = #t{t} wt.etages" for t in TORENS] + [f"execute if score @s wt.asc matches 1.. run scoreboard players set #e {TMP} 8"]
     for i, q in enumerate(P, 1):
         groot = q["id"] in GROOT
         d = {"icon": {"id": f"minecraft:{q['icoon']}"}, "title": {"text": q["naam"]}, "description": {"text": uitleg(q)}, "announce_to_chat": False, "show_toast": True, "frame": "challenge" if groot else "task"}
@@ -134,5 +134,5 @@ def bezoekers(p):
                                     "execute as @a unless score @s wt.toren matches 1.. at @s run playsound entity.player.levelup player @s ~ ~ ~ .7 1.2"])
     # terug op de server
     p.zet("speler/terug", ["scoreboard players set @s wt.weg 0", "execute unless score @s wt.gezien matches 1.. run return 0", "scoreboard players enable @s wt.menu", "scoreboard players enable @s wt.code", "function wt:waar/begin", "execute if score @s wt.intro matches 1.. run return run function wt:intro/terug", "execute if score @s wt.baan matches 1.. run function wt:baan/weg",
-                           "function wt:speler/vol", f"execute unless score @s wt.toren matches 1.. if score #k {TMP} matches {len(TORENS)} run function wt:bezoeker/welkom", "function wt:speler/titel",
+                           "execute unless score @s wt.toren matches 1.. run function wt:speler/weer", "function wt:speler/titel",
                            "execute if entity @s[tag=!wt.steegtip] unless score @s wt.stok matches 1.. run tellraw @s " + j({"text": T["steeg_nieuw"], "color": "gold"}), "tag @s add wt.steegtip"])

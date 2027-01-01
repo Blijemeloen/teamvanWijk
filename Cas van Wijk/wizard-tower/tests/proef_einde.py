@@ -15,7 +15,7 @@ import leegte as lg
 import machinedelen
 import versiering
 from proef import NAMEN, Bot, Server, eco, eis, munten, munten_f, pos, zet_geld
-from proef_etages import kies, zet_etages
+from proef_etages import kies, niveaus, zet_etages
 
 LOOP = em.LOOP
 
@@ -140,11 +140,15 @@ def machine(s):
     s.stop(), s.start()
     time.sleep(2)
     eis("na een herstart staat alles er nog", lees() == voor and staat(s, 1) == 1, (lees(), voor))
-    a, c = Bot("Anna", s.poort), Bot("Casper", s.poort)
+    a = Bot("Anna", s.poort)
     time.sleep(1)
-    eis("wie in de Leegte uitlogde, staat daar weer", in_leegte(s, "Anna"))
+    eis("wie in de Leegte uitlogde, staat weer op het plein", not in_leegte(s, "Anna"))
+    a.weg()
+    a, c = kies(s, "Anna", 4), kies(s, "Casper", 3)
+    eis("ook op een andere kleur mag Anna meteen weer naar de Leegte", s.score("#t4", "asc") == 4)
+    poort_in(s, a)
     for deel in range(2, 11):
-        geen_fabriek(s, 1, 3)
+        geen_fabriek(s, 3, 4)
         zet_geld(s, "Anna", 19 * 10**17)
         geef(s, a, 4)
         ok = wacht(lambda: s.score("#eind_deel", "sys") == deel + 1, 2)
@@ -155,15 +159,15 @@ def machine(s):
     time.sleep(2.2)
     eis("iedereen die er is krijgt de titel", all(heeft(s, n, "eind") and s.score(n, "titel") == 25 for n in ("Anna", "Casper")) and heeft(s, "Anna", "bouwer") and not heeft(s, "Casper", "bouwer"))
     r = s.c("data get entity @e[tag=wt.beeld,limit=1] text")
-    nm = s.c("data get storage wt:sys eind_namen")
-    eis("standbeeld met alle namen op het plein", all(n in nm for n in ("Anna", "Bram", "Casper")) and "Hoeders" in r and "passed" in s.c(f"execute if block {em.BEELD[0]} 65 {em.BEELD[1]} deepslate_tiles"), nm[-90:])
+    nm = s.c("data get storage wt:sys eind_lijst")
+    eis("standbeeld met alle namen op het plein", all(n in nm for n in ("Anna", "Bram", "Casper")) and all(n in r for n in ("Anna", "Bram", "Casper")) and "Hoeders" in r and "passed" in s.c(f"execute if block {em.BEELD[0]} 65 {em.BEELD[1]} deepslate_tiles"), nm[-90:])
     daan, b = Bot("Daan", s.poort), Bot("Bram", s.poort)
     time.sleep(2.6)
     eis("wie er niet was krijgt de titel bij het inloggen", heeft(s, "Daan", "eind") and heeft(s, "Bram", "eind"))
     poort_in(s, c), poort_in(s, daan)
     eis("nu mag iedereen in de Leegte kijken", in_leegte(s, "Casper") and in_leegte(s, "Daan"))
     eis("er zijn geen knoppen meer", "passed" not in s.c(f"execute in wt:leegte if block 0 {LOOP} 20 light_weighted_pressure_plate"))
-    s.c("scoreboard players set #t1.f1 wt.timer 1")
+    s.c("scoreboard players set #t4.f1 wt.timer 1")
     zet_geld(s, "Anna", 100)
     time.sleep(6)
     eis("daarna gaat de fabriek gewoon door", munten(s, "Anna") > 100, munten(s, "Anna"))
@@ -264,20 +268,20 @@ def bijwerken(s, oud):
     s.c("function wt:poort/vol")
     b.weg()
     time.sleep(.5)
-    lees = lambda: (munten(s, "Anna"), munten(s, "Anna", "t"), s.score("Anna", "toren"), s.score("Anna", "asc"), [s.score(f"#t1.f{f}.m{m}", "lvl") for f in range(1, 9) for m in range(6)],
-                    [s.score(f"#t{t}", "etages") for t in range(1, 9)], s.score("#poort_vol", "sys"))
-    voor = lees()
+    lees = lambda: (munten(s, "Anna"), munten(s, "Anna", "t"), s.score("Anna", "asc"), s.score("#poort_vol", "sys"))
+    voor, toren = lees(), niveaus(s, 1)
     s.pak()
     s.c("reload")                            # zonder herstart bestaat de Leegte nog niet
     time.sleep(9)
     eis("alleen herladen: alles blijft, de rest van deel 4 staat er al", lees() == voor and "passed" in s.c("execute if block 33 64 33 light_weighted_pressure_plate") and s.score("#leegte_klaar", "sys") in (None, 0))
     s.stop(), s.start()
     eis("na een herstart bouwt de Leegte zichzelf", wacht(lambda: s.score("#leegte_klaar", "sys") == 1, 40) and "passed" in s.c("execute in wt:leegte if block 0 80 20 gold_block"))
-    eis("geld, niveaus, Ascensies en torens blijven", lees() == voor, voor[:4])
+    eis("geld en Ascensies blijven", lees() == voor, voor)
     bomen = sum("passed" in s.c(f"execute if block {x} 64 {z} spruce_log") for x, z, _ in __import__("plein").bos(True))
     eis("geen bomen meer op de banen", bomen == 0, bomen)
-    b = Bot("Anna", s.poort)
-    time.sleep(3.2)
+    b = kies(s, "Anna", 7)
+    eis("de hele toren is er weer, op een andere kleur", niveaus(s, 7) == toren and s.score("#t7", "asc") == 4)
+    time.sleep(2.5)
     eis("wie al vier keer was begonnen, opent de doorgang", s.score("#leegte", "sys") == 1 and s.score("#eind_deel", "sys") == 1)
     eis("prestaties tellen met terugwerkende kracht", all(heeft(s, "Anna", q) for q in ("leerling", "gezel", "meester", "vuur", "ijs", "natuur", "leegte", "miljard")) and not heeft(s, "Anna", "pad1"))
     poort_in(s, b)
@@ -344,6 +348,8 @@ def main():
 def proef_log(s, alles=True):
     """Alleen herladen na een update kan nieuwe menu's niet inlezen; daar telt dus het log vanaf de herstart."""
     log = (s.map / "uit.log").read_text("utf-8", "replace") if alles else s.log()
+    # een chatbericht voor een proefspeler die zelf net de verbinding verbrak: van Minecraft, niet van het pack
+    log = re.sub(r"io\.netty\.channel\.StacklessClosedChannelException\n(\s+at .*\n)*Caused by: .*NativeIoException: .*Broken pipe", "", log)
     slecht = [r for r in log.splitlines() if re.search(r"Failed to load|Serialization|Couldn't|ERROR|Exception", r) and not re.search("uthlib|ertificat|ervices|ssl", r)]
     eis("geen fouten in het serverlog", not slecht, slecht[:3])
 
