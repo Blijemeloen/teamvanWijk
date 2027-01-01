@@ -2,16 +2,19 @@
 import math
 import random
 
-import eco
+import ascensie
 import plein
+import poort
+import torenstijl
 from bouwen import lucht
-from eco import ALG, ETAGES, MLD, S
-from pak import KLAAR, NF, T, TMP, TORENS, j, kleur_int, num, plek, vloer_y
+from eco import ALG, MLD, S
+from pak import KLAAR, T, TMP, TORENS, j, kleur_int, num, plek, vloer_y
 from torens import O, tekstblok
 
 OBJ = ["sys", "tmp", "lvl", "knop", "groen", "ph", "pl", "timer", "per", "zicht", "vh", "vl", "rh", "rl", "etages", "bezet", "gen",
-       "toren", "mh", "ml", "th", "tl", "op", "gezien", "meld", "start", "p", "f", "leeft", "rang"]
-SPELER = ["toren", "gen", "mh", "ml", "th", "tl", "gezien", "start", "rang"]
+       "toren", "mh", "ml", "th", "tl", "op", "gezien", "meld", "start", "p", "f", "leeft", "rang", "asc", "zeker"]
+SPELER = ["toren", "gen", "mh", "ml", "th", "tl", "gezien", "start", "rang", "asc"]
+VOL = 2_000_000_000          # miljarden: hierboven past het niet meer in een scorebord
 STER = S["sterren"]
 SPAWN = "0 64 19"
 
@@ -23,6 +26,9 @@ def maak(p):
     kopen(p)
     sterren(p)
     beheer(p)
+    ascensie.maak(p)
+    poort.maak(p)
+    torenstijl.maak(p)
 
 
 def zeg(wie, tekst, kleur="white"):
@@ -75,10 +81,9 @@ def installeren(p):
     p.zet("installeer", [zeg("@a", "De torens worden gebouwd. Dit duurt ongeveer een halve minuut...", "light_purple"), "function wt:inst/s0"])
     p.zet("bouw/borden", [
         "kill @e[tag=wt.bord]",
-        tekstblok(["wt.bord"], j([{"text": T["poort"], "color": "light_purple", "bold": True}, {"text": "\n" + T["poort_onder"], "color": "gray", "bold": False}]),
-                  "0.5 69.5 0.5", kleur_int(0x80101018), schaal=1.6, zicht=1),
+        "function wt:poort/bouw",
         # geopende poort: zwevende titel bij het startpunt
-        tekstblok(["wt.bord"], j([{"text": "✦ " + T["titel"] + " ✦", "color": "gold", "bold": True}]), "0.5 83 0.5", 0, schaal=4, zicht=2, breed=400)])
+        tekstblok(["wt.bord"], j([{"text": "✦ " + T["titel"] + " ✦", "color": "gold", "bold": True}]), "0.5 86 0.5", 0, schaal=4, zicht=2, breed=400)])
 
 
 def laden(p):
@@ -87,25 +92,21 @@ def laden(p):
     r += [f"scoreboard players set #{n} wt.sys {n}" for n in (10, 100, 1000, 10**4, 10**6, 10**7, 10**9)]
     r += ["scoreboard objectives modify wt.rang displayname " + j({"text": T["ranglijst"], "color": "gold", "bold": True}),
           "scoreboard objectives setdisplay sidebar wt.rang"]
-    for f in KLAAR:
-        for m, ma in enumerate(ETAGES[f - 1]["machines"]):
-            for n in range(0 if m else 1, 5):
-                r += prijsregels(f"#f{f}.m{m}.n{n}", eco.prijs(ma, n))
-        if f < NF:
-            r += prijsregels(f"#f{f}.m6.n0", ETAGES[f]["prijs"])
     for t in TORENS:
         k = S["torens"][t - 1]
         r += [f"team add wt.t{t}", f"team modify wt.t{t} color {k['tekstkleur']}", f"team modify wt.t{t} collisionRule never",
-              f"team modify wt.t{t} friendlyFire false", f"scoreboard players add #t{t} wt.gen 0",
+              f"team modify wt.t{t} friendlyFire false", f"scoreboard players add #t{t} wt.gen 0", f"scoreboard players add #t{t} wt.asc 0",
               f'data modify storage wt:const t{t} set value {{t:{t},pos:"{plek(t, 0, plein.GROND + 5.15, 11.6)}",yaw:{90 * plein.TORENS[t - 1][2]},kleur:"{k["tekstkleur"]}"}}']
-    r += ["difficulty peaceful", "gamemode adventure @a[gamemode=survival]", "scoreboard players add #sterren wt.sys 0",
+    r += ["function wt:poort/laad", "difficulty peaceful", "gamemode adventure @a[gamemode=survival]", "scoreboard players add #sterren wt.sys 0",
           f"execute unless score #ster_tijd wt.sys matches 0.. run scoreboard players set #ster_tijd wt.sys {STER['elke_seconden'] * 20}",
           f"execute if data storage wt:sys {{klaar:1b}} unless score #versie wt.sys matches {ALG['versie']} run schedule function wt:bijwerken1 2s",
           f"scoreboard players set #versie wt.sys {ALG['versie']}"]
     p.zet("laad_echt", r)
     # na een nieuwe versie: torens stuk voor stuk opnieuw opbouwen vanuit de bewaarde niveaus
     for t in TORENS:
-        p.zet(f"bijwerken{t}", [f"function wt:t{t}/herbouw"] + ([f"schedule function wt:bijwerken{t + 1} 5t"] if t < 8 else ["function wt:bouw/borden"]))
+        # in versie 1 en 2 bleven er losse kisten zonder label achter
+        oud = [f'execute as @e[type=block_display,{w}] if data entity @s block_state{{id:"minecraft:chest"}} run kill @s' for w in ("tag=", "tag=wt.nieuw")] if t == 1 else []
+        p.zet(f"bijwerken{t}", oud + [f"function wt:t{t}/herbouw"] + ([f"schedule function wt:bijwerken{t + 1} 5t"] if t < 8 else ["function wt:bouw/borden"]))
 
     p.zet("tik", "execute if data storage wt:sys {klaar:1b} run function wt:tik_echt")
     r = ["scoreboard players add #tik wt.sys 1"]
@@ -115,15 +116,9 @@ def laden(p):
     r += ["execute as @a at @s run function wt:speler/tik",
           "execute if score #sterren wt.sys matches 1.. run function wt:ster/tik",
           "scoreboard players remove #ster_tijd wt.sys 1", "execute if score #ster_tijd wt.sys matches ..0 run function wt:ster/start",
-          "execute if score #fase4 wt.sys matches 0 run function wt:poort_sfeer",
+          "function wt:poort/tik", "execute if score #fase4 wt.sys matches 0 run function wt:poort/sfeer",
           "execute if score #fase40 wt.sys matches 7 as @a[scores={wt.toren=1..}] run function wt:speler/rang"]
     p.zet("tik_echt", r)
-    p.zet("poort_sfeer", ["particle portal 0.5 71 0.5 3.5 3.5 .2 .6 14 force", "particle witch 0.5 72 0.5 4.5 4.5 .6 0 2 normal",
-                          "particle reverse_portal 0.5 72 0.5 3 3 .1 .02 3 normal"])
-
-
-def prijsregels(naam, bedrag):
-    return [f"scoreboard players set {naam} wt.ph {bedrag // MLD}", f"scoreboard players set {naam} wt.pl {bedrag % MLD}"]
 
 
 def spelers(p):
@@ -134,7 +129,7 @@ def spelers(p):
     """)
     from pak import doos
     p.zet("speler/op_knop", ["execute if score @s wt.op matches 1 run return 0", "scoreboard players set @s wt.op 1"]
-          + [f"execute if entity @s[{doos(t, 14, vloer_y(1), 200)}] run return run function wt:t{t}/stap" for t in TORENS])
+          + poort.knop_regels() + [f"execute if entity @s[{doos(t, 14, vloer_y(1), 200)}] run return run function wt:t{t}/stap" for t in TORENS])
     r = ["execute unless data storage wt:sys {klaar:1b} run return 0", "scoreboard players set @s wt.gezien 1", "scoreboard players add @s wt.mh 0",
          "scoreboard players add @s wt.ml 0", "scoreboard players add @s wt.th 0", "scoreboard players add @s wt.tl 0", "scoreboard players add @s wt.op 0"]
     for t in TORENS:      # zelfde speler met een nieuwe naam krijgt zijn toren terug
@@ -151,7 +146,9 @@ def spelers(p):
           + ["$scoreboard players reset $(naam)", "$team leave $(naam)", "$team join wt.t$(t) @s", "$function wt:toren/onthoud {t:$(t)}", "$function wt:t$(t)/herbouw"])
     p.zet("speler/toren_kwijt", ["scoreboard players set @s wt.toren 0", "team leave @s", zeg("@s", T["toren_kwijt"], "yellow")])
     p.zet("speler/verdien", [
+        "execute if score #dubbel wt.sys matches 1.. run function wt:speler/verdien2",
         f"{O} @s wt.mh += #ih {TMP}", f"{O} @s wt.ml += #il {TMP}", f"{O} @s wt.th += #ih {TMP}", f"{O} @s wt.tl += #il {TMP}",
+        f"execute if score @s wt.mh matches {VOL}.. run scoreboard players set @s wt.mh {VOL}", f"execute if score @s wt.th matches {VOL}.. run scoreboard players set @s wt.th {VOL}",
         "execute if score @s wt.ml matches 1000000000.. run function wt:speler/over_m", "execute if score @s wt.tl matches 1000000000.. run function wt:speler/over_t"])
     for a in "mt":
         p.zet(f"speler/over_{a}", [f"scoreboard players remove @s wt.{a}l 1000000000", f"scoreboard players add @s wt.{a}h 1"])
@@ -185,6 +182,7 @@ def kopen(p):
         $scoreboard players set #t$(t) wt.bezet 1
         $scoreboard players set @s wt.toren $(t)
         {"$" + O} @s wt.gen = #t$(t) wt.gen
+        {"$" + O} #t$(t) wt.asc = @s wt.asc
         $team join wt.t$(t) @s
         $function wt:t$(t)/leegmaken
         $function wt:toren/onthoud {{t:$(t)}}
@@ -293,7 +291,7 @@ def sterren(p):
 def beheer(p):
     kiezer = "$execute unless data storage wt:const t$(toren) run return run " + zeg("@s", "Kies een toren van 1 tot en met 8.", "red")
     p.zet("admin/geef_toren_vrij", [
-        kiezer, "$scoreboard players add #t$(toren) wt.gen 1", "$scoreboard players set #t$(toren) wt.bezet 0",
+        kiezer, "$scoreboard players add #t$(toren) wt.gen 1", "$scoreboard players set #t$(toren) wt.bezet 0", "$scoreboard players set #t$(toren) wt.asc 0",
         "$data remove storage wt:sys torens.t$(toren)", "$function wt:t$(toren)/leegmaken", "$function wt:t$(toren)/herbouw",
         "$tellraw @s " + j({"text": "Toren $(toren) is weer vrij.", "color": "green"})])
     p.zet("admin/geef_geld", [

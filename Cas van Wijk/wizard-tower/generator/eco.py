@@ -7,6 +7,7 @@ MAP = pathlib.Path(__file__).resolve().parent.parent
 S = tomllib.loads((MAP / "instellingen.toml").read_text("utf-8"))
 ALG = S["algemeen"]
 ETAGES = S["etages"]
+ASC = [{"naam": "", "bonus": 1, "prijs_keer": 1}] + S["ascensie"]      # 0 = nog nooit opnieuw begonnen
 MLD = 10**9
 
 
@@ -29,47 +30,68 @@ def toon_factor(f):
     return f"{float(f):.2f}".rstrip("0").rstrip(".").replace(".", ",")
 
 
-def waarde(etage, niveaus):
-    w = Fraction(str(etage["machines"][0]["waarde"]))
+def bonus(asc):
+    return Fraction(str(ASC[asc]["bonus"]))
+
+
+def waarde(etage, niveaus, asc=0):
+    w = Fraction(str(etage["machines"][0]["waarde"])) * bonus(asc)
     for m, n in zip(etage["machines"][1:], niveaus[1:]):
         w *= factor(m, n)
     return int(w)
 
 
-def prijs(machine, niveau):
+def prijs(machine, niveau, asc=0):
     """Prijs om van dit niveau naar het volgende te gaan; None bij maximaal."""
-    return ([machine["prijs"]] + machine["upgrades"])[niveau] if niveau < 5 else None
+    return int(([machine["prijs"]] + machine["upgrades"])[niveau] * ASC[asc]["prijs_keer"]) if niveau < 5 else None
 
 
-def per_seconde(etage, niveaus):
-    w = waarde(etage, niveaus)
+def prijs_etage(f, asc=0):
+    """Prijs van de Zweefsteen die etage f opent."""
+    return int(ETAGES[f - 1]["prijs"] * ASC[asc]["prijs_keer"])
+
+
+def poortdoelen():
+    """Doelen van de Grote Poort, elk hoger dan het vorige; het laatste blijft daarna staan."""
+    d, uit = S["poort"]["eerste_doel"], []
+    while d < 10**18:
+        uit.append(int(d))
+        d *= S["poort"]["doel_keer"]
+    return uit + [10**18]
+
+
+def per_seconde(etage, niveaus, asc=0):
+    w = waarde(etage, niveaus, asc)
     if niveaus[5]:
         w *= 1 + ALG["regenboog_kans"] / 100 * (ALG["regenboog_keer"] - 1)
     return w * 20 / etage["bron_ticks"][niveaus[0] - 1]
 
 
-def simuleer(etages=None, strategie="normaal", bonus=1.0, band=17):
-    """Speelt de hele toren uit, van kelder tot en met de laatste etage die klaar is.
+def simuleer(strategie="normaal", band=17, asc=0, samen=0, poort=None):
+    """Speelt de hele toren uit, van kelder tot en met alles op de laatste etage.
 
     Normale speler: koopt steeds de goedkoopste upgrade als die minder kost dan de helft van de
     volgende machine, en anders de volgende machine. Geeft een lijst van aankopen als
     (seconde, wachttijd, etage, machine, nieuw niveau, prijs, inkomen per seconde).
     Machine 6 is de Zweefsteen naar de volgende etage. Andere speelstijl: "zuinig".
+    asc = hoe vaak deze speler al opnieuw is begonnen. Met samen = aantal spelers vult de groep ook de
+    Grote Poort, zodra een vol doel ieder hoogstens drie kwartier inkomen kost. De stand staat in poort.
     """
-    etages = etages or [e for e in ETAGES if e["klaar"]]
     n = [[1, 0, 0, 0, 0, 0]]
     geld, t, lijst = float(ALG["startmunten"]), float(band), []
+    poort = poort if poort is not None else {"vol": 0, "dubbel": 0.0, "klok": 0.0}
+    doelen = poortdoelen()
     while True:
         f = len(n) - 1
-        e = etages[f]
+        e = ETAGES[f]
         vrij = next((i for i in range(1, 6) if not n[f][i]), None)
         doel = None
         if vrij:
-            doel = (prijs(e["machines"][vrij], 0), f, vrij)
+            doel = (prijs(e["machines"][vrij], 0, asc), f, vrij)
         elif f + 1 < len(ETAGES):
-            doel = (ETAGES[f + 1]["prijs"], f, 6)
-        ups = [(prijs(etages[g]["machines"][i], n[g][i]), g, i) for g in range(f + 1) for i in range(6) if 0 < n[g][i] < 5]
-        inkomen = bonus * sum(per_seconde(etages[g], n[g]) for g in range(f + 1))
+            doel = (prijs_etage(f + 2, asc), f, 6)
+        ups = [(prijs(ETAGES[g]["machines"][i], n[g][i], asc), g, i) for g in range(f + 1) for i in range(6) if 0 < n[g][i] < 5]
+        inkomen = sum(per_seconde(ETAGES[g], n[g], asc) for g in range(f + 1))
         keuze = doel
         if strategie == "normaal":
             if ups and (not doel or min(ups)[0] < doel[0] / 2):
@@ -77,19 +99,32 @@ def simuleer(etages=None, strategie="normaal", bonus=1.0, band=17):
         elif strategie == "zuinig":          # koopt altijd het goedkoopste wat er ligt
             keuze = min(ups + ([doel] if doel else []), default=None)
         if keuze is None:
+            poort["klok"] += t
             return lijst
         p, g, i = keuze
-        wacht = max(0.0, p - geld) / inkomen
-        t += wacht
-        geld += wacht * inkomen - p
+        wacht = 0.0
+        while True:
+            nu = poort["klok"] + t
+            dubbel = poort["dubbel"] - nu    # zolang geeft de poort nog twee keer zoveel geld
+            deel = doelen[min(poort["vol"], len(doelen) - 1)] / samen if samen else None
+            if deel and dubbel <= 0 and deel <= 2700 * inkomen and geld >= deel:
+                geld -= deel
+                poort["vol"] += 1
+                poort["dubbel"] = nu + S["poort"]["minuten"] * 60
+                continue
+            wens = max(p, deel) if deel and dubbel <= 0 and deel <= 2700 * inkomen else p
+            if geld >= wens:
+                break
+            stap = (wens - geld) / (inkomen * (2 if dubbel > 0 else 1))
+            stap = min(stap, dubbel) if dubbel > 0 else stap
+            t, wacht, geld = t + stap, wacht + stap, geld + stap * inkomen * (2 if dubbel > 0 else 1) + 1e-9 * p
+        geld -= p
         niveau = n[g][i] + 1 if i < 6 else 1
         lijst.append((t, wacht, g + 1, i, niveau, p, inkomen))
         if i < 6:
             n[g][i] = niveau
-        elif f + 1 < len(etages):
-            n.append([1, 0, 0, 0, 0, 0])
         else:
-            return lijst
+            n.append([1, 0, 0, 0, 0, 0])
 
 
 def per_etage(lijst):
@@ -118,5 +153,19 @@ def verslag():
         print(f"samen {lijst[-1][0] / 3600:.1f} uur")
 
 
+def verslag_ascensie():
+    print("\nOpnieuw beginnen     bonus  prijzen     duur  langste wacht  inkomen aan het eind")
+    for a in range(len(ASC)):
+        lijst = simuleer(asc=a)
+        print(f"{a} {ASC[a]['naam'] or 'eerste toren':<17} x{toon_factor(bonus(a)):<5} x{ASC[a]['prijs_keer']:<7} {lijst[-1][0] / 3600:5.2f} u  {max(r[1] for r in lijst) / 60:8.1f} min  {toon(int(lijst[-1][6])):>13} per seconde")
+    print("\nMet de Grote Poort erbij (groep die hem steeds samen vult):")
+    for samen in (0, 1, 4, 8):
+        stand, uren = {"vol": 0, "dubbel": 0.0, "klok": 0.0}, []
+        for a in range(len(ASC)):
+            uren.append(simuleer(asc=a, samen=samen, poort=stand)[-1][0] / 3600)
+        print(f"{samen} spelers: " + " + ".join(f"{u:.1f}" for u in uren) + f" = {sum(uren):.1f} uur, poort {stand['vol']} keer vol")
+
+
 if __name__ == "__main__":
     verslag()
+    verslag_ascensie()

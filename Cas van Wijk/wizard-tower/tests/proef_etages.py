@@ -90,7 +90,7 @@ def kopen(s, t, van, tot):
         eis(f"etage {f} {e['naam']}: alle machines en upgrades, prijs en waarde kloppen", not fout, fout or eco.toon(eco.waarde(e, [5] * 6)))
         if f == len(E):
             r = s.c(f"data get entity @e[tag=wt.k.{t}.{f}.6,limit=1] text")
-            eis("bovenin staat dat de toren klaar is", eco.S["teksten"]["toren_klaar"] in r)
+            eis("bovenin staat de Ascensie klaar", eco.S["teksten"]["ascensie"] in r and eco.ASC[1]["naam"] in r)
             continue
         voor, verdiend = munten(s, "Anna"), munten(s, "Anna", "t")
         naar(s, b, t, *pak.OP, y=y)
@@ -154,9 +154,12 @@ def bijwerken(s, oud):
 
 
 def snelheid(s):
-    print("Belasting: 8 spelers in 8 volle torens, alle 64 etages op niveau 5")
+    print("Belasting: 8 spelers in 8 volle torens, alle 64 etages op niveau 5, alle torenstijlen en dubbel geld")
+    s.c("function wt:poort/vol")
     b = [kies(s, n, t) for t, n in enumerate(NAMEN, 1)]
     for t in range(1, 9):
+        s.c(f"scoreboard players set #t{t} wt.asc {1 + t % 4}")
+        s.c(f"scoreboard players set {NAMEN[t - 1]} wt.asc {1 + t % 4}")
         zet_etages(s, t, 8)
         for m in range(6):
             s.c(f"scoreboard players set #t{t}.f8.m{m} wt.lvl 5")
@@ -174,6 +177,11 @@ def snelheid(s):
     s.c("function wt:admin/herstel")
     time.sleep(4)
     eis("alle torens herstellen zonder vastlopen", "ms" in s.c("tick query"), s.c("tick query").replace("\n", " ")[70:260])
+    time.sleep(6)
+    s.c("function wt:admin/ascensie {toren:1}")
+    time.sleep(4)
+    r = s.c("tick query")
+    eis("een Ascensie midden in de drukte geeft hoogstens een korte hapering", float(re.search(r"P99: ([\d.]+)", r).group(1)) < 1000 and s.score("#t1", "etages") == 1, r.replace("\n", " ")[70:260])
     for x in b:
         x.weg()
 

@@ -86,8 +86,8 @@ def plantenbak(t, x, z, i):
                         t.zet(x + dx, y + dy, z + dz, "cherry_leaves[persistent=true]")
 
 
-def poort(t):
-    """Grote ronde poort, rechtsboven afgebroken, op een trap van drie ringen."""
+def poort_voet(t):
+    """De trap van drie ringen waar de poort op staat."""
     y = GROND + 1
     for h, straal in ((0, 7.4), (1, 6.3)):
         for x in range(-9, 10):
@@ -96,6 +96,12 @@ def poort(t):
                 if d <= straal + 2:
                     rand = d > straal + 1
                     t.zet(x, y + h, z, "deepslate_tile_slab[type=bottom]" if rand else "deepslate_tiles")
+
+
+def poort(t):
+    """Grote ronde poort, rechtsboven afgebroken, met puin eromheen."""
+    poort_voet(t)
+    y = GROND + 1
     r = random.Random(3)
     my = y + 8
     for dz in (-1, 0, 1):

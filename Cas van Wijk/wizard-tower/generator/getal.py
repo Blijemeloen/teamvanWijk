@@ -1,5 +1,5 @@
 """Rekenen met grote getallen in scoreboards: twee delen (miljarden en rest) en negen groepjes van drie cijfers."""
-from eco import ALG, ETAGES, factor
+from eco import ALG, ASC, ETAGES, bonus, factor
 from pak import KLAAR, TMP
 
 N = 9
@@ -26,7 +26,13 @@ def maak(p):
               f"{o} {doel} {TMP} *= #1000 wt.sys", f"{o} {doel} {TMP} += #L{i} {TMP}"]
     p.zet("getal/samen", r)
 
-    # waarde van een product: verwacht #l1..#l5 (niveaus)
+    def keer(naam, q):                       # #L0..#L8 maal een breuk; de noemer gaat naar #d
+        p.zet(naam, [f"scoreboard players set #n {TMP} {q.denominator}", f"{o} #d {TMP} *= #n {TMP}",
+                     f"scoreboard players set #n {TMP} {q.numerator}", "function wt:getal/maal"])
+    for a in range(1, len(ASC)):
+        keer(f"reken/bonus{a}", bonus(a))
+
+    # waarde van een product: verwacht #l1..#l5 (niveaus) en #asc (hoe vaak deze toren opnieuw begon)
     for f in KLAAR:
         ms = ETAGES[f - 1]["machines"]
         b = factor(ms[0], 1)                 # basiswaarde direct in groepjes: kan groter zijn dan een scorebord aankan
@@ -34,11 +40,9 @@ def maak(p):
         r.append(f"scoreboard players set #d {TMP} {b.denominator}")
         for m in range(1, 6):
             for n in range(1, 6):
-                q = factor(ms[m], n)
                 r.append(f"execute if score #l{m} {TMP} matches {n} run function wt:reken/f{f}_m{m}_n{n}")
-                p.zet(f"reken/f{f}_m{m}_n{n}", [
-                    f"scoreboard players set #n {TMP} {q.denominator}", f"{o} #d {TMP} *= #n {TMP}",
-                    f"scoreboard players set #n {TMP} {q.numerator}", "function wt:getal/maal"])
+                keer(f"reken/f{f}_m{m}_n{n}", factor(ms[m], n))
+        r += [f"execute if score #asc {TMP} matches {a} run function wt:reken/bonus{a}" for a in range(1, len(ASC))]
         r += [f"{o} #n {TMP} = #d {TMP}", "function wt:getal/deel", "function wt:getal/samen",
               f"{o} #wh {TMP} = #vh {TMP}", f"{o} #wl {TMP} = #vl {TMP}",
               f"scoreboard players set #n {TMP} {ALG['regenboog_keer']}", "function wt:getal/maal", "function wt:getal/samen"]

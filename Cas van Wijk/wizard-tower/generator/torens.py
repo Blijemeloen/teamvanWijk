@@ -1,10 +1,12 @@
 """Alles wat per toren gemaakt wordt: bouwen, knoppen, lopende band, herstel."""
+import ascensie
 import eco
 import machines as M
 import plein
 import toren
+import torenstijl
 from bouwen import draai_xz, lucht
-from eco import ETAGES, S
+from eco import ASC, ETAGES, MLD, S
 from pak import (BASIS_Y, DONKER, GROEN, KLAAR, NEER, NF, OP, PAARS, T, TMP, TORENS, blok, doos, j, num, plek, snbt, vloer_y)
 
 TEKST_HOOG = 4.15          # boven de knoppen, zodat je eronderdoor de machine ziet werken
@@ -36,8 +38,8 @@ def voorwerp(f, m):
     return f'{naam}[{rest + "," if rest else ""}custom_model_data={{strings:["wt_f{f}_m{m}"]}}]'
 
 
-def knop_tekst(f, m, n):
-    """Tekst bij machine m op niveau n (0 = nog te koop)."""
+def knop_tekst(f, m, n, asc):
+    """Tekst bij machine m op niveau n (0 = nog te koop), met de prijs na asc keer opnieuw beginnen."""
     e = ETAGES[f - 1]
     ma = e["machines"][m]
     fac = lambda q: eco.toon_factor(eco.factor(ma, q))
@@ -53,7 +55,7 @@ def knop_tekst(f, m, n):
     if n == 5:
         onder = {"text": T["maximaal"], "color": "aqua"}
     else:
-        onder = {"text": ("Kopen: " if n == 0 else "Upgrade: ") + f"{eco.toon(eco.prijs(ma, n))} {T['munten']}", "color": "gold"}
+        onder = {"text": ("Kopen: " if n == 0 else "Upgrade: ") + f"{eco.toon(eco.prijs(ma, n, asc))} {T['munten']}", "color": "gold"}
     return j([naam, {"text": rang, "color": "gray", "bold": False}, {"text": f"\n{effect}\n", "color": "aqua" if n < 5 else "white", "bold": False},
               {**onder, "bold": False}])
 
@@ -83,9 +85,11 @@ def gedeeld(p):
             p.zet(f"bouw/r{r}/lampen{m}", regels)
     for f in KLAAR:
         for m in range(6):
-            p.zet(f"tekst/f{f}_m{m}", [
-                f"execute if score #lvl {TMP} matches {n} run data modify entity @s text set value {knop_tekst(f, m, n)}"
-                for n in range(1 if m == 0 else 0, 6)])
+            niv = range(1 if m == 0 else 0, 6)
+            p.zet(f"tekst/f{f}_m{m}", [f"execute if score #lvl {TMP} matches 5 run return run data modify entity @s text set value {knop_tekst(f, m, 5, 0)}"]
+                  + [f"execute if score #asc {TMP} matches {a} if score #lvl {TMP} matches {n} run return run data modify entity @s text set value {knop_tekst(f, m, n, a)}"
+                     for a in range(len(ASC)) for n in niv[:-1]])
+            prijzen(p, f, m, {(a, n): eco.prijs(ETAGES[f - 1]["machines"][m], n, a) for a in range(len(ASC)) for n in niv[:-1]})
             if m:
                 tek = M.MACHINES[f][m]()
                 r = [f"item replace entity @s contents with {voorwerp(f, m)}"] + tek.langs
@@ -98,6 +102,12 @@ def gedeeld(p):
                     for naam, waar, duur in (("neer", uitslag, heen), ("op", rust, terug)):
                         p.zet(f"langs/f{f}_m{m}_{naam}", "execute as @e[type=block_display,tag=wt.stoot,distance=..5,limit=1,sort=nearest] run data merge entity @s "
                               f"{{start_interpolation:0,interpolation_duration:{duur},transformation:{{translation:[{','.join(f'{w}f' for w in waar)}]}}}}")
+        if f < NF:
+            prijzen(p, f, 6, {(a, 0): eco.prijs_etage(f + 1, a) for a in range(len(ASC))})
+            p.zet(f"tekst/f{f}_m6", [f"execute if score #asc {TMP} matches {a} run data modify entity @s text set value " + j([
+                {"text": "Zweefsteen", "color": "light_purple", "bold": True},
+                {"text": f"\nOpent etage {f + 1}: {ETAGES[f]['naam']}\n", "color": "aqua", "bold": False},
+                {"text": f"Kopen: {eco.toon(eco.prijs_etage(f + 1, a))} {T['munten']}", "color": "gold", "bold": False}]) for a in range(len(ASC))])
     p.zet("item/regenboog", """
         tag @s add wt.rb
         data merge entity @s {item:{id:"minecraft:end_crystal",components:{"minecraft:custom_model_data":{strings:["wt_regenboog"]}}},Glowing:1b,glow_color_override:16738047,transformation:{translation:[0f,.1f,0f],scale:[.9f,.9f,.9f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}
@@ -107,6 +117,12 @@ def gedeeld(p):
         particle dust{color:[.3,.5,1.],scale:1.2} ~ ~.5 ~ .4 .4 .4 0 6 normal
         playsound block.amethyst_block.resonate block @a[distance=..14] ~ ~ ~ .8 1.4
     """)
+
+
+def prijzen(p, f, m, lijst):
+    """Zet #ph en #pl op de prijs die hoort bij #asc en #lvl."""
+    p.zet(f"prijs/f{f}_m{m}", [f"execute if score #asc {TMP} matches {a} if score #lvl {TMP} matches {n} run scoreboard players set {wat} {TMP} {getal}"
+                               for (a, n), pr in lijst.items() for wat, getal in (("#ph", pr // MLD), ("#pl", pr % MLD))])
 
 
 def summon(ent, x, z, k, r):
@@ -128,10 +144,10 @@ def per_toren(p, t):
     # ── bouwen ──
     for f, e in enumerate(ETAGES, 1):
         tek = toren.etage(f, kl["blok"], kl["accent"], e["klaar"]).gedraaid(r)
-        b = 10 if f == 1 else 11             # vanaf etage 2 moet ook de oude dakrand weg
-        p.zet(f"bouw/t{t}/etage{f}", lucht(-b, 0, -b, b, toren.HOOG - 1, b) + tek.commandos(lucht_weg=True)
-              + ([f"function wt:bouw/r{r}/kist"] if e["klaar"] else []))
-    p.zet(f"bouw/t{t}/dak", lucht(-11, 0, -11, 11, toren.DAK_HOOG + 3, 11) + toren.dak(kl["blok"], kl["accent"]).gedraaid(r).commandos())
+        b = 10 if f == 1 else 12             # vanaf etage 2 moeten ook de oude dakrand en versiering weg
+        p.zet(f"bouw/t{t}/etage{f}", lucht(-b, 0, -b, b, toren.HOOG - 1, b) + (kelder_schoon() if f == 1 else []) + tek.commandos(lucht_weg=True) + torenstijl.roep(t, r, f)
+              + ([f"function wt:bouw/r{r}/kist", f"tag @e[tag=wt.nieuw] add wt.t{t}", "tag @e[tag=wt.nieuw] remove wt.nieuw"] if e["klaar"] else []))
+    p.zet(f"bouw/t{t}/dak", lucht(-12, 0, -12, 12, toren.DAK_HOOG + 3, 12) + toren.dak(kl["blok"], kl["accent"]).gedraaid(r).commandos() + torenstijl.roep(t, r, "dak"))
 
     bord = plek(t, 0, plein.GROND + 2.6, 13)
     kx, kz = 0, 13
@@ -152,7 +168,7 @@ def per_toren(p, t):
         f"setblock {blok(t, kx, plein.GROND + 1, kz)} light_weighted_pressure_plate",
         tekstblok([f"wt.t{t}"], j([{"text": T["vrije_toren"], "color": kl["tekstkleur"], "bold": True},
                                    {"text": "\n" + T["kies_toren"], "color": "white", "bold": False}]), bord, DONKER, zicht=.8)])
-    boven = lucht(tx - 11, vloer_y(2), tz - 11, tx + 11, vloer_y(NF + 1) + toren.DAK_HOOG + 3, tz + 11, rel=False)
+    boven = lucht(tx - 12, vloer_y(2), tz - 12, tx + 12, vloer_y(NF + 1) + toren.DAK_HOOG + 3, tz + 12, rel=False)
     p.zet(f"t{t}/leegmaken", boven + [f"kill @e[type=item_display,tag=wt.p{t}]", f"scoreboard players set #t{t} wt.etages 1"]
           + [f"scoreboard players set {L(f, m)} {o} {1 if (m == 0 and o == 'wt.lvl') else 0}"
              for f in range(1, NF + 1) for m in range(7) for o in ("wt.lvl", "wt.knop")]
@@ -169,8 +185,11 @@ def per_toren(p, t):
         if f in KLAAR:
             for m in range(6):
                 rs.append(f"execute if entity @s[{punt(t, *knop_xz(m), y + 1)}] run return run function wt:toren/koop {{t:{t},f:{f},m:{m}}}")
-            rs.append(f"execute if score {L(f, 6)} wt.lvl matches 1.. if entity @s[{punt(t, *OP, y + 1)}] run return run function wt:t{t}/f{f}/omhoog")
-            rs.append(f"execute if entity @s[{punt(t, *OP, y + 1)}] run return run function wt:toren/koop {{t:{t},f:{f},m:6}}")
+            if f < NF:
+                rs.append(f"execute if score {L(f, 6)} wt.lvl matches 1.. if entity @s[{punt(t, *OP, y + 1)}] run return run function wt:t{t}/f{f}/omhoog")
+                rs.append(f"execute if entity @s[{punt(t, *OP, y + 1)}] run return run function wt:toren/koop {{t:{t},f:{f},m:6}}")
+            else:
+                rs.append(f"execute if entity @s[{punt(t, *OP, y + 1)}] run return run function wt:ascensie/knop {{t:{t}}}")
         if f > 1:
             rs.append(f"execute if entity @s[{punt(t, *NEER, y + 1)}] run function wt:t{t}/f{f}/omlaag")
             p.zet(f"t{t}/f{f}/omlaag", zweef(t, *OP, vloer_y(f - 1) + 1, r, .8))
@@ -232,6 +251,9 @@ def per_toren(p, t):
         c = f"execute if score #t{t} wt.etages matches {f}.. " if f > 1 else "execute "
         rs += [c + f"store success score {F(f)} wt.zicht if entity @a[{doos(t, 16, vloer_y(f) - 2, toren.HOOG)}]",
                c + f"if score {F(f)} wt.zicht matches 1 run function wt:t{t}/f{f}/sfeer"]
+    rs += [f"{O} #asc {TMP} = #t{t} wt.asc", f"execute if score #asc {TMP} matches 1.. positioned {plek(t, 0, plein.GROND, 0)} if entity @a[distance=..90] "
+           f"run function wt:t{t}/stijl_sfeer"]
+    p.zet(f"t{t}/stijl_sfeer", [f"execute if score #t{t} wt.etages matches {f} positioned ~ {vloer_y(f + 1)} ~ run return run function wt:stijl/sfeer" for f in range(1, NF + 1)])
     p.zet(f"t{t}/kijk", rs)
     rs = [f"execute if score @s wt.meld matches 1.. run return run scoreboard players remove @s wt.meld 1",
           f"{O} #h {TMP} = @s wt.mh", f"{O} #l {TMP} = @s wt.ml", "function wt:getal/toon",
@@ -241,8 +263,13 @@ def per_toren(p, t):
         rs.append(c + "title @s actionbar " + j([
             {"text": "✦ ", "color": "gold"}, {"storage": "wt:f", "nbt": "munten", "interpret": True, "color": "yellow"}, {"text": f" {T['munten']}", "color": "gold"},
             {"text": "     ◆ ", "color": "light_purple"}, {"storage": "wt:sys", "nbt": f"waarde.t{t}f{f}", "interpret": True, "color": "white"},
-            {"text": f" per {ETAGES[f - 1]['enkel']}", "color": "light_purple"}]))
+            {"text": f" per {ETAGES[f - 1]['enkel']}", "color": "light_purple"}, {"storage": "wt:sys", "nbt": "dubbel", "interpret": True, "color": "gold"}]))
     p.zet(f"t{t}/balk", rs)
+
+
+def kelder_schoon():
+    """Oude versiering aan de buitenkant van de kelder weghalen, alleen boven de grond."""
+    return [f"fill ~{a} ~5 ~{b} ~{c} ~8 ~{d} air" for a, b, c, d in ((-12, -12, 12, -11), (-12, 11, 12, 12), (-12, -10, -11, 10), (11, -10, 12, 10))]
 
 
 def punt(t, x, z, y):
@@ -264,7 +291,7 @@ def per_etage(p, t, f, r, hier, L, F):
     pre = f"t{t}/f{f}/"
     volgende = ETAGES[f] if f < NF else None
     # waarde en tempo opnieuw uitrekenen
-    p.zet(pre + "reken", [f"{O} #l{m} {TMP} = {L(f, m)} wt.lvl" for m in range(1, 6)] + [f"function wt:reken/f{f}",
+    p.zet(pre + "reken", [f"{O} #asc {TMP} = #t{t} wt.asc"] + [f"{O} #l{m} {TMP} = {L(f, m)} wt.lvl" for m in range(1, 6)] + [f"function wt:reken/f{f}",
           f"{O} {F(f)} wt.vh = #wh {TMP}", f"{O} {F(f)} wt.vl = #wl {TMP}", f"{O} {F(f)} wt.rh = #vh {TMP}", f"{O} {F(f)} wt.rl = #vl {TMP}"]
           + [f"execute if score {L(f, 0)} wt.lvl matches {n} run scoreboard players set {F(f)} wt.per {tk}" for n, tk in enumerate(e["bron_ticks"], 1)]
           + [f"{O} #h {TMP} = #wh {TMP}", f"{O} #l {TMP} = #wl {TMP}", "function wt:getal/toon",
@@ -288,10 +315,9 @@ def per_etage(p, t, f, r, hier, L, F):
     # knoppen bijwerken
     for m in range(6):
         x, z = knop_xz(m)
-        rs = [f"{O} #lvl {TMP} = {L(f, m)} wt.lvl", f"scoreboard players set {L(f, m)} wt.knop 1",
+        rs = [f"{O} #lvl {TMP} = {L(f, m)} wt.lvl", f"{O} #asc {TMP} = #t{t} wt.asc", f"scoreboard players set {L(f, m)} wt.knop 1",
               f"execute if score #lvl {TMP} matches 5.. run scoreboard players set {L(f, m)} wt.knop 2"]
-        for n in range(0 if m else 1, 5):
-            rs += [f"execute if score #lvl {TMP} matches {n} run {O} {L(f, m)} {o} = #f{f}.m{m}.n{n} {o}" for o in ("wt.ph", "wt.pl")]
+        rs += [f"function wt:prijs/f{f}_m{m}"] + [f"{O} {L(f, m)} wt.{o} = #{o} {TMP}" for o in ("ph", "pl")]
         rs += knop_neer(t, f, m, x, z, y, "light_weighted_pressure_plate", "polished_blackstone", DONKER)
         rs += [f"execute as @e[type=text_display,tag=wt.k.{t}.{f}.{m},limit=1] run function wt:tekst/f{f}_m{m}",
                f"scoreboard players set {L(f, m)} wt.groen 0",
@@ -305,24 +331,22 @@ def per_etage(p, t, f, r, hier, L, F):
                    f"execute if score #lvl {TMP} matches 1 run function wt:{pre}knop{m + 1}"]
         rs += [f"{O} #lvl {TMP} = {L(f, m)} wt.lvl", f"{hier} wt:bouw/r{r}/lampen{m}", f"function wt:{pre}knop{m}", f"function wt:{pre}reken",
                f"execute positioned {plek(t, *machine_plek(m)[:1], y + 3, machine_plek(m)[1])} run function wt:toren/feest"]
+        if not volgende:                     # bovenste etage: elke aankoop brengt de Ascensie dichterbij
+            rs.append(f"execute if score {L(f, 5)} wt.lvl matches 1.. run function wt:{pre}knop6")
         p.zet(pre + f"gekocht{m}", rs)
     x, z = OP
     if volgende:
-        rs = [f"{O} #lvl {TMP} = {L(f, 6)} wt.lvl", f"scoreboard players set {L(f, 6)} wt.knop 1",
-              f"{O} {L(f, 6)} wt.ph = #f{f}.m6.n0 wt.ph", f"{O} {L(f, 6)} wt.pl = #f{f}.m6.n0 wt.pl", f"scoreboard players set {L(f, 6)} wt.groen 0"]
+        rs = [f"{O} #lvl {TMP} = {L(f, 6)} wt.lvl", f"{O} #asc {TMP} = #t{t} wt.asc", f"scoreboard players set {L(f, 6)} wt.knop 1", f"function wt:prijs/f{f}_m6",
+              f"{O} {L(f, 6)} wt.ph = #ph {TMP}", f"{O} {L(f, 6)} wt.pl = #pl {TMP}", f"scoreboard players set {L(f, 6)} wt.groen 0"]
         rs += knop_neer(t, f, 6, x, z, y, "warped_pressure_plate", "amethyst_block", DONKER)
-        koop = j([{"text": "Zweefsteen", "color": "light_purple", "bold": True},
-                  {"text": f"\nOpent etage {f + 1}: {volgende['naam']}\n", "color": "aqua", "bold": False},
-                  {"text": f"Kopen: {eco.toon(volgende['prijs'])} {T['munten']}", "color": "gold", "bold": False}])
         open_ = j([{"text": T["omhoog"], "color": "light_purple", "bold": True}, {"text": f"\n{volgende['naam']}", "color": "white", "bold": False}])
         als = f"execute if score #lvl {TMP} matches %s as @e[type=text_display,tag=wt.k.{t}.{f}.6,limit=1] run data modify entity @s "
-        rs += [als % "0" + f"text set value {koop}", als % "0" + f"background set value {DONKER}",
+        rs += [als.replace("data modify entity @s ", "") % "0" + f"function wt:tekst/f{f}_m6", als % "0" + f"background set value {DONKER}",
                als % "1.." + f"text set value {open_}", als % "1.." + f"background set value {PAARS}",
                f"execute if score #lvl {TMP} matches 1.. run scoreboard players set {L(f, 6)} wt.knop 2"]
         p.zet(pre + "knop6", rs)
         rs = [f"scoreboard players set #t{t} wt.etages {f + 1}", f"execute positioned {plek(t, 0, vloer_y(f + 1), 0)} run function wt:bouw/t{t}/etage{f + 1}",
               f"execute positioned {plek(t, 0, vloer_y(f + 2), 0)} run function wt:bouw/t{t}/dak", f"function wt:{pre}knop6",
-              f"tag @e[tag=wt.nieuw] add wt.t{t}", "tag @e[tag=wt.nieuw] remove wt.nieuw",
               f"function wt:t{t}/f{f + 1}/" + ("herstel" if f + 1 in KLAAR else "leeg"),
               f"execute positioned {plek(t, x, y + 2, z)} run function wt:toren/feest",
               "tellraw @a " + j([{"selector": "@s"}, {"text": " heeft een nieuwe etage: ", "color": "gray"}, {"text": volgende["naam"], "color": "aqua"}]),
@@ -330,15 +354,11 @@ def per_etage(p, t, f, r, hier, L, F):
               "playsound ui.toast.challenge_complete player @s ~ ~ ~ .7 1"]
         p.zet(pre + "gekocht6", rs)
     else:
-        p.zet(pre + "knop6", [f"kill @e[type=text_display,tag=wt.k.{t}.{f}.6]",
-              tekstblok([f"wt.t{t}", f"wt.k.{t}.{f}.6"], j([{"text": T["toren_klaar"], "color": "gold", "bold": True},
-                        {"text": "\n" + T["toren_klaar_onder"], "color": "white", "bold": False}]), plek(t, *OP[:1], y + TEKST_HOOG, OP[1]), PAARS, schaal=.8)])
-        p.zet(pre + "gekocht6", "return 0")
+        ascensie.per_toren(p, t, f, r, L)
     # alles van deze etage terugzetten vanuit de opgeslagen niveaus
     rs = [f"function wt:{pre}neer"] if f > 1 else []
     rs += [tekstblok([f"wt.t{t}"], j([{"text": T["verkoopkist"], "color": "gold", "bold": True}]), plek(t, 5, y + 4.1, 7), DONKER),
-           f"scoreboard players add {F(f)} wt.timer 0", "tag @e[tag=wt.nieuw] remove wt.nieuw",
-           f"{hier} wt:bouw/r{r}/kist", f"tag @e[tag=wt.nieuw] add wt.t{t}", "tag @e[tag=wt.nieuw] remove wt.nieuw",
+           f"scoreboard players add {F(f)} wt.timer 0",
            f"execute unless score {L(f, 0)} wt.lvl matches 1.. run scoreboard players set {L(f, 0)} wt.lvl 1", f"function wt:{pre}knop1"]
     for m in range(6):
         c = f"execute if score {L(f, m)} wt.lvl matches 1.. run "
