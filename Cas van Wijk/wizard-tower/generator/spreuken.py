@@ -29,7 +29,7 @@ def maak(p):
     p.zet("spreuk/doe", [f"execute if score @s wt.spreuk matches {i} run return run function wt:spreuk/{d['id']}" for i, d in enumerate(LIJST, 1)])
     # volgende spreuk die je kent; na de laatste weer de eerste
     p.zet("spreuk/volgende", [f"scoreboard players set #q {TMP} {len(LIJST)}", "function wt:spreuk/verder", "execute at @s run playsound ui.button.click player @s ~ ~ ~ .5 1.6", "scoreboard players set @s wt.meld 8"]
-          + [f"execute if score @s wt.spreuk matches {i} run title @s actionbar " + j([{"text": "✦ ", "color": "light_purple"}, {"text": d["naam"], "color": "aqua"}]) for i, d in enumerate(LIJST, 1)])
+          + [f"execute if score @s wt.spreuk matches {i} run title @s actionbar " + j([{"text": "✦ ", "color": "light_purple"}, waren.plaat("spreuk", i), {"text": " " + d["naam"], "color": "aqua"}]) for i, d in enumerate(LIJST, 1)])
     p.zet("spreuk/verder", ["scoreboard players add @s wt.spreuk 1", f"execute if score @s wt.spreuk matches {len(LIJST) + 1}.. run scoreboard players set @s wt.spreuk 1", f"scoreboard players remove #q {TMP} 1"]
           + [f"execute if score @s wt.spreuk matches {i} run scoreboard players set #m {TMP} {2 ** (i - 1)}" for i in range(1, len(LIJST) + 1)]
           + ["function wt:waar/heeft_spreuk", f"execute if score #k {TMP} matches 0 if score #q {TMP} matches 1.. run function wt:spreuk/verder"])

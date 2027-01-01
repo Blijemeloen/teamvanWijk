@@ -131,6 +131,12 @@ def binnen(t, naam, s, r):
         for x in (1, 2):
             if (x, z) != (1, -3):
                 t.zet(x, 1, z, f"{tapijt}_carpet")
+    lamp, tegel = {"stok": ("verdant_froglight", "chiseled_deepslate"), "boek": ("sea_lantern", "chiseled_stone_bricks"), "snoep": ("pearlescent_froglight", "chiseled_quartz_block"), "hoed": ("pearlescent_froglight", "chiseled_deepslate"),
+                   "gewaad": ("sea_lantern", "chiseled_stone_bricks"), "bezem": ("shroomlight", "chiseled_polished_blackstone")}[naam]
+    for x in (-4, 4):                        # magische lampen in de zijmuren; links in de boekwinkel zit de geheime kast
+        if (naam, x) != ("boek", -4):
+            for z in (-2, -5):
+                t.vul(x, 1, z, x, 4, z, tegel), t.zet(x, 3, z, lamp)
     achter = lambda x, y, blok: t.zet(x, y, -7, blok)
     if naam == "boek":
         for x in (-3, -2, 1, 2, 3):

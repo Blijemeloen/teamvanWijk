@@ -88,7 +88,9 @@ class Pak:
             p = doel / pad
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(json.dumps(inhoud, ensure_ascii=False, indent=1), "utf-8")
-        js("pack.mcmeta", {"pack": {"min_format": 121, "max_format": 121, "description": T["titel"]}})
+        js("pack.mcmeta", {"pack": {"min_format": 121, "max_format": 121, "description": T["titel"]},
+                           # geen meldingen over recepten: die horen niet bij dit spel
+                           "filter": {"block": [{"namespace": "minecraft", "path": "advancement/recipes/.*"}]}})
         js("data/minecraft/tags/function/load.json", {"values": ["wt:laad"]})
         js("data/minecraft/tags/function/tick.json", {"values": ["wt:tik"]})
         for pad, inhoud in self.los.items():

@@ -2,7 +2,7 @@
 import intro
 import steegontwerp as D
 import waren
-from bezemmodel import DRAGER, gewoon
+from bezemmodel import DRAGER, drager, gewoon
 from eco import S
 from pak import DONKER, T, j, num
 
@@ -30,8 +30,13 @@ def merk(soort, i):
     return f'{{id:"minecraft:{d["voorwerp"]}",count:1,components:{{"minecraft:custom_model_data":{{strings:["wt_{soort}{i}"]}}}}}}'
 
 
-def leerstuk(stuk, kleur):
-    return f'{{id:"minecraft:leather_{stuk}",count:1,components:{{"minecraft:dyed_color":{kleur}}}}}'
+def jas(i):
+    k = S["gewaden"][i - 1]["kleur"][0]
+    return f'{{id:"minecraft:leather_chestplate",count:1,components:{{"minecraft:dyed_color":{k},"minecraft:custom_model_data":{{strings:["wt_gewaad{i}"]}}}}}}'
+
+
+def boek(i):
+    return f'{{id:"minecraft:book",count:1,components:{{"minecraft:custom_model_data":{{strings:["wt_boek{i}"]}}}}}}'
 
 
 def bewoners(p):
@@ -50,7 +55,7 @@ def bewoners(p):
         pos, _ = naar(n, 1, 2.1, -3)
         r.append(tekstblok(["wt.steeg"], j({"text": "Stap hier om te kijken", "color": "aqua"}), pos, DONKER, schaal=.5, zicht=.12))
         pos, yaw = naar(n, 2.9, 7.4, 2.9)
-        bord = {"stok": merk("stok", 2), "boek": item("enchanted_book"), "snoep": item("cookie"), "hoed": merk("hoed", 3), "gewaad": leerstuk("chestplate", 0x3F5BE0)}
+        bord = {"stok": merk("stok", 2), "boek": boek(2), "snoep": item(waren.PLAAT["snoep"][5]), "hoed": merk("hoed", 3), "gewaad": jas(3)}
         if n in bord:
             for k in (0, 180):
                 r.append(ding(["wt.steeg"], pos, bord[n], 1.6, (yaw + 90 + k) % 360))
@@ -58,19 +63,24 @@ def bewoners(p):
             r.append(f'summon item_display {pos} {{Tags:["wt.steeg","wt.sbz"],brightness:{{sky:15,block:13}},{DRAGER},Passengers:[{",".join(gewoon()).replace("wt.bz", "wt.steeg")}]}}')
             r += ["execute as @e[tag=wt.sbz] run rotate @s 0 -20", "execute as @e[tag=wt.sbz] on passengers run rotate @s 0 -20", "tag @e[tag=wt.sbz] remove wt.sbz"]
     # koopwaar op de toonbank en aan de muur
-    for i, x in ((1, -3), (3, -1.2), (4, 1)):
-        pos, yaw = naar("stok", x, 2.12, -5)
-        r.append(ding(["wt.steeg"], pos, merk("stok", i), .7, yaw, "[-.707f,0f,0f,.707f]"))
+    for i, x in enumerate((-3.1, -2.2, -1.3, 1.3, 2.2, 3.1), 1):
+        pos, yaw = naar("stok", x, 3.35, -6.3)
+        r.append(ding(["wt.steeg"], pos, merk("stok", i), .95, yaw, f"[0f,0f,{.1 if i % 2 else -.1}f,.995f]"))
     for i, x, y, z in ((1, -3, 2.45, -1), (2, -3, 2.45, -2), (4, -3, 2.45, -3), (3, -2, 4.35, -6.9), (7, 0, 4.35, -6.9), (8, 2, 4.35, -6.9), (6, -1.5, 2.3, -5), (5, -2.8, 2.3, -5)):
         pos, yaw = naar("hoed", x, y, z)
         r.append(ding(["wt.steeg"], pos, merk("hoed", i), 1.2, yaw))
     for i, x in ((1, -3), (3, -1.5), (4, 0), (5, 1.5), (8, 3)):
-        k = S["gewaden"][i - 1]["kleur"]
         pos, yaw = naar("gewaad", x, 3.5 if x % 3 else 3.4, -6.4)
-        r.append(ding(["wt.steeg"], pos, leerstuk("chestplate", k[0]), .9, yaw))
-    for y, x in ((2.7, -3), (3.5, 0)):
-        pos, yaw = naar("bezem", x, y, -6.7)
-        r.append(f'summon item_display {pos} {{Tags:["wt.steeg","wt.sbz"],brightness:{{sky:15,block:13}},{DRAGER},Passengers:[{",".join(gewoon()).replace("wt.bz", "wt.steeg")}]}}')
+        r.append(ding(["wt.steeg"], pos, jas(i), 1.1, yaw))
+    for i, x, y, z in ((1, -3, 2.4, -5), (2, -1, 2.4, -5), (3, 1, 2.4, -5), (4, -2.6, 3.5, -6.2), (5, -1.5, 3.9, -6.2), (6, 1.5, 3.9, -6.2), (7, 2.6, 3.5, -6.2), (8, -2.2, 4.6, -6.2), (9, 2.2, 4.6, -6.2)):
+        pos, yaw = naar("boek", x, y, z)     # de spreukboeken zweven voor de kasten
+        r.append(ding(["wt.steeg"], pos, boek(i), .75, yaw))
+    for i, x, y, z in ((1, -3, 2.3, -5), (2, -1, 2.3, -5), (3, 1, 2.3, -5), (4, -2, 3.9, -6.2), (5, 1.2, 3.9, -6.2), (6, 2.4, 3.9, -6.2)):
+        pos, yaw = naar("snoep", x, y, z)
+        r.append(ding(["wt.steeg"], pos, item(waren.PLAAT["snoep"][i - 1]), .75, yaw))
+    for k, x, y in ((1, -2, 2.6), (2, 2.1, 2.9), (3, -2, 3.5), (4, 2.1, 3.8)):
+        pos, yaw = naar("bezem", x, y, -6.6)
+        r.append(f'summon item_display {pos} {{Tags:["wt.steeg","wt.sbz"],brightness:{{sky:15,block:13}},{drager(k)},Passengers:[{",".join(gewoon(k)).replace("wt.bz", "wt.steeg")}]}}')
         r += [f"execute as @e[tag=wt.sbz] run rotate @s {(yaw + 90) % 360} 0", f"execute as @e[tag=wt.sbz] on passengers run rotate @s {(yaw + 90) % 360} 0", "tag @e[tag=wt.sbz] remove wt.sbz"]
     r.append(tekstblok(["wt.steeg"], j([{"text": "✦ " + ST["naam"] + " ✦", "color": "gold", "bold": True}, {"text": "\n" + ST["onder"], "color": "white", "bold": False}]), f"0.5 {G + 7.2} -27.4", DONKER, schaal=1.5, zicht=1))
     r.append(tekstblok(["wt.steeg"], j({"text": ST["naam"], "color": "gold", "bold": True}), f"0.5 {G + 9.2} -54.5", DONKER, schaal=1.6, zicht=.8))

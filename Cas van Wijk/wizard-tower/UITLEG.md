@@ -6,9 +6,9 @@ Voor Minecraft Java **26.3**. De server draait op **Java 25**. Vrienden joinen m
 
 1. Zet de server uit en maak een kopie van de map `world`.
 2. Vervang alleen `world/datapacks/Wizard_Tower_datapack.zip` door de nieuwe. Upload **niet** de nieuwe wereld, want dan ben je alles kwijt.
-3. Start de server. Na een paar seconden zijn de torens bijgewerkt en is de Leegte gebouwd. Geld, niveaus en torens blijven staan.
+3. Start de server. Na ongeveer een halve minuut zijn de torens bijgewerkt en is de Toversteeg gebouwd. Geld, niveaus en torens blijven staan.
 
-Doe dit echt met uit- en aanzetten. Met alleen `/reload` kent Minecraft de Leegte en het Toverboek nog niet.
+Doe dit echt met uit- en aanzetten. Met alleen `/reload` kent Minecraft de nieuwe menu's nog niet.
 
 ## Uploaden en starten (kant-en-klare wereld)
 
@@ -17,6 +17,18 @@ Doe dit echt met uit- en aanzetten. Met alleen `/reload` kent Minecraft de Leegt
 3. Upload die map naar de hoofdmap van de server. Staat er al een map `world`, geef die dan eerst een andere naam.
 4. Zet in `server.properties`: `level-name=world`, `gamemode=adventure`, `difficulty=peaceful`, `spawn-protection=0`, `allow-flight=true` en `command-spam-threshold-seconds=60`. Dat laatste voorkomt dat je wordt gekickt als je heel snel achter elkaar iets kiest in het Toverboek.
 5. Start de server. Alles staat er al; je hoeft niets te installeren.
+
+## Nieuw: de Toversteeg
+
+Een winkelstraat tussen de paarse en de blauwe toren door. Je kunt er ook heen via het Toverboek (`G`) → Naar de Toversteeg. In elke winkel stap je op de gouden knop voor de toonbank.
+
+- **Toverstok:** de eerste is gratis en kiest jou. Er zijn er zes en ze kunnen allemaal hetzelfde. Rechtermuisknop = toveren, sluipen + rechtermuisknop = volgende spreuk.
+- **Spreuken:** twee krijg je bij je eerste stok, zeven koop je in de boekwinkel en twee moet je vinden. Ze zijn alleen voor de lol: niets doet pijn, maakt iets kapot of levert geld op.
+- **Hoeden, gewaden, bezems en snoep:** alles wat je koopt houd je, ook na een Ascensie. Alle bezems vliegen even snel.
+- **Geheime kamers:** er zijn er vier, met vier zegels. Hints staan in je Toverboek, bij de knop Geheimen. Ga met je muis op een zegel staan. Elke server heeft een eigen geheime code.
+- **Glimvangst:** een balspel op bezems boven het plein, en helemaal vrijwillig. Elk half uur komt er een uitnodiging in de chat; wie niets doet, merkt er verder niets van. Zelf starten kan via het Toverboek.
+
+Prijzen, namen en raadsels staan in `instellingen.toml`. Daar staan dus ook de antwoorden: niet kijken als je zelf wilt zoeken.
 
 ## De intro
 
@@ -43,7 +55,7 @@ Typ in de **console** van je host (zonder schuine streep): `op JouwNaam`
 
 ## Het texture pack (leuk, maar niet nodig)
 
-`oplevering/Wizard_Tower_texturepack.zip` geeft eigen magische plaatjes: alle producten, een bewegende band, runenknoppen, sterlampen, een magische zon en maan en een eigen racebezem: de Nachtzwaluw. Zonder dit pack werkt het spel precies hetzelfde, met gewone Minecraft-voorwerpen. Kies zelf hoe je het deelt:
+`oplevering/Wizard_Tower_texturepack.zip` geeft eigen magische plaatjes: alle producten en alles uit de Toversteeg (toverstokken, hoeden, gewaden, bezems, spreukboeken, snoep), een bewegende band, runenknoppen, lantaarns met een ster erin, toverbloemen, glas-in-lood, boekenkasten en een magische zon en maan. Zonder dit pack werkt het spel precies hetzelfde, met gewone Minecraft-voorwerpen. Kies zelf hoe je het deelt:
 
 - **Iedereen zelf:** zet de zip in je map `resourcepacks` (in het spel: Opties → Pakketten → Map openen) en zet hem aan.
 - **Via de server:** zet de zip ergens online met een directe downloadlink en vul die in `server.properties` in bij `resource-pack=`. Laat `require-resource-pack=false` staan. Spelers krijgen dan bij het joinen de vraag of ze het pack willen. Verander je het pack later, geef de zip dan een nieuwe naam, anders houden spelers het oude.

@@ -15,13 +15,23 @@ NAAM = {"spreuk": "Spreuken", "stok": "Toverstokken", "hoed": "Hoeden", "gewaad"
 SNOEP, SNOEP_NR = S["snoep"], 500
 STEEG = "x=-16,y=40,z=-98,dx=42,dy=60,dz=44"   # hier mag je kopen
 WINKEL = {w["id"]: w for w in S["steeg"]["winkels"]}
-MERK = '"minecraft:custom_data":{{wt:1b,{}}}'
+# plaatje naast de naam in de menu's: gewone Minecraft-plaatjes die nergens anders in het spel te zien zijn.
+# Het texture pack tekent er de echte spreuk, stok of hoed overheen. Snoep ligt zo ook in de winkel.
+PLAAT = {"spreuk": ("glowstone_dust", "blaze_powder", "trial_key", "pink_petals", "rabbit_foot", "phantom_membrane", "bucket", "iron_nugget", "golden_apple", "magenta_dye", "name_tag"),
+         "stok": ("stick", "breeze_rod", "blaze_rod", "bone", "bamboo", "arrow"), "hoed": ("chainmail_helmet", "wheat_seeds", "netherite_helmet", "mushroom_stew", "dragon_breath", "brown_egg", "diamond_helmet", "golden_helmet", "turtle_helmet"),
+         "gewaad": ("chainmail_chestplate", "turtle_scute", "diamond_chestplate", "copper_chestplate", "iron_chestplate", "netherite_chestplate", "emerald", "golden_chestplate"), "bezem": ("wheat", "fire_charge", "snowball", "gold_ingot"),
+         "snoep": ("cocoa_beans", "slime_ball", "sugar", "glow_ink_sac", "beetroot", "honey_bottle")}
+assert all(len(PLAAT[q]) == len(l) for q, l in [(q, v[0]) for q, v in SOORTEN.items()] + [("snoep", SNOEP)])
+
+
+def plaat(soort, i):
+    return {"type": "object", "atlas": "minecraft:items", "sprite": f"minecraft:item/{PLAAT[soort][i - 1]}"}
 
 
 def prijs_tekst(n):
-    if n < MLD:
+    if n < 10**6 or n % 10**5 and n < MLD:
         return f"{n:,}".replace(",", ".")
-    for deel, naam in ((10**18, "trln"), (10**15, "bld"), (10**12, "bln"), (MLD, "mld")):
+    for deel, naam in ((10**18, "trln"), (10**15, "bld"), (10**12, "bln"), (MLD, "mld"), (10**6, "mln")):
         if n >= deel:
             return f"{n / deel:g} {naam}".replace(".", ",")
 
@@ -40,7 +50,7 @@ def voorwerp(soort, i):
 def gewaad(i):
     d = S["gewaden"][i - 1]
     vorm, stof = d["rand"]
-    rest = f'custom_data={{wt:1b,wt_gewaad:{i}}},trim={{pattern:"minecraft:{vorm}",material:"minecraft:{stof}"}},item_name={j({"text": d["naam"], "color": "aqua"})},enchantments={{"minecraft:binding_curse":1}},enchantment_glint_override=false,unbreakable={{}},tooltip_display={{hidden_components:["minecraft:unbreakable","minecraft:dyed_color","minecraft:trim","minecraft:attribute_modifiers","minecraft:enchantments"]}}'
+    rest = f'custom_data={{wt:1b,wt_gewaad:{i}}},custom_model_data={{strings:["wt_gewaad{i}"]}},trim={{pattern:"minecraft:{vorm}",material:"minecraft:{stof}"}},item_name={j({"text": d["naam"], "color": "aqua"})},enchantments={{"minecraft:binding_curse":1}},enchantment_glint_override=false,unbreakable={{}},tooltip_display={{hidden_components:["minecraft:unbreakable","minecraft:dyed_color","minecraft:trim","minecraft:attribute_modifiers","minecraft:enchantments"]}}'
     return [(plek, f"minecraft:leather_{stuk}[dyed_color={k},{rest}]") for plek, stuk, k in zip(("chest", "legs", "feet"), ("chestplate", "leggings", "boots"), d["kleur"])]
 
 
@@ -84,9 +94,9 @@ def per_soort(p, soort):
                   f"execute if score #ok {TMP} matches 0 run return 0", f"function wt:waar/krijg_{soort}{i}"]
         p.zet(f"waar/{soort}{i}", r)
         p.zet(f"waar/krijg_{soort}{i}", ["function wt:waar/begin", f"scoreboard players set #m {TMP} {2 ** (i - 1)}", f"function wt:waar/heeft_{soort}", f"execute if score #k {TMP} matches 1 run return 0", f"{O} @s wt.{bits} += #m {TMP}",
-                                          "tellraw @s " + j([{"text": T["spreuk_geleerd"] if soort == "spreuk" else T["waar_gekocht"], "color": "light_purple"}, {"text": d["naam"], "color": "aqua"}] + ([{"text": "\n" + d["uitleg"], "color": "gray"}] if "uitleg" in d else [])),
+                                          "tellraw @s " + j([{"text": T["spreuk_geleerd"] if soort == "spreuk" else T["waar_gekocht"], "color": "light_purple"}, plaat(soort, i), {"text": " " + d["naam"], "color": "aqua"}] + ([{"text": "\n" + d["uitleg"], "color": "gray"}] if "uitleg" in d else [])),
                                           "execute at @s run particle end_rod ~ ~1 ~ .5 .8 .5 .06 30 normal", "execute at @s run playsound entity.player.levelup player @a[distance=..12] ~ ~ ~ .5 1.4", f"function wt:waar/kies_{soort}{i}"])
-        naam = lambda voor: "title @s actionbar " + j([{"text": voor, "color": "light_purple"}, {"text": d["naam"], "color": "aqua"}])
+        naam = lambda voor: "title @s actionbar " + j([{"text": voor, "color": "light_purple"}, plaat(soort, i), {"text": " " + d["naam"], "color": "aqua"}])
         if soort in ("hoed", "gewaad"):      # nog een keer kiezen = uitdoen
             r = [f"execute if score @s wt.{keuze} matches {i} run return run function wt:waar/uit_{soort}", f"scoreboard players set @s wt.{keuze} {i}", "function wt:speler/kleed", "execute at @s run playsound item.armor.equip_leather player @s ~ ~ ~ 1 1"]
         elif soort == "stok":
@@ -136,13 +146,14 @@ def eerste_stok(p):
 def snoep(p):
     for i, d in enumerate(SNOEP, 1):
         p.zet(f"waar/snoep{i}", ["function wt:waar/begin", f"execute if score #w {TMP} matches 0 run return run tellraw @s " + j({"text": T["waar_ver"], "color": "yellow"}), "execute if score @s wt.baan matches 1.. run return 0", f"scoreboard players set #ph {TMP} 0", f"scoreboard players set #pl {TMP} {d['prijs']}",
-                                 "function wt:speler/betaal", f"execute if score #ok {TMP} matches 0 run return 0", "execute at @s run playsound entity.generic.eat player @a[distance=..10] ~ ~ ~ 1 1", "title @s actionbar " + j([{"text": "✦ "}, {"text": d["naam"], "color": "light_purple"}]), "scoreboard players set @s wt.meld 8", f"function wt:snoep/{d['id']}"])
+                                 "function wt:speler/betaal", f"execute if score #ok {TMP} matches 0 run return 0", "execute at @s run playsound entity.generic.eat player @a[distance=..10] ~ ~ ~ 1 1", "title @s actionbar " + j([{"text": "✦ "}, plaat("snoep", i), {"text": " " + d["naam"], "color": "light_purple"}]), "scoreboard players set @s wt.meld 8", f"function wt:snoep/{d['id']}"])
     p.zet("waar/doe_snoep", [f"execute if score #m {TMP} matches {SNOEP_NR + i} run return run function wt:waar/snoep{i}" for i in range(1, len(SNOEP) + 1)])
 
 
-def knop(label, nr=None, tip="", kleur="white", breed=150):
+def knop(label, nr=None, tip="", kleur="white", breed=150, beeld=None):
     actie = {"action": {"type": "minecraft:run_command", "command": f"trigger wt.menu set {nr}"}} if nr is not None else {}
-    return {"label": {"text": label, "color": kleur}, **({"tooltip": {"text": tip}} if tip else {}), "width": breed, **actie}
+    tekst = {"text": label, "color": kleur} if beeld is None else {"text": "", "extra": [beeld, {"text": "  " + label, "color": kleur}]}
+    return {"label": tekst, **({"tooltip": {"text": tip}} if tip else {}), "width": breed, **actie}
 
 
 def toon(titel, tekst, kol):
@@ -157,20 +168,20 @@ def menus(p):
             tip, prijs = d.get("uitleg", ""), prijs_tekst(max(0, d["prijs"]))
             regel = lambda *q: "\n".join(x for x in q if x)
             r += [f"scoreboard players set #m {TMP} {2 ** (i - 1)}", f"function wt:waar/heeft_{soort}",
-                  f"execute if score #k {TMP} matches 1 unless score @s wt.{keuze} matches {i} run {erbij}{j(knop(d['naam'], nr + i, tip, 'aqua', 190))}", f"execute if score #k {TMP} matches 1 if score @s wt.{keuze} matches {i} run {erbij}{j(knop('✔ ' + d['naam'], nr + i, tip, 'yellow', 190))}"]
+                  f"execute if score #k {TMP} matches 1 unless score @s wt.{keuze} matches {i} run {erbij}{j(knop(d['naam'], nr + i, tip, 'aqua', 198, plaat(soort, i)))}", f"execute if score #k {TMP} matches 1 if score @s wt.{keuze} matches {i} run {erbij}{j(knop('✔ ' + d['naam'], nr + i, tip, 'yellow', 198, plaat(soort, i)))}"]
             if d["prijs"] < 0:
-                r.append(f"execute if score #k {TMP} matches 0 run {erbij}{j(knop(T['onbekend'], None, T['waar_geheim'], 'dark_gray', 190))}")
+                r.append(f"execute if score #k {TMP} matches 0 run {erbij}{j(knop(T['onbekend'], None, T['waar_geheim'], 'dark_gray', 198))}")
             else:
-                r += [f"execute if score #k {TMP} matches 0 if score #w {TMP} matches 1 run {erbij}{j(knop(d['naam'] + ' · ' + prijs, nr + i, regel(tip, T['prijs'].format(prijs=prijs)), 'white', 190))}",
-                      f"execute if score #k {TMP} matches 0 if score #w {TMP} matches 0 run {erbij}{j(knop(d['naam'], None, regel(tip, T['waar_tekoop'].format(prijs=prijs)), 'gray', 190))}"]
+                r += [f"execute if score #k {TMP} matches 0 if score #w {TMP} matches 1 run {erbij}{j(knop(d['naam'] + ' · ' + prijs, nr + i, regel(tip, T['prijs'].format(prijs=prijs)), 'white', 198, plaat(soort, i)))}",
+                      f"execute if score #k {TMP} matches 0 if score #w {TMP} matches 0 run {erbij}{j(knop(d['naam'], None, regel(tip, T['waar_tekoop'].format(prijs=prijs)), 'gray', 198, plaat(soort, i)))}"]
         if soort in ("hoed", "gewaad"):
-            r.append(erbij + j(knop(T["waar_geen"], nr, "", "gray", 190)))
+            r.append(erbij + j(knop(T["waar_geen"], nr, "", "gray", 198)))
         w = WINKEL[winkel]
         p.zet(f"menu/{soort}", r + toon(NAAM[soort], T["stok_uitleg"] if soort == "spreuk" else T["kleedkamer_uitleg"], 2))
         p.zet(f"winkel/{soort}", ["scoreboard players set @s wt.op 1"] + (["execute unless score @s wt.stok matches 1.. run return run function wt:waar/eerste_stok"] if soort == "stok" else []) + r + toon(w["naam"], f"{w['winkelier']}: “{w['groet']}”", 2))
     w = WINKEL["snoep"]
     p.js("data/wt/dialog/snoep.json", {"type": "minecraft:multi_action", "title": {"text": w["naam"], "color": "light_purple"}, "pause": False, "columns": 2, "body": [{"type": "minecraft:plain_message", "contents": {"text": f"{w['winkelier']}: “{w['groet']}”"}, "width": 360}],
-                                       "actions": [knop(f"{d['naam']} · {prijs_tekst(d['prijs'])}", SNOEP_NR + i, d["uitleg"], "light_purple", 190) for i, d in enumerate(SNOEP, 1)]})
+                                       "actions": [knop(f"{d['naam']} · {prijs_tekst(d['prijs'])}", SNOEP_NR + i, d["uitleg"], "light_purple", 198, plaat("snoep", i)) for i, d in enumerate(SNOEP, 1)]})
     p.zet("winkel/snoep", "dialog show @s wt:snoep")
     p.js("data/wt/dialog/kleed.json", {"type": "minecraft:multi_action", "title": {"text": T["kleedkamer"], "color": "light_purple"}, "pause": False, "columns": 1, "body": [{"type": "minecraft:plain_message", "contents": {"text": T["kleedkamer_uitleg"]}, "width": 260}],
                                        "actions": [knop(NAAM[q], 9 + i, "", "aqua", 200) for i, q in enumerate(("hoed", "gewaad", "bezem", "stok"))]})

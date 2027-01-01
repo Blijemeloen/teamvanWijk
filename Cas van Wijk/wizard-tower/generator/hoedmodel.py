@@ -41,7 +41,7 @@ HOOFD = {"gui": {"rotation": [20, 205, 0], "translation": [0, -5.5, 0], "scale":
          "thirdperson_righthand": {"scale": [.4] * 3}, "firstperson_righthand": {"scale": [.4] * 3}}
 HAND = {"gui": {"rotation": [0, 0, -45], "scale": [.85] * 3}, "fixed": {"rotation": [0, 180, 0], "scale": [1] * 3}, "ground": {"scale": [.5] * 3},
         "thirdperson_righthand": {"rotation": [0, -90, 15], "translation": [0, 5, .5], "scale": [.85] * 3}, "thirdperson_lefthand": {"rotation": [0, 90, -15], "translation": [0, 5, .5], "scale": [.85] * 3},
-        "firstperson_righthand": {"rotation": [0, -90, -15], "translation": [1.13, 4.2, 1.13], "scale": [.68] * 3}, "firstperson_lefthand": {"rotation": [0, 90, 15], "translation": [1.13, 4.2, 1.13], "scale": [.68] * 3}}
+        "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [.41] * 3}, "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.13, 3.2, 1.13], "scale": [.41] * 3}}
 
 
 def punthoed(stof, donker, band, rand=21, buiging=0.0, hoogte=17, gesp=None, sterren=None):
@@ -88,6 +88,23 @@ def hoeden():
     uil.b(0, 12.3, -8.6, 1.8, 2.6, 1.6, "ff9a2e")
     for i in range(4):
         uil.b(-4.5 + 3 * i, 11.6 + (i % 2) * .8, 7.7, 2, 3, .6, "a87448")
+    draak = Model()                          # groene draak die je hoofd in zijn bek heeft
+    schub = lambda i: "2f8f5a" if i % 2 else "37a368"
+    draak.b(0, 13, 1, 16.4, 5.5, 14.5, schub(0)), draak.b(0, 18.4, 1.6, 13.5, 1.8, 12, schub(1)), draak.b(0, 12.6, 1, 16.8, .8, 15, "1f6a40")
+    draak.b(0, 13.4, -9.4, 10.5, 3.8, 7.4, schub(1)), draak.b(0, 17, -8.6, 8.6, 1.4, 6, schub(0)), draak.b(0, 12.8, -9.6, 11, .8, 7.8, "1f6a40")
+    for k in (-1, 1):
+        draak.b(k * 2.8, 16.8, -11.8, 2.4, 1.6, 2.2, schub(0)), draak.b(k * 2.8, 17.2, -13, 1.1, .9, .3, "123c24")      # neusgaten
+        draak.b(k * 5.2, 17.6, -5.8, 4, 3.6, 3, schub(1)), draak.b(k * 5.4, 18, -7.4, 3, 2.6, .6, "ffd23a", licht=8), draak.b(k * 5.4, 17.9, -7.8, .8, 2.8, .4, "1a1220"), draak.b(k * 5.2, 20.8, -6, 4.6, .9, 3.6, "1f6a40", "z", k * 15)
+        for q, (y, z, b, h) in enumerate(((19, 3, 2.6, 4), (22, 4.8, 2, 3.8), (25, 7, 1.3, 3.4))):                        # hoorns
+            draak.b(k * (4.6 + q * .7), y, z, b, h, b, ("e8d8b0", "f4e8c8", "fffaf0")[q], "x", 22.5)
+        for q, lang in enumerate((6.5, 5.4, 4)):                       # kam opzij
+            draak.b(k * (8.6 + q * .4), 13.6 + q * 2, 4.5 + q * .6, .6, 2.2, lang, "ffb03a" if q % 2 else "ff8a3a", "y", k * 30)
+        for q in range(4):                   # tanden
+            draak.b(k * (1.2 + q * 1.3 if q < 3 else 5), 11.6, -12.8 if q < 3 else -11, .9, 1.5, .9, "fffaf0")
+    for q in range(5):
+        draak.b(0, 19.4 - abs(q - 1) * .7, -3 + q * 2.9, 1, 3.4 - q * .3, 2.2, "ff8a3a" if q % 2 else "ffb03a", "x", 22.5)
+    for i, (x, y, z) in enumerate(((-8.3, 15, -3), (-8.3, 16.6, 0), (8.3, 15, -3), (8.3, 16.6, 0), (-3, 20, 3), (3, 20, 5))):
+        draak.b(x, y, z, 1.3, 1.3, 1.3, "5ac886", "y", 45)
     kristal = Model()
     kristal.b(0, 12.4, 0, 16, 2.4, 16, "c9a8ff"), kristal.b(0, 12.9, 0, 16.6, 1, 16.6, "ffe08a")
     for i in range(12):
@@ -106,39 +123,8 @@ def hoeden():
     for x, y, z in ((-5, 13.2, -8.1), (0, 13.6, -8.1), (5, 13, -8.1), (-8.1, 13.4, 2), (8.1, 13.2, -3), (3, 13.3, 8.1)):
         kroon.b(x, y, z, .9, .9, .9, "ffffff", "z", 45, 15)
     return {"leerling": punthoed("3346b8", "28379a", "ffd24a", sterren=[(-3.4, 16.8, -6.4, 2), (3, 20, -4.8, 1.6), (6.3, 17.6, 1, 1.5)]), "bloemen": krans,
-            "heks": punthoed("6a2fa8", "55248a", "2a1040", 23, 1.0, 15, gesp="ffd24a"), "zwam": zwam, "uil": uil, "kristal": kristal,
+            "heks": punthoed("6a2fa8", "55248a", "2a1040", 23, 1.0, 15, gesp="ffd24a"), "zwam": zwam, "draak": draak, "uil": uil, "kristal": kristal,
             "goud": punthoed("ffcc3a", "f0b020", "8a1f3a", 22, .55, 16, gesp="7af0ff", sterren=[(-3.6, 17, -6.2, 1.8), (3.2, 19.4, -5, 1.5)]), "sterren": kroon}
-
-
-def stok(hout, donker, punt, handvat, ringen=(), soort="ster"):
-    m = Model()
-    bocht = [0, .35, .5, .2, -.25, -.4, -.1, .25]
-    for i, a in enumerate(bocht):            # licht kromme steel, naar boven dunner
-        d = 1.9 - i * .13
-        m.b(a, i * 2.1, bocht[-1 - i] * .6, d, 2.2, d, hout if i % 2 else donker)
-    m.b(0, -2.2, 0, 2.6, 4.2, 2.6, handvat), m.b(0, -3, 0, 3.2, 1.1, 3.2, donker), m.b(0, 1.8, 0, 3, .9, 3, ringen[0] if ringen else donker)
-    for i, k in enumerate(ringen):
-        m.b(bocht[1 + i % 6], 4 + i * 1.75, 0, 2.3 - i * .1, .8, 2.3 - i * .1, k)
-    x, y = .25, 16.6
-    if soort == "ster":
-        for q in (0, 45):
-            m.b(x, y, 0, 3.4, 3.4, 1, punt, "z", q, 12), m.b(x, y + 1.2, 0, 1, 1, 3, punt, "x", q, 12)
-    elif soort == "maan":
-        for h in range(-120, 121, 30):
-            r = math.radians(h)
-            m.b(x + 2.1 * math.sin(r), y + 1.6 - 2.1 * math.cos(r), 0, 1.3 - abs(h) * .005, 1.3, 1, punt, licht=12)
-    elif soort == "kristal":
-        m.b(x, y - .3, 0, 2.2, 3.6, 2.2, punt, "y", 45, 12), m.b(x, y + 3, 0, 1.2, 1.5, 1.2, "ffffff", "y", 45, 15)
-        for k in (-1, 1):
-            m.b(x + k * 1.3, y - .8, 0, 1, 2.2, 1, punt, "z", -k * 22.5, 12)
-    else:                                    # vlam
-        m.b(x, y - .3, 0, 2.6, 2.2, 2.6, "ff8a1e", "y", 45, 14), m.b(x, y + 1.4, 0, 1.8, 1.8, 1.8, punt, "y", 0, 15), m.b(x, y + 2.9, 0, 1, 1.6, 1, "fff6c0", "y", 45, 15)
-    return m
-
-
-def stokken():
-    return [stok("9a6a3a", "7c5230", "ffe27a", "5a3a20", ("ffe27a",)), stok("b9c48a", "98a66e", "eaf0ff", "5f6f4a", ("dfe6ff",), "maan"), stok("b8524a", "94403c", "ffffff", "5c2420", ("ff5a5a", "ffb04a", "ffec5a", "6ae07a", "5ab8ff", "b47aff")),
-            stok("2c2430", "1e1822", "b45aff", "120e16", ("7a3fc4", "5a2a9a", "7a3fc4"), "kristal"), stok("efe9da", "cfc6b0", "a8ecff", "8a8272", ("8fdcff",), "kristal"), stok("5a4a2a", "46391f", "ffd24a", "2f5a30", ("d0342f", "2f7a3a"), "vlam")]
 
 
 def glimmer():
@@ -165,13 +151,13 @@ def plaatje():
 
 
 def pak(js, png, gevallen, S):
+    from stokmodel import stokken
     def erbij(voorwerp, merk, naam, model, tonen):
         js(f"assets/wt/models/item/{naam}.json", model.json(tonen))
         gevallen.setdefault(voorwerp, []).append((merk, {"type": "minecraft:model", "model": f"wt:item/{naam}"}))
     h = hoeden()
     for i, d in enumerate(S["hoeden"], 1):
-        if d["id"] in h:                     # de drakenkop is van zichzelf al mooi
-            erbij(d["voorwerp"], f"wt_hoed{i}", f"hoed_{d['id']}", h[d["id"]], HOOFD)
+        erbij(d["voorwerp"], f"wt_hoed{i}", f"hoed_{d['id']}", h[d["id"]], HOOFD)
     for i, (d, m) in enumerate(zip(S["stokken"], stokken(), strict=True), 1):
         erbij(d["voorwerp"], f"wt_stok{i}", f"stok{i}", m, HAND)
     erbij("gold_block", "wt_glim", "glimmer", glimmer(), {})

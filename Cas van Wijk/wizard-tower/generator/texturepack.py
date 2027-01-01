@@ -14,9 +14,15 @@ import numpy as np
 from PIL import Image
 
 import bezemmodel
+import gewaadplaatjes
 import hoedmodel
+import icoon3d
 import plaatjes_1_4 as p1
 import plaatjes_5_8 as p5
+import sfeerplaatjes
+import stokmodel
+import waarplaatjes
+import waren
 from doek import N, X, Y, Doek, cirkel, ellips, hex_, kromme, lijn, ster, strook, veelhoek
 from eco import ETAGES, MAP, S
 
@@ -138,6 +144,24 @@ def icoon():
     return im
 
 
+def koopwaar(js, png, gevallen):
+    """De plaatjes naast de namen in de winkelmenu's, de spreukboeken in de boekwinkel en het snoep."""
+    alles = hoedmodel.hoeden()
+    stokken = [m.json({}) for m in stokmodel.stokken()]
+    kleuren = hoedmodel.plaatje()
+    beelden = {"spreuk": [waarplaatjes.SPREUKEN[d["id"]][0]().beeld() for d in S["spreuken"]], "snoep": [waarplaatjes.SNOEP[d["id"]]().beeld() for d in S["snoep"]],
+               "hoed": [icoon3d.teken(alles[d["id"]].json({}), kleuren, [("y", 205), ("x", 18)]) for d in S["hoeden"]], "stok": [icoon3d.teken(m, kleuren, [("y", 20), ("z", -45)]) for m in stokken],
+               "bezem": [icoon3d.teken(bezemmodel.model(k), bezemmodel.plaat(k), [("y", -62), ("x", 26), ("z", 24)]) for k in range(1, len(S["bezems"]) + 1)],
+               "gewaad": [gewaadplaatjes.icoon("chestplate", d["kleur"][0], q["motief"], q["kleur"]) for d, q in zip(S["gewaden"], gewaadplaatjes.SOORTEN)]}
+    for soort, rij in beelden.items():
+        for naam, beeld in zip(waren.PLAAT[soort], rij, strict=True):
+            png(f"assets/minecraft/textures/item/{naam}.png", beeld)
+    for i, d in enumerate(S["spreuken"], 1):
+        png(f"assets/wt/textures/item/boek{i}.png", waarplaatjes.boek(d["id"]))
+        js(f"assets/wt/models/item/boek{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"wt:item/boek{i}"}})
+        gevallen.setdefault("book", []).append((f"wt_boek{i}", {"type": "minecraft:model", "model": f"wt:item/boek{i}"}))
+
+
 def maak(doel):
     def js(pad, inhoud):
         p = doel / pad
@@ -171,6 +195,9 @@ def maak(doel):
             gevallen.setdefault(voorwerp, []).append((f"wt_{n}", {"type": "minecraft:model", "model": f"wt:item/{n}"}))
     bezemmodel.pak(js, png, gevallen)
     hoedmodel.pak(js, png, gevallen, S)
+    gewaadplaatjes.pak(js, png, gevallen, S)
+    koopwaar(js, png, gevallen)
+    sfeerplaatjes.pak(js, png)
     for voorwerp, rij in gevallen.items():
         js(f"assets/minecraft/items/{voorwerp}.json", {**gewoon[voorwerp], "model": {"type": "minecraft:select", "property": "minecraft:custom_model_data",
                                                                                      "cases": [{"when": merk, "model": model} for merk, model in rij], "fallback": gewoon[voorwerp]["model"]}})

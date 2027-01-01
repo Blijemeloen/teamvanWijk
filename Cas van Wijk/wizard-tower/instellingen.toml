@@ -1053,7 +1053,7 @@ voorwerp = "red_mushroom_block"
 id = "draak"
 naam = "Drakenkop"
 prijs = 100_000_000
-voorwerp = "dragon_head"
+voorwerp = "green_glazed_terracotta"
 [[hoeden]]
 id = "uil"
 naam = "Uilenmuts"
@@ -1105,7 +1105,7 @@ rand = ["spire", "quartz"]
 naam = "Nachtgewaad"
 prijs = 10_000_000_000
 kleur = [0x191428, 0x191428, 0x0C0A14]
-rand = ["silence", "amethyst"]
+rand = ["eye", "amethyst"]
 [[gewaden]]
 naam = "Smaragdgewaad"
 prijs = 750_000_000_000

@@ -134,4 +134,5 @@ def bezoekers(p):
                                     "execute as @a unless score @s wt.toren matches 1.. at @s run playsound entity.player.levelup player @s ~ ~ ~ .7 1.2"])
     # terug op de server
     p.zet("speler/terug", ["scoreboard players set @s wt.weg 0", "execute unless score @s wt.gezien matches 1.. run return 0", "scoreboard players enable @s wt.menu", "scoreboard players enable @s wt.code", "function wt:waar/begin", "execute if score @s wt.intro matches 1.. run return run function wt:intro/terug", "execute if score @s wt.baan matches 1.. run function wt:baan/weg",
-                           "function wt:speler/vol", f"execute unless score @s wt.toren matches 1.. if score #k {TMP} matches {len(TORENS)} run function wt:bezoeker/welkom", "function wt:speler/titel"])
+                           "function wt:speler/vol", f"execute unless score @s wt.toren matches 1.. if score #k {TMP} matches {len(TORENS)} run function wt:bezoeker/welkom", "function wt:speler/titel",
+                           "execute if entity @s[tag=!wt.steegtip] unless score @s wt.stok matches 1.. run tellraw @s " + j({"text": T["steeg_nieuw"], "color": "gold"}), "tag @s add wt.steegtip"])
