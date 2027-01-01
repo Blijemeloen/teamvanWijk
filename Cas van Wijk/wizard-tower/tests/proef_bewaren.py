@@ -71,7 +71,7 @@ def toren(s, t):
 
 
 def leeg(s, t):
-    nu = (s.score(f"#t{t}", "bezet"), s.score(f"#t{t}", "etages"), sum(map(sum, niveaus(s, t))), tel(s, f"wt.p{t}"), tel(s, f"wt.d{t}"), tel(s, f"wt.v{t}"), s.score(f"wt-toren-{t}", "top"),
+    nu = (s.score(f"#t{t}", "bezet") or 0, s.score(f"#t{t}", "etages"), sum(map(sum, niveaus(s, t))), tel(s, f"wt.p{t}"), tel(s, f"wt.d{t}"), tel(s, f"wt.v{t}"), s.score(f"wt-toren-{t}", "top"),
             "has the following" in s.c(f"data get storage wt:sys torens.t{t}"))
     if nu != (0, 1, 8, 0, 0, 0, None, False):          # elke etage begint met een bron op niveau 1
         print("       niet leeg:", t, nu, flush=True)
