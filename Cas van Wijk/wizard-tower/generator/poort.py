@@ -62,6 +62,42 @@ def delen():
     return uit
 
 
+def balk(p, map_, pot, bar):
+    """Zet de bedragen klaar als tekst en vult de balk: pot = wat erin zit, pot_doel = wat erin moet."""
+    rs = [f"{O} #h {TMP} = {pot}_doel wt.vh", f"{O} #l {TMP} = {pot}_doel wt.vl", "function wt:getal/toon", f"data modify storage wt:sys {map_}.doel set from storage wt:f uit",
+          f"{O} #h {TMP} = {pot} wt.vh", f"{O} #l {TMP} = {pot} wt.vl", "function wt:getal/toon", f"data modify storage wt:sys {map_}.in set from storage wt:f uit"]
+    # kleine doelen tellen in miljoenen, grote in miljarden; zo past het altijd op de balk
+    klein = lambda w: [f"{O} #k {TMP} = {w} wt.vl", f"{O} #k {TMP} /= #1000000 wt.sys", f"{O} #n {TMP} = {w} wt.vh", f"{O} #n {TMP} *= #1000 wt.sys", f"{O} #k {TMP} += #n {TMP}"]
+    for stuk, lijf, regels in (("klein", "..999", klein), ("groot", "1000..", lambda w: [f"{O} #k {TMP} = {w} wt.vh"])):
+        for naam, wie in (("max", pot + "_doel"), ("value", pot)):
+            p.zet(f"{map_}/balk_{stuk}_{naam}", regels(wie) + [f"execute store result bossbar {bar} {naam} run scoreboard players get #k {TMP}"])
+            rs.append(f"execute if score {pot}_doel wt.vh matches {lijf} run function wt:{map_}/balk_{stuk}_{naam}")
+    p.zet(f"{map_}/balk", rs)
+
+
+def spaarpot(p, map_, pot, tekst, delen, effect):
+    """Geld in een gezamenlijke pot: geef10 = een tiende, geef2 = de helft, geef1 = alles; nooit meer dan er nog in past."""
+    for deel in delen:
+        p.zet(f"{map_}/geef{deel}", [
+            f"scoreboard players set #n {TMP} {deel}", f"scoreboard players set #d {TMP} {MLD // deel if deel > 1 else 0}",
+            f"{O} #gh {TMP} = @s wt.mh", f"{O} #k {TMP} = #gh {TMP}", f"{O} #k {TMP} %= #n {TMP}", f"{O} #gh {TMP} /= #n {TMP}", f"{O} #k {TMP} *= #d {TMP}",
+            f"{O} #gl {TMP} = @s wt.ml", f"{O} #gl {TMP} /= #n {TMP}", f"{O} #gl {TMP} += #k {TMP}", f"function wt:{map_}/geef"])
+    min_ = lambda a, b: [f"{O} {a[0]} -= {b[0]}", f"{O} {a[1]} -= {b[1]}", f"execute if score {a[1]} matches ..-1 run scoreboard players remove {a[0]} 1",
+                         f"execute if score {a[1]} matches ..-1 run scoreboard players add {a[1]} {MLD}"]
+    p.zet(f"{map_}/geef", [
+        f"execute if score #gh {TMP} matches ..0 if score #gl {TMP} matches ..0 run return run function wt:melding/poort_leeg",
+        f"{O} #h {TMP} = {pot}_doel wt.vh", f"{O} #l {TMP} = {pot}_doel wt.vl", *min_((f"#h {TMP}", f"#l {TMP}"), (f"{pot} wt.vh", f"{pot} wt.vl")),      # zoveel past er nog in
+        f"execute if score #gh {TMP} > #h {TMP} run function wt:{map_}/rest", f"execute if score #gh {TMP} = #h {TMP} if score #gl {TMP} > #l {TMP} run function wt:{map_}/rest",
+        *min_(("@s wt.mh", "@s wt.ml"), (f"#gh {TMP}", f"#gl {TMP}")),
+        f"{O} {pot} wt.vh += #gh {TMP}", f"{O} {pot} wt.vl += #gl {TMP}", f"execute if score {pot} wt.vl matches {MLD}.. run scoreboard players add {pot} wt.vh 1",
+        f"execute if score {pot} wt.vl matches {MLD}.. run scoreboard players remove {pot} wt.vl {MLD}",
+        f"{O} #h {TMP} = #gh {TMP}", f"{O} #l {TMP} = #gl {TMP}", "function wt:getal/toon",
+        "title @s actionbar " + j([{"text": tekst, "color": "light_purple"}, {"storage": "wt:f", "nbt": "uit", "interpret": True, "color": "yellow"}, {"text": f" {T['munten']}", "color": "gold"}]),
+        "scoreboard players set @s wt.meld 8", *effect,
+        f"execute if score {pot} wt.vh = {pot}_doel wt.vh if score {pot} wt.vl = {pot}_doel wt.vl run return run function wt:{map_}/vol", f"function wt:{map_}/stand"])
+    p.zet(f"{map_}/rest", [f"{O} #gh {TMP} = #h {TMP}", f"{O} #gl {TMP} = #l {TMP}"])
+
+
 def maak(p):
     from torens import tekstblok
     g = plein.GROND
@@ -73,7 +109,10 @@ def maak(p):
         rs += [f"setblock {x} {g} {z} gold_block", f"setblock {x} {g + 1} {z} {SCHIJF}",
                tekstblok(["wt.poort"], j([{"text": T["poort_knop"].format(procent=100 // deel), "color": "gold", "bold": True},
                                           {"text": "\n" + T["poort_knop_onder"], "color": "white", "bold": False}]), f"{x + .5} {g + 2.5} {z + .5}", DONKER, schaal=1.1, zicht=.8)]
-    rs += [tekstblok(["wt.poort", "wt.poort.stand"], '""', f"0.5 {g + 5} 0.5", kleur_int(0x90101018), schaal=2.1, zicht=1.5, breed=185)]
+    bord = lambda z: tekstblok(["wt.poort", "wt.poort.stand"], '""', f"0.5 {g + 5} {z}", kleur_int(0x90101018), schaal=2.1, zicht=1.5, breed=185)
+    pijl = lambda z: tekstblok(["wt.poort"], j({"text": T["leegte_poort"], "color": "aqua", "bold": True}), f"0.5 {g + 3.6} {z}", DONKER, schaal=1.3, zicht=1)
+    open_ = "execute if score #leegte wt.sys matches 1 run "
+    rs += ["execute unless score #leegte wt.sys matches 1 run " + bord(.5), open_ + "function wt:leegte/doorgang", *[open_ + f(z) for z in (2.6, -1.6) for f in (bord, pijl)]]
     rs += [f"execute if score #poort_vol wt.sys matches {i}.. run function wt:poort/deel{i}" for i in range(1, DELEN + 1)]
     p.zet("poort/bouw", rs + ["function wt:poort/stand"])
 
@@ -85,44 +124,18 @@ def maak(p):
            f"bossbar set wt:dubbel max {P['minuten'] * 1200}"]
     p.zet("poort/laad", rs)
 
-    # balk en bord: #1 = wat erin zit, #2 = doel
-    rs = [f"{O} #h {TMP} = #poort_doel wt.vh", f"{O} #l {TMP} = #poort_doel wt.vl", "function wt:getal/toon", "data modify storage wt:sys poort.doel set from storage wt:f uit",
-          f"{O} #h {TMP} = #poort wt.vh", f"{O} #l {TMP} = #poort wt.vl", "function wt:getal/toon", "data modify storage wt:sys poort.in set from storage wt:f uit"]
-    # kleine doelen tellen in miljoenen, grote in miljarden; zo past het altijd op de balk
-    for lijf, regels in (("..999", lambda w: [f"{O} #k {TMP} = {w} wt.vl", f"{O} #k {TMP} /= #1000000 wt.sys", f"{O} #n {TMP} = {w} wt.vh", f"{O} #n {TMP} *= #1000 wt.sys", f"{O} #k {TMP} += #n {TMP}"]),
-                         ("1000..", lambda w: [f"{O} #k {TMP} = {w} wt.vh"])):
-        for naam, wie in (("max", "#poort_doel"), ("value", "#poort")):
-            stuk = "klein" if lijf == "..999" else "groot"
-            p.zet(f"poort/balk_{stuk}_{naam}", regels(wie) + [f"execute store result bossbar wt:poort {naam} run scoreboard players get #k {TMP}"])
-            rs.append(f"execute if score #poort_doel wt.vh matches {lijf} run function wt:poort/balk_{stuk}_{naam}")
+    balk(p, "poort", "#poort", "wt:poort")
+    rs = ["function wt:poort/balk"]
     sb = lambda pad, kleur: {"storage": "wt:sys", "nbt": pad, "interpret": True, "color": kleur}
     rs += ["bossbar set wt:poort name " + j([{"text": T["poort"] + ": ", "color": "light_purple"}, sb("poort.in", "yellow"), {"text": " / ", "color": "gray"}, sb("poort.doel", "yellow"), {"text": " " + T["munten"], "color": "gold"}]),
-           "data modify entity @e[type=text_display,tag=wt.poort.stand,limit=1] text set value " + j([
+           "execute as @e[type=text_display,tag=wt.poort.stand] run data modify entity @s text set value " + j([
                {"text": T["poort"] + "\n", "color": "light_purple", "bold": True}, {**sb("poort.in", "yellow"), "bold": False}, {"text": " / ", "color": "gray", "bold": False},
                {**sb("poort.doel", "yellow"), "bold": False}, {"text": "\n" + T["poort_onder"].format(minuten=P["minuten"]), "color": "white", "bold": False}])]
     p.zet("poort/stand", rs)
 
-    # geld erin: eerst uitrekenen hoeveel, dan nooit meer dan er nog in past
-    for deel, rest in ((10, 10**8), (2, 5 * 10**8)):
-        p.zet(f"poort/geef{deel}", [
-            f"scoreboard players set #n {TMP} {deel}", f"scoreboard players set #d {TMP} {rest}",
-            f"{O} #gh {TMP} = @s wt.mh", f"{O} #k {TMP} = #gh {TMP}", f"{O} #k {TMP} %= #n {TMP}", f"{O} #gh {TMP} /= #n {TMP}", f"{O} #k {TMP} *= #d {TMP}",
-            f"{O} #gl {TMP} = @s wt.ml", f"{O} #gl {TMP} /= #n {TMP}", f"{O} #gl {TMP} += #k {TMP}", "function wt:poort/geef"])
-    min_ = lambda a, b: [f"{O} {a[0]} -= {b[0]}", f"{O} {a[1]} -= {b[1]}", f"execute if score {a[1]} matches ..-1 run scoreboard players remove {a[0]} 1",
-                         f"execute if score {a[1]} matches ..-1 run scoreboard players add {a[1]} {MLD}"]
-    p.zet("poort/geef", [
-        f"execute if score #gh {TMP} matches ..0 if score #gl {TMP} matches ..0 run return run function wt:melding/poort_leeg",
-        f"{O} #h {TMP} = #poort_doel wt.vh", f"{O} #l {TMP} = #poort_doel wt.vl", *min_((f"#h {TMP}", f"#l {TMP}"), ("#poort wt.vh", "#poort wt.vl")),      # zoveel past er nog in
-        f"execute if score #gh {TMP} > #h {TMP} run function wt:poort/rest", f"execute if score #gh {TMP} = #h {TMP} if score #gl {TMP} > #l {TMP} run function wt:poort/rest",
-        *min_(("@s wt.mh", "@s wt.ml"), (f"#gh {TMP}", f"#gl {TMP}")),
-        f"{O} #poort wt.vh += #gh {TMP}", f"{O} #poort wt.vl += #gl {TMP}", f"execute if score #poort wt.vl matches {MLD}.. run scoreboard players add #poort wt.vh 1",
-        f"execute if score #poort wt.vl matches {MLD}.. run scoreboard players remove #poort wt.vl {MLD}",
-        f"{O} #h {TMP} = #gh {TMP}", f"{O} #l {TMP} = #gl {TMP}", "function wt:getal/toon",
-        "title @s actionbar " + j([{"text": T["poort_gegeven"], "color": "light_purple"}, {"storage": "wt:f", "nbt": "uit", "interpret": True, "color": "yellow"}, {"text": f" {T['munten']}", "color": "gold"}]),
-        "scoreboard players set @s wt.meld 8", "playsound block.amethyst_block.chime player @s ~ ~ ~ 1 1.2", "playsound block.respawn_anchor.charge block @a[distance=..25] ~ ~ ~ .5 1.3",
-        f"particle reverse_portal 0.5 {MIDDEN} 0.5 3 3 .3 .05 60 force", "execute if score #poort wt.vh = #poort_doel wt.vh if score #poort wt.vl = #poort_doel wt.vl run return run function wt:poort/vol",
-        "function wt:poort/stand"])
-    p.zet("poort/rest", [f"{O} #gh {TMP} = #h {TMP}", f"{O} #gl {TMP} = #l {TMP}"])
+    spaarpot(p, "poort", "#poort", T["poort_gegeven"], (10, 2), [
+        "scoreboard players set @s wt.gaf 1", "playsound block.amethyst_block.chime player @s ~ ~ ~ 1 1.2", "playsound block.respawn_anchor.charge block @a[distance=..25] ~ ~ ~ .5 1.3",
+        f"particle reverse_portal 0.5 {MIDDEN} 0.5 3 3 .3 .05 60 force"])
     p.zet("melding/poort_leeg", ["title @s actionbar " + j({"text": T["poort_te_weinig"], "color": "yellow"}), "scoreboard players set @s wt.meld 8", "playsound block.note_block.bass player @s ~ ~ ~ .4 1"])
     p.zet("poort/vol", [
         "scoreboard players add #poort_vol wt.sys 1", "scoreboard players set #poort wt.vh 0", "scoreboard players set #poort wt.vl 0",

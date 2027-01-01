@@ -147,8 +147,15 @@ def boom(soort):
     return t
 
 
-def bos():
-    """Plekken van de bomen: (x, z, soort). Dicht aan de rand, open bij de torens."""
+def in_hoek(x, z):
+    return max(abs(x), abs(z)) < 59
+
+
+def bos(hoeken=False):
+    """Plekken van de bomen: (x, z, soort). Dicht aan de rand, open bij de torens.
+
+    In de vier hoeken stonden tot en met versie 3 ook bomen; daar liggen nu de banen. hoeken=True geeft juist die.
+    """
     r = random.Random(11)
     plekken, uit = [], []
     for _ in range(9000):
@@ -161,7 +168,11 @@ def bos():
             continue
         plekken.append((x, z))
         uit.append((x, z, r.choice([0, 0, 1, 1, 2, 3] if m < 66 else [1, 2, 2, 3, 3])))
-    return uit
+    return [b for b in uit if in_hoek(*b[:2]) == hoeken]
+
+
+def boomblokken(hoeken=False):
+    return {(x + a, GROND + 1 + y, z + c) for x, z, s in bos(hoeken) for a, y, c in boom(s).b}
 
 
 def ondergroei():

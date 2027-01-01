@@ -79,7 +79,8 @@ class Server:
         self.c("function wt:installeer")
         einde = time.time() + tijd
         while time.time() < einde:
-            if "forceloaded" not in self.c("forceload query -112 -112") and self.score("#t8", "etages"):
+            if "forceloaded" not in self.c("forceload query -112 -112") and self.score("#t8", "etages") \
+                    and (self.score("#leegte", "sys") is None or self.score("#leegte_klaar", "sys") == 1):      # oude versies hebben geen Leegte
                 time.sleep(1)
                 return
             time.sleep(.5)

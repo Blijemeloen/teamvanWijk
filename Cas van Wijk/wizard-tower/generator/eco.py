@@ -154,7 +154,7 @@ def verslag():
 
 
 def verslag_ascensie():
-    print("\nOpnieuw beginnen     bonus  prijzen     duur  langste wacht  inkomen aan het eind")
+    print("\nOpnieuw beginnen     bonus  prijzen     duur  langste wacht  inkomen vlak voor de laatste upgrade")
     for a in range(len(ASC)):
         lijst = simuleer(asc=a)
         print(f"{a} {ASC[a]['naam'] or 'eerste toren':<17} x{toon_factor(bonus(a)):<5} x{ASC[a]['prijs_keer']:<7} {lijst[-1][0] / 3600:5.2f} u  {max(r[1] for r in lijst) / 60:8.1f} min  {toon(int(lijst[-1][6])):>13} per seconde")
@@ -166,6 +166,17 @@ def verslag_ascensie():
         print(f"{samen} spelers: " + " + ".join(f"{u:.1f}" for u in uren) + f" = {sum(uren):.1f} uur, poort {stand['vol']} keer vol")
 
 
+def verslag_eindmachine():
+    """De prijs is per bouwer, dus alleen of met acht: de groep doet er samen even lang over."""
+    per = sum(per_seconde(e, [5] * 6, len(ASC) - 1) for e in ETAGES)
+    print(f"\nEindmachine (elke bouwer verdient {toon(int(per))} per seconde)")
+    som = 0
+    for i, d in enumerate(S["leegte"]["delen"], 1):
+        som += d["prijs"]
+        print(f"  {i:2} {d['naam']:<18} {toon(d['prijs']):>10} voor 1, {toon(d['prijs'] * 4):>11} voor 4, {toon(d['prijs'] * 8):>11} voor 8  {d['prijs'] / per / 3600:4.1f} uur, samen {som / per / 3600:4.1f}")
+
+
 if __name__ == "__main__":
     verslag()
     verslag_ascensie()
+    verslag_eindmachine()

@@ -40,6 +40,7 @@ class Bot:
         self.gemeld, self.sprongen = None, 0
         self.pos, self.klaar, self.fout = None, threading.Event(), None
         self.slot = threading.Lock()
+        self.nieuwe_wereld, self.menus = False, 0
         self.balk = []                       # ruwe teksten boven de werkbalk en in de chat
         self.s = socket.create_connection(("127.0.0.1", poort))
         self.s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
@@ -129,13 +130,17 @@ class Bot:
             self.sprongen += 1
             self.pos = tuple(v + (o[k] if vlag >> k & 1 else 0) for k, v in enumerate((x, y, z)))
             self.stuur(0, varint(n) + struct.pack(">dddff", *self.pos, 0, 0))
-            if not self.klaar.is_set():
+            if self.nieuwe_wereld or not self.klaar.is_set():
+                self.nieuwe_wereld = False
                 self.stuur(44)
                 self.klaar.set()
+        elif id_ == 84:                      # andere dimensie
+            self.nieuwe_wereld = True
         elif id_ == 32:
             self.fout = b[:300]
             raise ConnectionError
-        elif id_ in (89, 124):
+        elif id_ in (89, 124, 114, 116, 143):     # ook titels en menu's
+            self.menus += id_ == 143
             self.balk.append((time.time(), b))
 
     def _adem(self):
@@ -175,6 +180,16 @@ class Bot:
                 raise TimeoutError(f"{self.naam} staat op {self.pos}")
             time.sleep(.02)
         time.sleep(.15)
+
+    def kijk(self, yaw, pitch):
+        self.stuur(32, struct.pack(">ff", yaw, pitch) + b"\0")
+
+    def toetsen(self, vooruit=False, achteruit=False, sluip=False):
+        self.stuur(43, bytes([vooruit + 2 * achteruit + 32 * sluip]))
+
+    def typ(self, commando):
+        """Commando zoals een gewone speler zonder rechten het intypt."""
+        self.stuur(7, tekst(commando))
 
     def zag(self, woord, sinds):
         return any(t >= sinds and woord.encode() in b for t, b in self.balk)

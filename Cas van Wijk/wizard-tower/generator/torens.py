@@ -4,6 +4,7 @@ import eco
 import machines as M
 import plein
 import toren
+import versiering
 import torenstijl
 from bouwen import draai_xz, lucht
 from eco import ASC, ETAGES, MLD, S
@@ -163,7 +164,7 @@ def per_toren(p, t):
             regels.append(f"execute if score #t{t} wt.etages matches {f}.. run function wt:t{t}/f{f}/herstel")
         elif f > 1:
             regels.append(f"execute if score #t{t} wt.etages matches {f}.. run function wt:t{t}/f{f}/leeg")
-    p.zet(f"t{t}/herbouw", regels)
+    p.zet(f"t{t}/herbouw", [f"function wt:t{t}/versier"] + regels)   # eerst: bij een vrije toren stopt herbouw halverwege
     p.zet(f"t{t}/vrij_bord", [
         f"setblock {blok(t, kx, plein.GROND + 1, kz)} light_weighted_pressure_plate",
         tekstblok([f"wt.t{t}"], j([{"text": T["vrije_toren"], "color": kl["tekstkleur"], "bold": True},
@@ -219,6 +220,8 @@ def per_toren(p, t):
         rs += [c + f"run scoreboard players remove {F(f)} wt.timer 1" if f > 1 else f"scoreboard players remove {F(f)} wt.timer 1", c + f"if score {F(f)} wt.timer matches ..0 run function wt:t{t}/f{f}/maak"]
     rs += [f"execute if score #fase4 wt.sys matches {t % 4} as @e[type=item_display,tag=wt.p{t}] at @s run function wt:t{t}/band",
            f"execute if score #fase10 wt.sys matches {t} run function wt:t{t}/kijk",
+           f"execute if score @s wt.dier matches 1.. at @s run function wt:t{t}/dier",
+           f"execute if score #fase1200 wt.sys matches {t * 130} run function wt:dier/minuut",
            f"execute if score #il {TMP} matches 1.. run function wt:speler/verdien",
            f"execute if score #ih {TMP} matches 1.. if score #il {TMP} matches 0 run function wt:speler/verdien",
            f"execute if score #fase5 wt.sys matches {t % 5} run function wt:t{t}/balk"]
@@ -254,7 +257,7 @@ def per_toren(p, t):
     rs += [f"{O} #asc {TMP} = #t{t} wt.asc", f"execute if score #asc {TMP} matches 1.. positioned {plek(t, 0, plein.GROND, 0)} if entity @a[distance=..90] "
            f"run function wt:t{t}/stijl_sfeer"]
     p.zet(f"t{t}/stijl_sfeer", [f"execute if score #t{t} wt.etages matches {f} positioned ~ {vloer_y(f + 1)} ~ run return run function wt:stijl/sfeer" for f in range(1, NF + 1)])
-    p.zet(f"t{t}/kijk", rs)
+    p.zet(f"t{t}/kijk", rs + versiering.kijk_regel(t))
     rs = [f"execute if score @s wt.meld matches 1.. run return run scoreboard players remove @s wt.meld 1",
           f"{O} #h {TMP} = @s wt.mh", f"{O} #l {TMP} = @s wt.ml", "function wt:getal/toon",
           "data modify storage wt:f munten set from storage wt:f uit"]

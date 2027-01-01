@@ -63,6 +63,11 @@ def doos(t, straal, y, hoog):
 class Pak:
     def __init__(self):
         self.f = {}
+        self.los = {}                        # andere bestanden van het datapack: pad -> inhoud
+
+    def js(self, pad, inhoud):
+        assert pad not in self.los, pad
+        self.los[pad] = inhoud
 
     def zet(self, naam, regels):
         if isinstance(regels, str):
@@ -86,6 +91,8 @@ class Pak:
         js("pack.mcmeta", {"pack": {"min_format": 121, "max_format": 121, "description": T["titel"]}})
         js("data/minecraft/tags/function/load.json", {"values": ["wt:laad"]})
         js("data/minecraft/tags/function/tick.json", {"values": ["wt:tik"]})
+        for pad, inhoud in self.los.items():
+            js(pad, inhoud)
         js("data/wt/tags/block/knop.json", {"values": [
             "minecraft:light_weighted_pressure_plate", "minecraft:warped_pressure_plate"]})
         return sum(len(r) for r in self.f.values())

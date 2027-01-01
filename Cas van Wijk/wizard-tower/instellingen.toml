@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 
 [algemeen]
-versie = 3                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
+versie = 4                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
 startmunten = 15              # zo komt de eerste aankoop binnen een minuut
 upgrade_procent = 25          # elk niveau telt zoveel % van de basiswaarde erbij
 regenboog_kans = 2            # procent kans op een regenboogproduct bij de laatste machine
@@ -460,6 +460,398 @@ prijs = 64_000_000_000_000
 upgrades = [94_000_000_000_000, 150_000_000_000_000, 230_000_000_000_000, 410_000_000_000_000]
 item = "nether_star[enchantment_glint_override=true]"
 
+# ── De Leegte en de eindmachine ─────────────────────────────
+# prijs = per speler die meebouwt, in hele munten. Een speler met een volle toren verdient in de laatste ronde
+# ongeveer 10,46 bln per seconde; samen is dit 22 uur. Controleer met: python3 generator/eco.py
+[leegte]
+vuurwerk_seconden = 60
+
+[[leegte.delen]]
+naam = "Fundament"
+uitleg = "Zware steen met gouden runen"
+prijs = 30_000_000_000_000_000
+[[leegte.delen]]
+naam = "Pilaren"
+uitleg = "Vier torens van huilend obsidiaan"
+prijs = 41_000_000_000_000_000
+[[leegte.delen]]
+naam = "Leegtekern"
+uitleg = "Het hart dat alles aandrijft"
+prijs = 53_000_000_000_000_000
+[[leegte.delen]]
+naam = "Kristalspoelen"
+uitleg = "Ringen van amethist om de pilaren"
+prijs = 64_000_000_000_000_000
+[[leegte.delen]]
+naam = "Tandwielen"
+uitleg = "Reusachtige raderen van koper"
+prijs = 75_000_000_000_000_000
+[[leegte.delen]]
+naam = "Sterrenbuizen"
+uitleg = "Glazen buizen vol sterrenstof"
+prijs = 86_000_000_000_000_000
+[[leegte.delen]]
+naam = "Gouden ring"
+uitleg = "Een ring om de hele machine"
+prijs = 98_000_000_000_000_000
+[[leegte.delen]]
+naam = "Maanspiegels"
+uitleg = "Vier schalen die maanlicht vangen"
+prijs = 110_000_000_000_000_000
+[[leegte.delen]]
+naam = "Tovenaarskroon"
+uitleg = "Bogen die boven de kern samenkomen"
+prijs = 124_000_000_000_000_000
+[[leegte.delen]]
+naam = "Sterrenhart"
+uitleg = "Een eigen ster, hoog boven de machine"
+prijs = 147_000_000_000_000_000
+
+# ── Familiars ───────────────────────────────────────────────
+# minuut_kans en ster_kans = kans in tienden van een procent (25 = 2,5%) per minuut spelen en per opgeraapte ster
+# kans per soort = hoeveel van de 1000 vondsten van deze soort zijn (samen 1000); bonus = procent extra geld (1 tot 10)
+[familiars]
+minuut_kans = 25
+ster_kans = 20
+[familiars.soorten]
+gewoon = { kans = 600, kleur = "white" }
+bijzonder = { kans = 250, kleur = "green" }
+zeldzaam = { kans = 100, kleur = "aqua" }
+episch = { kans = 40, kleur = "light_purple" }
+legendarisch = { kans = 10, kleur = "gold" }
+[[familiars.dier]]
+naam = "Muis"
+soort = "gewoon"
+bonus = 1
+[[familiars.dier]]
+naam = "Slak"
+soort = "gewoon"
+bonus = 1
+[[familiars.dier]]
+naam = "Kuiken"
+soort = "gewoon"
+bonus = 1
+[[familiars.dier]]
+naam = "Slijmpje"
+soort = "gewoon"
+bonus = 1
+[[familiars.dier]]
+naam = "Bij"
+soort = "gewoon"
+bonus = 1
+[[familiars.dier]]
+naam = "Goudvis"
+soort = "gewoon"
+bonus = 1
+[[familiars.dier]]
+naam = "Konijn"
+soort = "gewoon"
+bonus = 2
+[[familiars.dier]]
+naam = "Schildpad"
+soort = "gewoon"
+bonus = 2
+[[familiars.dier]]
+naam = "Lammetje"
+soort = "gewoon"
+bonus = 2
+[[familiars.dier]]
+naam = "Kikker"
+soort = "gewoon"
+bonus = 2
+[[familiars.dier]]
+naam = "Biggetje"
+soort = "gewoon"
+bonus = 2
+[[familiars.dier]]
+naam = "Egel"
+soort = "gewoon"
+bonus = 2
+[[familiars.dier]]
+naam = "Kat"
+soort = "bijzonder"
+bonus = 3
+[[familiars.dier]]
+naam = "Uil"
+soort = "bijzonder"
+bonus = 3
+[[familiars.dier]]
+naam = "Vos"
+soort = "bijzonder"
+bonus = 3
+[[familiars.dier]]
+naam = "Papegaai"
+soort = "bijzonder"
+bonus = 3
+[[familiars.dier]]
+naam = "Vleermuis"
+soort = "bijzonder"
+bonus = 4
+[[familiars.dier]]
+naam = "Axolotl"
+soort = "bijzonder"
+bonus = 4
+[[familiars.dier]]
+naam = "Pinguïn"
+soort = "bijzonder"
+bonus = 4
+[[familiars.dier]]
+naam = "Panda"
+soort = "bijzonder"
+bonus = 4
+[[familiars.dier]]
+naam = "Spookje"
+soort = "zeldzaam"
+bonus = 5
+[[familiars.dier]]
+naam = "Zwammetje"
+soort = "zeldzaam"
+bonus = 5
+[[familiars.dier]]
+naam = "Kristalkever"
+soort = "zeldzaam"
+bonus = 6
+[[familiars.dier]]
+naam = "IJsvos"
+soort = "zeldzaam"
+bonus = 6
+[[familiars.dier]]
+naam = "Vuurgeest"
+soort = "zeldzaam"
+bonus = 6
+[[familiars.dier]]
+naam = "Babydraak"
+soort = "episch"
+bonus = 7
+[[familiars.dier]]
+naam = "Feniks"
+soort = "episch"
+bonus = 8
+[[familiars.dier]]
+naam = "Eenhoorn"
+soort = "episch"
+bonus = 8
+[[familiars.dier]]
+naam = "Maankat"
+soort = "legendarisch"
+bonus = 9
+[[familiars.dier]]
+naam = "Sterrendraak"
+soort = "legendarisch"
+bonus = 10
+
+# ── Parkour en bezemracen ───────────────────────────────────
+# snel = tijd in seconden voor de extra prestatie
+[[banen]]
+naam = "Kristalpad"
+soort = "parkour"
+snel = 45
+uitleg = "Spring van kristal naar kristal"
+[[banen]]
+naam = "Sterrenpad"
+soort = "parkour"
+snel = 75
+uitleg = "Hoger en smaller, voor durfals"
+[[banen]]
+naam = "Rondje torens"
+soort = "bezem"
+snel = 32
+uitleg = "Vlieg door alle ringen om de torens"
+[[banen]]
+naam = "Grote slalom"
+soort = "bezem"
+snel = 34
+uitleg = "Scheer tussen de torens door, over het plein"
+
+# ── Torenversieringen: plek = vlag, licht of deeltjes ───────
+[[versieringen]]
+id = "toverster"
+plek = "vlag"
+naam = "Toverstervlag"
+[[versieringen]]
+id = "draak"
+plek = "vlag"
+naam = "Drakenvlag"
+[[versieringen]]
+id = "maan"
+plek = "vlag"
+naam = "Maanvlag"
+[[versieringen]]
+id = "regenboog"
+plek = "vlag"
+naam = "Regenboogvlag"
+[[versieringen]]
+id = "feest"
+plek = "licht"
+naam = "Feestlampjes"
+[[versieringen]]
+id = "maanlicht"
+plek = "licht"
+naam = "Maanlampen"
+[[versieringen]]
+id = "vuur"
+plek = "licht"
+naam = "Vuurlampjes"
+[[versieringen]]
+id = "ster"
+plek = "licht"
+naam = "Sterrenslinger"
+[[versieringen]]
+id = "glitter"
+plek = "deeltjes"
+naam = "Glitterregen"
+[[versieringen]]
+id = "vonken"
+plek = "deeltjes"
+naam = "Vuurvonken"
+[[versieringen]]
+id = "bloesem"
+plek = "deeltjes"
+naam = "Bloesemwind"
+[[versieringen]]
+id = "krans"
+plek = "deeltjes"
+naam = "Sterrenkrans"
+
+# ── Prestaties: naam = ook de titel die je kunt dragen; beloning = versiering die je ermee krijgt 
+[[prestaties]]
+id = "leerling"
+naam = "Leerling"
+uitleg = "Kies je eigen toren"
+icoon = "book"
+[[prestaties]]
+id = "gezel"
+naam = "Gezel"
+uitleg = "Open etage 4"
+icoon = "smithing_table"
+[[prestaties]]
+id = "meester"
+naam = "Torenmeester"
+uitleg = "Open etage 8"
+icoon = "nether_star"
+[[prestaties]]
+id = "miljard"
+naam = "Goudmaker"
+uitleg = "Verdien samen een miljard munten"
+icoon = "gold_ingot"
+[[prestaties]]
+id = "biljoen"
+naam = "Schatbewaarder"
+uitleg = "Verdien samen een biljoen munten"
+icoon = "gold_block"
+[[prestaties]]
+id = "vuur"
+naam = "Vuurtovenaar"
+uitleg = "Begin opnieuw met een toren van Vuur"
+icoon = "blaze_powder"
+[[prestaties]]
+id = "ijs"
+naam = "IJstovenaar"
+uitleg = "Begin opnieuw met een toren van IJs"
+icoon = "blue_ice"
+beloning = "maanlicht"
+[[prestaties]]
+id = "natuur"
+naam = "Natuurtovenaar"
+uitleg = "Begin opnieuw met een toren van Natuur"
+icoon = "flowering_azalea"
+beloning = "bloesem"
+[[prestaties]]
+id = "leegte"
+naam = "Leegtewandelaar"
+uitleg = "Begin opnieuw met een toren van Leegte"
+icoon = "ender_eye"
+[[prestaties]]
+id = "ster10"
+naam = "Sterrenkijker"
+uitleg = "Raap 10 sterren op"
+icoon = "spyglass"
+[[prestaties]]
+id = "ster250"
+naam = "Sterrenvanger"
+uitleg = "Raap 250 sterren op"
+icoon = "firework_star"
+beloning = "maan"
+[[prestaties]]
+id = "poort"
+naam = "Poortwachter"
+uitleg = "Geef munten aan de Grote Poort"
+icoon = "crying_obsidian"
+beloning = "vuur"
+[[prestaties]]
+id = "poortheel"
+naam = "Poorthersteller"
+uitleg = "Help de Grote Poort helemaal heel te maken"
+icoon = "amethyst_cluster"
+[[prestaties]]
+id = "dier1"
+naam = "Dierenvriend"
+uitleg = "Vind je eerste familiar"
+icoon = "bone"
+[[prestaties]]
+id = "dier10"
+naam = "Temmer"
+uitleg = "Vind 10 verschillende familiars"
+icoon = "lead"
+beloning = "regenboog"
+[[prestaties]]
+id = "dier30"
+naam = "Meester der familiars"
+uitleg = "Vind alle 30 familiars"
+icoon = "golden_carrot"
+[[prestaties]]
+id = "legende"
+naam = "Legendejager"
+uitleg = "Vind een legendarische familiar"
+icoon = "dragon_egg"
+[[prestaties]]
+id = "pad1"
+naam = "Springer"
+uitleg = "Haal het einde van het Kristalpad"
+icoon = "rabbit_foot"
+beloning = "toverster"
+[[prestaties]]
+id = "pad1snel"
+naam = "Windvoeter"
+uitleg = "Kristalpad binnen {snel} seconden"
+icoon = "feather"
+beloning = "glitter"
+[[prestaties]]
+id = "pad2"
+naam = "Sterrenspringer"
+uitleg = "Haal het einde van het Sterrenpad"
+icoon = "phantom_membrane"
+beloning = "feest"
+[[prestaties]]
+id = "bezem1"
+naam = "Bezemrijder"
+uitleg = "Vlieg het Rondje torens uit"
+icoon = "hay_block"
+beloning = "draak"
+[[prestaties]]
+id = "bezem1snel"
+naam = "Bliksembezem"
+uitleg = "Rondje torens binnen {snel} seconden"
+icoon = "lightning_rod"
+beloning = "vonken"
+[[prestaties]]
+id = "bezem2"
+naam = "Bochtenkoning"
+uitleg = "Vlieg de Grote slalom uit"
+icoon = "elytra"
+beloning = "ster"
+[[prestaties]]
+id = "bouwer"
+naam = "Machinebouwer"
+uitleg = "Betaal mee aan de eindmachine"
+icoon = "netherite_ingot"
+[[prestaties]]
+id = "eind"
+naam = "Hoeder van de Leegte"
+uitleg = "Maak samen de eindmachine af"
+icoon = "end_crystal"
+beloning = "krans"
+
 # ── Teksten ─────────────────────────────────────────────────
 [teksten]
 titel = "Wizard Tower Tycoon"
@@ -488,7 +880,7 @@ ster_gepakt = "✦ Ster! +"
 etage_open = "Nieuwe etage open: "
 etage_leeg = "Hier komt in het volgende deel een nieuwe fabriek."
 toren_klaar = "✦ Je toren is helemaal af! ✦"
-toren_klaar_onder = "De Leegte opent in het volgende deel"
+toren_klaar_onder = "Bouw mee aan de eindmachine in de Leegte"
 toren_bijna = "Bijna klaar"
 ascensie = "✦ Ascensie ✦"
 ascensie_nog_niet = "Koop eerst alles op deze etage, tot en met niveau 5"
@@ -516,3 +908,49 @@ poort_heel = "✦ De Grote Poort is weer helemaal heel! ✦"
 dubbel = "✦ 2x geld voor iedereen! Nog"
 dubbel_balk = "  (nu 2x)"
 dubbel_op = "De 2x geld van de Grote Poort is op. Samen kunnen jullie hem weer vullen!"
+toren_vrij = "✦ Toren {toren} ({kleur}) is vrijgekomen! Stap op de knop voor de ingang."
+alles_bezet = "Alle torens zijn nu bezet. Kijk gerust rond, parkour en bezemracen mag ook!"
+alles_bezet_later = "Je krijgt een bericht zodra er een toren vrijkomt."
+bezoeker = "Welkom, bezoeker"
+bezoeker_onder = "Alle torens zijn bezet, kijk gerust rond"
+leegte_open = "✦ De doorgang naar de Leegte is open! Stap door de Grote Poort."
+leegte_dicht = "Alleen wie 4 keer opnieuw is begonnen, mag door deze poort."
+leegte_welkom = "De Leegte"
+leegte_welkom_onder = "Bouw samen de Sterrenmachine"
+leegte_terug = "▼ Terug naar het plein"
+leegte_poort = "Stap door de poort naar de Leegte"
+machine = "De Sterrenmachine"
+machine_deel = "Onderdeel {nr} van 10: {naam}"
+machine_geef = "Geef {procent}%"
+machine_alles = "Geef alles"
+machine_gegeven = "✦ Aan de machine gegeven: "
+machine_bouwers = "Aantal bouwers: {aantal}"
+machine_deel_klaar = "✦ De {naam} is klaar!"
+machine_af = "✦ De Sterrenmachine werkt! ✦"
+machine_af_onder = "Dank aan alle tovenaars"
+machine_af_melding = "✦ De eindmachine is af! Op het plein staat een standbeeld met alle namen. Jullie mogen gewoon doorspelen."
+standbeeld = "Hoeders van de Leegte"
+boek = "✦ Toverboek ✦"
+boek_uitleg = "Stap hier op, of druk op G"
+boek_tekst = "Alles hier is voor de lol. Je prestaties staan ook onder de toets L."
+boek_tip = "(druk op G)"
+titels_uitleg = "Met elke prestatie verdien je een titel. Wijs een grijze aan om te zien hoe je hem haalt."
+versiering_uitleg = "Versieringen verdien je met prestaties. Kies per rij wat er bij jouw toren hangt."
+eerst_toren = "Kies eerst een toren, dan kun je hem versieren."
+familiar_gevonden = "✦ Je hebt een familiar gevonden: "
+familiar_dubbel = "✦ Nog een {naam}! Hij had een ster bij zich."
+familiar_geen = "Geen familiar mee"
+familiar_ander = " vindt een familiar: "
+familiar_uitleg = "Kies wie er met je meezweeft. Je vindt nieuwe familiars vanzelf tijdens het spelen en in de sterrenregen."
+onbekend = "???"
+prestatie_melding = " haalt de prestatie "
+versiering_nieuw = "Nieuwe versiering voor je toren: "
+titel_geen = "Geen titel"
+baan_start = "Ga!"
+baan_gestopt = "Gestopt. Stap op de knop om opnieuw te beginnen."
+baan_klaar = " haalt {naam} in "
+baan_record = "✦ Nieuw record voor jou!"
+baan_knop = "Stap op om te starten"
+baan_besten = "Snelste tovenaars"
+baan_leeg = "Nog niemand"
+bezem_uitleg = "Dit is de Nachtzwaluw! Kijk waar je heen wilt. Vooruit = sneller, achteruit = remmen, sluipen = afstappen."

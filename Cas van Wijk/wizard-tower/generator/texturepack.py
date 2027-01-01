@@ -13,6 +13,7 @@ import zipfile
 import numpy as np
 from PIL import Image
 
+import bezemmodel
 import plaatjes_1_4 as p1
 import plaatjes_5_8 as p5
 from doek import N, X, Y, Doek, cirkel, ellips, hex_, kromme, lijn, ster, strook, veelhoek
@@ -168,6 +169,8 @@ def maak(doel):
             "cases": [{"when": f"wt_{n}", "model": {"type": "minecraft:model", "model": f"wt:item/{n}"}} for n in namen], "fallback": gewoon[voorwerp]["model"]}})
         for n in namen:
             js(f"assets/wt/models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"wt:item/{n}"}})
+
+    bezemmodel.pak(js, png, gewoon)
 
     # blokken
     acht = range(8)
