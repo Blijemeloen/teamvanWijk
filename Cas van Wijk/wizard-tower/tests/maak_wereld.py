@@ -13,7 +13,7 @@ WEG = ("session.lock", "playerdata", "players", "stats", "advancements")
 
 def main():
     s = Server(*sys.argv[1:4], int(sys.argv[4]) if len(sys.argv) > 4 else 25640, nieuw=True).start()
-    s.installeer()
+    s.installeer(intro=True)                 # in de echte wereld ziet iedereen de intro wel
     time.sleep(3)
     s.c("save-all flush")
     s.stop()

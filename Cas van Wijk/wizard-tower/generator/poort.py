@@ -151,7 +151,7 @@ def maak(p):
     # elke tik: knoppen op het plein, aftellen en balken
     p.zet("speler/verdien2", [f"{O} #ih {TMP} += #ih {TMP}", f"{O} #il {TMP} += #il {TMP}", f"execute if score #il {TMP} matches {MLD}.. run function wt:getal/over"])
     p.zet("poort/tik", ["execute if score #dubbel wt.sys matches 1.. if entity @a run function wt:poort/aftellen",
-                        f"execute if score #fase10 wt.sys matches 9 run bossbar set wt:poort players @a[x=0,y={g},z=0,distance=..29]"])
+                        f"execute if score #fase10 wt.sys matches 9 run bossbar set wt:poort players @a[x=0,y={g},z=0,distance=..29,gamemode=!spectator]"])
     p.zet("poort/aftellen", ["scoreboard players remove #dubbel wt.sys 1", "execute if score #dubbel wt.sys matches 0 run return run function wt:poort/op",
                              "execute if score #fase40 wt.sys matches 3 run function wt:poort/minuten"])
     p.zet("poort/minuten", [

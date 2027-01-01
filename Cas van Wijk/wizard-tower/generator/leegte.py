@@ -134,7 +134,7 @@ def maak(p):
         p.zet(f"leegte/eiland{i}", r)
     # opbouwen in stapjes; de stukken wereld worden alleen daarvoor geladen
     rand = range(-HOEK, HOEK, 16)
-    p.zet("leegte/maak", ["scoreboard players set #leegte_er wt.sys 0", "scoreboard players set #leegte_klaar wt.sys 0", "execute in wt:leegte run scoreboard players set #leegte_er wt.sys 1",
+    p.zet("leegte/maak", ["scoreboard players set #leegte_er wt.sys 0", "scoreboard players set #leegte_klaar wt.sys 0", "scoreboard players set #show_klaar wt.sys 0", "execute in wt:leegte run scoreboard players set #leegte_er wt.sys 1",
                           "execute unless score #leegte_er wt.sys matches 1 run return run tellraw @a " + j({"text": "Herstart de server een keer, dan verschijnt de Leegte.", "color": "red"}),
                           f"execute in wt:leegte run forceload add {-HOEK} {-HOEK} {HOEK - 1} {HOEK - 1}", "schedule function wt:leegte/maak0 10t"])
     for i in range(len(stukken)):
@@ -143,7 +143,7 @@ def maak(p):
             wacht += ["execute in wt:leegte run worldborder center 0 0", "execute in wt:leegte run worldborder set 2000", "execute in wt:leegte run worldborder warning distance 2"]
         p.zet(f"leegte/maak{i}", wacht + [f"execute in wt:leegte run function wt:leegte/eiland{i}", f"schedule function wt:leegte/maak{i + 1} 4t"])
     p.zet(f"leegte/maak{len(stukken)}", ["execute in wt:leegte run function wt:eind/bouw", "schedule function wt:leegte/maak_klaar 10t"])
-    p.zet("leegte/maak_klaar", ["execute in wt:leegte run forceload remove all", "execute in wt:leegte run forceload add -48 -48 47 47", "scoreboard players set #leegte_klaar wt.sys 1"])
+    p.zet("leegte/maak_klaar", ["execute in wt:leegte run forceload remove all", "execute in wt:leegte run forceload add -48 -48 47 47", "scoreboard players set #leegte_klaar wt.sys 1", "function wt:intro/bouw"])
     cx, cy, cz = TERUG
     p.zet("leegte/bord", ["kill @e[tag=wt.leegtebord,distance=0..]", tekstblok(["wt.leegtebord"], j({"text": T["leegte_terug"], "color": "light_purple", "bold": True}),
                                                                    f"{cx + .5} {cy + 5.6} {cz + .5}", kleur_int(0x80101018), schaal=1.4)])

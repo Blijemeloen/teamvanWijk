@@ -18,6 +18,12 @@ Doe dit echt met uit- en aanzetten. Met alleen `/reload` kent Minecraft de Leegt
 4. Zet in `server.properties`: `level-name=world`, `gamemode=adventure`, `difficulty=peaceful`, `spawn-protection=0`, `allow-flight=true` en `command-spam-threshold-seconds=60`. Dat laatste voorkomt dat je wordt gekickt als je heel snel achter elkaar iets kiest in het Toverboek.
 5. Start de server. Alles staat er al; je hoeft niets te installeren.
 
+## De intro
+
+Wie voor het eerst op de server komt, ziet een filmpje van ongeveer een minuut: tovenaars vliegen op hun bezem over het plein, je kijkt binnen in een toren die helemaal af is (alle acht etages, met draaiende machines), en daarna land je op het plein om een toren te kiezen. Overslaan kan met sluipen (Shift). Opnieuw kijken kan via het Toverboek (`G`) → Intro bekijken.
+
+De voorbeeldtoren staat ver weg in de Leegte en is van niemand. Teksten, muziek en aan of uit staan in `instellingen.toml` onder `[intro]`.
+
 ## Nieuw in deel 4
 
 - **De Leegte:** is iemand vier keer opnieuw begonnen, dan gaat in de Grote Poort de doorgang open. Op het zwevende eiland bouwen jullie samen de Sterrenmachine van 10 onderdelen. De prijs hangt af van hoeveel spelers meebouwen en samen duurt het ongeveer 22 uur. Daarna volgen vuurwerk, een titel voor iedereen en een standbeeld met alle namen. Je kunt gewoon doorspelen.
@@ -61,6 +67,7 @@ Dit kan ook, in plaats van de kant-en-klare wereld:
 | `/function wt:admin/ascensie {toren:1}` | Laat een toren meteen opnieuw beginnen, om de stijlen te bekijken. Let op: de eigenaar moet online zijn en raakt munten, machines en etages kwijt, net als bij een echte Ascensie. Dit kun je niet terugdraaien. |
 | `/function wt:admin/machine_herbereken` | Rekent de prijs van het huidige onderdeel van de Sterrenmachine opnieuw uit voor wie er nu online is. Handig als iemand is gestopt. |
 | `/function wt:admin/familiar` | Geeft iedereen met een toren meteen een familiar, om te testen. |
+| `/function wt:admin/intro_uit` en `intro_aan` | Nieuwe spelers zien de intro niet meer, of juist weer wel. |
 | `/function wt:admin/bouwmodus_aan` en `bouwmodus_uit` | Creative aan of uit voor jezelf. |
 | `/function wt:admin/herstel` | Bouwt alle torens opnieuw op vanuit de opgeslagen niveaus. |
 

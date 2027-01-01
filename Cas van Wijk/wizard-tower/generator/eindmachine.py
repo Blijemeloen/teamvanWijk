@@ -89,7 +89,7 @@ def maak(p):
     # elke tik
     p.zet("eind/meedoen", [f"execute if entity @a[scores={{wt.toren={t},wt.asc=4..}}] run {O} #t{t} wt.mee = #eind_deel wt.sys" for t in TORENS])
     p.zet("eind/tik", ["execute if score #eind_deel wt.sys matches 1..10 if score #fase40 wt.sys matches 5 run function wt:eind/meedoen", "execute if score #eind_deel wt.sys matches 1.. if score #fase40 wt.sys matches 25 run function wt:eind/bord",
-                       "execute if score #leegte wt.sys matches 1 unless score #eind_af wt.sys matches 1 if score #fase10 wt.sys matches 6 in wt:leegte run bossbar set wt:eind players @a[distance=0..]","execute if score #leegte wt.sys matches 0 if entity @a[scores={wt.asc=4..}] run function wt:leegte/open",
+                       "execute if score #leegte wt.sys matches 1 unless score #eind_af wt.sys matches 1 if score #fase10 wt.sys matches 6 in wt:leegte run bossbar set wt:eind players @a[distance=0..,gamemode=!spectator]","execute if score #leegte wt.sys matches 0 if entity @a[scores={wt.asc=4..}] run function wt:leegte/open",
                        "execute if score #leegte wt.sys matches 1 if score #fase10 wt.sys matches 6 in wt:leegte if entity @a[distance=0..] run function wt:eind/sfeer",
                        "execute if score #eind_show wt.sys matches 1.. if score #fase8 wt.sys matches 0 run function wt:eind/show"])
     k = LOOP + machinedelen.KERN

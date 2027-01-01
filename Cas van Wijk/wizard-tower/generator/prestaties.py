@@ -74,7 +74,7 @@ def boek(p, heeft):
     from torens import tekstblok
     knop = lambda label, nr, tip="", kleur="white", breed=150: {"label": {"text": label, "color": kleur}, **({"tooltip": {"text": tip}} if tip else {}), "width": breed, "action": {"type": "minecraft:run_command", "command": f"trigger wt.menu set {nr}"}}
     p.js("data/wt/dialog/boek.json", {"type": "minecraft:multi_action", "title": {"text": T["boek"], "color": "light_purple"}, "external_title": {"text": T["boek"]}, "pause": False, "columns": 1, "body": [{"type": "minecraft:plain_message", "contents": {"text": T["boek_tekst"]}, "width": 260}],
-                                      "actions": [knop("Familiars", 2, "Kies welk dier met je meezweeft", "light_purple", 200), knop("Titels", 3, "Kies de titel voor je naam", "gold", 200), knop("Torenversiering", 4, "Vlaggen, lichtjes en deeltjes", "aqua", 200), knop("Stop met parkour of race", 5, "", "gray", 200)]})
+                                      "actions": [knop("Familiars", 2, "Kies welk dier met je meezweeft", "light_purple", 200), knop("Titels", 3, "Kies de titel voor je naam", "gold", 200), knop("Torenversiering", 4, "Vlaggen, lichtjes en deeltjes", "aqua", 200), knop("Stop met parkour of race", 5, "", "gray", 200), knop(S["intro"]["knop"], 6, S["intro"]["knop_uitleg"], "yellow", 200)]})
     for tag in ("quick_actions", "pause_screen_additions"):
         p.js(f"data/minecraft/tags/dialog/{tag}.json", {"values": [{"id": "wt:boek", "required": False}]})
     p.zet("menu/boek", "dialog show @s wt:boek")
@@ -103,7 +103,7 @@ def boek(p, heeft):
     p.zet("speler/versier", [f"execute if score @s wt.toren matches {t} run function wt:t{t}/versier_van" for t in TORENS])
     m = f"execute if score #m {TMP} matches "
     p.zet("menu/doe", [f"{O} #m {TMP} = @s wt.menu", "scoreboard players set @s wt.menu 0", "scoreboard players enable @s wt.menu", m + "1 run return run function wt:menu/boek", m + "2 run return run function wt:menu/familiars", m + "3 run return run function wt:menu/titels",
-                       m + "4 run return run function wt:menu/versieringen", m + "5 if score @s wt.baan matches 1.. run return run function wt:baan/gestopt", m + "100 run return run function wt:dier/geen", m + "101..130 run return run function wt:menu/doe_dier",
+                       m + "4 run return run function wt:menu/versieringen", m + "5 if score @s wt.baan matches 1.. run return run function wt:baan/gestopt", m + "6 run return run function wt:intro/begin", m + "100 run return run function wt:dier/geen", m + "101..130 run return run function wt:menu/doe_dier",
                        m + "200..225 run return run function wt:menu/doe_titel", m + "301..322 run return run function wt:menu/doe_versier"])
     p.zet("menu/doe_dier", [m + f"{100 + i} run return run function wt:dier/kies{i}" for i in range(1, dieren.AANTAL + 1)])
     p.zet("menu/doe_titel", [m + f"{200 + i} run return run function wt:speler/kies_titel{i}" for i in range(len(P) + 1)])
@@ -129,5 +129,5 @@ def bezoekers(p):
         p.zet(f"bezoeker/vrij{t}", ["execute as @a unless score @s wt.toren matches 1.. run tellraw @s " + j({"text": T["toren_vrij"].format(toren=t, kleur=S["torens"][t - 1]["naam"].lower()), "color": "green"}),
                                     "execute as @a unless score @s wt.toren matches 1.. at @s run playsound entity.player.levelup player @s ~ ~ ~ .7 1.2"])
     # terug op de server
-    p.zet("speler/terug", ["scoreboard players set @s wt.weg 0", "execute unless score @s wt.gezien matches 1.. run return 0", "scoreboard players enable @s wt.menu", "execute if score @s wt.baan matches 1.. run function wt:baan/weg",
+    p.zet("speler/terug", ["scoreboard players set @s wt.weg 0", "execute unless score @s wt.gezien matches 1.. run return 0", "scoreboard players enable @s wt.menu", "execute if score @s wt.intro matches 1.. run return run function wt:intro/terug", "execute if score @s wt.baan matches 1.. run function wt:baan/weg",
                            "function wt:speler/vol", f"execute unless score @s wt.toren matches 1.. if score #k {TMP} matches {len(TORENS)} run function wt:bezoeker/welkom", "function wt:speler/titel"])

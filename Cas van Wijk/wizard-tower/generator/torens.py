@@ -134,6 +134,35 @@ def summon(ent, x, z, k, r):
     return f"summon {soort} ~{num(wx)} ~{num(h)} ~{num(wz)} " + nbt.replace("%Y", str(draai))
 
 
+def bouwdelen(p, t, kl):
+    """De functies die een kale etage en het dak neerzetten."""
+    r = plein.TORENS[t - 1][2]
+    for f, e in enumerate(ETAGES, 1):
+        tek = toren.etage(f, kl["blok"], kl["accent"], e["klaar"]).gedraaid(r)
+        b = 10 if f == 1 else 12             # vanaf etage 2 moeten ook de oude dakrand en versiering weg
+        p.zet(f"bouw/t{t}/etage{f}", lucht(-b, 0, -b, b, toren.HOOG - 1, b) + (kelder_schoon() if f == 1 else []) + tek.commandos(lucht_weg=True) + torenstijl.roep(t, r, f)
+              + ([f"function wt:bouw/r{r}/kist", f"tag @e[tag=wt.nieuw] add wt.t{t}", "tag @e[tag=wt.nieuw] remove wt.nieuw"] if e["klaar"] else []))
+    p.zet(f"bouw/t{t}/dak", lucht(-12, 0, -12, 12, toren.DAK_HOOG + 3, 12) + toren.dak(kl["blok"], kl["accent"]).gedraaid(r).commandos() + torenstijl.roep(t, r, "dak"))
+
+
+def lopende_band(p, t, r):
+    """Elke vier tikken, uitgevoerd als en bij elk product."""
+    L = lambda f, m: f"#t{t}.f{f}.m{m}"
+    yaw = (180 + 90 * r) % 360
+    rs = ["scoreboard players add @s wt.p 1",
+          f"execute if score @s wt.p matches {M.EINDE}.. run return run function wt:t{t}/verkocht", "tp @s ^ ^ ^.5"]
+    for i, hoek in enumerate(M.HOEKEN, 1):
+        rs.append(f"execute if score @s wt.p matches {hoek} run rotate @s {(yaw + 90 * i) % 360} 0")
+    for m in range(1, 6):
+        rs.append(f"execute if score @s wt.p matches {M.STAPPEN[m]} at @s run function wt:t{t}/langs{m}")
+        p.zet(f"t{t}/langs{m}", [f"execute if score @s wt.f matches {f} if score {L(f, m)} wt.lvl matches 1.. run function wt:langs/f{f}_m{m}" for f in KLAAR])
+        slaat = [f for f in KLAAR if M.MACHINES[f][m]().slag]
+        for stap, naam in ((-1, "neer"), (1, "op")) if slaat else ():
+            rs.append(f"execute if score @s wt.p matches {M.STAPPEN[m] + stap} run function wt:t{t}/slag{m}_{naam}")
+            p.zet(f"t{t}/slag{m}_{naam}", [f"execute if score @s wt.f matches {f} if score {L(f, m)} wt.lvl matches 1.. run function wt:langs/f{f}_m{m}_{naam}" for f in slaat])
+    p.zet(f"t{t}/band", rs)
+
+
 def per_toren(p, t):
     tx, tz, r = plein.TORENS[t - 1]
     kl = S["torens"][t - 1]
@@ -143,13 +172,7 @@ def per_toren(p, t):
     voorkant = 90 * r                        # kijkrichting naar het plein
 
     # ── bouwen ──
-    for f, e in enumerate(ETAGES, 1):
-        tek = toren.etage(f, kl["blok"], kl["accent"], e["klaar"]).gedraaid(r)
-        b = 10 if f == 1 else 12             # vanaf etage 2 moeten ook de oude dakrand en versiering weg
-        p.zet(f"bouw/t{t}/etage{f}", lucht(-b, 0, -b, b, toren.HOOG - 1, b) + (kelder_schoon() if f == 1 else []) + tek.commandos(lucht_weg=True) + torenstijl.roep(t, r, f)
-              + ([f"function wt:bouw/r{r}/kist", f"tag @e[tag=wt.nieuw] add wt.t{t}", "tag @e[tag=wt.nieuw] remove wt.nieuw"] if e["klaar"] else []))
-    p.zet(f"bouw/t{t}/dak", lucht(-12, 0, -12, 12, toren.DAK_HOOG + 3, 12) + toren.dak(kl["blok"], kl["accent"]).gedraaid(r).commandos() + torenstijl.roep(t, r, "dak"))
-
+    bouwdelen(p, t, kl)
     bord = plek(t, 0, plein.GROND + 2.6, 13)
     kx, kz = 0, 13
     regels = [f"kill @e[tag=wt.t{t}]", f"setblock {blok(t, kx, plein.GROND + 1, kz)} air"]
@@ -220,26 +243,14 @@ def per_toren(p, t):
         rs += [c + f"run scoreboard players remove {F(f)} wt.timer 1" if f > 1 else f"scoreboard players remove {F(f)} wt.timer 1", c + f"if score {F(f)} wt.timer matches ..0 run function wt:t{t}/f{f}/maak"]
     rs += [f"execute if score #fase4 wt.sys matches {t % 4} as @e[type=item_display,tag=wt.p{t}] at @s run function wt:t{t}/band",
            f"execute if score #fase10 wt.sys matches {t} run function wt:t{t}/kijk",
-           f"execute if score @s wt.dier matches 1.. at @s run function wt:t{t}/dier",
+           f"execute if score @s wt.dier matches 1.. unless score @s wt.intro matches 1.. at @s run function wt:t{t}/dier",
            f"execute if score #fase1200 wt.sys matches {t * 130} run function wt:dier/minuut",
            f"execute if score #il {TMP} matches 1.. run function wt:speler/verdien",
            f"execute if score #ih {TMP} matches 1.. if score #il {TMP} matches 0 run function wt:speler/verdien",
            f"execute if score #fase5 wt.sys matches {t % 5} run function wt:t{t}/balk"]
     p.zet(f"t{t}/tik", rs)
 
-    yaw = (180 + 90 * r) % 360
-    rs = ["scoreboard players add @s wt.p 1",
-          f"execute if score @s wt.p matches {M.EINDE}.. run return run function wt:t{t}/verkocht", "tp @s ^ ^ ^.5"]
-    for i, hoek in enumerate(M.HOEKEN, 1):
-        rs.append(f"execute if score @s wt.p matches {hoek} run rotate @s {(yaw + 90 * i) % 360} 0")
-    for m in range(1, 6):
-        rs.append(f"execute if score @s wt.p matches {M.STAPPEN[m]} at @s run function wt:t{t}/langs{m}")
-        p.zet(f"t{t}/langs{m}", [f"execute if score @s wt.f matches {f} if score {L(f, m)} wt.lvl matches 1.. run function wt:langs/f{f}_m{m}" for f in KLAAR])
-        slaat = [f for f in KLAAR if M.MACHINES[f][m]().slag]
-        for stap, naam in ((-1, "neer"), (1, "op")) if slaat else ():
-            rs.append(f"execute if score @s wt.p matches {M.STAPPEN[m] + stap} run function wt:t{t}/slag{m}_{naam}")
-            p.zet(f"t{t}/slag{m}_{naam}", [f"execute if score @s wt.f matches {f} if score {L(f, m)} wt.lvl matches 1.. run function wt:langs/f{f}_m{m}_{naam}" for f in slaat])
-    p.zet(f"t{t}/band", rs)
+    lopende_band(p, t, r)
     p.zet(f"t{t}/verkocht", [
         *[f"execute if score @s wt.f matches {f} if entity @s[tag=!wt.rb] run function wt:t{t}/f{f}/geld" for f in KLAAR],
         *[f"execute if score @s wt.f matches {f} if entity @s[tag=wt.rb] run function wt:t{t}/f{f}/geld_rb" for f in KLAAR],
@@ -288,6 +299,28 @@ def zweef(t, x, z, y, r, toon):
             f"playsound block.amethyst_block.chime player @s {p} 1 {toon}"]
 
 
+def nieuw_product(t, f, r):
+    """Maak van een lege item_display een product vooraan op de band."""
+    return [
+        f'data merge entity @s {{Tags:["wt.p{t}"],billboard:"center",teleport_duration:4,view_range:.5f,'
+        'brightness:{sky:15,block:15},transformation:{translation:[0f,.1f,0f],scale:[.9f,.9f,.9f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}',
+        f"item replace entity @s contents with {voorwerp(f, 0)}",
+        f"rotate @s {(180 + 90 * r) % 360} 0", "scoreboard players set @s wt.p 0", f"scoreboard players set @s wt.f {f}",
+        "execute at @s run particle witch ~ ~ ~ .15 .15 .15 0 4 normal"]
+
+
+def machine_sfeer(t, f, y, L):
+    """Draaiende delen en deeltjes van de machines op etage f."""
+    ents = [x for maak in M.MACHINES[f] for x in maak().ents]
+    rs = [f"execute as @e[tag=wt.{soort},tag=wt.e{t}f{f}] at @s run rotate @s ~{graden} ~"
+          for soort, graden in (("draai", 20), ("snel", 50)) if any(f'"wt.{soort}"' in x[4] for x in ents)]
+    for m in range(6):
+        mx, mz, _ = machine_plek(m)
+        for regel in M.MACHINES[f][m]().sfeer:
+            rs.append(f"execute if score {L(f, m)} wt.lvl matches 1.. positioned {plek(t, mx, y + 2, mz)} run {regel}")
+    return rs
+
+
 def per_etage(p, t, f, r, hier, L, F):
     e = ETAGES[f - 1]
     y = vloer_y(f)
@@ -307,12 +340,7 @@ def per_etage(p, t, f, r, hier, L, F):
         f"execute if score {L(f, 5)} wt.lvl matches 1.. store result score #k {TMP} run random value 1..100",
         f"execute if score {L(f, 5)} wt.lvl matches 1.. if score #k {TMP} matches ..{eco.ALG['regenboog_kans']} run return run function wt:{pre}geld_rb",
         f"function wt:{pre}geld"])
-    p.zet(pre + "nieuw", [
-        f'data merge entity @s {{Tags:["wt.p{t}"],billboard:"center",teleport_duration:4,view_range:.5f,'
-        'brightness:{sky:15,block:15},transformation:{translation:[0f,.1f,0f],scale:[.9f,.9f,.9f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}',
-        f"item replace entity @s contents with {voorwerp(f, 0)}",
-        f"rotate @s {(180 + 90 * r) % 360} 0", "scoreboard players set @s wt.p 0", f"scoreboard players set @s wt.f {f}",
-        "execute at @s run particle witch ~ ~ ~ .15 .15 .15 0 4 normal"])
+    p.zet(pre + "nieuw", nieuw_product(t, f, r))
     for naam, h, l in (("geld", "wt.vh", "wt.vl"), ("geld_rb", "wt.rh", "wt.rl")):
         p.zet(pre + naam, [f"{O} #ih {TMP} += {F(f)} {h}", f"{O} #il {TMP} += {F(f)} {l}", f"execute if score #il {TMP} matches 1000000000.. run function wt:getal/over"])
     # knoppen bijwerken
@@ -371,13 +399,7 @@ def per_etage(p, t, f, r, hier, L, F):
             rs.append(c + f"function wt:{pre}knop{m + 1}")
     p.zet(pre + "herstel", rs + [f"function wt:{pre}reken"])
     # sfeer, draaiende delen en knopkleuren, alleen als er iemand in de buurt is
-    ents = [x for maak in M.MACHINES[f] for x in maak().ents]
-    rs = [f"execute as @e[tag=wt.{soort},tag=wt.e{t}f{f}] at @s run rotate @s ~{graden} ~"
-          for soort, graden in (("draai", 20), ("snel", 50)) if any(f'"wt.{soort}"' in x[4] for x in ents)]
-    for m in range(6):
-        mx, mz, _ = machine_plek(m)
-        for regel in M.MACHINES[f][m]().sfeer:
-            rs.append(f"execute if score {L(f, m)} wt.lvl matches 1.. positioned {plek(t, mx, y + 2, mz)} run {regel}")
+    rs = machine_sfeer(t, f, y, L)
     for m in range(7):
         kn = f"if score {L(f, m)} wt.knop matches 1"
         rs += [f"scoreboard players set #k {TMP} 0",

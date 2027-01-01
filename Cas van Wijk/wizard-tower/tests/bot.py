@@ -41,6 +41,7 @@ class Bot:
         self.pos, self.klaar, self.fout = None, threading.Event(), None
         self.slot = threading.Lock()
         self.nieuwe_wereld, self.menus = False, 0
+        self.stil = False                    # zoals een echte client die door een camera kijkt: geen eigen plek sturen
         self.balk = []                       # ruwe teksten boven de werkbalk en in de chat
         self.s = socket.create_connection(("127.0.0.1", poort))
         self.s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
@@ -148,7 +149,7 @@ class Bot:
         while self.leeft:                    # net als een echte client: hoogstens een positie per tik
             n += 1
             try:
-                if self.pos != self.gemeld or n % 20 == 0:
+                if not self.stil and (self.pos != self.gemeld or n % 20 == 0):
                     self._meld()
                 self.stuur(13)
             except OSError:

@@ -11,6 +11,7 @@ import plein
 import poort
 import prestaties
 import torenstijl
+import intro
 import versiering
 from bouwen import lucht
 from eco import ALG, MLD, S
@@ -22,7 +23,8 @@ OBJ = ["sys", "tmp", "lvl", "knop", "groen", "ph", "pl", "timer", "per", "zicht"
        "mee", "top", "drest", "baan", "punt", "klok", "v"]
 # extra's sinds versie 4: sterren, gegeven aan poort en machine, familiars, beste tijden, titel en versieringen
 EXTRA = ["ster", "gaf", "bouw", "dier", "dbonus", "dieren", "dtel", "b1", "b2", "b3", "b4", "titel", "vlag", "licht", "deel"]
-OBJ += EXTRA
+FILM = ["intro", "cam"]       # sinds versie 5: hoe ver iemand in de intro is, en welke camera erbij hoort
+OBJ += EXTRA + FILM
 SPELER = ["toren", "gen", "mh", "ml", "th", "tl", "gezien", "start", "asc"] + EXTRA
 VOL = 2_000_000_000          # miljarden: hierboven past het niet meer in een scorebord
 STER = S["sterren"]
@@ -45,6 +47,7 @@ def maak(p):
     banen.maak(p)
     prestaties.maak(p)
     versiering.maak(p)
+    intro.maak(p)
 
 
 # wat er in versie 4 bij kwam op en rond het plein; ook voor bestaande werelden
@@ -122,11 +125,12 @@ def laden(p):
         r += [f"team add wt.t{t}", f"team modify wt.t{t} color {k['tekstkleur']}", f"team modify wt.t{t} collisionRule never",
               f"team modify wt.t{t} friendlyFire false", f"scoreboard players add #t{t} wt.gen 0", f"scoreboard players add #t{t} wt.asc 0",
               f'data modify storage wt:const t{t} set value {{t:{t},pos:"{plek(t, 0, plein.GROND + 5.15, 11.6)}",yaw:{90 * plein.TORENS[t - 1][2]},kleur:"{k["tekstkleur"]}"}}']
-    r += ["function wt:poort/laad", "function wt:eind/laad", "difficulty peaceful", "gamemode adventure @a[gamemode=survival]", "scoreboard players add #sterren wt.sys 0",
+    r += ["function wt:poort/laad", "function wt:eind/laad", "difficulty peaceful", "gamemode adventure @a[gamemode=survival]", "scoreboard players add #sterren wt.sys 0", "scoreboard players add #show_klaar wt.sys 0", "schedule function wt:intro/opruimen 5s",
+          *([] if S["intro"]["aan"] else ["scoreboard players set #intro_uit wt.sys 1"]),
           f"execute unless score #ster_tijd wt.sys matches 0.. run scoreboard players set #ster_tijd wt.sys {STER['elke_seconden'] * 20}",
           f"execute if data storage wt:sys {{klaar:1b}} unless score #versie wt.sys matches {ALG['versie']} run schedule function wt:bijwerken1 2s",
           # de Leegte is een nieuwe wereld en bestaat pas na een herstart; tot die tijd proberen we het bij elke start opnieuw
-          f"execute if data storage wt:sys {{klaar:1b}} if score #versie wt.sys matches {ALG['versie']} unless score #leegte_klaar wt.sys matches 1 run schedule function wt:leegte/maak 5s",
+          f"execute if data storage wt:sys {{klaar:1b}} if score #versie wt.sys matches {ALG['versie']} unless score #show_klaar wt.sys matches 1 run schedule function wt:leegte/maak 5s",
           f"scoreboard players set #versie wt.sys {ALG['versie']}"]
     p.zet("laad_echt", r)
     # na een nieuwe versie: torens stuk voor stuk opnieuw opbouwen vanuit de bewaarde niveaus
@@ -143,6 +147,7 @@ def laden(p):
     r += ["execute as @a at @s run function wt:speler/tik",
           "execute if score #sterren wt.sys matches 1.. run function wt:ster/tik",
           "scoreboard players remove #ster_tijd wt.sys 1", "execute if score #ster_tijd wt.sys matches ..0 run function wt:ster/start",
+          "execute if score #show wt.sys matches 1.. run function wt:intro/show",
           "function wt:eind/tik", "function wt:baan/tik", "execute if score #fase40 wt.sys matches 11 run function wt:dier/opruimen", "execute if score #fase40 wt.sys matches 13 as @a[scores={wt.gezien=1..}] run function wt:prestatie/kijk",
           "function wt:poort/tik", "execute if score #fase4 wt.sys matches 0 run function wt:poort/sfeer",
           "execute if score #fase40 wt.sys matches 7 run function wt:toren/ranglijst"]
@@ -153,6 +158,7 @@ def spelers(p):
     p.zet("speler/tik", """
         execute if score @s wt.weg matches 1.. run function wt:speler/terug
         execute unless score @s wt.gezien matches 1.. run function wt:speler/nieuw
+        execute if score @s wt.intro matches 1.. run return run function wt:intro/tik
         execute if score @s wt.menu matches 1.. run function wt:menu/doe
         execute if dimension wt:leegte run return run function wt:leegte/speler
         execute if score #leegte wt.sys matches 1 if block ~ ~ ~ end_gateway run return run function wt:leegte/in
@@ -170,11 +176,12 @@ def spelers(p):
               f"execute if data storage wt:sys torens.t{t}.uuid store success score #k {TMP} run data modify storage wt:tmp u set from entity @s UUID",
               f"execute if data storage wt:sys torens.t{t}.uuid if score #k {TMP} matches 0 run return run function wt:speler/hernoemd with storage wt:sys torens.t{t}"]
     r += ["gamemode adventure @s", f"tp @s {SPAWN.replace('0 64 19', '0.5 64 19.5')} 180 0"]
-    r += ["function wt:speler/vol", f"execute if score #k {TMP} matches {len(TORENS)} run return run function wt:bezoeker/welkom"]
+    p.zet("speler/nieuw", r + ["execute if score #intro_uit wt.sys matches 1 run return run function wt:speler/welkom", "function wt:intro/begin"])
+    r = ["function wt:speler/vol", f"execute if score #k {TMP} matches {len(TORENS)} run return run function wt:bezoeker/welkom"]
     r += [f"tellraw @s " + j({"text": regel, "color": "light_purple" if i == 0 else "white", "bold": i == 0}) for i, regel in enumerate(T["welkom"])]
     r += ["title @s times 10 60 20", "title @s subtitle " + j({"text": "Kies een toren", "color": "white"}),
           "title @s title " + j({"text": T["titel"], "color": "gold"}), "playsound block.amethyst_block.resonate player @s ~ ~ ~ 1 1"]
-    p.zet("speler/nieuw", r)
+    p.zet("speler/welkom", r)
     p.zet("speler/hernoemd", [f"${O} @s wt.{o} = $(naam) wt.{o}" for o in SPELER]
           + ["$scoreboard players reset $(naam)", "$team leave $(naam)", "$team join wt.t$(t) @s", "$function wt:toren/onthoud {t:$(t)}", "$function wt:t$(t)/herbouw", "function wt:speler/titel"])
     p.zet("speler/toren_kwijt", ["scoreboard players set @s wt.toren 0", "team leave @s",  zeg("@s", T["toren_kwijt"], "yellow")])

@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 
 [algemeen]
-versie = 4                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
+versie = 5                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
 startmunten = 15              # zo komt de eerste aankoop binnen een minuut
 upgrade_procent = 25          # elk niveau telt zoveel % van de basiswaarde erbij
 regenboog_kans = 2            # procent kans op een regenboogproduct bij de laatste machine
@@ -851,6 +851,20 @@ naam = "Hoeder van de Leegte"
 uitleg = "Maak samen de eindmachine af"
 icoon = "end_crystal"
 beloning = "krans"
+
+# ── Intro: de korte film als je voor het eerst op de server komt ─
+[intro]
+aan = true                    # false = nooit een intro
+muziek = true                 # zacht deuntje tijdens de film
+overslaan = "Overslaan: "     # hierachter komt vanzelf de sluiptoets van de speler
+titel = "Welkom, jonge tovenaar"
+plein = "Acht torens rond één groot plein"
+toren = "Zo groot kan jouw toren worden!"
+band = "Kristallen worden vanzelf munten"
+race = "Race op je bezem langs de torens"
+kies = "Kies nu je eigen toren!"
+knop = "Intro bekijken"
+knop_uitleg = "Bekijk de film van het begin nog een keer"
 
 # ── Teksten ─────────────────────────────────────────────────
 [teksten]
