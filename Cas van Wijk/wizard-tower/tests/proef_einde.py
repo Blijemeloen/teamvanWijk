@@ -295,7 +295,7 @@ def snelheid(s):
         for _ in range(4 if t % 2 else t // 2):
             s.c(f"function wt:admin/ascensie {{toren:{t}}}")
         zet_etages(s, t, 8, 5)
-        for o, w in (("dieren", 2**30 - 1), ("dtel", 30), ("dier", 31 - t), ("dbonus", 5), ("vlag", 1 + t % 4), ("licht", 5 + t % 4), ("deel", 9 + t % 4)):
+        for o, w in (("dieren", 2**30 - 1), ("dtel", 30), ("dier", 31 - t), ("dbonus", 5), ("vlag", 1 + t % 4), ("licht", 5 + t % 4), ("deel", 9 + t % 4), ("tuin", 20 + t), ("gevel", 29 + t % 5), ("lucht", 33 + t)):
             s.c(f"scoreboard players set {n} wt.{o} {w}")
         s.c(f"execute as {n} run function wt:speler/versier")
     s.c("function wt:poort/vol")

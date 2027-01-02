@@ -14,6 +14,7 @@ import banen
 import dieren
 import prestaties as pr
 import versiering
+import versierwinkel
 from proef import Bot, Server, eco, eis, munten, pos, zet_geld
 from proef_einde import geen_fabriek, heeft, in_leegte, poort_in, proef_log, wacht
 from proef_etages import kies, zet_etages
@@ -267,6 +268,52 @@ def bezem(s):
     a.weg(), g.weg()
 
 
+def winkel(s, a, gast):
+    """Alle versieringen kopen, met precies genoeg geld, en kijken of ze er echt staan."""
+    V, fout, stuk = S["versieringen"], [], lambda id_: sum(1 + len(d.gewoon()) for d in versiering.dingen(id_)) or len(versiering.licht(id_) if V[NR[id_] - 1]["plek"] == "licht" else [])
+    NR = {v["id"]: i for i, v in enumerate(V, 1)}
+    heb = lambda i: bool((s.score("Anna", versierwinkel.vak(i)[0]) or 0) & versierwinkel.vak(i)[1])
+    geen_fabriek(s, 1)
+    menus = gast.menus
+    gast.typ("trigger wt.menu set 4"), gast.typ("trigger wt.menu set 801"), a.typ("trigger wt.menu set 4")
+    time.sleep(.5)
+    eis("zonder toren geen versiering", gast.menus == menus and not s.score("Gast", "sier"))
+    gratis = {V[q - 1]["id"] for q in range(1, len(V) + 1) if heb(q)}
+    eis("wat je met prestaties verdiende heb je al", gratis == {q["beloning"] for q in S["prestaties"] if q.get("beloning") and heeft(s, "Anna", q["id"])} and len(gratis) > 5, gratis)
+    for i, v in enumerate(V, 1):
+        slot = versiering.SCORE[v["plek"]]
+        s.c("scoreboard players set #tik wt.sys 1")        # zo vindt Anna geen familiar met geld erin, want we tellen op de munt nauwkeurig
+        if v["id"] not in gratis:
+            zet_geld(s, "Anna", v["prijs"] - 1)
+            for k in (300, 800):             # via de console, anders typt de proefspeler te snel en wordt hij gekickt
+                s.c(f"execute as Anna run trigger wt.menu set {k + i}"), time.sleep(.15)
+            if heb(i) or s.score("Anna", slot) == i or munten(s, "Anna") != v["prijs"] - 1:
+                fout.append(("te goedkoop", v["naam"]))
+        zet_geld(s, "Anna", v["prijs"])
+        a.typ(f"trigger wt.menu set {(300 if v['id'] in gratis else 800) + i}")
+        if not wacht(lambda: s.score("#t1", slot) == i, 2) or not heb(i) or s.score("Anna", slot) != i or munten(s, "Anna") != (v["prijs"] if v["id"] in gratis else 0):
+            fout.append(("kopen", v["naam"], munten(s, "Anna")))
+        n = sum(stuk(V[w - 1]["id"]) for w in (s.score("Anna", o) or 0 for o in versiering.SCORE.values()) if w)
+        if tel(s, "wt.v1") != n:
+            fout.append((v["naam"], tel(s, "wt.v1"), n))
+    eis("alle versieringen kosten precies wat erop staat en staan er precies een keer", not fout, fout)
+    a.typ(f"trigger wt.menu set {800 + NR['trein']}")
+    time.sleep(.3)
+    eis("twee keer kopen kan niet", s.score("Anna", "sier2") < 2 ** 30 and s.score("Anna", "sier") < 2 ** 30)
+    draai = lambda: s.c("data get entity @e[tag=wt.v1,tag=wt.vb,limit=1,nbt={item:{components:{\"minecraft:custom_model_data\":{strings:[\"wt_v_trein0\"]}}}}] Rotation[0]")
+    a.typ(f"trigger wt.menu set {300 + NR['trein']}")
+    s.c("tp Anna 0.5 64 19.5")
+    eis("de trein rijdt", wacht(lambda: s.score("Anna", "lucht") == NR["trein"], 2) and (een := draai()) and not time.sleep(1.5) and draai() != een, draai())
+    voor = tel(s, "wt.v1")
+    a.typ(f"trigger wt.menu set {860 + NR['torendraak']}")
+    eis("uitproberen: de toren verandert, jouw keuze niet", wacht(lambda: s.score("#t1", "lucht") == NR["torendraak"], 2) and s.score("Anna", "lucht") == NR["trein"])
+    s.c("scoreboard players set #t1 wt.vproef 3")
+    eis("en daarna hangt je eigen versiering er weer", wacht(lambda: s.score("#t1", "lucht") == NR["trein"], 3) and tel(s, "wt.v1") == voor)
+    a.typ(f"trigger wt.menu set {300 + NR['trein']}")
+    eis("nog een keer kiezen haalt hem weg", wacht(lambda: s.score("#t1", "lucht") == 0, 2))
+    a.typ(f"trigger wt.menu set {300 + NR['torendraak']}"), wacht(lambda: s.score("#t1", "lucht") == NR["torendraak"], 2)
+
+
 def prestatie(s):
     print("Prestaties, titels en versieringen")
     a, b, c = kies(s, "Anna", 1), kies(s, "Bram", 4), Bot("Gast", s.poort)
@@ -297,30 +344,16 @@ def prestatie(s):
     for _ in range(4):
         s.c("function wt:admin/ascensie {toren:1}")
     eis("Ascensies en de hele poort", wacht(lambda: all(heeft(s, "Anna", q) for q in ("meester", "vuur", "ijs", "natuur", "leegte", "poortheel")), 5))
-    fout = []
-    V = S["versieringen"]
-    for i, v in enumerate(V, 1):
-        if v["id"] == "krans":
-            continue
-        a.typ(f"trigger wt.menu set {300 + i}")
-        slot = {"vlag": "vlag", "licht": "licht", "deeltjes": "deel"}[v["plek"]]
-        vl, li = (s.score("Anna", "vlag") or 0), (s.score("Anna", "licht") or 0)
-        if not wacht(lambda: s.score("Anna", slot) == i and s.score("#t1", slot) == i, 2):
-            fout.append(v["naam"])
-        vl, li = (s.score("Anna", "vlag") or 0), (s.score("Anna", "licht") or 0)
-        n = (len(versiering.vlag(V[vl - 1]["id"])) if vl else 0) + (len(versiering.licht(V[li - 1]["id"])) if li else 0)
-        if tel(s, "wt.v1") != n:
-            fout.append((v["naam"], tel(s, "wt.v1"), n))
-    eis("alle versieringen hangen precies een keer", not fout, fout)
+    winkel(s, a, c)
     n = tel(s, "wt.v1")
     s.c("function wt:admin/ascensie {toren:1}"), s.c("function wt:t1/herbouw")
     time.sleep(.4)
     eis("ook na opnieuw opbouwen", tel(s, "wt.v1") == n and s.score("Anna", "titel") == 1, (n, tel(s, "wt.v1")))
     voor = a.menus
-    for k in (1, 2, 3, 4):
+    for k in (1, 2, 3, 4, 701, 702, 703, 704, 705, 706):
         a.typ(f"trigger wt.menu set {k}")
         time.sleep(.5)
-    eis("alle vier de menu's gaan open", a.menus - voor == 4, a.menus - voor)
+    eis("alle menu's gaan open", a.menus - voor == 10, a.menus - voor)
     a.weg()
     time.sleep(1)
     eis("versiering verdwijnt mee als je weggaat", tel(s, "wt.v1") == 0)
@@ -329,10 +362,10 @@ def prestatie(s):
     a = kies(s, "Anna", 1)
     time.sleep(.5)
     eis("na een herstart is alles er nog", tel(s, "wt.v1") == n and heeft(s, "Anna", "leegte") and s.score("Anna", "titel") == 1)
-    for k in (320, 321, 322, 200):
+    for k in (710, 711, 712, 713, 714, 715, 200):
         a.typ(f"trigger wt.menu set {k}")
         time.sleep(.3)
-    eis("alles kan weer uit", tel(s, "wt.v1") == 0 and [s.score("Anna", o) for o in ("vlag", "licht", "deel", "titel")] == [0] * 4)
+    eis("alles kan weer uit", tel(s, "wt.v1") == 0 and [s.score("Anna", o) for o in ("vlag", "licht", "deel", "tuin", "gevel", "lucht", "titel")] == [0] * 7)
     a.typ("trigger wt.menu set 301")
     time.sleep(.3)
     s.c("tp Anna 0.5 64 19.5")

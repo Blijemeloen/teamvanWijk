@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 
 [algemeen]
-versie = 9                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
+versie = 10                   # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
 startmunten = 15              # zo komt de eerste aankoop binnen een minuut
 upgrade_procent = 25          # elk niveau telt zoveel % van de basiswaarde erbij
 regenboog_kans = 2            # procent kans op een regenboogproduct bij de laatste machine
@@ -663,55 +663,350 @@ soort = "bezem"
 snel = 34
 uitleg = "Scheer tussen de torens door, over het plein"
 
-# ── Torenversieringen: plek = vlag, licht of deeltjes ───────
+# ── Torenversieringen: alles is met munten te koop ──────────
+# plek = vlag, licht, tuin, gevel, lucht of deeltjes: van elke plek hangt er een tegelijk bij je toren.
+# soort = een van de zeldzaamheden bij [familiars.soorten]. Zet nieuwe altijd onderaan: het spel onthoudt ze op volgorde.
+[versierwinkel]
+knop = "Torenversiering"
+knop_uitleg = "Vaandels, lichtjes, tuinbeelden, draken..."
+uitleg = "Van elke soort kun je er een tegelijk hebben. Alles wat je koopt blijft altijd van jou."
+probeer = "Probeer 20 tellen"
+probeer_uitleg = "Gratis even kijken hoe het staat bij je toren"
+probeer_nu = "✦ Kijk maar naar je toren! Over 20 tellen verdwijnt het weer."
+koop = "Koop voor {prijs}"
+pronk = " heeft nu een "
+van_jou = " · van jou"
+terug = "← Terug"
+gekocht = "✦ Nieuw bij je toren: "
+ook = "Ook gratis te verdienen: "
+nieuw = "✦ Nieuw: 45 versieringen voor je toren, ook om te kopen! Druk op G en kies Torenversiering."
+[versierwinkel.plekken]
+vlag = ["Vaandels", "Langs je pad", "Geen vaandels"]
+licht = ["Lichtjes", "Bij je ingang", "Geen lichtjes"]
+tuin = ["Tuin", "Naast je pad", "Lege tuin"]
+gevel = ["Gevel", "Boven je deur", "Kale gevel"]
+lucht = ["Lucht", "Vliegt om je toren", "Lege lucht"]
+deeltjes = ["Weer en sfeer", "Om je hele toren", "Gewoon weer"]
+[versierwinkel.praatjes]      # wat de portretten roepen
+tovenaar = ["Sta eens rechtop, leerling!", "Vroeger toverden we dit met de hand.", "Ik zag je wel, hoor.", "Is het al etenstijd?"]
+heks = ["Wat een mooie hoed! O nee, dat is je haar.", "Niet aan mijn lijst zitten!", "Ik heb die spreuk uitgevonden.", "Psst... achter je!"]
+kater = ["Miauw. Ik bedoel: goedendag.", "Waar blijft mijn vis?", "Ik doe alsof ik je niet zie.", "Die uil kijkt raar naar mij."]
+dame = ["In mijn tijd had men nog manieren.", "Voeten vegen!", "Wat tocht het hier.", "Recht die schouders, liefje."]
 [[versieringen]]
 id = "toverster"
 plek = "vlag"
-naam = "Toverstervlag"
+naam = "Tovenaarsvaandel"
+soort = "gewoon"
+prijs = 5_000_000
+uitleg = "Paars fluweel met een toverstok die vonkt"
 [[versieringen]]
 id = "draak"
 plek = "vlag"
-naam = "Drakenvlag"
+naam = "Drakenvaandel"
+soort = "zeldzaam"
+prijs = 5_000_000_000
+uitleg = "Zwart fluweel met een vuurrode drakenkop"
 [[versieringen]]
 id = "maan"
 plek = "vlag"
-naam = "Maanvlag"
+naam = "Maanvaandel"
+soort = "bijzonder"
+prijs = 300_000_000
+uitleg = "Nachtblauw, met een maan van gouddraad"
 [[versieringen]]
 id = "regenboog"
 plek = "vlag"
-naam = "Regenboogvlag"
+naam = "Regenboogvaandel"
+soort = "episch"
+prijs = 1_000_000_000_000
+uitleg = "Alle kleuren tegelijk, geweven door wolkenwevers"
 [[versieringen]]
 id = "feest"
 plek = "licht"
 naam = "Feestlampjes"
+soort = "gewoon"
+prijs = 1_000_000
+uitleg = "Gekleurde lampjes langs de gevel"
 [[versieringen]]
 id = "maanlicht"
 plek = "licht"
 naam = "Maanlampen"
+soort = "bijzonder"
+prijs = 500_000_000
+uitleg = "Lampen vol gevangen maanlicht"
 [[versieringen]]
 id = "vuur"
 plek = "licht"
 naam = "Vuurlampjes"
+soort = "gewoon"
+prijs = 40_000_000
+uitleg = "Echte lantaarns aan een touw"
 [[versieringen]]
 id = "ster"
 plek = "licht"
 naam = "Sterrenslinger"
+soort = "zeldzaam"
+prijs = 20_000_000_000
+uitleg = "Een slinger van gevallen sterren"
 [[versieringen]]
 id = "glitter"
 plek = "deeltjes"
 naam = "Glitterregen"
+soort = "gewoon"
+prijs = 3_000_000
+uitleg = "Goud stof dwarrelt om je toren"
 [[versieringen]]
 id = "vonken"
 plek = "deeltjes"
 naam = "Vuurvonken"
+soort = "bijzonder"
+prijs = 100_000_000
+uitleg = "Vonken die nooit iets in brand steken"
 [[versieringen]]
 id = "bloesem"
 plek = "deeltjes"
 naam = "Bloesemwind"
+soort = "bijzonder"
+prijs = 1_500_000_000
+uitleg = "Roze blaadjes waaien om je toren"
 [[versieringen]]
 id = "krans"
 plek = "deeltjes"
 naam = "Sterrenkrans"
+soort = "zeldzaam"
+prijs = 40_000_000_000
+uitleg = "Een grote ring van sterren"
+[[versieringen]]
+id = "vos"
+plek = "vlag"
+naam = "Vossenvaandel"
+soort = "gewoon"
+prijs = 300_000
+uitleg = "Rood fluweel, voor slimme tovenaars"
+[[versieringen]]
+id = "uil"
+plek = "vlag"
+naam = "Uilenvaandel"
+soort = "gewoon"
+prijs = 15_000_000
+uitleg = "Blauw fluweel, voor wijze tovenaars"
+[[versieringen]]
+id = "hert"
+plek = "vlag"
+naam = "Hertenvaandel"
+soort = "bijzonder"
+prijs = 900_000_000
+uitleg = "Groen fluweel, voor dappere tovenaars"
+[[versieringen]]
+id = "eenhoorn"
+plek = "vlag"
+naam = "Eenhoornvaandel"
+soort = "zeldzaam"
+prijs = 60_000_000_000
+uitleg = "Paars fluweel, voor tovenaars met een goed hart"
+[[versieringen]]
+id = "glazen"
+plek = "licht"
+naam = "Vuurvliegglazen"
+soort = "gewoon"
+prijs = 150_000
+uitleg = "Jampotjes met vuurvliegjes. Simpel, maar gezellig"
+[[versieringen]]
+id = "pompoenlicht"
+plek = "licht"
+naam = "Pompoenlichtjes"
+soort = "gewoon"
+prijs = 8_000_000
+uitleg = "Uitgeholde pompoenen zweven boven je pad"
+[[versieringen]]
+id = "kaarsen"
+plek = "licht"
+naam = "Zwevende kaarsen"
+soort = "zeldzaam"
+prijs = 2_000_000_000
+uitleg = "Tientallen kaarsen hangen zomaar in de lucht"
+[[versieringen]]
+id = "blauwvuur"
+plek = "licht"
+naam = "Blauwe vuurkorven"
+soort = "episch"
+prijs = 200_000_000_000
+uitleg = "IJzeren slangen dragen vuur dat nooit uitgaat"
+[[versieringen]]
+id = "pompoenen"
+plek = "tuin"
+naam = "Pompoenveldje"
+soort = "gewoon"
+prijs = 500_000
+uitleg = "Reuzenpompoenen, net op tijd voor het feest"
+[[versieringen]]
+id = "ketels"
+plek = "tuin"
+naam = "Heksenketels"
+soort = "gewoon"
+prijs = 20_000_000
+uitleg = "Er pruttelt iets groens in. Niet van proeven!"
+[[versieringen]]
+id = "krijsplant"
+plek = "tuin"
+naam = "Krijsplantjes"
+soort = "bijzonder"
+prijs = 600_000_000
+uitleg = "Plantjes met een gezicht. Trek ze niet uit de pot"
+[[versieringen]]
+id = "harnas"
+plek = "tuin"
+naam = "Levende harnassen"
+soort = "zeldzaam"
+prijs = 8_000_000_000
+uitleg = "Twee ridders zonder ridder erin houden de wacht"
+[[versieringen]]
+id = "spuwer"
+plek = "tuin"
+naam = "Waterspuwers"
+soort = "episch"
+prijs = 90_000_000_000
+uitleg = "Stenen monsters die water spugen"
+[[versieringen]]
+id = "schaak"
+plek = "tuin"
+naam = "Reuzenschaak"
+soort = "episch"
+prijs = 900_000_000_000
+uitleg = "De stukken verzetten zichzelf"
+[[versieringen]]
+id = "wilg"
+plek = "tuin"
+naam = "Mopperwilg"
+soort = "legendarisch"
+prijs = 25_000_000_000_000
+uitleg = "Een boze oude boom. Hij slaat van zich af!"
+[[versieringen]]
+id = "hond"
+plek = "tuin"
+naam = "Driekoppige hond"
+soort = "legendarisch"
+prijs = 800_000_000_000_000
+uitleg = "Slaapt bijna altijd. Een van de drie let op"
+[[versieringen]]
+id = "klimop"
+plek = "gevel"
+naam = "Toverklimop"
+soort = "gewoon"
+prijs = 800_000
+uitleg = "Groeit in een nacht tot boven je deur"
+[[versieringen]]
+id = "portret"
+plek = "gevel"
+naam = "Pratende portretten"
+soort = "bijzonder"
+prijs = 400_000_000
+uitleg = "Ze kijken rond, knipogen en roepen van alles"
+[[versieringen]]
+id = "roos"
+plek = "gevel"
+naam = "Roosvenster"
+soort = "zeldzaam"
+prijs = 30_000_000_000
+uitleg = "Een groot rond raam van glas-in-lood dat licht geeft"
+[[versieringen]]
+id = "klok"
+plek = "gevel"
+naam = "Toverklok"
+soort = "episch"
+prijs = 3_000_000_000_000
+uitleg = "Wijzers, tandwielen en een slinger. De tijd klopt nooit"
+[[versieringen]]
+id = "vuurkop"
+plek = "gevel"
+naam = "Vuurspuwende drakenkop"
+soort = "legendarisch"
+prijs = 150_000_000_000_000
+uitleg = "Steekt dwars door de muur en spuwt echt vuur"
+[[versieringen]]
+id = "vogels"
+plek = "lucht"
+naam = "Papieren vogels"
+soort = "gewoon"
+prijs = 2_000_000
+uitleg = "Gevouwen van toverpapier. Ze vliegen echt"
+[[versieringen]]
+id = "boeken"
+plek = "lucht"
+naam = "Vliegende boeken"
+soort = "bijzonder"
+prijs = 150_000_000
+uitleg = "Ontsnapt uit de verboden afdeling"
+[[versieringen]]
+id = "uilen"
+plek = "lucht"
+naam = "Brievenuilen"
+soort = "zeldzaam"
+prijs = 12_000_000_000
+uitleg = "Drie uilen met post, rond je dak"
+[[versieringen]]
+id = "spoken"
+plek = "lucht"
+naam = "Huisspoken"
+soort = "episch"
+prijs = 350_000_000_000
+uitleg = "Een heer, een dame, een ridder en een kat"
+[[versieringen]]
+id = "feniks"
+plek = "lucht"
+naam = "Vuurvogel"
+soort = "legendarisch"
+prijs = 8_000_000_000_000
+uitleg = "Een reusachtige feniks cirkelt om je toren"
+[[versieringen]]
+id = "trein"
+plek = "lucht"
+naam = "Nachttrein"
+soort = "legendarisch"
+prijs = 300_000_000_000_000
+uitleg = "Een stoomtrein die zonder rails om je dak rijdt"
+[[versieringen]]
+id = "planeten"
+plek = "lucht"
+naam = "Planetarium"
+soort = "legendarisch"
+prijs = 10_000_000_000_000_000
+uitleg = "Een eigen zon met planeten boven je hoed"
+[[versieringen]]
+id = "torendraak"
+plek = "lucht"
+naam = "Torendraak"
+soort = "legendarisch"
+prijs = 100_000_000_000_000_000
+uitleg = "Een enorme draak ligt om je toren gekruld. Het duurste dat er is"
+[[versieringen]]
+id = "sneeuw"
+plek = "deeltjes"
+naam = "Sneeuwbui"
+soort = "gewoon"
+prijs = 400_000
+uitleg = "Het sneeuwt, maar alleen bij jou"
+[[versieringen]]
+id = "vliegjes"
+plek = "deeltjes"
+naam = "Vuurvliegjes"
+soort = "gewoon"
+prijs = 30_000_000
+uitleg = "Honderden lichtjes in je tuin"
+[[versieringen]]
+id = "poollicht"
+plek = "deeltjes"
+naam = "Poollicht"
+soort = "zeldzaam"
+prijs = 3_000_000_000
+uitleg = "Wapperende doeken van groen en paars licht"
+[[versieringen]]
+id = "onweer"
+plek = "deeltjes"
+naam = "Onweerswolk"
+soort = "episch"
+prijs = 1_200_000_000_000
+uitleg = "Een eigen wolk met echte bliksem. Erg stoer"
 
 # ── Prestaties: naam = ook de titel die je kunt dragen; beloning = versiering die je ermee krijgt 
 [[prestaties]]
@@ -952,27 +1247,27 @@ groet = "Ze vliegen allemaal even hard. Maar die van jou is straks de mooiste!"
 # voorwerp = zo ziet hij eruit zonder texture pack
 [[stokken]]
 naam = "Eik met sterrenstof"
-prijs = 1_000_000
+prijs = 25_000_000
 voorwerp = "stick"
 [[stokken]]
 naam = "Wilg met maanlicht"
-prijs = 1_000_000
+prijs = 250_000_000
 voorwerp = "breeze_rod"
 [[stokken]]
 naam = "Kers met regenboogdraad"
-prijs = 1_000_000
+prijs = 75_000_000_000
 voorwerp = "blaze_rod"
 [[stokken]]
 naam = "Zwarthout met drakenschub"
-prijs = 1_000_000
+prijs = 20_000_000_000_000
 voorwerp = "bone"
 [[stokken]]
 naam = "Berk met ijskristal"
-prijs = 1_000_000
+prijs = 5_000_000_000
 voorwerp = "stick"
 [[stokken]]
 naam = "Hulst met vuurvonk"
-prijs = 1_000_000
+prijs = 1_000_000_000_000
 voorwerp = "blaze_rod"
 
 # wacht = seconden tot de volgende spreuk; duur = zo lang werkt hij (seconden)
@@ -993,49 +1288,49 @@ uitleg = "Vuurwerk uit je stok."
 [[spreuken]]
 id = "sleutel"
 naam = "Sleutelspreuk"
-prijs = 5_000
+prijs = 50_000
 wacht = 1
 duur = 0
 uitleg = "Opent geheime deuren. Gebruik hem waar iets glinstert."
 [[spreuken]]
 id = "bloei"
 naam = "Bloeispreuk"
-prijs = 25_000
+prijs = 5_000_000
 wacht = 3
 duur = 8
 uitleg = "Om je heen schieten bloemen uit de grond."
 [[spreuken]]
 id = "haas"
 naam = "Hazensprong"
-prijs = 100_000
+prijs = 50_000_000
 wacht = 2
 duur = 12
 uitleg = "Even heel snel rennen en hoog springen."
 [[spreuken]]
 id = "zweef"
 naam = "Zweefspreuk"
-prijs = 500_000
+prijs = 500_000_000
 wacht = 3
 duur = 10
 uitleg = "Je zweeft omhoog en daalt zachtjes weer neer."
 [[spreuken]]
 id = "hoed"
 naam = "Gekke hoed"
-prijs = 2_000_000
+prijs = 5_000_000_000
 wacht = 2
 duur = 30
 uitleg = "Kijk naar iemand en diegene krijgt een mal hoofddeksel. Niemand in de buurt? Dan krijg jij er een."
 [[spreuken]]
 id = "klein"
 naam = "Krimpspreuk"
-prijs = 10_000_000
+prijs = 75_000_000_000
 wacht = 2
 duur = 40
 uitleg = "Je wordt zo klein als een muis. Nog een keer: weer gewoon."
 [[spreuken]]
 id = "reus"
 naam = "Reuzenspreuk"
-prijs = 250_000_000
+prijs = 1_500_000_000_000
 wacht = 2
 duur = 30
 uitleg = "Je wordt een reus. Nog een keer: weer gewoon."
@@ -1064,42 +1359,42 @@ uitleg = "Schiet jouw eigen straal uit je stok. Nieuwe kleuren koop je in De Kro
 [[hoeden]]
 id = "leerling"
 naam = "Leerlinghoed"
-prijs = 10_000
+prijs = 100_000
 voorwerp = "blue_wool"
 [[hoeden]]
 id = "bloemen"
 naam = "Bloemenkrans"
-prijs = 75_000
+prijs = 3_000_000
 voorwerp = "flowering_azalea_leaves"
 [[hoeden]]
 id = "heks"
 naam = "Kromme punthoed"
-prijs = 500_000
+prijs = 75_000_000
 voorwerp = "purple_wool"
 [[hoeden]]
 id = "zwam"
 naam = "Zwammenhoed"
-prijs = 5_000_000
+prijs = 1_000_000_000
 voorwerp = "red_mushroom_block"
 [[hoeden]]
 id = "draak"
 naam = "Drakenkop"
-prijs = 100_000_000
+prijs = 25_000_000_000
 voorwerp = "green_glazed_terracotta"
 [[hoeden]]
 id = "uil"
 naam = "Uilenmuts"
-prijs = 5_000_000_000
+prijs = 400_000_000_000
 voorwerp = "brown_wool"
 [[hoeden]]
 id = "kristal"
 naam = "Kristalkroon"
-prijs = 500_000_000_000
+prijs = 15_000_000_000_000
 voorwerp = "amethyst_block"
 [[hoeden]]
 id = "goud"
 naam = "Gouden punthoed"
-prijs = 25_000_000_000_000
+prijs = 2_000_000_000_000_000
 voorwerp = "gold_block"
 [[hoeden]]
 id = "sterren"
@@ -1110,42 +1405,42 @@ voorwerp = "sea_lantern"
 # kleur = bovenstuk, broek en laarzen; rand = patroon en materiaal van de versiering
 [[gewaden]]
 naam = "Leerlinggewaad"
-prijs = 20_000
+prijs = 200_000
 kleur = [0x2B2F77, 0x23265E, 0x1B1D45]
 rand = ["sentry", "gold"]
 [[gewaden]]
 naam = "Bosgewaad"
-prijs = 150_000
+prijs = 10_000_000
 kleur = [0x2F6B33, 0x6B4A2A, 0x4A331C]
 rand = ["wild", "copper"]
 [[gewaden]]
 naam = "Zeegewaad"
-prijs = 1_500_000
+prijs = 200_000_000
 kleur = [0x1E8C9C, 0x14606E, 0x0E3F4A]
 rand = ["tide", "diamond"]
 [[gewaden]]
 naam = "Vuurgewaad"
-prijs = 20_000_000
+prijs = 3_000_000_000
 kleur = [0xC8401E, 0x7E1F16, 0x3A1410]
 rand = ["flow", "gold"]
 [[gewaden]]
 naam = "Roze wolkengewaad"
-prijs = 250_000_000
+prijs = 50_000_000_000
 kleur = [0xF29AC8, 0xFFFFFF, 0xF29AC8]
 rand = ["spire", "quartz"]
 [[gewaden]]
 naam = "Nachtgewaad"
-prijs = 10_000_000_000
+prijs = 750_000_000_000
 kleur = [0x191428, 0x191428, 0x0C0A14]
 rand = ["eye", "amethyst"]
 [[gewaden]]
 naam = "Smaragdgewaad"
-prijs = 750_000_000_000
+prijs = 30_000_000_000_000
 kleur = [0x0F5A3A, 0x0A3D28, 0xC9A227]
 rand = ["ward", "emerald"]
 [[gewaden]]
 naam = "Aartstovenaar"
-prijs = 50_000_000_000_000
+prijs = 5_000_000_000_000_000
 kleur = [0xF4F1E6, 0xF4F1E6, 0xD9B23C]
 rand = ["silence", "gold"]
 
@@ -1157,15 +1452,15 @@ prijs = 0
 [[bezems]]
 id = "vuur"
 naam = "Vuurvalk"
-prijs = 50_000_000
+prijs = 500_000_000
 [[bezems]]
 id = "ijs"
 naam = "IJsvogel"
-prijs = 50_000_000_000
+prijs = 100_000_000_000
 [[bezems]]
 id = "goud"
 naam = "Goudgriffioen"
-prijs = 10_000_000_000_000
+prijs = 300_000_000_000_000
 
 [[snoep]]
 id = "boon"
@@ -1292,265 +1587,265 @@ uitleg = "Felrood. Deze krijg je er gratis bij."
 id = "saffier"
 naam = "Saffierstraal"
 soort = "gewoon"
-prijs = 250_000
+prijs = 1_000_000
 uitleg = "Diepblauw, als de zee bij nacht."
 [[stralen]]
 id = "goud"
 naam = "Goudstraal"
 soort = "gewoon"
-prijs = 500_000
+prijs = 2_000_000
 uitleg = "Warm goud. Staat chic."
 [[stralen]]
 id = "amethist"
 naam = "Amethiststraal"
 soort = "gewoon"
-prijs = 1_000_000
+prijs = 3_000_000
 uitleg = "Paars, net als de kristallen op het plein."
 [[stralen]]
 id = "vuurslang"
 naam = "Vuurslang"
 soort = "bijzonder"
-prijs = 5_000_000
+prijs = 75_000_000
 uitleg = "Een slang van vuur kronkelt door de lucht."
 [[stralen]]
 id = "vorst"
 naam = "Vorststraal"
 soort = "bijzonder"
-prijs = 10_000_000
+prijs = 150_000_000
 uitleg = "Sneeuw en ijs. Wie geraakt wordt, staat even in een ijsblok."
 [[stralen]]
 id = "slijm"
 naam = "Slijmstraal"
 soort = "bijzonder"
-prijs = 20_000_000
+prijs = 450_000_000
 uitleg = "Een glibberige klodder. Wie geraakt wordt, stuitert weg."
 [[stralen]]
 id = "bliksem"
 naam = "Bliksemstraal"
 soort = "zeldzaam"
-prijs = 75_000_000
+prijs = 4_000_000_000
 uitleg = "Hij knettert alle kanten op, en bij een treffer slaat de bliksem in."
 [[stralen]]
 id = "bloesem"
 naam = "Bloesemstraal"
 soort = "zeldzaam"
-prijs = 150_000_000
+prijs = 11_000_000_000
 uitleg = "Een wervelwind van blaadjes. Waar hij raakt groeien bloemen."
 [[stralen]]
 id = "bubbel"
 naam = "Bubbelstraal"
 soort = "zeldzaam"
-prijs = 300_000_000
+prijs = 35_000_000_000
 uitleg = "Wie geraakt wordt, zweeft even in een grote zeepbel."
 [[stralen]]
 id = "regenboog"
 naam = "Regenboogstraal"
 soort = "episch"
-prijs = 1_000_000_000
+prijs = 100_000_000_000
 uitleg = "Zeven kleuren tegelijk, met vuurwerk bij een treffer."
 [[stralen]]
 id = "kip"
 naam = "Kippenstraal"
 soort = "episch"
-prijs = 2_500_000_000
+prijs = 500_000_000_000
 uitleg = "Wie geraakt wordt, krijgt een kip op zijn hoofd. Echt waar."
 [[stralen]]
 id = "krimp"
 naam = "Krimpstraal"
 soort = "episch"
-prijs = 7_500_000_000
+prijs = 2_000_000_000_000
 uitleg = "Wie geraakt wordt, is vier tellen zo klein als een kat."
 [[stralen]]
 id = "feniks"
 naam = "Feniks"
 soort = "legendarisch"
-prijs = 50_000_000_000
+prijs = 15_000_000_000_000
 uitleg = "Een vogel van vuur vliegt uit je stok en stijgt op bij een treffer."
 [[stralen]]
 id = "draak"
 naam = "Drakenvuur"
 soort = "legendarisch"
-prijs = 250_000_000_000
+prijs = 100_000_000_000_000
 uitleg = "Een gloeiende drakenkop met een staart van paars vuur."
 [[stralen]]
 id = "gat"
 naam = "Zwart gat"
 soort = "legendarisch"
-prijs = 1_000_000_000_000
+prijs = 600_000_000_000_000
 uitleg = "Zuigt al het licht op en ontploft dan als een ster."
 [[stralen]]
 id = "turkoois"
 naam = "Turkooisstraal"
 soort = "gewoon"
-prijs = 1_500_000
+prijs = 5_000_000
 uitleg = "Zo blauwgroen als een tropische zee."
 [[stralen]]
 id = "opaal"
 naam = "Vuuropaal"
 soort = "gewoon"
-prijs = 2_000_000
+prijs = 8_000_000
 uitleg = "Gloeit oranje, als een kooltje in de haard."
 [[stralen]]
 id = "maansteen"
 naam = "Maansteenstraal"
 soort = "gewoon"
-prijs = 2_500_000
+prijs = 12_000_000
 uitleg = "Zilverwit maanlicht uit je stok."
 [[stralen]]
 id = "rozenkwarts"
 naam = "Rozenkwarts"
 soort = "gewoon"
-prijs = 3_000_000
+prijs = 20_000_000
 uitleg = "Knalroze, en daar trots op."
 [[stralen]]
 id = "onyx"
 naam = "Onyxstraal"
 soort = "gewoon"
-prijs = 4_000_000
+prijs = 40_000_000
 uitleg = "Zwarte rook met paarse vonken erin."
 [[stralen]]
 id = "knetter"
 naam = "Knetterstraal"
 soort = "bijzonder"
-prijs = 7_500_000
+prijs = 100_000_000
 uitleg = "Blauwe stroom die alle kanten op knettert. Je haar gaat ervan overeind staan."
 [[stralen]]
 id = "noten"
 naam = "Liedjesstraal"
 soort = "bijzonder"
-prijs = 12_500_000
+prijs = 225_000_000
 uitleg = "Muzieknoten in de lucht. Wie geraakt wordt, krijgt een deuntje mee."
 [[stralen]]
 id = "brouwsel"
 naam = "Heksenbrouwsel"
 soort = "bijzonder"
-prijs = 15_000_000
+prijs = 325_000_000
 uitleg = "Groene smurrie uit de ketel, met bellen die om je heen knappen."
 [[stralen]]
 id = "honing"
 naam = "Honingstraal"
 soort = "bijzonder"
-prijs = 25_000_000
+prijs = 600_000_000
 uitleg = "Zoet en plakkerig. Wie geraakt wordt, loopt even door de stroop."
 [[stralen]]
 id = "runen"
 naam = "Runenstraal"
 soort = "bijzonder"
-prijs = 30_000_000
+prijs = 800_000_000
 uitleg = "Oude tekens zweven mee. Onder wie geraakt wordt verschijnt een runenkring."
 [[stralen]]
 id = "sterren"
 naam = "Sterrenstraal"
 soort = "bijzonder"
-prijs = 35_000_000
+prijs = 1_000_000_000
 uitleg = "Een spoor van sterren. Bij een treffer vallen ze uit de hemel."
 [[stralen]]
 id = "inkt"
 naam = "Inktstraal"
 soort = "bijzonder"
-prijs = 40_000_000
+prijs = 1_500_000_000
 uitleg = "Zo donker als de diepzee, met een blauwe gloed erin."
 [[stralen]]
 id = "hart"
 naam = "Hartjesstraal"
 soort = "zeldzaam"
-prijs = 50_000_000
+prijs = 2_500_000_000
 uitleg = "Vol hartjes. Zo lief is nog nooit iemand geraakt."
 [[stralen]]
 id = "herfst"
 naam = "Herfststraal"
 soort = "zeldzaam"
-prijs = 100_000_000
+prijs = 6_000_000_000
 uitleg = "Rode en gouden blaadjes dwarrelen om je heen."
 [[stralen]]
 id = "kristal"
 naam = "Kristalstraal"
 soort = "zeldzaam"
-prijs = 125_000_000
+prijs = 8_000_000_000
 uitleg = "Scherven van licht. Waar hij raakt, schieten kristallen uit de grond."
 [[stralen]]
 id = "wervel"
 naam = "Wervelwind"
 soort = "zeldzaam"
-prijs = 200_000_000
+prijs = 15_000_000_000
 uitleg = "Een tornado uit je stok. Wie geraakt wordt, wordt even opgetild."
 [[stralen]]
 id = "lava"
 naam = "Lavastraal"
 soort = "zeldzaam"
-prijs = 250_000_000
+prijs = 22_000_000_000
 uitleg = "Gloeiend heet gesteente, met spetters en sissende rook."
 [[stralen]]
 id = "spook"
 naam = "Spookstraal"
 soort = "zeldzaam"
-prijs = 400_000_000
+prijs = 45_000_000_000
 uitleg = "Doodshoofden vliegen mee, en spookjes draaien om je heen. Boe!"
 [[stralen]]
 id = "feest"
 naam = "Feeststraal"
 soort = "zeldzaam"
-prijs = 500_000_000
+prijs = 60_000_000_000
 uitleg = "Confetti, toeters en vuurwerk. Elke treffer is een feestje."
 [[stralen]]
 id = "noorderlicht"
 naam = "Noorderlicht"
 soort = "episch"
-prijs = 1_500_000_000
+prijs = 175_000_000_000
 uitleg = "Wapperende doeken van groen en paars licht, zo van de noordpool."
 [[stralen]]
 id = "vleermuis"
 naam = "Vleermuizenstraal"
 soort = "episch"
-prijs = 2_000_000_000
+prijs = 350_000_000_000
 uitleg = "Bij een treffer fladdert er een hele zwerm weg."
 [[stralen]]
 id = "pompoen"
 naam = "Pompoenstraal"
 soort = "episch"
-prijs = 4_000_000_000
+prijs = 800_000_000_000
 uitleg = "Wie geraakt wordt, loopt vier tellen rond met een pompoen op zijn hoofd."
 [[stralen]]
 id = "onweer"
 naam = "Onweersstraal"
 soort = "episch"
-prijs = 5_000_000_000
+prijs = 1_200_000_000_000
 uitleg = "Wie geraakt wordt, krijgt zijn eigen regenwolkje mee."
 [[stralen]]
 id = "goudregen"
 naam = "Goudregen"
 soort = "episch"
-prijs = 10_000_000_000
+prijs = 3_500_000_000_000
 uitleg = "Bij een treffer regent het goud. Oprapen kan niet, kijken wel."
 [[stralen]]
 id = "schaduw"
 naam = "Schaduwstraal"
 soort = "episch"
-prijs = 15_000_000_000
+prijs = 6_000_000_000_000
 uitleg = "Zwarte rook met groen vuur erin. Het engst van allemaal."
 [[stralen]]
 id = "kraken"
 naam = "Kraken"
 soort = "legendarisch"
-prijs = 100_000_000_000
+prijs = 40_000_000_000_000
 uitleg = "Acht reuzenarmen komen uit de grond en grijpen wie geraakt wordt."
 [[stralen]]
 id = "melkweg"
 naam = "Melkweg"
 soort = "legendarisch"
-prijs = 500_000_000_000
+prijs = 250_000_000_000_000
 uitleg = "Een heel sterrenstelsel uit je stok. Bij een treffer draait het om je heen."
 [[stralen]]
 id = "maanwolf"
 naam = "Maanwolf"
 soort = "legendarisch"
-prijs = 2_000_000_000_000
+prijs = 1_500_000_000_000_000
 uitleg = "Een wolf van maanlicht springt uit je stok en rent om wie geraakt wordt."
 [[stralen]]
 id = "supernova"
 naam = "Supernova"
 soort = "legendarisch"
-prijs = 5_000_000_000_000
+prijs = 5_000_000_000_000_000
 uitleg = "Een ster die uit elkaar spat. Feller bestaat niet."
 
 # ── Toverduel: met stralen tegen elkaar, alleen voor wie zelf meedoet ─
@@ -1743,7 +2038,6 @@ boek_uitleg = "Stap hier op, of druk op G"
 boek_tekst = "Alles hier is voor de lol. Je prestaties staan ook onder de toets L."
 boek_tip = "(druk op G)"
 titels_uitleg = "Met elke prestatie verdien je een titel. Wijs een grijze aan om te zien hoe je hem haalt."
-versiering_uitleg = "Versieringen verdien je met prestaties. Kies per rij wat er bij jouw toren hangt."
 eerst_toren = "Kies eerst een toren, dan kun je hem versieren."
 familiar_gevonden = "✦ Je hebt een familiar gevonden: "
 familiar_dubbel = "✦ Nog een {naam}! Hij had een ster bij zich."
@@ -1752,7 +2046,7 @@ familiar_ander = " vindt een familiar: "
 familiar_uitleg = "Kies wie er met je meezweeft. Je vindt nieuwe familiars vanzelf tijdens het spelen en in de sterrenregen."
 onbekend = "???"
 prestatie_melding = " haalt de prestatie "
-versiering_nieuw = "Nieuwe versiering voor je toren: "
+versiering_nieuw = "Gratis versiering voor je toren: "
 titel_geen = "Geen titel"
 baan_start = "Ga!"
 baan_gestopt = "Gestopt. Stap op de knop om opnieuw te beginnen."

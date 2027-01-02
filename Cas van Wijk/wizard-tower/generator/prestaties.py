@@ -3,7 +3,7 @@ import balspel
 import dieren
 import plein
 import spellen
-import versiering
+import versierwinkel
 import waren
 from ascensie import O
 from eco import S
@@ -59,7 +59,7 @@ def uitleg(q):
 def maak(p):
     eis = eisen()
     assert {q["id"] for q in P} == set(eis) and set(OUDER) == set(eis) - {"leerling"}
-    assert all(q.get("beloning") in (None, *V) for q in P) and {q.get("beloning") for q in P} >= set(V)
+    assert all(q.get("beloning") in (None, *V) for q in P)
     heeft = lambda q: f"entity @s[advancements={{wt:p/{q['id']}=true}}]"
     r = ["scoreboard players add @s wt.etages 0", f"{O} #e {TMP} = @s wt.etages"] + [f"execute if score @s wt.toren matches {t} run {O} #e {TMP} = #t{t} wt.etages" for t in TORENS] + [f"execute if score @s wt.asc matches 1.. run scoreboard players set #e {TMP} 8"] + legendarisch()
     for i, q in enumerate(P, 1):
@@ -95,7 +95,7 @@ def boek(p, heeft):
     from torens import tekstblok
     knop = lambda label, nr, tip="", kleur="white", breed=150: {"label": {"text": label, "color": kleur}, **({"tooltip": {"text": tip}} if tip else {}), "width": breed, "action": {"type": "minecraft:run_command", "command": f"trigger wt.menu set {nr}"}}
     p.js("data/wt/dialog/boek.json", {"type": "minecraft:multi_action", "title": {"text": T["boek"], "color": "light_purple"}, "external_title": {"text": T["boek"]}, "pause": False, "columns": 2, "body": [{"type": "minecraft:plain_message", "contents": {"text": T["boek_tekst"]}, "width": 380}],
-                                      "actions": [knop("Familiars", 2, "Kies welk dier met je meezweeft", "light_purple", 200), *waren.boek_knoppen(), knop("Titels", 3, "Kies de titel voor je naam", "gold", 200), knop("Torenversiering", 4, "Vlaggen, lichtjes en deeltjes", "aqua", 200), knop(S["geheim"]["knop"], 15, "Welke zegels heb je al?", "light_purple", 200), knop(S["spellen"]["knop"], spellen.MENU, S["spellen"]["knop_uitleg"], "green", 200), knop(S["intro"]["knop"], 6, S["intro"]["knop_uitleg"], "yellow", 200), knop("Stop met parkour of race", 5, "", "gray", 200)]})
+                                      "actions": [knop("Familiars", 2, "Kies welk dier met je meezweeft", "light_purple", 200), *waren.boek_knoppen(), knop("Titels", 3, "Kies de titel voor je naam", "gold", 200), knop(S["versierwinkel"]["knop"], versierwinkel.MENU, S["versierwinkel"]["knop_uitleg"], "aqua", 200), knop(S["geheim"]["knop"], 15, "Welke zegels heb je al?", "light_purple", 200), knop(S["spellen"]["knop"], spellen.MENU, S["spellen"]["knop_uitleg"], "green", 200), knop(S["intro"]["knop"], 6, S["intro"]["knop_uitleg"], "yellow", 200), knop("Stop met parkour of race", 5, "", "gray", 200)]})
     for tag in ("quick_actions", "pause_screen_additions"):
         p.js(f"data/minecraft/tags/dialog/{tag}.json", {"values": [{"id": "wt:boek", "required": False}]})
     p.zet("menu/boek", "dialog show @s wt:boek")
@@ -109,26 +109,12 @@ def boek(p, heeft):
         r += [f"execute if {heeft(q)} unless score @s wt.titel matches {i} run {erbij}{j(knop(q['naam'], 200 + i, uitleg(q), 'gold'))}", f"execute if {heeft(q)} if score @s wt.titel matches {i} run {erbij}{j(knop('✔ ' + q['naam'], 200 + i, uitleg(q), 'yellow'))}",
               f"execute unless {heeft(q)} run {erbij}" + j({"label": {"text": q["naam"], "color": "gray"}, "tooltip": {"text": "Nog te halen: " + uitleg(q)}, "width": 150})]
     p.zet("menu/titels", r + [erbij + j(knop(T["titel_geen"], 200, "", "gray"))] + toon("Titels", T["titels_uitleg"], 2))
-    r = [leeg]
-    for slot, score, geen in (("vlag", "vlag", "Geen vlag"), ("licht", "licht", "Geen lichtjes"), ("deeltjes", "deel", "Geen deeltjes")):
-        for i, v in enumerate(S["versieringen"], 1):
-            if v["plek"] == slot:
-                q = next(q for q in P if q.get("beloning") == v["id"])
-                r += [f"execute if {heeft(q)} unless score @s wt.{score} matches {i} run {erbij}{j(knop(v['naam'], 300 + i, '', 'aqua', 110))}", f"execute if {heeft(q)} if score @s wt.{score} matches {i} run {erbij}{j(knop('✔ ' + v['naam'], 300 + i, '', 'yellow', 110))}",
-                      f"execute unless {heeft(q)} run {erbij}" + j({"label": {"text": v["naam"], "color": "gray"}, "tooltip": {"text": f"Nog te halen: {uitleg(q)}"}, "width": 110})]
-                p.zet(f"menu/versier{i}", [f"execute unless {heeft(q)} run return 0", f"scoreboard players set @s wt.{score} {i}", "function wt:speler/versier"])
-        nr = 320 + ["vlag", "licht", "deeltjes"].index(slot)
-        r.append(erbij + j(knop(geen, nr, "", "gray", 110)))
-        p.zet(f"menu/versier{nr - 300}", [f"scoreboard players set @s wt.{score} 0", "function wt:speler/versier"])
-    p.zet("menu/versieringen", ["execute unless score @s wt.toren matches 1.. run return run tellraw @s " + j({"text": T["eerst_toren"], "color": "yellow"})] + r + toon("Torenversiering", T["versiering_uitleg"], 5))
-    p.zet("speler/versier", [f"execute if score @s wt.toren matches {t} run function wt:t{t}/versier_van" for t in TORENS])
     m = f"execute if score #m {TMP} matches "
     p.zet("menu/doe", [f"{O} #m {TMP} = @s wt.menu", "scoreboard players set @s wt.menu 0", "scoreboard players enable @s wt.menu", m + "1 run return run function wt:menu/boek", m + "2 run return run function wt:menu/familiars", m + "3 run return run function wt:menu/titels",
-                       m + "4 run return run function wt:menu/versieringen", m + "5 if score @s wt.baan matches 1.. run return run function wt:baan/gestopt", m + "6 run return run function wt:intro/begin", m + "100 run return run function wt:dier/geen", m + "101..130 run return run function wt:menu/doe_dier",
-                       m + f"200..{200 + len(P)} run return run function wt:menu/doe_titel", m + "301..322 run return run function wt:menu/doe_versier", m + "15 run return run function wt:menu/geheim", m + f"{balspel.KNOP} run return run function wt:glim/mee", m + "520..599 run return run function wt:kamer/antwoord"] + spellen.menu_regels(m) + waren.menu_regels(m))
+                       m + "5 if score @s wt.baan matches 1.. run return run function wt:baan/gestopt", m + "6 run return run function wt:intro/begin", m + "100 run return run function wt:dier/geen", m + "101..130 run return run function wt:menu/doe_dier",
+                       m + f"200..{200 + len(P)} run return run function wt:menu/doe_titel", m + "15 run return run function wt:menu/geheim", m + f"{balspel.KNOP} run return run function wt:glim/mee", m + "520..599 run return run function wt:kamer/antwoord"] + spellen.menu_regels(m) + versierwinkel.menu_regels(m) + waren.menu_regels(m))
     p.zet("menu/doe_dier", [m + f"{100 + i} run return run function wt:dier/kies{i}" for i in range(1, dieren.AANTAL + 1)])
     p.zet("menu/doe_titel", [m + f"{200 + i} run return run function wt:speler/kies_titel{i}" for i in range(len(P) + 1)])
-    p.zet("menu/doe_versier", [m + f"{300 + i} run return run function wt:menu/versier{i}" for i in [*range(1, len(V) + 1), 20, 21, 22]])
     x, z = BOEK
     g = plein.GROND
     p.zet("bouw/boek", ["kill @e[tag=wt.boek]", f"setblock {x} {g} {z} gold_block", f"setblock {x} {g + 1} {z} light_weighted_pressure_plate", f"setblock {x - 1} {g + 1} {z} lectern[facing=east,has_book=true]",

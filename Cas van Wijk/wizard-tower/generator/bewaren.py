@@ -6,6 +6,7 @@ toren zelf de enige waarheid; de scores op naam worden pas bij het weggaan gesch
 zeven machines met niveau 0 tot 5, als cijfers in het zestallig stelsel.
 """
 import plein
+import versiering
 from pak import NF, T, TMP, TORENS, j, plek
 
 O = "scoreboard players operation"
@@ -59,7 +60,7 @@ def vertrekken(p):
         "$function wt:toren/vrij {t:$(t)}", "$function wt:t$(t)/pof",
         f"$execute if score #vol {TMP} matches {len(TORENS)} run function wt:bezoeker/vrij$(t)"])
     p.zet("toren/vrij", [
-        "$function wt:t$(t)/naar_buiten", "$scoreboard players add #t$(t) wt.gen 1", *[f"$scoreboard players set #t$(t) wt.{o} 0" for o in ("bezet", "asc", "vlag", "licht", "deel")],
+        "$function wt:t$(t)/naar_buiten", "$scoreboard players add #t$(t) wt.gen 1", *[f"$scoreboard players set #t$(t) wt.{o} 0" for o in ("bezet", "asc", *versiering.SCORE.values(), "vproef")],
         '$team modify wt.t$(t) prefix ""', "$kill @e[tag=wt.d$(t)]", "$data remove storage wt:sys torens.t$(t)", "$scoreboard players reset wt-toren-$(t) wt.top",
         "$function wt:t$(t)/leegmaken", "$function wt:t$(t)/herbouw"])
     # de eigenaar is er nog, maar zijn toren is vrijgemaakt; wie net inlogt hoort het in speler/weer

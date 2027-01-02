@@ -23,6 +23,7 @@ import spreuken
 import steeg
 import stralen
 import versiering
+import versierwinkel
 import waren
 import wijzer
 from bouwen import lucht
@@ -33,9 +34,9 @@ from torens import O, tekstblok
 
 OBJ = ["sys", "tmp", "lvl", "knop", "groen", "ph", "pl", "timer", "per", "zicht", "vh", "vl", "rh", "rl", "etages", "bezet", "gen",
        "toren", "mh", "ml", "th", "tl", "op", "gezien", "meld", "start", "p", "f", "leeft", "asc", "zeker",
-       "mee", "top", "drest", "baan", "punt", "klok", "v"]
+       "mee", "top", "drest", "baan", "punt", "klok", "v", "vzicht", "vproef", "vb"]
 # extra's sinds versie 4: sterren, gegeven aan poort en machine, familiars, beste tijden, titel en versieringen
-EXTRA = ["ster", "gaf", "bouw", "dier", "dbonus", "dieren", "dtel", "b1", "b2", "b3", "b4", "titel", "vlag", "licht", "deel"]
+EXTRA = ["ster", "gaf", "bouw", "dier", "dbonus", "dieren", "dtel", "b1", "b2", "b3", "b4", "titel", *versiering.SCORE.values(), *versierwinkel.SCORES]
 FILM = ["intro", "cam"]       # sinds versie 5: hoe ver iemand in de intro is, en welke camera erbij hoort
 # sinds versie 6: wat je in de Toversteeg kocht, zegels en raadsels, gevangen Glimmers, en tellers van spreuken
 TOVER = waren.SCORES + ["zegels", "raad", "glim", "sdier", "duel", "ei"]
@@ -63,6 +64,7 @@ def maak(p):
     banen.maak(p)
     prestaties.maak(p)
     versiering.maak(p)
+    versierwinkel.maak(p)
     intro.maak(p)
     waren.maak(p)
     spreuken.maak(p)
@@ -175,6 +177,7 @@ def laden(p):
     r = ["scoreboard players add #tik wt.sys 1"]
     for n in (4, 5, 8, 10, 20, 40, 1200):
         r += [f"{O} #fase{n} wt.sys = #tik wt.sys", f"scoreboard players set #k {TMP} {n}", f"{O} #fase{n} wt.sys %= #k {TMP}"]
+    r.append("execute if score #fase5 wt.sys matches 0 run function wt:versier/klok")       # de klok van de versieringen
     r += bewaren.tik_regels()
     r += [f"execute as @a[scores={{wt.toren={t}}}] run function wt:t{t}/tik" for t in TORENS]
     r += ["execute as @a at @s run function wt:speler/tik",
@@ -275,6 +278,8 @@ def kopen(p):
         scoreboard players set @s wt.start 1
         execute unless score @s wt.e1 matches 1.. run {zeg("@s", T["gekozen"], "green")}
         execute if score @s wt.e1 matches 1.. run {zeg("@s", T["weer_thuis"], "green")}
+        execute if score @s wt.e1 matches 1.. if entity @s[tag=!wt.siertip] run tellraw @s {j({"text": S["versierwinkel"]["nieuw"], "color": "light_purple"})}
+        tag @s add wt.siertip
         playsound ui.toast.challenge_complete player @s ~ ~ ~ .8 1
         particle end_rod ~ ~2 ~ 1.5 2 1.5 .08 120 force
         function wt:bezoeker/laatste

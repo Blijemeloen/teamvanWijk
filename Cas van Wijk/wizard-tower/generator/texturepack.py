@@ -23,6 +23,7 @@ import plaatjes_5_8 as p5
 import sfeerplaatjes
 import stokmodel
 import straalsprites
+import versierplaatjes
 import waarplaatjes
 import waren
 import wijzer
@@ -202,6 +203,7 @@ def maak(doel):
     koopwaar(js, png, gevallen)
     feniksmodel.pak(js, png, gevallen)
     straalsprites.pak(js, png, gevallen)
+    versierplaatjes.pak(js, png, gevallen)
     sfeerplaatjes.pak(js, png)
     wijzer.pak(js, png)
     for voorwerp, rij in gevallen.items():

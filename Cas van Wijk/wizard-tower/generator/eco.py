@@ -176,7 +176,23 @@ def verslag_eindmachine():
         print(f"  {i:2} {d['naam']:<18} {toon(d['prijs']):>10} voor 1, {toon(d['prijs'] * 4):>11} voor 4, {toon(d['prijs'] * 8):>11} voor 8  {d['prijs'] / per / 3600:4.1f} uur, samen {som / per / 3600:4.1f}")
 
 
+def verslag_winkels():
+    """Wanneer kun je iets uit de winkels kopen? Gerekend vanaf het moment dat je er een kwartier voor moet sparen."""
+    lijn, begin = [], 0.0
+    for a in range(len(ASC)):
+        lijst = simuleer(asc=a)
+        lijn += [(begin + r[0], r[6]) for r in lijst]
+        begin += lijst[-1][0]
+    top = max(per for _, per in lijn)
+    print("\nWinkels              prijs   te koop na ongeveer")
+    for soort in ("versieringen", "stralen", "hoeden", "gewaden", "bezems", "stokken", "spreuken"):
+        for d in sorted((d for d in S[soort] if d["prijs"] > 0), key=lambda d: d["prijs"]):
+            uur = next((tijd / 3600 for tijd, per in lijn if per * 900 >= d["prijs"]), None)
+            print(f"  {soort:<13} {d['naam']:<24} {toon(d['prijs']):>12}  " + (f"{uur:5.1f} uur spelen" if uur is not None else f"alles af, en dan nog {d['prijs'] / top / 3600:5.1f} uur sparen"))
+
+
 if __name__ == "__main__":
     verslag()
     verslag_ascensie()
     verslag_eindmachine()
+    verslag_winkels()

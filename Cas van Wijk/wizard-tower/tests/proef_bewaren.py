@@ -66,7 +66,7 @@ def niveaus(s, t):
 def toren(s, t):
     """Alles wat bij een toren hoort, los van de kleur."""
     hoog = s.score(f"#t{t}", "etages")
-    return (hoog, niveaus(s, t), [s.score(f"#t{t}", o) or 0 for o in ("asc", "vlag", "licht", "deel")],
+    return (hoog, niveaus(s, t), [s.score(f"#t{t}", o) or 0 for o in ("asc", "vlag", "licht", "deel", "tuin", "gevel", "lucht")],
             [(munten_f(s, f"#t{t}.f{f}", "v"), s.score(f"#t{t}.f{f}", "per")) for f in range(1, hoog + 1)])
 
 
@@ -91,7 +91,7 @@ def wisselen(s):
     kaal = tel(s, "wt.t3")
     anna = kies(s, "Anna", 3)
     zet_toren(s, "Anna", 3, 5, 1, asc=2)
-    for o, w in (("vlag", 2), ("licht", 3), ("dier", 3), ("dieren", 7), ("dbonus", 1), ("stok", 2)):
+    for o, w in (("vlag", 2), ("licht", 17), ("tuin", 22), ("gevel", 30), ("lucht", 39), ("sier", 2**21), ("dier", 3), ("dieren", 7), ("dbonus", 1), ("stok", 2)):
         s.c(f"scoreboard players set Anna wt.{o} {w}")
     s.c("execute as Anna run function wt:speler/versier")
     time.sleep(1.5)
@@ -132,7 +132,7 @@ def wisselen(s):
     na = toren(s, 6)
     eis("op een andere kleur staat alles er weer: etages, niveaus, Ascension, versiering en inkomen", na == voor, "" if na == voor else (voor, na))
     eis("evenveel knoppen, borden en machines als eerst", abs(tel(s, "wt.t6") - vol) <= 1, (vol, tel(s, "wt.t6")))
-    eis("ook de familiar, de vlaggen en de toverstaf", tel(s, "wt.d6") > 0 and tel(s, "wt.v6") > 0 and s.score("Anna", "stok") == 2)
+    eis("ook de familiar, de vlaggen en de toverstaf", tel(s, "wt.d6") > 0 and tel(s, "wt.v6") > 0 and s.score("Anna", "stok") == 2 and s.score("Anna", "sier") == 2**21)
     eis("met de naam op het bord en op de ranglijst", "Anna" in s.c("data get entity @e[tag=wt.naambord.6,limit=1] text") and wacht(lambda: s.score("wt-toren-6", "top") is not None, 4))
     eis("met een bericht, en geen munten erbij of eraf", anna.zag("alles wat je had staat er weer", sinds) and 0 <= munten(s, "Anna") - geld <= 2 * sum(v for v, _ in voor[3]), munten(s, "Anna") - geld)
     eis("aan de toren van Casper is niets veranderd", s.score("Casper", "toren") == 3 and niveaus(s, 3)[0] == [1] + [0] * 6)

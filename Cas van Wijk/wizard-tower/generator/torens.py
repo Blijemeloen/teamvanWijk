@@ -270,7 +270,7 @@ def per_toren(p, t):
            f"execute if score #fase1200 wt.sys matches {t * 130} run function wt:dier/minuut",
            f"execute if score #il {TMP} matches 1.. run function wt:speler/verdien",
            f"execute if score #ih {TMP} matches 1.. if score #il {TMP} matches 0 run function wt:speler/verdien",
-           f"execute if score #fase5 wt.sys matches {t % 5} run function wt:t{t}/balk"]
+           f"execute if score #fase5 wt.sys matches {t % 5} run function wt:t{t}/balk", versiering.tik_regel(t)]
     p.zet(f"t{t}/tik", rs)
 
     lopende_band(p, t, r)
@@ -391,7 +391,7 @@ def per_etage(p, t, f, r, hier, L, F):
                f"execute if score #lvl {TMP} matches 1.. run scoreboard players set {L(f, 6)} wt.knop 2"]
         p.zet(pre + "knop6", rs)
         rs = [f"scoreboard players set #t{t} wt.etages {f + 1}", f"execute positioned {plek(t, 0, vloer_y(f + 1), 0)} run function wt:bouw/t{t}/etage{f + 1}",
-              f"execute positioned {plek(t, 0, vloer_y(f + 2), 0)} run function wt:bouw/t{t}/dak", f"function wt:{pre}knop6",
+              f"execute positioned {plek(t, 0, vloer_y(f + 2), 0)} run function wt:bouw/t{t}/dak", f"function wt:{pre}knop6", f"function wt:t{t}/versier",
               f"function wt:t{t}/f{f + 1}/" + ("herstel" if f + 1 in KLAAR else "leeg"),
               f"execute positioned {plek(t, x, y + 2, z)} run function wt:toren/feest",
               "tellraw @a " + j([{"selector": "@s"}, {"text": " heeft een nieuwe etage: ", "color": "gray"}, {"text": volgende["naam"], "color": "aqua"}]),

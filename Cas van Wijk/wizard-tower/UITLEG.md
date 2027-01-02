@@ -27,7 +27,18 @@ Je toren hoort bij jou, niet bij een kleur.
 - Zijn alle acht de torens bezet, dan mag je rondkijken tot er een vrijkomt. Alles wat je had blijft bewaard.
 - Zolang je op de server bent draaien al je banden door en verdien je, waar je ook loopt. Ben je van de server af, dan verdien je niets.
 
-## Nieuw: stralen, Toverduel en Drakenei
+## Nieuw: torenversiering kopen
+
+Druk op `G` en kies Torenversiering. Er zijn 45 versieringen, op zes plekken: vaandels, lichtjes, tuin, gevel, lucht en weer. Van elke plek kun je er een tegelijk hebben.
+
+- **Goedkoop tot heel duur:** vuurvliegjes in een glas kosten 150.000 munten. Voor de nachttrein, het planetarium en de torendraak moet je echt lang spelen: de draak is het duurste van het hele spel.
+- **Eerst uitproberen:** met de knop Probeer staat een versiering 20 tellen gratis bij je toren.
+- **Twaalf kun je ook verdienen** met een prestatie. Wat je al had, blijft van jou.
+- **Alleen voor de lol:** ze leveren geen geld op, en niemand kan ze afpakken. Met het texture pack zien ze er het mooist uit. Zonder pack zie je er gewone Minecraft-spullen voor in de plaats.
+
+Alles in de winkels is ook duurder geworden, zodat er altijd iets is om voor te sparen. Wat je al gekocht had, houd je. Prijzen staan in `instellingen.toml` onder `[[versieringen]]`; `python3 generator/eco.py` laat onderaan zien hoe lang je ongeveer voor elk ding moet spelen.
+
+## Stralen, Toverduel en Drakenei
 
 Aan de linkerkant van het plein staat de Speelpoort met twee gouden knoppen. Je kunt er ook heen via het Toverboek (`G`) → Minigames. Meedoen mag altijd en hoeft nooit. Niemand gaat dood en niemand verliest geld of spullen.
 

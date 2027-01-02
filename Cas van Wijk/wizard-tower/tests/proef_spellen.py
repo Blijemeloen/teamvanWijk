@@ -354,7 +354,9 @@ def bijwerken(werk, jar, java, poort, oud):
     time.sleep(.5)
     s.c("scoreboard players set Anna wt.stralen 67")                       # alleen in versies die al stralen hadden
     gekocht = 67 if s.score("Anna", "stralen") == 67 else 3
-    vast = ("ster", "glim", "hoeden", "hoed", "stok", "stokken", "bezems", "toren")
+    BEL = next(q for q in S["prestaties"] if q.get("beloning") == S["versieringen"][0]["id"])
+    s.c(f"advancement grant Anna only wt:p/{BEL['id']}"), [s.c(f"scoreboard players set Anna wt.{k} {w}") for k, w in (("vlag", 1), ("licht", 7), ("deel", 11))]
+    vast = ("ster", "glim", "hoeden", "hoed", "stok", "stokken", "bezems", "toren", "vlag", "licht", "deel")
     voor, geld = [s.score("Anna", q) for q in vast], munten(s, "Anna")
     a.weg()
     s.stop()
@@ -372,6 +374,8 @@ def bijwerken(werk, jar, java, poort, oud):
         a = kies(s, "Anna", 2)
         time.sleep(1)
         eis("geld, sterren, hoeden, stok en toren zijn er nog", munten(s, "Anna") >= geld and [s.score("Anna", q) for q in vast] == voor, (munten(s, "Anna"), [s.score("Anna", q) for q in vast], voor))
+        a.typ("trigger wt.menu set 4"), time.sleep(.5)
+        eis("de versiering hangt er nog, en wat je verdiend had is ook in de winkel van jou", tel(s, "wt.v2") > 15 and (s.score("Anna", "sier") or 0) & 1, (tel(s, "wt.v2"), s.score("Anna", "sier")))
         eis("de niveaus ook", [s.score(f"#t2.f1.m{i}", "lvl") for i in range(3)] == [1, 2, 3])
         eis("wie al een stok had krijgt de lichtstraal en twee kleuren erbij, en gekochte stralen blijven", s.score("Anna", "spreuken") & waren.LICHT and bits(s, "Anna") == gekocht, bits(s, "Anna"))
         eis("het oude rek met gloeiende stokjes is weg uit de winkel", wacht(lambda: stand(s, "steeg_klaar") == 1, 20) and "passed" not in s.c("execute if entity @e[type=block_display,tag=wt.steeg,nbt={Glowing:1b}]").lower() and tel(s, "wt.rek") == 0 and tel(s, "wt.steeg") > 50)
