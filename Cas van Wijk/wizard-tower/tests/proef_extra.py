@@ -211,18 +211,21 @@ def pijl(s, a):
     """Het pijltje onder in beeld: kijk ergens heen en lees welke kant hij op wijst."""
     knop_op(s, a, 3)
     wacht(lambda: (s.score("Anna", "klok") or -1) > 0, 6)
-    fout = []
+    fout, ringen = [], [[v + .5 for v in r] for r in bo.route(3)]
     for dy, dp, doel in ((0, 0, "raak"), (60, 0, "8"), (-60, 0, "0"), (0, 40, "4"), (-45, 45, "2"), (45, 45, "6"), (170, 0, "8"), (-170, 0, "0")):
+        hier = [float(v) for v in re.findall(r"(-?[\d.]+)d", s.c("data get entity Anna Pos"))]
+        ver = max(range(len(ringen)), key=lambda i: math.dist(ringen[i], hier))      # vlak bij een ring draait de hoek te snel om te meten
+        s.c(f"scoreboard players set Anna wt.punt {ver + 1}")
+        x, y, z = ringen[ver]
         for k in range(12):                  # blijven kijken, net als een echte muis; de bezem zweeft intussen door, dus steeds opnieuw meten
             sx, sy, sz = (float(v) for v in re.findall(r"(-?[\d.]+)d", s.c("data get entity Anna Pos")))
-            x, y, z = (v + .5 for v in bo.route(3)[(s.score("Anna", "punt") or 1) - 1])
             yaw, pitch = math.degrees(math.atan2(-(x - sx), z - sz)), -math.degrees(math.atan2(y - sy - 1.62, math.hypot(x - sx, z - sz)))
             a.kijk((yaw + dy + 180) % 360 - 180, max(-89, min(89, pitch + dp)))
             if k == 6:
                 sinds = time.time()
             time.sleep(.05)
         if not a.zag(f"wt.pijl.{doel}", sinds):
-            fout.append((dy, dp, doel))
+            fout.append((dy, dp, doel, [i for i in (*range(16), "raak") if a.zag(f"wt.pijl.{i}", sinds)]))
     eis("het pijltje wijst steeds de goede kant op, en wordt een rondje als je goed mikt", not fout, fout)
     s.c("execute as Anna run function wt:baan/weg")
     time.sleep(.5)
