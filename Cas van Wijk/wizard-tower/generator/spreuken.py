@@ -33,7 +33,7 @@ def maak(p):
           + [f"execute if score @s wt.spreuk matches {i} run title @s actionbar " + j([{"text": "✦ ", "color": "light_purple"}, waren.plaat("spreuk", i), {"text": " " + d["naam"], "color": "aqua"}]) for i, d in enumerate(LIJST, 1)])
     p.zet("spreuk/verder", ["scoreboard players add @s wt.spreuk 1", f"execute if score @s wt.spreuk matches {len(LIJST) + 1}.. run scoreboard players set @s wt.spreuk 1", f"scoreboard players remove #q {TMP} 1"]
           + [f"execute if score @s wt.spreuk matches {i} run scoreboard players set #m {TMP} {2 ** (i - 1)}" for i in range(1, len(LIJST) + 1)]
-          + ["function wt:waar/heeft_spreuk", f"execute if score #k {TMP} matches 0 if score #q {TMP} matches 1.. run function wt:spreuk/verder"])
+          + ["function wt:waar/heeft_spreuken", f"execute if score #k {TMP} matches 0 if score #q {TMP} matches 1.. run function wt:spreuk/verder"])
     p.zet("spreuk/niet_hier", ["title @s actionbar " + j({"text": T["spreuk_baan"], "color": "yellow"}), "scoreboard players set @s wt.meld 8"])
     effecten(p)
     sterrendier(p)

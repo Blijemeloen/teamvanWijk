@@ -32,8 +32,14 @@ def blok(naam, staat, waar):
 
 
 n = 0
+BASIS = MAP / "pack" / "data" / "wt" / "function"
+FUNCTIES = {str(p.relative_to(BASIS))[:-11] for p in BASIS.rglob("*.mcfunction")}
 for p in (MAP / "pack").rglob("*.mcfunction"):
     waar = p.name
+    for naam in set(re.findall(r"function wt:([a-z0-9_/$()]+)", p.read_text("utf-8"))):        # $(..) wordt pas in het spel ingevuld
+        vorm = re.compile(re.sub(r"\\\$\\\([a-z0-9_]+\\\)", "[a-z0-9_]+", re.escape(naam)))
+        if not (naam in FUNCTIES if "$(" not in naam else any(vorm.fullmatch(q) for q in FUNCTIES)):
+            fout.add((waar, "functie", naam))
     for r in set(p.read_text("utf-8").splitlines()):
         n += 1
         for m in re.finditer(r"(?:setblock \S+ \S+ \S+|fill \S+ \S+ \S+ \S+ \S+ \S+) ([a-z_:]+)(?:\[([^\]]*)\])?", r):
