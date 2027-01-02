@@ -19,8 +19,12 @@ def kies(s, naam, t):
     b = Bot(naam, s.poort)
     time.sleep(.5)
     kiest(s, b, t)
-    time.sleep(.4)
-    assert s.score(naam, "toren") == t
+    for _ in range(30):                      # op een drukke computer duurt het soms wat langer
+        time.sleep(.1)
+        if s.score(naam, "toren") == t:
+            break
+    time.sleep(.3)
+    assert s.score(naam, "toren") == t, (naam, t, s.score(naam, "toren"))
     return b
 
 

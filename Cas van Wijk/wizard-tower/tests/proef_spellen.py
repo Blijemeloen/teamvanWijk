@@ -12,6 +12,9 @@ import proef
 import draak as dr
 import draakmodel
 import draakontwerp as E
+import doolhofontwerp
+import kluisontwerp
+import reusontwerp
 import duel as du
 import spelontwerp as D
 import steegontwerp
@@ -126,7 +129,7 @@ def duel(s):
         s.c(f"scoreboard players set {wie} wt.stralen {ALLE % 2 ** waren.PER_VAK}"), s.c(f"scoreboard players set {wie} wt.stralen2 {ALLE >> waren.PER_VAK}")
     zet_geld(s, "Anna", 1000)
     # via de knop op het plein
-    s.c(f"tp Anna {D.KNOP_DUEL[0] + 4.5} 64 {D.KNOP_DUEL[1] + .5}"), time.sleep(.5)
+    s.c(f"tp Anna {D.KNOP_DUEL[0] + 1.9} 64 {D.KNOP_DUEL[1] + .5}"), time.sleep(.5)
     sinds = time.time()
     a.loop((D.KNOP_DUEL[0] + .5, 64.1, D.KNOP_DUEL[1] + .5)), time.sleep(.5)
     eis("op de gouden knop bij de Speelpoort stappen brengt je naar de arena", s.score("Anna", "baan") == 6 and in_leegte(s, "Anna") and stand(s, "duel") == 1)
@@ -247,7 +250,7 @@ def draak(s):
     a, b = kies(s, "Anna", 1), Bot("Bram", s.poort)
     geen_fabriek(s, 1)
     s.c("kill @e[type=item_display,tag=wt.p1]"), zet_geld(s, "Anna", 1000)
-    s.c(f"tp Anna {D.KNOP_DRAAK[0] + 4.5} 64 {D.KNOP_DRAAK[1] + .5}"), time.sleep(.5)
+    s.c(f"tp Anna {D.KNOP_DRAAK[0] + 1.9} 64 {D.KNOP_DRAAK[1] + .5}"), time.sleep(.5)
     sinds = time.time()
     a.loop((D.KNOP_DRAAK[0] + .5, 64.1, D.KNOP_DRAAK[1] + .5)), time.sleep(.6)
     eis("op de andere gouden knop stappen brengt je naar het drakenhol", s.score("Anna", "baan") == 7 and in_leegte(s, "Anna") and stand(s, "draak") == 1)
@@ -351,6 +354,7 @@ def bijwerken(werk, jar, java, poort, oud):
     for i in range(3):
         s.c(f"scoreboard players set #t2.f1.m{i} wt.lvl {i + 1}")
     s.c("scoreboard players set Anna wt.ster 7"), s.c("scoreboard players set Anna wt.glim 4"), s.c("scoreboard players set Anna wt.hoeden 5"), s.c("scoreboard players set Anna wt.hoed 3")
+    s.c("scoreboard players set Anna wt.dieren 4"), s.c("scoreboard players set Anna wt.dtel 1"), s.c("scoreboard players set Anna wt.dier 3")
     time.sleep(.5)
     s.c("scoreboard players set Anna wt.stralen 67")                       # alleen in versies die al stralen hadden
     gekocht = 67 if s.score("Anna", "stralen") == 67 else 3
@@ -365,18 +369,24 @@ def bijwerken(werk, jar, java, poort, oud):
     s.start()
     try:
         eis("de speelvelden worden vanzelf gebouwd", wacht(lambda: stand(s, "spel_klaar") == 1, 60) and stand(s, "versie") == next(d["versie"] for d in (S, *S.values()) if isinstance(d, dict) and "versie" in d))
-        for naam, teken, (x0, z0) in (("arena", D.arena(), D.ARENA), ("drakenhol", E.grot(), E.PLEK)):
-            steek = [q for q in teken.b.items() if not q[1].startswith(("light", "amethyst", "pointed"))][::331]
+        for naam, teken, (x0, z0) in (("arena", D.arena(), D.ARENA), ("drakenhol", E.grot(), E.PLEK), ("doolhof", doolhofontwerp.tuin(), doolhofontwerp.PLEK), ("reuzenveld", reusontwerp.veld(), reusontwerp.PLEK)):
+            steek = [q for q in teken.b.items() if not q[1].startswith(("light", "amethyst", "pointed", "azalea", "flowering"))][::331]
             s.c(f"execute in wt:leegte run forceload add {x0 - 32} {z0 - 48} {x0 + 31} {z0 + 47}"), time.sleep(1)
             mis = [(x, y, z, b) for (x, y, z), b in steek if "passed" not in s.c(f"execute in wt:leegte if block {x + x0} {y} {z + z0} {b.split('[')[0]}").lower()]
             s.c(f"execute in wt:leegte run forceload remove {x0 - 32} {z0 - 48} {x0 + 31} {z0 + 47}")
             eis(f"het {naam} staat er helemaal", not mis, (len(mis), len(steek), mis[:3]))
-        eis("de Speelpoort staat op het plein", tel(s, "wt.spelbord") == 3 and all("passed" in s.c(f"execute if block {x} 64 {z} light_weighted_pressure_plate").lower() for x, z in (D.KNOP_DUEL, D.KNOP_DRAAK)), tel(s, "wt.spelbord"))
+        eis("de Diepe Kluis wordt vanzelf uitgegraven", wacht(lambda: stand(s, "kluis_klaar") == 1, 30))
+        steek = [q for q in kluisontwerp.alles().b.items() if q[1].split("[")[0] in ("rail", "powered_rail", "polished_blackstone_bricks", "gold_block", "deepslate_bricks", "air", "barrier")][::397]
+        mis = [q for q in steek if "passed" not in s.c(f"execute if block {q[0][0]} {q[0][1]} {q[0][2]} {q[1].split('[')[0]}").lower()]
+        eis("en klopt", len(steek) > 20 and not mis, (len(mis), len(steek), mis[:3]))
+        eis("de Toverkaart staat er", tel(s, "wt.kaart") > 50, tel(s, "wt.kaart"))
+        eis("de Speelpoort staat op het plein", tel(s, "wt.spelbord") == 5 and all("passed" in s.c(f"execute if block {x} 64 {z} light_weighted_pressure_plate").lower() for x, z in (D.KNOP_DUEL, D.KNOP_DRAAK)), tel(s, "wt.spelbord"))
         a = kies(s, "Anna", 2)
         time.sleep(1)
         eis("geld, sterren, hoeden, stok en toren zijn er nog", munten(s, "Anna") >= geld and [s.score("Anna", q) for q in vast] == voor, (munten(s, "Anna"), [s.score("Anna", q) for q in vast], voor))
         a.typ("trigger wt.menu set 4"), time.sleep(.5)
         eis("de versiering hangt er nog, en wat je verdiend had is ook in de winkel van jou", tel(s, "wt.v2") > 15 and (s.score("Anna", "sier") or 0) & 1, (tel(s, "wt.v2"), s.score("Anna", "sier")))
+        eis("een familiar van eerst is er nog en kan nu groeien", s.score("Anna", "dier") == 3 and s.score("Anna", "dlvl") == 1 and s.score("Anna", "dieren") == 4, [s.score("Anna", q) for q in ("dier", "dlvl", "dieren")])
         eis("de niveaus ook", [s.score(f"#t2.f1.m{i}", "lvl") for i in range(3)] == [1, 2, 3])
         eis("wie al een stok had krijgt de lichtstraal en twee kleuren erbij, en gekochte stralen blijven", s.score("Anna", "spreuken") & waren.LICHT and bits(s, "Anna") == gekocht, bits(s, "Anna"))
         eis("het oude rek met gloeiende stokjes is weg uit de winkel", wacht(lambda: stand(s, "steeg_klaar") == 1, 20) and "passed" not in s.c("execute if entity @e[type=block_display,tag=wt.steeg,nbt={Glowing:1b}]").lower() and tel(s, "wt.rek") == 0 and tel(s, "wt.steeg") > 50)
@@ -388,7 +398,7 @@ def bijwerken(werk, jar, java, poort, oud):
         eis("na nog een herstart wordt niets opnieuw gebouwd of dubbel gezet", stand(s, "spel_klaar") == 1 and "forceloaded" not in s.c(f"execute in wt:leegte run forceload query {AX} {AZ}") and stand(s, "duel") == 0 and spoor(s) == 0)
         a = Bot("Anna", poort)
         time.sleep(1)
-        eis("er staat nog steeds een Speelpoort", tel(s, "wt.spelbord") == 3, tel(s, "wt.spelbord"))
+        eis("er staat nog steeds een Speelpoort", tel(s, "wt.spelbord") == 5, tel(s, "wt.spelbord"))
         proef_log(s, alles=False)
     finally:
         s.stop()

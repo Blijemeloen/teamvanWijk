@@ -175,10 +175,13 @@ def laden(p):
           *([] if S["intro"]["aan"] else ["scoreboard players set #intro_uit wt.sys 1"]),
           f"execute unless score #ster_tijd wt.sys matches 0.. run scoreboard players set #ster_tijd wt.sys {STER['elke_seconden'] * 20}",
           f"execute if data storage wt:sys {{klaar:1b}} unless score #versie wt.sys matches {ALG['versie']} run schedule function wt:bijwerken1 2s",
+          # valt de server uit voordat alles gebouwd is, dan gaat hij bij de volgende start verder
+          *[f"execute unless score #versie wt.sys matches {ALG['versie']} run scoreboard players set #{q}_klaar wt.sys 0" for q in ("steeg", "spel", "kluis")],
           # de Leegte is een nieuwe wereld en bestaat pas na een herstart; tot die tijd proberen we het bij elke start opnieuw
           f"execute if data storage wt:sys {{klaar:1b}} if score #versie wt.sys matches {ALG['versie']} unless score #show_klaar wt.sys matches 1 run schedule function wt:leegte/maak 5s",
           f"execute if data storage wt:sys {{klaar:1b}} if score #versie wt.sys matches {ALG['versie']} unless score #steeg_klaar wt.sys matches 1 run schedule function wt:steeg/maak 7s",
           f"execute if data storage wt:sys {{klaar:1b}} if score #versie wt.sys matches {ALG['versie']} unless score #spel_klaar wt.sys matches 1 run schedule function wt:spel/maak 9s",
+          f"execute if data storage wt:sys {{klaar:1b}} if score #versie wt.sys matches {ALG['versie']} unless score #kluis_klaar wt.sys matches 1 run schedule function wt:kluis/maak 12s",
           f"scoreboard players set #versie wt.sys {ALG['versie']}", f"scoreboard players set #rust wt.sys {bewaren.RUST}"]
     p.zet("laad_echt", r)
     # na een nieuwe versie: torens stuk voor stuk opnieuw opbouwen vanuit de bewaarde niveaus

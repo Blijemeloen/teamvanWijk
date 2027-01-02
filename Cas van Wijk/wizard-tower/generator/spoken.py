@@ -47,7 +47,7 @@ def maak(p):
 def klok(p):
     wacht = I["elke_minuten"] * 1200
     p.zet("spook/laad", ["bossbar add wt:spook " + j({"text": I["naam"]}), "bossbar set wt:spook color white", "bossbar set wt:spook style progress", f"bossbar set wt:spook max {I['duur_seconden'] * 20}", "bossbar set wt:spook players",
-                         "scoreboard players set #spook wt.sys 0", "kill @e[tag=wt.spookding]", f"execute unless score #spook_wacht wt.sys matches 0.. run scoreboard players set #spook_wacht wt.sys {wacht}"])
+                         f"execute if score #spook wt.sys matches 1.. run time set {ALG['tijd']}", "scoreboard players set #spook wt.sys 0", "kill @e[tag=wt.spookding]", f"execute unless score #spook_wacht wt.sys matches 0.. run scoreboard players set #spook_wacht wt.sys {wacht}"])
     p.zet("admin/spokenuur_nu", ["execute if score #spook wt.sys matches 0 run function wt:spook/begin"])
     # de klok loopt alleen als er iemand in de stad is; tijdens de reus wacht het Spokenuur even
     p.zet("spook/wacht", [f"execute unless entity {MEE} run return 0", "scoreboard players remove #spook_wacht wt.sys 1", "execute if score #spook_wacht wt.sys matches 1.. run return 0",

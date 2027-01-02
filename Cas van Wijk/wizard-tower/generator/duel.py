@@ -54,7 +54,7 @@ def maak(p):
 
 def meedoen(p):
     p.zet("duel/mee", [
-        "execute if score @s wt.intro matches 1.. run return 0", f"execute if score @s wt.baan matches {BAAN} run return 0",
+        "execute if score @s wt.intro matches 1.. run return 0", "execute unless score #spel_klaar wt.sys matches 1 run return run title @s actionbar " + j({"text": S["spellen"]["nog_niet"], "color": "yellow"}), f"execute if score @s wt.baan matches {BAAN} run return 0",
         "execute unless score @s wt.stok matches 1.. run return run tellraw @s " + j([{"text": I["geen_stok"] + " ", "color": "yellow"}, knop(I["naar_winkel"], 13, "aqua")]),
         "scoreboard players set @s wt.did 0", *[f"execute unless score @s wt.did matches 1.. unless entity @a[scores={{wt.baan={BAAN},wt.did={k}}}] run scoreboard players set @s wt.did {k}" for k in range(1, MAX + 1)],
         "execute unless score @s wt.did matches 1.. run tellraw @s " + j({"text": I["vol"], "color": "yellow"}), "execute unless score @s wt.did matches 1.. run return run function wt:duel/kijk",

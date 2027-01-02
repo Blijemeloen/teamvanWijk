@@ -27,7 +27,20 @@ Je toren hoort bij jou, niet bij een kleur.
 - Zijn alle acht de torens bezet, dan mag je rondkijken tot er een vrijkomt. Alles wat je had blijft bewaard.
 - Zolang je op de server bent draaien al je banden door en verdien je, waar je ook loopt. Ben je van de server af, dan verdien je niets.
 
-## Nieuw: torenversiering kopen
+## Nieuw: zes dingen tegelijk
+
+Meedoen mag altijd en hoeft nooit. Niemand verliest geld, en niemand kan iets van je afpakken.
+
+- **De reus:** ongeveer elke 50 minuten klimt er een reus uit De Leegte. Klik in de chat op Doe mee, of stap op de gouden knop bij de Speelpoort. Schiet met je toverstok. Ga weg bij rode cirkels, spring over de golf en mik op zijn hart als dat opengaat: dat telt drie keer. Winnen jullie, dan krijgt iedereen die hem minstens vijf keer raakte geld en een trofee bij zijn toren. Na 5 keer winnen wordt die van goud, na 15 keer van diamant.
+- **Familiars groeien:** loop rond met je dier en het krijgt levels, van 1 tot 5. Het wordt groter, gaat glanzen, leert vier trucjes en geeft op het eind 2% extra geld. Elk dier heeft zijn eigen level. In het Toverboek staat hoe ver je nog moet lopen.
+- **Het Levende Doolhof:** zoek de gouden beker in het midden. De heggen schuiven elke 12 tellen. Twee keer per potje mag je een heg wegsnoeien met je toverstok. Alleen of tegen elkaar.
+- **De Diepe Kluis:** aan de zuidkant van het plein staat een karretje. Dat rijdt in 20 tellen door de grotten naar een zaal met acht kluizen. Jouw deur gaat alleen voor jou open. Daar ligt je geld als een berg goud, en die groeit als je rijker wordt.
+- **Het Spokenuur:** ongeveer elke 45 minuten wordt het donker en zweven er spoken door de stad. Tik ze aan met je toverstok voor extra geld. Heb je nog geen stok, loop er dan tegenaan.
+- **De Toverkaart:** de grote tafel voor de Speelpoort. Je ziet de stad in het klein, met een poppetje voor iedereen die er is.
+
+Hoe vaak iets komt en wat het oplevert staat in `instellingen.toml` onder `[reus]`, `[familiars.groei]`, `[doolhof]`, `[kluis]`, `[spokenuur]` en `[toverkaart]`. Zet je `elke_minuten` op 0, dan komt de reus of het Spokenuur nooit vanzelf.
+
+## Torenversiering kopen
 
 Druk op `G` en kies Torenversiering. Er zijn 45 versieringen, op zes plekken: vaandels, lichtjes, tuin, gevel, lucht en weer. Van elke plek kun je er een tegelijk hebben.
 
@@ -40,7 +53,7 @@ Alles in de winkels is ook veel duurder geworden. Na tien uur spelen heb je onge
 
 ## Stralen, Toverduel en Drakenei
 
-Aan de linkerkant van het plein staat de Speelpoort met twee gouden knoppen. Je kunt er ook heen via het Toverboek (`G`) → Minigames. Meedoen mag altijd en hoeft nooit. Niemand gaat dood en niemand verliest geld of spullen.
+Aan de linkerkant van het plein staat de Speelpoort met vier gouden knoppen. Je kunt er ook heen via het Toverboek (`G`) → Minigames. Meedoen mag altijd en hoeft nooit. Niemand gaat dood en niemand verliest geld of spullen.
 
 - **Stralen:** met de spreuk Lichtstraal schiet je een straal uit je toverstok. Groen en rood zijn gratis. Nog 44 andere koop je in De Kromme Tak, van gewoon tot legendarisch. Kies eerst hoe zeldzaam, dan welke. Sta je op de knop, dan zweven ze allemaal om je heen. Een duurdere straal is mooier en gekker, maar raakt niet harder. Buiten het duel merkt een ander er niets van.
 - **Toverduel:** voor twee tot acht spelers, twee minuten lang. Rechtermuisknop = straal. Sluipen + rechtermuisknop = schild, en dat kaatst een straal terug. Iedereen heeft vijf harten. Zijn ze op, dan ben je drie tellen een kikker en krijgt de ander een punt. In je eentje kun je oefenen op een pop. Wie niet meedoet, kan kijken vanaf het balkon.
@@ -106,6 +119,8 @@ Dit kan ook, in plaats van de kant-en-klare wereld:
 | `/function wt:admin/geef_toren_vrij {toren:1}` | Maakt een toren leeg en vrij. De eigenaar raakt niets kwijt: na het kiezen van een andere toren staat daar alles weer. |
 | `/function wt:admin/geef_geld {speler:"Naam",miljard:0,munten:5000}` | Geeft geld, voor het testen. Telt niet mee voor de ranglijst. |
 | `/function wt:admin/sterren_nu` | Laat meteen sterren vallen. |
+| `/function wt:admin/reus_nu` | Laat meteen de reus komen. |
+| `/function wt:admin/spokenuur_nu` | Laat meteen het Spokenuur beginnen. |
 | `/function wt:admin/ascensie {toren:1}` | Laat een toren meteen opnieuw beginnen, om de stijlen te bekijken. Let op: de eigenaar moet online zijn en raakt munten, machines en etages kwijt, net als bij een echte Ascensie. Dit kun je niet terugdraaien. |
 | `/function wt:admin/machine_herbereken` | Rekent de prijs van het huidige onderdeel van de Sterrenmachine opnieuw uit voor wie er nu online is. Handig als iemand is gestopt. |
 | `/function wt:admin/familiar` | Geeft iedereen met een toren meteen een familiar, om te testen. |

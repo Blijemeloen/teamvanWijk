@@ -70,7 +70,7 @@ def lijf(p):
 
 
 def meedoen(p):
-    p.zet("reus/mee", ["execute if score @s wt.intro matches 1.. run return 0", f"execute if score @s wt.baan matches {BAAN} run return 0", als("reus", 0) + "run return run function wt:reus/wanneer", als("reus", "4..") + "run return run tellraw @s " + j({"text": I["net_weg"], "color": "yellow"}),
+    p.zet("reus/mee", ["execute if score @s wt.intro matches 1.. run return 0", "execute unless score #spel_klaar wt.sys matches 1 run return run title @s actionbar " + j({"text": S["spellen"]["nog_niet"], "color": "yellow"}), f"execute if score @s wt.baan matches {BAAN} run return 0", als("reus", 0) + "run return run function wt:reus/wanneer", als("reus", "4..") + "run return run tellraw @s " + j({"text": I["net_weg"], "color": "yellow"}),
                        "execute unless score @s wt.stok matches 1.. run return run tellraw @s " + j([{"text": I["geen_stok"] + " ", "color": "yellow"}, knop(S["toverduel"]["naar_winkel"], 13, "aqua")]),
                        "execute if score @s wt.baan matches 1.. run function wt:baan/weg", "function wt:spreuk/stop", "function wt:dier/weg", f"scoreboard players set @s wt.baan {BAAN}", *[f"scoreboard players set @s wt.{q} 0" for q in ("raakt", "snap", "klok", "hmeld")], f"scoreboard players set @s wt.hart {HARTEN}", "scoreboard players set @s wt.veilig 60", "scoreboard players set @s wt.op 1",
                        # een eigen nummer, zodat we weten wiens straal raak is; 1 t/m 99 is van het duel
