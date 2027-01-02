@@ -1,0 +1,7 @@
+{"stage":"main","cost":"high","mode":"base","reduced":[13310,189211],"cross":[4744,11906]}
+{"stage":"main","cost":"x3","mode":"half","reduced":[8913,192798],"cross":[269,6574]}
+{"stage":"main","cost":"high","mode":"half","reduced":[8884,183423],"cross":[378,6814]}
+{"stage":"shift","cost":"high","mode":"half","reduced":[8673,180233],"cross":[373,7125]}
+{"stage":"shift","cost":"x3","mode":"half","reduced":[8743,188929],"cross":[275,6239]}
+{"stage":"keep","cost":"high","mode":"half","reduced":[12264,613183],"cross":[15,48764]}
+{"stage":"keep","cost":"x3","mode":"half","reduced":[8913,448350],"cross":[0,49504]}

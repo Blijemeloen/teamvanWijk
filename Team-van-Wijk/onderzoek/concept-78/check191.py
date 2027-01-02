@@ -92,3 +92,22 @@ for mode,cost in [('base','high'),('half','high'),('half','x3')]:
         assert all(0<=g<=n-d and (not ok or d>=4) for n,d,g in a)
         print(mode,cost,target,ok,len(a),'median span/active/longest',*[median(x) for x in zip(*a)],
               'under4',sum(d<4 for n,d,g in a),'week gap',sum(g>=7 for n,d,g in a))
+
+for cost in ['high','x3']:
+    for stage in ['main','shift']:
+        def outcomes(mode):
+            return {r['date']:r['status'] for line in rows(stage,mode) for r in line['rows']}
+        old,new=outcomes('prior'),outcomes('half')
+        assert old.keys()==new.keys() and len(old)==244
+        print('190 to 191',cost,stage,dict(Counter((old[k],new[k]) for k in old)))
+    for old,new in zip(rows('keep','prior'),rows('keep','half'),strict=True):
+        assert (old['horizon'],old['buffer'])==(new['horizon'],new['buffer'])
+        if new['horizon']==365 and new['buffer']==0:
+            def monthly_by_start(data):
+                return {r['start']:r['months'] for r in data['rows']}
+            a,b=map(monthly_by_start,(old,new))
+            delta=defaultdict(list)
+            for k in sorted(a.keys()&b.keys()):
+                for m in sorted(a[k].keys()&b[k].keys()):
+                    delta[m].append(b[k][m]-a[k][m])
+            print('190 to 191',cost,'shared year starts',len(a.keys()&b.keys()),'months',len(delta),'delta pp',round(mean(mean(x) for x in delta.values()),6))
