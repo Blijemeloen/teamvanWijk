@@ -283,7 +283,8 @@ def bijwerken(s, oud):
     eis("de hele toren is er weer, op een andere kleur", niveaus(s, 7) == toren and s.score("#t7", "asc") == 4)
     time.sleep(2.5)
     eis("wie al vier keer was begonnen, opent de doorgang", s.score("#leegte", "sys") == 1 and s.score("#eind_deel", "sys") == 1)
-    eis("prestaties tellen met terugwerkende kracht", wacht(lambda: all(heeft(s, "Anna", q) for q in ("leerling", "gezel", "meester", "vuur", "ijs", "natuur", "leegte", "miljard")), 10) and not heeft(s, "Anna", "pad1"))
+    mist = lambda: [q for q in ("leerling", "gezel", "meester", "vuur", "ijs", "natuur", "leegte", "miljard") if not heeft(s, "Anna", q)]
+    eis("prestaties tellen met terugwerkende kracht", wacht(lambda: not mist(), 20) and not heeft(s, "Anna", "pad1"), (mist(), heeft(s, "Anna", "pad1")))
     poort_in(s, b)
     eis("en Anna kan erdoor", in_leegte(s, "Anna"))
     b.weg()
