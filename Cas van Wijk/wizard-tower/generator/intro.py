@@ -156,12 +156,15 @@ def deuntje(s):
 
 
 def tekst(naam, duur):
-    titel, onder = ("", j({"text": ETAGES[naam - 1]["naam"], "color": "aqua"})) if isinstance(naam, int) else ("", j({"text": I[naam], "color": "white"}))
+    titel, onder = "", j({"text": ETAGES[naam - 1]["naam"], "color": "aqua"} if isinstance(naam, int) else {"text": I.get(naam, ""), "color": "white"})
     if naam == "titel":
         titel, onder = {"text": "✦ " + T["titel"] + " ✦", "color": "gold"}, j({"text": I[naam], "color": "light_purple"})
+    elif str(naam).startswith("winkel:"):
+        w = next(w for w in S["steeg"]["winkels"] if w["id"] == naam[7:])
+        onder = j([{"text": w["naam"], "color": "gold"}, {"text": "  " + w["onder"], "color": "white"}])
     elif naam == "kies":
         onder = j({"text": I[naam], "color": "gold"})
-    kort = isinstance(naam, int)
+    kort = duur < 12
     return [f"title @s times {3 if kort else 10} {duur * STAP - (8 if kort else 30)} {4 if kort else 15}", f"title @s subtitle {onder}", f"title @s title {j(titel)}"]
 
 

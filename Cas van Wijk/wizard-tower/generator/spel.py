@@ -24,8 +24,10 @@ import steeg
 import stralen
 import versiering
 import waren
+import wijzer
 from bouwen import lucht
 from eco import ALG, MLD, S
+from fx import Fx
 from pak import KLAAR, T, TMP, TORENS, j, kleur_int, num, plek, vloer_y
 from torens import O, tekstblok
 
@@ -66,8 +68,9 @@ def maak(p):
     spreuken.maak(p)
     kamers.maak(p)
     steeg.maak(p, [kamerontwerp.kamers()], ["kamer/inrichting"])
+    wijzer.maak(p)
     balspel.maak(p)
-    fx = stralen.Fx(p)
+    fx = Fx(p)
     stralen.maak(p, fx)
     duel.maak(p)
     draak.maak(p, fx)
@@ -144,7 +147,7 @@ def laden(p):
     r = [f"scoreboard objectives add wt.{o} dummy" for o in OBJ]
     r += ["scoreboard objectives add wt.menu trigger", "scoreboard objectives add wt.weg minecraft.custom:minecraft.leave_game", "scoreboard players enable @a wt.menu",
           "scoreboard objectives add wt.code trigger", "scoreboard players enable @a wt.code", "scoreboard objectives add wt.klik minecraft.used:minecraft.warped_fungus_on_a_stick"]
-    r += [f"scoreboard players set #{n} wt.sys {n}" for n in (2, 4, 6, 8, 10, 100, 1000, 10**4, 10**6, 10**7, 10**9)]
+    r += [f"scoreboard players set #{n} wt.sys {n}" for n in (-1, 2, 4, 6, 8, 10, 100, 1000, 10**4, 10**6, 10**7, 10**9)]
     r += ["scoreboard objectives modify wt.top displayname " + j({"text": T["ranglijst"], "color": "gold", "bold": True}),
           "scoreboard objectives setdisplay sidebar wt.top"]
     for t in TORENS:
@@ -152,7 +155,7 @@ def laden(p):
         r += [f"team add wt.t{t}", f"team modify wt.t{t} color {k['tekstkleur']}", f"team modify wt.t{t} collisionRule never",
               f"team modify wt.t{t} friendlyFire false", f"scoreboard players add #t{t} wt.gen 0", f"scoreboard players add #t{t} wt.asc 0",
               f'data modify storage wt:const t{t} set value {{t:{t},pos:"{plek(t, 0, plein.GROND + 5.15, 11.6)}",yaw:{90 * plein.TORENS[t - 1][2]},kleur:"{k["tekstkleur"]}"}}']
-    r += ["function wt:poort/laad", "function wt:eind/laad", "function wt:glim/laad", "function wt:duel/laad", "function wt:draak/laad", "difficulty peaceful", "gamemode adventure @a[gamemode=survival]", "scoreboard players add #sterren wt.sys 0", "scoreboard players add #show_klaar wt.sys 0", "schedule function wt:intro/opruimen 5s",
+    r += ["function wt:wijs/laad", "function wt:poort/laad", "function wt:eind/laad", "function wt:glim/laad", "function wt:duel/laad", "function wt:draak/laad", "difficulty peaceful", "gamemode adventure @a[gamemode=survival]", "scoreboard players add #sterren wt.sys 0", "scoreboard players add #show_klaar wt.sys 0", "schedule function wt:intro/opruimen 5s",
           *([] if S["intro"]["aan"] else ["scoreboard players set #intro_uit wt.sys 1"]),
           f"execute unless score #ster_tijd wt.sys matches 0.. run scoreboard players set #ster_tijd wt.sys {STER['elke_seconden'] * 20}",
           f"execute if data storage wt:sys {{klaar:1b}} unless score #versie wt.sys matches {ALG['versie']} run schedule function wt:bijwerken1 2s",
@@ -170,7 +173,7 @@ def laden(p):
 
     p.zet("tik", "execute if data storage wt:sys {klaar:1b} run function wt:tik_echt")
     r = ["scoreboard players add #tik wt.sys 1"]
-    for n in (4, 5, 8, 10, 40, 1200):
+    for n in (4, 5, 8, 10, 20, 40, 1200):
         r += [f"{O} #fase{n} wt.sys = #tik wt.sys", f"scoreboard players set #k {TMP} {n}", f"{O} #fase{n} wt.sys %= #k {TMP}"]
     r += bewaren.tik_regels()
     r += [f"execute as @a[scores={{wt.toren={t}}}] run function wt:t{t}/tik" for t in TORENS]

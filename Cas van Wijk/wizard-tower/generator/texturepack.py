@@ -14,6 +14,7 @@ import numpy as np
 from PIL import Image
 
 import bezemmodel
+import feniksmodel
 import gewaadplaatjes
 import hoedmodel
 import icoon3d
@@ -21,8 +22,10 @@ import plaatjes_1_4 as p1
 import plaatjes_5_8 as p5
 import sfeerplaatjes
 import stokmodel
+import straalsprites
 import waarplaatjes
 import waren
+import wijzer
 from doek import N, X, Y, Doek, cirkel, ellips, hex_, kromme, lijn, ster, strook, veelhoek
 from eco import ETAGES, MAP, S
 
@@ -197,7 +200,10 @@ def maak(doel):
     hoedmodel.pak(js, png, gevallen, S)
     gewaadplaatjes.pak(js, png, gevallen, S)
     koopwaar(js, png, gevallen)
+    feniksmodel.pak(js, png, gevallen)
+    straalsprites.pak(js, png, gevallen)
     sfeerplaatjes.pak(js, png)
+    wijzer.pak(js, png)
     for voorwerp, rij in gevallen.items():
         js(f"assets/minecraft/items/{voorwerp}.json", {**gewoon[voorwerp], "model": {"type": "minecraft:select", "property": "minecraft:custom_model_data",
                                                                                      "cases": [{"when": merk, "model": model} for merk, model in rij], "fallback": gewoon[voorwerp]["model"]}})

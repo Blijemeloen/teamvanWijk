@@ -1,10 +1,14 @@
 """De Toversteeg neerzetten: stukken land laden, bomen weg, huizen bouwen en daarna alles wat zweeft of leeft."""
+import math
+
 import intro
 import steegontwerp as D
 import waren
 from bezemmodel import DRAGER, drager, gewoon
 from eco import S
 from pak import DONKER, T, j, num
+from straalsoorten import VORM
+from straalvormen import FEL, vorm
 
 G = D.G
 ST = S["steeg"]
@@ -13,7 +17,7 @@ LADEN = "-64 -112 63 -49"
 LOS = "-64 -112 63 -65"                      # het stuk vanaf -64 hoort bij het vaste gebied rond het plein
 SOORT = {"stok": "stok", "boek": "spreuk", "snoep": "snoep", "hoed": "hoed", "gewaad": "gewaad", "bezem": "bezem"}     # winkel -> menu
 STRAALKNOP = (-1, -3)
-DRAAI = ",left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]"
+KRING = 1.42                                 # zo ver van de knop zweven de buisjes met stralen
 
 
 def ding(tags, pos, item, schaal, yaw=0, draai="[0f,0f,0f,1f]"):
@@ -63,12 +67,9 @@ def bewoners(p):
         else:
             r.append(f'summon item_display {pos} {{Tags:["wt.steeg","wt.sbz"],brightness:{{sky:15,block:13}},{DRAGER},Passengers:[{",".join(gewoon()).replace("wt.bz", "wt.steeg")}]}}')
             r += ["execute as @e[tag=wt.sbz] run rotate @s 0 -20", "execute as @e[tag=wt.sbz] on passengers run rotate @s 0 -20", "tag @e[tag=wt.sbz] remove wt.sbz"]
-    # in de stokkenwinkel ligt links een tweede knop: de stralen, met een rek vol gloeiende voorbeelden
+    # in de stokkenwinkel ligt links een tweede knop: de stralen
     pos, _ = naar("stok", *STRAALKNOP[:1], 2.1, STRAALKNOP[1])
     r.append(tekstblok(["wt.steeg"], j({"text": waren.NAAM["straal"], "color": "green"}), pos, DONKER, schaal=.5, zicht=.12))
-    for i, kleur in enumerate(("20ff50", "ff2030", "3070ff", "ffc820", "b040ff", "70e0ff", "ff8ad0")):
-        pos, _ = naar("stok", -2.3, 1.35 + .12 * (i % 2), -.75 - .24 * i)
-        r.append(f'summon block_display {pos} {{Tags:["wt.steeg"],Glowing:1b,glow_color_override:{int(kleur, 16)},brightness:{{sky:15,block:15}},view_range:.6f,block_state:{{id:"minecraft:white_concrete"}},transformation:{{translation:[-.04f,0f,-.04f],scale:[.08f,1.5f,.08f]{DRAAI}}}}}')
     # koopwaar op de toonbank en aan de muur
     for i, x in enumerate((-3.1, -2.2, -1.3, 1.3, 2.2, 3.1), 1):
         pos, yaw = naar("stok", x, 3.35, -6.3)
@@ -95,9 +96,35 @@ def bewoners(p):
     p.zet("steeg/kijk", ["execute unless entity @p[distance=..8] run return 0", "rotate @s facing entity @p eyes", "execute at @s on passengers run rotate @s ~ 0"])
 
 
+def rek(p):
+    """Alle stralen in glazen buisjes, in een kring om wie op de stralenknop staat. Stapt iedereen eraf, dan zijn ze weg."""
+    mx, mz, _ = D.waar("stok", *STRAALKNOP)
+    op = f"@a[x={num(mx)},y={G + 1},z={num(mz)},distance=..1,gamemode=!spectator]"
+    stralen = S["stralen"]
+    per = (len(stralen) + 1) // 2
+    smal = lambda b, h, i: f"data merge entity @s {{start_interpolation:{i % per // 2},interpolation_duration:6,{vorm((0, 0, 0), (b, h, b))}}}"
+    r, groei = ["scoreboard players set #rek wt.sys 1", "kill @e[tag=wt.rek]"], []
+    for i, s in enumerate(stralen):
+        h = math.tau * (i % per + (i >= per) / 2) / per
+        x, z, y = mx + KRING * math.cos(h), mz + KRING * math.sin(h), G + (1.72 if i < per else 3.5)
+        yaw = math.degrees(math.atan2(x - mx, mz - z)) % 360                 # met de voorkant naar het midden
+        glas = f'{{id:"minecraft:{VORM[s["id"]]["glas"]}_stained_glass",count:1,components:{{"minecraft:custom_model_data":{{strings:["wt_buis_{s["id"]}"]}}}}}}'
+        r.append(f'summon item_display {num(x)} {num(y)} {num(z)} {{Tags:["wt.rek","wt.rk{i}"],Rotation:[{num(yaw)}f,0f],{FEL},view_range:.4f,item:{glas},{vorm((0, 0, 0), (0, 0, 0))}}}')
+        r.append(f'summon text_display {num(x)} {num(y - .56)} {num(z)} {{Tags:["wt.rek","wt.rkt"],Rotation:[{num(yaw)}f,0f],{FEL},view_range:.15f,line_width:200,background:0,text:{j({"text": s["naam"], "color": waren.ZELDZAAM[s["soort"]]["kleur"]})},{vorm((0, 0, 0), (0, 0, 0))}}}')
+        groei.append(f"execute as @e[tag=wt.rk{i}] run {smal(.13, .74, i)}")
+    groei.append(f"execute as @e[tag=wt.rkt] run data merge entity @s {{start_interpolation:8,interpolation_duration:5,{vorm((0, 0, 0), (.165,) * 3)}}}")
+    p.zet("steeg/rek_op", [*r, "schedule function wt:steeg/rek_groei 2t", f"playsound block.amethyst_block.chime block @a[distance=..8] {num(mx)} {G + 2} {num(mz)} 1 1.3"])
+    p.zet("steeg/rek_groei", groei)
+    p.zet("steeg/rek_af", ["scoreboard players set #rek wt.sys 0", f"execute as @e[tag=wt.rek] run data merge entity @s {{start_interpolation:0,interpolation_duration:5,{vorm((0, 0, 0), (0, 0, 0))}}}", "schedule function wt:steeg/rek_weg 7t"])
+    p.zet("steeg/rek_weg", "execute unless score #rek wt.sys matches 1 run kill @e[tag=wt.rek]")
+    p.zet("steeg/rek", [f"execute if entity {op} unless score #rek wt.sys matches 1 run return run function wt:steeg/rek_op", f"execute unless entity {op} if score #rek wt.sys matches 1 run return run function wt:steeg/rek_af",
+                        "execute if score #fase40 wt.sys matches 38 run function wt:steeg/rek_weg"])
+
+
 def maak(p, tekeningen=(), extra=()):
     """tekeningen = geheime kamers die meegebouwd worden; extra = functies voor wat er daarna nog in komt."""
     bewoners(p)
+    rek(p)
     bomen, _ = D.kap()
     stappen = [bomen.commandos(rel=False)]
     for t in (D.steeg(), *tekeningen):

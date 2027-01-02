@@ -3,6 +3,7 @@ import math
 
 import baanontwerp as B
 import bezemmodel
+import wijzer
 from ascensie import O, vuurwerk
 from eco import S
 from pak import DONKER, T, TMP, j, kleur_int, num
@@ -142,11 +143,13 @@ def bezem(p, b):
     for k, (x, y, z) in enumerate(hart, 1):
         w = f"execute if score @s wt.punt matches {k} "
         r.append(w + f"positioned {num(x)} {num(y)} {num(z)} if entity @s[distance=..{B.RINGSTRAAL + .3}] run " + (f"return run function wt:baan/klaar{b}" if k == n else "return run function wt:baan/ring"))
-        r.append(w + f"if score #fase4 wt.sys matches 2 run function wt:baan/wijs{b}_{k}")
-        p.zet(f"baan/wijs{b}_{k}", [f"particle end_rod {num(x)} {num(y)} {num(z)} 1.6 1.6 1.6 .01 7 force @s", f"particle dust{{color:[1.,.85,.3],scale:3}} {num(x)} {num(y)} {num(z)} 1.2 1.2 1.2 0 5 force @s",
-                                    f"execute anchored eyes positioned ^ ^ ^ facing {num(x)} {num(y)} {num(z)} run particle dust{{color:[1.,.85,.3],scale:.7}} ^ ^-.5 ^3.5 .03 .03 .03 0 3 force @s"])
-    p.zet(f"baan/tik{b}", r + [f"execute if score #fase4 wt.sys matches 1 run function wt:baan/toon{b}"])
-    toon(p, b, n)
+        # elke twee tikken draait het pijltje mee; het licht in de ring om de vier tikken
+        r += [w + f"if score #fase2 {TMP} matches 1 run function wt:baan/wijs{b}_{k}", w + f"if score #fase4 wt.sys matches 2 run function wt:baan/licht{b}_{k}"]
+        p.zet(f"baan/wijs{b}_{k}", wijzer.naar(f"{num(x)} {num(y)} {num(z)}"))
+        p.zet(f"baan/licht{b}_{k}", wijzer.ringlicht((x, y, z), B.richting(b, k - 1), B.RINGSTRAAL - .9))
+    p.zet(f"baan/tik{b}", r[:7] + ["function wt:wijs/fase"] + r[7:] + [f"execute if score #fase2 {TMP} matches 1 run function wt:baan/toon{b}"])
+    sc = lambda naam, kleur: {"score": {"name": naam, "objective": TMP}, "color": kleur}
+    p.zet(f"baan/toon{b}", ["function wt:baan/klok", "title @s actionbar " + j([{"text": ""}, sc("#a", "yellow"), {"text": ",", "color": "yellow"}, sc("#b", "yellow"), {"text": " s     ", "color": "yellow"}, wijzer.PIJL, {"text": "     ", "color": "aqua"}, sc("#k", "aqua"), {"text": f"/{n}", "color": "aqua"}])])
     x, z = B.knop(b)
     p.zet(f"baan/naar_start{b}", [f"tp @s {x - (1 if x > 0 else -1) * 2 + .5} {B.G + 1} {z - (1 if z > 0 else -1) * 2 + .5} {yaw((0, 0, 0), (x, 0, z))} 0"])
     p.zet(f"baan/afgestapt{b}", ["function wt:baan/gestopt", f"function wt:baan/naar_start{b}"])

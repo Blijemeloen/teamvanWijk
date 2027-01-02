@@ -28,14 +28,27 @@ def eisen():
     tijd = [b.get("snel", 0) * 20 for b in S["banen"]]
     assert snel
     legende = min(2 ** i for i, d in enumerate(S["familiars"]["dier"]) if d["soort"] == "legendarisch")
-    duur = min(2 ** i for i, d in enumerate(S["stralen"]) if d["soort"] == "legendarisch")
     return {"leerling": sc("toren", "1.."), "gezel": etage(4), "meester": etage(8), "miljard": sc("th", "1.."), "biljoen": sc("th", "1000.."),
             "vuur": sc("asc", "1.."), "ijs": sc("asc", "2.."), "natuur": sc("asc", "3.."), "leegte": sc("asc", "4.."), "ster10": sc("ster", "10.."), "ster250": sc("ster", "250.."),
             "poort": sc("gaf", "1"), "poortheel": sc("gaf", "1") + " if score #poort_vol wt.sys matches 8..", "dier1": sc("dtel", "1.."), "dier10": sc("dtel", "10.."), "dier30": sc("dtel", "30.."), "legende": sc("dieren", f"{legende}.."),
             "pad1": sc("b1", "1.."), "pad1snel": sc("b1", f"1..{tijd[0]}"), "pad2": sc("b2", "1.."), "bezem1": sc("b3", "1.."), "bezem1snel": sc("b3", f"1..{tijd[2]}"), "bezem2": sc("b4", "1.."),
             "bouwer": sc("bouw", "1.."), "eind": "if score #eind_af wt.sys matches 1",
             "stok": sc("stok", "1.."), "spreuken": sc("spreuken", str(2 ** len(S["spreuken"]) - 1)), "kamer1": sc("raad", f"{len(S['raadsels'])}.."), "geheim": sc("zegels", "15"), "glim1": sc("glim", "1.."), "glim50": sc("glim", "50.."),
-            "duel1": sc("duel", "1.."), "duel50": sc("duel", "50.."), "straal": sc("stralen", f"{duur}.."), "ei1": sc("ei", "1.."), "ei25": sc("ei", "25..")}
+            "duel1": sc("duel", "1.."), "duel50": sc("duel", "50.."), "straal": f"if score #ls {TMP} matches 1", "ei1": sc("ei", "1.."), "ei25": sc("ei", "25..")}
+
+
+def legendarisch():
+    """Zet #ls op 1 als je een legendarische straal hebt. De bits daarvan staan in elke score naast elkaar."""
+    per = {}
+    for i, d in enumerate(S["stralen"], 1):
+        if d["soort"] == "legendarisch":
+            score, bit = waren.vak("straal", i)
+            per.setdefault(score, []).append(bit)
+    r = [f"scoreboard players set #ls {TMP} 0"]
+    for score, bits in per.items():
+        assert bits == [bits[0] * 2 ** k for k in range(len(bits))]
+        r += [f"{O} #k {TMP} = @s wt.{score}", f"scoreboard players set #m {TMP} {bits[0]}", f"{O} #k {TMP} /= #m {TMP}", f"scoreboard players set #m {TMP} {2 ** len(bits)}", f"{O} #k {TMP} %= #m {TMP}", f"execute if score #k {TMP} matches 1.. run scoreboard players set #ls {TMP} 1"]
+    return r
 
 
 def uitleg(q):
@@ -48,7 +61,7 @@ def maak(p):
     assert {q["id"] for q in P} == set(eis) and set(OUDER) == set(eis) - {"leerling"}
     assert all(q.get("beloning") in (None, *V) for q in P) and {q.get("beloning") for q in P} >= set(V)
     heeft = lambda q: f"entity @s[advancements={{wt:p/{q['id']}=true}}]"
-    r = ["scoreboard players add @s wt.etages 0", f"{O} #e {TMP} = @s wt.etages"] + [f"execute if score @s wt.toren matches {t} run {O} #e {TMP} = #t{t} wt.etages" for t in TORENS] + [f"execute if score @s wt.asc matches 1.. run scoreboard players set #e {TMP} 8"]
+    r = ["scoreboard players add @s wt.etages 0", f"{O} #e {TMP} = @s wt.etages"] + [f"execute if score @s wt.toren matches {t} run {O} #e {TMP} = #t{t} wt.etages" for t in TORENS] + [f"execute if score @s wt.asc matches 1.. run scoreboard players set #e {TMP} 8"] + legendarisch()
     for i, q in enumerate(P, 1):
         groot = q["id"] in GROOT
         d = {"icon": {"id": f"minecraft:{q['icoon']}"}, "title": {"text": q["naam"]}, "description": {"text": uitleg(q)}, "announce_to_chat": False, "show_toast": True, "frame": "challenge" if groot else "task"}

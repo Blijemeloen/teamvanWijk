@@ -31,7 +31,7 @@ Je toren hoort bij jou, niet bij een kleur.
 
 Aan de linkerkant van het plein staat de Speelpoort met twee gouden knoppen. Je kunt er ook heen via het Toverboek (`G`) → Minigames. Meedoen mag altijd en hoeft nooit. Niemand gaat dood en niemand verliest geld of spullen.
 
-- **Stralen:** met de spreuk Lichtstraal schiet je een straal uit je toverstok. Groen en rood zijn gratis. Nog vijftien andere koop je in De Kromme Tak, van gewoon tot legendarisch. Een duurdere straal is mooier en gekker, maar raakt niet harder. Buiten het duel merkt een ander er niets van.
+- **Stralen:** met de spreuk Lichtstraal schiet je een straal uit je toverstok. Groen en rood zijn gratis. Nog 44 andere koop je in De Kromme Tak, van gewoon tot legendarisch. Kies eerst hoe zeldzaam, dan welke. Sta je op de knop, dan zweven ze allemaal om je heen. Een duurdere straal is mooier en gekker, maar raakt niet harder. Buiten het duel merkt een ander er niets van.
 - **Toverduel:** voor twee tot acht spelers, twee minuten lang. Rechtermuisknop = straal. Sluipen + rechtermuisknop = schild, en dat kaatst een straal terug. Iedereen heeft vijf harten. Zijn ze op, dan ben je drie tellen een kikker en krijgt de ander een punt. In je eentje kun je oefenen op een pop. Wie niet meedoet, kan kijken vanaf het balkon.
 - **Drakenei:** sluip langs de slapende draak Oude Smook en pak het gouden ei. Gromt hij, sta dan stil of verstop je achter een rots. Ziet hij je bewegen, dan spuwt hij vuur en begin je opnieuw. Botten op de grond kraken en maken hem wakker. Drie rondes; het kan alleen of met meer.
 
@@ -51,7 +51,7 @@ Prijzen, namen en raadsels staan in `instellingen.toml`. Daar staan dus ook de a
 
 ## De intro
 
-Wie voor het eerst op de server komt, ziet een filmpje van ongeveer een minuut: tovenaars vliegen op hun bezem over het plein, je kijkt binnen in een toren die helemaal af is (alle acht etages, met draaiende machines), en daarna land je op het plein om een toren te kiezen. Overslaan kan met sluipen (Shift). Opnieuw kijken kan via het Toverboek (`G`) → Intro bekijken.
+Wie voor het eerst op de server komt, ziet een filmpje van ongeveer anderhalve minuut: tovenaars vliegen op hun bezem over het plein, je kijkt binnen in een toren die helemaal af is (alle acht etages, met draaiende machines), je krijgt een rondleiding door de Toversteeg en alle winkels, en daarna land je op het plein om een toren te kiezen. Overslaan kan met sluipen (Shift). Opnieuw kijken kan via het Toverboek (`G`) → Intro bekijken.
 
 De voorbeeldtoren staat ver weg in de Leegte en is van niemand. Teksten, muziek en aan of uit staan in `instellingen.toml` onder `[intro]`.
 
@@ -60,7 +60,7 @@ De voorbeeldtoren staat ver weg in de Leegte en is van niemand. Teksten, muziek 
 - **De Leegte:** is iemand vier keer opnieuw begonnen, dan gaat in de Grote Poort de doorgang open. Op het zwevende eiland bouwen jullie samen de Sterrenmachine van 10 onderdelen. De prijs hangt af van hoeveel spelers meebouwen en samen duurt het ongeveer 22 uur. Daarna volgen vuurwerk, een titel voor iedereen en een standbeeld met alle namen. Je kunt gewoon doorspelen.
 - **Toverboek:** druk op `G`, of stap op de knop bij de lessenaar op het plein. Hier kies je je familiar, titel en torenversiering.
 - **Familiars:** 30 huisdieren die je af en toe vindt. Eentje zweeft met je mee en geeft 1 tot 10% extra geld.
-- **Banen:** op de hoeken van het plein liggen twee parkours en twee bezemraces, elk met een eigen top 5.
+- **Banen:** op de hoeken van het plein liggen twee parkours en twee bezemraces, elk met een eigen top 5. Op je bezem wijst een pijltje onder in beeld naar de volgende ring; wordt het een groen rondje, dan vlieg je goed.
 - **Meer dan 8 spelers:** wie geen toren heeft, mag rondkijken en de banen doen, en krijgt bericht zodra er een toren vrijkomt. Dat gebeurt ook als iemand van de server gaat.
 
 ## Uit deel 3

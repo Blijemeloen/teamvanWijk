@@ -50,7 +50,7 @@ def film(s):
     eis("tovenaars vliegen rond", wacht(lambda: tel(s, "wt.npc") >= len([v for v in W.vliegers() if v[0] == "overworld"]) + 3, 2), tel(s, "wt.npc"))
     spoor, was, traag, mis = [], None, [], 0
     knop = s.score("#t1", "bezet"), munten(s, "Anna")
-    while time.time() - t0 < 75 and s.score("Anna", "intro"):
+    while time.time() - t0 < 105 and s.score("Anna", "intro"):
         k = (s.score("Anna", "intro") or 0) // W.STAP
         if k != was:
             q = plek(s, "Anna")
@@ -70,12 +70,15 @@ def film(s):
         time.sleep(.1)
     duur = time.time() - t0
     n = W.controle()
-    eis("de film duurt ongeveer een minuut en stopt vanzelf", abs(duur - n * W.STAP / 20) < 6, f"{duur:.0f} s")
+    eis("de film duurt ongeveer anderhalve minuut en stopt vanzelf", abs(duur - n * W.STAP / 20) < 6, f"{duur:.0f} s")
     eis("de speler blijft bij de camera", mis <= 3 and len(spoor) > 150, (mis, len(spoor)))
     eis("eerst het plein, dan de voorbeeldtoren, dan weer het plein", [a for a, b_ in zip([x[1] for x in spoor], [None] + [x[1] for x in spoor]) if a != b_] == [False, True, False])
+    import steegontwerp as D
+    langs = lambda n: min(math.dist((q[0], q[2]), D.waar(n, 0, -1)[:2]) for _, leeg, q in spoor if not leeg)
+    eis("de rondleiding gaat door de steeg en alle zes de winkels", all(langs(n) < 2.5 for n in D.HUIZEN), {n: round(langs(n), 1) for n in D.HUIZEN})
     eis("de server heeft het er rustig onder", max(traag[2:]) < 15, f"ms per tik: {traag}")
     eis("daarna sta je op het plein en kun je lopen", wacht(lambda: op_plein(s, "Anna"), 3), plek(s, "Anna"))
-    eis("welkomsttekst na de film", wacht(lambda: b.zag("Kies een vrije toren", t0 + 50), 3))
+    eis("welkomsttekst na de film", wacht(lambda: b.zag("Kies een vrije toren", t0 + 70), 3))
     eis("de film raakt geen torens of munten aan", (s.score("#t1", "bezet"), munten(s, "Anna")) == knop and [s.score(f"#t{t}", "etages") for t in range(1, 9)] == [1] * 8)
     eis("alles van de film is opgeruimd", schoon(s))
     eis("voorbeeldtoren blijft staan voor de volgende", wacht(lambda: tel(s, "wt.toon") == 0, 20) and s.score("#show_klaar", "sys") == 1)
@@ -126,7 +129,7 @@ def gedoe(s):
     for _ in range(3):                           # langs knoppen vliegen mag nooit iets kopen of geven
         s.c("execute as Anna at Anna run function wt:speler/tik")
     lvl = [s.score(f"#t1.f1.m{m}", "lvl") for m in range(6)]
-    s.c("scoreboard players set Anna wt.intro 1060")      # bijna geland: vlak boven het plein
+    s.c(f"scoreboard players set Anna wt.intro {(W.controle() - 21) * W.STAP}")      # bijna geland: vlak boven het plein
     eis("aan het eind staat Anna weer op het plein", wacht(lambda: op_plein(s, "Anna"), 12))
     eis("munten, toren en machines zijn hetzelfde", munten(s, "Anna") == 10**15 and s.score("Anna", "toren") == 1 and [s.score(f"#t1.f1.m{m}", "lvl") for m in range(6)] == lvl)
     eis("familiar is terug", wacht(lambda: tel(s, "wt.d1") > 0, 5))

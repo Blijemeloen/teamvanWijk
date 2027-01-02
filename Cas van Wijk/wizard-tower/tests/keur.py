@@ -56,11 +56,17 @@ with zipfile.ZipFile(MAP / "oplevering" / "Wizard_Tower_texturepack.zip") as z:
     for q, tekst in alles.items():
         json.loads(tekst)
         for soort, naam in re.findall(r'"(model|[a-z0-9_]+)": ?"wt:([^"]+)"', tekst):
-            pad = f"assets/wt/models/{naam}.json" if soort in ("model", "parent") else f"assets/wt/textures/{naam}.png"
+            pad = f"assets/wt/models/{naam}.json" if soort in ("model", "parent") else f"assets/wt/textures/{naam.removesuffix('.png')}.png"
             if pad not in namen:
                 fout.add((q, "ontbreekt", pad))
         if q.startswith("assets/minecraft/items/") and ns(pathlib.Path(q).stem) not in ITEM:
             fout.add((q, "voorwerp", q))
+    for q, tekst in alles.items():           # een model mag geen plaatjes van voorwerpen en blokken door elkaar gebruiken
+        if q.startswith("assets/wt/models/item/") and '"elements"' in tekst and "wt:item/" in tekst and re.search(r'"[^"]+": ?"(minecraft|wt):block/', tekst):
+            fout.add((q, "plaatjes door elkaar", q))
+        for e in json.loads(tekst).get("elements", []) if "/models/" in q else []:
+            if not all(-16 <= v <= 32 for v in e["from"] + e["to"]):
+                fout.add((q, "model te groot", q))
     merkjes = set(re.findall(r'"when": ?"(wt_[a-z0-9_]+)"', "".join(alles.values())))
     for soort in ("hoed", "stok", "gewaad"):
         for i in range(1, len(waren.SOORTEN[soort][0]) + 1):
@@ -75,9 +81,16 @@ with zipfile.ZipFile(MAP / "oplevering" / "Wizard_Tower_texturepack.zip") as z:
             b, h = struct.unpack(">II", z.read(q)[16:24])
             if "/textures/block/" in q and (h % b or h > b and q + ".mcmeta" not in namen):
                 fout.add((q, "maat", f"{b}x{h}"))
+# elk merkje dat het spel gebruikt moet in het texture pack bestaan ("niets" en "knal_uit" zijn met opzet onzichtbaar)
+gebruikt = {m for f in (MAP / "pack").rglob("*.mcfunction") for m in re.findall(r'"(wt_[a-z0-9_]+)"', f.read_text("utf-8"))}
+for q in sorted(gebruikt - merkjes - {"wt_niets", "wt_knal_uit"}):
+    fout.add(("texture pack", "merkje zonder uiterlijk", q))
+for blok in {m for f in (MAP / "pack").rglob("*.mcfunction") for m in re.findall(r'id:"minecraft:([a-z_]+)",count:1,components:\{"minecraft:custom_model_data":\{strings:\["wt_kaal"', f.read_text("utf-8"))}:
+    if "wt_kaal" not in alles.get(f"assets/minecraft/items/{blok}.json", ""):
+        fout.add(("texture pack", "verdwijnt niet met het pack", blok))
 # rekenen met een vast getal (#4) dat nergens gezet wordt, telt stilletjes als nul
 tekst = "\n".join(f.read_text() for f in (MAP / "pack").rglob("*.mcfunction"))
-for c in sorted(set(re.findall(r"= (#\d+) wt\.sys", tekst))):
+for c in sorted(set(re.findall(r"= (#-?\d+) wt\.sys", tekst))):
     if f"scoreboard players set {c} wt.sys {c[1:]}\n" not in tekst:
         fout.add(("rekenen", "getal nooit gezet", c))
 for f in sorted({(s, w) for _, s, w in fout}):

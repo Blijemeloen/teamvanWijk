@@ -193,4 +193,4 @@ def tik_regels():
     """Komen in de hoofdlus; bijna alles alleen als er iemand in de buurt is."""
     f = lambda n, k, wat: f"execute if score #fase{n} wt.sys matches {k} run {wat}"
     return [f(5, 2, "function wt:kamer/tik"), f(40, 17, "function wt:kamer/sfeer"), f(40, 3, "function wt:kamer/planeten"), f(40, 23, "function wt:kamer/planeten"), f(1200, 600, "function wt:kamer/schilder_praat"),
-            f(5, 1, "execute as @e[type=mannequin,tag=wt.wink] at @s run function wt:steeg/kijk")]
+            f(5, 1, "execute as @e[type=mannequin,tag=wt.wink] at @s run function wt:steeg/kijk"), f(10, 8, "function wt:steeg/rek")]

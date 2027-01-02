@@ -30,6 +30,8 @@ stand = lambda s, wat: s.score("#" + wat, "sys")
 zet = lambda s, wat, n: s.c(f"scoreboard players set #{wat} wt.sys {n}")
 op_plein = lambda s, naam: not in_leegte(s, naam) and math.dist(pos(s, naam), PLEIN) < 1
 spoor = lambda s: sum(tel(s, q) for q in ("wt.volg", "wt.pop", "wt.bol", "wt.fx", "wt.draakje"))
+bits = lambda s, naam: (s.score(naam, "stralen") or 0) | (s.score(naam, "stralen2") or 0) << waren.PER_VAK
+ALLE = 2 ** len(S["stralen"]) - 1
 STOK = "execute as {0} run function wt:waar/eerste_stok"
 
 
@@ -54,29 +56,40 @@ def stralen(s):
     b = Bot("Bram", s.poort)
     time.sleep(.5)
     s.c(STOK.format("Anna")), time.sleep(.3)
-    eis("bij je eerste stok zitten de lichtstraal en twee kleuren", s.score("Anna", "spreuken") & waren.LICHT and s.score("Anna", "stralen") == 3)
+    eis("bij je eerste stok zitten de lichtstraal en twee kleuren", s.score("Anna", "spreuken") & waren.LICHT and bits(s, "Anna") == 3)
     # in de winkel
     x, z, _ = steegontwerp.waar("stok", -1, -3)
     vx, vz, _ = steegontwerp.waar("stok", 1.2, -1)            # net binnen de deur
     s.c(f"tp Anna {vx} 64 {vz}"), time.sleep(.5)
+    eis("zolang er niemand op de knop staat zie je in de winkel geen stralen", tel(s, "wt.rek") == 0)
     sinds, menus = time.time(), a.menus
     a.loop((vx, 64.1, z), (x, 64.1, z))
-    eis("de knop bij het rek opent het menu met stralen", wacht(lambda: a.menus > menus, 3) and a.zag(S["spellen"]["stralen_groet"][:20], sinds), (menus, a.menus, pos(s, "Anna")))
+    eis("stap je erop, dan verschijnen ze allemaal om je heen, met hun naam", wacht(lambda: tel(s, "wt.rek") == 2 * len(S["stralen"]), 2), tel(s, "wt.rek"))
+    eis("de knop links in de winkel opent het menu met stralen", wacht(lambda: a.menus > menus, 3) and a.zag(S["spellen"]["stralen_groet"][:20], sinds), (menus, a.menus, pos(s, "Anna")))
+    fout = []
+    for k, (q, l) in enumerate(waren.BLADEN):                              # per zeldzaamheid een bladzijde, met alle namen erop
+        sinds, menus = time.time(), a.menus
+        a.typ(f"trigger wt.menu set {waren.BLAD_NR + k}")
+        if not wacht(lambda: a.menus > menus, 2) or not all(a.zag(S["stralen"][i - 1]["naam"], sinds) for i in l):
+            fout.append(q)
+    eis("elke zeldzaamheid heeft zijn eigen bladzijde en samen staan alle stralen erin", not fout and sorted(i for _, l in waren.BLADEN for i in l) == list(range(1, len(S["stralen"]) + 1)), fout)
     duur = next(i for i, d in enumerate(S["stralen"], 1) if d["prijs"] > 0)
     zet_geld(s, "Anna", S["stralen"][duur - 1]["prijs"] - 1)
     a.typ(f"trigger wt.menu set {MENU['straal'] + duur}"), time.sleep(.4)
-    eis("met te weinig geld koop je geen straal", s.score("Anna", "stralen") == 3)
+    eis("met te weinig geld koop je geen straal", bits(s, "Anna") == 3)
     fout = []
     for i, d in enumerate(S["stralen"], 1):
-        had = s.score("Anna", "stralen")
+        had = bits(s, "Anna")
         zet_geld(s, "Anna", 10 ** 13), time.sleep(.1)
         a.typ(f"trigger wt.menu set {MENU['straal'] + i}")
         wacht(lambda: s.score("Anna", "straal") == i, 1)
-        if s.score("Anna", "stralen") != had | 1 << (i - 1) or s.score("Anna", "straal") != i or munten(s, "Anna") != 10 ** 13 - (0 if had >> (i - 1) & 1 else d["prijs"]):
+        if bits(s, "Anna") != had | 1 << (i - 1) or s.score("Anna", "straal") != i or munten(s, "Anna") != 10 ** 13 - (0 if had >> (i - 1) & 1 else d["prijs"]):
             fout.append((d["naam"], munten(s, "Anna")))
     eis("elke straal kost precies wat erop staat en zit dan meteen in je stok", not fout, fout)
-    prijzen = [d["prijs"] for d in S["stralen"]]
+    prijzen = [S["stralen"][i - 1]["prijs"] for _, l in waren.BLADEN for i in l]
     eis("hoe zeldzamer, hoe duurder", prijzen == sorted(prijzen))
+    s.c(f"tp Anna {vx} 64 {vz}")
+    eis("en van de knop af zijn ze weer weg", wacht(lambda: tel(s, "wt.rek") == 0, 3), tel(s, "wt.rek"))
     eis("prestatie voor wie ze allemaal heeft", wacht(lambda: heeft(s, "Anna", "straal"), 4))
     # op het plein: mooi, maar je kunt er niemand mee lastigvallen
     s.c("tp Anna 0.5 64 24.5"), s.c("tp Bram 0.5 64 15.5"), time.sleep(.5)
@@ -93,8 +106,9 @@ def stralen(s):
     eis("alle stralen vliegen, en buiten het duel merkt een ander er niets van", not fout, fout)
     eis("toveren kost geen munten", munten(s, "Anna") == geld)
     eis("alle lichtjes ruimen zichzelf op", wacht(lambda: spoor(s) == 0 and stand(s, "bol_tijd") <= 0, 6), (spoor(s), stand(s, "bol_tijd")))
-    b.typ(f"trigger wt.menu set {MENU['straal'] + 17}"), time.sleep(.4)
-    eis("zelf een nummer intypen levert geen straal op", (s.score("Bram", "stralen") or 3) == 3 and (s.score("Bram", "straal") or 1) == 1)
+    for i in (17, len(S["stralen"])):
+        b.typ(f"trigger wt.menu set {MENU['straal'] + i}"), time.sleep(.4)
+    eis("zelf een nummer intypen levert geen straal op", bits(s, "Bram") in (0, 3) and (s.score("Bram", "straal") or 1) == 1)
     a.weg(), b.weg()
 
 
@@ -109,7 +123,7 @@ def duel(s):
     eis("zonder toverstok kun je niet duelleren, je hoort waar je er een haalt", not s.score("Bram", "baan") and b.zag(TD["geen_stok"][:20], sinds))
     for wie in ("Anna", "Bram"):
         s.c(STOK.format(wie))
-        s.c(f"scoreboard players set {wie} wt.stralen {2 ** len(S['stralen']) - 1}")
+        s.c(f"scoreboard players set {wie} wt.stralen {ALLE % 2 ** waren.PER_VAK}"), s.c(f"scoreboard players set {wie} wt.stralen2 {ALLE >> waren.PER_VAK}")
     zet_geld(s, "Anna", 1000)
     # via de knop op het plein
     s.c(f"tp Anna {D.KNOP_DUEL[0] + 4.5} 64 {D.KNOP_DUEL[1] + .5}"), time.sleep(.5)
@@ -338,6 +352,8 @@ def bijwerken(werk, jar, java, poort, oud):
         s.c(f"scoreboard players set #t2.f1.m{i} wt.lvl {i + 1}")
     s.c("scoreboard players set Anna wt.ster 7"), s.c("scoreboard players set Anna wt.glim 4"), s.c("scoreboard players set Anna wt.hoeden 5"), s.c("scoreboard players set Anna wt.hoed 3")
     time.sleep(.5)
+    s.c("scoreboard players set Anna wt.stralen 67")                       # alleen in versies die al stralen hadden
+    gekocht = 67 if s.score("Anna", "stralen") == 67 else 3
     vast = ("ster", "glim", "hoeden", "hoed", "stok", "stokken", "bezems", "toren")
     voor, geld = [s.score("Anna", q) for q in vast], munten(s, "Anna")
     a.weg()
@@ -357,7 +373,8 @@ def bijwerken(werk, jar, java, poort, oud):
         time.sleep(1)
         eis("geld, sterren, hoeden, stok en toren zijn er nog", munten(s, "Anna") >= geld and [s.score("Anna", q) for q in vast] == voor, (munten(s, "Anna"), [s.score("Anna", q) for q in vast], voor))
         eis("de niveaus ook", [s.score(f"#t2.f1.m{i}", "lvl") for i in range(3)] == [1, 2, 3])
-        eis("wie al een stok had krijgt de lichtstraal en twee kleuren erbij", s.score("Anna", "spreuken") & waren.LICHT and s.score("Anna", "stralen") == 3)
+        eis("wie al een stok had krijgt de lichtstraal en twee kleuren erbij, en gekochte stralen blijven", s.score("Anna", "spreuken") & waren.LICHT and bits(s, "Anna") == gekocht, bits(s, "Anna"))
+        eis("het oude rek met gloeiende stokjes is weg uit de winkel", wacht(lambda: stand(s, "steeg_klaar") == 1, 20) and "passed" not in s.c("execute if entity @e[type=block_display,tag=wt.steeg,nbt={Glowing:1b}]").lower() and tel(s, "wt.rek") == 0 and tel(s, "wt.steeg") > 50)
         a.typ(f"trigger wt.menu set {du.NR_MEE}"), time.sleep(.6)
         eis("en kan meteen naar het Toverduel", s.score("Anna", "baan") == 6)
         a.weg()

@@ -160,6 +160,7 @@ def glimvangst(s):
     eis("de Glimmer volgt zijn baan", all(min(math.dist(q, w) for w in punten) < .1 for q in rij) and len(set(rij)) == 10)
     weg = lambda naam, x: s.c(f"execute as {naam} on vehicle run tp @s {x} 125 0.5")
     wacht(lambda: s.score("Anna", "klok") > 0, 5)
+    eis("onder in beeld wijst een pijltje naar de Glimmer", wacht(lambda: a.zag("wt.pijl.", sinds) and b.zag("wt.pijl.", sinds), 2))
     weg("Anna", -20), weg("Bram", 20)
     zet_geld(s, "Anna", 0), zet_geld(s, "Bram", 0)
     def vang(naam):

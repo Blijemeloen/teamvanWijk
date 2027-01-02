@@ -14,7 +14,7 @@ from duel import knop
 from eco import S
 from pak import TMP, j, num
 from spreuken import teller
-from stralen import groei
+from fx import groei
 from straalvormen import stof, teken_nbt, vorm, vuur as _vuur
 
 I = S["drakenei"]

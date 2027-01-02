@@ -75,7 +75,7 @@ def dier(s):
     fout = []
     for i, d in enumerate(dieren.DIEREN, 1):
         a.typ(f"trigger wt.menu set {100 + i}")
-        if not wacht(lambda: s.score("Anna", "dier") == i and s.score("Anna", "dbonus") == d["bonus"] and tel(s, "wt.dw1") == 1 and tel(s, "wt.d1") == len(dieren.dierontwerp.NAMEN[d["naam"]]()) + 1, 4):
+        if not wacht(lambda: s.score("Anna", "dier") == i and s.score("Anna", "dbonus") == d["bonus"] and tel(s, "wt.dw1") == 1 and tel(s, "wt.d1") == (len(dieren.feniksmodel.DELEN) if i == dieren.FENIKS else len(dieren.dierontwerp.NAMEN[d["naam"]]())) + 1, 4):
             fout.append((d["naam"], s.score("Anna", "dier"), tel(s, "wt.dw1"), tel(s, "wt.d1")))
     eis("alle 30 kunnen mee, steeds precies een", not fout, fout)
     dicht = lambda: "passed" in s.c("execute at Anna if entity @e[tag=wt.dw1,distance=..3]")
@@ -206,9 +206,31 @@ def vlieg(s, b, baan, vooruit, uit):
     uit[b.naam] = s.score(b.naam, f"b{baan}")
 
 
+def pijl(s, a):
+    """Het pijltje onder in beeld: kijk ergens heen en lees welke kant hij op wijst."""
+    knop_op(s, a, 3)
+    wacht(lambda: (s.score("Anna", "klok") or -1) > 0, 6)
+    fout = []
+    for dy, dp, doel in ((0, 0, "raak"), (60, 0, "8"), (-60, 0, "0"), (0, 40, "4"), (-45, 45, "2"), (45, 45, "6"), (170, 0, "8"), (-170, 0, "0")):
+        sx, sy, sz = (float(v) for v in re.findall(r"(-?[\d.]+)d", s.c("data get entity Anna Pos")))
+        x, y, z = (v + .5 for v in bo.route(3)[(s.score("Anna", "punt") or 1) - 1])
+        yaw, pitch = math.degrees(math.atan2(-(x - sx), z - sz)), -math.degrees(math.atan2(y - sy - 1.62, math.hypot(x - sx, z - sz)))
+        for k in range(12):                  # blijven kijken, net als een echte muis
+            a.kijk((yaw + dy + 180) % 360 - 180, max(-89, min(89, pitch + dp)))
+            if k == 6:
+                sinds = time.time()
+            time.sleep(.05)
+        if not a.zag(f"wt.pijl.{doel}", sinds):
+            fout.append((dy, dp, doel))
+    eis("het pijltje wijst steeds de goede kant op, en wordt een rondje als je goed mikt", not fout, fout)
+    s.c("execute as Anna run function wt:baan/weg")
+    time.sleep(.5)
+
+
 def bezem(s):
     print("Bezemracen")
     a, g = kies(s, "Anna", 1), Bot("Gast", s.poort)
+    pijl(s, a)
     for baan in (3, 4):
         uit = {}
         for wie in (a, g):                   # twee tegelijk: samen racen kan

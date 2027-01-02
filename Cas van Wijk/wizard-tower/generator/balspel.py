@@ -7,6 +7,7 @@ import math
 
 import baanontwerp as B
 import plein
+import wijzer
 from ascensie import O, vuurwerk
 from banen import AFTELLEN, doos, sb
 from eco import S
@@ -84,10 +85,13 @@ def speler(p):
     sc = lambda naam, kleur, doel=TMP: {"score": {"name": naam, "objective": doel}, "color": kleur}
     p.zet(f"baan/tik{BAAN}", [f"scoreboard players set #k {TMP} 0", f"execute on vehicle if entity @s[tag=wt.bezem] run scoreboard players set #k {TMP} 1", f"execute if score #k {TMP} matches 0 if score @s wt.klok matches -{AFTELLEN - 8}.. run return run function wt:glim/uit",
                                "execute if score @s wt.klok matches ..-1 run return run function wt:baan/aftellen", f"execute unless entity @s[{doos(-g, B.G, -g, 2 * g, 82, 2 * g)}] run return run function wt:glim/uit",
-                               "execute if score #fase4 wt.sys matches 2 if entity @e[type=item_display,tag=wt.glimmer,tag=!wt.glimweg] run function wt:glim/wijs", "execute if score #fase4 wt.sys matches 1 run function wt:glim/toon"])
-    p.zet("glim/wijs", ["execute anchored eyes positioned ^ ^ ^ facing entity @e[type=item_display,tag=wt.glimmer,limit=1] feet run particle dust{color:[1.,.85,.3],scale:.7} ^ ^-.5 ^3.5 .03 .03 .03 0 3 force @s",
-                        "execute anchored eyes positioned ^ ^ ^ facing entity @e[type=item_display,tag=wt.glimmer,limit=1] feet run particle dust{color:[1.,.95,.6],scale:.5} ^ ^-.5 ^4.3 .02 .02 .02 0 2 force @s"])
-    p.zet("glim/toon", [f"scoreboard players set #n {TMP} 20", f"{O} #a {TMP} = #glim_tijd wt.sys", f"{O} #a {TMP} /= #n {TMP}", "title @s actionbar " + j([{"text": GL["naam"] + "  ", "color": "light_purple"}, {"text": "★ ", "color": "gold"}, sc("@s", "yellow", "wt.punt"), {"text": "    ", "color": "white"}, sc("#a", "aqua"), {"text": " s", "color": "aqua"}])])
+                               "function wt:wijs/fase", f"execute if score #fase2 {TMP} matches 1 run function wt:glim/toon"])
+    # een pijltje onder in beeld wijst naar de Glimmer; is hij even weg, dan staat er niets
+    glimmer_ = "@e[type=item_display,tag=wt.glimmer,limit=1]"
+    p.zet("glim/wijs", wijzer.naar("", glimmer_))
+    balk = lambda midden: "title @s actionbar " + j([{"text": "★ ", "color": "gold"}, sc("@s", "yellow", "wt.punt"), {"text": "     "}, midden, {"text": "     "}, sc("#a", "aqua"), {"text": " s", "color": "aqua"}])
+    er = "@e[type=item_display,tag=wt.glimmer,tag=!wt.glimweg]"
+    p.zet("glim/toon", [f"scoreboard players set #n {TMP} 20", f"{O} #a {TMP} = #glim_tijd wt.sys", f"{O} #a {TMP} /= #n {TMP}", f"execute if entity {er} run function wt:glim/wijs", f"execute if entity {er} run return run " + balk(wijzer.PIJL), balk({"text": "…", "color": "gray"})])
     p.zet("glim/uit", ["function wt:baan/gestopt", "function wt:glim/thuis"])
     p.zet("glim/thuis", [f"tp @s 0.5 {plein.GROND + 1} 19.5 180 0"])
 

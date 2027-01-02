@@ -4,6 +4,7 @@ import random
 
 import baanontwerp as B
 import plein
+import steegontwerp as D
 from bouwen import Tekening
 from eco import ETAGES, S
 from leegte import boompje, rots
@@ -102,8 +103,19 @@ def shots():
         a = (a[0], a[1] + 1.9, a[2])
         rij.append((*a, *kijk(a, plek_(2))))
     uit.append(("overworld", 8, rij, "race"))
+    uit += rondleiding(naar)
     eind = (SPAWN[0], SPAWN[1] + OOG, SPAWN[2])
-    uit.append(("overworld", 0, naar([(20, 88, 20), (13, 77, 24), (4, 69, 23), eind], 22, [(.5, 72, .5), (.5, 70, .5), (.5, eind[1], .5)]), "kies"))
+    uit.append(("overworld", 8, naar([(20, 88, 20), (13, 77, 24), (4, 69, 23), eind], 22, [(.5, 72, .5), (.5, 70, .5), (.5, eind[1], .5)]), "kies"))
+    return uit
+
+
+def rondleiding(naar):
+    """Door de poort de Toversteeg in, bij elke winkel even naar binnen en tot slot de sterrentoren."""
+    uit = [("overworld", 8, naar([(.5, G + 15, -15), (.5, G + 11, -30), (.5, G + 5.4, -47), (.5, G + 3.6, -56), (.5, G + 3.2, -64)], 22, [(.5, G + 5, -45), (.5, G + 4, -62), (.5, G + 4, -74), (.5, G + 6, -90)]), "steeg")]
+    for w in S["steeg"]["winkels"]:          # door de deur naar binnen, met de blik op de winkelier en de toonbank
+        q = lambda x, y, z: (lambda a: (a[0], G + y, a[1]))(D.waar(w["id"], x, z))
+        uit.append(("overworld", 0, naar([q(1.5, 2.55, 1.5), q(1.5, 2.55, 0), q(.9, 2.65, -1.2), q(0, 2.8, -1.7)], 10, [q(.6, 2.5, -6), q(0, 2.5, -6), q(-.2, 2.6, -7)]), "winkel:" + w["id"]))
+    uit.append(("overworld", 0, naar([(.5, G + 2.6, -71), (.5, G + 2.4, -76), (2.2, G + 3, -80.5)], 12, [(.5, G + 4, -87), (.5, G + 7.5, -87), (.5, G + 9, -87)]), "ster"))
     return uit
 
 
@@ -174,15 +186,19 @@ def binnen():
 def controle():
     """Niets vliegt door een toren, boom of baan, en de camera blijft binnen het geladen stuk."""
     vol = {q: b for q, (_, b) in B.controle().items() if b != "air"}
-    bomen, rotsen = plein.boomblokken(), {q: b for q, b in eiland().items() if max(abs(q[0] - TX), abs(q[2] - TZ)) > 10} | binnen()
+    bomen, rotsen = D.kap()[1], {q: b for q, b in eiland().items() if max(abs(q[0] - TX), abs(q[2] - TZ)) > 10} | binnen()
     toren = lambda x, z, ruim: any(abs(x - a) <= 12 + ruim and abs(z - c) <= 12 + ruim for a, c, _ in plein.TORENS[:8])
+
+    steeg = {q for q, b in D.steeg().b.items() if b != "air" and not any(v in str(b) for v in ("carpet", "light[", "pressure_plate", "candle"))}
 
     def vrij(wereld, q, ruim, wat):
         x, y, z = q[:3]
         blok = lambda dx, dy, dz: (math.floor(x + dx), math.floor(y + dy), math.floor(z + dz))
         rondom = [blok(dx, dy, dz) for dx in (-ruim, 0, ruim) for dy in (-ruim, 0, ruim) for dz in (-ruim, 0, ruim)]
         if wereld == "overworld":
-            assert max(abs(x), abs(z)) < 63, (wat, q)
+            assert max(abs(x), abs(z)) < (98 if wat[0] == "camera" else 63), (wat, q)           # de camera neemt zijn kijker mee, dus daar is het land geladen
+            raak = [v for v in rondom if v in steeg]
+            assert not raak, ("door de steeg", wat, q, raak[:3])
             assert not toren(x - .5, z - .5, ruim), ("door een toren", wat, q)
             assert not any(v in vol or v in bomen for v in rondom), ("door een baan of boom", wat, q)
             assert not (math.hypot(x, z) < 12 and abs(z) < 4 and y < 88), ("door de poort", wat, q)
