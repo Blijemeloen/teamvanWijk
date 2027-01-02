@@ -213,10 +213,10 @@ def pijl(s, a):
     wacht(lambda: (s.score("Anna", "klok") or -1) > 0, 6)
     fout = []
     for dy, dp, doel in ((0, 0, "raak"), (60, 0, "8"), (-60, 0, "0"), (0, 40, "4"), (-45, 45, "2"), (45, 45, "6"), (170, 0, "8"), (-170, 0, "0")):
-        sx, sy, sz = (float(v) for v in re.findall(r"(-?[\d.]+)d", s.c("data get entity Anna Pos")))
-        x, y, z = (v + .5 for v in bo.route(3)[(s.score("Anna", "punt") or 1) - 1])
-        yaw, pitch = math.degrees(math.atan2(-(x - sx), z - sz)), -math.degrees(math.atan2(y - sy - 1.62, math.hypot(x - sx, z - sz)))
-        for k in range(12):                  # blijven kijken, net als een echte muis
+        for k in range(12):                  # blijven kijken, net als een echte muis; de bezem zweeft intussen door, dus steeds opnieuw meten
+            sx, sy, sz = (float(v) for v in re.findall(r"(-?[\d.]+)d", s.c("data get entity Anna Pos")))
+            x, y, z = (v + .5 for v in bo.route(3)[(s.score("Anna", "punt") or 1) - 1])
+            yaw, pitch = math.degrees(math.atan2(-(x - sx), z - sz)), -math.degrees(math.atan2(y - sy - 1.62, math.hypot(x - sx, z - sz)))
             a.kijk((yaw + dy + 180) % 360 - 180, max(-89, min(89, pitch + dp)))
             if k == 6:
                 sinds = time.time()

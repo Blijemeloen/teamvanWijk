@@ -80,10 +80,10 @@ def stralen(s):
     fout = []
     for i, d in enumerate(S["stralen"], 1):
         had = bits(s, "Anna")
-        zet_geld(s, "Anna", 10 ** 13), time.sleep(.1)
+        zet_geld(s, "Anna", 10 ** 16), time.sleep(.1)
         a.typ(f"trigger wt.menu set {MENU['straal'] + i}")
         wacht(lambda: s.score("Anna", "straal") == i, 1)
-        if bits(s, "Anna") != had | 1 << (i - 1) or s.score("Anna", "straal") != i or munten(s, "Anna") != 10 ** 13 - (0 if had >> (i - 1) & 1 else d["prijs"]):
+        if bits(s, "Anna") != had | 1 << (i - 1) or s.score("Anna", "straal") != i or munten(s, "Anna") != 10 ** 16 - (0 if had >> (i - 1) & 1 else d["prijs"]):
             fout.append((d["naam"], munten(s, "Anna")))
     eis("elke straal kost precies wat erop staat en zit dan meteen in je stok", not fout, fout)
     prijzen = [S["stralen"][i - 1]["prijs"] for _, l in waren.BLADEN for i in l]
@@ -356,6 +356,7 @@ def bijwerken(werk, jar, java, poort, oud):
     gekocht = 67 if s.score("Anna", "stralen") == 67 else 3
     BEL = next(q for q in S["prestaties"] if q.get("beloning") == S["versieringen"][0]["id"])
     s.c(f"advancement grant Anna only wt:p/{BEL['id']}"), [s.c(f"scoreboard players set Anna wt.{k} {w}") for k, w in (("vlag", 1), ("licht", 7), ("deel", 11))]
+    s.c("execute as Anna run function wt:speler/versier")
     vast = ("ster", "glim", "hoeden", "hoed", "stok", "stokken", "bezems", "toren", "vlag", "licht", "deel")
     voor, geld = [s.score("Anna", q) for q in vast], munten(s, "Anna")
     a.weg()
