@@ -146,7 +146,8 @@ def binnen(t, naam, s, r):
             for y in (1, 2, 3):
                 t.zet(-3, y, z, ["bookshelf"] * 3 + ["chiseled_bookshelf[facing=east,slot_1_occupied=true,slot_3_occupied=true,slot_5_occupied=true]"])
         t.zet(-2, 2, -5, "blue_candle[candles=3,lit=true]"), t.zet(2, 2, -5, "lectern[facing=south,has_book=true]")
-    elif naam == "stok":                     # smalle doosjes tot het plafond
+    elif naam == "stok":                     # smalle doosjes tot het plafond, en links een knop voor de stralen
+        t.zet(-1, 0, -3, "gold_block"), t.zet(-1, 1, -3, "light_weighted_pressure_plate")
         for x in range(-3, 4):
             for y in (1, 2, 3, 4):
                 achter(x, y, ["chiseled_bookshelf[facing=south]", "stripped_spruce_wood[axis=x]", "stripped_dark_oak_wood[axis=x]", "stripped_mangrove_wood[axis=x]", "stripped_warped_hyphae[axis=x]"])

@@ -185,8 +185,8 @@ class Bot:
     def kijk(self, yaw, pitch):
         self.stuur(32, struct.pack(">ff", yaw, pitch) + b"\0")
 
-    def toetsen(self, vooruit=False, achteruit=False, sluip=False):
-        self.stuur(43, bytes([vooruit + 2 * achteruit + 32 * sluip]))
+    def toetsen(self, vooruit=False, achteruit=False, sluip=False, links=False, rechts=False, spring=False):
+        self.stuur(43, bytes([vooruit + 2 * achteruit + 4 * links + 8 * rechts + 16 * spring + 32 * sluip]))
 
     def tover(self, yaw=None, pitch=0.0):
         """Rechtermuisknop met wat er in de hand zit, kijkend naar (yaw, pitch)."""

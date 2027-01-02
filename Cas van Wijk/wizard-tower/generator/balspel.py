@@ -119,7 +119,7 @@ def glimmer(p):
 def einde(p):
     p.zet("glim/weg", ["scoreboard players set #glim wt.sys 0", "kill @e[tag=wt.glimdeel]"])
     voor, na = GL["winnaar"].split("{naam}")
-    p.zet("glim/einde", ["function wt:glim/weg", f"scoreboard players set #a {TMP} 0", f"execute as {MEE} if score @s wt.punt > #a {TMP} run {O} #a {TMP} = @s wt.punt",
+    p.zet("glim/einde", ["function wt:glim/weg", f"scoreboard players set #a {TMP} 0", f"execute as {MEE} run {O} #a {TMP} > @s wt.punt",
                          f"execute as {MEE} if score #a {TMP} matches 1.. if score @s wt.punt = #a {TMP} run function wt:glim/wint", f"execute if score #a {TMP} matches 0 run tellraw {MEE} " + j({"text": GL["niemand"], "color": "yellow"}),
                          f"execute as {MEE} run function wt:glim/klaar"])
     p.zet("glim/wint", ["tellraw @a " + j([{"text": voor, "color": "gold"}, {"selector": "@s"}, {"text": na, "color": "gold"}, {"score": {"name": "@s", "objective": "wt.punt"}, "color": "yellow"}, {"text": "!", "color": "gold"}])]

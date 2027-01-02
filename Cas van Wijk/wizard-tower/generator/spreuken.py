@@ -24,6 +24,7 @@ KLEUREN = ["[1.,.2,.2]", "[1.,.55,.1]", "[1.,.95,.2]", "[.3,.95,.35]", "[.2,.7,1
 def maak(p):
     p.zet("spreuk/klik", ["scoreboard players set @s wt.klik 0", "execute unless score @s wt.stok matches 1.. run return 0", "execute if entity @s[gamemode=spectator] run return 0",
                           "execute unless items entity @s weapon.mainhand *[custom_data~{wt:1b}] unless items entity @s weapon.offhand *[custom_data~{wt:1b}] run return 0", "function wt:waar/begin",
+                          "execute if score @s wt.baan matches 6 run return run function wt:duel/klik", "execute if score @s wt.baan matches 7..8 run return 0",
                           f"execute {TOETS('sneak')} run return run function wt:spreuk/volgende", "execute if score @s wt.wacht > #tik wt.sys run return 0", "execute if score @s wt.spreuk matches 0 run scoreboard players set @s wt.spreuk 1",
                           "swing @s mainhand", f"scoreboard players operation @s wt.wacht = #tik wt.sys", "function wt:spreuk/doe"])
     p.zet("spreuk/doe", [f"execute if score @s wt.spreuk matches {i} run return run function wt:spreuk/{d['id']}" for i, d in enumerate(LIJST, 1)])
@@ -74,6 +75,7 @@ def effecten(p):
                       klank("entity.puffer_fish.blow_up", 1, toon_), "particle poof ~ ~.8 ~ .4 .6 .4 .05 30 normal"])
     p.zet("spreuk/gewoon", ["scoreboard players set @s wt.maat 0", "attribute @s minecraft:scale base reset", "attribute @s minecraft:step_height base reset", "effect clear @s resistance", "execute at @s run playsound entity.puffer_fish.blow_out player @a[distance=..16] ~ ~ ~ 1 1", "execute at @s run particle poof ~ ~.8 ~ .3 .5 .3 .03 15 normal"])
     zet(p, "spoor", ["execute if score @s wt.spoor matches 1.. run return run scoreboard players set @s wt.spoor 0", *teller("spoor", DUUR["spoor"]), klank("block.amethyst_block.resonate", 1, 1.6)])
+    zet(p, "straal", ["function wt:straal/schiet"])
     zet(p, "bloei", [klank("item.bone_meal.use", 1, 1), klank("block.flowering_azalea.place", 1, 1), "execute rotated ~ 0 run function wt:spreuk/bloemen", "particle happy_villager ~ ~.3 ~ 1.6 .2 1.6 0 30 normal"])
     zet(p, "dier", ["execute unless score @s wt.sdier matches 1.. run function wt:spreuk/dier_kies", "execute rotated ~ 0 positioned ^3 ^.1 ^ run function wt:spreuk/dier_maak", klank("block.beacon.activate", .6, 1.8), klank("entity.allay.item_given", 1, 1.2), klank("block.amethyst_block.resonate", 1, 1.2)])
 

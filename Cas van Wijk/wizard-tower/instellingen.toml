@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 
 [algemeen]
-versie = 7                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
+versie = 8                    # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
 startmunten = 15              # zo komt de eerste aankoop binnen een minuut
 upgrade_procent = 25          # elk niveau telt zoveel % van de basiswaarde erbij
 regenboog_kans = 2            # procent kans op een regenboogproduct bij de laatste machine
@@ -881,6 +881,31 @@ id = "glim50"
 naam = "Kampioen Glimvangst"
 uitleg = "Vang de Glimmer 50 keer"
 icoon = "golden_apple"
+[[prestaties]]
+id = "duel1"
+naam = "Duellist"
+uitleg = "Tover iemand om in een kikker bij het Toverduel"
+icoon = "blaze_rod"
+[[prestaties]]
+id = "duel50"
+naam = "Duelmeester"
+uitleg = "Tover 50 keer iemand om in een kikker"
+icoon = "totem_of_undying"
+[[prestaties]]
+id = "straal"
+naam = "Straalkunstenaar"
+uitleg = "Koop een legendarische straal"
+icoon = "beacon"
+[[prestaties]]
+id = "ei1"
+naam = "Eierdief"
+uitleg = "Pak het ei van Oude Smook"
+icoon = "egg"
+[[prestaties]]
+id = "ei25"
+naam = "Drakenfluisteraar"
+uitleg = "Pak 25 Drakeneieren"
+icoon = "dragon_egg"
 
 # ── De Toversteeg: het winkelstraatje achter de paarse en de blauwe toren ─
 # prijs 0 = gratis bij je eerste toverstok; prijs -1 = niet te koop, maar te vinden in een geheime kamer
@@ -1028,6 +1053,13 @@ prijs = -1
 wacht = 8
 duur = 10
 uitleg = "Een dier van sterrenlicht rent om je heen. Welk dier het is, hangt van jou af."
+[[spreuken]]
+id = "straal"
+naam = "Lichtstraal"
+prijs = 0
+wacht = 1
+duur = 0
+uitleg = "Schiet jouw eigen straal uit je stok. Nieuwe kleuren koop je in De Kromme Tak. In de arena van het Toverduel kun je er anderen mee raken; daarbuiten doet hij niemand iets."
 
 [[hoeden]]
 id = "leerling"
@@ -1215,6 +1247,16 @@ goed = 1
 
 # ── Glimvangst: samen op de bezem achter de gouden Glimmer aan ───────────
 # Meedoen is nooit verplicht: je doet alleen mee als je zelf op de knop klikt.
+[spellen]                     # de knop "Minigames" in het Toverboek
+knop = "Minigames"
+knop_uitleg = "Toverduel, Drakenei en Glimvangst"
+uitleg = "Meedoen mag altijd, hoeft nooit. Niemand kan iets van je afpakken."
+poort = "Speelpoort"
+poort_onder = "Stap op een gouden knop"
+stralen = "Stralen"
+stralen_uitleg = "Kies welke straal uit je stok komt. Ze raken allemaal even hard: duurder is mooier, niet sterker."
+stralen_groet = "Groen en rood zijn gratis. Maar heb je deze al eens in het echt gezien?"
+
 [glimvangst]
 naam = "Glimvangst"
 elke_minuten = 30            # zo vaak komt er een uitnodiging in de chat (0 = nooit)
@@ -1230,6 +1272,197 @@ gevangen = " ving de Glimmer!"
 winnaar = "✦ {naam} wint Glimvangst met "
 niemand = "✦ Glimvangst is voorbij. De Glimmer was deze keer te snel!"
 einde = "Glimvangst is voorbij."
+
+# ── Stralen uit de toverstok ────────────────────────────────
+# Alle stralen raken even hard: duurder is mooier, niet sterker. soort = een van de zeldzaamheden bij [familiars.soorten]
+[[stralen]]
+id = "smaragd"
+naam = "Smaragdstraal"
+soort = "gewoon"
+prijs = 0
+uitleg = "Felgroen. Deze krijg je er gratis bij."
+[[stralen]]
+id = "robijn"
+naam = "Robijnstraal"
+soort = "gewoon"
+prijs = 0
+uitleg = "Felrood. Deze krijg je er gratis bij."
+[[stralen]]
+id = "saffier"
+naam = "Saffierstraal"
+soort = "gewoon"
+prijs = 250_000
+uitleg = "Diepblauw, als de zee bij nacht."
+[[stralen]]
+id = "goud"
+naam = "Goudstraal"
+soort = "gewoon"
+prijs = 500_000
+uitleg = "Warm goud. Staat chic."
+[[stralen]]
+id = "amethist"
+naam = "Amethiststraal"
+soort = "gewoon"
+prijs = 1_000_000
+uitleg = "Paars, net als de kristallen op het plein."
+[[stralen]]
+id = "vuurslang"
+naam = "Vuurslang"
+soort = "bijzonder"
+prijs = 5_000_000
+uitleg = "Twee slangen van vuur draaien om elkaar heen."
+[[stralen]]
+id = "vorst"
+naam = "Vorststraal"
+soort = "bijzonder"
+prijs = 10_000_000
+uitleg = "Sneeuw en ijs. Wie geraakt wordt, staat even in een ijsblok."
+[[stralen]]
+id = "slijm"
+naam = "Slijmstraal"
+soort = "bijzonder"
+prijs = 20_000_000
+uitleg = "Een glibberige klodder. Wie geraakt wordt, stuitert weg."
+[[stralen]]
+id = "bliksem"
+naam = "Bliksemstraal"
+soort = "zeldzaam"
+prijs = 75_000_000
+uitleg = "Hij knettert alle kanten op, en bij een treffer slaat de bliksem in."
+[[stralen]]
+id = "bloesem"
+naam = "Bloesemstraal"
+soort = "zeldzaam"
+prijs = 150_000_000
+uitleg = "Een wervelwind van blaadjes. Waar hij raakt groeien bloemen."
+[[stralen]]
+id = "bubbel"
+naam = "Bubbelstraal"
+soort = "zeldzaam"
+prijs = 300_000_000
+uitleg = "Wie geraakt wordt, zweeft even in een grote zeepbel."
+[[stralen]]
+id = "regenboog"
+naam = "Regenboogstraal"
+soort = "episch"
+prijs = 1_000_000_000
+uitleg = "Zeven kleuren tegelijk, met vuurwerk bij een treffer."
+[[stralen]]
+id = "kip"
+naam = "Kippenstraal"
+soort = "episch"
+prijs = 2_500_000_000
+uitleg = "Wie geraakt wordt, krijgt een kip op zijn hoofd. Echt waar."
+[[stralen]]
+id = "krimp"
+naam = "Krimpstraal"
+soort = "episch"
+prijs = 7_500_000_000
+uitleg = "Wie geraakt wordt, is vier tellen zo klein als een kat."
+[[stralen]]
+id = "feniks"
+naam = "Feniks"
+soort = "legendarisch"
+prijs = 50_000_000_000
+uitleg = "Een vogel van vuur vliegt uit je stok en stijgt op bij een treffer."
+[[stralen]]
+id = "draak"
+naam = "Drakenvuur"
+soort = "legendarisch"
+prijs = 250_000_000_000
+uitleg = "Een gloeiende drakenkop met een staart van paars vuur."
+[[stralen]]
+id = "gat"
+naam = "Zwart gat"
+soort = "legendarisch"
+prijs = 1_000_000_000_000
+uitleg = "Zuigt al het licht op en ontploft dan als een ster."
+
+# ── Toverduel: met stralen tegen elkaar, alleen voor wie zelf meedoet ─
+[toverduel]
+naam = "Toverduel"
+harten = 5
+duur_seconden = 120
+wacht_seconden = 12           # aftellen zodra er twee duellisten zijn
+oefen_minuten = 10            # zo lang mag je in je eentje op de pop oefenen
+herlaad_seconden = 0.6        # tijd tussen twee stralen
+schild_seconden = 1.2
+schild_wacht_seconden = 6
+prijs_winnaar = 5             # zoveel vallende sterren is winnen waard
+bord = "Stralen tegen elkaar"
+knop = "Toverduel: doe mee"
+knop_uitleg = "Duelleer met stralen uit je toverstok. Niemand gaat dood en je verliest niets."
+kijk_knop = "Toverduel: kijken"
+kijk_knop_uitleg = "Kijk vanaf het balkon naar het duel"
+doe_mee = "[Doe mee]"
+kijk = "[Kijken]"
+gezocht = " zoekt een tegenstander voor een Toverduel! "
+erbij = " doet mee met het Toverduel!"
+geen_stok = "Voor een Toverduel heb je een toverstok nodig. De eerste krijg je gratis."
+naar_winkel = "[Naar de Toversteeg]"
+vol = "Er duelleren al acht tovenaars. Je mag op het balkon kijken!"
+geen_duel = "Er is nu geen Toverduel bezig."
+uitleg = "Rechtermuisknop = straal. Sluipen + rechtermuisknop = schild: dat kaatst een straal terug! Spring en duik weg achter de zuilen. Stoppen: Toverboek (G)."
+kijk_uitleg = "Je staat op het balkon. Stap links op de gouden knop om mee te doen, of rechts om terug te gaan naar het plein."
+publiek = "Links: meedoen  ·  rechts: terug naar het plein"
+wachten = "Oefen op de pop... wachten op een tegenstander"
+zo_begint = "Een tegenstander! Het duel begint zo."
+begint_over = "Het Toverduel begint over"
+start = "Toveren maar!"
+koploper = "op kop:"
+pop = "Oefenpop"
+schild_klaar = "schild klaar"
+raak = "Raak!"
+gekaatst = "Teruggekaatst!"
+botsing = "✺ Twee stralen botsen! ✺"
+kikker = "Kwaak!"
+kikker_onder = "Je bent even een kikker"
+tovert = " tovert "
+in_kikker = " om in een kikker!"
+punt = "★ Een punt!"
+wint = "Winnaar!"
+winnaar = "✦ {naam} wint het Toverduel met "
+niemand = "Niemand heeft een punt. Gelijkspel!"
+voorbij = "Het duel is voorbij"
+nog_een = "Nog een keer?"
+
+# ── Drakenei: sluip langs de slapende draak ─────────────────
+[drakenei]
+naam = "Drakenei"
+bord = "Sluip langs de slapende draak"
+rondes = 3
+ronde_seconden = 120
+wacht_seconden = 10            # aftellen voor de eerste ronde, dan kunnen anderen nog aansluiten
+slaap_seconden = [2.5, 5.5]    # zo lang slaapt hij; elke ronde iets korter
+waarschuwing_seconden = 1.0    # zo lang beweegt hij voordat zijn ogen opengaan
+kijk_seconden = [2.0, 3.2]
+prijs_winnaar = 5              # met twee of meer spelers; elk ei is ook al een vallende ster waard
+knop = "Drakenei"
+knop_uitleg = "Pak het gouden ei van Oude Smook terwijl hij slaapt. Kan ook in je eentje!"
+doe_mee = "[Doe mee]"
+begonnen = " sluipt naar het Drakenei! "
+uitleg = "Oude Smook slaapt op zijn goud. Sluip naar het gouden ei! Gromt hij, sta dan meteen stil. Achter een rots ziet hij je niet. Pas op voor de botten: die kraken! Stoppen: gouden knop bij de start of Toverboek (G)."
+ronde = "ronde"
+begint_over = "De draak valt in slaap..."
+start = "Sluipen maar!"
+slaapt = "Zzz... hij slaapt"
+beweegt = "Hij beweegt!"
+kijkt = "Hij kijkt!"
+sluip = "Zzz... sluip naar het ei!"
+sta_stil = "Hij wordt wakker: STA STIL!"
+hij_kijkt = "HIJ ZIET JE! Niet bewegen!"
+verstopt = "Verstopt achter een rots: je mag bewegen"
+te_vroeg = "Nog even achter de streep blijven!"
+krak = "KRAK! Een bot!"
+betrapt = "Betrapt!"
+betrapt_onder = "Oude Smook zag je bewegen"
+roet = "Je zit onder het roet. Opnieuw!"
+ei_gepakt = "Het ei!"
+heeft_ei = " heeft het Drakenei!"
+tijd_op = "Hij draait zich om: niemand heeft het ei"
+winnaar = "✦ {naam} wint Drakenei met "
+niemand = "✦ Oude Smook heeft al zijn eieren nog!"
+nog_een = "Nog een keer?"
 
 # ── Intro: de korte film als je voor het eerst op de server komt ─
 [intro]

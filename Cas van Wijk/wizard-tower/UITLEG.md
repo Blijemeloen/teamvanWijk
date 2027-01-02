@@ -6,7 +6,7 @@ Voor Minecraft Java **26.3**. De server draait op **Java 25**. Vrienden joinen m
 
 1. Zet de server uit en maak een kopie van de map `world`.
 2. Vervang alleen `world/datapacks/Wizard_Tower_datapack.zip` door de nieuwe. Upload **niet** de nieuwe wereld, want dan ben je alles kwijt.
-3. Start de server. Na ongeveer een halve minuut zijn de torens bijgewerkt en is de Toversteeg gebouwd. Niemand raakt iets kwijt: geld, machines en etages blijven bewaard.
+3. Start de server. Na ongeveer een halve minuut zijn de torens bijgewerkt en is alles wat nieuw is gebouwd. Niemand raakt iets kwijt: geld, machines en etages blijven bewaard.
 
 Doe dit echt met uit- en aanzetten. Met alleen `/reload` kent Minecraft de nieuwe menu's nog niet.
 
@@ -27,12 +27,22 @@ Je toren hoort bij jou, niet bij een kleur.
 - Zijn alle acht de torens bezet, dan mag je rondkijken tot er een vrijkomt. Alles wat je had blijft bewaard.
 - Zolang je op de server bent draaien al je banden door en verdien je, waar je ook loopt. Ben je van de server af, dan verdien je niets.
 
-## Nieuw: de Toversteeg
+## Nieuw: stralen, Toverduel en Drakenei
+
+Aan de linkerkant van het plein staat de Speelpoort met twee gouden knoppen. Je kunt er ook heen via het Toverboek (`G`) → Minigames. Meedoen mag altijd en hoeft nooit. Niemand gaat dood en niemand verliest geld of spullen.
+
+- **Stralen:** met de spreuk Lichtstraal schiet je een straal uit je toverstok. Groen en rood zijn gratis. Nog vijftien andere koop je in De Kromme Tak, van gewoon tot legendarisch. Een duurdere straal is mooier en gekker, maar raakt niet harder. Buiten het duel merkt een ander er niets van.
+- **Toverduel:** voor twee tot acht spelers, twee minuten lang. Rechtermuisknop = straal. Sluipen + rechtermuisknop = schild, en dat kaatst een straal terug. Iedereen heeft vijf harten. Zijn ze op, dan ben je drie tellen een kikker en krijgt de ander een punt. In je eentje kun je oefenen op een pop. Wie niet meedoet, kan kijken vanaf het balkon.
+- **Drakenei:** sluip langs de slapende draak Oude Smook en pak het gouden ei. Gromt hij, sta dan stil of verstop je achter een rots. Ziet hij je bewegen, dan spuwt hij vuur en begin je opnieuw. Botten op de grond kraken en maken hem wakker. Drie rondes; het kan alleen of met meer.
+
+Wie wint en een toren heeft, krijgt munten. Prijzen, tijden en teksten staan in `instellingen.toml` onder `[[stralen]]`, `[toverduel]` en `[drakenei]`.
+
+## De Toversteeg
 
 Een winkelstraat tussen de paarse en de blauwe toren door. Je kunt er ook heen via het Toverboek (`G`) → Naar de Toversteeg. In elke winkel stap je op de gouden knop voor de toonbank.
 
 - **Toverstok:** de eerste is gratis en kiest jou. Er zijn er zes en ze kunnen allemaal hetzelfde. Rechtermuisknop = toveren, sluipen + rechtermuisknop = volgende spreuk.
-- **Spreuken:** twee krijg je bij je eerste stok, zeven koop je in de boekwinkel en twee moet je vinden. Ze zijn alleen voor de lol: niets doet pijn, maakt iets kapot of levert geld op.
+- **Spreuken:** drie krijg je bij je eerste stok, zeven koop je in de boekwinkel en twee moet je vinden. Ze zijn alleen voor de lol: niets doet pijn, maakt iets kapot of levert geld op.
 - **Hoeden, gewaden, bezems en snoep:** alles wat je koopt houd je, ook na een Ascensie. Alle bezems vliegen even snel.
 - **Geheime kamers:** er zijn er vier, met vier zegels. Hints staan in je Toverboek, bij de knop Geheimen. Ga met je muis op een zegel staan. Elke server heeft een eigen geheime code.
 - **Glimvangst:** een balspel op bezems boven het plein, en helemaal vrijwillig. Elk half uur komt er een uitnodiging in de chat; wie niets doet, merkt er verder niets van. Zelf starten kan via het Toverboek.

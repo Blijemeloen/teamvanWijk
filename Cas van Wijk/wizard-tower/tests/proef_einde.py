@@ -348,7 +348,7 @@ def proef_log(s, alles=True):
     """Alleen herladen na een update kan nieuwe menu's niet inlezen; daar telt dus het log vanaf de herstart."""
     log = (s.map / "uit.log").read_text("utf-8", "replace") if alles else s.log()
     # een chatbericht voor een proefspeler die zelf net de verbinding verbrak: van Minecraft, niet van het pack
-    log = re.sub(r"io\.netty\.channel\.StacklessClosedChannelException\n(\s+at .*\n)*Caused by: .*NativeIoException: .*Broken pipe", "", log)
+    log = re.sub(r"io\.netty\.channel\.StacklessClosedChannelException\n(\s+at .*\n)*Caused by: .*NativeIoException: .*Broken pipe|io\.netty\.channel\.unix\.Errors\$NativeIoException: .*Broken pipe\n", "", log)
     slecht = [r for r in log.splitlines() if re.search(r"Failed to load|Serialization|Couldn't|ERROR|Exception", r) and not re.search("uthlib|ertificat|ervices|ssl", r)]
     eis("geen fouten in het serverlog", not slecht, slecht[:3])
 

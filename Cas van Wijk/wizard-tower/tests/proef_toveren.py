@@ -20,6 +20,7 @@ S = eco.S
 G = D.G
 NR = {soort: {d.get("id", i): i for i, d in enumerate(l, 1)} for soort, (l, *_) in waren.SOORTEN.items()}
 MENU = {soort: nr for soort, (_, nr, *_) in waren.SOORTEN.items()}
+GRATIS = sum(2 ** i for i, d in enumerate(S["spreuken"]) if d["prijs"] == 0)      # deze spreuken krijg je bij je eerste stok
 bij = lambda s, naam, x, y, z, yaw=0, pitch=0: (s.c(f"tp {naam} {x} {y} {z} {yaw} {pitch}"), time.sleep(.5))
 item = lambda s, naam, plek, wat: "passed" in s.c(f"execute if items entity {naam} {plek} *[custom_data~{{{wat}}}]").lower()
 aantal = lambda s, naam, wat: int((re.search(r"(\d+)", s.c(f"clear {naam} *[custom_data~{{{wat}}}] 0")) or [0, 0])[1])
@@ -71,20 +72,20 @@ def winkels(s):
     koop(s, a, "spreuk", "sleutel")
     eis("zonder toverstok kun je geen spreuk leren", not s.score("Anna", "spreuken"))
     sinds, menu = winkel(s, a, "stok")
-    eis("de eerste toverstok is gratis en kiest jou", 1 <= (s.score("Anna", "stok") or 0) <= 6 and s.score("Anna", "stokken") == 2 ** (s.score("Anna", "stok") - 1) and a.zag(S["teksten"]["eerste_stok_titel"], sinds) and s.score("Anna", "spreuken") == 3)
+    eis("de eerste toverstok is gratis en kiest jou", 1 <= (s.score("Anna", "stok") or 0) <= 6 and s.score("Anna", "stokken") == 2 ** (s.score("Anna", "stok") - 1) and a.zag(S["teksten"]["eerste_stok_titel"], sinds) and s.score("Anna", "spreuken") == GRATIS and s.score("Anna", "stralen") == 3)
     eis("hij ligt in je hand", item(s, "Anna", "hotbar.0", f"wt_stok:{s.score('Anna', 'stok')}"))
     eis("prestatie Stokdrager", wacht(lambda: heeft(s, "Anna", "stok"), 4))
     # kopen: precies de goede prijs, en niet zonder geld
     zet_geld(s, "Anna", 4_999)
     koop(s, a, "spreuk", "sleutel")
-    eis("met te weinig geld koop je niets", s.score("Anna", "spreuken") == 3 and munten(s, "Anna") == 4_999)
+    eis("met te weinig geld koop je niets", s.score("Anna", "spreuken") == GRATIS and munten(s, "Anna") == 4_999)
     zet_geld(s, "Anna", 5_000)
     koop(s, a, "spreuk", "sleutel")
-    eis("precies genoeg geld is genoeg", s.score("Anna", "spreuken") == 7 and munten(s, "Anna") == 0)
+    eis("precies genoeg geld is genoeg", s.score("Anna", "spreuken") == GRATIS | 4 and munten(s, "Anna") == 0)
     koop(s, a, "spreuk", "sleutel")
-    eis("iets wat je al hebt kost niets meer", s.score("Anna", "spreuken") == 7 and munten(s, "Anna") == 0)
+    eis("iets wat je al hebt kost niets meer", s.score("Anna", "spreuken") == GRATIS | 4 and munten(s, "Anna") == 0)
     fout, teveel = [], 10 ** 16
-    for soort in ("spreuk", "stok", "hoed", "gewaad", "bezem"):
+    for soort in ("spreuk", "stok", "hoed", "gewaad", "bezem"):             # stralen: zie proef_spellen.py
         lijst, _, bits, keuze, _ = waren.SOORTEN[soort]
         for i, d in enumerate(lijst, 1):
             had = s.score("Anna", bits) or 0
@@ -133,10 +134,10 @@ def winkels(s):
     eis("ook geen snoep", munten(s, "Anna") == teveel)
     # menu's in het Toverboek
     fout = []
-    for nr, woord in ((7, "Spreuken"), (8, S["teksten"]["kleedkamer"]), (9, "Hoeden"), (10, "Gewaden"), (11, "Bezems"), (12, "Toverstokken"), (15, S["geheim"]["uitleg"]), (1, S["glimvangst"]["knop"])):
+    for nr, woord in ((7, "Spreuken"), (8, S["teksten"]["kleedkamer"]), (9, "Hoeden"), (10, "Gewaden"), (11, "Bezems"), (12, "Toverstokken"), (15, S["geheim"]["uitleg"]), (1, S["spellen"]["knop"]), (17, S["toverduel"]["knop"]), (20, S["spellen"]["stralen"])):
         sinds, menus = time.time(), a.menus
         a.typ(f"trigger wt.menu set {nr}")
-        if not wacht(lambda: a.menus > menus, 2) or nr not in (8, 1) and not a.zag(woord, sinds):
+        if not wacht(lambda: a.menus > menus, 2) or nr not in (8, 1, 17) and not a.zag(woord, sinds):
             fout.append((nr, woord))
     eis("alle nieuwe menu's in het Toverboek openen", not fout, fout)
     # opnieuw inloggen: alles blijft
@@ -177,15 +178,15 @@ def spreuken(s):
     eis("zonder stok gebeurt er niets", not s.score("Anna", "wacht"))
     stokkeuze(s)
     s.c("scoreboard players set Anna wt.spreuken 7")
-    # kiezen met sluipen + rechtermuisknop: 1 -> 2 -> 3 -> 1
+    # kiezen met sluipen + rechtermuisknop: 1 -> 2 -> 3 -> de lichtstraal -> 1
     s.c("scoreboard players set Anna wt.spreuk 1")
     a.toetsen(sluip=True), time.sleep(.2)
     rij = []
-    for _ in range(3):
+    for _ in range(4):
         a.tover(180.0, 0.0), time.sleep(.3)
         rij.append(s.score("Anna", "spreuk"))
     a.toetsen(), time.sleep(.2)
-    eis("sluipen + klik loopt door de spreuken die je kent", rij == [2, 3, 1], rij)
+    eis("sluipen + klik loopt door de spreuken die je kent", rij == [2, 3, NR["spreuk"]["straal"], 1], rij)
     s.c(f"scoreboard players set Anna wt.spreuken {2 ** len(S['spreuken']) - 1}")
     tover(s, a, "lamp", 180.0, 0.0)
     eis("Lichtbol geeft licht", s.score("Anna", "lamp") > 0 and effect(s, "Anna", "night_vision"))

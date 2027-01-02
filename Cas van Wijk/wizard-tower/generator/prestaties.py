@@ -2,6 +2,7 @@
 import balspel
 import dieren
 import plein
+import spellen
 import versiering
 import waren
 from ascensie import O
@@ -13,8 +14,9 @@ V = {v["id"]: v for v in S["versieringen"]}
 OUDER = {"gezel": "leerling", "meester": "gezel", "miljard": "leerling", "biljoen": "miljard", "vuur": "meester", "ijs": "vuur", "natuur": "ijs", "leegte": "natuur", "bouwer": "leegte", "eind": "bouwer",
          "ster10": "leerling", "ster250": "ster10", "poort": "leerling", "poortheel": "poort", "dier1": "leerling", "dier10": "dier1", "dier30": "dier10", "legende": "dier1",
          "pad1": "leerling", "pad1snel": "pad1", "pad2": "pad1", "bezem1": "leerling", "bezem1snel": "bezem1", "bezem2": "bezem1",
-         "stok": "leerling", "spreuken": "stok", "kamer1": "stok", "geheim": "kamer1", "glim1": "leerling", "glim50": "glim1"}
-GROOT = {"meester", "biljoen", "leegte", "dier30", "legende", "eind", "spreuken", "geheim"}
+         "stok": "leerling", "spreuken": "stok", "kamer1": "stok", "geheim": "kamer1", "glim1": "leerling", "glim50": "glim1",
+         "duel1": "stok", "duel50": "duel1", "straal": "duel1", "ei1": "leerling", "ei25": "ei1"}
+GROOT = {"meester", "biljoen", "leegte", "dier30", "legende", "eind", "spreuken", "geheim", "duel50", "ei25", "straal"}
 BOEK = (-3, 19)                              # plaat van het Toverboek op het plein
 
 
@@ -26,12 +28,14 @@ def eisen():
     tijd = [b.get("snel", 0) * 20 for b in S["banen"]]
     assert snel
     legende = min(2 ** i for i, d in enumerate(S["familiars"]["dier"]) if d["soort"] == "legendarisch")
+    duur = min(2 ** i for i, d in enumerate(S["stralen"]) if d["soort"] == "legendarisch")
     return {"leerling": sc("toren", "1.."), "gezel": etage(4), "meester": etage(8), "miljard": sc("th", "1.."), "biljoen": sc("th", "1000.."),
             "vuur": sc("asc", "1.."), "ijs": sc("asc", "2.."), "natuur": sc("asc", "3.."), "leegte": sc("asc", "4.."), "ster10": sc("ster", "10.."), "ster250": sc("ster", "250.."),
             "poort": sc("gaf", "1"), "poortheel": sc("gaf", "1") + " if score #poort_vol wt.sys matches 8..", "dier1": sc("dtel", "1.."), "dier10": sc("dtel", "10.."), "dier30": sc("dtel", "30.."), "legende": sc("dieren", f"{legende}.."),
             "pad1": sc("b1", "1.."), "pad1snel": sc("b1", f"1..{tijd[0]}"), "pad2": sc("b2", "1.."), "bezem1": sc("b3", "1.."), "bezem1snel": sc("b3", f"1..{tijd[2]}"), "bezem2": sc("b4", "1.."),
             "bouwer": sc("bouw", "1.."), "eind": "if score #eind_af wt.sys matches 1",
-            "stok": sc("stok", "1.."), "spreuken": sc("spreuken", str(2 ** len(S["spreuken"]) - 1)), "kamer1": sc("raad", f"{len(S['raadsels'])}.."), "geheim": sc("zegels", "15"), "glim1": sc("glim", "1.."), "glim50": sc("glim", "50..")}
+            "stok": sc("stok", "1.."), "spreuken": sc("spreuken", str(2 ** len(S["spreuken"]) - 1)), "kamer1": sc("raad", f"{len(S['raadsels'])}.."), "geheim": sc("zegels", "15"), "glim1": sc("glim", "1.."), "glim50": sc("glim", "50.."),
+            "duel1": sc("duel", "1.."), "duel50": sc("duel", "50.."), "straal": sc("stralen", f"{duur}.."), "ei1": sc("ei", "1.."), "ei25": sc("ei", "25..")}
 
 
 def uitleg(q):
@@ -78,7 +82,7 @@ def boek(p, heeft):
     from torens import tekstblok
     knop = lambda label, nr, tip="", kleur="white", breed=150: {"label": {"text": label, "color": kleur}, **({"tooltip": {"text": tip}} if tip else {}), "width": breed, "action": {"type": "minecraft:run_command", "command": f"trigger wt.menu set {nr}"}}
     p.js("data/wt/dialog/boek.json", {"type": "minecraft:multi_action", "title": {"text": T["boek"], "color": "light_purple"}, "external_title": {"text": T["boek"]}, "pause": False, "columns": 2, "body": [{"type": "minecraft:plain_message", "contents": {"text": T["boek_tekst"]}, "width": 380}],
-                                      "actions": [knop("Familiars", 2, "Kies welk dier met je meezweeft", "light_purple", 200), *waren.boek_knoppen(), knop("Titels", 3, "Kies de titel voor je naam", "gold", 200), knop("Torenversiering", 4, "Vlaggen, lichtjes en deeltjes", "aqua", 200), knop(S["geheim"]["knop"], 15, "Welke zegels heb je al?", "light_purple", 200), knop(S["glimvangst"]["knop"], balspel.KNOP, S["glimvangst"]["knop_uitleg"], "green", 200), knop(S["intro"]["knop"], 6, S["intro"]["knop_uitleg"], "yellow", 200), knop("Stop met parkour of race", 5, "", "gray", 200)]})
+                                      "actions": [knop("Familiars", 2, "Kies welk dier met je meezweeft", "light_purple", 200), *waren.boek_knoppen(), knop("Titels", 3, "Kies de titel voor je naam", "gold", 200), knop("Torenversiering", 4, "Vlaggen, lichtjes en deeltjes", "aqua", 200), knop(S["geheim"]["knop"], 15, "Welke zegels heb je al?", "light_purple", 200), knop(S["spellen"]["knop"], spellen.MENU, S["spellen"]["knop_uitleg"], "green", 200), knop(S["intro"]["knop"], 6, S["intro"]["knop_uitleg"], "yellow", 200), knop("Stop met parkour of race", 5, "", "gray", 200)]})
     for tag in ("quick_actions", "pause_screen_additions"):
         p.js(f"data/minecraft/tags/dialog/{tag}.json", {"values": [{"id": "wt:boek", "required": False}]})
     p.zet("menu/boek", "dialog show @s wt:boek")
@@ -108,7 +112,7 @@ def boek(p, heeft):
     m = f"execute if score #m {TMP} matches "
     p.zet("menu/doe", [f"{O} #m {TMP} = @s wt.menu", "scoreboard players set @s wt.menu 0", "scoreboard players enable @s wt.menu", m + "1 run return run function wt:menu/boek", m + "2 run return run function wt:menu/familiars", m + "3 run return run function wt:menu/titels",
                        m + "4 run return run function wt:menu/versieringen", m + "5 if score @s wt.baan matches 1.. run return run function wt:baan/gestopt", m + "6 run return run function wt:intro/begin", m + "100 run return run function wt:dier/geen", m + "101..130 run return run function wt:menu/doe_dier",
-                       m + f"200..{200 + len(P)} run return run function wt:menu/doe_titel", m + "301..322 run return run function wt:menu/doe_versier", m + "15 run return run function wt:menu/geheim", m + f"{balspel.KNOP} run return run function wt:glim/mee", m + "520..599 run return run function wt:kamer/antwoord"] + waren.menu_regels(m))
+                       m + f"200..{200 + len(P)} run return run function wt:menu/doe_titel", m + "301..322 run return run function wt:menu/doe_versier", m + "15 run return run function wt:menu/geheim", m + f"{balspel.KNOP} run return run function wt:glim/mee", m + "520..599 run return run function wt:kamer/antwoord"] + spellen.menu_regels(m) + waren.menu_regels(m))
     p.zet("menu/doe_dier", [m + f"{100 + i} run return run function wt:dier/kies{i}" for i in range(1, dieren.AANTAL + 1)])
     p.zet("menu/doe_titel", [m + f"{200 + i} run return run function wt:speler/kies_titel{i}" for i in range(len(P) + 1)])
     p.zet("menu/doe_versier", [m + f"{300 + i} run return run function wt:menu/versier{i}" for i in [*range(1, len(V) + 1), 20, 21, 22]])

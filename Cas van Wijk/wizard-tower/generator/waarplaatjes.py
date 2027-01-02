@@ -129,8 +129,16 @@ def dier():
     return d.verf(cirkel(22.4, 12.2, .9), hex_("ffe27a")).omlijn().gloed(hex_("6a8aff"), 1, .5)
 
 
+def straal():
+    """Een lichtstraal schuin door de lucht, half groen en half rood, met een knal waar hij raakt."""
+    d = Doek()
+    d.verf(lijn(3, 29, 14, 18, 4.4), hex_("2fdc5a")), d.verf(lijn(12, 20, 22, 10, 4.4), hex_("ff3a4a")), d.verf(lijn(3, 29, 22, 10, 1.7), WIT)
+    d.bol(ster(23, 9, 8.4, 3.4, 8), hex_("ffe27a")), d.verf(ster(23, 9, 4.2, 1.8, 4), WIT)
+    return d.omlijn().gloed(hex_("7affa0"), 2, .5).glinster(8, 12, 2, hex_("7affa0")).glinster(26, 24, 2, hex_("ff9aa4"))
+
+
 SPREUKEN = {"lamp": (lamp, "c98a1e"), "vonken": (vonken, "3a2a8a"), "sleutel": (sleutel, "6a2fa8"), "bloei": (bloei, "2f7a48"), "haas": (haas, "2a7ab0"), "zweef": (zweef, "4a62c8"), "hoed": (gekke_hoed, "b83a7a"),
-            "klein": (klein, "4a8a8a"), "reus": (reus, "a8452a"), "spoor": (spoor, "e8e4f4"), "dier": (dier, "1a2050")}
+            "klein": (klein, "4a8a8a"), "reus": (reus, "a8452a"), "spoor": (spoor, "e8e4f4"), "dier": (dier, "1a2050"), "straal": (straal, "0f5a3a")}
 
 
 def boek(d_id):

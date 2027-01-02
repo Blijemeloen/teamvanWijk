@@ -12,6 +12,7 @@ ST = S["steeg"]
 LADEN = "-64 -112 63 -49"
 LOS = "-64 -112 63 -65"                      # het stuk vanaf -64 hoort bij het vaste gebied rond het plein
 SOORT = {"stok": "stok", "boek": "spreuk", "snoep": "snoep", "hoed": "hoed", "gewaad": "gewaad", "bezem": "bezem"}     # winkel -> menu
+STRAALKNOP = (-1, -3)
 DRAAI = ",left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]"
 
 
@@ -53,7 +54,7 @@ def bewoners(p):
         pos, _ = naar(n, 0, 6.05, 3.1)       # uithangbord: draait met je mee
         r.append(tekstblok(["wt.steeg"], j([{"text": w["naam"], "color": "gold", "bold": True}, {"text": "\n" + w["onder"], "color": "white", "bold": False}]), pos, DONKER, schaal=.72, zicht=.6, breed=130))
         pos, _ = naar(n, 1, 2.1, -3)
-        r.append(tekstblok(["wt.steeg"], j({"text": "Stap hier om te kijken", "color": "aqua"}), pos, DONKER, schaal=.5, zicht=.12))
+        r.append(tekstblok(["wt.steeg"], j({"text": waren.NAAM["stok"] if n == "stok" else "Stap hier om te kijken", "color": "aqua"}), pos, DONKER, schaal=.5, zicht=.12))
         pos, yaw = naar(n, 2.9, 7.4, 2.9)
         bord = {"stok": merk("stok", 2), "boek": boek(2), "snoep": item(waren.PLAAT["snoep"][5]), "hoed": merk("hoed", 3), "gewaad": jas(3)}
         if n in bord:
@@ -62,6 +63,12 @@ def bewoners(p):
         else:
             r.append(f'summon item_display {pos} {{Tags:["wt.steeg","wt.sbz"],brightness:{{sky:15,block:13}},{DRAGER},Passengers:[{",".join(gewoon()).replace("wt.bz", "wt.steeg")}]}}')
             r += ["execute as @e[tag=wt.sbz] run rotate @s 0 -20", "execute as @e[tag=wt.sbz] on passengers run rotate @s 0 -20", "tag @e[tag=wt.sbz] remove wt.sbz"]
+    # in de stokkenwinkel ligt links een tweede knop: de stralen, met een rek vol gloeiende voorbeelden
+    pos, _ = naar("stok", *STRAALKNOP[:1], 2.1, STRAALKNOP[1])
+    r.append(tekstblok(["wt.steeg"], j({"text": waren.NAAM["straal"], "color": "green"}), pos, DONKER, schaal=.5, zicht=.12))
+    for i, kleur in enumerate(("20ff50", "ff2030", "3070ff", "ffc820", "b040ff", "70e0ff", "ff8ad0")):
+        pos, _ = naar("stok", -2.3, 1.35 + .12 * (i % 2), -.75 - .24 * i)
+        r.append(f'summon block_display {pos} {{Tags:["wt.steeg"],Glowing:1b,glow_color_override:{int(kleur, 16)},brightness:{{sky:15,block:15}},view_range:.6f,block_state:{{id:"minecraft:white_concrete"}},transformation:{{translation:[-.04f,0f,-.04f],scale:[.08f,1.5f,.08f]{DRAAI}}}}}')
     # koopwaar op de toonbank en aan de muur
     for i, x in enumerate((-3.1, -2.2, -1.3, 1.3, 2.2, 3.1), 1):
         pos, yaw = naar("stok", x, 3.35, -6.3)
@@ -113,4 +120,6 @@ def knop_regels():
     for n, soort in SOORT.items():
         x, z, _ = D.waar(n, 1, -3)
         uit.append(f"execute if entity @s[x={num(x)},y={G + 1},z={num(z)},distance=..1] run return run function wt:winkel/{soort}")
+    x, z, _ = D.waar("stok", *STRAALKNOP)
+    uit.append(f"execute if entity @s[x={num(x)},y={G + 1},z={num(z)},distance=..1] run return run function wt:winkel/straal")
     return uit

@@ -14,7 +14,7 @@ import kamers
 from proef_einde import geen_fabriek, heeft, proef_log, wacht
 from proef_etages import kies
 from proef_extra import tel
-from proef_toveren import D, NR, S, aantal, bij, blok, draai, item, klaar, pos, stokkeuze, tover, winkel
+from proef_toveren import GRATIS, D, NR, S, aantal, bij, blok, draai, item, klaar, pos, stokkeuze, tover, winkel
 
 
 def geheim(s):
@@ -108,7 +108,7 @@ def geheim(s):
     eis("derde zegel", wacht(lambda: s.score("Anna", "zegels") == 7, 2))
     s.c("scoreboard players set Anna wt.spreuken 7"), s.c("scoreboard players set Anna wt.zegels 3")
     a.loop((zx - 1.5, K.K3[1], zz + .5), (zx + .5, K.K3[1], zz + .5)), time.sleep(.3)
-    eis("daar leer je het Regenboogspoor", s.score("Anna", "spreuken") == 7 + 2 ** (NR["spreuk"]["spoor"] - 1))
+    eis("daar leer je het Regenboogspoor", s.score("Anna", "spreuken") == GRATIS | 7 | 2 ** (NR["spreuk"]["spoor"] - 1))
     # kamer 4: de sterrenkoepel
     bij(s, "Bram", .5, 64, dz + 2.5)
     bij(s, "Anna", .5, 64, dz + 3.5)
@@ -180,6 +180,8 @@ def glimvangst(s):
     # afstappen = stoppen
     s.c("ride Bram dismount"), time.sleep(.6)
     eis("afstappen is stoppen", s.score("Bram", "baan") == 0 and math.dist(pos(s, "Bram"), (.5, 64, 19.5)) < 1 and tel(s, "wt.bezem") == 1, (s.score("Bram", "baan"), pos(s, "Bram"), tel(s, "wt.bezem")))
+    c.typ("trigger wt.menu set 16"), time.sleep(.5)
+    s.c("scoreboard players set Anna wt.punt 3"), s.c("scoreboard players set Chris wt.punt 1")
     voor, sinds = munten(s, "Anna"), time.time()
     s.c("scoreboard players set #glim_tijd wt.sys 2"), time.sleep(.8)
     eis("aan het eind wint wie de meeste punten heeft", c.zag("wint Glimvangst met", sinds) and munten(s, "Anna") > voor, (c.zag("wint Glimvangst met", sinds), munten(s, "Anna"), voor))
