@@ -177,7 +177,9 @@ def einde(p):
     feest = [f"execute if score #duel_tijd wt.sys matches {t} in wt:leegte run " + vuurwerk(f"{num(AX + .5 + 8 * math.cos(h))} {D.Y + 3} {num(AZ + .5 + 8 * math.sin(h))}", k, 16) for k, t in enumerate((120, 105, 92, 80, 68, 55)) for h in (k * 1.1, k * 1.1 + 3.14)]
     p.zet("duel/stand4", ["execute as @a[tag=wt.kop] at @s run particle totem_of_undying ~ ~1 ~ .3 .8 .3 .35 6 force", "execute if score #fase4 wt.sys matches 0 as @a[tag=wt.kop] at @s run " + V.deel("end_rod", "~ ~.2 ~", .6, .1, 5), *feest, "execute if score #duel_tijd wt.sys matches ..0 run function wt:duel/sluit"])
     p.zet("duel/sluit", ["scoreboard players set #duel wt.sys 0", "tag @a remove wt.kop", "bossbar set wt:duel players", "tag @a[scores={wt.baan=6}] add wt.klaar", "tag @a[scores={wt.baan=8}] add wt.klaar", "execute as @a[tag=wt.klaar] run function wt:baan/weg", "tellraw @a[tag=wt.klaar] " + j([{"text": I["nog_een"] + " ", "color": "gray"}, knop(I["doe_mee"], NR_MEE)]), "tag @a remove wt.klaar",
-                         "kill @e[tag=wt.volg]", "kill @e[tag=wt.pop]", "function wt:straal/schoon", f"execute in wt:leegte run forceload remove {LADEN}"])
+                         "kill @e[tag=wt.volg]", "kill @e[tag=wt.pop]", "function wt:straal/schoon", "schedule function wt:duel/los 2s"])
+    # pas als alles echt verdwenen is mag het veld uit het geheugen
+    p.zet("duel/los", f"execute unless score #duel wt.sys matches 1.. in wt:leegte run forceload remove {LADEN}")
     bx, bz = D.BALKON
     op = lambda q: f"execute if entity @s[x={AX + q[0] + .5},y={D.BALKON_Y + 1},z={AZ + q[1] + .5},distance=..1] run return run function wt:"
     p.zet(f"baan/tik{KIJK}", ["execute unless dimension wt:leegte run return run function wt:baan/gestopt", "execute unless score #duel wt.sys matches 1.. run return run function wt:baan/gestopt", f"execute if entity @s[y=-64,dy={D.BALKON_Y - 6 + 64}] run return run tp @s {AX + bx + .5} {D.BALKON_Y + 1} {AZ + bz + .5} 180 25",

@@ -75,6 +75,11 @@ with zipfile.ZipFile(MAP / "oplevering" / "Wizard_Tower_texturepack.zip") as z:
             b, h = struct.unpack(">II", z.read(q)[16:24])
             if "/textures/block/" in q and (h % b or h > b and q + ".mcmeta" not in namen):
                 fout.add((q, "maat", f"{b}x{h}"))
+# rekenen met een vast getal (#4) dat nergens gezet wordt, telt stilletjes als nul
+tekst = "\n".join(f.read_text() for f in (MAP / "pack").rglob("*.mcfunction"))
+for c in sorted(set(re.findall(r"= (#\d+) wt\.sys", tekst))):
+    if f"scoreboard players set {c} wt.sys {c[1:]}\n" not in tekst:
+        fout.add(("rekenen", "getal nooit gezet", c))
 for f in sorted({(s, w) for _, s, w in fout}):
     print("FOUT", *f, [a for a, s, w in fout if (s, w) == f][:2])
 print(f"{n} regels en {len(namen)} bestanden van het texture pack bekeken, {len(fout)} fouten")

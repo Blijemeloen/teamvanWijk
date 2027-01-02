@@ -144,7 +144,7 @@ def laden(p):
     r = [f"scoreboard objectives add wt.{o} dummy" for o in OBJ]
     r += ["scoreboard objectives add wt.menu trigger", "scoreboard objectives add wt.weg minecraft.custom:minecraft.leave_game", "scoreboard players enable @a wt.menu",
           "scoreboard objectives add wt.code trigger", "scoreboard players enable @a wt.code", "scoreboard objectives add wt.klik minecraft.used:minecraft.warped_fungus_on_a_stick"]
-    r += [f"scoreboard players set #{n} wt.sys {n}" for n in (2, 6, 10, 100, 1000, 10**4, 10**6, 10**7, 10**9)]
+    r += [f"scoreboard players set #{n} wt.sys {n}" for n in (2, 4, 6, 8, 10, 100, 1000, 10**4, 10**6, 10**7, 10**9)]
     r += ["scoreboard objectives modify wt.top displayname " + j({"text": T["ranglijst"], "color": "gold", "bold": True}),
           "scoreboard objectives setdisplay sidebar wt.top"]
     for t in TORENS:

@@ -208,8 +208,11 @@ def duel(s):
     b = Bot("Bram", s.poort)
     time.sleep(1)
     eis("wie als kikker wegging komt gewoon als mens terug op het plein", maat(s, "Bram") == 1 and not s.score("Bram", "baan") and op_plein(s, "Bram") and not s.score("Bram", "kik") and spoor(s) == 0, (maat(s, "Bram"), pos(s, "Bram"), spoor(s)))
-    a.typ(f"trigger wt.menu set {du.NR_MEE}"), time.sleep(.4), a.typ("trigger wt.menu set 5"), time.sleep(.5)
+    # (met de oefenpop erbij: die moet weg zijn voordat het veld uit het geheugen gaat, anders klaagt het serverlog)
+    a.typ(f"trigger wt.menu set {du.NR_MEE}"), wacht(lambda: tel(s, "wt.pop") == 2, 4), a.typ("trigger wt.menu set 5"), time.sleep(.5)
     eis("stoppen kan altijd via het Toverboek", not s.score("Anna", "baan") and op_plein(s, "Anna") and stand(s, "duel") == 0)
+    time.sleep(3)
+    eis("en daarna staat het veld niet meer onnodig aan", "forceloaded" not in s.c(f"execute in wt:leegte run forceload query {AX} {AZ}"))
     # negen tegelijk: acht duelleren, de negende kijkt
     meer = [Bot(f"Speler{i}", s.poort) for i in range(7)]
     time.sleep(.5)
