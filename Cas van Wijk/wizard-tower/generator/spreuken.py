@@ -25,7 +25,7 @@ KLEUREN = ["[1.,.2,.2]", "[1.,.55,.1]", "[1.,.95,.2]", "[.3,.95,.35]", "[.2,.7,1
 def maak(p):
     p.zet("spreuk/klik", ["scoreboard players set @s wt.klik 0", "execute unless score @s wt.stok matches 1.. run return 0", "execute if entity @s[gamemode=spectator] run return 0",
                           "execute unless items entity @s weapon.mainhand *[custom_data~{wt:1b}] unless items entity @s weapon.offhand *[custom_data~{wt:1b}] run return 0", "function wt:waar/begin",
-                          "execute if score @s wt.baan matches 6 run return run function wt:duel/klik", "execute if score @s wt.baan matches 9 run return run function wt:dool/klik", "execute if score @s wt.baan matches 7.. run return 0", spoken.klik_regel(),
+                          "execute if score @s wt.baan matches 6 run return run function wt:duel/klik", "execute if score @s wt.baan matches 9 run return run function wt:dool/klik", "execute if score @s wt.baan matches 11 run return run function wt:reus/klik", "execute if score @s wt.baan matches 7.. run return 0", spoken.klik_regel(),
                           f"execute {TOETS('sneak')} run return run function wt:spreuk/volgende", "execute if score @s wt.wacht > #tik wt.sys run return 0", "execute if score @s wt.spreuk matches 0 run scoreboard players set @s wt.spreuk 1",
                           "swing @s mainhand", f"scoreboard players operation @s wt.wacht = #tik wt.sys", "function wt:spreuk/doe"])
     p.zet("spreuk/doe", [f"execute if score @s wt.spreuk matches {i} run return run function wt:spreuk/{d['id']}" for i, d in enumerate(LIJST, 1)])

@@ -16,8 +16,9 @@ OUDER = {"gezel": "leerling", "meester": "gezel", "miljard": "leerling", "biljoe
          "ster10": "leerling", "ster250": "ster10", "poort": "leerling", "poortheel": "poort", "dier1": "leerling", "dier10": "dier1", "dier30": "dier10", "legende": "dier1",
          "pad1": "leerling", "pad1snel": "pad1", "pad2": "pad1", "bezem1": "leerling", "bezem1snel": "bezem1", "bezem2": "bezem1",
          "stok": "leerling", "spreuken": "stok", "kamer1": "stok", "geheim": "kamer1", "glim1": "leerling", "glim50": "glim1",
-         "duel1": "stok", "duel50": "duel1", "straal": "duel1", "ei1": "leerling", "ei25": "ei1"}
-GROOT = {"meester", "biljoen", "leegte", "dier30", "legende", "eind", "spreuken", "geheim", "duel50", "ei25", "straal"}
+         "duel1": "stok", "duel50": "duel1", "straal": "duel1", "ei1": "leerling", "ei25": "ei1",
+         "dier5": "dier1", "dool1": "leerling", "kluis1": "leerling", "spook1": "leerling", "spook50": "spook1", "reus1": "stok", "reus10": "reus1"}
+GROOT = {"meester", "biljoen", "leegte", "dier30", "legende", "eind", "spreuken", "geheim", "duel50", "ei25", "straal", "dier5", "spook50", "reus10"}
 BOEK = (-3, 19)                              # plaat van het Toverboek op het plein
 
 
@@ -35,7 +36,8 @@ def eisen():
             "pad1": sc("b1", "1.."), "pad1snel": sc("b1", f"1..{tijd[0]}"), "pad2": sc("b2", "1.."), "bezem1": sc("b3", "1.."), "bezem1snel": sc("b3", f"1..{tijd[2]}"), "bezem2": sc("b4", "1.."),
             "bouwer": sc("bouw", "1.."), "eind": "if score #eind_af wt.sys matches 1",
             "stok": sc("stok", "1.."), "spreuken": sc("spreuken", str(2 ** len(S["spreuken"]) - 1)), "kamer1": sc("raad", f"{len(S['raadsels'])}.."), "geheim": sc("zegels", "15"), "glim1": sc("glim", "1.."), "glim50": sc("glim", "50.."),
-            "duel1": sc("duel", "1.."), "duel50": sc("duel", "50.."), "straal": f"if score #ls {TMP} matches 1", "ei1": sc("ei", "1.."), "ei25": sc("ei", "25..")}
+            "duel1": sc("duel", "1.."), "duel50": sc("duel", "50.."), "straal": f"if score #ls {TMP} matches 1", "ei1": sc("ei", "1.."), "ei25": sc("ei", "25.."),
+            "dier5": sc("dlvl", "5.."), "dool1": sc("dool", "1.."), "kluis1": sc("kluis", "1.."), "spook1": sc("spook", "1.."), "spook50": sc("spook", "50.."), "reus1": sc("trof", "1.."), "reus10": sc("trof", "10..")}
 
 
 def legendarisch():

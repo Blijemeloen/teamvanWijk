@@ -50,7 +50,7 @@ def maak(p):
         bladzij(p, k, plek, score, toren)
     for t in TORENS:                         # wordt uitgevoerd als de eigenaar
         p.zet(f"sier/proef{t}", [f"scoreboard players remove #t{t} wt.vproef 1", f"execute if score #t{t} wt.vproef matches 1.. run return 0", f"function wt:t{t}/versier_van"])
-    p.zet("speler/versier", [f"execute if score @s wt.toren matches {t} run function wt:t{t}/versier_van" for t in TORENS])
+    p.zet("speler/versier", [f"execute if score @s wt.toren matches {t} in minecraft:overworld run function wt:t{t}/versier_van" for t in TORENS])
     menu(p, toren)
 
 

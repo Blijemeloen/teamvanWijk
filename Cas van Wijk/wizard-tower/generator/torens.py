@@ -266,7 +266,7 @@ def per_toren(p, t):
         rs += [c + f"run scoreboard players remove {F(f)} wt.timer 1" if f > 1 else f"scoreboard players remove {F(f)} wt.timer 1", c + f"if score {F(f)} wt.timer matches ..0 run function wt:t{t}/f{f}/maak"]
     rs += [f"execute if score #fase4 wt.sys matches {t % 4} as @e[type=item_display,tag=wt.p{t}] at @s run function wt:t{t}/band",
            f"execute if score #fase10 wt.sys matches {t} run function wt:t{t}/kijk",
-           f"execute if score @s wt.dier matches 1.. unless score @s wt.intro matches 1.. at @s run function wt:t{t}/dier",
+           f"execute if score @s wt.dier matches 1.. unless score @s wt.intro matches 1.. unless score @s wt.baan matches 6.. at @s run function wt:t{t}/dier",
            f"execute if score #fase1200 wt.sys matches {t * 130} run function wt:dier/minuut",
            f"execute if score #fase40 wt.sys matches {4 * t + 1} at @s run function wt:dier/groei",
            f"execute if score #il {TMP} matches 1.. run function wt:speler/verdien",

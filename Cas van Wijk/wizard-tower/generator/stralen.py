@@ -54,10 +54,10 @@ def per_straal(p, i, v):
 
 def vliegen(p):
     # als de speler: #did = zijn nummer in de arena, of 0
-    p.zet("straal/schiet", [f"scoreboard players set #bol_tijd wt.sys {DUUR}", "execute unless score @s wt.straal matches 1.. run scoreboard players set @s wt.straal 1", f"scoreboard players set #did {TMP} 0", f"execute if score @s wt.baan matches 6 run {O} #did {TMP} = @s wt.did"] + kies("vuur", op="@s wt.straal"))
+    p.zet("straal/schiet", [f"scoreboard players set #bol_tijd wt.sys {DUUR}", "execute unless score @s wt.straal matches 1.. run scoreboard players set @s wt.straal 1", f"scoreboard players set #did {TMP} 0", f"execute if score @s wt.baan matches 6 run {O} #did {TMP} = @s wt.did", f"execute if score @s wt.baan matches 11 run {O} #did {TMP} = @s wt.did"] + kies("vuur", op="@s wt.straal"))
     p.zet("straal/begin", ["rotate @s ~ ~", "execute on passengers run rotate @s ~ ~", f"{O} @s wt.straal = #sn {TMP}", f"{O} @s wt.did = #did {TMP}", "scoreboard players set @s wt.leeft 0", "tag @s remove wt.boln"])
     p.zet("straal/bol", ["scoreboard players add @s wt.leeft 1", f"{O} #sn {TMP} = @s wt.straal", f"{O} #did {TMP} = @s wt.did", f"{O} #leef {TMP} = @s wt.leeft", "function wt:straal/slag",
-                         f"execute if score @s wt.leeft matches {VER + 1}.. run return run function wt:straal/op", f"execute if score #did {TMP} matches 1.. if entity @e[type=item_display,tag=wt.bol,distance=.01..1.7] run return run function wt:straal/bots",
+                         f"execute if score @s wt.leeft matches {VER + 1}.. run return run function wt:straal/op", f"execute if score #did {TMP} matches 1..99 if entity @e[type=item_display,tag=wt.bol,distance=.01..1.7] run return run function wt:straal/bots",
                          f"scoreboard players set #raak {TMP} 0", f"scoreboard players set #st {TMP} {STAPPEN}", f"{O} #sf {TMP} = @s wt.leeft", f"{O} #sf {TMP} *= #4 wt.sys", "function wt:straal/stap"])
     p.zet("straal/slag", kies("slag"))
     p.zet("straal/spoor", kies("spoor"))
@@ -80,7 +80,7 @@ def vliegen(p):
 
 
 def raken(p):
-    p.zet("straal/tref", [f"scoreboard players set #kaats {TMP} 0", "execute as @e[tag=wt.raak,limit=1] at @s run function wt:duel/geraakt", f"execute if score #kaats {TMP} matches 1 run return run function wt:straal/kaats", "tag @e[tag=wt.raak] remove wt.raak", "function wt:straal/weg"])
+    p.zet("straal/tref", ["execute if entity @e[type=interaction,tag=wt.raak,tag=wt.rvlak,distance=..60] run return run function wt:reus/geraakt", f"scoreboard players set #kaats {TMP} 0", "execute as @e[tag=wt.raak,limit=1] at @s run function wt:duel/geraakt", f"execute if score #kaats {TMP} matches 1 run return run function wt:straal/kaats", "tag @e[tag=wt.raak] remove wt.raak", "function wt:straal/weg"])
     # teruggekaatst door een schild: de straal is nu van wie het schild had en vliegt terug naar de schutter
     p.zet("straal/kaats", [f"execute as @a[scores={{wt.baan=6}}] if score @s wt.did = #did {TMP} run tag @s add wt.schutter", "execute if entity @a[tag=wt.schutter] facing entity @a[tag=wt.schutter,limit=1] eyes run rotate @s ~ ~",
                            "execute unless entity @a[tag=wt.schutter] run rotate @s ~180 ~", "execute at @s on passengers run rotate @s ~ ~", f"{O} @s wt.did = #tdid {TMP}", "scoreboard players set @s wt.leeft 2", "tag @a[tag=wt.schutter] remove wt.schutter", "tag @e[tag=wt.raak] remove wt.raak"])

@@ -6,6 +6,8 @@ import kluis
 import draakontwerp as E
 import duel
 import plein
+import reus
+import reusontwerp as R
 import spelontwerp as D
 from balspel import KNOP as GLIM
 from eco import S
@@ -14,8 +16,8 @@ from waren import knop
 
 I = S["spellen"]
 MENU = 17                                    # nummer in het Toverboek
-VELDEN = {"duel": (D.arena, D.ARENA, (-32, -32, 31, 47)), "draak": (E.grot, E.PLEK, E.LAADT), "doolhof": (DO.tuin, DO.PLEK, DO.LAADT)}
-POORTEN = [(D.KNOP_DOOLHOF, "doolhof", "dool/mee"), (D.KNOP_DUEL, "toverduel", "duel/mee"), (D.KNOP_DRAAK, "drakenei", "draak/mee")]
+VELDEN = {"duel": (D.arena, D.ARENA, (-32, -32, 31, 47)), "draak": (E.grot, E.PLEK, E.LAADT), "doolhof": (DO.tuin, DO.PLEK, DO.LAADT), "reus": (R.veld, R.PLEK, R.LAADT)}
+POORTEN = [(D.KNOP_DOOLHOF, "doolhof", "dool/mee"), (D.KNOP_DUEL, "toverduel", "duel/mee"), (D.KNOP_DRAAK, "drakenei", "draak/mee"), (D.KNOP_REUS, "reus", "reus/mee")]
 
 
 def maak(p):
@@ -28,7 +30,7 @@ def maak(p):
     velden(p)
     w, d, e, gl, dl = 200, S["toverduel"], S["drakenei"], S["glimvangst"], S["doolhof"]
     p.js("data/wt/dialog/spellen.json", {"type": "minecraft:multi_action", "title": {"text": I["knop"], "color": "light_purple"}, "pause": False, "columns": 1, "body": [{"type": "minecraft:plain_message", "contents": {"text": I["uitleg"]}, "width": 260}],
-                                         "actions": [knop(d["knop"], duel.NR_MEE, d["knop_uitleg"], "red", w), knop(d["kijk_knop"], duel.NR_KIJK, d["kijk_knop_uitleg"], "aqua", w), knop(e["knop"], draak.NR_MEE, e["knop_uitleg"], "gold", w), knop(dl["knop"], doolhof.NR_MEE, dl["knop_uitleg"], "green", w), knop(gl["knop"], GLIM, gl["knop_uitleg"], "yellow", w)]})
+                                         "actions": [knop(d["knop"], duel.NR_MEE, d["knop_uitleg"], "red", w), knop(d["kijk_knop"], duel.NR_KIJK, d["kijk_knop_uitleg"], "aqua", w), knop(e["knop"], draak.NR_MEE, e["knop_uitleg"], "gold", w), knop(dl["knop"], doolhof.NR_MEE, dl["knop_uitleg"], "green", w), knop(gl["knop"], GLIM, gl["knop_uitleg"], "yellow", w), knop(S["reus"]["knop"], reus.NR_MEE, S["reus"]["knop_uitleg"], "light_purple", w), knop(S["kluis"]["knop"], kluis.NR, S["kluis"]["knop_uitleg"], "gold", w)]})
 
 
 def velden(p):
@@ -53,4 +55,4 @@ def knop_regels():
 
 
 def menu_regels(m):
-    return [m + f"{MENU} run return run dialog show @s wt:spellen", m + f"{duel.NR_MEE} run return run function wt:duel/mee", m + f"{duel.NR_KIJK} run return run function wt:duel/kijk", m + f"{draak.NR_MEE} run return run function wt:draak/mee", m + f"{doolhof.NR_MEE} run return run function wt:dool/mee", m + f"{kluis.NR} run return run function wt:kluis/mee"]
+    return [m + f"{MENU} run return run dialog show @s wt:spellen", m + f"{duel.NR_MEE} run return run function wt:duel/mee", m + f"{duel.NR_KIJK} run return run function wt:duel/kijk", m + f"{draak.NR_MEE} run return run function wt:draak/mee", m + f"{doolhof.NR_MEE} run return run function wt:dool/mee", m + f"{kluis.NR} run return run function wt:kluis/mee", reus.menu_regel(m)]

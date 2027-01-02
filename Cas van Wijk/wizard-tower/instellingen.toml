@@ -1219,6 +1219,41 @@ id = "ei25"
 naam = "Drakenfluisteraar"
 uitleg = "Pak 25 Drakeneieren"
 icoon = "dragon_egg"
+[[prestaties]]
+id = "dier5"
+naam = "Dierenvriend"
+uitleg = "Laat een familiar groeien tot niveau 5"
+icoon = "bone"
+[[prestaties]]
+id = "dool1"
+naam = "Doolhofvinder"
+uitleg = "Vind de gouden beker in het Levende Doolhof"
+icoon = "oak_leaves"
+[[prestaties]]
+id = "kluis1"
+naam = "Kluisrijder"
+uitleg = "Rijd met het karretje naar de Diepe Kluis"
+icoon = "minecart"
+[[prestaties]]
+id = "spook1"
+naam = "Spokenvanger"
+uitleg = "Vang een spook in het Spokenuur"
+icoon = "phantom_membrane"
+[[prestaties]]
+id = "spook50"
+naam = "Spokenmeester"
+uitleg = "Vang 50 spoken"
+icoon = "soul_lantern"
+[[prestaties]]
+id = "reus1"
+naam = "Reuzenbedwinger"
+uitleg = "Versla samen de reus uit De Leegte"
+icoon = "crying_obsidian"
+[[prestaties]]
+id = "reus10"
+naam = "Reuzenschrik"
+uitleg = "Versla 10 keer de reus"
+icoon = "netherite_block"
 
 # ── De Toversteeg: het winkelstraatje achter de paarse en de blauwe toren ─
 # prijs 0 = gratis bij je eerste toverstok; prijs -1 = niet te koop, maar te vinden in een geheime kamer
@@ -1562,7 +1597,7 @@ goed = 1
 # Meedoen is nooit verplicht: je doet alleen mee als je zelf op de knop klikt.
 [spellen]                     # de knop "Minigames" in het Toverboek
 knop = "Minigames"
-knop_uitleg = "Toverduel, Drakenei en Glimvangst"
+knop_uitleg = "Duel, Drakenei, Doolhof, de reus en de Diepe Kluis"
 uitleg = "Meedoen mag altijd, hoeft nooit. Niemand kan iets van je afpakken."
 poort = "Speelpoort"
 poort_onder = "Stap op een gouden knop"
@@ -1951,6 +1986,53 @@ tijd_op = "Hij draait zich om: niemand heeft het ei"
 winnaar = "✦ {naam} wint Drakenei met "
 niemand = "✦ Oude Smook heeft al zijn eieren nog!"
 nog_een = "Nog een keer?"
+
+# ── Samen de reus verslaan ──────────────────────────────────
+[reus]
+naam = "De Reus"
+bord = "Samen vechten"
+reusnaam = "Gorm de Leegtereus"
+reus_onder = "Schiet op zijn hart als het opengaat!"
+elke_minuten = 50            # zo vaak komt hij; 0 = nooit vanzelf
+wacht_seconden = 40          # zo lang kun je je aanmelden voor hij komt
+duur_seconden = 210          # zo lang heb je om hem te verslaan
+leven_per_speler = 100       # meer spelers = een sterkere reus
+minstens_raak = 5            # zo vaak moet je hem raken voor geld en een trofee
+prijs = 8                    # zo veel vallende sterren is winnen waard
+trofee_goud = 5              # vanaf zo veel keer winnen wordt je trofee van goud
+trofee_diamant = 15
+knop = "De Reus"
+knop_uitleg = "Versla samen de reus uit De Leegte. Hij komt af en toe langs; hier zie je wanneer."
+uitleg = "Klik met je toverstok om te schieten. Ga weg bij rode cirkels, spring over de golf en mik op zijn hart als dat opengaat. Je verliest niets als hij je raakt."
+geen_stok = "Om te schieten heb je een toverstok nodig."
+wanneer = "De reus slaapt nog in de diepte. Hij komt over ongeveer"
+minuten = "minuten."
+net_weg = "Het gevecht is net voorbij. Tot de volgende keer!"
+oproep = "⚔ De grond trilt... er komt een reus uit De Leegte!"
+oproep_onder = "Versla hem samen voor geld en een trofee. Meedoen mag, hoeft niet."
+doe_mee = "[Doe mee]"
+titel = "De grond trilt..."
+titel_onder = "Er komt een reus! Kijk in de chat om mee te doen"
+niemand = "Niemand ging de reus tegemoet. Hij is weer in slaap gevallen."
+komt_over = "De reus komt over"
+maak_klaar = "Maak je klaar!"
+geraakt = "Schade gedaan:"
+raak_hart = "Recht in het hart!"
+tip_hart = "◆ Schiet op zijn hart! ◆"
+tip_vuist = "▼ Weg bij de rode cirkel! ▼"
+tip_golf = "▲ Spring over de golf! ▲"
+tip_steen = "▼ Pas op: vallende rotsen! ▼"
+versuft = "Versuft!"
+versuft_onder = "Je doet zo weer mee"
+gewonnen = "De reus is verslagen!"
+gewonnen_onder = "Wat een team!"
+bericht = "⚔ De reus uit De Leegte is verslagen door "
+beloning = "Je krijgt {n} vallende sterren aan geld, en een trofee bij je toren!"
+geen_toren = "Kies een toren, dan komt je trofee daar te staan."
+tijd_op = "De reus gaat terug"
+tijd_op_onder = "Volgende keer hebben we hem!"
+trofee = "✦ Reuzenbedwinger ✦"
+keer_gewonnen = "keer gewonnen"
 
 # ── De Diepe Kluis ───────────────────────────────────────────
 [kluis]

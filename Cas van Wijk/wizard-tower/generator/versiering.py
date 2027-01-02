@@ -139,8 +139,8 @@ def per_toren(p, t):
     p.zet(f"t{t}/versier_laag", kies("v"))
     p.zet(f"t{t}/versier", [f"kill @e[tag=wt.v{t}]", f"execute {midden} run kill @e[type=text_display,tag=wt.vbel,distance=..20]", f"execute {midden} run function wt:t{t}/versier_laag"]
           + [f"{hier}etages matches {f} positioned {plek(t, 0, vloer_y(f + 1), 0)} run function wt:t{t}/versier_hoog" for f in range(1, NF + 1)]
-          + ["execute as @e[type=item_display,tag=wt.vnieuw,tag=wt.vb] store result score @s wt.vb run data get entity @s data.n", f"tag @e[tag=wt.vnieuw] add wt.v{t}", "tag @e[tag=wt.vnieuw] remove wt.vnieuw"])
-    p.zet(f"t{t}/versier_van", [f"{O} #t{t} wt.{s} = @s wt.{s}" for s in SCORE.values()] + [f"scoreboard players set #t{t} wt.vproef 0", f"function wt:t{t}/versier"])
+          + [f"execute if score #t{t} wt.trof matches 1.. run function wt:reus/trofee_t{t}", "execute as @e[type=item_display,tag=wt.vnieuw,tag=wt.vb] store result score @s wt.vb run data get entity @s data.n", f"tag @e[tag=wt.vnieuw] add wt.v{t}", "tag @e[tag=wt.vnieuw] remove wt.vnieuw"])
+    p.zet(f"t{t}/versier_van", [f"{O} #t{t} wt.{s} = @s wt.{s}" for s in SCORE.values()] + [f"{O} #t{t} wt.trof = @s wt.trof", f"scoreboard players set #t{t} wt.vproef 0", f"function wt:t{t}/versier"])
     p.zet(f"t{t}/versier_deel", [f"{hier}deel matches {i} run function wt:versier/deel{i}" for i, v in enumerate(LIJST, 1) if v["id"] in W.DEELTJES])
 
 
