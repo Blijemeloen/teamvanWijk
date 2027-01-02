@@ -7,7 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 
 [algemeen]
-versie = 10                   # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
+versie = 11                   # verhoog dit na een wijziging: torens worden dan netjes bijgewerkt
 startmunten = 15              # zo komt de eerste aankoop binnen een minuut
 upgrade_procent = 25          # elk niveau telt zoveel % van de basiswaarde erbij
 regenboog_kans = 2            # procent kans op een regenboogproduct bij de laatste machine
@@ -519,6 +519,24 @@ bijzonder = { kans = 250, kleur = "green" }
 zeldzaam = { kans = 100, kleur = "aqua" }
 episch = { kans = 40, kleur = "light_purple" }
 legendarisch = { kans = 10, kleur = "gold" }
+[familiars.groei]             # elk dier groeit van rondlopen; vijf niveaus
+blokken = [0, 1000, 4000, 12000, 30000]      # zoveel blokken samen gelopen per niveau
+maat = [1.0, 1.2, 1.4, 1.65, 1.9]
+bonus = [0, 0, 1, 1, 2]       # zoveel % extra munten komt er bij de gewone bonus
+namen = ["jong", "speels", "sterk", "wijs", "koninklijk"]
+trucjes = ["een pirouette", "een rondje om je heen", "een sterrenregen", "een schat opgraven"]
+trucje_seconden = 30          # ongeveer zo vaak doet hij vanzelf een trucje
+schat_minuten = 10            # hoogstens zo vaak levert de opgegraven schat echt geld op (een vallende ster waard)
+titel = "Gegroeid!"
+gegroeid = "✦ Je {naam} is gegroeid en is nu "
+nieuw_trucje = "Nieuw trucje geleerd: "
+ander = " heeft een koninklijke "
+nog = ". Nog {blokken} blokken lopen en hij groeit"
+te_jong = "Je familiar is nog te jong voor trucjes. Loop samen wat rond!"
+schat = "Je familiar groef een schat op! +"
+steentje = "Je familiar vond een glimmend steentje"
+knop = "Doe een trucje!"
+knop_uitleg = "Vanaf niveau 2 kent je familiar trucjes"
 [[familiars.dier]]
 naam = "Muis"
 soort = "gewoon"
@@ -1934,6 +1952,74 @@ winnaar = "✦ {naam} wint Drakenei met "
 niemand = "✦ Oude Smook heeft al zijn eieren nog!"
 nog_een = "Nog een keer?"
 
+# ── De Diepe Kluis ───────────────────────────────────────────
+[kluis]
+naam = "De Diepe Kluis"
+onder = "Een karretje brengt je naar je goud"
+knop = "De Diepe Kluis"
+knop_uitleg = "Race met een karretje door de grotten naar je eigen kluis vol goud."
+houd_vast = "Houd je vast!"
+tip = "Sluip om de rit over te slaan"
+nog_niet = "De grotten worden nog uitgegraven. Probeer het zo nog eens."
+zaal_onder = "Hoe rijker je bent, hoe hoger je berg goud"
+jouw_deur = "Jouw kluis heeft de kleur van je toren: "
+jouw_deur_na = ". Loop ernaartoe en de deur rolt open."
+jouw_kluis = "Jouw kluis"
+kluis_van = "Kluis van "
+vrij = "Lege kluis"
+geen_toren = "Kies eerst een toren, dan krijg je hier ook een eigen kluis."
+naar_boven = "Naar het plein"
+
+# ── Het Levende Doolhof ──────────────────────────────────────
+[doolhof]
+naam = "Het Levende Doolhof"
+bord = "De heggen schuiven"
+wacht_seconden = 12           # zo lang kunnen anderen er nog bij voordat het begint
+duur_seconden = 300
+schuif_seconden = 12          # om de zoveel tellen schuiven de heggen
+snoeien = 2                   # zo vaak mag je per potje een heg wegsnoeien met je toverstok
+prijs_winnaar = 3             # zoveel sterren aan munten voor wie wint van anderen
+prijs_alleen = 1              # en voor wie alleen speelt
+knop = "Levend Doolhof"
+knop_uitleg = "Zoek de gouden beker in een doolhof waarvan de heggen steeds schuiven. Kan alleen of tegen elkaar."
+uitleg = "Wie het eerst bij de gouden beker in het midden is, wint! De heggen schuiven steeds. Klik met je toverstok om een heg weg te snoeien. Stoppen kan altijd via je Toverboek."
+begonnen = " gaat het Levende Doolhof in! "
+doe_mee = "[Doe mee]"
+start = "Zoek de beker!"
+wacht = "Nog even wachten..."
+begint_over = "begint over"
+schuift_over = "heggen schuiven over"
+schuift = "de heggen schuiven!"
+gesnoeid = "✂ Heg weggesnoeid!"
+snoei_op = "Je hebt geen snoeispreuken meer"
+gevonden = "De beker is gevonden!"
+winnaar = "✦ {naam} vond de gouden beker in het Levende Doolhof in "
+record = "★ Dat is je snelste tijd!"
+tijd_op = "De tijd is op"
+niemand = "Niemand heeft de beker gevonden. De heggen houden hun geheim."
+nog_een = "Nog een keer het doolhof in?"
+
+# ── Het Spokenuur ────────────────────────────────────────────
+[spokenuur]
+elke_minuten = 45             # telt alleen als er iemand in de stad is; 0 = nooit
+duur_seconden = 100
+per_speler = 6                # zoveel spoken per speler in de stad
+hoogstens = 40
+alle_prijs = 3                # is elk spook gevangen, dan krijgt iedereen die er een ving nog zoveel sterren aan munten
+naam = "Het Spokenuur"
+begint = "Het wordt donker... Er zweven spoken door de stad! Tik ze aan met je toverstok, elk spook is munten waard."
+onder = "Vang de spoken met je toverstok"
+nog = "spoken"
+gevangen = "☽ Spook gevangen!"
+alles = "Alle spoken zijn gevangen! Iedereen die hielp krijgt nog een extra beloning."
+beste = "☽ Het Spokenuur is voorbij. {naam} ving de meeste spoken: "
+niemand = "☽ Het Spokenuur is voorbij. De spoken zijn weer gaan slapen."
+
+# ── De Toverkaart: de stad in het klein, met iedereen erop ───
+[toverkaart]
+naam = "Toverkaart"
+onder = "Kijk waar iedereen is"
+
 # ── Intro: de korte film als je voor het eerst op de server komt ─
 [intro]
 aan = true                    # false = nooit een intro
@@ -2043,7 +2129,7 @@ familiar_gevonden = "✦ Je hebt een familiar gevonden: "
 familiar_dubbel = "✦ Nog een {naam}! Hij had een ster bij zich."
 familiar_geen = "Geen familiar mee"
 familiar_ander = " vindt een familiar: "
-familiar_uitleg = "Kies wie er met je meezweeft. Je vindt nieuwe familiars vanzelf tijdens het spelen en in de sterrenregen."
+familiar_uitleg = "Kies wie er met je meezweeft. Loop samen rond, dan groeit hij! Nieuwe familiars vind je vanzelf tijdens het spelen en in de sterrenregen."
 onbekend = "???"
 prestatie_melding = " haalt de prestatie "
 versiering_nieuw = "Gratis versiering voor je toren: "

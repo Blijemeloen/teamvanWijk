@@ -7,18 +7,23 @@ import balspel
 import banen
 import bewaren
 import dieren
+import doolhof
 import draak
 import duel
 import eindmachine
+import groei
 import leegte
 import plein
 import poort
 import prestaties
 import torenstijl
 import intro
+import kaart
 import kamerontwerp
+import kluis
 import kamers
 import spellen
+import spoken
 import spreuken
 import steeg
 import stralen
@@ -34,9 +39,9 @@ from torens import O, tekstblok
 
 OBJ = ["sys", "tmp", "lvl", "knop", "groen", "ph", "pl", "timer", "per", "zicht", "vh", "vl", "rh", "rl", "etages", "bezet", "gen",
        "toren", "mh", "ml", "th", "tl", "op", "gezien", "meld", "start", "p", "f", "leeft", "asc", "zeker",
-       "mee", "top", "drest", "baan", "punt", "klok", "v", "vzicht", "vproef", "vb"]
+       "mee", "top", "drest", "baan", "punt", "klok", "v", "vzicht", "vproef", "vb", "kid", "kt", "truc", "tsoort", "tschat", "spk", "kp", "kw", "kberg", "kdeur"]
 # extra's sinds versie 4: sterren, gegeven aan poort en machine, familiars, beste tijden, titel en versieringen
-EXTRA = ["ster", "gaf", "bouw", "dier", "dbonus", "dieren", "dtel", "b1", "b2", "b3", "b4", "titel", *versiering.SCORE.values(), *versierwinkel.SCORES]
+EXTRA = ["ster", "gaf", "bouw", "dier", "dbonus", "dieren", "dtel", "b1", "b2", "b3", "b4", "titel", *versiering.SCORE.values(), *versierwinkel.SCORES, *groei.SCORES, "spook", "dool", "dtijd", "kluis"]
 FILM = ["intro", "cam"]       # sinds versie 5: hoe ver iemand in de intro is, en welke camera erbij hoort
 # sinds versie 6: wat je in de Toversteeg kocht, zegels en raadsels, gevangen Glimmers, en tellers van spreuken
 TOVER = waren.SCORES + ["zegels", "raad", "glim", "sdier", "duel", "ei"]
@@ -78,6 +83,10 @@ def maak(p):
     draak.maak(p, fx)
     fx.klaar()
     spellen.maak(p)
+    kaart.maak(p)
+    spoken.maak(p)
+    doolhof.maak(p)
+    kluis.maak(p)
     bewaren.maak(p, SPELER)
 
 
@@ -134,7 +143,7 @@ def installeren(p):
             einde.append("tellraw @a " + j({"text": f"Bouwen... {100 * i // n}%", "color": "gray"}))
         p.zet(f"inst/s{i}", regels + einde)
     p.zet("installeer", [zeg("@a", "De torens worden gebouwd. Dit duurt ongeveer een halve minuut...", "light_purple"), "function wt:inst/s0"])
-    p.zet("bouw/extra", ["function wt:bouw/banen_bord", "function wt:bouw/boek", "function wt:eind/beeld", "function wt:leegte/maak", "function wt:steeg/maak", "function wt:bouw/speelpoort", "function wt:spel/maak", "gamerule send_command_feedback false"])
+    p.zet("bouw/extra", ["function wt:bouw/banen_bord", "function wt:bouw/boek", "function wt:eind/beeld", "function wt:leegte/maak", "function wt:steeg/maak", "function wt:bouw/speelpoort", "function wt:kaart/bouw", "function wt:kluis/maak", "function wt:spel/maak", "gamerule send_command_feedback false"])
     for i, f in enumerate(NIEUW):
         p.zet(f"bouw/nieuw{i}", [f"function wt:{f}"] + ([f"schedule function wt:bouw/nieuw{i + 1} 5t"] if i + 1 < len(NIEUW) else ["execute as @a run function wt:speler/titel"]))
     p.zet("bouw/borden", [
@@ -148,7 +157,8 @@ def laden(p):
     p.zet("laad", "execute if data storage wt:sys {klaar:1b} run function wt:laad_echt")
     r = [f"scoreboard objectives add wt.{o} dummy" for o in OBJ]
     r += ["scoreboard objectives add wt.menu trigger", "scoreboard objectives add wt.weg minecraft.custom:minecraft.leave_game", "scoreboard players enable @a wt.menu",
-          "scoreboard objectives add wt.code trigger", "scoreboard players enable @a wt.code", "scoreboard objectives add wt.klik minecraft.used:minecraft.warped_fungus_on_a_stick"]
+          "scoreboard objectives add wt.code trigger", "scoreboard players enable @a wt.code", "scoreboard objectives add wt.klik minecraft.used:minecraft.warped_fungus_on_a_stick",
+          *[f"scoreboard objectives add wt.{q} minecraft.custom:minecraft.{q}_one_cm" for q in groei.LOOPT]]
     r += [f"scoreboard players set #{n} wt.sys {n}" for n in (-1, 2, 4, 6, 8, 10, 100, 1000, 10**4, 10**6, 10**7, 10**9)]
     r += ["scoreboard objectives modify wt.top displayname " + j({"text": T["ranglijst"], "color": "gold", "bold": True}),
           "scoreboard objectives setdisplay sidebar wt.top"]
@@ -157,7 +167,7 @@ def laden(p):
         r += [f"team add wt.t{t}", f"team modify wt.t{t} color {k['tekstkleur']}", f"team modify wt.t{t} collisionRule never",
               f"team modify wt.t{t} friendlyFire false", f"scoreboard players add #t{t} wt.gen 0", f"scoreboard players add #t{t} wt.asc 0",
               f'data modify storage wt:const t{t} set value {{t:{t},pos:"{plek(t, 0, plein.GROND + 5.15, 11.6)}",yaw:{90 * plein.TORENS[t - 1][2]},kleur:"{k["tekstkleur"]}"}}']
-    r += ["function wt:wijs/laad", "function wt:poort/laad", "function wt:eind/laad", "function wt:glim/laad", "function wt:duel/laad", "function wt:draak/laad", "difficulty peaceful", "gamemode adventure @a[gamemode=survival]", "scoreboard players add #sterren wt.sys 0", "scoreboard players add #show_klaar wt.sys 0", "schedule function wt:intro/opruimen 5s",
+    r += ["function wt:wijs/laad", "function wt:poort/laad", "function wt:eind/laad", "function wt:glim/laad", "function wt:duel/laad", "function wt:draak/laad", "function wt:spook/laad", "function wt:dool/laad", "function wt:kluis/laad", "difficulty peaceful", "gamemode adventure @a[gamemode=survival]", "scoreboard players add #sterren wt.sys 0", "scoreboard players add #show_klaar wt.sys 0", "schedule function wt:intro/opruimen 5s",
           *([] if S["intro"]["aan"] else ["scoreboard players set #intro_uit wt.sys 1"]),
           f"execute unless score #ster_tijd wt.sys matches 0.. run scoreboard players set #ster_tijd wt.sys {STER['elke_seconden'] * 20}",
           f"execute if data storage wt:sys {{klaar:1b}} unless score #versie wt.sys matches {ALG['versie']} run schedule function wt:bijwerken1 2s",
@@ -186,7 +196,7 @@ def laden(p):
           "execute if score #show wt.sys matches 1.. run function wt:intro/show",
           "function wt:eind/tik", "function wt:baan/tik", "function wt:spreuk/alles", "function wt:glim/tik", "execute if score #duel wt.sys matches 1.. run function wt:duel/tik", "execute if score #draak wt.sys matches 1.. run function wt:draak/tik", "execute if score #bol_tijd wt.sys matches 1.. run function wt:straal/tik", *kamers.tik_regels(), "execute if score #fase40 wt.sys matches 29 run function wt:speler/spullen_tik", "execute if score #fase40 wt.sys matches 11 run function wt:dier/opruimen", "execute if score #fase40 wt.sys matches 13 as @a[scores={wt.gezien=1..}] run function wt:prestatie/kijk",
           "function wt:poort/tik", "execute if score #fase4 wt.sys matches 0 run function wt:poort/sfeer",
-          "execute if score #fase40 wt.sys matches 7 run function wt:toren/ranglijst"]
+          "execute if score #fase40 wt.sys matches 7 run function wt:toren/ranglijst", kaart.tik_regel(), spoken.tik_regel(), doolhof.tik_regel(), kluis.tik_regel()]
     p.zet("tik_echt", r)
 
 
@@ -205,7 +215,7 @@ def spelers(p):
     """)
     from pak import doos
     p.zet("speler/op_knop", ["execute if score @s wt.op matches 1 run return 0", "scoreboard players set @s wt.op 1"]
-          + poort.knop_regels() + banen.knop_regels() + prestaties.knop_regels() + steeg.knop_regels() + spellen.knop_regels() + kamers.knop_regels() + [f"execute if entity @s[{doos(t, 14, vloer_y(1), 200)}] run return run function wt:t{t}/stap" for t in TORENS])
+          + poort.knop_regels() + banen.knop_regels() + prestaties.knop_regels() + steeg.knop_regels() + spellen.knop_regels() + kluis.knop_regels() + kamers.knop_regels() + [f"execute if entity @s[{doos(t, 14, vloer_y(1), 200)}] run return run function wt:t{t}/stap" for t in TORENS])
     r = ["execute unless data storage wt:sys {klaar:1b} run return 0", "scoreboard players set @s wt.gezien 1", "scoreboard players add @s wt.mh 0",
          "scoreboard players enable @s wt.menu", "scoreboard players enable @s wt.code", "function wt:waar/begin", "scoreboard players set @s wt.weg 0", "scoreboard players add @s wt.ml 0", "scoreboard players add @s wt.th 0", "scoreboard players add @s wt.tl 0", "scoreboard players add @s wt.op 0"]
     for t in TORENS:      # zelfde speler met een nieuwe naam krijgt zijn toren terug

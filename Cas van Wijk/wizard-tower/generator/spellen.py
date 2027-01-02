@@ -1,5 +1,8 @@
 """Wat de minigames delen: de Speelpoort op het plein, het menu in het Toverboek en het bouwen van de speelvelden in de Leegte."""
+import doolhof
+import doolhofontwerp as DO
 import draak
+import kluis
 import draakontwerp as E
 import duel
 import plein
@@ -11,7 +14,8 @@ from waren import knop
 
 I = S["spellen"]
 MENU = 17                                    # nummer in het Toverboek
-VELDEN = {"duel": (D.arena, D.ARENA, (-32, -32, 31, 47)), "draak": (E.grot, E.PLEK, E.LAADT)}
+VELDEN = {"duel": (D.arena, D.ARENA, (-32, -32, 31, 47)), "draak": (E.grot, E.PLEK, E.LAADT), "doolhof": (DO.tuin, DO.PLEK, DO.LAADT)}
+POORTEN = [(D.KNOP_DOOLHOF, "doolhof", "dool/mee"), (D.KNOP_DUEL, "toverduel", "duel/mee"), (D.KNOP_DRAAK, "drakenei", "draak/mee")]
 
 
 def maak(p):
@@ -20,11 +24,11 @@ def maak(p):
     g = plein.GROND
     bord = lambda tekst, onder, x, y, z, s: tekstblok(["wt.spelbord"], j([{"text": tekst, "color": "gold", "bold": True}, {"text": "\n" + onder, "color": "white", "bold": False}]), f"{x + .5} {y} {z + .5}", DONKER, schaal=s, zicht=.8, breed=170)
     p.zet("bouw/speelpoort", ["kill @e[tag=wt.spelbord]", *D.speelpoort().commandos(rel=False), bord("✦ " + I["poort"] + " ✦", I["poort_onder"], px, g + 6.6, pz, 1.2),
-                              bord(S["toverduel"]["naam"], S["toverduel"]["bord"], D.KNOP_DUEL[0], g + 2.6, D.KNOP_DUEL[1], .7), bord(S["drakenei"]["naam"], S["drakenei"]["bord"], D.KNOP_DRAAK[0], g + 2.6, D.KNOP_DRAAK[1], .7)])
+                              *[bord(S[id_]["naam"], S[id_]["bord"], x, g + 2.6, z, .7) for (x, z), id_, _ in POORTEN]])
     velden(p)
-    w, d, e, gl = 200, S["toverduel"], S["drakenei"], S["glimvangst"]
+    w, d, e, gl, dl = 200, S["toverduel"], S["drakenei"], S["glimvangst"], S["doolhof"]
     p.js("data/wt/dialog/spellen.json", {"type": "minecraft:multi_action", "title": {"text": I["knop"], "color": "light_purple"}, "pause": False, "columns": 1, "body": [{"type": "minecraft:plain_message", "contents": {"text": I["uitleg"]}, "width": 260}],
-                                         "actions": [knop(d["knop"], duel.NR_MEE, d["knop_uitleg"], "red", w), knop(d["kijk_knop"], duel.NR_KIJK, d["kijk_knop_uitleg"], "aqua", w), knop(e["knop"], draak.NR_MEE, e["knop_uitleg"], "gold", w), knop(gl["knop"], GLIM, gl["knop_uitleg"], "green", w)]})
+                                         "actions": [knop(d["knop"], duel.NR_MEE, d["knop_uitleg"], "red", w), knop(d["kijk_knop"], duel.NR_KIJK, d["kijk_knop_uitleg"], "aqua", w), knop(e["knop"], draak.NR_MEE, e["knop_uitleg"], "gold", w), knop(dl["knop"], doolhof.NR_MEE, dl["knop_uitleg"], "green", w), knop(gl["knop"], GLIM, gl["knop_uitleg"], "yellow", w)]})
 
 
 def velden(p):
@@ -45,8 +49,8 @@ def velden(p):
 
 
 def knop_regels():
-    return [f"execute if entity @s[x={x + .5},y={plein.GROND + 1},z={z + .5},distance=..1] run return run function wt:{f}" for (x, z), f in ((D.KNOP_DUEL, "duel/mee"), (D.KNOP_DRAAK, "draak/mee"))]
+    return [f"execute if entity @s[x={x + .5},y={plein.GROND + 1},z={z + .5},distance=..1] run return run function wt:{f}" for (x, z), _, f in POORTEN]
 
 
 def menu_regels(m):
-    return [m + f"{MENU} run return run dialog show @s wt:spellen", m + f"{duel.NR_MEE} run return run function wt:duel/mee", m + f"{duel.NR_KIJK} run return run function wt:duel/kijk", m + f"{draak.NR_MEE} run return run function wt:draak/mee"]
+    return [m + f"{MENU} run return run dialog show @s wt:spellen", m + f"{duel.NR_MEE} run return run function wt:duel/mee", m + f"{duel.NR_KIJK} run return run function wt:duel/kijk", m + f"{draak.NR_MEE} run return run function wt:draak/mee", m + f"{doolhof.NR_MEE} run return run function wt:dool/mee", m + f"{kluis.NR} run return run function wt:kluis/mee"]

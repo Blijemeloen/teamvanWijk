@@ -164,7 +164,7 @@ def maak(p):
                                    "playsound block.note_block.bass player @s ~ ~ ~ .4 1"])
     p.zet("leegte/uit", ["function wt:dier/weg", "execute in minecraft:overworld run tp @s 0.5 64 13.5 0 0", "execute at @s run playsound block.portal.travel player @s ~ ~ ~ .2 1.6"])
     p.zet("leegte/speler", [
-        "execute if score @s wt.baan matches 6..8 run return 0",       # een minigame regelt het zelf
+        "execute if score @s wt.baan matches 6.. run return 0",       # een minigame regelt het zelf
         "execute if block ~ ~ ~ end_gateway run return run function wt:leegte/uit",
         f"execute if entity @s[y=-64,dy={64 + VLOER - 24}] run return run function wt:leegte/gevallen",
         "execute if block ~ ~ ~ #wt:knop run return run function wt:eind/op_knop",

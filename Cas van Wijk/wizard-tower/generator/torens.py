@@ -268,6 +268,7 @@ def per_toren(p, t):
            f"execute if score #fase10 wt.sys matches {t} run function wt:t{t}/kijk",
            f"execute if score @s wt.dier matches 1.. unless score @s wt.intro matches 1.. at @s run function wt:t{t}/dier",
            f"execute if score #fase1200 wt.sys matches {t * 130} run function wt:dier/minuut",
+           f"execute if score #fase40 wt.sys matches {4 * t + 1} at @s run function wt:dier/groei",
            f"execute if score #il {TMP} matches 1.. run function wt:speler/verdien",
            f"execute if score #ih {TMP} matches 1.. if score #il {TMP} matches 0 run function wt:speler/verdien",
            f"execute if score #fase5 wt.sys matches {t % 5} run function wt:t{t}/balk", versiering.tik_regel(t)]

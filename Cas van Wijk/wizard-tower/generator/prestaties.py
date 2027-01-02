@@ -1,6 +1,7 @@
 """Prestaties met titels, het Toverboek (menu op de G-toets) en de bezoekersmelding."""
 import balspel
 import dieren
+import groei
 import plein
 import spellen
 import versierwinkel
@@ -111,7 +112,7 @@ def boek(p, heeft):
     p.zet("menu/titels", r + [erbij + j(knop(T["titel_geen"], 200, "", "gray"))] + toon("Titels", T["titels_uitleg"], 2))
     m = f"execute if score #m {TMP} matches "
     p.zet("menu/doe", [f"{O} #m {TMP} = @s wt.menu", "scoreboard players set @s wt.menu 0", "scoreboard players enable @s wt.menu", m + "1 run return run function wt:menu/boek", m + "2 run return run function wt:menu/familiars", m + "3 run return run function wt:menu/titels",
-                       m + "5 if score @s wt.baan matches 1.. run return run function wt:baan/gestopt", m + "6 run return run function wt:intro/begin", m + "100 run return run function wt:dier/geen", m + "101..130 run return run function wt:menu/doe_dier",
+                       m + "5 if score @s wt.baan matches 1.. run return run function wt:baan/gestopt", m + "6 run return run function wt:intro/begin", m + "100 run return run function wt:dier/geen", m + "101..130 run return run function wt:menu/doe_dier", m + f"{groei.NR_TRUC} run return run function wt:dier/doe_truc",
                        m + f"200..{200 + len(P)} run return run function wt:menu/doe_titel", m + "15 run return run function wt:menu/geheim", m + f"{balspel.KNOP} run return run function wt:glim/mee", m + "520..599 run return run function wt:kamer/antwoord"] + spellen.menu_regels(m) + versierwinkel.menu_regels(m) + waren.menu_regels(m))
     p.zet("menu/doe_dier", [m + f"{100 + i} run return run function wt:dier/kies{i}" for i in range(1, dieren.AANTAL + 1)])
     p.zet("menu/doe_titel", [m + f"{200 + i} run return run function wt:speler/kies_titel{i}" for i in range(len(P) + 1)])

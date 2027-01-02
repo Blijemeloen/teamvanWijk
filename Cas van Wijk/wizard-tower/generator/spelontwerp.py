@@ -15,7 +15,7 @@ BALKON = (0, 31)                             # midden van het balkon, gezien van
 BALKON_Y = Y + 7
 KNOP_MEE, KNOP_WEG = (-2, 32), (2, 32)       # knoppen op het balkon
 POORT = (-24, 0)                             # de Speelpoort op het plein
-KNOP_DUEL, KNOP_DRAAK = (-21, -2), (-21, 2)
+KNOP_DOOLHOF, KNOP_DUEL, KNOP_DRAAK, KNOP_REUS = (-21, -6), (-21, -2), (-21, 2), (-21, 6)
 
 
 def vloer(x, z, a, r):
@@ -117,22 +117,24 @@ def balkon(t, r):
 
 
 def speelpoort():
-    """Stenen boog met twee knoppen: links het Toverduel, rechts het Drakenei. Echte plek in de gewone wereld."""
+    """Stenen muur met vier bogen, elk met een eigen knop: doolhof, duel, draak en reus. Echte plek in de gewone wereld."""
     t = Tekening(42)
     px, pz = POORT
     g = plein.GROND
-    for z in range(-4, 5):
+    for z in (-5, 5):                        # hier stonden twee lantaarnpalen van het plein
+        t.vul(px, g + 1, pz + z - 1, px + 2, g + 9, pz + z + 1, "air")
+    for z in range(-8, 9):
         t.zet(px - 1, g, pz + z, "polished_blackstone_bricks"), t.zet(px, g, pz + z, "polished_blackstone_bricks")
-    for z in (-4, 0, 4):                     # drie pilaren
+    for z in range(-8, 9, 4):                # vijf pilaren
         t.vul(px - 1, g + 1, pz + z, px - 1, g + 4, pz + z, ["polished_blackstone_bricks", "polished_blackstone_bricks", "cracked_polished_blackstone_bricks"])
         t.zet(px - 1, g + 1, pz + z, "chiseled_polished_blackstone"), t.zet(px - 1, g + 5, pz + z, "amethyst_block"), t.zet(px - 1, g + 6, pz + z, "amethyst_cluster[facing=up]")
         t.zet(px, g + 3, pz + z, "soul_wall_torch[facing=east]")
-    for z0, glas in ((-4, "red"), (0, "orange")):
+    for z0, glas in ((-8, "green"), (-4, "red"), (0, "orange"), (4, "purple")):
         for z in (1, 2, 3):
             t.vul(px - 1, g + 1, pz + z0 + z, px - 1, g + 3, pz + z0 + z, f"{glas}_stained_glass")
             t.zet(px - 1, g + 4, pz + z0 + z, "polished_blackstone_brick_slab[type=top]" if z == 2 else f"polished_blackstone_brick_stairs[facing={'north' if z == 1 else 'south'},half=top]")
             t.zet(px - 1, g + 5, pz + z0 + z, "polished_blackstone_brick_slab[type=bottom]")
-    for x, z in (KNOP_DUEL, KNOP_DRAAK):
+    for x, z in (KNOP_DUEL, KNOP_DRAAK, KNOP_DOOLHOF, KNOP_REUS):
         t.zet(x, g, z, "gold_block"), t.zet(x, g + 1, z, "light_weighted_pressure_plate")
     return t
 
@@ -141,8 +143,9 @@ def controle():
     """De Speelpoort mag geen bezembaan, lantaarn of plantenbak raken."""
     import balspel
     import baanontwerp as B
-    poort = {q for q, b in speelpoort().b.items() if q[1] > plein.GROND}
-    bezet = {q for q, b in plein.plein().b.items() if q[1] > plein.GROND} | {q for q, (_, b) in B.controle().items() if b != "air"}
+    leeg = {q for q, b in speelpoort().b.items() if b == "air"}
+    poort = {q for q, b in speelpoort().b.items() if q[1] > plein.GROND} - leeg
+    bezet = {q for q, b in plein.plein().b.items() if q[1] > plein.GROND and q not in leeg} | {q for q, (_, b) in B.controle().items() if b != "air"}
     assert not poort & bezet, sorted(poort & bezet)[:5]
     for x, y, z in balspel.baan()[0]:
         assert min(math.dist((x, y, z), q) for q in poort) > 4

@@ -59,9 +59,9 @@ def gedeeld(p):
     p.zet("baan/tik", ["execute if entity @a[scores={wt.baan=3..5}] as @e[type=item_display,tag=wt.bezem] at @s run function wt:baan/bezem",
                        "execute as @a[scores={wt.baan=1..}] at @s run function wt:baan/speler",
                        "execute if score #fase40 wt.sys matches 21 unless entity @a[scores={wt.baan=3..5}] run kill @e[tag=wt.bz]"])
-    p.zet("baan/speler", ["scoreboard players add @s wt.klok 1", "scoreboard players set @s wt.meld 3"] + [f"execute if score @s wt.baan matches {b} run return run function wt:baan/tik{b}" for b in [*NR, 5, 6, 7, 8]])
+    p.zet("baan/speler", ["scoreboard players add @s wt.klok 1", "scoreboard players set @s wt.meld 3"] + [f"execute if score @s wt.baan matches {b} run return run function wt:baan/tik{b}" for b in [*NR, 5, 6, 7, 8, 9, 10]])
     # stoppen: door te vallen voor het eerste punt, af te stappen, weg te gaan of via het Toverboek
-    p.zet("baan/weg", ["execute if score @s wt.baan matches 6 run function wt:duel/uit", "execute if score @s wt.baan matches 7 run function wt:draak/uit", "execute if score @s wt.baan matches 8 run function wt:duel/uit", "scoreboard players set @s wt.baan 0", "scoreboard players set @s wt.klok 0", "ride @s dismount", "function wt:spreuk/stop", "execute at @s run kill @e[tag=wt.bz,distance=..4]"])
+    p.zet("baan/weg", ["execute if score @s wt.baan matches 6 run function wt:duel/uit", "execute if score @s wt.baan matches 7 run function wt:draak/uit", "execute if score @s wt.baan matches 8 run function wt:duel/uit", "execute if score @s wt.baan matches 9 run function wt:dool/uit", "scoreboard players set @s wt.baan 0", "scoreboard players set @s wt.klok 0", "ride @s dismount", "function wt:spreuk/stop", "execute at @s run kill @e[tag=wt.bz,distance=..4]"])
     p.zet("baan/gestopt", ["function wt:baan/weg", "title @s actionbar " + j({"text": T["baan_gestopt"], "color": "yellow"}), "scoreboard players set @s wt.meld 10", "playsound block.note_block.bass player @s ~ ~ ~ .5 .9"])
     p.zet("baan/punt", ["scoreboard players add @s wt.punt 1", "playsound entity.experience_orb.pickup player @s ~ ~ ~ .8 1.4", "particle totem_of_undying ~ ~1 ~ .6 .6 .6 .2 12 force @s"])
     # tijd in tikken (#t) naar tekst: 83,45 s
