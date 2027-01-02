@@ -22,7 +22,15 @@ ns = lambda n: n if ":" in n else "minecraft:" + n
 fout = set()
 
 
+INVUL = {m for f in (MAP / "pack/data/wt/function/kaart").rglob("*.mcfunction") for m in re.findall(r'blok:"([a-z_]+)"', f.read_text("utf-8"))}
+
+
 def blok(naam, staat, waar):
+    if "$(blok)" in naam:                    # wordt pas in het spel ingevuld: kijk elke kleur na
+        assert INVUL, "geen kleuren gevonden om in te vullen"
+        for kleur in INVUL:
+            blok(naam.replace("$(blok)", kleur), staat, waar)
+        return
     b = B.get(ns(naam))
     if not b:
         return fout.add((waar, "blok", naam))
