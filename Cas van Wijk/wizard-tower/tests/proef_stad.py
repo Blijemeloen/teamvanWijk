@@ -107,10 +107,16 @@ def spoken(s):
     eis("het begint vanzelf, met een berichtje", wacht(lambda: stand(s, "spook") == 1, 3) and time.sleep(.3) is None and b.zag(SPI["begint"][:20], sinds))
     eis("het wordt donker en er komen spoken, een paar voor iedereen", wacht(lambda: stand(s, "spook") == 2, 9) and tel(s, "wt.spook", ",type=item_display") == 3 * SPI["per_speler"] and abs(tijd() - SP.NACHT) < 200, (tel(s, "wt.spook", ",type=item_display"), tijd()))
     eis("iedereen ziet hoeveel er nog zijn", "3 player" in s.c("bossbar get wt:spook players").lower(), s.c("bossbar get wt:spook players"))
-    plek = lambda: [float(v) for v in re.findall(r"(-?[\d.]+)d", s.c("data get entity @e[type=item_display,tag=wt.spook,limit=1] Pos"))]
-    p = plek()
-    time.sleep(1.5)
-    eis("ze zweven rond", math.dist(p, plek()) > .8)
+    def plekken():
+        uit = s.c("execute as @e[type=item_display,tag=wt.spook] run data get entity @s Pos")
+        return [[float(v) for v in re.findall(r"(-?[\d.]+)d", q)] for q in re.findall(r"\[([^\]]*d)\]", uit)]
+    was, ver = plekken(), None
+    for _ in range(6):                       # een spook kan net een bochtje draaien: kijk hoe ver ze in totaal komen
+        time.sleep(.5)
+        nu = plekken()
+        ver = [(ver[i] if ver else 0) + math.dist(p, q) for i, (p, q) in enumerate(zip(was, nu))]
+        was = nu
+    eis("ze zweven allemaal rond", len(ver) == tel(s, "wt.spook", ",type=item_display") and min(ver) > .8, sorted(round(v, 1) for v in ver)[:5])
     # vangen met de stok
     s.c("tick freeze")
     n = tel(s, "wt.spook", ",type=item_display")
