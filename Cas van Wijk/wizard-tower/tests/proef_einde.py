@@ -199,7 +199,8 @@ def duur(s):
     per = munten(s, "Anna") / (s.score("#tik", "sys") - n) * 20
     s.c("tick unfreeze")
     reken = sum(eco.per_seconde(e, [5] * 6, 4) for e in eco.ETAGES)
-    eis("inkomen op de server is zoals berekend", abs(per / reken - 1) < .03, f"{eco.toon(int(per))} gemeten, {eco.toon(int(reken))} berekend")
+    # regenboogproducten zijn toeval: in een half uur zijn het er op de bovenste etage 30, geef of neem 5, en dat scheelt al 2,4 procent
+    eis("inkomen op de server is zoals berekend", abs(per / reken - 1) < .07, f"{eco.toon(int(per))} gemeten, {eco.toon(int(reken))} berekend")
     uren = sum(d["prijs"] for d in em.DELEN) / per / 3600
     eis("eindmachine duurt ongeveer 22 uur", abs(uren - 22) < 1, f"{uren:.1f} uur")
 
@@ -282,7 +283,7 @@ def bijwerken(s, oud):
     eis("de hele toren is er weer, op een andere kleur", niveaus(s, 7) == toren and s.score("#t7", "asc") == 4)
     time.sleep(2.5)
     eis("wie al vier keer was begonnen, opent de doorgang", s.score("#leegte", "sys") == 1 and s.score("#eind_deel", "sys") == 1)
-    eis("prestaties tellen met terugwerkende kracht", all(heeft(s, "Anna", q) for q in ("leerling", "gezel", "meester", "vuur", "ijs", "natuur", "leegte", "miljard")) and not heeft(s, "Anna", "pad1"))
+    eis("prestaties tellen met terugwerkende kracht", wacht(lambda: all(heeft(s, "Anna", q) for q in ("leerling", "gezel", "meester", "vuur", "ijs", "natuur", "leegte", "miljard")), 10) and not heeft(s, "Anna", "pad1"))
     poort_in(s, b)
     eis("en Anna kan erdoor", in_leegte(s, "Anna"))
     b.weg()

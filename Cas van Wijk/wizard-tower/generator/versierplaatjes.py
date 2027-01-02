@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import versierschilder
+import versiervlok
 import wapens
 from stoffen import kl, ruis, verloop
 
@@ -154,7 +155,7 @@ def pak(js, png, gevallen):
                 k = 3 * sorted(versierschilder.SCHILDERS).index(naam[11:])
                 js(pad + ".mcmeta", {"animation": {**maat, "frames": [{"index": i, "time": n} for i, n in versierschilder.LOOP[k:] + versierschilder.LOOP[:k]]}})
             else:
-                js(pad + ".mcmeta", {"animation": {**maat, "frametime": 2}})
+                js(pad + ".mcmeta", {"animation": {**maat, "frametime": 1 if len(beeld) == versiervlok.BEELDEN and naam != "v_vliegjes" else 2}})
     for d in versiering.modellen().values():
         js(f"assets/wt/models/item/v_{d.naam}.json", d.beeld.json())
         gevallen.setdefault("air", []).append((f"wt_v_{d.naam}", {"type": "minecraft:model", "model": f"wt:item/v_{d.naam}"}))
@@ -169,5 +170,5 @@ def pak(js, png, gevallen):
 
 def alle():
     """naam -> plaatje, of een rij beelden voor een bewegend plaatje."""
-    return {"v_vuur": vlam(8, "a01c04", "e8480a", "ff9a1e", "ffe27a", "fffbe0"), "v_blad": blad("1c4416", "2f6e22", "56a034", "8cc850"), "v_wilg": wilg(), "v_poollicht": poollicht(), "v_bliksem": bliksem(), "v_klimop": klimop(), "v_bloem": bloem(), **{f"v_bladzij{i}": bladzij(zaad=i) for i in range(3)}, **versierschilder.alle(), "v_bord": letters("NIET\nAANRAKEN!", 128, 64, "#7a1210"), "v_kaarsvlam": vlam(8, "d83a06", "ff8a1a", "ffc23a", "ffe98a", "fffbe0", breed=16, hoog=32), "v_blauwvuur": vlam(8, "1420a0", "1f5cf0", "3fc4ff", "b8f6ff", "ffffff"), **{f"v_{n}": wapens.doek(n) for n in wapens.SOORTEN},
+    return {"v_vuur": vlam(8, "a01c04", "e8480a", "ff9a1e", "ffe27a", "fffbe0"), "v_blad": blad("1c4416", "2f6e22", "56a034", "8cc850"), "v_wilg": wilg(), "v_poollicht": poollicht(), "v_bliksem": bliksem(), "v_klimop": klimop(), "v_bloem": bloem(), **{f"v_bladzij{i}": bladzij(zaad=i) for i in range(3)}, **versierschilder.alle(), **versiervlok.plaatjes(), "v_bord": letters("NIET\nAANRAKEN!", 128, 64, "#7a1210"), "v_kaarsvlam": vlam(8, "d83a06", "ff8a1a", "ffc23a", "ffe98a", "fffbe0", breed=16, hoog=32), "v_blauwvuur": vlam(8, "1420a0", "1f5cf0", "3fc4ff", "b8f6ff", "ffffff"), **{f"v_{n}": wapens.doek(n) for n in wapens.SOORTEN},
             "v_hap": letters("HAP", 64, 32, "#f4e4b0")}

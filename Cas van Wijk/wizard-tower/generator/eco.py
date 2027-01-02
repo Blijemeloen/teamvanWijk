@@ -177,18 +177,27 @@ def verslag_eindmachine():
 
 
 def verslag_winkels():
-    """Wanneer kun je iets uit de winkels kopen? Gerekend vanaf het moment dat je er een kwartier voor moet sparen."""
-    lijn, begin = [], 0.0
+    """Hoe lang moet je spelen voor iets uit de winkels? Gerekend voor wie gewoon aan zijn toren bouwt en op het beste moment begint te sparen."""
+    lijn, begin, winkels = [], 0.0, ("versieringen", "stralen", "hoeden", "gewaden", "bezems", "stokken", "spreuken")
     for a in range(len(ASC)):
         lijst = simuleer(asc=a)
         lijn += [(begin + r[0], r[6]) for r in lijst]
         begin += lijst[-1][0]
-    top = max(per for _, per in lijn)
-    print("\nWinkels              prijs   te koop na ongeveer")
-    for soort in ("versieringen", "stralen", "hoeden", "gewaden", "bezems", "stokken", "spreuken"):
+    print("\nWinkels              prijs  op zijn vroegst na (sparen telt mee)")
+    for soort in winkels:
         for d in sorted((d for d in S[soort] if d["prijs"] > 0), key=lambda d: d["prijs"]):
-            uur = next((tijd / 3600 for tijd, per in lijn if per * 900 >= d["prijs"]), None)
-            print(f"  {soort:<13} {d['naam']:<24} {toon(d['prijs']):>12}  " + (f"{uur:5.1f} uur spelen" if uur is not None else f"alles af, en dan nog {d['prijs'] / top / 3600:5.1f} uur sparen"))
+            klaar, start = min((tijd + d["prijs"] / per, tijd) for tijd, per in lijn)
+            print(f"  {soort:<13} {d['naam']:<24} {toon(d['prijs']):>12}  {klaar / 3600:5.1f} uur spelen, waarvan {(klaar - start) / 60:4.0f} min sparen  {d.get('soort', '')}")
+    # iemand die echt alles wil: koopt een ding zodra hij er hoogstens een half uur voor hoeft te sparen, en bouwt ondertussen verder
+    nog, extra, grens = sorted((d["prijs"], s, d["naam"]) for s in winkels for d in S[s] if d["prijs"] > 0), 0.0, [10, 20, 30, 40, 50, 60, 70, 80]
+    alles = len(nog)
+    print(f"\nWie alles wil hebben ({alles} dingen), heeft er na")
+    for tijd, per in lijn:
+        while nog and nog[0][0] <= per * 1800:
+            extra += nog.pop(0)[0] / per
+        while grens and tijd + extra >= grens[0] * 3600:
+            print(f"  {grens.pop(0):3} uur: {alles - len(nog)}")
+    print(f"  {(tijd + extra) / 3600:3.0f} uur: {alles - len(nog)}; en na {(tijd + extra + sum(q[0] for q in nog) / per) / 3600:.0f} uur echt alles (zonder de Eindmachine)")
 
 
 if __name__ == "__main__":

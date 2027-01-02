@@ -80,10 +80,10 @@ def stralen(s):
     fout = []
     for i, d in enumerate(S["stralen"], 1):
         had = bits(s, "Anna")
-        zet_geld(s, "Anna", 10 ** 16), time.sleep(.1)
+        zet_geld(s, "Anna", 10 ** 18), time.sleep(.1)
         a.typ(f"trigger wt.menu set {MENU['straal'] + i}")
         wacht(lambda: s.score("Anna", "straal") == i, 1)
-        if bits(s, "Anna") != had | 1 << (i - 1) or s.score("Anna", "straal") != i or munten(s, "Anna") != 10 ** 16 - (0 if had >> (i - 1) & 1 else d["prijs"]):
+        if bits(s, "Anna") != had | 1 << (i - 1) or s.score("Anna", "straal") != i or munten(s, "Anna") != 10 ** 18 - (0 if had >> (i - 1) & 1 else d["prijs"]):
             fout.append((d["naam"], munten(s, "Anna")))
     eis("elke straal kost precies wat erop staat en zit dan meteen in je stok", not fout, fout)
     prijzen = [S["stralen"][i - 1]["prijs"] for _, l in waren.BLADEN for i in l]

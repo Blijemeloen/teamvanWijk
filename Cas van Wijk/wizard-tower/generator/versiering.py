@@ -9,6 +9,7 @@ import versierhemel as H
 import versierlucht as L
 import versiertuin as TU
 import versiervlag as VL
+import versiervlok as VK
 import versierweer as W
 from ascensie import O
 from bouwen import draai_xz
@@ -21,12 +22,12 @@ LIJST = S["versieringen"]
 SCORE = {"vlag": "vlag", "licht": "licht", "tuin": "tuin", "gevel": "gevel", "lucht": "lucht", "deeltjes": "deel"}     # plek -> score met je keuze
 G = plein.GROND
 RECHT = "left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]"
-# welke beelden horen bij welke versiering; wat hier niet staat is van gewone blokjes (licht) of van deeltjes
+# welke beelden horen bij welke versiering; wat hier niet staat is van gewone blokjes (licht)
 BEELDEN = {**{n: functools.partial(VL.vaandel, n) for n in VL.KLEUR}, "glazen": VL.glazen, "pompoenlicht": VL.pompoenlampen, "kaarsen": VL.kaarsen, "blauwvuur": VL.vuurkorven,
            "pompoenen": TU.veldje, "ketels": TU.ketels, "krijsplant": TU.krijsplantjes, "harnas": TU.harnassen, "spuwer": B.waterspuwers, "schaak": B.reuzenschaak, "wilg": B.mopperwilg, "hond": B.waakhond,
            "klimop": GV.klimop, "portret": GV.portretten, "roos": GV.roosvenster, "klok": GV.toverklok, "vuurkop": GV.drakenkop,
            "vogels": L.papiervogels, "boeken": L.boeken, "uilen": L.uilen, "spoken": L.spoken, "feniks": vuurvogel, "trein": H.nachttrein, "planeten": H.hemelbol, "torendraak": H.torendraak,
-           "poollicht": W.poollicht, "onweer": W.onweer}
+           "poollicht": W.poollicht, "onweer": W.onweer, **{n: functools.partial(VK.weer, n) for n in VK.SOORTEN}, "krans": VK.sterrenkrans}
 
 
 @functools.cache

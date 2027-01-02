@@ -85,7 +85,7 @@ def winkels(s):
     eis("precies genoeg geld is genoeg", s.score("Anna", "spreuken") == GRATIS | 4 and munten(s, "Anna") == 0)
     koop(s, a, "spreuk", "sleutel")
     eis("iets wat je al hebt kost niets meer", s.score("Anna", "spreuken") == GRATIS | 4 and munten(s, "Anna") == 0)
-    fout, teveel = [], 10 ** 16
+    fout, teveel = [], 10 ** 18
     for soort in ("spreuk", "stok", "hoed", "gewaad", "bezem"):             # stralen: zie proef_spellen.py
         lijst, _, bits, keuze, _ = waren.SOORTEN[soort]
         for i, d in enumerate(lijst, 1):

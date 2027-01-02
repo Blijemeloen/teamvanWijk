@@ -6,14 +6,14 @@ from pak import num
 from versierding import Ding
 
 P = "particle "
-DEELTJES = {
-    "glitter": [P + "end_rod ~ ~14 ~ 9 8 9 .01 3 force", P + "wax_off ~ ~5 ~ 9 3 9 3 6 force", P + "dust{color:[1.,.9,.5],scale:1.6} ~ ~12 ~ 10 7 10 0 8 force"],
-    "vonken": [P + "flame ~ ~5 ~ 9 3 9 .02 4 force", P + "small_flame ~ ~12 ~ 9 7 9 .02 6 force", P + "lava ~ ~7 ~ 9 1 9 0 2 force"],
-    "bloesem": [P + "cherry_leaves ~ ~16 ~ 11 5 11 0 6 force", P + "cherry_leaves ~ ~7 ~ 12 3 12 0 4 force"],
-    "krans": [P + f"dust{{color:[{k}],scale:1.8}} ~{num(round(14.5 * math.cos(i * math.pi / 15), 1))} ~{num(round(10 + 1.5 * math.sin(i * math.pi / 5), 1))} ~{num(round(14.5 * math.sin(i * math.pi / 15), 1))} .1 .1 .1 0 1 force"
-              for i in range(30) for k in ("1.,.85,.35" if i % 3 else ".75,.5,1.",)] + [P + "end_rod ~ ~10 ~ 10 1 10 .01 2 force"],
-    "sneeuw": [P + "snowflake ~ ~18 ~ 9 5 9 .01 12 force", P + "snowflake ~ ~7 ~13 7 4 4 .01 10 force", P + "dust{color:[1.,1.,1.],scale:1.1} ~ ~12 ~ 11 7 11 0 10 force"],
-    "vliegjes": [P + "firefly ~ ~2.5 ~14 9 1.6 5 0 5 force", P + "firefly ~ ~9 ~ 12 6 12 0 5 force", P + "dust{color:[.85,1.,.35],scale:.7} ~ ~2.5 ~14 9 1.8 5 0 4 force", P + "dust{color:[1.,.95,.45],scale:.8} ~ ~10 ~ 12 7 12 0 5 force"],
+DEELTJES = {                                 # bij de schermen uit versiervlok.py, en het enige wat je zonder texture pack ziet
+    "glitter": [P + "end_rod ~ ~14 ~ 9 8 9 .01 6 force", P + "wax_off ~ ~5 ~14 7 3 3 3 10 force", P + "dust{color:[1.,.9,.5],scale:1.6} ~ ~12 ~ 9 7 9 0 16 force"],
+    "vonken": [P + "flame ~ ~4 ~14 7 2 3 .02 9 force", P + "small_flame ~ ~12 ~ 9 7 9 .02 14 force", P + "lava ~ ~6 ~ 9 1 9 0 3 force"],
+    "bloesem": [P + "cherry_leaves ~ ~16 ~ 10 5 10 0 9 force", P + "cherry_leaves ~ ~9 ~15 7 2 3 0 9 force"],
+    "krans": [P + f"dust{{color:[{k}],scale:2.2}} ~{num(round(14.5 * math.cos(i * math.pi / 15), 1))} ~{num(round(10 + 1.5 * math.sin(i * math.pi / 5), 1))} ~{num(round(14.5 * math.sin(i * math.pi / 15), 1))} .15 .15 .15 0 2 force"
+              for i in range(30) for k in ("1.,.85,.35" if i % 3 else ".75,.5,1.",)],
+    "sneeuw": [P + "snowflake ~ ~18 ~ 8 5 8 .01 24 force", P + "snowflake ~ ~6 ~15 7 3 3 .01 24 force"],
+    "vliegjes": [P + "firefly ~ ~2.5 ~15 7 1.6 3 0 9 force", P + "firefly ~ ~9 ~ 11 6 11 0 9 force", P + "dust{color:[.85,1.,.35],scale:.8} ~ ~2.5 ~15 7 1.8 3 0 6 force"],
 }
 
 

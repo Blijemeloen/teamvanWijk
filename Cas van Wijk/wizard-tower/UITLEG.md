@@ -36,7 +36,7 @@ Druk op `G` en kies Torenversiering. Er zijn 45 versieringen, op zes plekken: va
 - **Twaalf kun je ook verdienen** met een prestatie. Wat je al had, blijft van jou.
 - **Alleen voor de lol:** ze leveren geen geld op, en niemand kan ze afpakken. Met het texture pack zien ze er het mooist uit. Zonder pack zie je er gewone Minecraft-spullen voor in de plaats.
 
-Alles in de winkels is ook duurder geworden, zodat er altijd iets is om voor te sparen. Wat je al gekocht had, houd je. Prijzen staan in `instellingen.toml` onder `[[versieringen]]`; `python3 generator/eco.py` laat onderaan zien hoe lang je ongeveer voor elk ding moet spelen.
+Alles in de winkels is ook veel duurder geworden. Na tien uur spelen heb je ongeveer een kwart, de eerste legendarische dingen komen pas na zo'n 18 uur, en voor echt alles ben je ongeveer 140 uur bezig. Handige dingen, zoals een snellere bezem of de Zweefspreuk, zijn ook iets om voor te sparen. Wat je al gekocht had, houd je. Prijzen staan in `instellingen.toml` onder `[[versieringen]]`; `python3 generator/eco.py` laat onderaan zien hoe lang je voor elk ding moet spelen.
 
 ## Stralen, Toverduel en Drakenei
 
