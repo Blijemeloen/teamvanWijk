@@ -17,7 +17,8 @@ BAAN, NR_MEE = 9, 22
 MEE = f"@a[scores={{wt.baan={BAAN}}}]"
 PX, PZ, V = *D.PLEK, D.Y + 1                 # V = hoogte waarop je loopt
 BX, BZ = PX + .5, PZ + .5
-BEKER = f"{num(BX)} {num(V + 1.35)} {num(BZ)}"
+BEKER_Y = V + 1.35
+BEKER = f"{num(BX)} {num(BEKER_Y)} {num(BZ)}"
 ER = "execute in wt:leegte "
 LADEN = f"{PX + D.LAADT[0]} {PZ + D.LAADT[1]} {PX + D.LAADT[2]} {PZ + D.LAADT[3]}"
 AANTAL = len(D.STAPPEN)                      # wissels heen; daarna dezelfde weer terug
@@ -74,13 +75,16 @@ def heggen(p):
 
 def beker(p):
     f = lambda v: "[" + ",".join(num(round(q, 3)) + "f" for q in v) + "]"
-    def deel(blok, x, y, z, b, h, d):
+    def deel(blok, x, y, z, b, h, d):        # de beker is anderhalf keer zo groot getekend, met de voet op dezelfde plek
+        x, y, z, b, h, d = x * 1.5, y * 1.5 + .3, z * 1.5, b * 1.5, h * 1.5, d * 1.5
         return f'{{id:"minecraft:block_display",Tags:["wt.dool"],{FEL},view_range:3f,block_state:{{id:"minecraft:{blok}"}},transformation:{{translation:{f((x - b / 2, y, z - d / 2))},scale:{f((b, h, d))},left_rotation:{GEEN},right_rotation:{GEEN}}}}}'
     g = "gold_block"
     delen = [deel(g, 0, -.6, 0, .62, .1, .62), deel(g, 0, -.5, 0, .4, .08, .4), deel(g, 0, -.42, 0, .14, .32, .14), deel("raw_gold_block", 0, -.28, 0, .24, .1, .24), deel(g, 0, -.1, 0, .42, .1, .42), deel(g, 0, 0, 0, .62, .5, .62), deel("raw_gold_block", 0, .5, 0, .72, .09, .72), deel("purple_stained_glass", 0, .5, 0, .56, .11, .56)]
     delen += [deel(g, s * .42, .34, 0, .24, .07, .12) for s in (-1, 1)] + [deel(g, s * .5, .06, 0, .07, .35, .12) for s in (-1, 1)] + [deel(g, s * .38, .04, 0, .2, .07, .12) for s in (-1, 1)] + [deel("redstone_block", 0, .18, s * .31, .16, .16, .05) for s in (-1, 1)] + [deel("diamond_block", s * .31, .2, 0, .05, .12, .12) for s in (-1, 1)]
-    straal = lambda blok, b: f'summon block_display {num(BX)} {V + 1 - 70 / 16} {num(BZ)} {{Tags:["wt.dool"],{FEL},view_range:6f,block_state:{{id:"minecraft:{blok}"}},transformation:{{translation:{f((-b / 2, 0, -b / 2))},scale:{f((b, 70, b))},left_rotation:{GEEN},right_rotation:{GEEN}}}}}'
-    p.zet("dool/beker", ["kill @e[tag=wt.dool]", f'summon item_display {BEKER} {{Tags:["wt.dool","wt.dbeker"],teleport_duration:2,Passengers:[{",".join(delen)}]}}', straal("yellow_stained_glass", .28), straal("white_stained_glass", .9)])
+    # de straal begint boven de beker, anders zie je hem bijna niet
+    STRAAL_OP = BEKER_Y + 1.5 - (V + 1 - 70 / 16)
+    straal = lambda blok, b: f'summon block_display {num(BX)} {V + 1 - 70 / 16} {num(BZ)} {{Tags:["wt.dool"],{FEL},view_range:6f,block_state:{{id:"minecraft:{blok}"}},transformation:{{translation:{f((-b / 2, STRAAL_OP, -b / 2))},scale:{f((b, 70, b))},left_rotation:{GEEN},right_rotation:{GEEN}}}}}'
+    p.zet("dool/beker", ["kill @e[tag=wt.dool]", f'summon item_display {BEKER} {{Tags:["wt.dool","wt.dbeker"],teleport_duration:2,Passengers:[{",".join(delen)}]}}', straal("ochre_froglight", .34)])
     p.zet("dool/beker_tik", ["execute on passengers run rotate @s ~6 0", "execute if score #fase4 wt.sys matches 1 run particle wax_on ~ ~.2 ~ .5 .5 .5 0 2 force"])
 
 
